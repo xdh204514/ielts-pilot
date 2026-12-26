@@ -1,0 +1,185 @@
+{
+  "itemId": "starter:write:0004#p3",
+  "contentHash": "334d13393528bb9c236d872e4e99f09b3d344297137a54436532b2924d837532",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": false,
+  "objectiveErrors": [
+    "starter:write:0004#p3: blank count 7 outside [8, 12]"
+  ],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0004#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 60,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0004#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Blank zh wrong in context: \"quadrupled over the decade\" is glossed as \"在十年间翻了四倍\" (and repeated in zhSummary as \"十年间翻了四倍\"); in Chinese, quadrupling (65,000 → 260,000 = 4×) is \"增至四倍/扩大到四倍/翻两番\", whereas \"翻了四倍\" misleads learners into 5× (+400%) or 16× (2^4).",
+            "zhSummary distorts the logical relation of \"in other words\": placing \"换言之\" before \"2024年达26万\" makes the 2024 peak read as a restatement of the 2020 overtaking event rather than restating 65k→260k as quadrupling.",
+            "zhSummary omits key comparative conclusions: e-books ending at more than double the print figure, and audiobooks rising to 4.5 times their 2014 level."
+          ],
+          "fix": "将空白 \"quadrupled over the decade\" 的 zh 改为 \"在十年间增至四倍\"（或 \"在十年间扩大到四倍\"）。修改 zhSummary，调整 \"换言之\" 的位置使其承接 2024 年 26 万的数据，修正 \"翻了四倍\" 为 \"增至四倍\"，并补上电子书最终超纸质书两倍以上、有声书增至 2014 年四倍半等核心对比，例如：\"首先来看数字资料，电子书2014年处于6.5万，2017年近乎翻倍，之后加快步伐，2020年取代纸质图书成为主要媒介；2024年达26万，换言之，十年间增至四倍，且最终超纸质书两倍以上。同样地，有声书从1.2万增至5.4万（达2014年的四倍半），尽管总量最小，却录得最快的相对增幅。\"",
+          "model": "inherit",
+          "tokens": 107,
+          "raw": {
+            "fix": "将空白 \"quadrupled over the decade\" 的 zh 改为 \"在十年间增至四倍\"（或 \"在十年间扩大到四倍\"）。修改 zhSummary，调整 \"换言之\" 的位置使其承接 2024 年 26 万的数据，修正 \"翻了四倍\" 为 \"增至四倍\"，并补上电子书最终超纸质书两倍以上、有声书增至 2014 年四倍半等核心对比，例如：\"首先来看数字资料，电子书2014年处于6.5万，2017年近乎翻倍，之后加快步伐，2020年取代纸质图书成为主要媒介；2024年达26万，换言之，十年间增至四倍，且最终超纸质书两倍以上。同样地，有声书从1.2万增至5.4万（达2014年的四倍半），尽管总量最小，却录得最快的相对增幅。\"",
+            "id": "starter:write:0004#p3",
+            "reasons": [
+              "Blank zh wrong in context: \"quadrupled over the decade\" is glossed as \"在十年间翻了四倍\" (and repeated in zhSummary as \"十年间翻了四倍\"); in Chinese, quadrupling (65,000 → 260,000 = 4×) is \"增至四倍/扩大到四倍/翻两番\", whereas \"翻了四倍\" misleads learners into 5× (+400%) or 16× (2^4).",
+              "zhSummary distorts the logical relation of \"in other words\": placing \"换言之\" before \"2024年达26万\" makes the 2024 peak read as a restatement of the 2020 overtaking event rather than restating 65k→260k as quadrupling.",
+              "zhSummary omits key comparative conclusions: e-books ending at more than double the print figure, and audiobooks rising to 4.5 times their 2014 level."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 337,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "Turning first to",
+            "stood at",
+            "picked up pace",
+            "supplant print volumes",
+            "the primary format",
+            "in other words",
+            "quadrupled over the decade",
+            "Similarly",
+            "although",
+            "the fastest relative growth"
+          ],
+          "id": "starter:write:0004#p3",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "Turning first to",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "stood at",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "picked up pace",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "supplant print volumes",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "the primary format",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "in other words",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "quadrupled over the decade",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "Similarly",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "although",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "the fastest relative growth",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    },
+    {
+      "round_index": 1,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0004#p3 (body): word count 146 outside [50, 90]"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0004#p3: blank count 7 outside [8, 12]"
+      ],
+      "perspectives": {},
+      "simulation": null
+    }
+  ]
+}

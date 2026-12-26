@@ -1,0 +1,162 @@
+{
+  "itemId": "starter:write:0002#p3",
+  "contentHash": "1ff227c104487c9e4257f40e3d73cf644332626a0b27c8092db91e3af5d2e020",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0002#p3: needs >= 2 collocation blanks matching prompt collocations (got 1). Target collocations: ['maintain an overwhelming lead', 'more than double over the fourteen-year span', 'surpass the fifty-percent threshold', 'lag considerably behind its counterparts']"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0002#p3 (body): word count 143 outside [50, 90]",
+        "starter:write:0002#p3 blank #8: answer length outside 1..5 words"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 28,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0002#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 28,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0002#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 28,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0002#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 288,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "Starting with",
+            "maintained an overwhelming lead",
+            "By contrast",
+            "jumping by",
+            "Similarly",
+            "surpass the fifty-percent threshold",
+            "Consequently",
+            "whereas"
+          ],
+          "id": "starter:write:0002#p3",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "Starting with",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "maintained an overwhelming lead",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "By contrast",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "jumping by",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "Similarly",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "surpass the fifty-percent threshold",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "Consequently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "whereas",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 8
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

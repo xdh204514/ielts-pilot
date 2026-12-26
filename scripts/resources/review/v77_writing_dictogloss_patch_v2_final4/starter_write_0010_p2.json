@@ -1,0 +1,150 @@
+{
+  "itemId": "starter:write:0010#p2",
+  "contentHash": "e68608d43b5cfb4a319bd4888f95e9194c0070cd978c2dc6e806f08d854d2430",
+  "riskLevel": "high",
+  "category": "writing_final4",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 124,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0010#p2",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 131,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0010#p2",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 133,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0010#p2",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 351,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "with",
+            "equip graduates with",
+            "furthermore",
+            "meaning that",
+            "such as",
+            "for instance",
+            "consequently",
+            "industry demands",
+            "not only"
+          ],
+          "id": "starter:write:0010#p2",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "with",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "equip graduates with",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "furthermore",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "meaning that",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "such as",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "for instance",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "consequently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "industry demands",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "not only",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 9
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

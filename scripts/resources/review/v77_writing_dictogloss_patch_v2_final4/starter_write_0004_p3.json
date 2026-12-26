@@ -1,0 +1,164 @@
+{
+  "itemId": "starter:write:0004#p3",
+  "contentHash": "ff12cd580e8da7f6b6b75ea39b68ff8cc8c1247fcbd932af54b5d0c401123af0",
+  "riskLevel": "high",
+  "category": "writing_final4",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 124,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0004#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 131,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0004#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 133,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0004#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 351,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "turning first to",
+            "stood at",
+            "picked up pace",
+            "supplanting print volumes",
+            "the primary format",
+            "in other words",
+            "quadrupled over the decade",
+            "similarly",
+            "a much lower base",
+            "although",
+            "the fastest relative growth"
+          ],
+          "id": "starter:write:0004#p3",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "turning first to",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "stood at",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "picked up pace",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "supplanting print volumes",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "the primary format",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "in other words",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "quadrupled over the decade",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "similarly",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "a much lower base",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "although",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 11,
+              "guess": "the fastest relative growth",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 11
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

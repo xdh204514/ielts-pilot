@@ -1,0 +1,185 @@
+{
+  "itemId": "starter:write:0010#p2",
+  "contentHash": "b6ee67684b8651df375a203348d3d71127ebad4368302e36aa4836ef7cc11261",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": false,
+  "objectiveErrors": [
+    "starter:write:0010#p2: blank count 6 outside [8, 12]"
+  ],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Fairly and thoroughly develops the first view in a 'discuss both views' essay with clear reasoning (tuition ROI, automation/employability) and a relevant example (engineering and medical placements). Band 8+ lexical and grammatical range."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 83,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0010#p2",
+            "reasons": [
+              "Fairly and thoroughly develops the first view in a 'discuss both views' essay with clear reasoning (tuition ROI, automation/employability) and a relevant example (engineering and medical placements). Band 8+ lexical and grammatical range."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Collocation error: 'narrow acute skills shortages' conflates 'narrow a skills gap' with 'alleviate/reduce/address skills shortages' — a gap can be narrowed, whereas a shortage is alleviated, eased, addressed, or reduced."
+          ],
+          "fix": "Replace 'help narrow acute skills shortages' with 'help alleviate acute skills shortages' (or 'help narrow acute skills gaps').",
+          "model": "inherit",
+          "tokens": 43,
+          "raw": {
+            "fix": "Replace 'help narrow acute skills shortages' with 'help alleviate acute skills shortages' (or 'help narrow acute skills gaps').",
+            "id": "starter:write:0010#p2",
+            "reasons": [
+              "Collocation error: 'narrow acute skills shortages' conflates 'narrow a skills gap' with 'alleviate/reduce/address skills shortages' — a gap can be narrowed, whereas a shortage is alleviated, eased, addressed, or reduced."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0010#p2",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 348,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "rooted in",
+            "financial investment",
+            "tuition fees",
+            "equip graduates with",
+            "Furthermore",
+            "amid rapid automation",
+            "For instance",
+            "acute skills shortages",
+            "Consequently",
+            "industry demands"
+          ],
+          "id": "starter:write:0010#p2",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "rooted in",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "financial investment",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "tuition fees",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "equip graduates with",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "Furthermore",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "amid rapid automation",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "For instance",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "acute skills shortages",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "Consequently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "industry demands",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    },
+    {
+      "round_index": 1,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0010#p2 (body): word count 134 outside [50, 90]"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0010#p2: blank count 6 outside [8, 12]"
+      ],
+      "perspectives": {},
+      "simulation": null
+    }
+  ]
+}

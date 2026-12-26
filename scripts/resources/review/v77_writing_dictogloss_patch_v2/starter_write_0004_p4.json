@@ -1,0 +1,157 @@
+{
+  "itemId": "starter:write:0004#p4",
+  "contentHash": "2bce6a5e44a7e47c3a0d1a5cdfd6fab755728ec8e79a1bdc90ec8fd777cf5ea1",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0004#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 60,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0004#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 107,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0004#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 337,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "By contrast",
+            "the dominant format",
+            "began to erode",
+            "yet",
+            "Thereafter",
+            "plummeted to a trough",
+            "Nevertheless",
+            "staged a modest rebound",
+            "Despite this late rise",
+            "less than half"
+          ],
+          "id": "starter:write:0004#p4",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "By contrast",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "the dominant format",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "began to erode",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "yet",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "Thereafter",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "plummeted to a trough",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "Nevertheless",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "staged a modest rebound",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "Despite this late rise",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "less than half",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

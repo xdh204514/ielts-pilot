@@ -1,0 +1,47 @@
+{
+  "itemId": "starter:write:0002#p4",
+  "contentHash": "5a807dad0510512e3a43e99bdefd94fffd640a84c57769ec86ecd765fce8e9d7",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": false,
+  "objectiveErrors": [
+    "starter:write:0002#p4: blank count 7 outside [8, 12]"
+  ],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0002#p4: needs >= 2 collocation blanks matching prompt collocations (got 1). Target collocations: ['maintain an overwhelming lead', 'more than double over the fourteen-year span', 'surpass the fifty-percent threshold', 'lag considerably behind its counterparts']"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0002#p4 (body): word count 134 outside [50, 90]",
+        "starter:write:0002#p4 blank #3: answer length outside 1..5 words"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0002#p4: blank count 7 outside [8, 12]"
+      ],
+      "perspectives": {},
+      "simulation": null
+    }
+  ]
+}

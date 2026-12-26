@@ -1,0 +1,179 @@
+{
+  "itemId": "starter:write:0002#p4",
+  "contentHash": "1416ceb9529f4434914cee85a889a3576b6d2d8785d6bfbd236a84a63460d5e1",
+  "riskLevel": "high",
+  "category": "writing_final4",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 124,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0002#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Factual/linguistic defect: \"Poland remained the sole nation deriving under a quarter of its power from renewable sources in 2024\" (mirrored by \"仍是唯一不足四分之一的国家\" in zhSummary) falsely implies Poland was already the only country under 25% in 2010. In 2010, three countries were under a quarter (Germany 24%, Spain 19%, Poland 10%); Poland became / was left as the sole nation under a quarter in 2024."
+          ],
+          "fix": "Replace \"Poland remained the sole nation deriving under a quarter of its power from renewable sources in 2024\" with \"Poland was the sole nation still deriving under a quarter of its power from renewable sources in 2024\" (or \"was left as the sole nation deriving under a quarter...\"), and update zhSummary from \"2024年仍是唯一不足四分之一的国家\" to \"2024年成为唯一仍不足四分之一的国家\".",
+          "model": "inherit",
+          "tokens": 131,
+          "raw": {
+            "fix": "Replace \"Poland remained the sole nation deriving under a quarter of its power from renewable sources in 2024\" with \"Poland was the sole nation still deriving under a quarter of its power from renewable sources in 2024\" (or \"was left as the sole nation deriving under a quarter...\"), and update zhSummary from \"2024年仍是唯一不足四分之一的国家\" to \"2024年成为唯一仍不足四分之一的国家\".",
+            "id": "starter:write:0002#p4",
+            "reasons": [
+              "Factual/linguistic defect: \"Poland remained the sole nation deriving under a quarter of its power from renewable sources in 2024\" (mirrored by \"仍是唯一不足四分之一的国家\" in zhSummary) falsely implies Poland was already the only country under 25% in 2010. In 2010, three countries were under a quarter (Germany 24%, Spain 19%, Poland 10%); Poland became / was left as the sole nation under a quarter in 2024."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Factual/logical false presupposition in both the English text and zhSummary: saying Poland \"remained the sole nation deriving under a quarter... in 2024\" (\"仍是唯一不足四分之一的国家\") presupposes that Poland was already the only country below 25% in 2010, whereas the chart shows three countries were under a quarter in 2010 (Germany 24%, Spain 19%, Poland 10%)."
+          ],
+          "fix": "Change \"Poland remained the sole nation deriving under a quarter of its power from renewable sources in 2024\" to \"Poland was the only nation still deriving under a quarter of its power from renewable sources in 2024\" (or \"Poland was left as the sole nation deriving under a quarter...\"), update zhSummary from \"仍是唯一不足四分之一的国家\" to \"成为唯一仍不足四分之一的国家\", and adjust the final blank's start/end offsets accordingly.",
+          "model": "inherit",
+          "tokens": 133,
+          "raw": {
+            "fix": "Change \"Poland remained the sole nation deriving under a quarter of its power from renewable sources in 2024\" to \"Poland was the only nation still deriving under a quarter of its power from renewable sources in 2024\" (or \"Poland was left as the sole nation deriving under a quarter...\"), update zhSummary from \"仍是唯一不足四分之一的国家\" to \"成为唯一仍不足四分之一的国家\", and adjust the final blank's start/end offsets accordingly.",
+            "id": "starter:write:0002#p4",
+            "reasons": [
+              "Factual/logical false presupposition in both the English text and zhSummary: saying Poland \"remained the sole nation deriving under a quarter... in 2024\" (\"仍是唯一不足四分之一的国家\") presupposes that Poland was already the only country below 25% in 2010, whereas the chart shows three countries were under a quarter in 2010 (Germany 24%, Spain 19%, Poland 10%)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 351,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "at the other end",
+            "roughly half",
+            "fourteen-year span",
+            "increased by",
+            "more than doubled",
+            "however",
+            "merely matched",
+            "lagged considerably behind",
+            "furthermore",
+            "widened markedly",
+            "as a result",
+            "under a quarter"
+          ],
+          "id": "starter:write:0002#p4",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "at the other end",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "roughly half",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "fourteen-year span",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "increased by",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "more than doubled",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "however",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "merely matched",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "lagged considerably behind",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "furthermore",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "widened markedly",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 11,
+              "guess": "as a result",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 12,
+              "guess": "under a quarter",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 12
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

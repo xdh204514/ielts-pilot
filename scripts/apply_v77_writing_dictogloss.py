@@ -18,6 +18,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+from v6_data.stage5_6 import LESSONS_STAGE_5_6_V6  # noqa: E402
 BUILD_JSON = ROOT / "scripts" / "resources" / "build" / "writing_model_paragraphs.json"
 STARTER_JSON = ROOT / "web" / "public" / "packs" / "starter_public.json"
 STAGE5_JSON = ROOT / "web" / "public" / "packs" / "v6" / "stage_5.json"
@@ -78,12 +81,19 @@ def main() -> None:
     starter = json.loads(STARTER_JSON.read_text(encoding="utf-8"))
     writing_by_id = {w["itemId"]: w for w in starter["writing"]}
 
-    # 2. Update Stage 5 lessons with 1 dictogloss drill per lesson (idempotent)
+    # 2. Update Stage 5 lessons with 1 dictogloss drill per lesson + synced star3Homework (idempotent)
     stage5 = json.loads(STAGE5_JSON.read_text(encoding="utf-8"))
+    stage5_hw_by_id = {
+        l["lessonId"]: l["star3Homework"]
+        for l in LESSONS_STAGE_5_6_V6
+        if l.get("stageId") == "stage_5"
+    }
     lesson_drill_counts: dict[str, int] = {}
 
     for lesson in stage5["lessons"]:
         lid = lesson["lessonId"]
+        if lid in stage5_hw_by_id:
+            lesson["star3Homework"] = stage5_hw_by_id[lid]
         base_drills = [d for d in lesson["scaffoldedDrills"] if d.get("kind") != "dictogloss"]
         old_non_dictogloss_cnt = len(base_drills)
         assert old_non_dictogloss_cnt >= 6, f"§9.5 baseline check failed on {lid}: {old_non_dictogloss_cnt} < 6"
@@ -118,6 +128,8 @@ def main() -> None:
     for entry in manifest["lessonIndex"]:
         if entry["lessonId"] in lesson_drill_counts:
             entry["drillCount"] = lesson_drill_counts[entry["lessonId"]]
+        if entry["lessonId"] in stage5_hw_by_id:
+            entry["star3Homework"] = stage5_hw_by_id[entry["lessonId"]]
 
     manifest["contentVersions"]["starter_public"] = starter["version"]
     manifest["contentVersions"]["stage_5"] = stage5["version"]

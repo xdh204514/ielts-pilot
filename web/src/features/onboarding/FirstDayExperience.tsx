@@ -2,7 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Calendar, Check, Clock, Compass, Sparkles, Star } from 'lucide-react';
 import { applyRoadmapAndExemptions, db, loadStagePackV6, recordFirstDayTrialLesson } from '../../db/db';
 import { buildZeroBaseDirectRoadmap } from '../../engine/catPlacementEngine';
-import { pickFirstDayLessonId, pickTomorrowNextLessonId, resolveEffectiveOnboardingStage } from '../../engine/firstDayFlow';
+import {
+  getEndOfTomorrowTimestamp,
+  pickFirstDayLessonId,
+  pickTomorrowNextLessonId,
+  POST_ONBOARDING_SESSION_KEY,
+  resolveEffectiveOnboardingStage,
+} from '../../engine/firstDayFlow';
 import { buildDailyReminderIcs, shareOrDownloadIcs } from '../../engine/icsReminder';
 import { playKeyClick, playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
 import type { CurriculumManifestV6, InteractiveLesson, PersonalizedStudyRoadmap, StageId } from '../../types/curriculum';
@@ -39,22 +45,34 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
   );
   const [reminderTime, setReminderTime] = useState(profile.reminderTime || '20:00');
   const [loadedLesson, setLoadedLesson] = useState<InteractiveLesson | null>(null);
-  const [enrolledCardCount, setEnrolledCardCount] = useState<number>(4);
+  const [tomorrowDueCount, setTomorrowDueCount] = useState<number>(4);
 
   const firstLessonId = useMemo(
     () => profile.firstDayLessonId || pickFirstDayLessonId(curriculum, profile.roadmap),
     [curriculum, profile.firstDayLessonId, profile.roadmap]
   );
+  const [tomorrowNextLessonId, setTomorrowNextLessonId] = useState<string>(firstLessonId);
 
   const firstLessonMeta = useMemo(
     () => curriculum.lessonIndex.find((l) => l.lessonId === firstLessonId) || curriculum.lessonIndex[0],
     [curriculum.lessonIndex, firstLessonId]
   );
 
-  const tomorrowNextLessonId = useMemo(
-    () => pickTomorrowNextLessonId(curriculum, firstLessonId),
-    [curriculum, firstLessonId]
-  );
+  const refreshCompletionStats = async (fallbackLessonId: string) => {
+    const endOfTomorrow = getEndOfTomorrowTimestamp();
+    const [dueByTomorrow, lpRows] = await Promise.all([
+      db.fsrsCards.where('due').belowOrEqual(endOfTomorrow).count(),
+      db.lessonProgress.toArray(),
+    ]);
+    setTomorrowDueCount(Math.max(1, dueByTomorrow));
+    setTomorrowNextLessonId(
+      pickTomorrowNextLessonId(curriculum, fallbackLessonId, lpRows, profile.roadmap)
+    );
+  };
+
+  useEffect(() => {
+    setTomorrowNextLessonId(firstLessonId);
+  }, [firstLessonId]);
 
   useEffect(() => {
     if (stage !== 'first_lesson' || profile.firstDayTrialDone) return;
@@ -72,16 +90,23 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
   useEffect(() => {
     if (stage !== 'first_lesson' || !profile.firstDayTrialDone) return;
-    void db.fsrsCards.count().then((cnt) => {
-      setEnrolledCardCount(Math.max(1, cnt));
-    });
-  }, [profile.firstDayTrialDone, stage]);
+    void refreshCompletionStats(firstLessonId);
+  }, [firstLessonId, profile.firstDayTrialDone, stage]);
+
+  const markCurrentSessionCounted = () => {
+    try {
+      sessionStorage.setItem(POST_ONBOARDING_SESSION_KEY, '1');
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  };
 
   const handleSkipAllOnboarding = async () => {
+    markCurrentSessionCounted();
     await db.profile.update('singleton', {
       onboardingStage: 'done',
       onboardingDone: true,
-      postOnboardingOpens: 1,
+      postOnboardingOpens: 0,
       firstDayLessonId: firstLessonId,
     });
     await onFinishedOnboarding();
@@ -127,9 +152,8 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
   const handleFinishLiteLesson = async () => {
     if (!loadedLesson) return;
-    const res = await recordFirstDayTrialLesson(loadedLesson);
-    const totalCards = await db.fsrsCards.count();
-    setEnrolledCardCount(Math.max(1, totalCards || res.enrolledCardsCount));
+    await recordFirstDayTrialLesson(loadedLesson);
+    await refreshCompletionStats(loadedLesson.lessonId);
   };
 
   const handleAddCalendarReminder = async () => {
@@ -153,10 +177,12 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
   const handleEnterToday = async () => {
     playMilestoneChord();
+    markCurrentSessionCounted();
     await db.profile.update('singleton', {
       onboardingStage: 'done',
       onboardingDone: true,
-      postOnboardingOpens: 1,
+      postOnboardingOpens: 0,
+      firstDayCompletedAt: Date.now(),
       reminderTime,
       dailyGoalMinutes: dailyMinutes,
     });
@@ -168,7 +194,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
   const resultHeadline =
     profile.roadmap?.mode === 'cat_assessed'
-      ? `已为你匹配最合适的起点：从第 ${firstLessonMeta?.stageId.replace('stage_', '') || '1'} 阶出发，跳过已掌握的基础内容。`
+      ? `已为你匹配最合适的起点：从第 ${firstLessonMeta?.stageId.replace('stage_', '') || '1'} 阶出发，按你的当前水平精准起步。`
       : '已为你准备好零基础友好路线：先打通听得清、读得懂、写得出的核心基本功。';
 
   return (
@@ -362,7 +388,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
               </div>
 
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-800 dark:text-slate-200">
-                明天：复习 {enrolledCardCount} 张卡 + 下一课 {tomorrowNextLessonId}
+                明天：复习 {tomorrowDueCount} 张卡 + 下一课 {tomorrowNextLessonId}
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-1">

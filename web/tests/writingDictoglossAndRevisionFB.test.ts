@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { db } from '../src/db/db';
+import { db, evaluateStar3 } from '../src/db/db';
 import {
   enrollMissedDictoglossCollocations,
   evaluateDictoglossSubmission,
@@ -11,6 +11,7 @@ import {
 import {
   canSettleRevisionLoop,
   computeWordDiffSegments,
+  createManualUpgradeCandidate,
   extractRevisionCandidates,
   getWritingRevisionPairs,
   recheckRevisedSentence,
@@ -53,6 +54,16 @@ describe('F-B Writing Dictogloss Reconstruction (B1) & Revision Loop (B2)', () =
     expect(wrong.accepted).toBe(false);
     expect(wrong.closeSpelling).toBe(false);
     expect(wrong.distance).toBeGreaterThanOrEqual(2);
+
+    // Tense / inflectional changes MUST be rejected even at distance 1
+    expect(gradeDictoglossBlank('rose sharply', 'rise sharply').accepted).toBe(false);
+    expect(gradeDictoglossBlank('used widely', 'use widely').accepted).toBe(false);
+    expect(gradeDictoglossBlank('grew steadily', 'grow steadily').accepted).toBe(false);
+    expect(gradeDictoglossBlank('rates', 'rate').accepted).toBe(false);
+
+    // Digit differences MUST be rejected even at distance 1
+    expect(gradeDictoglossBlank('19 percentage points', '18 percentage points').accepted).toBe(false);
+    expect(gradeDictoglossBlank('2024', '2020').accepted).toBe(false);
   });
 
   it('B1 #2: enrolls missed collocation blanks into FSRS with cardType="collocation" and model context sentence', async () => {
@@ -204,6 +215,54 @@ describe('F-B Writing Dictogloss Reconstruction (B1) & Revision Loop (B2)', () =
     const diffSegs = computeWordDiffSegments(pairs[0].v1.content, pairs[0].v2.content);
     expect(diffSegs.some((s) => s.type === 'removed' && s.text.includes('governments'))).toBe(true);
     expect(diffSegs.some((s) => s.type === 'added' && s.text.includes('Governments'))).toBe(true);
+
+    // Submitting a second revision loop for the same prompt creates sequenced IDs without overwriting r1!
+    const settled2 = await settleWritingRevisionLoop({
+      promptId: 'starter:write:0008',
+      taskType: 'task2',
+      promptTitle: '铁路与公路预算',
+      v1Content: v1Text,
+      items: updatedItems,
+    });
+    expect(settled2.draftV1.draftId).not.toBe(settled.draftV1.draftId);
+    expect(settled2.draftV2.draftId).not.toBe(settled.draftV2.draftId);
+    expect(getWritingRevisionPairs(await db.writingDrafts.toArray())).toHaveLength(2);
+
+    // Zero flagged sentences -> cannot settle until user self-picks 1 sentence and revises it
+    expect(canSettleRevisionLoop([]).ok).toBe(false);
+    const manual = createManualUpgradeCandidate(v1Text, 0)!;
+    expect(canSettleRevisionLoop([manual]).ok).toBe(false);
+    const manualKept = { ...manual, keptOriginal: true, keepReason: '不想改' };
+    expect(canSettleRevisionLoop([manualKept]).ok).toBe(false);
+    const manualFixed = recheckRevisedSentence({
+      candidate: manual,
+      nextText: 'National governments ought to channel funds into inter-city rail corridors.',
+    }).updated;
+    expect(canSettleRevisionLoop([manualFixed]).ok).toBe(true);
+
+    // Stage 6 writing lesson (L6.7) does NOT require revision === 2 for 3★, unlike Stage 5
+    await db.lessonProgress.put({
+      lessonId: 'L6.7',
+      stageId: 'stage_6',
+      arenaJumpModule: 'writing_task2',
+      status: 'completed',
+      stars: 2,
+      completedSteps: 4,
+      enrolledVocabCount: 0,
+      updatedAt: Date.now(),
+    });
+    await db.writingDrafts.put({
+      draftId: 'starter:write:0008:L6.7',
+      promptId: 'starter:write:0008',
+      taskType: 'task2',
+      lessonId: 'L6.7',
+      promptTitle: 'Mock',
+      content: 'word '.repeat(260).trim(),
+      wordCount: 260,
+      selfCheckPassed: true,
+      updatedAt: Date.now(),
+    });
+    expect(await evaluateStar3('L6.7')).toBe(true);
   });
 
   it('verifies starter_public.json modelParagraphs, §9 review logs, and §9.5 Stage 5 drill non-regression', () => {

@@ -104,7 +104,7 @@ export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
   }, [paragraph.blanks, paragraph.text]);
 
   const handleSubmitReconstruction = async () => {
-    const rep = evaluateDictoglossSubmission(paragraph, inputs, fallbackZhMap);
+    const rep = evaluateDictoglossSubmission(paragraph, inputs, fallbackZhMap, promptCollocations);
     setReport(rep);
     setPhase('compare');
 
@@ -117,15 +117,20 @@ export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
     }
 
     // Step 4 入库: Auto-enroll missed collocations with model sentence context
+    // Never let enrollment failure block onCompleted / DictoglossDrill onResult
     if (rep.missedCollocations.length > 0) {
-      const cards = await enrollMissedDictoglossCollocations({
-        missed: rep.missedCollocations,
-        sourceTitle,
-        lessonId,
-      });
-      const words = cards.map((c) => c.snapshot.word);
-      setEnrolledWords(words);
-      onNotify?.(`已将 ${words.length} 个未默出的目标词伙（附范文原句）自动加入词库`);
+      try {
+        const cards = await enrollMissedDictoglossCollocations({
+          missed: rep.missedCollocations,
+          sourceTitle,
+          lessonId,
+        });
+        const words = cards.map((c) => c.snapshot.word);
+        setEnrolledWords(words);
+        onNotify?.(`已将 ${words.length} 个未默出的目标词伙（附范文原句）自动加入词库`);
+      } catch {
+        onNotify?.('部分词伙自动入库暂未完成，本次复原成绩已正常记录');
+      }
     }
     onCompleted?.(rep);
   };

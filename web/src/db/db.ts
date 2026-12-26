@@ -997,11 +997,30 @@ export async function syncStagePackErrata(pack: StagePackV6): Promise<number> {
   return updated;
 }
 
+export async function migrateLegacyOnboardingProfileIfNeeded(): Promise<boolean> {
+  const prof = await db.profile.get('singleton');
+  if (!prof || prof.onboardingStage !== undefined) return false;
+  const [lpCount, cardCount] = await Promise.all([
+    db.lessonProgress.count(),
+    db.fsrsCards.count(),
+  ]);
+  if (lpCount > 0 || cardCount > 0 || prof.onboardingDone) {
+    await db.profile.update('singleton', {
+      onboardingStage: 'done',
+      onboardingDone: true,
+      postOnboardingOpens: prof.postOnboardingOpens ?? 1,
+    });
+    return true;
+  }
+  return false;
+}
+
 export async function bootstrapStarterPackIfNeeded(
   manifest?: CurriculumManifestV6
 ): Promise<{ errataUpdatedCards: number }> {
   await cleanupLegacyV6StorageOnce();
   await requestStoragePersistence();
+  await migrateLegacyOnboardingProfileIfNeeded();
   const [existingProfile, listenCount] = await Promise.all([
     db.profile.get('singleton'),
     db.listeningItems.count(),
@@ -1560,10 +1579,13 @@ export async function loadHundredSentencesV6(): Promise<HundredSentencesPackV6> 
   return cachedHundredSentencesV6;
 }
 
-export async function enrollLessonVocabDrills(lesson: InteractiveLesson): Promise<number> {
-  const existingCards = await db.fsrsCards.toArray();
+export function buildLessonVocabEnrollmentPlan(
+  lesson: InteractiveLesson,
+  vocabList: InteractiveLesson['vocabDrills'],
+  existingCards: readonly FsrsCardRecord[]
+): { toPut: FsrsCardRecord[]; newlyCreatedCount: number } {
   const byItemId = new Map(existingCards.map((c) => [c.itemId, c]));
-  const byWordLower = new Map(existingCards.map((c) => [c.snapshot.word.toLowerCase(), c]));
+  const byWordLower = new Map(existingCards.map((c) => [c.snapshot.word.trim().toLowerCase(), c]));
   const toPut: FsrsCardRecord[] = [];
   let newlyCreatedCount = 0;
 
@@ -1572,8 +1594,8 @@ export async function enrollLessonVocabDrills(lesson: InteractiveLesson): Promis
     lesson.stageId === 'stage_2' ||
     lesson.skillTag === 'listening';
 
-  for (const v of lesson.vocabDrills) {
-    const wl = v.word.toLowerCase();
+  for (const v of vocabList) {
+    const wl = v.word.trim().toLowerCase();
     const matched = byItemId.get(v.itemId) || byWordLower.get(wl);
     if (matched) {
       if (!cardBelongsToLesson(matched, lesson.lessonId)) {
@@ -1594,6 +1616,7 @@ export async function enrollLessonVocabDrills(lesson: InteractiveLesson): Promis
       cardId: `card:${v.itemId}`,
       itemId: v.itemId,
       source: `主线课 ${lesson.lessonId} · ${lesson.title}`,
+      cardType: 'vocab',
       lessonId: lesson.lessonId,
       lessonIds: [lesson.lessonId],
       snapshot: {
@@ -1615,6 +1638,16 @@ export async function enrollLessonVocabDrills(lesson: InteractiveLesson): Promis
     newlyCreatedCount++;
   }
 
+  return { toPut, newlyCreatedCount };
+}
+
+export async function enrollLessonVocabDrills(lesson: InteractiveLesson): Promise<number> {
+  const existingCards = await db.fsrsCards.toArray();
+  const { toPut, newlyCreatedCount } = buildLessonVocabEnrollmentPlan(
+    lesson,
+    lesson.vocabDrills,
+    existingCards
+  );
   if (toPut.length > 0) {
     await db.fsrsCards.bulkPut(toPut);
   }
@@ -1785,13 +1818,14 @@ export async function evaluateStar3(
   } else if (targetMod === 'writing_task1' || targetMod === 'writing_task2') {
     const expectedTaskType = targetMod === 'writing_task1' ? 'task1' : 'task2';
     const minWords = expectedTaskType === 'task1' ? 150 : 250;
+    const requiresRevision2 = prog.stageId === 'stage_5';
     const drafts = await db.writingDrafts.where('lessonId').equals(lessonId).toArray();
     achieved = drafts.some(
       (d) =>
         d.taskType === expectedTaskType &&
         d.wordCount >= minWords &&
         d.selfCheckPassed === true &&
-        d.revision === 2
+        (!requiresRevision2 || d.revision === 2)
     );
   } else if (targetMod === 'speaking') {
     const takes = await db.speakingTakes.where('lessonId').equals(lessonId).toArray();
@@ -1912,14 +1946,18 @@ export async function recordFirstDayTrialLesson(
   const now = Date.now();
   const prev = await db.lessonProgress.get(lesson.lessonId);
 
-  const existingIds = new Set((await db.fsrsCards.toArray()).map((c) => c.cardId));
+  const existingCards = await db.fsrsCards.toArray();
+  const existingIds = new Set(existingCards.map((c) => c.cardId));
   const toCreate: FsrsCardRecord[] = [];
+  let newlyCreatedCount = 0;
+
   const slide0 = lesson.slides[0];
   if (slide0) {
     const snap = buildConceptSnapshotFromSlide(lesson, slide0);
     const cid = `concept:${slide0.slideId}`;
     if (snap && !existingIds.has(cid)) {
       existingIds.add(cid);
+      newlyCreatedCount += 1;
       toCreate.push(
         serializeEmptyFsrsCard({
           cardId: cid,
@@ -1933,33 +1971,14 @@ export async function recordFirstDayTrialLesson(
       );
     }
   }
-  for (const v of lesson.vocabDrills.slice(0, 3)) {
-    const cid = `card:${v.itemId}`;
-    if (existingIds.has(cid)) continue;
-    existingIds.add(cid);
-    toCreate.push(
-      serializeEmptyFsrsCard({
-        cardId: cid,
-        itemId: v.itemId,
-        source: `主线课 ${lesson.lessonId} · ${lesson.title}`,
-        cardType: 'vocab',
-        lessonId: lesson.lessonId,
-        lessonIds: [lesson.lessonId],
-        snapshot: {
-          word: v.word,
-          cardKind: 'listening_spell',
-          prompt: `${v.pos} ${v.zh.split('（')[0]}`,
-          answers: [v.word],
-          phonetic: v.phonetic,
-          pos: v.pos,
-          zhHint: v.zh,
-          detail: v.morphemeTip ? `${v.pos} ${v.zh} ｜ ${v.morphemeTip}` : `${v.pos} ${v.zh}`,
-          syllables: v.syllables,
-          morphemeTip: v.morphemeTip,
-        },
-      })
-    );
-  }
+
+  const vocabPlan = buildLessonVocabEnrollmentPlan(
+    lesson,
+    lesson.vocabDrills.slice(0, 3),
+    existingCards
+  );
+  toCreate.push(...vocabPlan.toPut);
+  newlyCreatedCount += vocabPlan.newlyCreatedCount;
 
   await db.transaction('rw', [db.lessonProgress, db.fsrsCards, db.profile], async () => {
     if (toCreate.length > 0) {
@@ -1970,13 +1989,13 @@ export async function recordFirstDayTrialLesson(
         lessonId: lesson.lessonId,
         stageId: lesson.stageId,
         arenaJumpModule: lesson.arenaJumpModule ?? prev?.arenaJumpModule,
-        status: 'in_progress',
-        stars: 1,
+        status: prev?.status ?? 'in_progress',
+        stars: prev?.stars ?? 0,
         trialCompleted: true,
         trialStar: true,
-        stepsDone: Math.max(prev?.stepsDone || 0, 1),
-        completedSteps: Math.max(prev?.completedSteps || 0, 1),
-        enrolledVocabCount: (prev?.enrolledVocabCount || 0) + toCreate.length,
+        stepsDone: prev?.stepsDone ?? 0,
+        completedSteps: prev?.completedSteps ?? 0,
+        enrolledVocabCount: (prev?.enrolledVocabCount || 0) + vocabPlan.newlyCreatedCount,
         updatedAt: now,
       });
     }
@@ -1990,7 +2009,7 @@ export async function recordFirstDayTrialLesson(
   });
 
   await recordPracticeActivity({ field: 'reviewsCount', delta: 1 });
-  return { enrolledCardsCount: toCreate.length };
+  return { enrolledCardsCount: newlyCreatedCount };
 }
 
 export async function applyRoadmapAndExemptions(

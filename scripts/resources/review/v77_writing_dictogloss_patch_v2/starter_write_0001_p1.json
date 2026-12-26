@@ -1,0 +1,170 @@
+{
+  "itemId": "starter:write:0001#p1",
+  "contentHash": "094c434154f29b9f457e134cb3a64c1832483dadfdab02a8aa43c069aa0ab548",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": false,
+      "objective_errors": [
+        "Harper error in starter:write:0001#p1: 'how' -> Insert `to` after `how` (e.g., `how to clone`). (suggestions:  to)"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Accurately paraphrases the prompt and summarizes the main trends (rail rising to overtake cars, cars steadily declining, buses shifting modestly) in alignment with the chart data, with no cause speculation and Band 7+ lexical and grammatical control."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 86,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0001#p1",
+            "reasons": [
+              "Accurately paraphrases the prompt and summarizes the main trends (rail rising to overtake cars, cars steadily declining, buses shifting modestly) in alignment with the chart data, with no cause speculation and Band 7+ lexical and grammatical control."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0001#p1",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0001#p1",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 326,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "travelling by",
+            "metropolitan regions",
+            "In particular",
+            "overtake private cars",
+            "daily commuting",
+            "time frame",
+            "Furthermore",
+            "steady downward trajectory",
+            "whereas",
+            "two decades"
+          ],
+          "id": "starter:write:0001#p1",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "travelling by",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "metropolitan regions",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "In particular",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "overtake private cars",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "daily commuting",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "time frame",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "Furthermore",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "steady downward trajectory",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "whereas",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "two decades",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

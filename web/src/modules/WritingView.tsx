@@ -117,6 +117,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
   const [showClipboardDrawer, setShowClipboardDrawer] = useState(false);
   const [dirtyReviewInput, setDirtyReviewInput] = useState('');
   const [addedCollocs, setAddedCollocs] = useState<Record<string, boolean>>({});
+  const [revisionLoopOpen, setRevisionLoopOpen] = useState(false);
 
   const [secondsLeft, setSecondsLeft] = useState(taskType === 'task1' ? 1200 : 2400);
   const [timerRunning, setTimerRunning] = useState(false);
@@ -691,17 +692,30 @@ export const WritingView: React.FC<WritingViewProps> = ({
             </div>
 
             <div className="lg:col-span-7 lg:h-full lg:overflow-y-auto p-5 flex flex-col justify-between gap-3">
+              {revisionLoopOpen && (
+                <div className="px-3.5 py-2 rounded-xl bg-indigo-500/12 border border-indigo-500/30 text-indigo-800 dark:text-indigo-200 text-xs font-bold">
+                  🔒 改写闭环进行中，主编辑框已暂时锁定以保持一稿 (v1) 快照一致。请在下方逐句改写并点击「完成本篇」，或点击「收起并解锁编辑」。
+                </div>
+              )}
               <textarea
                 rows={16}
                 value={essayText}
+                readOnly={revisionLoopOpen}
                 spellCheck={false}
                 autoCorrect="off"
                 autoCapitalize="off"
                 placeholder={`在此开始机考写作（无自动拼写纠错干扰，${
                   taskType === 'task1' ? '建议 20 分钟完成 150+ 词' : '建议 40 分钟完成 250+ 词'
                 }）...`}
-                onChange={(e) => handleEssayChange(e.target.value)}
-                className="w-full min-h-[300px] flex-1 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 p-4 text-sm sm:text-[15px] font-mono leading-7 focus:outline-none focus:border-blue-600"
+                onChange={(e) => {
+                  if (revisionLoopOpen) return;
+                  handleEssayChange(e.target.value);
+                }}
+                className={`w-full min-h-[300px] flex-1 rounded-2xl border p-4 text-sm sm:text-[15px] font-mono leading-7 focus:outline-none ${
+                  revisionLoopOpen
+                    ? 'border-indigo-300 dark:border-indigo-800 bg-slate-100/80 dark:bg-slate-900/70 text-slate-500 cursor-not-allowed'
+                    : 'border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 focus:border-blue-600'
+                }`}
               />
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
@@ -768,6 +782,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   essayText={essayText}
                   lessonId={activeLessonId}
                   aiReview={review}
+                  onOpenChange={setRevisionLoopOpen}
                   onSettled={(v2Content) => {
                     setEssayText(v2Content);
                     setSaveStatus('一稿 (v1) 与二稿 (v2) 已存档');

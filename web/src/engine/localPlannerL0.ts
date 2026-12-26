@@ -316,6 +316,64 @@ async function tryGetManifest(explicit?: CurriculumManifestV6): Promise<Curricul
   }
 }
 
+export const STAGE_ORDER: StageId[] = [
+  'stage_1',
+  'stage_2',
+  'stage_3',
+  'stage_4',
+  'stage_5',
+  'stage_6',
+];
+
+export function resolveEffectiveEntryStage(
+  roadmap?: { entryStageId?: StageId; pendingExemptStageIds?: StageId[] } | null
+): StageId {
+  const pendingExempt = roadmap?.pendingExemptStageIds || [];
+  if (pendingExempt.length > 0) {
+    return [...pendingExempt].sort(
+      (a, b) => STAGE_ORDER.indexOf(a) - STAGE_ORDER.indexOf(b)
+    )[0];
+  }
+  return roadmap?.entryStageId || 'stage_1';
+}
+
+export function resolveNextMainLesson(params: {
+  lessonIndex: readonly LessonIndexEntry[];
+  lessonProgressRows: readonly { lessonId: string; status: 'completed' | 'in_progress' }[];
+  roadmap?: {
+    entryStageId?: StageId;
+    exemptStageIds?: StageId[];
+    pendingExemptStageIds?: StageId[];
+  } | null;
+}): {
+  effectiveEntryStage: StageId;
+  inProgressLesson: LessonIndexEntry | undefined;
+  nextMainLesson: LessonIndexEntry | undefined;
+} {
+  const confirmedExempt = new Set<StageId>(params.roadmap?.exemptStageIds || []);
+  const effectiveEntryStage = resolveEffectiveEntryStage(params.roadmap);
+  const entryOrderIdx = STAGE_ORDER.indexOf(effectiveEntryStage);
+  const lpMap = new Map(params.lessonProgressRows.map((r) => [r.lessonId, r]));
+  const sortedIndex = [...params.lessonIndex].sort((a, b) => a.order - b.order);
+
+  const inProgressLesson = sortedIndex.find((l) => {
+    if (confirmedExempt.has(l.stageId)) return false;
+    if (STAGE_ORDER.indexOf(l.stageId) < entryOrderIdx) return false;
+    const p = lpMap.get(l.lessonId);
+    return p?.status === 'in_progress';
+  });
+
+  const nextMainLesson =
+    inProgressLesson ??
+    sortedIndex.find((l) => {
+      if (confirmedExempt.has(l.stageId)) return false;
+      if (STAGE_ORDER.indexOf(l.stageId) < entryOrderIdx) return false;
+      return lpMap.get(l.lessonId)?.status !== 'completed';
+    });
+
+  return { effectiveEntryStage, inProgressLesson, nextMainLesson };
+}
+
 export async function buildOrUpdateDailyPlan(
   aiOverride?: {
     source: 'L1_API' | 'L1_CLIPBOARD';
@@ -394,35 +452,15 @@ export async function buildOrUpdateDailyPlan(
   });
 
   // Determine current stage & main lesson from lessonProgress + roadmap (C1)
-  const confirmedExempt = new Set<StageId>(profile?.roadmap?.exemptStageIds || []);
   const pendingExempt = profile?.roadmap?.pendingExemptStageIds || [];
-  const lpMap = new Map(lessonProgressRows.map((r) => [r.lessonId, r]));
-
-  const stageOrder: StageId[] = ['stage_1', 'stage_2', 'stage_3', 'stage_4', 'stage_5', 'stage_6'];
-  // B1: Before pending exemption quiz passes, current stage falls back to first unconfirmed stage!
-  const effectiveEntryStage: StageId =
-    pendingExempt.length > 0
-      ? [...pendingExempt].sort((a, b) => stageOrder.indexOf(a) - stageOrder.indexOf(b))[0]
-      : profile?.roadmap?.entryStageId || 'stage_1';
-  const entryOrderIdx = stageOrder.indexOf(effectiveEntryStage);
-
   const lessonIndex: LessonIndexEntry[] = manifest?.lessonIndex
     ? [...manifest.lessonIndex].sort((a, b) => a.order - b.order)
     : [];
-
-  const inProgressLesson = lessonIndex.find((l) => {
-    const p = lpMap.get(l.lessonId);
-    return p && p.status === 'in_progress' && (p.stars ?? 0) === 0;
+  const { effectiveEntryStage, inProgressLesson, nextMainLesson } = resolveNextMainLesson({
+    lessonIndex,
+    lessonProgressRows,
+    roadmap: profile?.roadmap,
   });
-
-  const nextMainLesson =
-    inProgressLesson ??
-    lessonIndex.find((l) => {
-      if (confirmedExempt.has(l.stageId)) return false;
-      if (stageOrder.indexOf(l.stageId) < entryOrderIdx) return false;
-      const stars = lpMap.get(l.lessonId)?.stars ?? 0;
-      return stars < 1;
-    });
 
   const activeStageId: StageId = nextMainLesson?.stageId ?? effectiveEntryStage;
 
@@ -446,11 +484,12 @@ export async function buildOrUpdateDailyPlan(
     Math.round(dailyMinutes * 0.25),
     Math.max(5, Math.ceil(Math.max(8, dueLockedCount) * 0.35))
   );
+  const conceptPart = dueConceptCount > 0 ? `（含 ${dueConceptCount} 个要点）` : '';
   playlist.push({
     stepId: 'step_fsrs',
     module: 'fsrs',
     badge: '1 · 记忆唤醒',
-    title: `复习 ${dueLockedCount} 张卡（含 ${dueConceptCount} 个要点）${
+    title: `复习 ${dueLockedCount} 张卡${conceptPart}${
       newCardsQuota > 0 ? ` · 新卡配额 ${newCardsQuota}` : ' · 防雪崩暂停新卡'
     }`,
     description: '词汇拼写盲敲与课程要点快问快答混合提取，自动重排遗忘间隔',
@@ -466,7 +505,7 @@ export async function buildOrUpdateDailyPlan(
   const mainLessonMinutes = dailyMinutes === 30 ? 25 - fsrsMinutes + 5 : 25;
   if (pendingExempt.length > 0) {
     const firstPendingStage = [...pendingExempt].sort(
-      (a, b) => stageOrder.indexOf(a) - stageOrder.indexOf(b)
+      (a, b) => STAGE_ORDER.indexOf(a) - STAGE_ORDER.indexOf(b)
     )[0];
     const stNum = firstPendingStage.replace('stage_', '');
     playlist.push({

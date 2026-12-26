@@ -37,6 +37,37 @@ function escapeIcsText(s: string): string {
     .replace(/,/g, '\\,');
 }
 
+const UTF8_ENCODER = new TextEncoder();
+
+/**
+ * RFC 5545 §3.1 content line folding:
+ * Each physical line MUST be <= 75 UTF-8 octets (excluding CRLF).
+ * Continuation lines begin with a single space (` `), so continuation segments have max 74 content octets.
+ * Never splits in the middle of a multi-byte UTF-8 character.
+ */
+export function foldIcsLine(line: string, maxOctets = 75): string {
+  if (UTF8_ENCODER.encode(line).length <= maxOctets) return line;
+  const chunks: string[] = [];
+  let current = '';
+  let currentBytes = 0;
+  let limit = maxOctets;
+
+  for (const ch of Array.from(line)) {
+    const chBytes = UTF8_ENCODER.encode(ch).length;
+    if (currentBytes + chBytes > limit && current.length > 0) {
+      chunks.push(current);
+      current = ` ${ch}`;
+      currentBytes = 1 + chBytes;
+      limit = maxOctets;
+    } else {
+      current += ch;
+      currentBytes += chBytes;
+    }
+  }
+  if (current.length > 0) chunks.push(current);
+  return chunks.join('\r\n');
+}
+
 export function buildDailyReminderIcs(options: DailyReminderIcsOptions): string {
   const match = /^(\d{1,2}):(\d{2})$/.exec((options.reminderTime || '20:00').trim());
   const hour = match ? Math.min(23, Math.max(0, Number(match[1]))) : 20;
@@ -77,7 +108,7 @@ export function buildDailyReminderIcs(options: DailyReminderIcsOptions): string 
     'END:VCALENDAR',
   ];
 
-  return `${lines.join('\r\n')}\r\n`;
+  return `${lines.map((l) => foldIcsLine(l, 75)).join('\r\n')}\r\n`;
 }
 
 export interface ParsedIcsSummary {
@@ -92,7 +123,8 @@ export interface ParsedIcsSummary {
 }
 
 export function parseIcsBasic(icsText: string): ParsedIcsSummary {
-  const lines = (icsText || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const unfolded = (icsText || '').replace(/\r?\n[ \t]/g, '');
+  const lines = unfolded.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   const validCalendar =
     lines.includes('BEGIN:VCALENDAR') && lines.includes('END:VCALENDAR');
   const hasEvent =
@@ -148,6 +180,8 @@ export async function shareOrDownloadIcs(
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 5000);
   return 'downloaded';
 }

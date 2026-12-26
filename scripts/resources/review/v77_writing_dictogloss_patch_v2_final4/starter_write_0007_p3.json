@@ -1,0 +1,166 @@
+{
+  "itemId": "starter:write:0007#p3",
+  "contentHash": "a46d8c9f886e5b26552cce91b978420c66f1e425a17ea5f89c8a8a06c7027428",
+  "riskLevel": "high",
+  "category": "writing_final4",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "Misused causal cohesive device (tested as a cohesion blank) and tautological repetition in the closing sentence: Sentence 3 states that \"the existing track has been retained and repurposed as a passenger tramway\", and Sentence 4 immediately begins with \"Consequently\" (\"因此\") before restating \"this northern and central redevelopment retains and adapts the central rail corridor\" as though it were a causal result of itself, rather than a summative overview of the redevelopment.",
+            "Scope mismatch in the paragraph signpost: the paragraph opens with \"Turning first to the northern half of the harbour,\" yet proceeds to cover the central access corridor and closes with \"this northern and central redevelopment.\"",
+            "Minor gloss tone defect: \"moving away from\" is glossed as \"摆脱\" (which implies escaping something undesirable), slightly too evaluative for neutral IELTS Task 1 map reporting."
+          ],
+          "fix": "Adjust the opening signpost to cover both zones (e.g., \"Turning first to the northern and central sections of the harbour,\") and revise the closing sentence to use a summative linker instead of causal \"Consequently\" without redundantly repeating the rail retention—for example: \"Overall, this northern and central redevelopment transitions the waterfront away from heavy industrial operations towards cultural heritage, recreational boating, and modern public transit.\" Update the cohesion blank from \"Consequently\" (\"因此\") to \"Overall\" (\"总体而言\") and revise the \"moving away from\" gloss from the overly loaded \"摆脱\" to neutral \"逐步远离/从……转向\".",
+          "model": "inherit",
+          "tokens": 124,
+          "raw": {
+            "fix": "Adjust the opening signpost to cover both zones (e.g., \"Turning first to the northern and central sections of the harbour,\") and revise the closing sentence to use a summative linker instead of causal \"Consequently\" without redundantly repeating the rail retention—for example: \"Overall, this northern and central redevelopment transitions the waterfront away from heavy industrial operations towards cultural heritage, recreational boating, and modern public transit.\" Update the cohesion blank from \"Consequently\" (\"因此\") to \"Overall\" (\"总体而言\") and revise the \"moving away from\" gloss from the overly loaded \"摆脱\" to neutral \"逐步远离/从……转向\".",
+            "id": "starter:write:0007#p3",
+            "reasons": [
+              "Misused causal cohesive device (tested as a cohesion blank) and tautological repetition in the closing sentence: Sentence 3 states that \"the existing track has been retained and repurposed as a passenger tramway\", and Sentence 4 immediately begins with \"Consequently\" (\"因此\") before restating \"this northern and central redevelopment retains and adapts the central rail corridor\" as though it were a causal result of itself, rather than a summative overview of the redevelopment.",
+              "Scope mismatch in the paragraph signpost: the paragraph opens with \"Turning first to the northern half of the harbour,\" yet proceeds to cover the central access corridor and closes with \"this northern and central redevelopment.\"",
+              "Minor gloss tone defect: \"moving away from\" is glossed as \"摆脱\" (which implies escaping something undesirable), slightly too evaluative for neutral IELTS Task 1 map reporting."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Inaccurate cohesion device (in a tested cohesion blank) and immediate redundancy: \"Consequently\" signals cause and effect, whereas the final sentence is a summary of the preceding changes rather than a result of them. In addition, \"retains and adapts the central rail corridor\" immediately repeats \"the central access corridor ... has been retained and repurposed\" from the preceding sentence."
+          ],
+          "fix": "Replace the concluding sentence's causal linker \"Consequently\" with a summarising linker such as \"Overall\" (or \"Taken together\") and remove the immediate repetition of retaining/adapting the rail corridor—e.g., \"Overall, this northern and central redevelopment shifts the harbour away from heavy industrial operations towards cultural heritage, recreational boating, and modern public transport.\"—and update the corresponding cohesion blank (e.g., \"Overall\" / \"总体而言\") and zhSummary (\"总体而言，...\").",
+          "model": "inherit",
+          "tokens": 131,
+          "raw": {
+            "fix": "Replace the concluding sentence's causal linker \"Consequently\" with a summarising linker such as \"Overall\" (or \"Taken together\") and remove the immediate repetition of retaining/adapting the rail corridor—e.g., \"Overall, this northern and central redevelopment shifts the harbour away from heavy industrial operations towards cultural heritage, recreational boating, and modern public transport.\"—and update the corresponding cohesion blank (e.g., \"Overall\" / \"总体而言\") and zhSummary (\"总体而言，...\").",
+            "id": "starter:write:0007#p3",
+            "reasons": [
+              "Inaccurate cohesion device (in a tested cohesion blank) and immediate redundancy: \"Consequently\" signals cause and effect, whereas the final sentence is a summary of the preceding changes rather than a result of them. In addition, \"retains and adapts the central rail corridor\" immediately repeats \"the central access corridor ... has been retained and repurposed\" from the preceding sentence."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Inaccurate causal cohesion and tautology in the concluding sentence: \"Consequently\" (tested as a cohesion blank glossed \"因此\") misuses a cause-and-effect linker for a summary sentence and creates a circular claim immediately after the preceding clause (\"the existing track has been retained and repurposed as a passenger tramway. Consequently, this northern and central redevelopment retains and adapts the central rail corridor...\")."
+          ],
+          "fix": "Replace \"Consequently\" (and its cohesion blank/gloss \"因此\") with a summarizing linker such as \"Overall\" or \"Taken together\" (\"总体而言\"), remove the circular repetition of \"retains and adapts the central rail corridor\" (e.g., \"Overall, this northern and central redevelopment moves away from industrial port operations towards cultural heritage, recreational boating, and local public transport.\"), update zhSummary to replace \"因此\" with \"总体而言\", and recalculate the final blank offsets.",
+          "model": "inherit",
+          "tokens": 133,
+          "raw": {
+            "fix": "Replace \"Consequently\" (and its cohesion blank/gloss \"因此\") with a summarizing linker such as \"Overall\" or \"Taken together\" (\"总体而言\"), remove the circular repetition of \"retains and adapts the central rail corridor\" (e.g., \"Overall, this northern and central redevelopment moves away from industrial port operations towards cultural heritage, recreational boating, and local public transport.\"), update zhSummary to replace \"因此\" with \"总体而言\", and recalculate the final blank offsets.",
+            "id": "starter:write:0007#p3",
+            "reasons": [
+              "Inaccurate causal cohesion and tautology in the concluding sentence: \"Consequently\" (tested as a cohesion blank glossed \"因此\") misuses a cause-and-effect linker for a summary sentence and creates a circular claim immediately after the preceding clause (\"the existing track has been retained and repurposed as a passenger tramway. Consequently, this northern and central redevelopment retains and adapts the central rail corridor...\")."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 351,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "fish processing factory",
+            "demolished to make way",
+            "maritime museum",
+            "cargo pier",
+            "whereas",
+            "repurposed as",
+            "passenger tramway",
+            "consequently",
+            "moving away from"
+          ],
+          "id": "starter:write:0007#p3",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "fish processing factory",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "demolished to make way",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "maritime museum",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "cargo pier",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "whereas",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "repurposed as",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "passenger tramway",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "consequently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "moving away from",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 9
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

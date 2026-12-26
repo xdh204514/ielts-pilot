@@ -1,0 +1,76 @@
+{
+  "itemId": "starter:write:0007#p3",
+  "contentHash": "6632b9c6a0db94eb87913de5174567c2a59f835c068bbac8dea8059bf03e3a75",
+  "riskLevel": "high",
+  "category": "writing_final2",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 28,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0007#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0007#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Blank #9 ('from', kind: 'cohesion', zh: '从') tests a trivial bare A1 preposition inside 'shift from ... towards ...' rather than a cohesive device or meaningful IELTS lexical target, while real cohesive linkers in the paragraph ('Turning first to', 'however', 'Similarly', 'yet') are left unblanked.",
+            "Ending a body1 paragraph with 'Overall, this redevelopment...' (and drilling 'Overall' as a cohesion blank) clashes with IELTS Task 1 conventions where 'Overall' signals the essay-level overview, and over-generalizes a partial summary of only the northern and central zones as the entire redevelopment."
+          ],
+          "fix": "Remove the bare preposition blank 'from' ('从') and replace it with a genuine cohesive device in the paragraph (e.g. 'Similarly' / '同样地', 'however' / '然而', or 'yet' / '然而'). Also revise the body1 closing sentence so it does not use the Task 1 overview marker 'Overall' or over-generalize to the whole redevelopment (e.g. 'Taken together, these northern and central changes mark a clear shift from heavy industrial operations towards cultural heritage, recreational boating, and local public transport.'), replacing the 'Overall' blank with 'Taken together' ('综合来看') or another paragraph-internal linker and updating zhSummary to match.",
+          "model": "inherit",
+          "tokens": 182,
+          "raw": {
+            "fix": "Remove the bare preposition blank 'from' ('从') and replace it with a genuine cohesive device in the paragraph (e.g. 'Similarly' / '同样地', 'however' / '然而', or 'yet' / '然而'). Also revise the body1 closing sentence so it does not use the Task 1 overview marker 'Overall' or over-generalize to the whole redevelopment (e.g. 'Taken together, these northern and central changes mark a clear shift from heavy industrial operations towards cultural heritage, recreational boating, and local public transport.'), replacing the 'Overall' blank with 'Taken together' ('综合来看') or another paragraph-internal linker and updating zhSummary to match.",
+            "id": "starter:write:0007#p3",
+            "reasons": [
+              "Blank #9 ('from', kind: 'cohesion', zh: '从') tests a trivial bare A1 preposition inside 'shift from ... towards ...' rather than a cohesive device or meaningful IELTS lexical target, while real cohesive linkers in the paragraph ('Turning first to', 'however', 'Similarly', 'yet') are left unblanked.",
+              "Ending a body1 paragraph with 'Overall, this redevelopment...' (and drilling 'Overall' as a cohesion blank) clashes with IELTS Task 1 conventions where 'Overall' signals the essay-level overview, and over-generalizes a partial summary of only the northern and central zones as the entire redevelopment."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

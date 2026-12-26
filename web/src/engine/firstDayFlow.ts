@@ -1,12 +1,16 @@
 import type {
   CurriculumManifestV6,
   InteractiveLesson,
+  LessonProgressRecord,
   LessonSlide,
   PersonalizedStudyRoadmap,
   ScaffoldedDrill,
   StageId,
 } from '../types/curriculum';
 import type { OnboardingStage, UserProfileRecord } from '../types/pack';
+import { resolveEffectiveEntryStage, resolveNextMainLesson } from './localPlannerL0';
+
+export const POST_ONBOARDING_SESSION_KEY = 'ielts_v77_post_onboarding_open_counted';
 
 export type LiteDrillSlotKind = 'choice' | 'sentence_builder' | 'dictation';
 
@@ -33,11 +37,12 @@ export interface LiteFirstLessonPlan {
 }
 
 export function resolveEffectiveOnboardingStage(
-  profile?: Pick<UserProfileRecord, 'onboardingStage' | 'onboardingDone'>
+  profile?: Pick<UserProfileRecord, 'onboardingStage' | 'onboardingDone'>,
+  hasLegacyProgress = false
 ): OnboardingStage {
   if (!profile) return 'welcome';
   if (profile.onboardingStage) return profile.onboardingStage;
-  if (profile.onboardingDone) return 'done';
+  if (profile.onboardingDone || hasLegacyProgress) return 'done';
   return 'welcome';
 }
 
@@ -52,34 +57,55 @@ export interface FirstDaySuppressionState {
 /**
  * F-C Suppression Rules:
  *  - Before `onboardingStage === 'done'`: NEVER show iPad install banner or backup reminder.
- *  - After `onboardingStage === 'done'`: backup reminder may follow normal 7-day rule,
- *    and iPad install banner ONLY appears starting on the 2nd open (`postOnboardingOpens >= 2`).
+ *  - On completion (including "跳过引导"), write `postOnboardingOpens: 0` and mark current
+ *    sessionStorage as counted; only a NEW session increments it to `>= 1`, unlocking the banner.
+ *  - Legacy users (no `postOnboardingOpens` field) default to `1` so normal banner behavior holds.
  */
 export function evaluateFirstDaySuppression(
-  profile?: Pick<UserProfileRecord, 'onboardingStage' | 'onboardingDone' | 'postOnboardingOpens'>
+  profile?: Pick<UserProfileRecord, 'onboardingStage' | 'onboardingDone' | 'postOnboardingOpens'>,
+  hasLegacyProgress = false
 ): FirstDaySuppressionState {
-  const stage = resolveEffectiveOnboardingStage(profile);
+  const stage = resolveEffectiveOnboardingStage(profile, hasLegacyProgress);
   const isCompleted = stage === 'done';
-  const opensAfterDone = profile?.postOnboardingOpens ?? (profile?.onboardingDone && !profile?.onboardingStage ? 2 : 0);
+  const opensAfterDone = profile?.postOnboardingOpens ?? (isCompleted ? 1 : 0);
 
   return {
     stage,
     isCompleted,
     showFirstDayFlow: Boolean(profile && !isCompleted),
-    allowInstallBanner: isCompleted && opensAfterDone >= 2,
+    allowInstallBanner: isCompleted && opensAfterDone >= 1,
     allowBackupReminder: isCompleted,
   };
 }
 
+export function isWithinFirstDayTomorrowPreviewWindow(
+  profile?: Pick<UserProfileRecord, 'onboardingStage' | 'onboardingDone' | 'firstDayCompletedAt'>,
+  nowMs = Date.now()
+): boolean {
+  if (!profile) return false;
+  if (resolveEffectiveOnboardingStage(profile) !== 'done') return false;
+  if (!profile.firstDayCompletedAt) return false;
+  const elapsed = nowMs - profile.firstDayCompletedAt;
+  return elapsed >= 0 && elapsed <= 24 * 3600 * 1000;
+}
+
+export function getEndOfTomorrowTimestamp(nowMs = Date.now()): number {
+  const d = new Date(nowMs);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 2, 0, 0, 0, 0).getTime() - 1;
+}
+
 /**
  * F-C First Lesson Picker:
- * Picks the first NON-EXEMPT lesson in the entry stage (defaulting to L1.1 when placement is skipped).
+ * Matches `localPlannerL0`'s `effectiveEntryStage` (considering `pendingExemptStageIds`)
+ * and picks the first non-exempt lesson in that effective entry stage.
  */
 export function pickFirstDayLessonId(
   curriculum: Pick<CurriculumManifestV6, 'lessonIndex'>,
-  roadmap?: Pick<PersonalizedStudyRoadmap, 'entryStageId' | 'exemptStageIds'> | null
+  roadmap?: Partial<
+    Pick<PersonalizedStudyRoadmap, 'entryStageId' | 'exemptStageIds' | 'pendingExemptStageIds'>
+  > | null
 ): string {
-  const entryStage: StageId = roadmap?.entryStageId || 'stage_1';
+  const entryStage: StageId = resolveEffectiveEntryStage(roadmap);
   const exemptSet = new Set<StageId>(roadmap?.exemptStageIds || []);
 
   const entryMatch = curriculum.lessonIndex.find(
@@ -93,13 +119,21 @@ export function pickFirstDayLessonId(
 
 export function pickTomorrowNextLessonId(
   curriculum: Pick<CurriculumManifestV6, 'lessonIndex'>,
-  currentLessonId: string
+  currentLessonId: string,
+  lessonProgressRows?: readonly Pick<LessonProgressRecord, 'lessonId' | 'status'>[],
+  roadmap?: Partial<
+    Pick<PersonalizedStudyRoadmap, 'entryStageId' | 'exemptStageIds' | 'pendingExemptStageIds'>
+  > | null
 ): string {
-  const idx = curriculum.lessonIndex.findIndex((l) => l.lessonId === currentLessonId);
-  if (idx >= 0 && idx + 1 < curriculum.lessonIndex.length) {
-    return curriculum.lessonIndex[idx + 1].lessonId;
+  if (lessonProgressRows) {
+    const { nextMainLesson } = resolveNextMainLesson({
+      lessonIndex: curriculum.lessonIndex,
+      lessonProgressRows,
+      roadmap,
+    });
+    if (nextMainLesson) return nextMainLesson.lessonId;
   }
-  return currentLessonId;
+  return currentLessonId || curriculum.lessonIndex[0]?.lessonId || 'L1.1';
 }
 
 const CHOICE_DRILL_KINDS = new Set<ScaffoldedDrill['kind']>([

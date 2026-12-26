@@ -18,7 +18,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 90,
         "arenaJumpModule": "writing_task1",
-        "star3Homework": "在机考写作台完成 2 组 Task 1 首段四槽位改写与零碎数字 Overall 段限时实操，并收入本课 7 个图表核心词",
+        "star3Homework": "在机考写作台完成 1 篇 Task 1（≥150 词）并完成二稿改写闭环，熟练运用首段四槽位改写与 Overall 段",
         "slides": [
             {
                 "slideId": "L5.1_s1",
@@ -360,7 +360,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 95,
         "arenaJumpModule": "writing_task1",
-        "star3Homework": "在机考写作台完成 1 篇动态折线/柱状图 20 分钟整篇实操，熟练运用交叉反超分词并检查历史/预测时态零混用",
+        "star3Homework": "在机考写作台完成 1 篇动态折线/柱状图（≥150 词）并完成二稿改写闭环，熟练运用交叉反超分词且时态零混用",
         "slides": [
             {
                 "slideId": "L5.2_s1",
@@ -700,7 +700,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 95,
         "arenaJumpModule": "writing_task1",
-        "star3Homework": "在机考写作台完成 1 篇静态表格或多饼图 20 分钟整篇实操，至少写出 1 句倍数比较与 1 句 respectively 聚类句",
+        "star3Homework": "在机考写作台完成 1 篇静态表格或多饼图（≥150 词）并完成二稿改写闭环，至少写出 1 句倍数比较与 1 句 respectively 聚类句",
         "slides": [
             {
                 "slideId": "L5.3_s1",
@@ -1059,7 +1059,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 90,
         "arenaJumpModule": "writing_task1",
-        "star3Homework": "在机考写作台完成 1 篇城镇或建筑平面今昔对比地图题限时实操，熟记八大建筑改造被动词伙",
+        "star3Homework": "在机考写作台完成 1 篇城镇或建筑平面今昔对比地图题（≥150 词）并完成二稿改写闭环，熟记八大建筑改造被动词伙",
         "slides": [
             {
                 "slideId": "L5.4_s1",
@@ -1405,7 +1405,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 90,
         "arenaJumpModule": "writing_task1",
-        "star3Homework": "在机考写作台完成 1 篇工业生产或自然生命循环流程图 20 分钟实操，至少运用 2 处 Once + 过去分词跨步衔接句",
+        "star3Homework": "在机考写作台完成 1 篇工业或自然流程图（≥150 词）并完成二稿改写闭环，至少运用 2 处 Once + 过去分词跨步衔接句",
         "slides": [
             {
                 "slideId": "L5.5_s1",
@@ -1741,7 +1741,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 95,
         "arenaJumpModule": "writing_task2",
-        "star3Homework": "完成 6 道剑桥高危跑题大作文题干 3 分钟审题列提纲训练，并掌握政府与城市规划专题核心词伙",
+        "star3Homework": "在机考写作台完成 1 篇政府与城市规划 Task 2 大作文（≥250 词）并完成二稿改写闭环，紧扣审题要求零跑题",
         "slides": [
             {
                 "slideId": "L5.6_s1",
@@ -2083,7 +2083,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 95,
         "arenaJumpModule": "writing_task2",
-        "star3Homework": "针对环境能源与城市交通母题独立写出 2 个 95 词四步因果推导主体段，零假统计数据、零空洞口号",
+        "star3Homework": "在机考写作台完成 1 篇环境能源/城市交通 Task 2 大作文（≥250 词）并完成二稿改写闭环，写出严密四步因果推导主体段",
         "slides": [
             {
                 "slideId": "L5.7_s1",
@@ -2428,7 +2428,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 95,
         "arenaJumpModule": "writing_task2",
-        "star3Homework": "在机考写作台完成 1 篇教育与青年成长主题 Agree or Disagree 大作文，熟练写出段内『先让步再精准反驳』结构",
+        "star3Homework": "在机考写作台完成 1 篇教育与青年成长主题 Agree or Disagree 大作文（≥250 词）并完成二稿改写闭环",
         "slides": [
             {
                 "slideId": "L5.8_s1",
@@ -2749,7 +2749,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 95,
         "arenaJumpModule": "writing_task2",
-        "star3Homework": "在机考写作台完成 1 篇科技 AI 与远程办公主题 Discuss Both Views 大作文，确保正反双方均用第三方归因客观展开",
+        "star3Homework": "在机考写作台完成 1 篇科技 AI 与远程办公主题 Discuss Both Views 大作文（≥250 词）并完成二稿改写闭环",
         "slides": [
             {
                 "slideId": "L5.9_s1",
@@ -3072,7 +3072,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 90,
         "arenaJumpModule": "writing_task2",
-        "star3Homework": "在机考写作台完成 1 篇经济消费与全球化主题利弊权重题，在段首过渡句与结论段显式写出权重碾压逻辑",
+        "star3Homework": "在机考写作台完成 1 篇经济消费与全球化主题利弊权重题大作文（≥250 词）并完成二稿改写闭环",
         "slides": [
             {
                 "slideId": "L5.10_s1",
@@ -3419,7 +3419,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 95,
         "arenaJumpModule": "writing_task2",
-        "star3Homework": "在机考写作台完成 1 篇公共健康、青少年犯罪或生态退化类报告型大作文，实现『两成因 ⇄ 两靶向对策』严密闭环",
+        "star3Homework": "在机考写作台完成 1 篇公共健康/犯罪/生态报告型大作文（≥250 词）并完成二稿改写闭环，实现两成因与两对策闭环",
         "slides": [
             {
                 "slideId": "L5.11_s1",
@@ -3778,7 +3778,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "estimatedMinutes": 35,
         "practiceMinutes": 100,
         "arenaJumpModule": "writing_task2",
-        "star3Homework": "在机考写作台开启 40 分钟倒计时独立完成 1 篇冷门跨界新题盲打模考，并用 CC 无痕指代与 GRA 清单自检",
+        "star3Homework": "在机考写作台完成 1 篇冷门跨界新题大作文（≥250 词）并完成二稿改写闭环，落实 CC 无痕指代与 GRA 自检",
         "slides": [
             {
                 "slideId": "L5.12_s1",

@@ -1,0 +1,169 @@
+{
+  "itemId": "starter:write:0004#p3",
+  "contentHash": "58b63b0520581c3516ebb1f5af115aaae0fd169426c7a8d5d042d3948a092e30",
+  "riskLevel": "high",
+  "category": "writing_final6",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "Broken logical connector in zhSummary: '2020年取代纸质图书成为主要媒介；换言之，2024年达26万' misuses '换言之' ('in other words') to link a 2020 crossover to a separate 2024 total rather than reframing the 2024 figure as a fourfold increase.",
+            "Numerical inaccuracy in zhSummary: '十年翻了四倍' is non-standard/inaccurate in Chinese for quadrupling (×4; 65k to 260k) and conflicts with the accurate blank gloss '在十年间增至四倍'."
+          ],
+          "fix": "In zhSummary, revise '2020年取代纸质图书成为主要媒介；换言之，2024年达26万，十年翻了四倍。' to '2020年取代纸质图书成为主要媒介；2024年达26万，换言之十年间增至四倍。' (keeping '换言之' properly scoped to the 2024 figure and using the accurate '增至四倍').",
+          "model": "inherit",
+          "tokens": 142,
+          "raw": {
+            "fix": "In zhSummary, revise '2020年取代纸质图书成为主要媒介；换言之，2024年达26万，十年翻了四倍。' to '2020年取代纸质图书成为主要媒介；2024年达26万，换言之十年间增至四倍。' (keeping '换言之' properly scoped to the 2024 figure and using the accurate '增至四倍').",
+            "id": "starter:write:0004#p3",
+            "reasons": [
+              "Broken logical connector in zhSummary: '2020年取代纸质图书成为主要媒介；换言之，2024年达26万' misuses '换言之' ('in other words') to link a 2020 crossover to a separate 2024 total rather than reframing the 2024 figure as a fourfold increase.",
+              "Numerical inaccuracy in zhSummary: '十年翻了四倍' is non-standard/inaccurate in Chinese for quadrupling (×4; 65k to 260k) and conflicts with the accurate blank gloss '在十年间增至四倍'."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Cohesion misuse on a target blank: \"in other words\" introduces a restatement, yet the following clause adds brand-new comparative information (\"and ended at more than double the print figure\") not stated in the preceding clause or paragraph.",
+            "zhSummary defects: \"换言之\" illogically connects the 2020 overtake (\"2020年取代纸质图书成为主要媒介\") to the 2024 figure (\"2024年达26万\"), and \"十年翻了四倍\" mistranslates \"quadrupled\" (4× = \"增至四倍\", as correctly glossed in the blank, rather than \"翻了四倍\")."
+          ],
+          "fix": "In the English text, either replace \"in other words\" (and its blank) with a summarising/consequential connector such as \"overall\" or \"meaning that\", or confine the \"in other words\" clause to restating the 65,000-to-260,000 quadrupling and separate the new print-book comparison. In zhSummary, remove the misplaced \"换言之\" between the 2020 and 2024 facts and change \"十年翻了四倍\" to \"十年间增至四倍\".",
+          "model": "inherit",
+          "tokens": 167,
+          "raw": {
+            "fix": "In the English text, either replace \"in other words\" (and its blank) with a summarising/consequential connector such as \"overall\" or \"meaning that\", or confine the \"in other words\" clause to restating the 65,000-to-260,000 quadrupling and separate the new print-book comparison. In zhSummary, remove the misplaced \"换言之\" between the 2020 and 2024 facts and change \"十年翻了四倍\" to \"十年间增至四倍\".",
+            "id": "starter:write:0004#p3",
+            "reasons": [
+              "Cohesion misuse on a target blank: \"in other words\" introduces a restatement, yet the following clause adds brand-new comparative information (\"and ended at more than double the print figure\") not stated in the preceding clause or paragraph.",
+              "zhSummary defects: \"换言之\" illogically connects the 2020 overtake (\"2020年取代纸质图书成为主要媒介\") to the 2024 figure (\"2024年达26万\"), and \"十年翻了四倍\" mistranslates \"quadrupled\" (4× = \"增至四倍\", as correctly glossed in the blank, rather than \"翻了四倍\")."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 141,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0004#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 363,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "turning first to",
+            "stood at",
+            "picked up pace",
+            "supplanting print volumes",
+            "the primary format",
+            "in other words",
+            "quadrupled over the decade",
+            "similarly",
+            "a much lower base",
+            "the fastest relative growth"
+          ],
+          "id": "starter:write:0004#p3",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "turning first to",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "stood at",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "picked up pace",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "supplanting print volumes",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "the primary format",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "in other words",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "quadrupled over the decade",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "similarly",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "a much lower base",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "the fastest relative growth",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

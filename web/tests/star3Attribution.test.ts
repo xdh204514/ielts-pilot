@@ -7,15 +7,16 @@ import {
   selfReportCambridgeStar3,
 } from '../src/db/db';
 import { gradeFsrsCard } from '../src/engine/fsrsScheduler';
-import type { ArenaJumpModule, InteractiveLesson } from '../src/types/curriculum';
+import type { ArenaJumpModule, InteractiveLesson, StageId } from '../src/types/curriculum';
 
 function makeFixtureLesson(
   lessonId: string,
-  arenaJumpModule: ArenaJumpModule
+  arenaJumpModule: ArenaJumpModule,
+  stageId: StageId = 'stage_2'
 ): InteractiveLesson {
   return {
     lessonId,
-    stageId: 'stage_2',
+    stageId,
     order: 1,
     skillTag: 'listening',
     title: `测试课程 ${lessonId}`,
@@ -82,8 +83,12 @@ function makeFixtureLesson(
   };
 }
 
-async function seedTwoStarLesson(lessonId: string, mod: ArenaJumpModule) {
-  const lesson = makeFixtureLesson(lessonId, mod);
+async function seedTwoStarLesson(
+  lessonId: string,
+  mod: ArenaJumpModule,
+  stageId: StageId = 'stage_2'
+) {
+  const lesson = makeFixtureLesson(lessonId, mod, stageId);
   return await completeInteractiveLesson(lesson, {
     attemptId: `att_${lessonId}`,
     startedAt: Date.now() - 60_000,
@@ -207,8 +212,8 @@ describe('B5 & D7 Honest Lesson Settlement and Per-Lesson 3-Star Attribution', (
     await recordItemOutcome({ itemId: 's5', module: 'sentences100', chapterId: 'c1', isCorrect: true, lessonId: 'LS100' });
     expect((await db.lessonProgress.get('LS100'))?.stars).toBe(3);
 
-    // Writing Task 1 (min 150 words + selfCheckPassed + revision === 2) & Task 2 (min 250 words + selfCheckPassed + revision === 2)
-    await seedTwoStarLesson('LW1', 'writing_task1');
+    // Stage 5 Writing Task 1 (min 150 words + selfCheckPassed + revision === 2) & Task 2 (min 250 words + selfCheckPassed + revision === 2)
+    await seedTwoStarLesson('LW1', 'writing_task1', 'stage_5');
     await db.writingDrafts.put({
       draftId: 'd_short',
       taskType: 'task1',
@@ -247,7 +252,7 @@ describe('B5 & D7 Honest Lesson Settlement and Per-Lesson 3-Star Attribution', (
     });
     expect(await evaluateStar3('LW1')).toBe(true);
 
-    await seedTwoStarLesson('LW2', 'writing_task2');
+    await seedTwoStarLesson('LW2', 'writing_task2', 'stage_5');
     await db.writingDrafts.put({
       draftId: 'd_w2_short',
       taskType: 'task2',

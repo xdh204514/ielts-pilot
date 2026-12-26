@@ -1,0 +1,103 @@
+{
+  "batch_name": "v77_writing_dictogloss_patch_v2",
+  "budget": {
+    "total_items": 31,
+    "cache_hits": 0,
+    "uncached_items": 31,
+    "by_risk": {
+      "high:long": {
+        "count": 31,
+        "batchSize": 5,
+        "batches": 7,
+        "perspectives": [
+          "examiner",
+          "native_editor",
+          "learner"
+        ],
+        "model": "inherit",
+        "reviewCalls": 21,
+        "simulationCalls": 7,
+        "rewriteCalls": 0,
+        "auditCalls": 3
+      }
+    },
+    "estimated_review_calls": 21,
+    "estimated_simulation_calls": 7,
+    "estimated_rewrite_calls": 0,
+    "estimated_audit_calls": 3,
+    "total_estimated_calls": 31
+  },
+  "total_items": 31,
+  "passed_count": 25,
+  "rejected_count": 6,
+  "error_count": 0,
+  "cache_hits": 0,
+  "objective_rejected_first_round": 4,
+  "actual_calls": {
+    "review": 18,
+    "simulation": 9,
+    "rewrite_author": 26,
+    "rewrite_review": 9,
+    "audit": 3
+  },
+  "calls_by_model": {
+    "inherit": 56,
+    "flash": 9
+  },
+  "estimated_tokens": 24945,
+  "first_pass_rate_by_risk": {
+    "low": null,
+    "medium": null,
+    "high": 0.4516
+  },
+  "overall_first_pass_rate": 0.4516,
+  "spec_card_update_required": true,
+  "error_rate": 0.0,
+  "error_reasons": [],
+  "halted_high_error_rate": false,
+  "sampling_stats": {
+    "writing_dictogloss_patch:high:long": {
+      "warmupEvaluated": 27,
+      "warmupPassRate": 0.5185,
+      "switchedToSampling": false,
+      "fallbackTriggered": false,
+      "sampledReviewedCount": 0,
+      "unsampledCount": 0
+    }
+  },
+  "audit_verdict": {
+    "sampled_count": 5,
+    "non_error_count": 5,
+    "veto_count": 1,
+    "error_count": 0,
+    "veto_rate": 0.2,
+    "is_systemic": false,
+    "passed": true,
+    "action": "rewrite_single_item",
+    "reasons": [
+      "small_sample_single_isolated_veto (1/5) -> rewrite_single_item"
+    ]
+  },
+  "top_rejection_reasons": [
+    {
+      "reason": "objective: blank count 7 outside [8, 12]",
+      "count": 2
+    },
+    {
+      "reason": "objective: blank count 6 outside [8, 12]",
+      "count": 2
+    },
+    {
+      "reason": "objective: blank: answer length outside 1..5 words",
+      "count": 2
+    },
+    {
+      "reason": "tense error: the table reports data from a completed past year (2023), so the em",
+      "count": 1
+    },
+    {
+      "reason": "objective: harper error in : 'vietnam' -> an oxford comma is necessary here. (suggestions: ",
+      "count": 1
+    }
+  ]
+}

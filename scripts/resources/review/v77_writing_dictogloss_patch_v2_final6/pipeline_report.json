@@ -1,0 +1,88 @@
+{
+  "batch_name": "v77_writing_dictogloss_patch_v2_final6",
+  "budget": {
+    "total_items": 6,
+    "cache_hits": 0,
+    "uncached_items": 6,
+    "by_risk": {
+      "high:long": {
+        "count": 6,
+        "batchSize": 5,
+        "batches": 2,
+        "perspectives": [
+          "examiner",
+          "native_editor",
+          "learner"
+        ],
+        "model": "inherit",
+        "reviewCalls": 6,
+        "simulationCalls": 2,
+        "rewriteCalls": 0,
+        "auditCalls": 0
+      }
+    },
+    "estimated_review_calls": 6,
+    "estimated_simulation_calls": 2,
+    "estimated_rewrite_calls": 0,
+    "estimated_audit_calls": 0,
+    "total_estimated_calls": 8
+  },
+  "total_items": 6,
+  "passed_count": 2,
+  "rejected_count": 4,
+  "error_count": 0,
+  "cache_hits": 0,
+  "objective_rejected_first_round": 0,
+  "actual_calls": {
+    "simulation": 2,
+    "review": 6
+  },
+  "calls_by_model": {
+    "flash": 2,
+    "inherit": 6
+  },
+  "estimated_tokens": 5321,
+  "first_pass_rate_by_risk": {
+    "low": null,
+    "medium": null,
+    "high": 0.3333
+  },
+  "overall_first_pass_rate": 0.3333,
+  "spec_card_update_required": true,
+  "error_rate": 0.0,
+  "error_reasons": [],
+  "halted_high_error_rate": false,
+  "sampling_stats": {
+    "writing_final6:high:long": {
+      "warmupEvaluated": 6,
+      "warmupPassRate": 0.3333,
+      "switchedToSampling": false,
+      "fallbackTriggered": false,
+      "sampledReviewedCount": 0,
+      "unsampledCount": 0
+    }
+  },
+  "audit_verdict": null,
+  "top_rejection_reasons": [
+    {
+      "reason": "examiner: grammatical/pleonasm error in 'highlighting how far poland still lagged consider",
+      "count": 1
+    },
+    {
+      "reason": "examiner: immediate lexical repetition of 'considerably' across adjacent sentences ('lagge",
+      "count": 1
+    },
+    {
+      "reason": "native_editor: ungrammatical degree-adverb clash in \"highlighting how far poland still lagged c",
+      "count": 1
+    },
+    {
+      "reason": "native_editor: immediate repetition of \"considerably\" across adjacent sentences (\"lagged consid",
+      "count": 1
+    },
+    {
+      "reason": "learner: ungrammatical/pleonastic double-degree construction: \"highlighting how far polan",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "itemId": "starter:write:0005#p4",
+  "contentHash": "7636620401daae2d274f31d41d0fa9bd5e88d6030688103c11370d6749f7ac30",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All figures, rankings, percentage increase (36 vs 24 = +50%), and six-minute margins at both age extremes (24 vs 18; 28 vs 22) accurately match the table with no cause speculation and Band 8+ coherence and lexical precision."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 78,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0005#p4",
+            "reasons": [
+              "All figures, rankings, percentage increase (36 vs 24 = +50%), and six-minute margins at both age extremes (24 vs 18; 28 vs 22) accurately match the table with no cause speculation and Band 8+ coherence and lexical precision."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0005#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "zhSummary contradicts/misrepresents the final key idea: writing \"它在中间两组排名最低，在首尾两组均以完全相同的6分钟领先\" omits the object (\"the least-used format\": TV in 16–24 and mobile video in 65+) and reads as if digital reading ranked first/led all media by 6 minutes in the youngest and oldest cohorts, whereas it only surpassed the bottom-ranked format by 6 minutes."
+          ],
+          "fix": "Revise the last sentence of zhSummary to state that digital reading only surpassed the least-used medium (not led overall), e.g.: \"尽管平稳，它在中间两组排名最低；不过在首尾两组均以完全相同的6分钟领先使用最少的媒介（最年轻组领先电视，最年长组领先短视频）。\"",
+          "model": "inherit",
+          "tokens": 76,
+          "raw": {
+            "fix": "Revise the last sentence of zhSummary to state that digital reading only surpassed the least-used medium (not led overall), e.g.: \"尽管平稳，它在中间两组排名最低；不过在首尾两组均以完全相同的6分钟领先使用最少的媒介（最年轻组领先电视，最年长组领先短视频）。\"",
+            "id": "starter:write:0005#p4",
+            "reasons": [
+              "zhSummary contradicts/misrepresents the final key idea: writing \"它在中间两组排名最低，在首尾两组均以完全相同的6分钟领先\" omits the object (\"the least-used format\": TV in 16–24 and mobile video in 65+) and reads as if digital reading ranked first/led all media by 6 minutes in the youngest and oldest cohorts, whereas it only surpassed the bottom-ranked format by 6 minutes."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 332,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "In contrast",
+            "increased progressively with age",
+            "remained relatively uniform",
+            "half an hour",
+            "peaking at",
+            "however",
+            "dipped gently",
+            "Despite",
+            "ranked lowest",
+            "an identical"
+          ],
+          "id": "starter:write:0005#p4",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "In contrast",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "increased progressively with age",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "remained relatively uniform",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "half an hour",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "peaking at",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "however",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "dipped gently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "Despite",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "ranked lowest",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "an identical",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    },
+    {
+      "round_index": 1,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0005#p4 (body): word count 144 outside [50, 90]"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 28,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0005#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

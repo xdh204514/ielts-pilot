@@ -485,6 +485,7 @@ export interface UserProfileRecord {
   reminderTime?: string; // HH:MM
   firstDayLessonId?: string;
   firstDayTrialDone?: boolean;
+  firstDayCompletedAt?: number;
   postOnboardingOpens?: number;
   showAllArenaEntrances?: boolean;
   ttsSourceMode?: 'auto' | 'system_only';

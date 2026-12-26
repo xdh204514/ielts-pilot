@@ -1,0 +1,185 @@
+{
+  "itemId": "starter:write:0003#p3",
+  "contentHash": "61e1e7843e0ea9c014181ce9c363ed4fdaf6b920e795b243631ce842bb93dff5",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": false,
+  "objectiveErrors": [
+    "Harper error in starter:write:0003#p3: 'Vietnam' -> An Oxford comma is necessary here. (suggestions: ,)"
+  ],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Every reported figure, ranking, percentage-point gap (3pp spread; 16pp gap between UK 37% and Vietnam 21%), and proportional comparison (roughly a third, close to a fifth, approximately half) is factually verified against the table, with cohesive grouping and Band 8+ writing quality."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 87,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0003#p3",
+            "reasons": [
+              "Every reported figure, ranking, percentage-point gap (3pp spread; 16pp gap between UK 37% and Vietnam 21%), and proportional comparison (roughly a third, close to a fifth, approximately half) is factually verified against the table, with cohesive grouping and Band 8+ writing quality."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Collocation and comparison error: 'the British peak' misapplies dynamic time-series vocabulary ('peak') to a static single-year (2023) figure, collocates unnaturally with the nationality adjective 'British', and creates a faulty comparison between a country ('Vietnam') and a figure ('peak')."
+          ],
+          "fix": "Replace 'behind the British peak' with 'behind the UK' (or 'below the UK's leading figure').",
+          "model": "inherit",
+          "tokens": 88,
+          "raw": {
+            "fix": "Replace 'behind the British peak' with 'behind the UK' (or 'below the UK's leading figure').",
+            "id": "starter:write:0003#p3",
+            "reasons": [
+              "Collocation and comparison error: 'the British peak' misapplies dynamic time-series vocabulary ('peak') to a static single-year (2023) figure, collocates unnaturally with the nationality adjective 'British', and creates a faulty comparison between a country ('Vietnam') and a figure ('peak')."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0003#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 346,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "Turning first to",
+            "allocated roughly a third",
+            "the lion's share",
+            "closely followed by",
+            "By comparison",
+            "respectively",
+            "Similarly",
+            "household budgets",
+            "topped the table",
+            "approximately half as much"
+          ],
+          "id": "starter:write:0003#p3",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "Turning first to",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "allocated roughly a third",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "the lion's share",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "closely followed by",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "By comparison",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "respectively",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "Similarly",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "household budgets",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "topped the table",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "approximately half as much",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    },
+    {
+      "round_index": 1,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0003#p3 (body): word count 143 outside [50, 90]"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": false,
+      "objective_errors": [
+        "Harper error in starter:write:0003#p3: 'Vietnam' -> An Oxford comma is necessary here. (suggestions: ,)"
+      ],
+      "perspectives": {},
+      "simulation": null
+    }
+  ]
+}

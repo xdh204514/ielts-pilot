@@ -1,0 +1,154 @@
+{
+  "itemId": "starter:write:0014#p1",
+  "contentHash": "bc8db4e539441e482bc31d679984c9a3571f8447b976635c616495a23adce73a",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Clearly paraphrases the Task 2 prompt, balances a brief concession on breaking-news access with a clear overall negative thesis, and demonstrates Band 7.5–8.0 lexical resource and grammatical accuracy with precise academic collocations."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 92,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0014#p1",
+            "reasons": [
+              "Clearly paraphrases the Task 2 prompt, balances a brief concession on breaking-news access with a clear overall negative thesis, and demonstrates Band 7.5–8.0 lexical resource and grammatical accuracy with precise academic collocations."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 65,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0014#p1",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0014#p1",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 313,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "Nowadays",
+            "rather than",
+            "Although",
+            "editorial verification",
+            "societal polarisation",
+            "Consequently",
+            "despite",
+            "because",
+            "ideological echo chambers"
+          ],
+          "id": "starter:write:0014#p1",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "Nowadays",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "rather than",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "Although",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "editorial verification",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "societal polarisation",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "Consequently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "despite",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "because",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "ideological echo chambers",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 9
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

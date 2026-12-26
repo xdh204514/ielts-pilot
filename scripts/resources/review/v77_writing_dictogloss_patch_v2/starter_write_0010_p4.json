@@ -1,0 +1,190 @@
+{
+  "itemId": "starter:write:0010#p4",
+  "contentHash": "a39cb34a7f80d5739e922e40b54e100e383eb1aa48777457b3fa5680dcd5d2ed",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Strong Band 8 Task 2 conclusion that clearly synthesises both views and states a balanced, unambiguous opinion directly answering the prompt.",
+            "Precise academic collocations ('transferable analytical rigour', 'durable career advantage', 'foundational inquiry') and error-free complex syntax."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 113,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0010#p4",
+            "reasons": [
+              "Strong Band 8 Task 2 conclusion that clearly synthesises both views and states a balanced, unambiguous opinion directly answering the prompt.",
+              "Precise academic collocations ('transferable analytical rigour', 'durable career advantage', 'foundational inquiry') and error-free complex syntax."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Collocation mismatch: \"pursue foundational inquiry at the heart of every degree\" blends \"pursue foundational inquiry\" with the placement frame \"place/keep X at the heart of Y\". The phrase \"at the heart of every degree\" requires a placement or stative verb (e.g., \"place\", \"keep\", or \"embed\") rather than \"pursue\"."
+          ],
+          "fix": "Replace \"pursue foundational inquiry at the heart of every degree\" with \"place foundational inquiry at the heart of every degree\" (or \"keep foundational inquiry at the heart of every degree\").",
+          "model": "inherit",
+          "tokens": 52,
+          "raw": {
+            "fix": "Replace \"pursue foundational inquiry at the heart of every degree\" with \"place foundational inquiry at the heart of every degree\" (or \"keep foundational inquiry at the heart of every degree\").",
+            "id": "starter:write:0010#p4",
+            "reasons": [
+              "Collocation mismatch: \"pursue foundational inquiry at the heart of every degree\" blends \"pursue foundational inquiry\" with the placement frame \"place/keep X at the heart of Y\". The phrase \"at the heart of every degree\" requires a placement or stative verb (e.g., \"place\", \"keep\", or \"embed\") rather than \"pursue\"."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0010#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 329,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "In conclusion",
+            "industry demands",
+            "technical colleges",
+            "Instead",
+            "transferable analytical rigour",
+            "durable career advantage",
+            "rapid automation",
+            "Ultimately",
+            "foundational inquiry",
+            "practical work experience"
+          ],
+          "id": "starter:write:0010#p4",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "In conclusion",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "industry demands",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "technical colleges",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "Instead",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "transferable analytical rigour",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "durable career advantage",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "rapid automation",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "Ultimately",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "foundational inquiry",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "practical work experience",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0010#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

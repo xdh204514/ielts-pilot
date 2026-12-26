@@ -11,7 +11,7 @@
       "subtitle": "拒绝一上来抄碎数字！掌握「1 句四槽位 30 秒改写题干 + 2 句零碎数字宏观极值 Overall」考官标准开局",
       "estimatedMinutes": 35,
       "practiceMinutes": 90,
-      "star3Homework": "在机考写作台完成 2 组 Task 1 首段四槽位改写与零碎数字 Overall 段限时实操，并收入本课 7 个图表核心词",
+      "star3Homework": "在机考写作台完成 1 篇 Task 1（≥150 词）并完成二稿改写闭环，熟练运用首段四槽位改写与 Overall 段",
       "arenaJumpModule": "writing_task1",
       "slides": [
         {
@@ -687,8 +687,8 @@
           "paragraph": {
             "paraId": "starter:write:0002#p3",
             "role": "body1",
-            "zhSummary": "首先来看领先者挪威，其占比从2010年遥遥领先的72%稳步攀升至91%，尽管基数已高。相比之下，德国由24%跃升至58%，西班牙由19%升至51%，翻倍有余并突破50%大关。因此挪威领先优势明显缩小，而德西差距微增。",
-            "text": "Starting with the clear leader, Norway generated 72% of its total electricity from renewable sources in 2010, by far the highest proportion recorded among the four European countries. Despite this already elevated base, Norway's share climbed steadily by 19 percentage points to reach 91% in 2024, accounting for over nine-tenths of national electricity generation. By contrast, Germany began from a much lower level of 24% in 2010 before jumping by 34 percentage points to 58% in 2024, comfortably exceeding half of total output. Similarly, Spain's renewable share rose by 32 percentage points from 19% to 51% over the fourteen years, more than doubling its 2010 figure to surpass the 50% threshold. Consequently, Norway's lead over Germany, its closest rival, narrowed noticeably from 48 to 33 percentage points, whereas Germany extended its slight margin over Spain from 5 to 7 points.",
+            "zhSummary": "首先来看领先者挪威，其占比从2010年遥遥领先的72%上升至91%，尽管基数已高。相比之下，德国由24%跃升至58%，西班牙在十四年跨度内由19%升至51%，翻倍有余并突破50%大关。因此挪威领先优势明显缩小，而德西差距微增。",
+            "text": "Starting with the clear leader, Norway generated 72% of its total electricity from renewable sources in 2010, by far the highest proportion recorded among the four European countries. Despite this already elevated base, Norway's share rose by 19 percentage points to reach 91% in 2024, accounting for over nine-tenths of national electricity generation. By contrast, Germany began from a much lower level of 24% in 2010 before jumping by 34 percentage points to 58% in 2024, comfortably exceeding half of total output. Similarly, Spain's renewable share rose by 32 percentage points from 19% to 51% over this fourteen-year span, more than doubling its 2010 figure to surpass the 50% threshold. Consequently, Norway's lead over Germany, its closest rival, narrowed noticeably from 48 to 33 percentage points, whereas Germany extended its slight margin over Spain from 5 to 7 points.",
             "blanks": [
               {
                 "start": 0,
@@ -712,50 +712,64 @@
                 "zh": "尽管"
               },
               {
-                "start": 235,
-                "end": 251,
-                "answer": "climbed steadily",
-                "kind": "collocation",
-                "zh": "稳步攀升"
-              },
-              {
-                "start": 366,
-                "end": 377,
+                "start": 354,
+                "end": 365,
                 "answer": "By contrast",
                 "kind": "cohesion",
                 "zh": "相比之下"
               },
               {
-                "start": 439,
-                "end": 449,
+                "start": 427,
+                "end": 437,
                 "answer": "jumping by",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "跃升了"
               },
               {
-                "start": 636,
-                "end": 654,
+                "start": 519,
+                "end": 528,
+                "answer": "Similarly",
+                "kind": "cohesion",
+                "zh": "同样地"
+              },
+              {
+                "start": 609,
+                "end": 627,
+                "answer": "fourteen-year span",
+                "kind": "collocation",
+                "zh": "十四年跨度"
+              },
+              {
+                "start": 629,
+                "end": 647,
                 "answer": "more than doubling",
                 "kind": "data",
                 "zh": "翻倍有余"
               },
               {
-                "start": 674,
-                "end": 681,
-                "answer": "surpass",
+                "start": 667,
+                "end": 692,
+                "answer": "surpass the 50% threshold",
                 "kind": "collocation",
-                "zh": "突破"
+                "zh": "突破50%大关"
               },
               {
-                "start": 762,
-                "end": 781,
+                "start": 694,
+                "end": 706,
+                "answer": "Consequently",
+                "kind": "cohesion",
+                "zh": "因此"
+              },
+              {
+                "start": 755,
+                "end": 774,
                 "answer": "narrowed noticeably",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "明显缩小"
               },
               {
-                "start": 815,
-                "end": 822,
+                "start": 808,
+                "end": 815,
                 "answer": "whereas",
                 "kind": "cohesion",
                 "zh": "而"
@@ -789,7 +803,7 @@
       "subtitle": "告别通篇 increase 和 decrease！用「动副 ⇄ 形名互搏 + overtaking 反超分词 + is projected to 预测时态」拿稳 7.0+",
       "estimatedMinutes": 35,
       "practiceMinutes": 95,
-      "star3Homework": "在机考写作台完成 1 篇动态折线/柱状图 20 分钟整篇实操，熟练运用交叉反超分词并检查历史/预测时态零混用",
+      "star3Homework": "在机考写作台完成 1 篇动态折线/柱状图（≥150 词）并完成二稿改写闭环，熟练运用交叉反超分词且时态零混用",
       "arenaJumpModule": "writing_task1",
       "slides": [
         {
@@ -1483,7 +1497,7 @@
                 "start": 57,
                 "end": 76,
                 "answer": "dominated commuting",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "主导了通勤"
               },
               {
@@ -1504,7 +1518,7 @@
                 "start": 254,
                 "end": 273,
                 "answer": "more than threefold",
-                "kind": "data",
+                "kind": "collocation",
                 "zh": "逾三倍"
               },
               {
@@ -1532,7 +1546,7 @@
                 "start": 624,
                 "end": 633,
                 "answer": "surpassed",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "超过"
               },
               {
@@ -1546,7 +1560,7 @@
                 "start": 756,
                 "end": 767,
                 "answer": "gave way to",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "让位于"
               }
             ]
@@ -1578,7 +1592,7 @@
       "subtitle": "没有时间跨度严禁写涨跌！吃透「榜首主导 + 倍数差距 twice as... as + respectively 双项打包」静态满分三板斧",
       "estimatedMinutes": 35,
       "practiceMinutes": 95,
-      "star3Homework": "在机考写作台完成 1 篇静态表格或多饼图 20 分钟整篇实操，至少写出 1 句倍数比较与 1 句 respectively 聚类句",
+      "star3Homework": "在机考写作台完成 1 篇静态表格或多饼图（≥150 词）并完成二稿改写闭环，至少写出 1 句倍数比较与 1 句 respectively 聚类句",
       "arenaJumpModule": "writing_task1",
       "slides": [
         {
@@ -2269,8 +2283,8 @@
           "paragraph": {
             "paraId": "starter:write:0003#p3",
             "role": "body1",
-            "zhSummary": "首先看住房与水电，英、加、日三国均分配约三分之一月收入，英国以37%居首，加日紧随；相比之下，土耳其和越南分别仅占24%和21%。同样地，前三者在休闲教育上投入近五分之一，英国以21%领跑，而越土仅占约一半。",
-            "text": "Turning first to housing and utilities, households in the UK, Canada, and Japan each allocated roughly a third of their monthly income to this single spending category. Within this group, the UK led the way at 37%, closely followed by Canada at 35% and Japan at 34%, leaving a spread of only three percentage points. By comparison, housing expenditure in Türkiye and Vietnam was substantially lower, at 24% and 21% respectively, which placed Vietnam 16 percentage points behind the British peak. Similarly, British, Japanese, and Canadian households prioritised leisure and education, consistently devoting close to a fifth of their monthly budgets to this combined category. The UK once again topped the table at 21%, ahead of Japan at 19% and Canada at 18%, whereas Vietnam and Türkiye spent approximately half as much, at just 11% and 9%.",
+            "zhSummary": "首先看住房与水电，英、加、日三国均分配约三分之一月收入，英国以37%居首，加日紧随；相比之下，土耳其和越南分别仅占24%和21%。同样地，前三者在休闲教育上投入近五分之一家庭预算，英国以21%领跑，而越土仅占约一半。",
+            "text": "Turning first to housing and utilities, households in the UK, Canada, and Japan each allocated roughly a third of their monthly income to this single spending category. Within this group, the UK led the way at 37%, closely followed by Canada at 35% and Japan at 34%, leaving a spread of only three percentage points. By comparison, housing expenditure in Türkiye and Vietnam was substantially lower, at 24% and 21% respectively, which placed Vietnam 16 percentage points behind the British peak. Similarly, British, Japanese, and Canadian households prioritised leisure and education, consistently devoting close to a fifth of their household budgets to this combined category. The UK once again topped the table at 21%, ahead of Japan at 19% and Canada at 18%, whereas Vietnam and Türkiye spent approximately half as much, at just 11% and 9%.",
             "blanks": [
               {
                 "start": 0,
@@ -2280,24 +2294,24 @@
                 "zh": "首先看"
               },
               {
-                "start": 95,
+                "start": 85,
                 "end": 110,
-                "answer": "roughly a third",
-                "kind": "data",
-                "zh": "大约三分之一"
+                "answer": "allocated roughly a third",
+                "kind": "collocation",
+                "zh": "分配约三分之一"
               },
               {
                 "start": 195,
                 "end": 206,
                 "answer": "led the way",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "位居首位"
               },
               {
                 "start": 215,
                 "end": 234,
                 "answer": "closely followed by",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "紧随其后的是"
               },
               {
@@ -2325,19 +2339,26 @@
                 "start": 598,
                 "end": 606,
                 "answer": "devoting",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "投入"
               },
               {
-                "start": 694,
-                "end": 710,
-                "answer": "topped the table",
+                "start": 633,
+                "end": 650,
+                "answer": "household budgets",
                 "kind": "collocation",
+                "zh": "家庭预算"
+              },
+              {
+                "start": 696,
+                "end": 712,
+                "answer": "topped the table",
+                "kind": "cohesion",
                 "zh": "高居榜首"
               },
               {
-                "start": 794,
-                "end": 820,
+                "start": 796,
+                "end": 822,
                 "answer": "approximately half as much",
                 "kind": "data",
                 "zh": "大约一半"
@@ -2371,7 +2392,7 @@
       "subtitle": "不管是「1995 vs Today」还是「当前 vs 未来改造规划」，用方位坐标 + 八大建筑被动词按区扫图稳拿 7.0+",
       "estimatedMinutes": 35,
       "practiceMinutes": 90,
-      "star3Homework": "在机考写作台完成 1 篇城镇或建筑平面今昔对比地图题限时实操，熟记八大建筑改造被动词伙",
+      "star3Homework": "在机考写作台完成 1 篇城镇或建筑平面今昔对比地图题（≥150 词）并完成二稿改写闭环，熟记八大建筑改造被动词伙",
       "arenaJumpModule": "writing_task1",
       "slides": [
         {
@@ -3034,64 +3055,78 @@
           "paragraph": {
             "paraId": "starter:write:0007#p3",
             "role": "body1",
-            "zhSummary": "首先看北区：1995年西北角为鱼类加工厂与起重机，现已清除并改建为海事博物馆和广场；东北货运码头曾泊货轮，而今建成游艇港与渡轮码头。中轴货运铁路被改造复用为客运有轨电车线。因此，该片区摆脱重工业，转向文化与休闲。",
-            "text": "Turning first to the northern half of the harbour, the north-west corner was occupied in 1995 by a fish processing factory alongside associated cranes. Today, however, those cranes have been entirely cleared from the quayside, and the site has been converted into a maritime museum paired with an open public plaza. Similarly, the north-east quadrant previously featured a cargo pier serving freight ships, whereas this stretch of shoreline now accommodates a newly constructed yacht marina and a ferry terminal. Running through the middle of the harbour, the central access corridor originally carried a freight railway line, yet the existing track has been retained and repurposed as a passenger tramway. Consequently, this northern and central redevelopment preserves and adapts key coastal and rail infrastructure while moving away from heavy industrial operations towards cultural heritage, recreational boating, and local public transport.",
+            "zhSummary": "首先看北部港区与中轴通道：1995年西北角为鱼类加工厂与起重机，现已将工厂拆除并撤走起重机以腾出空间建造海事博物馆和广场；同样，东北货运码头曾泊货轮，而今建成游艇港与渡轮码头。中轴货运铁路被保留并改作客运有轨电车线。综上，北区与中轴的这些升级标志着从重工业转向文化、休闲与本地公共交通。",
+            "text": "Turning first to the upper harbour and its central corridor, the north-west corner was occupied in 1995 by a fish processing factory alongside associated cranes. Today, however, the factory has been demolished to make way for a maritime museum and an open public plaza, with the cranes removed. Similarly, the north-east quadrant previously featured a cargo pier serving freight ships, whereas this stretch of shoreline now accommodates a newly constructed yacht marina and a ferry terminal. Running through the middle of the harbour, the central access corridor originally carried a freight railway line, yet the existing track has been retained and repurposed as a passenger tramway. Taken together, these upper-harbour and corridor upgrades mark a clear shift from heavy industrial operations towards cultural heritage, recreational boating, and local public transport.",
             "blanks": [
               {
-                "start": 99,
-                "end": 122,
+                "start": 0,
+                "end": 16,
+                "answer": "Turning first to",
+                "kind": "cohesion",
+                "zh": "首先看"
+              },
+              {
+                "start": 109,
+                "end": 132,
                 "answer": "fish processing factory",
-                "kind": "data",
+                "kind": "collocation",
                 "zh": "鱼类加工厂"
               },
               {
-                "start": 249,
-                "end": 263,
-                "answer": "converted into",
+                "start": 199,
+                "end": 225,
+                "answer": "demolished to make way for",
                 "kind": "collocation",
-                "zh": "改建为"
+                "zh": "拆除以腾出空间建造"
               },
               {
-                "start": 266,
-                "end": 281,
+                "start": 228,
+                "end": 243,
                 "answer": "maritime museum",
-                "kind": "data",
+                "kind": "collocation",
                 "zh": "海事博物馆"
               },
               {
-                "start": 373,
-                "end": 383,
+                "start": 295,
+                "end": 304,
+                "answer": "Similarly",
+                "kind": "cohesion",
+                "zh": "同样"
+              },
+              {
+                "start": 352,
+                "end": 362,
                 "answer": "cargo pier",
-                "kind": "data",
+                "kind": "collocation",
                 "zh": "货运码头"
               },
               {
-                "start": 407,
-                "end": 414,
+                "start": 386,
+                "end": 393,
                 "answer": "whereas",
                 "kind": "cohesion",
                 "zh": "而"
               },
               {
-                "start": 672,
-                "end": 685,
+                "start": 651,
+                "end": 664,
                 "answer": "repurposed as",
                 "kind": "collocation",
-                "zh": "改造复用为"
+                "zh": "改作"
               },
               {
-                "start": 707,
-                "end": 719,
-                "answer": "Consequently",
-                "kind": "cohesion",
-                "zh": "因此"
-              },
-              {
-                "start": 824,
-                "end": 840,
-                "answer": "moving away from",
+                "start": 667,
+                "end": 684,
+                "answer": "passenger tramway",
                 "kind": "collocation",
-                "zh": "摆脱转向"
+                "zh": "客运有轨电车线"
+              },
+              {
+                "start": 686,
+                "end": 700,
+                "answer": "Taken together",
+                "kind": "cohesion",
+                "zh": "综上"
               }
             ]
           },
@@ -3122,7 +3157,7 @@
       "subtitle": "连数字都不用算的最甜题型！Overall 交代「线性/闭环+总步数+起止点」，主体段靠「Once + 过去分词」稳冲 7.0+",
       "estimatedMinutes": 35,
       "practiceMinutes": 90,
-      "star3Homework": "在机考写作台完成 1 篇工业生产或自然生命循环流程图 20 分钟实操，至少运用 2 处 Once + 过去分词跨步衔接句",
+      "star3Homework": "在机考写作台完成 1 篇工业或自然流程图（≥150 词）并完成二稿改写闭环，至少运用 2 处 Once + 过去分词跨步衔接句",
       "arenaJumpModule": "writing_task1",
       "slides": [
         {
@@ -3771,8 +3806,8 @@
           "paragraph": {
             "paraId": "starter:write:0006#p3",
             "role": "body1",
-            "zhSummary": "起初，屋顶雨水经排水沟被引导汇集进入收集系统。接下来，径流穿过落叶滤网拦截粗大杂物与落叶。待杂质被过滤清除后，水流直接进入沉淀池；水体静置以便泥沙与沉淀物在重力下逐渐沉降。因此，悬浮颗粒得以去除，上层清水进入下一阶段。",
-            "text": "At the outset, rainwater falling onto building roofs is channelled downwards along roof gutters and directed into the first section of the municipal harvesting system. Next, the untreated runoff is guided through a fine leaf mesh, which is installed to trap coarse debris and fallen leaves carried down from the roof surface. Once these larger surface impurities are filtered out at this early stage, the screened water flows directly into a dedicated settling tank for further physical separation. Inside this chamber, the water is left undisturbed so that heavier silt, dirt, and sediment gradually sink to the base under gravity. Consequently, most of the dense suspended particles are removed from the liquid, leaving noticeably clearer water in the upper layer ready to be transferred to the fourth stage.",
+            "zhSummary": "起初，屋顶雨水经排水沟被引导汇集进入收集系统。接下来，径流穿过落叶滤网拦截粗大杂物与落叶。一旦杂质被过滤清除，水流直接进入沉淀池，静置以便泥沙与沉淀物在重力下逐渐沉降。因此，悬浮颗粒被去除，上层清水准备在第四阶段经历砂滤。",
+            "text": "At the outset, rainwater falling onto building roofs is channelled downwards along roof gutters and directed into the first section of the municipal harvesting system. Next, the untreated runoff is guided through a fine leaf mesh, which is installed to trap coarse debris and fallen leaves carried down from the roof surface. Once these larger surface impurities are filtered out at this early stage, the screened water flows directly into a dedicated settling tank for further physical separation. Inside this chamber, the water is left undisturbed so that heavier silt, dirt, and sediment gradually sink to the base under gravity. Consequently, most of the dense suspended particles are removed from the liquid, leaving noticeably clearer water in the upper layer ready to undergo sand filtration in the fourth stage.",
             "blanks": [
               {
                 "start": 0,
@@ -3785,7 +3820,7 @@
                 "start": 53,
                 "end": 66,
                 "answer": "is channelled",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "被引导汇集"
               },
               {
@@ -3803,18 +3838,18 @@
                 "zh": "拦截粗大杂物"
               },
               {
+                "start": 326,
+                "end": 330,
+                "answer": "Once",
+                "kind": "cohesion",
+                "zh": "一旦"
+              },
+              {
                 "start": 363,
                 "end": 379,
                 "answer": "are filtered out",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "被过滤清除"
-              },
-              {
-                "start": 452,
-                "end": 465,
-                "answer": "settling tank",
-                "kind": "data",
-                "zh": "沉淀池"
               },
               {
                 "start": 550,
@@ -3827,7 +3862,7 @@
                 "start": 591,
                 "end": 605,
                 "answer": "gradually sink",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "逐渐沉降"
               },
               {
@@ -3838,11 +3873,11 @@
                 "zh": "因此"
               },
               {
-                "start": 665,
-                "end": 684,
-                "answer": "suspended particles",
+                "start": 775,
+                "end": 798,
+                "answer": "undergo sand filtration",
                 "kind": "collocation",
-                "zh": "悬浮颗粒"
+                "zh": "经历砂滤"
               }
             ]
           },
@@ -3873,7 +3908,7 @@
       "subtitle": "词句再华丽一旦跑题直接锁死 5.0！90 秒揪出题干里的 the best/only way、rather than 与 mandate 三大隐形地雷",
       "estimatedMinutes": 35,
       "practiceMinutes": 95,
-      "star3Homework": "完成 6 道剑桥高危跑题大作文题干 3 分钟审题列提纲训练，并掌握政府与城市规划专题核心词伙",
+      "star3Homework": "在机考写作台完成 1 篇政府与城市规划 Task 2 大作文（≥250 词）并完成二稿改写闭环，紧扣审题要求零跑题",
       "arenaJumpModule": "writing_task2",
       "slides": [
         {
@@ -4546,8 +4581,8 @@
           "paragraph": {
             "paraId": "starter:write:0008#p3",
             "role": "body2",
-            "zhSummary": "另一方面，以牺牲公路网为代价将资金专投铁路忽视了轨道局限。列车仅连定点车站，而货车对最后一公里物流仍不可或缺。此外，应急服务依赖平坦道路救援。同样，稀疏乡村修铁路鲜少在财务上可行。结果，忽视养路会推高事故率。",
-            "text": "On the other hand, diverting public funds exclusively towards railways at the expense of road networks overlooks the structural limitations inherent in fixed rail tracks. Trains can only connect designated stations, whereas lorries and vans remain indispensable for last-mile logistics, especially when delivering perishable groceries directly to supermarkets, local restaurants, and private homes. In addition, vital emergency services such as ambulances, fire engines, and police vehicles depend entirely on smooth, well-maintained roads to reach residents rapidly during medical crises or natural disasters. Similarly, constructing railway lines across sparsely populated rural regions is seldom financially viable, leaving isolated villages heavily dependent on buses and private cars for daily mobility. As a result, neglecting ongoing road upkeep soon leads to crumbling surfaces, slower door-to-door freight, and higher accident rates, disproportionately harming remote households and small local businesses.",
+            "zhSummary": "另一方面，牺牲公路网而将财政资源专投入公共交通，忽视了轨道局限。列车仅连定点车站，而货车对最后一公里物流仍不可或缺。此外，应急服务依赖平坦道路救援。同样，稀疏乡村修铁路鲜少在财务上可行。结果，忽视养路会推高事故率。",
+            "text": "On the other hand, choosing to channel fiscal resources exclusively into mass transit at the expense of road networks overlooks the structural limitations inherent in fixed rail tracks. Trains can only connect designated stations, whereas lorries and vans remain indispensable for last-mile logistics, especially when delivering perishable groceries directly to supermarkets, local restaurants, and private homes. In addition, vital emergency services such as ambulances, fire engines, and police vehicles depend entirely on smooth, well-maintained roads to reach residents rapidly during medical crises or natural disasters. Similarly, constructing railway lines across sparsely populated rural regions is seldom financially viable, leaving isolated villages heavily dependent on buses and private cars for daily mobility. As a result, neglecting ongoing road upkeep soon leads to crumbling surfaces, slower door-to-door freight, and higher accident rates, disproportionately harming remote households and small local businesses.",
             "blanks": [
               {
                 "start": 0,
@@ -4557,66 +4592,66 @@
                 "zh": "另一方面"
               },
               {
-                "start": 71,
-                "end": 88,
-                "answer": "at the expense of",
+                "start": 31,
+                "end": 55,
+                "answer": "channel fiscal resources",
                 "kind": "collocation",
-                "zh": "以牺牲……为代价"
+                "zh": "投入财政资源"
               },
               {
-                "start": 216,
-                "end": 223,
+                "start": 231,
+                "end": 238,
                 "answer": "whereas",
                 "kind": "cohesion",
                 "zh": "而"
               },
               {
-                "start": 266,
-                "end": 285,
+                "start": 281,
+                "end": 300,
                 "answer": "last-mile logistics",
                 "kind": "collocation",
                 "zh": "最后一公里物流"
               },
               {
-                "start": 399,
-                "end": 410,
+                "start": 414,
+                "end": 425,
                 "answer": "In addition",
                 "kind": "cohesion",
                 "zh": "此外"
               },
               {
-                "start": 418,
-                "end": 436,
+                "start": 433,
+                "end": 451,
                 "answer": "emergency services",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "应急服务"
               },
               {
-                "start": 611,
-                "end": 620,
+                "start": 626,
+                "end": 635,
                 "answer": "Similarly",
                 "kind": "cohesion",
                 "zh": "同样"
               },
               {
-                "start": 699,
-                "end": 717,
+                "start": 714,
+                "end": 732,
                 "answer": "financially viable",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "在财务上可行"
               },
               {
-                "start": 809,
-                "end": 820,
+                "start": 824,
+                "end": 835,
                 "answer": "As a result",
                 "kind": "cohesion",
                 "zh": "结果"
               },
               {
-                "start": 927,
-                "end": 941,
+                "start": 942,
+                "end": 956,
                 "answer": "accident rates",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "事故率"
               }
             ]
@@ -4648,7 +4683,7 @@
       "subtitle": "从「核心论点 ➔ 运作机制(为什么) ➔ 具体结果 ➔ 1 句常识微例」环环咬合，彻底戒掉喊口号与编假数据",
       "estimatedMinutes": 35,
       "practiceMinutes": 95,
-      "star3Homework": "针对环境能源与城市交通母题独立写出 2 个 95 词四步因果推导主体段，零假统计数据、零空洞口号",
+      "star3Homework": "在机考写作台完成 1 篇环境能源/城市交通 Task 2 大作文（≥250 词）并完成二稿改写闭环，写出严密四步因果推导主体段",
       "arenaJumpModule": "writing_task2",
       "slides": [
         {
@@ -5315,7 +5350,7 @@
                 "start": 216,
                 "end": 241,
                 "answer": "public transport coverage",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "公共交通覆盖"
               },
               {
@@ -5357,7 +5392,7 @@
                 "start": 797,
                 "end": 822,
                 "answer": "severe financial hardship",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "严重的经济困难"
               },
               {
@@ -5371,7 +5406,7 @@
                 "start": 929,
                 "end": 946,
                 "answer": "exhaust emissions",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "尾气排放"
               }
             ]
@@ -5403,7 +5438,7 @@
       "subtitle": "告别“一半同意一半不同意”骑墙模糊！用「80% 鲜明总立场 + 段内先 Admittedly 退一步再 However 拆穿盲区」稳冲 7.5",
       "estimatedMinutes": 35,
       "practiceMinutes": 95,
-      "star3Homework": "在机考写作台完成 1 篇教育与青年成长主题 Agree or Disagree 大作文，熟练写出段内『先让步再精准反驳』结构",
+      "star3Homework": "在机考写作台完成 1 篇教育与青年成长主题 Agree or Disagree 大作文（≥250 词）并完成二稿改写闭环",
       "arenaJumpModule": "writing_task2",
       "slides": [
         {
@@ -6034,7 +6069,7 @@
                 "start": 160,
                 "end": 179,
                 "answer": "cultural continuity",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "文化延续性"
               },
               {
@@ -6062,7 +6097,7 @@
                 "start": 495,
                 "end": 511,
                 "answer": "cultural tourism",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "文化旅游"
               },
               {
@@ -6076,7 +6111,7 @@
                 "start": 780,
                 "end": 797,
                 "answer": "municipal revenue",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "市政收入"
               },
               {
@@ -6090,7 +6125,7 @@
                 "start": 1051,
                 "end": 1065,
                 "answer": "permanent loss",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "永久损失"
               }
             ]
@@ -6122,7 +6157,7 @@
       "subtitle": "千万别把“讨论甲方段”写成“痛骂甲方段”！用「Proponents maintain that... 客观归因壳」公允呈现双方并盖章己见",
       "estimatedMinutes": 35,
       "practiceMinutes": 95,
-      "star3Homework": "在机考写作台完成 1 篇科技 AI 与远程办公主题 Discuss Both Views 大作文，确保正反双方均用第三方归因客观展开",
+      "star3Homework": "在机考写作台完成 1 篇科技 AI 与远程办公主题 Discuss Both Views 大作文（≥250 词）并完成二稿改写闭环",
       "arenaJumpModule": "writing_task2",
       "slides": [
         {
@@ -6795,28 +6830,28 @@
                 "start": 228,
                 "end": 247,
                 "answer": "theoretical physics",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "理论物理"
               },
               {
                 "start": 364,
                 "end": 388,
                 "answer": "scientific breakthroughs",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "科学突破"
               },
               {
                 "start": 563,
                 "end": 585,
                 "answer": "laboratory discoveries",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "实验室发现"
               },
               {
                 "start": 592,
                 "end": 614,
                 "answer": "practical applications",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "实际应用"
               },
               {
@@ -6869,7 +6904,7 @@
       "subtitle": "只列一段利一段弊却不比轻重 = 最多 6.0！掌握「次要弊端可控可规避 vs 结构性红利压倒一切」显式称重法",
       "estimatedMinutes": 35,
       "practiceMinutes": 90,
-      "star3Homework": "在机考写作台完成 1 篇经济消费与全球化主题利弊权重题，在段首过渡句与结论段显式写出权重碾压逻辑",
+      "star3Homework": "在机考写作台完成 1 篇经济消费与全球化主题利弊权重题大作文（≥250 词）并完成二稿改写闭环",
       "arenaJumpModule": "writing_task2",
       "slides": [
         {
@@ -7516,7 +7551,7 @@
                 "start": 89,
                 "end": 109,
                 "answer": "carry greater weight",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "分量更重"
               },
               {
@@ -7530,7 +7565,7 @@
                 "start": 342,
                 "end": 352,
                 "answer": "deep focus",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "深度专注"
               },
               {
@@ -7558,7 +7593,7 @@
                 "start": 760,
                 "end": 777,
                 "answer": "costly relocation",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "昂贵搬迁"
               },
               {
@@ -7572,7 +7607,7 @@
                 "start": 855,
                 "end": 877,
                 "answer": "reduce commercial rent",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "削减商业租金"
               }
             ]
@@ -7604,7 +7639,7 @@
       "subtitle": "严禁套用“我同意”双边模板！掌握「主诱因 + 叠加恶化诱因 ⇄ 政府立法补贴 + 学校社区执行」一把钥匙开一把锁",
       "estimatedMinutes": 35,
       "practiceMinutes": 95,
-      "star3Homework": "在机考写作台完成 1 篇公共健康、青少年犯罪或生态退化类报告型大作文，实现『两成因 ⇄ 两靶向对策』严密闭环",
+      "star3Homework": "在机考写作台完成 1 篇公共健康/犯罪/生态报告型大作文（≥250 词）并完成二稿改写闭环，实现两成因与两对策闭环",
       "arenaJumpModule": "writing_task2",
       "slides": [
         {
@@ -8232,78 +8267,71 @@
           "paragraph": {
             "paraId": "starter:write:0013#p3",
             "role": "body2",
-            "zhSummary": "为解决根本原因，狱内改造与出狱帮扶须并行。首先，监狱应设电工、编程等认证职业培训；此外，应配套心理辅导。同样地，应向雇佣轻罪者的企业提供税收激励，并建社区中途宿舍。因此，此举可助其永久重新融入社会。",
-            "text": "To address the root causes effectively, justice systems should pair meaningful rehabilitation inside prisons with targeted transition measures once inmates are released. To begin with, prisons should deliver accredited vocational training in practical fields such as electrical work, computer programming, and logistics so that inmates acquire recognised credentials. In addition, combining these programmes with tailored psychological counselling helps prisoners manage anger, overcome substance abuse, and rebuild discipline before returning to everyday life. Equally, governments can counter employer prejudice by granting transitional tax incentives to private companies that recruit released prisoners convicted of minor offences. Meanwhile, investing in community halfway houses provides newly released individuals with stable accommodation, career mentoring, and close supervision during their first months outside. Therefore, linking prison education with workplace support lowers hiring risks for employers and enables former inmates to reintegrate into society permanently.",
+            "zhSummary": "为遏制高再犯率，狱内改造与出狱帮扶须并行。首先，监狱应设认证职业培训；此外，回归日常前须配心理辅导。同样地，应向雇佣轻罪者企业提供税收激励；与此同时，建设社区中途宿舍。因此，此举可助其顺利重新融入守法社会。",
+            "text": "To curb high rates of recidivism effectively, justice systems should pair meaningful rehabilitation inside prisons with targeted transition measures once inmates are released. To begin with, prisons should deliver accredited vocational training in practical fields such as electrical work, computer programming, and logistics so that inmates acquire recognised credentials. In addition, combining these programmes with tailored psychological counselling helps prisoners manage anger, overcome substance abuse, and rebuild discipline before returning to everyday life. Equally, governments can counter employer prejudice by granting transitional tax incentives to private companies that recruit released prisoners convicted of minor offences. Meanwhile, investing in community halfway houses provides newly released individuals with stable accommodation, career mentoring, and close supervision during their first months outside. Therefore, linking prison education with workplace support lowers hiring risks for employers and facilitates smooth reintegration into law-abiding society.",
             "blanks": [
               {
-                "start": 3,
-                "end": 26,
-                "answer": "address the root causes",
+                "start": 8,
+                "end": 32,
+                "answer": "high rates of recidivism",
                 "kind": "collocation",
-                "zh": "解决根本原因"
+                "zh": "高再犯率"
               },
               {
-                "start": 170,
-                "end": 183,
+                "start": 176,
+                "end": 189,
                 "answer": "To begin with",
                 "kind": "cohesion",
                 "zh": "首先"
               },
               {
-                "start": 208,
-                "end": 238,
+                "start": 214,
+                "end": 244,
                 "answer": "accredited vocational training",
                 "kind": "collocation",
                 "zh": "认证职业培训"
               },
               {
-                "start": 368,
-                "end": 379,
+                "start": 374,
+                "end": 385,
                 "answer": "In addition",
                 "kind": "cohesion",
                 "zh": "此外"
               },
               {
-                "start": 422,
-                "end": 447,
-                "answer": "psychological counselling",
-                "kind": "collocation",
-                "zh": "心理辅导"
+                "start": 533,
+                "end": 539,
+                "answer": "before",
+                "kind": "cohesion",
+                "zh": "在……之前"
               },
               {
-                "start": 562,
-                "end": 569,
+                "start": 568,
+                "end": 575,
                 "answer": "Equally",
                 "kind": "cohesion",
                 "zh": "同样地"
               },
               {
-                "start": 639,
-                "end": 653,
-                "answer": "tax incentives",
-                "kind": "collocation",
-                "zh": "税收激励"
+                "start": 742,
+                "end": 751,
+                "answer": "Meanwhile",
+                "kind": "cohesion",
+                "zh": "与此同时"
               },
               {
-                "start": 770,
-                "end": 784,
-                "answer": "halfway houses",
-                "kind": "collocation",
-                "zh": "中途宿舍"
-              },
-              {
-                "start": 923,
-                "end": 932,
+                "start": 929,
+                "end": 938,
                 "answer": "Therefore",
                 "kind": "cohesion",
                 "zh": "因此"
               },
               {
-                "start": 1046,
-                "end": 1070,
-                "answer": "reintegrate into society",
+                "start": 1038,
+                "end": 1058,
+                "answer": "smooth reintegration",
                 "kind": "collocation",
-                "zh": "重新融入社会"
+                "zh": "顺利重新融入"
               }
             ]
           },
@@ -8334,7 +8362,7 @@
       "subtitle": "拒绝死背 100 篇范文！用「财政效率/身心福祉/生态可持续/公平凝聚」四大底层逻辑 + 无痕指代衔接通杀冷门怪题",
       "estimatedMinutes": 35,
       "practiceMinutes": 100,
-      "star3Homework": "在机考写作台开启 40 分钟倒计时独立完成 1 篇冷门跨界新题盲打模考，并用 CC 无痕指代与 GRA 清单自检",
+      "star3Homework": "在机考写作台完成 1 篇冷门跨界新题大作文（≥250 词）并完成二稿改写闭环，落实 CC 无痕指代与 GRA 自检",
       "arenaJumpModule": "writing_task2",
       "slides": [
         {
@@ -8984,7 +9012,7 @@
                 "start": 122,
                 "end": 134,
                 "answer": "public trust",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "公众信任"
               },
               {
@@ -9012,7 +9040,7 @@
                 "start": 379,
                 "end": 397,
                 "answer": "unverified rumours",
-                "kind": "collocation",
+                "kind": "cohesion",
                 "zh": "未经核实的谣言"
               },
               {
@@ -9064,5 +9092,5 @@
       }
     }
   ],
-  "version": "7.7.0-ac605b3fe0914456"
+  "version": "7.7.0-47bfbc697b974f7b"
 }

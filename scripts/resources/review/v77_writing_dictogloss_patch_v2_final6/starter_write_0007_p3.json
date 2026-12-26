@@ -1,0 +1,174 @@
+{
+  "itemId": "starter:write:0007#p3",
+  "contentHash": "5663ba88c0607e5514814ef98c320ed14324a41925a7c9d6b228d96fac480dee",
+  "riskLevel": "high",
+  "category": "writing_final6",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "Factual omission against visualData: the north-west corner originally contained 'Fish Processing Factory & Cranes', but sentence 2 states only 'those cranes have been demolished to make way for a maritime museum paired with an open public plaza', leaving the factory's fate unstated.",
+            "Unsupported/contradictory claim in the concluding sentence: 'preserves and adapts key coastal and rail infrastructure' is unsupported for coastal infrastructure (visualData only notes 'converted from old rail' for the tramway, and the text itself calls the yacht marina 'newly constructed').",
+            "Inaccurate blank gloss: 'moving away from' is glossed as '摆脱转向', which wrongly folds in '转向' from the separate downstream preposition 'towards'."
+          ],
+          "fix": "1) Change 'those cranes have been demolished' to 'both the factory and its cranes have been demolished' (or 'both industrial structures have been demolished'). 2) Revise 'preserves and adapts key coastal and rail infrastructure' to 'preserves and adapts existing rail infrastructure while redeveloping the waterfront'. 3) Change the zh gloss for 'moving away from' from '摆脱转向' to '摆脱' or '远离'.",
+          "model": "inherit",
+          "tokens": 142,
+          "raw": {
+            "fix": "1) Change 'those cranes have been demolished' to 'both the factory and its cranes have been demolished' (or 'both industrial structures have been demolished'). 2) Revise 'preserves and adapts key coastal and rail infrastructure' to 'preserves and adapts existing rail infrastructure while redeveloping the waterfront'. 3) Change the zh gloss for 'moving away from' from '摆脱转向' to '摆脱' or '远离'.",
+            "id": "starter:write:0007#p3",
+            "reasons": [
+              "Factual omission against visualData: the north-west corner originally contained 'Fish Processing Factory & Cranes', but sentence 2 states only 'those cranes have been demolished to make way for a maritime museum paired with an open public plaza', leaving the factory's fate unstated.",
+              "Unsupported/contradictory claim in the concluding sentence: 'preserves and adapts key coastal and rail infrastructure' is unsupported for coastal infrastructure (visualData only notes 'converted from old rail' for the tramway, and the text itself calls the yacht marina 'newly constructed').",
+              "Inaccurate blank gloss: 'moving away from' is glossed as '摆脱转向', which wrongly folds in '转向' from the separate downstream preposition 'towards'."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Factual omission and collocation error in \"those cranes have been demolished\": it omits the fish processing factory introduced in sentence 1 (contradicting both the visual data and zhSummary), and \"demolished\" does not collocate with \"cranes\" (factories/buildings are demolished; cranes are dismantled or removed).",
+            "Unsupported factual claim in \"preserves and adapts key coastal and rail infrastructure\": the table (and the paragraph's own \"newly constructed yacht marina and a ferry terminal\") shows only the freight rail line being retained/converted, not coastal infrastructure.",
+            "Gloss defect: \"moving away from\" is glossed as \"摆脱转向\", erroneously including \"转向\" from \"towards\", which appears later outside the blank."
+          ],
+          "fix": "Revise sentence 2 to include the factory and fix the collocation, e.g. \"Today, however, the factory has been demolished and the cranes removed to make way for...\" (or \"the factory and its cranes have been cleared/demolished...\"), change \"preserves and adapts key coastal and rail infrastructure\" to \"preserves and adapts key rail infrastructure\", and fix the Chinese gloss for \"moving away from\" from \"摆脱转向\" to \"摆脱\" or \"逐步远离\".",
+          "model": "inherit",
+          "tokens": 167,
+          "raw": {
+            "fix": "Revise sentence 2 to include the factory and fix the collocation, e.g. \"Today, however, the factory has been demolished and the cranes removed to make way for...\" (or \"the factory and its cranes have been cleared/demolished...\"), change \"preserves and adapts key coastal and rail infrastructure\" to \"preserves and adapts key rail infrastructure\", and fix the Chinese gloss for \"moving away from\" from \"摆脱转向\" to \"摆脱\" or \"逐步远离\".",
+            "id": "starter:write:0007#p3",
+            "reasons": [
+              "Factual omission and collocation error in \"those cranes have been demolished\": it omits the fish processing factory introduced in sentence 1 (contradicting both the visual data and zhSummary), and \"demolished\" does not collocate with \"cranes\" (factories/buildings are demolished; cranes are dismantled or removed).",
+              "Unsupported factual claim in \"preserves and adapts key coastal and rail infrastructure\": the table (and the paragraph's own \"newly constructed yacht marina and a ferry terminal\") shows only the freight rail line being retained/converted, not coastal infrastructure.",
+              "Gloss defect: \"moving away from\" is glossed as \"摆脱转向\", erroneously including \"转向\" from \"towards\", which appears later outside the blank."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Factual omission and awkward collocation in sentence 2: \"Today, however, those cranes have been demolished to make way for a maritime museum paired with an open public plaza\" drops the fish processing factory (implying only the cranes were removed, whereas the plan replaces both the factory and cranes, and zhSummary states both were removed), and \"demolished\" does not collocate naturally with \"cranes\" alone.",
+            "Inaccurate blank gloss: \"moving away from\" is glossed as \"摆脱转向\", which improperly absorbs the meaning of \"towards\" later in the clause (\"moving away from ... towards ...\"); it should mean only \"摆脱\"/\"远离\".",
+            "Unsupported claim in concluding sentence: \"preserves and adapts key coastal and rail infrastructure\" overstates preservation of coastal infrastructure when the data only indicates that the rail line was converted/retained while the northern coastal features were replaced or newly constructed."
+          ],
+          "fix": "1) Replace \"those cranes have been demolished to make way for\" with \"both the factory and its cranes have been demolished to make way for\" or \"those industrial structures have been demolished to make way for\" (preserving the \"demolished to make way\" blank while accurately covering the factory and fixing the collocation). 2) Change the zh gloss for \"moving away from\" from \"摆脱转向\" to \"摆脱\" or \"远离\". 3) Adjust \"preserves and adapts key coastal and rail infrastructure\" to reflect that only the rail corridor is shown as retained/converted (e.g., \"preserves and adapts key rail infrastructure while redeveloping the waterfront\").",
+          "model": "inherit",
+          "tokens": 141,
+          "raw": {
+            "fix": "1) Replace \"those cranes have been demolished to make way for\" with \"both the factory and its cranes have been demolished to make way for\" or \"those industrial structures have been demolished to make way for\" (preserving the \"demolished to make way\" blank while accurately covering the factory and fixing the collocation). 2) Change the zh gloss for \"moving away from\" from \"摆脱转向\" to \"摆脱\" or \"远离\". 3) Adjust \"preserves and adapts key coastal and rail infrastructure\" to reflect that only the rail corridor is shown as retained/converted (e.g., \"preserves and adapts key rail infrastructure while redeveloping the waterfront\").",
+            "id": "starter:write:0007#p3",
+            "reasons": [
+              "Factual omission and awkward collocation in sentence 2: \"Today, however, those cranes have been demolished to make way for a maritime museum paired with an open public plaza\" drops the fish processing factory (implying only the cranes were removed, whereas the plan replaces both the factory and cranes, and zhSummary states both were removed), and \"demolished\" does not collocate naturally with \"cranes\" alone.",
+              "Inaccurate blank gloss: \"moving away from\" is glossed as \"摆脱转向\", which improperly absorbs the meaning of \"towards\" later in the clause (\"moving away from ... towards ...\"); it should mean only \"摆脱\"/\"远离\".",
+              "Unsupported claim in concluding sentence: \"preserves and adapts key coastal and rail infrastructure\" overstates preservation of coastal infrastructure when the data only indicates that the rail line was converted/retained while the northern coastal features were replaced or newly constructed."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 363,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "fish processing factory",
+            "demolished to make way",
+            "maritime museum",
+            "cargo pier",
+            "whereas",
+            "repurposed as",
+            "passenger tramway",
+            "consequently",
+            "moving away from"
+          ],
+          "id": "starter:write:0007#p3",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "fish processing factory",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "demolished to make way",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "maritime museum",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "cargo pier",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "whereas",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "repurposed as",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "passenger tramway",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "consequently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "moving away from",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 9
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

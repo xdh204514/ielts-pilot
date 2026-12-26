@@ -1482,10 +1482,12 @@ class QualityPipeline:
                     break
                 next_pending: List[Tuple[ReviewItem, List[str]]] = []
 
-                # Rewrite each pending item and immediately re-run ① Objective Check
+                # Rewrite all pending items concurrently and immediately re-run ① Objective Check
+                rewritten_contents = await asyncio.gather(
+                    *(_maybe_await(self.rewriter(it, feedback, rw_round)) for it, feedback in pending)
+                )
                 obj_ok_rewrites: List[ReviewItem] = []
-                for it, feedback in pending:
-                    new_content = await _maybe_await(self.rewriter(it, feedback, rw_round))
+                for (it, feedback), new_content in zip(pending, rewritten_contents):
                     self._record_call("rewrite_author", author_model, feedback, new_content)
                     it.content = new_content
                     item_hashes[it.item_id] = compute_content_hash(it.content, it.risk_level, it.rubric_version)

@@ -46,7 +46,12 @@ import {
   APP_VERSION_TAG,
   checkAndTriggerAppUpdate,
 } from './engine/version';
-import { evaluateFirstDaySuppression, pickTomorrowNextLessonId } from './engine/firstDayFlow';
+import {
+  evaluateFirstDaySuppression,
+  getEndOfTomorrowTimestamp,
+  pickTomorrowNextLessonId,
+  POST_ONBOARDING_SESSION_KEY,
+} from './engine/firstDayFlow';
 import type {
   CurriculumManifestV6,
   InteractiveLesson,
@@ -183,16 +188,21 @@ export const App: React.FC = () => {
 
   const profile = useLiveQuery(() => db.profile.get('singleton'), []);
   const lessonProgressRows = useLiveQuery(() => db.lessonProgress.toArray(), []) ?? [];
+  const totalFsrsCardsCount = useLiveQuery(() => db.fsrsCards.count(), []) ?? 0;
   const dueStats = useLiveQuery(async () => {
     const now = Date.now();
-    const list = (await db.fsrsCards.toArray()).filter((c) => c.due <= now);
+    const list = await db.fsrsCards.where('due').belowOrEqual(now).toArray();
     const concept = list.filter(
       (c) => c.cardType === 'concept' || c.snapshot.cardKind === 'concept'
     ).length;
     return { total: list.length, concept };
-  }, [route.top, profile?.onboardingStage, profile?.firstDayTrialDone]);
+  }, [route.top, profile?.onboardingStage, profile?.firstDayTrialDone, totalFsrsCardsCount]);
   const dueCount = dueStats?.total ?? 0;
   const dueConceptCount = dueStats?.concept ?? 0;
+  const tomorrowDueCount = useLiveQuery(
+    () => db.fsrsCards.where('due').belowOrEqual(getEndOfTomorrowTimestamp()).count(),
+    [route.top, profile?.onboardingStage, profile?.firstDayTrialDone, totalFsrsCardsCount]
+  ) ?? dueCount;
   const allDailyActivities = useLiveQuery(() => db.dailyActivity.toArray(), []) ?? [];
   const liveStreakDays = useMemo(
     () => computeStreakDays(allDailyActivities),
@@ -419,20 +429,24 @@ export const App: React.FC = () => {
     );
   };
 
+  const hasLegacyProgress = lessonProgressRows.length > 0 || totalFsrsCardsCount > 0;
   const firstDaySuppression = useMemo(
-    () => evaluateFirstDaySuppression(profile),
-    [profile]
+    () => evaluateFirstDaySuppression(profile, hasLegacyProgress),
+    [hasLegacyProgress, profile]
   );
 
-  // Track opens after onboarding completion so iPad install banner only appears from the 2nd open onward
+  // Track opens after onboarding completion: only increment once per NEW session (`sessionStorage`)
   useEffect(() => {
     if (!profile || !firstDaySuppression.isCompleted) return;
     try {
-      const key = 'ielts_v77_post_onboarding_open_counted';
-      if (sessionStorage.getItem(key) === '1') return;
-      sessionStorage.setItem(key, '1');
-      const nextOpens = (profile.postOnboardingOpens ?? 0) + 1;
-      void db.profile.update('singleton', { postOnboardingOpens: nextOpens });
+      if (sessionStorage.getItem(POST_ONBOARDING_SESSION_KEY) === '1') return;
+      sessionStorage.setItem(POST_ONBOARDING_SESSION_KEY, '1');
+      const currentOpens = profile.postOnboardingOpens ?? 1;
+      const nextOpens = currentOpens + 1;
+      void db.profile.update('singleton', {
+        postOnboardingOpens: nextOpens,
+        ...(profile.onboardingStage === undefined ? { onboardingStage: 'done' as const, onboardingDone: true } : {}),
+      });
     } catch {
       // Ignore storage errors in restricted contexts
     }
@@ -854,9 +868,15 @@ export const App: React.FC = () => {
                     streakDays={liveStreakDays}
                     liveDueCount={dueCount}
                     liveDueConceptCount={dueConceptCount}
+                    tomorrowDueCount={tomorrowDueCount}
                     tomorrowNextLessonId={
-                      curriculum && profile?.firstDayLessonId
-                        ? pickTomorrowNextLessonId(curriculum, profile.firstDayLessonId)
+                      curriculum
+                        ? pickTomorrowNextLessonId(
+                            curriculum,
+                            profile?.firstDayLessonId || 'L1.1',
+                            lessonProgressRows,
+                            profile?.roadmap
+                          )
                         : undefined
                     }
                     onStartStep={(step) => handleStartTodayStep(step)}

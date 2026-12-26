@@ -1,0 +1,83 @@
+{
+  "batch_name": "v77_writing_dictogloss_patch_v2_final2",
+  "budget": {
+    "total_items": 2,
+    "cache_hits": 0,
+    "uncached_items": 2,
+    "by_risk": {
+      "high:long": {
+        "count": 2,
+        "batchSize": 5,
+        "batches": 1,
+        "perspectives": [
+          "examiner",
+          "native_editor",
+          "learner"
+        ],
+        "model": "inherit",
+        "reviewCalls": 3,
+        "simulationCalls": 0,
+        "rewriteCalls": 0,
+        "auditCalls": 0
+      }
+    },
+    "estimated_review_calls": 3,
+    "estimated_simulation_calls": 0,
+    "estimated_rewrite_calls": 0,
+    "estimated_audit_calls": 0,
+    "total_estimated_calls": 3
+  },
+  "total_items": 2,
+  "passed_count": 1,
+  "rejected_count": 1,
+  "error_count": 0,
+  "cache_hits": 0,
+  "objective_rejected_first_round": 0,
+  "actual_calls": {
+    "review": 3,
+    "review_retry": 2
+  },
+  "calls_by_model": {
+    "inherit": 5
+  },
+  "estimated_tokens": 910,
+  "first_pass_rate_by_risk": {
+    "low": null,
+    "medium": null,
+    "high": 0.5
+  },
+  "overall_first_pass_rate": 0.5,
+  "spec_card_update_required": true,
+  "error_rate": 0.0,
+  "error_reasons": [],
+  "halted_high_error_rate": false,
+  "sampling_stats": {
+    "writing_final2:high:long": {
+      "warmupEvaluated": 2,
+      "warmupPassRate": 0.5,
+      "switchedToSampling": false,
+      "fallbackTriggered": false,
+      "sampledReviewedCount": 0,
+      "unsampledCount": 0
+    }
+  },
+  "audit_verdict": null,
+  "top_rejection_reasons": [
+    {
+      "reason": "learner: blank ('from', kind: 'cohesion', zh: '从') tests a trivial bare a1 preposition in",
+      "count": 1
+    },
+    {
+      "reason": "learner: ending a body1 paragraph with 'overall, this redevelopment...' (and drilling 'ov",
+      "count": 1
+    },
+    {
+      "reason": "blank ('from', kind: 'cohesion', zh: '从') tests a trivial bare a1 preposition in",
+      "count": 1
+    },
+    {
+      "reason": "ending a body1 paragraph with 'overall, this redevelopment...' (and drilling 'ov",
+      "count": 1
+    }
+  ]
+}

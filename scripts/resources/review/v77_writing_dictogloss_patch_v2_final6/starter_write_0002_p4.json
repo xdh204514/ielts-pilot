@@ -1,0 +1,187 @@
+{
+  "itemId": "starter:write:0002#p4",
+  "contentHash": "371029aa20ac0902e55ce6dba25c9c529f9e1a9a4c3a4832bade9045e7a0cdea",
+  "riskLevel": "high",
+  "category": "writing_final6",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "Grammatical/pleonasm error in 'highlighting how far Poland still lagged considerably behind': the degree expression 'how far' cannot co-occur with the degree adverb 'considerably' modifying 'lagged behind'.",
+            "Immediate lexical repetition of 'considerably' across adjacent sentences ('lagged considerably behind' ... 'widened considerably')."
+          ],
+          "fix": "Change 'highlighting how far Poland still lagged considerably behind' to 'highlighting that Poland still lagged considerably behind' (preserving the blank), and optionally change 'widened considerably' in the next sentence to 'widened markedly' to avoid immediate repetition.",
+          "model": "inherit",
+          "tokens": 142,
+          "raw": {
+            "fix": "Change 'highlighting how far Poland still lagged considerably behind' to 'highlighting that Poland still lagged considerably behind' (preserving the blank), and optionally change 'widened considerably' in the next sentence to 'widened markedly' to avoid immediate repetition.",
+            "id": "starter:write:0002#p4",
+            "reasons": [
+              "Grammatical/pleonasm error in 'highlighting how far Poland still lagged considerably behind': the degree expression 'how far' cannot co-occur with the degree adverb 'considerably' modifying 'lagged behind'.",
+              "Immediate lexical repetition of 'considerably' across adjacent sentences ('lagged considerably behind' ... 'widened considerably')."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Ungrammatical degree-adverb clash in \"highlighting how far Poland still lagged considerably behind\": the degree clause \"how far\" cannot co-occur with the degree modifier \"considerably\" on the same verb phrase.",
+            "Immediate repetition of \"considerably\" across adjacent sentences (\"lagged considerably behind\" followed by \"widened considerably\")."
+          ],
+          "fix": "Replace \"highlighting how far Poland still lagged considerably behind\" with \"highlighting that Poland still lagged considerably behind\" (keeping the \"lagged considerably behind\" blank intact), or drop \"considerably\" after \"how far\" and adjust the blank; optionally vary \"widened considerably\" in the next sentence to \"widened markedly\" (updating that blank if changed).",
+          "model": "inherit",
+          "tokens": 167,
+          "raw": {
+            "fix": "Replace \"highlighting how far Poland still lagged considerably behind\" with \"highlighting that Poland still lagged considerably behind\" (keeping the \"lagged considerably behind\" blank intact), or drop \"considerably\" after \"how far\" and adjust the blank; optionally vary \"widened considerably\" in the next sentence to \"widened markedly\" (updating that blank if changed).",
+            "id": "starter:write:0002#p4",
+            "reasons": [
+              "Ungrammatical degree-adverb clash in \"highlighting how far Poland still lagged considerably behind\": the degree clause \"how far\" cannot co-occur with the degree modifier \"considerably\" on the same verb phrase.",
+              "Immediate repetition of \"considerably\" across adjacent sentences (\"lagged considerably behind\" followed by \"widened considerably\")."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Ungrammatical/pleonastic double-degree construction: \"highlighting how far Poland still lagged considerably behind\" combines the degree wh-clause \"how far ... lagged behind\" with the degree adverb \"considerably\" on the same verb (and immediately repeats \"considerably\" in \"widened considerably\" in the next sentence)."
+          ],
+          "fix": "Change \"highlighting how far Poland still lagged considerably behind\" to \"highlighting that Poland still lagged considerably behind\" (or remove \"considerably\" and update the blank to \"lagged behind\") to eliminate the ungrammatical double-degree construction, and optionally vary the repeated \"widened considerably\" in the following sentence (e.g., \"widened markedly\").",
+          "model": "inherit",
+          "tokens": 141,
+          "raw": {
+            "fix": "Change \"highlighting how far Poland still lagged considerably behind\" to \"highlighting that Poland still lagged considerably behind\" (or remove \"considerably\" and update the blank to \"lagged behind\") to eliminate the ungrammatical double-degree construction, and optionally vary the repeated \"widened considerably\" in the following sentence (e.g., \"widened markedly\").",
+            "id": "starter:write:0002#p4",
+            "reasons": [
+              "Ungrammatical/pleonastic double-degree construction: \"highlighting how far Poland still lagged considerably behind\" combines the degree wh-clause \"how far ... lagged behind\" with the degree adverb \"considerably\" on the same verb (and immediately repeats \"considerably\" in \"widened considerably\" in the next sentence)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 363,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "at the other end",
+            "roughly half",
+            "fourteen-year span",
+            "increased by",
+            "more than doubled",
+            "however",
+            "merely matched",
+            "lagged considerably behind",
+            "furthermore",
+            "widened considerably",
+            "as a result",
+            "under a quarter"
+          ],
+          "id": "starter:write:0002#p4",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "at the other end",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "roughly half",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "fourteen-year span",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "increased by",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "more than doubled",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "however",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "merely matched",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "lagged considerably behind",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "furthermore",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "widened considerably",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 11,
+              "guess": "as a result",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 12,
+              "guess": "under a quarter",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 12
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

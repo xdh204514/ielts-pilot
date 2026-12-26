@@ -8,6 +8,9 @@
 - **Round-1 Pass Rate**: 6/14 (42.9%)
 - **Automattic Harper Grammar/Spelling Errors**: 0
 - **§9.7 10% Independent Final Audit**: 3/3 full essays (12/56 paragraphs, 21.4%) passed (veto rate 0.0%)
+- **Spec Revision & Deviation Note (V7.7.1)**:
+  - **Word-count deviation from initial V7.7 draft**: The initial `v77_new_features.md` draft stated a flat `120~180 words` for all paragraphs; however, forcing IELTS Task 1 `intro`/`overview` and Task 2 `intro`/`conclusion` to 120+ words introduces unnatural exam padding. Per IELTS Examiner guidance, the specification in `docs/v7/v77_new_features.md` was formally revised to **50~90 words for `intro` / `overview` / `conclusion`** and **120~180 words for `body1` / `body2`**.
+  - **Incremental §9 v2 Patch (`v77_writing_dictogloss_patch_v2`)**: Enforced ≥ 2 prompt-collocation hits (allowing inflection) per paragraph across all 56 paragraphs, retagged non-matching `collocation` blanks to `cohesion`, retagged `0006`/`0007` noun-phrase `data` blanks to `collocation`, and re-reviewed ONLY the modified paragraphs under §9 v2 (25 unchanged-text paragraphs retagged deterministically with 0 model calls; 0 Harper errors across all 56 paragraphs).
 
 ## Per-Prompt Breakdown
 

@@ -1,0 +1,156 @@
+{
+  "itemId": "starter:write:0013#p2",
+  "contentHash": "86bfc0e903bf848d57dc912511f88b6e8e623ceb2e09456e16241462821f6ef6",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Well-developed Band 8 causes body paragraph clearly explaining two linked drivers of recidivism—skill erosion during incarceration and employer stigma—with logical progression to reoffending.",
+            "Natural Band 8 lexis ('custodial sentences', 'entrenched social stigma', 'law-abiding society') and varied, error-free complex sentences."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 113,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0013#p2",
+            "reasons": [
+              "Well-developed Band 8 causes body paragraph clearly explaining two linked drivers of recidivism—skill erosion during incarceration and employer stigma—with logical progression to reoffending.",
+              "Natural Band 8 lexis ('custodial sentences', 'entrenched social stigma', 'law-abiding society') and varied, error-free complex sentences."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 52,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0013#p2",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0013#p2",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 329,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "high rates of recidivism",
+            "First",
+            "Consequently",
+            "behind bars",
+            "Furthermore",
+            "entrenched social stigma",
+            "regardless of",
+            "As a result",
+            "law-abiding society"
+          ],
+          "id": "starter:write:0013#p2",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "high rates of recidivism",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "First",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "Consequently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "behind bars",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "Furthermore",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "entrenched social stigma",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "regardless of",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "As a result",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "law-abiding society",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 9
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

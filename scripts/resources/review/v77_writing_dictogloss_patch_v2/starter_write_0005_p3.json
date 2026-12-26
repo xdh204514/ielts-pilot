@@ -1,0 +1,185 @@
+{
+  "itemId": "starter:write:0005#p3",
+  "contentHash": "0eca3578335dc1cf591e2cbf6c11bf0e4d6184bfdeb4482ec6f8d615cde0b507",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": false,
+  "objectiveErrors": [
+    "starter:write:0005#p3: blank count 6 outside [8, 12]",
+    "starter:write:0005#p3 blank #5: answer length outside 1..5 words"
+  ],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0005#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 60,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0005#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "zhSummary omits the second half of the crossover (\"whereas broadcast viewing stood at over twice the mobile figure in the 45–64 bracket\"), leaving the crossover between the middle cohorts incomplete.",
+            "zhSummary omits the core range endpoints of the two age gradients highlighted in the paragraph (broadcast TV starting at 18 minutes; short-form mobile video dropping from 115 minutes to 22 minutes)."
+          ],
+          "fix": "在 zhSummary 中补全广播电视起始数据（18分钟）、短视频的起止区间（从115分钟降至22分钟）以及中间组交叉的后半部分（45至64岁广播电视反超短视频两倍以上），例如：\"首先看广播电视，时长随年龄从18分钟逐步递增至168分钟，超最年轻组九倍，中间两组分别为42和96分钟。相反，短视频与年龄呈负相关，从115分钟降至22分钟，青年组超年长组五倍，中间两组分配84和45分钟。中间两组发生交叉：25至44岁短视频恰好两倍于电视，而45至64岁广播电视则超短视频两倍以上。\"",
+          "model": "inherit",
+          "tokens": 107,
+          "raw": {
+            "fix": "在 zhSummary 中补全广播电视起始数据（18分钟）、短视频的起止区间（从115分钟降至22分钟）以及中间组交叉的后半部分（45至64岁广播电视反超短视频两倍以上），例如：\"首先看广播电视，时长随年龄从18分钟逐步递增至168分钟，超最年轻组九倍，中间两组分别为42和96分钟。相反，短视频与年龄呈负相关，从115分钟降至22分钟，青年组超年长组五倍，中间两组分配84和45分钟。中间两组发生交叉：25至44岁短视频恰好两倍于电视，而45至64岁广播电视则超短视频两倍以上。\"",
+            "id": "starter:write:0005#p3",
+            "reasons": [
+              "zhSummary omits the second half of the crossover (\"whereas broadcast viewing stood at over twice the mobile figure in the 45–64 bracket\"), leaving the crossover between the middle cohorts incomplete.",
+              "zhSummary omits the core range endpoints of the two age gradients highlighted in the paragraph (broadcast TV starting at 18 minutes; short-form mobile video dropping from 115 minutes to 22 minutes)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 337,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "Turning first to",
+            "increased progressively with age",
+            "over nine times",
+            "respectively",
+            "Conversely",
+            "showed an inverse correlation",
+            "more than five times",
+            "allocated",
+            "crossover occurred",
+            "exactly double"
+          ],
+          "id": "starter:write:0005#p3",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "Turning first to",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "increased progressively with age",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "over nine times",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "respectively",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "Conversely",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "showed an inverse correlation",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "more than five times",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "allocated",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "crossover occurred",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "exactly double",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    },
+    {
+      "round_index": 1,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0005#p3 (body): word count 154 outside [50, 90]"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0005#p3: blank count 6 outside [8, 12]",
+        "starter:write:0005#p3 blank #5: answer length outside 1..5 words"
+      ],
+      "perspectives": {},
+      "simulation": null
+    }
+  ]
+}

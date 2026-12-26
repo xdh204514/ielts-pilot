@@ -1,0 +1,163 @@
+{
+  "itemId": "starter:write:0012#p4",
+  "contentHash": "8ab17982ca8e6a1c701156fd86978aad510f163854182a9de715d722bc1634e9",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Strong Band 8 Task 2 conclusion directly answering 'to what extent' with a nuanced selective preservation and adaptive reuse strategy balancing heritage and housing needs.",
+            "Sophisticated, accurate vocabulary ('tiered assessment framework', 'irreplaceable architectural heritage', 'adaptive reuse', 'civic identity') and error-free complex structures."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 113,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0012#p4",
+            "reasons": [
+              "Strong Band 8 Task 2 conclusion directly answering 'to what extent' with a nuanced selective preservation and adaptive reuse strategy balancing heritage and housing needs.",
+              "Sophisticated, accurate vocabulary ('tiered assessment framework', 'irreplaceable architectural heritage', 'adaptive reuse', 'civic identity') and error-free complex structures."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 52,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0012#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0012#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 329,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "In conclusion",
+            "urban housing shortages",
+            "rather than",
+            "Specifically",
+            "architectural heritage",
+            "whereas",
+            "adaptive reuse",
+            "Ultimately",
+            "civic identity",
+            "while"
+          ],
+          "id": "starter:write:0012#p4",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "In conclusion",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "urban housing shortages",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "rather than",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "Specifically",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "architectural heritage",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "whereas",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "adaptive reuse",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "Ultimately",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "civic identity",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "while",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

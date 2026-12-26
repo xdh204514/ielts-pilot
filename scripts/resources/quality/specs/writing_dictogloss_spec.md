@@ -11,8 +11,8 @@
   - Task 1：`["intro", "overview", "body1", "body2"]`
   - Task 2：`["intro", "body1", "body2", "conclusion"]`
 - **词数范围（纯英文词数）**：
-  - `intro` / `overview` / `conclusion`：**55 ~ 95 词**（符合考场真实段长，禁止为了凑字数加空洞的“该图便于对比”类套话）。
-  - `body1` / `body2`：**125 ~ 160 词**（4 ~ 6 句，推进清晰）。
+  - `intro` / `overview` / `conclusion`：**50 ~ 90 词**（符合考场真实段长，禁止为了凑字数加空洞的“该图便于对比”类套话）。
+  - `body1` / `body2`：**120 ~ 180 词**（建议 125 ~ 165 词，4 ~ 6 句，推进清晰）。
 - **单句长度**：**每句 ≤ 34 词**（Harper 对 ≥ 40 词长句会报警，严格留在 34 词以内可避免 90% 的句长返工）。
 - **语域与拼写（CEFR B2–C1 英式学术英语）**：
   - 全篇统一 **British English**（`summarise`, `sterilisation`, `favour`, `programme`, `urbanisation`, `labour`, `centre`, `travelled`, `downwards`）；
@@ -26,8 +26,8 @@
 - **行内标记格式**：`{{answer|kind|zh}}`，单段 **8 ~ 10 个空**，在各句间均匀分布（禁止把一半空挤在第一句）。
 - **类型配比**：
   - `cohesion`：每段 **≥ 2 空**；
-  - `collocation`：每段 **≥ 3 空**；
-  - `data`：仅限 Task 1（Task 2 禁用 `data`），**禁止单挖裸数字/百分数**（如 `68%`），必须挖数据表达短语（如 `more than doubled`, `by far the highest`）。
+  - `collocation`：每段 **≥ 2 空命中本题 `collocations`（允许屈折变化）**，未命中本题 `collocations` 的一般搭配一律标 `cohesion`（不入词库）；
+  - `data`：仅限 Task 1 数值/倍数/比例数据表达（Task 2 及无数据流程图/地图题的名词短语禁用 `data`），**禁止单挖裸数字/百分数**（如 `68%`）。
 - **单空长度**：**1 ~ 4 词**（严格上限 ≤ 5 词）；同一段内被挖空的短语**不得在同段其他位置原样裸露**（防段内泄题）。
 - **中文提纲 `zhSummary`**：**纯中文（禁止夹杂任何 ≥ 4 字母英文词）**，55 ~ 110 汉字，准确覆盖本段全部核心论点、对比与逻辑转折。
 - **单空中文释义 `zh`**：贴合语境，例如逗号后的 `whereas` 释义必须写 `而`（禁写 `然而`，防止诱导学生写逗号拼接句）。

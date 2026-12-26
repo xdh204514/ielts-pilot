@@ -1,0 +1,161 @@
+{
+  "itemId": "starter:write:0009#p4",
+  "contentHash": "718949fb633eaf82bc8543dcbe74dab833af99eded40360926953b0ee978f64a",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Clearly reaffirms the 'advantages outweigh disadvantages' stance while resolving collaboration drawbacks through structured hybrid arrangements. Strong Band 8+ lexical precision, cohesion, and grammar."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 83,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0009#p4",
+            "reasons": [
+              "Clearly reaffirms the 'advantages outweigh disadvantages' stance while resolving collaboration drawbacks through structured hybrid arrangements. Strong Band 8+ lexical precision, cohesion, and grammar."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 43,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0009#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0009#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 348,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "In conclusion",
+            "erode spontaneous mentorship",
+            "greatly outweigh",
+            "In practice",
+            "structured hybrid working arrangements",
+            "bring teams together",
+            "Consequently",
+            "while",
+            "diverse talent pool",
+            "lasting benefits"
+          ],
+          "id": "starter:write:0009#p4",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "In conclusion",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "erode spontaneous mentorship",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "greatly outweigh",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "In practice",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "structured hybrid working arrangements",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "bring teams together",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "Consequently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "while",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "diverse talent pool",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "lasting benefits",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

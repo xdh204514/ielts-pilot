@@ -340,6 +340,7 @@ const UserProfileV7Schema = z.object({
   reminderTime: z.string().optional(),
   firstDayLessonId: z.string().optional(),
   firstDayTrialDone: z.boolean().optional(),
+  firstDayCompletedAt: z.number().optional(),
   postOnboardingOpens: z.number().int().nonnegative().optional(),
   showAllArenaEntrances: z.boolean().optional(),
   ttsSourceMode: z.enum(['auto', 'system_only']).optional(),

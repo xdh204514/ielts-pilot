@@ -9,10 +9,12 @@ import { countWritingWords, runLocalWritingCheck } from '../../engine/writingChe
 import {
   canSettleRevisionLoop,
   countKeptOriginalSentences,
+  createManualUpgradeCandidate,
   extractRevisionCandidates,
   recheckRevisedSentence,
   REVISION_ISSUE_LABELS,
   settleWritingRevisionLoop,
+  splitEssayIntoSentences,
   type RevisionCandidateItem,
 } from '../../engine/writingRevisionLoop';
 import type { AiEssayReview } from '../../types/pack';
@@ -24,6 +26,7 @@ export interface WritingRevisionLoopPanelProps {
   essayText: string;
   lessonId?: string;
   aiReview?: AiEssayReview | null;
+  onOpenChange?: (open: boolean) => void;
   onSettled: (v2Content: string, star3Lit: boolean) => void;
   onNotify: (msg: string) => void;
 }
@@ -35,14 +38,21 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
   essayText,
   lessonId,
   aiReview,
+  onOpenChange,
   onSettled,
   onNotify,
 }) => {
   const [open, setOpen] = useState(false);
   const [v1Snapshot, setV1Snapshot] = useState('');
   const [items, setItems] = useState<RevisionCandidateItem[]>([]);
+  const [manualMode, setManualMode] = useState(false);
   const [settling, setSettling] = useState(false);
   const [doneBanner, setDoneBanner] = useState(false);
+
+  const setLoopOpen = (next: boolean) => {
+    setOpen(next);
+    onOpenChange?.(next);
+  };
 
   const minWords = taskType === 'task1' ? 150 : 250;
   const currentWords = countWritingWords(essayText);
@@ -74,8 +84,9 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
     });
     setV1Snapshot(essayText);
     setItems(candidates);
+    setManualMode(candidates.length === 0);
     setDoneBanner(false);
-    setOpen(true);
+    setLoopOpen(true);
   };
 
   const handleRecheckOne = async (idx: number) => {
@@ -115,7 +126,7 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
       });
       playMilestoneChord();
       setDoneBanner(true);
-      setOpen(false);
+      setLoopOpen(false);
       onSettled(res.draftV2.content, res.star3Lit);
       if (res.star3Lit && lessonId) {
         onNotify(`🎉 已保存一稿与二稿并完成改写闭环，${lessonId} 点亮第 3★！`);
@@ -140,13 +151,24 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
             按「语法错误 &gt; 重复用词 &gt; 缺少衔接 &gt; 句子过长」提取最多 5 句逐句升级。
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => void handleStartLoop()}
-          className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition"
-        >
-          {open ? '重新扫描初稿' : '开启改写闭环'}
-        </button>
+        <div className="flex items-center gap-2">
+          {open && (
+            <button
+              type="button"
+              onClick={() => setLoopOpen(false)}
+              className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs transition"
+            >
+              收起并解锁编辑
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => void handleStartLoop()}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition"
+          >
+            {open ? '重新扫描初稿' : '开启改写闭环'}
+          </button>
+        </div>
       </div>
 
       {doneBanner && (
@@ -158,12 +180,32 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
       {open && (
         <div className="space-y-3 pt-2 border-t border-indigo-500/20">
           {items.length === 0 ? (
-            <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-emerald-700 dark:text-emerald-300 font-semibold">
-              ✓ 本地自检未发现待改写问题句，可直接点击下方「完成本篇」生成定稿版本。
+            <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">
+              <div className="text-emerald-700 dark:text-emerald-300 font-bold">
+                ✓ 本地自检未发现硬伤！请从下方初稿中自选 1 句进行表达升级，完成改写后即可结算并计 3★：
+              </div>
+              <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+                {splitEssayIntoSentences(v1Snapshot).map((sp) => (
+                  <button
+                    key={sp.sentenceIndex}
+                    type="button"
+                    onClick={() => {
+                      const picked = createManualUpgradeCandidate(v1Snapshot, sp.sentenceIndex);
+                      if (picked) setItems([picked]);
+                    }}
+                    className="w-full text-left p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 hover:bg-blue-50/40 dark:hover:bg-blue-950/30 transition"
+                  >
+                    <span className="font-mono font-extrabold text-blue-600 dark:text-blue-400 mr-2">
+                      第 {sp.sentenceIndex + 1} 句
+                    </span>
+                    <span className="text-slate-700 dark:text-slate-200">{sp.text}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           ) : (
             items.map((it, idx) => {
-              const otherAlreadyKept = keptCount >= 1 && !it.keptOriginal;
+              const otherAlreadyKept = (keptCount >= 1 && !it.keptOriginal) || items.length <= 1 || manualMode;
               return (
                 <div
                   key={it.sentenceIndex}

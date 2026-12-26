@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { db, getStudyDayKey } from '../db/db';
+import { isWithinFirstDayTomorrowPreviewWindow } from '../engine/firstDayFlow';
 import { humanizePlannerText } from '../engine/localPlannerL0';
 import type { PlaylistStep, StudyPlanRecord, UserProfileRecord } from '../types/pack';
 
@@ -26,6 +27,7 @@ interface FlowRunnerViewProps {
   streakDays?: number;
   liveDueCount?: number;
   liveDueConceptCount?: number;
+  tomorrowDueCount?: number;
   tomorrowNextLessonId?: string;
   onStartStep: (step: PlaylistStep, stepIndex: number) => void;
   onGoCourse: () => void;
@@ -43,6 +45,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   streakDays = 0,
   liveDueCount = 0,
   liveDueConceptCount = 0,
+  tomorrowDueCount,
   tomorrowNextLessonId,
   onStartStep,
   onGoCourse,
@@ -155,7 +158,8 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
               <span>· 已完成 {completedLessonsCount} 课</span>
               {liveDueCount > 0 && (
                 <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 font-bold">
-                  · 复习 {liveDueCount} 张卡（含 {liveDueConceptCount} 个要点）
+                  · 复习 {liveDueCount} 张卡
+                  {liveDueConceptCount > 0 ? `（含 ${liveDueConceptCount} 个要点）` : ''}
                 </span>
               )}
               {daysUntilExam !== null && daysUntilExam >= 0 && (
@@ -324,19 +328,20 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
         </div>
       </div>
 
-      {/* F-C Tomorrow Preview Card (visible after completing first-day flow) */}
-      {profile?.onboardingStage === 'done' && tomorrowNextLessonId && (
+      {/* F-C Tomorrow Preview Card (visible ONLY within 1 day after first-day completion) */}
+      {isWithinFirstDayTomorrowPreviewWindow(profile) && tomorrowNextLessonId && (
         <div className="p-4 sm:p-5 rounded-2xl border border-blue-500/25 bg-blue-600/5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
           <div className="space-y-0.5">
             <div className="font-extrabold text-blue-800 dark:text-blue-200 inline-flex items-center gap-1.5">
               <Calendar className="w-4 h-4" />
               <span>
-                明天预告：复习 {Math.max(1, liveDueCount)} 张卡 + 下一课 {tomorrowNextLessonId}
+                明天预告：复习 {Math.max(1, tomorrowDueCount ?? liveDueCount)} 张卡 + 下一课{' '}
+                {tomorrowNextLessonId}
               </span>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              每天坚持 {profile.dailyGoalMinutes || 30} 分钟
-              {profile.reminderTime ? `（已设每日 ${profile.reminderTime} 学习提醒）` : ''}，今天也可以继续完成上方清单。
+              每天坚持 {profile?.dailyGoalMinutes || 30} 分钟
+              {profile?.reminderTime ? `（已设每日 ${profile.reminderTime} 学习提醒）` : ''}，今天也可以继续完成上方清单。
             </p>
           </div>
           <button

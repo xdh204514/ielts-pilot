@@ -1,0 +1,182 @@
+{
+  "itemId": "starter:write:0010#p2",
+  "contentHash": "519d6fab270e0a673df4b1b17f30f6e35f674258202152402bac60b67bc7a5a3",
+  "riskLevel": "high",
+  "category": "writing_final6",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "Five lexical/collocational blanks (`rooted in`, `financial investment`, `tuition fees`, `labour market`, `acute skills shortages`) are misclassified as `kind: \"cohesion\"` instead of `\"collocation\"`, misleading IELTS learners on Cohesion & Coherence vs. Lexical Resource while parallel noun-phrase collocations (`marketable competencies`) are tagged `\"collocation\"`.",
+            "Unnatural verb-noun collocation in `narrow acute skills shortages` (a skills *gap* is narrowed, whereas acute skills *shortages* are alleviated, eased, or reduced — as reflected by the Chinese summary's `缓解严峻的技能短缺`)."
+          ],
+          "fix": "Change `kind` from `\"cohesion\"` to `\"collocation\"` for the five lexical/collocational blanks (`rooted in`, `financial investment`, `tuition fees`, `labour market`, and `acute skills shortages`), keeping `\"cohesion\"` only on the true cohesive devices (`Furthermore`, `For instance`, `Consequently`). Also replace `narrow` before `acute skills shortages` with a natural verb collocate such as `alleviate` or `ease` (updating downstream blank offsets accordingly).",
+          "model": "inherit",
+          "tokens": 293,
+          "raw": {
+            "fix": "Change `kind` from `\"cohesion\"` to `\"collocation\"` for the five lexical/collocational blanks (`rooted in`, `financial investment`, `tuition fees`, `labour market`, and `acute skills shortages`), keeping `\"cohesion\"` only on the true cohesive devices (`Furthermore`, `For instance`, `Consequently`). Also replace `narrow` before `acute skills shortages` with a natural verb collocate such as `alleviate` or `ease` (updating downstream blank offsets accordingly).",
+            "id": "starter:write:0010#p2",
+            "reasons": [
+              "Five lexical/collocational blanks (`rooted in`, `financial investment`, `tuition fees`, `labour market`, `acute skills shortages`) are misclassified as `kind: \"cohesion\"` instead of `\"collocation\"`, misleading IELTS learners on Cohesion & Coherence vs. Lexical Resource while parallel noun-phrase collocations (`marketable competencies`) are tagged `\"collocation\"`.",
+              "Unnatural verb-noun collocation in `narrow acute skills shortages` (a skills *gap* is narrowed, whereas acute skills *shortages* are alleviated, eased, or reduced — as reflected by the Chinese summary's `缓解严峻的技能短缺`)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Exam/pedagogical defect in blank `kind` labels: five lexical collocations/noun phrases (`\"rooted in\"`, `\"financial investment\"`, `\"tuition fees\"`, `\"labour market\"`, `\"acute skills shortages\"`) are mislabeled as `\"cohesion\"` rather than `\"collocation\"`; only `\"Furthermore\"`, `\"For instance\"`, and `\"Consequently\"` are cohesive devices.",
+            "Language/collocation defect: `\"narrow acute skills shortages\"` is a non-idiomatic verb-noun blend (native usage narrows a *gap* or *deficit*, whereas *shortages* are alleviated, eased, reduced, or addressed — as reflected in `zhSummary` using \"缓解\")."
+          ],
+          "fix": "1. Change `kind` from `\"cohesion\"` to `\"collocation\"` on the five non-cohesive blanks: `\"rooted in\"`, `\"financial investment\"`, `\"tuition fees\"`, `\"labour market\"`, and `\"acute skills shortages\"`. 2. Replace `\"narrow acute skills shortages\"` with `\"alleviate acute skills shortages\"` (or `\"ease\"` / `\"address\"` acute skills shortages, matching `zhSummary`'s \"缓解\") and update the character offsets of `\"acute skills shortages\"` and `\"Consequently\"` accordingly.",
+          "model": "inherit",
+          "tokens": 304,
+          "raw": {
+            "fix": "1. Change `kind` from `\"cohesion\"` to `\"collocation\"` on the five non-cohesive blanks: `\"rooted in\"`, `\"financial investment\"`, `\"tuition fees\"`, `\"labour market\"`, and `\"acute skills shortages\"`. 2. Replace `\"narrow acute skills shortages\"` with `\"alleviate acute skills shortages\"` (or `\"ease\"` / `\"address\"` acute skills shortages, matching `zhSummary`'s \"缓解\") and update the character offsets of `\"acute skills shortages\"` and `\"Consequently\"` accordingly.",
+            "id": "starter:write:0010#p2",
+            "reasons": [
+              "Exam/pedagogical defect in blank `kind` labels: five lexical collocations/noun phrases (`\"rooted in\"`, `\"financial investment\"`, `\"tuition fees\"`, `\"labour market\"`, `\"acute skills shortages\"`) are mislabeled as `\"cohesion\"` rather than `\"collocation\"`; only `\"Furthermore\"`, `\"For instance\"`, and `\"Consequently\"` are cohesive devices.",
+              "Language/collocation defect: `\"narrow acute skills shortages\"` is a non-idiomatic verb-noun blend (native usage narrows a *gap* or *deficit*, whereas *shortages* are alleviated, eased, reduced, or addressed — as reflected in `zhSummary` using \"缓解\")."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Five blanks (`rooted in`, `financial investment`, `tuition fees`, `labour market`, and `acute skills shortages`) are mislabeled with `kind: \"cohesion\"`, even though they are lexical/prepositional collocations rather than cohesive devices—misleading IELTS learners about Coherence & Cohesion vs. Lexical Resource.",
+            "The phrase `\"help narrow acute skills shortages\"` is an unidiomatic verb-noun collocation (`narrow` pairs with *skills gaps*, whereas *shortages* pairs with *alleviate*, *ease*, or *reduce*, matching `zhSummary`'s `缓解严峻的技能短缺`)."
+          ],
+          "fix": "Change `kind` from `\"cohesion\"` to `\"collocation\"` on the five non-cohesive blanks (`rooted in`, `financial investment`, `tuition fees`, `labour market`, and `acute skills shortages`), leaving `\"cohesion\"` only on `Furthermore`, `For instance`, and `Consequently`. Also replace `\"help narrow acute skills shortages\"` with `\"help alleviate acute skills shortages\"` (or `\"help ease acute skills shortages\"`) and update the trailing blank offsets accordingly.",
+          "model": "inherit",
+          "tokens": 283,
+          "raw": {
+            "fix": "Change `kind` from `\"cohesion\"` to `\"collocation\"` on the five non-cohesive blanks (`rooted in`, `financial investment`, `tuition fees`, `labour market`, and `acute skills shortages`), leaving `\"cohesion\"` only on `Furthermore`, `For instance`, and `Consequently`. Also replace `\"help narrow acute skills shortages\"` with `\"help alleviate acute skills shortages\"` (or `\"help ease acute skills shortages\"`) and update the trailing blank offsets accordingly.",
+            "id": "starter:write:0010#p2",
+            "reasons": [
+              "Five blanks (`rooted in`, `financial investment`, `tuition fees`, `labour market`, and `acute skills shortages`) are mislabeled with `kind: \"cohesion\"`, even though they are lexical/prepositional collocations rather than cohesive devices—misleading IELTS learners about Coherence & Cohesion vs. Lexical Resource.",
+              "The phrase `\"help narrow acute skills shortages\"` is an unidiomatic verb-noun collocation (`narrow` pairs with *skills gaps*, whereas *shortages* pairs with *alleviate*, *ease*, or *reduce*, matching `zhSummary`'s `缓解严峻的技能短缺`)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "reject",
+        "reasons": [
+          "starter:write:0010#p2 blank #5: target='marketable competencies' (hint `m_________ c___________ (2)`) clashes with same-length/same-initial 'marketable capabilities'."
+        ],
+        "fix": "starter:write:0010#p2 blank #5: target='marketable competencies' (hint `m_________ c___________ (2)`) clashes with same-length/same-initial 'marketable capabilities'.",
+        "model": "flash",
+        "tokens": 368,
+        "raw": {
+          "ambiguous": [
+            {
+              "alt": "marketable capabilities",
+              "blankNum": 5
+            }
+          ],
+          "guesses": [
+            "rooted in",
+            "financial investment",
+            "tuition fees",
+            "equip graduates with",
+            "marketable competencies",
+            "furthermore",
+            "labour market",
+            "for instance",
+            "acute skills shortages",
+            "consequently"
+          ],
+          "id": "starter:write:0010#p2",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "rooted in",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "financial investment",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "tuition fees",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "equip graduates with",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "marketable competencies",
+              "hasCompetingAlternative": true,
+              "competingAlternative": "marketable capabilities"
+            },
+            {
+              "blankNum": 6,
+              "guess": "furthermore",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "labour market",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "for instance",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "acute skills shortages",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "consequently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

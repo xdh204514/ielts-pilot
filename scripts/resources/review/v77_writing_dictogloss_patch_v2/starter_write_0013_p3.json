@@ -1,0 +1,156 @@
+{
+  "itemId": "starter:write:0013#p3",
+  "contentHash": "ca6ab3a583da181820f1571de9f01ab42cca70fd2746b73088afde837ff38a8a",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Solid Band 7.5–8 solutions body paragraph that aligns directly with the causes in body1 through concrete in-prison rehabilitation and post-release transition measures.",
+            "Accurate, wide-ranging lexis ('accredited vocational training', 'transitional tax incentives', 'smooth reintegration') and error-free grammar; despite slightly frequent sentence-initial linkers, cohesion remains well within Band 7+ standards."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 113,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0013#p3",
+            "reasons": [
+              "Solid Band 7.5–8 solutions body paragraph that aligns directly with the causes in body1 through concrete in-prison rehabilitation and post-release transition measures.",
+              "Accurate, wide-ranging lexis ('accredited vocational training', 'transitional tax incentives', 'smooth reintegration') and error-free grammar; despite slightly frequent sentence-initial linkers, cohesion remains well within Band 7+ standards."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 52,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0013#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0013#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 329,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "high rates of recidivism",
+            "To begin with",
+            "accredited vocational training",
+            "In addition",
+            "before",
+            "Equally",
+            "Meanwhile",
+            "Therefore",
+            "smooth reintegration"
+          ],
+          "id": "starter:write:0013#p3",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "high rates of recidivism",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "To begin with",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "accredited vocational training",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "In addition",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "before",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "Equally",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "Meanwhile",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "Therefore",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "smooth reintegration",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 9
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "itemId": "starter:write:0001#p4",
+  "contentHash": "94b6cb75087db4e30b76837b6fb6b4d509922c3440c6cecd61eb2fbe61a633b8",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All figures, percentage-point differences (6, 43, 7, 27, 46), proportional drops (quarter of 28%), and 2020 ratios (21% < half of 44% and < third of 68%) match the chart data accurately, with no cause speculation and strong Band 8 lexical/grammatical control."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 87,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0001#p4",
+            "reasons": [
+              "All figures, percentage-point differences (6, 43, 7, 27, 46), proportional drops (quarter of 28%), and 2020 ratios (21% < half of 44% and < third of 68%) match the chart data accurately, with no cause speculation and strong Band 8 lexical/grammatical control."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 88,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0001#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0001#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 346,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "Turning to",
+            "within a narrow range",
+            "wide margin",
+            "Thereafter",
+            "percentage points",
+            "By comparison",
+            "steady downward trajectory",
+            "whereas",
+            "Although",
+            "least favoured option"
+          ],
+          "id": "starter:write:0001#p4",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "Turning to",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "within a narrow range",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "wide margin",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "Thereafter",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "percentage points",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "By comparison",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "steady downward trajectory",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "whereas",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "Although",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "least favoured option",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    }
+  ]
+}

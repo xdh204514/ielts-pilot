@@ -1,0 +1,185 @@
+{
+  "itemId": "starter:write:0007#p3",
+  "contentHash": "4f7a4f2560732ecd0ef8f0024161899aa31fce206ce86614aade2df328ce1c79",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": false,
+  "objectiveErrors": [
+    "starter:write:0007#p3 blank #8: answer length outside 1..5 words"
+  ],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Accurately reports all 1995-to-present changes in the north-west, north-east, and central access zones with appropriate map tenses and transformation verbs; no speculation or factual errors; Band 8+ quality."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 78,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0007#p3",
+            "reasons": [
+              "Accurately reports all 1995-to-present changes in the north-west, north-east, and central access zones with appropriate map tenses and transformation verbs; no speculation or factual errors; Band 8+ quality."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0007#p3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "zhSummary contradicts the 1995-vs-today timeline: \"1995年西北角鱼类加工厂连同起重机已拆除\" reads as if the factory and cranes had already been demolished in 1995, whereas in 1995 they occupied the north-west corner and have been demolished/cleared today."
+          ],
+          "fix": "Clarify the 1995-vs-today contrast (and track retention) in zhSummary, e.g.: \"首先看北区：1995年西北角原为鱼类加工厂连同起重机，然而如今均已拆除清理，为海事博物馆与广场腾出空间。同样，东北曾为货运码头，而今建游艇港与渡轮码头。中轴原货运铁路得以保留并改为客运有轨电车线。因此，该区摆脱繁重货运作业，转向文化、休闲与公交。\"",
+          "model": "inherit",
+          "tokens": 76,
+          "raw": {
+            "fix": "Clarify the 1995-vs-today contrast (and track retention) in zhSummary, e.g.: \"首先看北区：1995年西北角原为鱼类加工厂连同起重机，然而如今均已拆除清理，为海事博物馆与广场腾出空间。同样，东北曾为货运码头，而今建游艇港与渡轮码头。中轴原货运铁路得以保留并改为客运有轨电车线。因此，该区摆脱繁重货运作业，转向文化、休闲与公交。\"",
+            "id": "starter:write:0007#p3",
+            "reasons": [
+              "zhSummary contradicts the 1995-vs-today timeline: \"1995年西北角鱼类加工厂连同起重机已拆除\" reads as if the factory and cranes had already been demolished in 1995, whereas in 1995 they occupied the north-west corner and have been demolished/cleared today."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 332,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "Turning first to",
+            "alongside",
+            "however",
+            "make way for",
+            "Similarly",
+            "whereas",
+            "yet",
+            "a passenger tramway",
+            "Consequently",
+            "heavy freight handling"
+          ],
+          "id": "starter:write:0007#p3",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "Turning first to",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "alongside",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "however",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "make way for",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "Similarly",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "whereas",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "yet",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "a passenger tramway",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "Consequently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "heavy freight handling",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    },
+    {
+      "round_index": 1,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0007#p3 (body): word count 139 outside [50, 90]"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0007#p3 blank #8: answer length outside 1..5 words"
+      ],
+      "perspectives": {},
+      "simulation": null
+    }
+  ]
+}

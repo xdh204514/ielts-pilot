@@ -1,0 +1,188 @@
+{
+  "itemId": "starter:write:0003#p1",
+  "contentHash": "b33c9e2892ad282af59493d2b2a621b43a6e6a93672e1440d9d668c37d3dafcc",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Accurately introduces the 2023 five-country household income expenditure table, all four spending categories, percentage measurement, and the main inverse-pattern feature with no speculation and solid Band 7.5+ prose."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 87,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0003#p1",
+            "reasons": [
+              "Accurately introduces the 2023 five-country household income expenditure table, all four spending categories, percentage measurement, and the main inverse-pattern feature with no speculation and solid Band 7.5+ prose."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Tense error: the table reports data from a completed past year (2023), so the embedded clauses describing those findings require the past simple ('accounted', 'exhibited') rather than the present simple ('account', 'exhibit')."
+          ],
+          "fix": "Change 'showing which categories account for the lion's share and where nations exhibit an inverse spending pattern' to 'showing which categories accounted for the lion's share and where nations exhibited an inverse spending pattern'.",
+          "model": "inherit",
+          "tokens": 88,
+          "raw": {
+            "fix": "Change 'showing which categories account for the lion's share and where nations exhibit an inverse spending pattern' to 'showing which categories accounted for the lion's share and where nations exhibited an inverse spending pattern'.",
+            "id": "starter:write:0003#p1",
+            "reasons": [
+              "Tense error: the table reports data from a completed past year (2023), so the embedded clauses describing those findings require the past simple ('accounted', 'exhibited') rather than the present simple ('account', 'exhibit')."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0003#p1",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 346,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "breaks down",
+            "devoted to",
+            "Specifically",
+            "compares",
+            "household budgets",
+            "expressed in percentage terms",
+            "In addition",
+            "encompass",
+            "the lion's share",
+            "an inverse spending pattern"
+          ],
+          "id": "starter:write:0003#p1",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "breaks down",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "devoted to",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "Specifically",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "compares",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "household budgets",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "expressed in percentage terms",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "In addition",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "encompass",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "the lion's share",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "an inverse spending pattern",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0003#p1",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

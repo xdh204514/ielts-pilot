@@ -412,17 +412,47 @@ export function countKeptOriginalSentences(
   return items.filter((it) => it.keptOriginal).length;
 }
 
+export function createManualUpgradeCandidate(
+  essayText: string,
+  sentenceIndex: number
+): RevisionCandidateItem | null {
+  const spans = splitEssayIntoSentences(essayText);
+  const sp = spans.find((s) => s.sentenceIndex === sentenceIndex);
+  if (!sp) return null;
+  return {
+    sentenceIndex: sp.sentenceIndex,
+    before: sp.text,
+    after: sp.text,
+    issueTags: [],
+    issueMessages: ['本地自检未发现明显问题；请自选 1 句进行词汇或句式升级后完成定稿'],
+    targetRepeatedWords: [],
+    keptOriginal: false,
+    keepReason: '',
+    checkedOnce: false,
+    resolved: false,
+  };
+}
+
 /**
  * F-B (B2 Step 3): Enforces:
- *  - "保留原句并说明理由" used AT MOST 1 time (`keptCount <= 1`), with non-empty reason;
+ *  - At least 1 sentence MUST be included in the revision loop (if auto-check found 0, user
+ *    must self-pick 1 sentence to upgrade);
+ *  - "保留原句并说明理由" used AT MOST 1 time (`keptCount <= 1`), with non-empty reason,
+ *    and at least 1 sentence must be genuinely revised (cannot skip the entire loop by keeping the only sentence);
  *  - Every non-kept candidate sentence must be genuinely edited (`after !== before`) and checked.
  */
 export function canSettleRevisionLoop(
   items: readonly RevisionCandidateItem[]
 ): { ok: boolean; reason?: string } {
+  if (items.length === 0) {
+    return { ok: false, reason: '请至少选择 1 个句子完成改写升级后再结算' };
+  }
   const kept = items.filter((it) => it.keptOriginal);
   if (kept.length > 1) {
     return { ok: false, reason: '「保留原句」最多只能使用 1 句' };
+  }
+  if (kept.length === items.length) {
+    return { ok: false, reason: '至少需要完成 1 句实质改写后才能结算定稿' };
   }
   for (const k of kept) {
     if ((k.keepReason || '').trim().length < 2) {
@@ -492,8 +522,20 @@ export async function settleWritingRevisionLoop(params: {
 
   const now = params.nowMs ?? Date.now();
   const baseKey = params.lessonId ? `${params.promptId}:${params.lessonId}` : params.promptId;
-  const v1Id = `${baseKey}:v1`;
-  const v2Id = `${baseKey}:v2`;
+  const existingDrafts = await db.writingDrafts.toArray();
+  const seqPattern = new RegExp(`^${baseKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:r(\\d+):v2$`);
+  let maxSeq = 0;
+  for (const d of existingDrafts) {
+    const m = seqPattern.exec(d.draftId);
+    if (m) {
+      maxSeq = Math.max(maxSeq, Number(m[1]));
+    } else if (d.draftId === `${baseKey}:v2`) {
+      maxSeq = Math.max(maxSeq, 1);
+    }
+  }
+  const nextSeq = maxSeq + 1;
+  const v1Id = `${baseKey}:r${nextSeq}:v1`;
+  const v2Id = `${baseKey}:r${nextSeq}:v2`;
   const minWords = params.taskType === 'task1' ? 150 : 250;
 
   const v2Content = assembleRevisedEssay(params.v1Content, params.items);

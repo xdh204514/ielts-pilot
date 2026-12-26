@@ -317,7 +317,7 @@ def run_objective_gate(
         wc = count_words(parsed["text"])
         is_body = expected_roles[idx] in ("body1", "body2")
         min_wc = 120 if is_body else 50
-        max_wc = 178
+        max_wc = 180 if is_body else 90
         if wc < min_wc or wc > max_wc:
             errors.append(f"{para_id} ({role}): word count {wc} outside required [{min_wc}, {max_wc}]")
 

@@ -1,0 +1,197 @@
+{
+  "itemId": "starter:write:0003#p4",
+  "contentHash": "ed8c9ee631b5728c405b82bc02109e909d8b66ab80fb3c84fbcfe1c279200cdb",
+  "riskLevel": "high",
+  "category": "writing_dictogloss_patch",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All food and transport figures, rankings, multiples (36% nearly triple 13%; 32% exactly double 16% and well over twice 14%), and ranges (11%–16%, 5pp gap) match the table with zero speculation and strong Band 8+ coherence and lexis."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 87,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0003#p4",
+            "reasons": [
+              "All food and transport figures, rankings, multiples (36% nearly triple 13%; 32% exactly double 16% and well over twice 14%), and ranges (11%–16%, 5pp gap) match the table with zero speculation and strong Band 8+ coherence and lexis."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Collocation and comparison error: 'the Canadian peak' misapplies dynamic time-series vocabulary ('peak') to a static single-year (2023) figure, collocates unnaturally with the nationality adjective 'Canadian', and creates a faulty comparison between a country ('Japan') and a figure ('peak')."
+          ],
+          "fix": "Replace 'behind the Canadian peak' with 'behind Canada' (or 'below Canada's leading figure').",
+          "model": "inherit",
+          "tokens": 88,
+          "raw": {
+            "fix": "Replace 'behind the Canadian peak' with 'behind Canada' (or 'below Canada's leading figure').",
+            "id": "starter:write:0003#p4",
+            "reasons": [
+              "Collocation and comparison error: 'the Canadian peak' misapplies dynamic time-series vocabulary ('peak') to a static single-year (2023) figure, collocates unnaturally with the nationality adjective 'Canadian', and creates a faulty comparison between a country ('Japan') and a figure ('peak')."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 26,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0003#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": {
+        "perspective": "simulation",
+        "verdict": "pass",
+        "reasons": [],
+        "fix": "",
+        "model": "flash",
+        "tokens": 346,
+        "raw": {
+          "ambiguous": [],
+          "guesses": [
+            "In contrast",
+            "an inverse spending pattern",
+            "by a wide margin",
+            "Put differently",
+            "nearly triple",
+            "exactly double",
+            "Turning finally to",
+            "within a narrow band",
+            "registered",
+            "whereas"
+          ],
+          "id": "starter:write:0003#p4",
+          "answers": [
+            {
+              "blankNum": 1,
+              "guess": "In contrast",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 2,
+              "guess": "an inverse spending pattern",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 3,
+              "guess": "by a wide margin",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 4,
+              "guess": "Put differently",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 5,
+              "guess": "nearly triple",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 6,
+              "guess": "exactly double",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 7,
+              "guess": "Turning finally to",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 8,
+              "guess": "within a narrow band",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 9,
+              "guess": "registered",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            },
+            {
+              "blankNum": 10,
+              "guess": "whereas",
+              "hasCompetingAlternative": false,
+              "competingAlternative": ""
+            }
+          ],
+          "expectedCount": 10
+        },
+        "error_detail": null
+      }
+    },
+    {
+      "round_index": 1,
+      "objective_passed": false,
+      "objective_errors": [
+        "starter:write:0003#p4 (body): word count 135 outside [50, 90]"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 28,
+          "raw": {
+            "fix": "",
+            "id": "starter:write:0003#p4",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "fix": "1) Replace the 4 map-label noun blanks (`fish processing factory`, `maritime museum`, `cargo pier`, `passenger tramway`) with transferable IELTS Task 1 writing collocations already in the paragraph (e.g., `was occupied ... by` / `previously featured`, `now accommodates`, `has been retained`, `mark a clear shift`). 2) Extend `demolished to make way` to `demolished to make way for` (zh: `拆除以腾出空间建造` or `被拆除以给……让路`) so the fixed preposition is kept intact, and consider swapping basic `however` for `Taken together` (`综上`) as a higher-value cohesion blank. 3) Update the end of `zhSummary` from `标志着从重工业转向文化与休闲` to `标志着从重工业转向文化、休闲与本地公共交通` so it covers `local public transport`. 4) Optionally simplify `改造复用为` to `改造并重新利用为` or `改作` for more natural B1/B2 Chinese.",
+      "id": "starter:write:0007#p3",
+      "reasons": [
+        "Blank-value defect: 4 of the 6 `collocation` blanks (`fish processing factory`, `maritime museum`, `cargo pier`, `passenger tramway`) are one-off harbour-map facility labels (already provided on IELTS Task 1 diagrams) rather than reusable writing collocations, while high-value transferable Task 1 expressions in the same paragraph (`previously featured`, `now accommodates`, `newly constructed`, `has been retained`, `Taken together`, `mark a clear shift`) are left unblanked.",
+        "Collocation boundary & cohesion value defect: `demolished to make way` clips off its mandatory preposition `for` (inconsistent with `repurposed as`, which keeps `as`), and `however` tests an overly basic A2/B1 connector instead of `Taken together`.",
+        "zhSummary omission: the concluding sentence (`标志着从重工业转向文化与休闲`) omits the third key point in the English text (`and local public transport`), dropping the public-transport role of the ferry terminal and passenger tramway."
+      ],
+      "verdict": "reject"
+    }
+  ]
+}

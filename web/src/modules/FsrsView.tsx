@@ -263,8 +263,8 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   const [diffResult, setDiffResult] = useState<PureSpellDiffResult | null>(null);
   const [pendingMistakeId, setPendingMistakeId] = useState<string | undefined>(undefined);
   const [batchDone, setBatchDone] = useState(0);
-  const [batchConceptDone, setBatchConceptDone] = useState(0);
   const [batchCorrect, setBatchCorrect] = useState(0);
+  const [batchQueueIds, setBatchQueueIds] = useState<string[] | null>(null);
   const [showBatchSummary, setShowBatchSummary] = useState(false);
   const [undoStack, setUndoStack] = useState<FsrsUndoToken[]>([]);
   const [aheadDoneIds, setAheadDoneIds] = useState<string[]>([]);
@@ -406,36 +406,47 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     return allCards.filter((c) => c.due <= nowCutoff);
   }, [allCards, nowCutoff]);
 
+  const cardsById = useMemo(() => {
+    const map = new Map<string, FsrsCardRecord>();
+    for (const c of allCards || []) map.set(c.cardId, c);
+    return map;
+  }, [allCards]);
+
+  // Reset frozen batch queue when switching modes or lesson filters
+  useEffect(() => {
+    setBatchQueueIds(null);
+  }, [activeLessonId, practiceAhead]);
+
+  // Build the mixed batch queue ONCE at batch start; never re-sort on every answer
+  useEffect(() => {
+    if (activeLessonId || showBatchSummary || !allCards) return;
+    if (batchQueueIds !== null) return;
+    if (dueCards.length > 0) {
+      const mixed = buildMixedFsrsBatchQueue(dueCards, 15, MAX_CONCEPT_CARDS_PER_BATCH);
+      setBatchQueueIds(mixed.map((c) => c.cardId));
+      return;
+    }
+    if (practiceAhead) {
+      const doneSet = new Set(aheadDoneIds);
+      const candidates = allCards.filter((c) => !doneSet.has(c.cardId));
+      if (candidates.length > 0) {
+        const mixed = buildMixedFsrsBatchQueue(candidates, 10, MAX_CONCEPT_CARDS_PER_BATCH);
+        setBatchQueueIds(mixed.map((c) => c.cardId));
+      }
+    }
+  }, [activeLessonId, aheadDoneIds, allCards, batchQueueIds, dueCards, practiceAhead, showBatchSummary]);
+
   const activeQueue = useMemo(() => {
     if (!allCards) return [];
     if (activeLessonId) {
       const goodIds = lessonGoodCardIds || new Set<string>();
       return lessonCards.filter((c) => !goodIds.has(c.cardId));
     }
-    const remainingSlots = Math.max(1, 15 - batchDone);
-    const remainingConceptSlots = Math.max(0, MAX_CONCEPT_CARDS_PER_BATCH - batchConceptDone);
-    if (dueCards.length > 0) {
-      return buildMixedFsrsBatchQueue(dueCards, remainingSlots, remainingConceptSlots);
-    }
-    if (!practiceAhead) return [];
-    const doneSet = new Set(aheadDoneIds);
-    const candidates = allCards.filter((c) => !doneSet.has(c.cardId));
-    return buildMixedFsrsBatchQueue(
-      candidates,
-      Math.min(10, remainingSlots),
-      remainingConceptSlots
-    );
-  }, [
-    activeLessonId,
-    aheadDoneIds,
-    allCards,
-    batchConceptDone,
-    batchDone,
-    dueCards,
-    lessonCards,
-    lessonGoodCardIds,
-    practiceAhead,
-  ]);
+    if (!batchQueueIds) return [];
+    return batchQueueIds
+      .map((id) => cardsById.get(id))
+      .filter((c): c is FsrsCardRecord => Boolean(c));
+  }, [activeLessonId, allCards, batchQueueIds, cardsById, lessonCards, lessonGoodCardIds]);
 
   useEffect(() => {
     if (activeLessonId && lessonCards.length > 0 && activeQueue.length === 0) {
@@ -565,6 +576,9 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       });
 
       setUndoStack((prev) => [...prev, token]);
+      if (!activeLessonId) {
+        setBatchQueueIds((prev) => (prev ? prev.slice(1) : prev));
+      }
       if (ratingNum >= 3 && spellOk) setBatchCorrect((c) => c + 1);
       setFlipped(false);
       setTyped('');
@@ -572,9 +586,8 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       setPendingMistakeId(undefined);
       setNowCutoff(Date.now());
 
-      const shouldFinishBatch =
-        !activeLessonId &&
-        (nextBatchDone >= 15 || (activeQueue.length <= 1 && dueCards.length > 1));
+      const remainingAfter = activeQueue.length - 1;
+      const shouldFinishBatch = !activeLessonId && (nextBatchDone >= 15 || remainingAfter <= 0);
       if (shouldFinishBatch) {
         playMilestoneChord();
         setBatchDone(nextBatchDone);
@@ -618,7 +631,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
           deviceType: useSoftKeyboard ? 'touch-pad' : 'desktop-kb',
         });
       }
-      const token = await gradeFsrsCard(currentCard, params.ratingNum, mistakeId, {
+      await gradeFsrsCard(currentCard, params.ratingNum, mistakeId, {
         spellOk: true,
         isPracticeAhead: isUnexpiredAheadCard,
         lastOptionOrder: params.shownOptions,
@@ -627,21 +640,21 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
         setAheadDoneIds((prev) => [...prev, currentCard.cardId]);
       }
       const nextBatchDone = batchDone + 1;
-      const nextConceptDone = batchConceptDone + 1;
       await recordPracticeActivity({
         field: 'reviewsCount',
         delta: 1,
-        completedStepId: nextBatchDone >= 10 || dueCards.length <= 1 ? 'step_fsrs' : undefined,
+        completedStepId: nextBatchDone >= 10 || activeQueue.length <= 1 ? 'step_fsrs' : undefined,
       });
 
-      setUndoStack((prev) => [...prev, token]);
+      // Concept cards intentionally do NOT enter the undo stack
+      if (!activeLessonId) {
+        setBatchQueueIds((prev) => (prev ? prev.slice(1) : prev));
+      }
       if (params.isCorrect) setBatchCorrect((c) => c + 1);
-      setBatchConceptDone(nextConceptDone);
       setNowCutoff(Date.now());
 
-      const shouldFinishBatch =
-        !activeLessonId &&
-        (nextBatchDone >= 15 || (activeQueue.length <= 1 && dueCards.length > 1));
+      const remainingAfter = activeQueue.length - 1;
+      const shouldFinishBatch = !activeLessonId && (nextBatchDone >= 15 || remainingAfter <= 0);
       if (shouldFinishBatch) {
         playMilestoneChord();
         setBatchDone(nextBatchDone);
@@ -653,10 +666,8 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     [
       activeLessonId,
       activeQueue.length,
-      batchConceptDone,
       batchDone,
       currentCard,
-      dueCards.length,
       isUnexpiredAheadCard,
       useSoftKeyboard,
     ]
@@ -669,8 +680,12 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     if (last.practiceOnly) {
       setAheadDoneIds((prev) => prev.filter((id) => id !== last.previousCard.cardId));
     }
-    if (isConceptFsrsCard(last.previousCard)) {
-      setBatchConceptDone((c) => Math.max(0, c - 1));
+    if (!activeLessonId) {
+      setBatchQueueIds((prev) =>
+        prev
+          ? [last.previousCard.cardId, ...prev.filter((id) => id !== last.previousCard.cardId)]
+          : [last.previousCard.cardId]
+      );
     }
     setUndoStack((prev) => prev.slice(0, -1));
     setBatchDone((d) => Math.max(0, d - 1));
@@ -681,7 +696,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     setPendingMistakeId(undefined);
     setNowCutoff(Date.now());
     onNotify('已退回上一张卡片');
-  }, [onNotify, undoStack]);
+  }, [activeLessonId, onNotify, undoStack]);
 
   useEffect(() => {
     if (isMistakesOnly || subTab !== 'review' || showBatchSummary) return;
@@ -947,8 +962,8 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                     type="button"
                     onClick={() => {
                       setBatchDone(0);
-                      setBatchConceptDone(0);
                       setBatchCorrect(0);
+                      setBatchQueueIds(null);
                       setShowBatchSummary(false);
                     }}
                     className="px-5 py-2.5 rounded-2xl bg-blue-600 text-white font-bold"
@@ -1024,7 +1039,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                       onClick={() => {
                         setAheadDoneIds([]);
                         setBatchDone(0);
-                        setBatchConceptDone(0);
+                        setBatchQueueIds(null);
                         setBatchCorrect(0);
                         setPracticeAhead(true);
                         setNowCutoff(Date.now());
