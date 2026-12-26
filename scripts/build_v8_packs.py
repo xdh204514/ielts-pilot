@@ -41,6 +41,7 @@ from v6_data.stage5_6 import LESSONS_STAGE_5_6_V6  # noqa: E402
 PACKS_DIR = ROOT / "web" / "public" / "packs"
 V8_DIR = PACKS_DIR / "v8"
 STAGING_DIR = ROOT / "scripts" / "resources" / "build" / "lookup_staging"
+TUTOR_GUIDES_BUNDLE_PATH = ROOT / "scripts" / "resources" / "build" / "v8_tutor_guides_180.json"
 WRITING_MODELS_PATH = ROOT / "scripts" / "resources" / "build" / "writing_model_paragraphs.json"
 AUDIO_DIR = ROOT / "web" / "public" / "audio"
 
@@ -353,6 +354,10 @@ def ensure_source(obj: dict) -> dict:
 
 
 def load_tutor_guides() -> Dict[str, Dict[str, Any]]:
+    if TUTOR_GUIDES_BUNDLE_PATH.exists():
+        tutor_map = json.loads(TUTOR_GUIDES_BUNDLE_PATH.read_text(encoding="utf-8"))
+        assert len(tutor_map) == 180, f"Expected 180 tutorGuides in bundle, got {len(tutor_map)}"
+        return tutor_map
     tutor_map: Dict[str, Dict[str, Any]] = {}
     for pair in ("s1_2", "s3_4", "s5_6"):
         p = STAGING_DIR / f"done_slides_{pair}.json"
