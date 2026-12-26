@@ -27,6 +27,7 @@ jobs:
         run: |
           python3 scripts/build_starter_pack.py
           python3 scripts/build_v6_curriculum.py
+          python3 scripts/apply_v77_writing_dictogloss.py
 
       - name: Run full A2 content linter
         run: |

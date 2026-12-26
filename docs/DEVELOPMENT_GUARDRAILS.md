@@ -105,8 +105,10 @@
   - 大体积拓展音频（如《走遍美国》）统一托管至 Cloudflare R2，禁止塞入 Git 仓库与前端构建产物。
   - 严守 `scripts/check_bundle_budget.py` 体积预算：**首屏 `app-v7` ≤ 250 KB raw / ≤ 90 KB gzip，任意懒加载 chunk ≤ 200 KB**。
 
-### 3.3 面向用户的发版必须同步递增版本号
-- 每次修复线上问题或发布新功能时，递增 `web/package.json` 的 `version`（语义化版本），确保用户在侧边栏 / 顶栏一眼能核对线上已更新到最新构建。
+### 3.3 面向用户的发版必须同步递增版本号并确保 CI 全链路一致
+- 每次修复线上问题或发布新功能时，同步递增 `web/package.json` 与 `web/package-lock.json` 的 `version`（语义化版本），确保用户在侧边栏 / 顶栏一眼能核对线上已更新到最新构建。
+- **CI 构建链同步红线**：若新增数据后处理脚本（如 `scripts/apply_v77_writing_dictogloss.py`），必须同步接入 `.github/workflows/deploy.yml`，严禁只在本地手动生成 JSON 而遗漏 CI 重建步骤（否则 CI 执行 `build_v6_curriculum.py` 会把后处理产物覆盖回旧版导致单测失败、线上停滞）。
+- 推送后务必核查 GitHub Actions 最新一次 workflow 运行状态为 `success`，不能假设 `git push` 即等于线上生效。
 
 ---
 
