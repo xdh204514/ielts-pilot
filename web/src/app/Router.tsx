@@ -20,7 +20,13 @@ export type PracticeModuleId =
 
 export type AppRoute =
   | { top: 'today' }
-  | { top: 'course'; stageId?: StageId; lessonId?: string }
+  | {
+      top: 'course';
+      stageId?: StageId;
+      lessonId?: string;
+      extraTab?: 'fausa';
+      actId?: string;
+    }
   | { top: 'me'; section: MeSectionId }
   | {
       top: 'practice';
@@ -68,6 +74,10 @@ export function parseHashRoute(rawHash: string): AppRoute {
   const head = segs[0];
 
   if (head === 'course') {
+    if (segs[1] === 'fausa') {
+      const actId = segs[2] ? decodeURIComponent(segs[2]) : undefined;
+      return { top: 'course', extraTab: 'fausa', actId };
+    }
     const stageId = segs[1] && VALID_STAGES.has(segs[1]) ? (segs[1] as StageId) : undefined;
     const lessonId = segs[2] ? decodeURIComponent(segs[2]) : undefined;
     return { top: 'course', stageId, lessonId };

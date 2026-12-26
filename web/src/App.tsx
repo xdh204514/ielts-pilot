@@ -778,11 +778,16 @@ export const App: React.FC = () => {
                       setSelectedStageId(sid);
                       navigateHash(`#/course/${sid}`);
                     }}
-                    activeLessonId={route.lessonId || null}
+                    activeLessonId={route.extraTab ? null : route.lessonId || null}
                     onSetActiveLessonId={(lid) => {
                       const sid = route.stageId || selectedStageId;
                       navigateHash(lid ? `#/course/${sid}/${encodeURIComponent(lid)}` : `#/course/${sid}`);
                     }}
+                    extraTab={route.extraTab}
+                    fausaActId={route.actId}
+                    onOpenFausaTab={(aid) =>
+                      navigateHash(aid ? `#/course/fausa/${encodeURIComponent(aid)}` : '#/course/fausa')
+                    }
                     externalKeyboardDetected={externalKeyboardDetected}
                     themeMode={themeMode}
                     onCycleTheme={handleCycleTheme}

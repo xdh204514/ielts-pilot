@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowRight,
@@ -24,6 +24,11 @@ import { BookmarkDrawerModal } from '../components/BookmarkDrawerModal';
 import { ExemptionQuizModal } from '../components/ExemptionQuizModal';
 import { LessonPlayerView } from '../components/LessonPlayerView';
 import { Tooltip } from '../components/Tooltip';
+import { readFausaProgress } from '../features/fausa/fausaStore';
+
+const FamilyAlbumView = lazy(() =>
+  import('../features/fausa/FamilyAlbumView').then((m) => ({ default: m.FamilyAlbumView }))
+);
 import {
   completeInteractiveLesson,
   db,
@@ -54,6 +59,9 @@ interface CurriculumMapViewProps {
   onSelectStageId: (stageId: StageId) => void;
   activeLessonId: string | null;
   onSetActiveLessonId: (lessonId: string | null) => void;
+  extraTab?: 'fausa';
+  fausaActId?: string;
+  onOpenFausaTab?: (actId?: string) => void;
   externalKeyboardDetected?: boolean;
   themeMode?: ThemeMode;
   onCycleTheme?: () => void;
@@ -98,6 +106,9 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
   onSelectStageId,
   activeLessonId,
   onSetActiveLessonId,
+  extraTab,
+  fausaActId,
+  onOpenFausaTab,
   externalKeyboardDetected = false,
   themeMode,
   onCycleTheme,
@@ -113,6 +124,9 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
   const [loadedStagePack, setLoadedStagePack] = useState<StagePackV6 | null>(null);
   const [loadingStage, setLoadingStage] = useState(false);
   const [exemptQuizStageId, setExemptQuizStageId] = useState<StageId | null>(null);
+  const [fausaDoneActs, setFausaDoneActs] = useState<number>(
+    () => readFausaProgress().completedActIds.length
+  );
 
   const [drawerContext, setDrawerContext] = useState<{
     open: boolean;
@@ -564,7 +578,7 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
           {curriculum.stages.map((st) => {
-            const active = st.stageId === activeStage.stageId;
+            const active = extraTab !== 'fausa' && st.stageId === activeStage.stageId;
             const stLessons = curriculum.lessonIndex.filter((l) => l.stageId === st.stageId);
             const stUnlocked = unlockState.unlockedStages.has(st.stageId);
             const stDone = exemptStages.has(st.stageId)
@@ -610,6 +624,41 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
               </Tooltip>
             );
           })}
+
+          {onOpenFausaTab && (
+            <>
+              <span className="h-5 w-px bg-slate-200 dark:bg-slate-800 mx-0.5 shrink-0" />
+              <Tooltip
+                side="bottom"
+                maxWidthClass="max-w-sm"
+                content={
+                  <div className="space-y-1">
+                    <div className="font-bold">拓展剧场 ·《走遍美国》情景听说</div>
+                    <div className="text-slate-300">
+                      全 26 集 78 幕原声家庭情景对白，支持单句循环、四档盲听字幕与即点即查词典
+                    </div>
+                    <div className="text-[11px] text-indigo-300 font-medium">
+                      当前精听进度：{fausaDoneActs} / 78 幕
+                    </div>
+                  </div>
+                }
+              >
+                <button
+                  type="button"
+                  onClick={() => onOpenFausaTab()}
+                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5 transition ${
+                    extraTab === 'fausa'
+                      ? 'bg-indigo-600 text-white shadow-2xs'
+                      : 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-400'
+                  }`}
+                >
+                  <Headphones className="w-3.5 h-3.5" />
+                  <span>走遍美国</span>
+                  <span className="font-mono text-xs opacity-75">{fausaDoneActs}/78</span>
+                </button>
+              </Tooltip>
+            </>
+          )}
         </div>
 
         <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
@@ -627,6 +676,23 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
         </div>
       </div>
 
+      {extraTab === 'fausa' ? (
+        <Suspense
+          fallback={
+            <div className="p-12 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-400">
+              正在打开《走遍美国》点读剧场...
+            </div>
+          }
+        >
+          <FamilyAlbumView
+            routeActId={fausaActId}
+            onSelectActRoute={(aid) => onOpenFausaTab?.(aid)}
+            onCompletedCountChange={(done) => setFausaDoneActs(done)}
+            onNotify={onNotify}
+          />
+        </Suspense>
+      ) : (
+        <>
       {/* Pending Exemption Verification Banner (B1) */}
       {isStagePendingExempt && profile?.roadmap && (
         <div className="p-4 rounded-2xl border border-amber-500/40 bg-amber-500/8 flex flex-wrap items-center justify-between gap-3 text-sm">
@@ -899,6 +965,8 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
             })}
           </div>
         </div>
+      )}
+        </>
       )}
 
       <BookmarkDrawerModal

@@ -220,6 +220,21 @@ export default defineConfig({
             },
           },
           {
+            urlPattern: /^https:\/\/audio\.204514\.xyz\/.*\.json$/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'ielts-r2-cors-json-v7',
+              expiration: {
+                maxEntries: 16,
+                maxAgeSeconds: 60 * 60 * 24 * 90,
+                purgeOnQuotaError: true,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
+          {
             urlPattern: /^https:\/\/audio\.204514\.xyz\/.*\.(?:mp3|opus|ogg|m4a|wav)$/i,
             handler: 'CacheFirst',
             options: {
