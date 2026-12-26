@@ -642,6 +642,7 @@ export const App: React.FC = () => {
                       : '#/foundation/immersion'
                   )
                 }
+                onGoDeck={() => navigateHash('#/me/deck')}
                 onNotify={notify}
               />
             )}

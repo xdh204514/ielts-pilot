@@ -17,6 +17,7 @@ import { buildOrUpdateDailyPlan } from '../src/engine/localPlannerL0';
 import { UNIFIED_TOPIC_LIST } from '../src/engine/semanticTokens';
 import { FsrsView } from '../src/modules/FsrsView';
 import { SpeakingView } from '../src/modules/SpeakingView';
+import { FoundationHubView } from '../src/features/foundation/FoundationHubView';
 import type { V8Manifest } from '../src/types/v8';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -36,8 +37,10 @@ async function resetDb() {
   await db.speakingTakes.clear();
   await db.speakingItems.clear();
   await db.readingVocabItems.clear();
+  await db.chapterMeta.clear();
   await db.studyPlans.clear();
   await db.profile.clear();
+  localStorage.clear();
 }
 
 describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
@@ -329,5 +332,86 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     expect(rootAdded).toBe(2);
     expect(await db.fsrsCards.get('root:port')).toBeDefined();
     expect(await db.fsrsCards.get('root:port:1')).toBeDefined();
+  });
+
+  it('V8.2.2 Foundation Plan A: shows collapsible tab guide, self-explanatory intake buttons, live unit enrolled count, and post-enroll Go-to-Deck CTA', async () => {
+    await db.chapterMeta.put({
+      chapterId: 'rv_ngsl_a2_01',
+      tier: 'reading_vocab',
+      ladderTier: 'rehab',
+      title: 'Unit 01 · 复健基石词',
+      subtitle: 'NGSL A2 基础高频词',
+      itemCount: 1,
+    });
+    await db.readingVocabItems.put({
+      itemId: 'lex:read:ability',
+      tier: 'reading_vocab',
+      ladderTier: 'rehab',
+      chapterId: 'rv_ngsl_a2_01',
+      chapterTitle: 'Unit 01 · 复健基石词',
+      word: 'ability',
+      phonetic: '/əˈbɪləti/',
+      pos: 'n.',
+      zh: '能力，才能',
+      cefr: 'A2',
+      ieltsFocus: false,
+      exampleEn: 'She has the ability to explain complex ideas clearly.',
+    });
+
+    let wentToDeck = false;
+    await act(async () => {
+      root!.render(
+        React.createElement(FoundationHubView, {
+          tab: 'vocab',
+          onSelectTab: () => {},
+          onOpenClinicAtom: () => {},
+          onSelectFausaAct: () => {},
+          onGoDeck: () => {
+            wentToDeck = true;
+          },
+          onNotify: () => {},
+        })
+      );
+    });
+    await flushUi();
+
+    // Guide card visible by default for first-time user
+    expect(host!.querySelector('[data-foundation-guide-card="vocab"]')).toBeTruthy();
+
+    // Dismiss guide -> collapses & persists
+    const dismissBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('知道了，收起')
+    );
+    expect(dismissBtn).toBeTruthy();
+    await act(async () => {
+      dismissBtn!.click();
+    });
+    await flushUi();
+    expect(host!.querySelector('[data-foundation-guide-card="vocab"]')).toBeNull();
+
+    // Click "+25 入复习库" -> updates live enrolled badge and shows Go-to-Deck banner
+    const enrollBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('+25 入复习库')
+    );
+    expect(enrollBtn).toBeTruthy();
+    await act(async () => {
+      enrollBtn!.click();
+    });
+    await flushUi();
+
+    expect(host!.querySelector('[data-unit-enrolled-badge="rv_ngsl_a2_01"]')?.textContent).toContain(
+      '已入复习库 1'
+    );
+    const banner = host!.querySelector('[data-enroll-feedback-banner="true"]');
+    expect(banner).toBeTruthy();
+
+    const goDeckBtn = Array.from(banner!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('去复习牌组开背')
+    );
+    expect(goDeckBtn).toBeTruthy();
+    await act(async () => {
+      goDeckBtn!.click();
+    });
+    expect(wentToDeck).toBe(true);
   });
 });

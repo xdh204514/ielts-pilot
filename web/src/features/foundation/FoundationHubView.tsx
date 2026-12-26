@@ -1,6 +1,17 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookOpen, Headphones, Sparkles, Stethoscope } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Headphones,
+  Info,
+  Sparkles,
+  Stethoscope,
+  X,
+} from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import type { FoundationTabId } from '../../app/Router';
 import {
@@ -49,8 +60,83 @@ interface FoundationHubViewProps {
   onSelectTab: (tab: FoundationTabId) => void;
   onOpenClinicAtom: (atomId: string) => void;
   onSelectFausaAct: (actId?: string) => void;
+  onGoDeck?: () => void;
   onNotify: (msg: string) => void;
 }
+
+const FOUNDATION_GUIDE_DISMISSED_KEY = 'ielts_pilot_foundation_guide_dismissed_v8';
+
+function readDismissedGuideTabs(): Partial<Record<FoundationTabId, boolean>> {
+  try {
+    const raw = localStorage.getItem(FOUNDATION_GUIDE_DISMISSED_KEY);
+    if (!raw) return {};
+    return JSON.parse(raw) as Partial<Record<FoundationTabId, boolean>>;
+  } catch {
+    return {};
+  }
+}
+
+const TAB_GUIDE_CONTENT: Record<
+  FoundationTabId,
+  {
+    headline: string;
+    steps: Array<{ title: string; body: string }>;
+    showColorLegend?: boolean;
+  }
+> = {
+  vocab: {
+    headline: '词汇阶梯怎么用？3 步看懂入口与后果',
+    steps: [
+      {
+        title: '① 选词入库（二选一）',
+        body: '「⚡ 先筛再收」只看英文秒过熟词，仅把不熟词送进复习库；「+25 入复习库」跳过筛选，直接批量加入本组词。',
+      },
+      {
+        title: '② 词根 / 同义 / 词伙串记',
+        body: '把孤立词按词根家族、英英同义替换与主题搭配连成网，遇到实用表达可一键收录。',
+      },
+      {
+        title: '③ 加入之后去哪了？',
+        body: '所有收录的词卡都会汇总到「我的档案 → 复习牌组」，按遗忘曲线自动排期提醒，可随时查看或撤回。',
+      },
+    ],
+    showColorLegend: true,
+  },
+  clinic: {
+    headline: '听辨与句法诊所怎么用？按痛点 5 分钟精准修补',
+    steps: [
+      {
+        title: '① 对症挑微单元',
+        body: '涵盖 6 个拼写红线、14 组辨音重音、5 张中式输出排雷卡和 100 句长难句剥壳树，不必按顺序全做。',
+      },
+      {
+        title: '② 5 分钟三步闭环',
+        body: '点开即练「1 屏图解 → 6~8 题靶向练 → 结算巩固」；CAT 定级已达标的项会标为免修，仍可随时重练。',
+      },
+      {
+        title: '③ 通关后会怎样？',
+        body: '自动把 1~2 张规则卡送入「复习牌组」防遗忘，并让该类错因进入 7 天冷却，不再反复推送打扰。',
+      },
+    ],
+  },
+  immersion: {
+    headline: '真实语境输入怎么用？边看剧/读原版边攒个人词库',
+    steps: [
+      {
+        title: '① 选择真实语料',
+        body: '在《走遍美国》精听跟读，或在「BYOC 语料台」粘贴自己的英文文章/邮件，离线自动筛出生词。',
+      },
+      {
+        title: '② 点词即查即收',
+        body: '台词、文章中点任意英文词即可离线看释义、听发音，一键收录到复习库。',
+      },
+      {
+        title: '③ 收录后会怎样？',
+        body: '系统会自动把当前原句记入该词的「单词护照」（最多保留 5 条真实出处），复习翻面时一目了然。',
+      },
+    ],
+  },
+};
 
 const FOUNDATION_TABS: Array<{
   id: FoundationTabId;
@@ -75,8 +161,16 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   onSelectTab,
   onOpenClinicAtom,
   onSelectFausaAct,
+  onGoDeck,
   onNotify,
 }) => {
+  const [dismissedGuides, setDismissedGuides] = useState<Partial<Record<FoundationTabId, boolean>>>(
+    () => readDismissedGuideTabs()
+  );
+  const [recentEnrollBanner, setRecentEnrollBanner] = useState<{
+    message: string;
+    added: number;
+  } | null>(null);
   const [vocabPane, setVocabPane] = useState<'ladder' | 'screener' | 'roots' | 'paraphrase' | 'collocations'>(
     sub === 'screener'
       ? 'screener'
@@ -128,8 +222,31 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     [topicFilter]
   ) ?? [];
   const atomRows = useLiveQuery(() => db.atomProgress.toArray(), []) ?? [];
-  const screenedKnownCount =
-    useLiveQuery(() => db.vocabScreening.where('decision').equals('known').count(), []) ?? 0;
+  const screeningRows = useLiveQuery(() => db.vocabScreening.toArray(), []) ?? [];
+  const enrolledVocabCards =
+    useLiveQuery(() => db.fsrsCards.where('cardType').equals('vocab').toArray(), []) ?? [];
+  const enrolledCollocCards =
+    useLiveQuery(() => db.fsrsCards.where('cardType').equals('colloc').toArray(), []) ?? [];
+  const screenedKnownCount = useMemo(
+    () => screeningRows.filter((r) => r.decision === 'known').length,
+    [screeningRows]
+  );
+
+  const toggleTabGuide = (targetTab: FoundationTabId, nextOpen: boolean) => {
+    setDismissedGuides((prev) => {
+      const next = { ...prev, [targetTab]: !nextOpen };
+      try {
+        localStorage.setItem(FOUNDATION_GUIDE_DISMISSED_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    setRecentEnrollBanner(null);
+  }, [tab, vocabPane]);
 
   useEffect(() => {
     let alive = true;
@@ -158,6 +275,61 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     return filtered.sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }));
   }, [chapters, ladderTier]);
 
+  const tierChapterIds = useMemo(() => tierUnits.map((u) => u.chapterId), [tierUnits]);
+  const tierReadingItems =
+    useLiveQuery(
+      () =>
+        tab === 'vocab' && vocabPane === 'ladder' && tierChapterIds.length > 0
+          ? db.readingVocabItems.where('chapterId').anyOf(tierChapterIds).toArray()
+          : [],
+      [tab, vocabPane, tierChapterIds]
+    ) ?? [];
+
+  const allCollocItemsForCount =
+    useLiveQuery(
+      () =>
+        tab === 'vocab' && vocabPane === 'collocations'
+          ? db.collocationItems.toArray()
+          : [],
+      [tab, vocabPane]
+    ) ?? [];
+
+  const chapterVocabStats = useMemo(() => {
+    const enrolledItemIds = new Set(enrolledVocabCards.map((c) => c.itemId));
+    const enrolledWords = new Set(
+      enrolledVocabCards.map((c) => (c.snapshot.word || '').trim().toLowerCase()).filter(Boolean)
+    );
+    const knownItemIds = new Set(
+      screeningRows.filter((r) => r.decision === 'known').map((r) => r.itemId)
+    );
+    const map = new Map<string, { enrolled: number; known: number }>();
+    for (const item of tierReadingItems) {
+      let stat = map.get(item.chapterId);
+      if (!stat) {
+        stat = { enrolled: 0, known: 0 };
+        map.set(item.chapterId, stat);
+      }
+      if (enrolledItemIds.has(item.itemId) || enrolledWords.has(item.word.trim().toLowerCase())) {
+        stat.enrolled++;
+      }
+      if (knownItemIds.has(item.itemId)) {
+        stat.known++;
+      }
+    }
+    return map;
+  }, [enrolledVocabCards, screeningRows, tierReadingItems]);
+
+  const chapterCollocEnrolledCount = useMemo(() => {
+    const enrolledIds = new Set(enrolledCollocCards.map((c) => c.itemId));
+    const map = new Map<string, number>();
+    for (const item of allCollocItemsForCount) {
+      if (enrolledIds.has(item.itemId)) {
+        map.set(item.chapterId, (map.get(item.chapterId) || 0) + 1);
+      }
+    }
+    return map;
+  }, [allCollocItemsForCount, enrolledCollocCards]);
+
   const filteredCollocChapters = useMemo(() => {
     if (topicFilter === 'all') return collocChapters;
     return collocChapters.filter((c) => c.topicTag === topicFilter);
@@ -173,10 +345,13 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     return topicListeningItems.filter((i) => i.topicTag === topicFilter).slice(0, 18);
   }, [topicListeningItems, topicFilter]);
 
+  const isGuideOpen = !dismissedGuides[tab];
+  const activeGuideContent = TAB_GUIDE_CONTENT[tab];
+
   return (
     <div className="space-y-6">
-      {/* 3 Action-Oriented Sub-Tabs */}
-      <div className="border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+      {/* 3 Action-Oriented Sub-Tabs + Subtle Guide Toggle */}
+      <div className="border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 overflow-x-auto">
         <div className="flex items-center gap-1 min-w-max">
           {FOUNDATION_TABS.map((t) => {
             const active = tab === t.id;
@@ -198,7 +373,61 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
             );
           })}
         </div>
+        <button
+          type="button"
+          data-foundation-guide-toggle="true"
+          onClick={() => toggleTabGuide(tab, !isGuideOpen)}
+          className="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 inline-flex items-center gap-1 shrink-0 transition"
+        >
+          <Info className="w-3.5 h-3.5" />
+          <span>使用说明</span>
+          {isGuideOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+        </button>
       </div>
+
+      {/* Unified Collapsible Tab Guide (Dismissible per tab, zero '?' icon clutter) */}
+      {isGuideOpen && (
+        <div
+          data-foundation-guide-card={tab}
+          className="p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 space-y-3 text-xs animate-fade-up"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+              <span>{activeGuideContent.headline}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => toggleTabGuide(tab, false)}
+              className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:border-blue-500 transition"
+            >
+              知道了，收起
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            {activeGuideContent.steps.map((s) => (
+              <div
+                key={s.title}
+                className="p-3 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-1"
+              >
+                <div className="font-extrabold text-slate-900 dark:text-white">{s.title}</div>
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">{s.body}</p>
+              </div>
+            ))}
+          </div>
+          {activeGuideContent.showColorLegend && (
+            <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] text-slate-500">
+              <span>颜色图例：</span>
+              <span className={`px-2 py-0.5 rounded-full border font-semibold ${SEMANTIC_TOKENS.core_word.badgeCls}`}>
+                核心词（阅读/听力词）
+              </span>
+              <span className={`px-2 py-0.5 rounded-full border font-semibold ${SEMANTIC_TOKENS.collocation.badgeCls}`}>
+                固定搭配（写作/口语词伙）
+              </span>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* 1. VOCAB LADDER (Unique Intake per ADR-09) */}
       {tab === 'vocab' && (
@@ -226,20 +455,56 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <span className={`px-2 py-0.5 rounded-full border ${SEMANTIC_TOKENS.core_word.badgeCls}`}>
-                核心词
-              </span>
-              <span className={`px-2 py-0.5 rounded-full border ${SEMANTIC_TOKENS.collocation.badgeCls}`}>
-                固定搭配
-              </span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               {screenedKnownCount > 0 && (
-                <span className="font-mono font-bold text-slate-600 dark:text-slate-300">
-                  已快筛秒认 {screenedKnownCount} 词
+                <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-mono font-bold text-slate-600 dark:text-slate-300">
+                  已快筛跳过 {screenedKnownCount} 词
                 </span>
+              )}
+              {onGoDeck && (
+                <button
+                  type="button"
+                  onClick={onGoDeck}
+                  className="px-2.5 py-1 rounded-full bg-blue-600/10 hover:bg-blue-600/15 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1 transition"
+                >
+                  <span>复习牌组（{enrolledVocabCards.length + enrolledCollocCards.length} 张）</span>
+                  <ArrowRight className="w-3 h-3" />
+                </button>
               )}
             </div>
           </div>
+
+          {recentEnrollBanner && (
+            <div
+              data-enroll-feedback-banner="true"
+              className="px-4 py-3 rounded-2xl border border-emerald-500/35 bg-emerald-50/80 dark:bg-emerald-950/25 flex flex-wrap items-center justify-between gap-3 text-xs animate-fade-up"
+            >
+              <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-200 font-bold">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span>{recentEnrollBanner.message}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                {onGoDeck && (
+                  <button
+                    type="button"
+                    onClick={onGoDeck}
+                    className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold inline-flex items-center gap-1 transition"
+                  >
+                    <span>去复习牌组开背</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  aria-label="关闭提示"
+                  onClick={() => setRecentEnrollBanner(null)}
+                  className="p-1 text-emerald-700/70 hover:text-emerald-900 dark:text-emerald-300/70"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Unified 9-Value topicTag Cross-Link Filter Bar (V8.1) */}
           {(vocabPane === 'ladder' || vocabPane === 'collocations' || vocabPane === 'paraphrase') && (
@@ -373,49 +638,77 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 </div>
               )}
 
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 px-0.5">
+                <span>
+                  选词入库二选一：<strong className="text-slate-700 dark:text-slate-200">⚡ 先筛再收</strong>（扫一遍只把不熟词送入复习牌组）或{' '}
+                  <strong className="text-slate-700 dark:text-slate-200">+25 入复习库</strong>（跳过筛选，直接批量加入并按遗忘曲线排期）
+                </span>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {tierUnits.map((u) => (
-                  <div
-                    key={u.chapterId}
-                    className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 text-xs"
-                  >
-                    <div className="space-y-1">
-                      <div className="font-extrabold text-slate-900 dark:text-white line-clamp-1" title={u.title}>
-                        {u.title}
+                {tierUnits.map((u) => {
+                  const unitStats = chapterVocabStats.get(u.chapterId);
+                  const enrolledCnt = unitStats?.enrolled || 0;
+                  const knownCnt = unitStats?.known || 0;
+                  return (
+                    <div
+                      key={u.chapterId}
+                      className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 text-xs"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="font-extrabold text-slate-900 dark:text-white line-clamp-1" title={u.title}>
+                          {u.title}
+                        </div>
+                        <div className="text-slate-500 line-clamp-2">{u.subtitle}</div>
+                        <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-mono">
+                          <span className="text-slate-500">本组 {u.itemCount} 词</span>
+                          {enrolledCnt > 0 && (
+                            <span
+                              data-unit-enrolled-badge={u.chapterId}
+                              className="px-2 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold"
+                            >
+                              已入复习库 {enrolledCnt}
+                            </span>
+                          )}
+                          {knownCnt > 0 && (
+                            <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
+                              已跳过熟词 {knownCnt}
+                            </span>
+                          )}
+                        </div>
                       </div>
-                      <div className="text-slate-500 line-clamp-2">{u.subtitle}</div>
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-slate-500">本组 {u.itemCount} 词</span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center justify-end gap-1.5">
                         <button
                           type="button"
+                          title="快速浏览英文，熟词直接跳过，只把不熟词加入复习牌组"
                           onClick={() => {
                             setScreenerChapterId(u.chapterId);
                             setVocabPane('screener');
                           }}
-                          className="px-2.5 py-1.5 rounded-xl border border-blue-500/40 text-blue-700 dark:text-blue-300 font-bold hover:bg-blue-600/10"
+                          className="px-2.5 py-1.5 rounded-xl border border-blue-500/40 text-blue-700 dark:text-blue-300 font-bold hover:bg-blue-600/10 transition"
                         >
-                          ⚡ 快筛
+                          ⚡ 先筛再收
                         </button>
                         <button
                           type="button"
+                          title="跳过筛选，直接把本组前 25 个词加入复习牌组按遗忘曲线安排复习"
                           onClick={async () => {
                             const added = await enrollUnitToFsrs('reading_vocab', u.chapterId, 25);
-                            onNotify(
+                            const msg =
                               added > 0
-                                ? `已从「${u.title}」加入 ${added} 张新词卡到复习牌组！`
-                                : `「${u.title}」前批词汇已全部在复习牌组中。`
-                            );
+                                ? `已从「${u.title}」加入 ${added} 张新词卡到复习牌组（已同步今日到期队列）`
+                                : `「${u.title}」前批词汇已全部在复习牌组中。`;
+                            setRecentEnrollBanner({ message: msg, added });
+                            onNotify(msg);
                           }}
-                          className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold"
+                          className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
                         >
-                          + 25 词
+                          +25 入复习库
                         </button>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
@@ -453,33 +746,45 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
               </div>
             ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {filteredCollocChapters.map((c) => (
-                <div
-                  key={c.chapterId}
-                  className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-3 text-xs"
-                >
-                  <div className="space-y-1 min-w-0">
-                    <div className="font-extrabold text-slate-900 dark:text-white truncate" title={c.title}>
-                      {c.title}
-                    </div>
-                    <div className="text-slate-500">本主题 {c.itemCount} 组地道搭配</div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      const added = await enrollUnitToFsrs('collocation', c.chapterId, 20);
-                      onNotify(
-                        added > 0
-                          ? `已加入 ${added} 组「${c.title.split('（')[0]}」词伙卡到复习牌组！`
-                          : '该主题首批词伙已全部在复习牌组中。'
-                      );
-                    }}
-                    className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shrink-0"
+              {filteredCollocChapters.map((c) => {
+                const enrolledCollocCnt = chapterCollocEnrolledCount.get(c.chapterId) || 0;
+                return (
+                  <div
+                    key={c.chapterId}
+                    className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-3 text-xs"
                   >
-                    + 加入复习
-                  </button>
-                </div>
-              ))}
+                    <div className="space-y-1 min-w-0">
+                      <div className="font-extrabold text-slate-900 dark:text-white truncate" title={c.title}>
+                        {c.title}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 text-slate-500">
+                        <span>本主题 {c.itemCount} 组地道搭配</span>
+                        {enrolledCollocCnt > 0 && (
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-mono font-bold text-[11px]">
+                            已入复习库 {enrolledCollocCnt}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      title="将该主题词伙批量加入复习牌组，按遗忘曲线安排复习"
+                      onClick={async () => {
+                        const added = await enrollUnitToFsrs('collocation', c.chapterId, 20);
+                        const msg =
+                          added > 0
+                            ? `已加入 ${added} 组「${c.title.split('（')[0]}」词伙卡到复习牌组！`
+                            : '该主题首批词伙已全部在复习牌组中。';
+                        setRecentEnrollBanner({ message: msg, added });
+                        onNotify(msg);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shrink-0"
+                    >
+                      +20 入复习库
+                    </button>
+                  </div>
+                );
+              })}
             </div>
             )
           )}
