@@ -47,6 +47,43 @@ export interface AtomUnitPlayerProps {
   onNotify: (msg: string) => void;
 }
 
+/**
+ * Strips Chinese notes, IPA slashes, and syllable-break dots/hyphens so mixed-language
+ * clinic tips (`thirTEEN（尾重读+长 /iː/）vs THIRty...`) read cleanly as natural English.
+ */
+export function extractSpeakableEnglishFromDiagram(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (!/[\u4e00-\u9fff·→⇒①-⑩/]/.test(trimmed) && !/\([^)]*\+[^)]*\)/.test(trimmed)) {
+    return trimmed;
+  }
+
+  const cleaned = trimmed
+    // Remove full-width/half-width parenthetical explanations containing Chinese or math notes
+    .replace(/（[^）]*）/g, ' ')
+    .replace(/\([^)]*[\u4e00-\u9fff+][^)]*\)/g, ' ')
+    // Remove IPA transcriptions like /iː/ or /i/
+    .replace(/\/[^/\s]+\//g, ' ')
+    // Join syllable markers inside words (en·vi·ron·ment -> environment, ac-com-modation -> accommodation)
+    .replace(/([A-Za-z])·([A-Za-z])/g, '$1$2')
+    .replace(/([A-Za-z]{2,})-([A-Za-z]{2,})/g, '$1$2')
+    .replace(/([A-Za-z]{2,})-([A-Za-z]{2,})/g, '$1$2')
+    // Spell out single-letter hyphen sequences (S-U-T-T-O-N -> S U T T O N)
+    .replace(/\b([A-Z])(?:-([A-Z]))+\b/g, (m) => m.replace(/-/g, ' '))
+    // Normalize connectors/arrows/slashes/Chinese punctuation into clean pauses
+    .replace(/[①②③④⑤⑥⑦⑧⑨⑩]/g, ' ')
+    .replace(/[\u4e00-\u9fff]+/g, ', ')
+    .replace(/\bvs\.?\b/gi, ', ')
+    .replace(/[→⇒；;、/|+]+/g, ', ')
+    .replace(/(\d)\.(\d{2}\s*[ap]\.?m\.?)/gi, '$1:$2')
+    .replace(/\s*,\s*(?:,\s*)*/g, ', ')
+    .replace(/^[\s,.:;]+|[\s,.:;]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return cleaned;
+}
+
 type LoadedClinicAtom =
   | { kind: 'spelling'; unit: ClinicSpellingUnit; items: ListeningItem[] }
   | { kind: 'output'; card: ClinicOutputCard };
@@ -444,12 +481,13 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                   <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
                     ✅ 地道精准修正
                   </span>
-                  {!/[\u4e00-\u9fff]/.test(activeDiagram.rightExample) && (
+                  {extractSpeakableEnglishFromDiagram(activeDiagram.rightExample) && (
                     <button
                       type="button"
+                      data-clinic-diagram-speak="true"
                       onClick={() =>
                         playPronunciation({
-                          text: activeDiagram.rightExample,
+                          text: extractSpeakableEnglishFromDiagram(activeDiagram.rightExample),
                           rate: 0.96,
                           accent,
                         })
@@ -457,7 +495,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                       className="text-xs font-bold text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1 hover:underline"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
-                      <span>朗读例句</span>
+                      <span>朗读英文</span>
                     </button>
                   )}
                 </div>

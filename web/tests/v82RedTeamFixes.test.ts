@@ -18,7 +18,10 @@ import { buildOrUpdateDailyPlan } from '../src/engine/localPlannerL0';
 import { UNIFIED_TOPIC_LIST } from '../src/engine/semanticTokens';
 import { FsrsView } from '../src/modules/FsrsView';
 import { SpeakingView } from '../src/modules/SpeakingView';
-import { AtomUnitPlayer } from '../src/features/foundation/AtomUnitPlayer';
+import {
+  AtomUnitPlayer,
+  extractSpeakableEnglishFromDiagram,
+} from '../src/features/foundation/AtomUnitPlayer';
 import { FoundationHubView } from '../src/features/foundation/FoundationHubView';
 import type { ClinicSpellingUnit, V8Manifest } from '../src/types/v8';
 
@@ -573,9 +576,18 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     });
     await flushUi();
 
-    // Step 1: plain-Chinese step labels & NO TTS button on Chinese-mixed rightExample
+    // Step 1: plain-Chinese step labels & clean English-only TTS button preserved
     expect(host!.textContent).toContain('1. 先看避坑口诀');
-    expect(host!.textContent).not.toContain('朗读例句');
+    expect(host!.querySelector('[data-clinic-diagram-speak="true"]')).toBeTruthy();
+    const speakText = extractSpeakableEnglishFromDiagram(
+      'thirTEEN（尾重读+长 /iː/）vs THIRty（首重读+短 /i/）；统一记 £13.50 / $45 / 9.30 a.m.'
+    );
+    expect(speakText).not.toMatch(/[\u4e00-\u9fff]/);
+    expect(speakText).toContain('thirTEEN');
+    expect(speakText).toContain('£13.50');
+    expect(
+      extractSpeakableEnglishFromDiagram('en·vi·ron·ment / ac-com-modation (ad+com+mod)')
+    ).toBe('environment, accommodation');
 
     // Advance to Step 2
     const enterStep2 = Array.from(host!.querySelectorAll('button')).find((b) =>
