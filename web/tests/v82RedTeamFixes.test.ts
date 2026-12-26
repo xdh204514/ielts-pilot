@@ -414,4 +414,83 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     });
     expect(wentToDeck).toBe(true);
   });
+
+  it('V8.2.3 FsrsView: keeps E->C sentence unmasked with highlighted word + speak-sentence button, shows total due count when >15, and still masks spelling cards', async () => {
+    // 1. Seed 16 due E->C vocab cards so batch is 1/15 out of 16 total due
+    for (let i = 0; i < 16; i++) {
+      await addOrGetFsrsCard({
+        itemId: `lex:read:acc_${i}`,
+        source: 'Unit 01',
+        cardType: 'vocab',
+        dueOffsetMs: -10000 + i * 100,
+        snapshot: {
+          word: i === 0 ? 'accurately' : `word${i}`,
+          cardKind: 'reading_synonym',
+          prompt: i === 0 ? 'accurately' : `word${i}`,
+          answers: [i === 0 ? '准确地' : `中文${i}`],
+          zhHint: i === 0 ? '准确地' : `中文${i}`,
+          contextSentence:
+            i === 0
+              ? 'Modern weather satellites predict coastal storms far more accurately now.'
+              : `Sample sentence for word${i}.`,
+        },
+      });
+    }
+
+    await act(async () => {
+      root!.render(
+        React.createElement(FsrsView, {
+          useSoftKeyboard: false,
+          onNotify: () => {},
+        })
+      );
+    });
+    await flushUi();
+
+    // Batch progress explains 1/15 out of 16 total due
+    expect(host!.textContent).toContain('本批 1 / 15（今日共 16 张到期，每批 15 张）');
+    // Top button clearly says 读单词, context sentence shows full word (no blank!) + 听例句 button
+    expect(host!.textContent).toContain('读单词');
+    const ctxEl = host!.querySelector('[data-fsrs-context-sentence="true"]');
+    expect(ctxEl?.textContent).toContain('accurately');
+    expect(ctxEl?.textContent).not.toContain('________');
+    expect(host!.querySelector('[data-fsrs-speak-sentence="true"]')).toBeTruthy();
+    // Chinese meaning still strictly hidden before flip
+    expect(host!.textContent).not.toContain('准确地');
+
+    // 2. Verify spelling card STILL masks contextSentence and hides 听例句 before flip
+    await db.fsrsCards.clear();
+    await addOrGetFsrsCard({
+      itemId: 'lis:accommodation',
+      source: '听力拼写',
+      cardType: 'spell',
+      dueOffsetMs: -1000,
+      snapshot: {
+        word: 'accommodation',
+        cardKind: 'listening_spell',
+        prompt: 'n. 住宿',
+        answers: ['accommodation'],
+        contextSentence: 'Students must book campus accommodation before August.',
+      },
+    });
+
+    await act(async () => {
+      root!.unmount();
+    });
+    root = createRoot(host!);
+    await act(async () => {
+      root!.render(
+        React.createElement(FsrsView, {
+          useSoftKeyboard: false,
+          onNotify: () => {},
+        })
+      );
+    });
+    await flushUi();
+
+    const spellCtx = host!.querySelector('[data-fsrs-context-sentence="true"]');
+    expect(spellCtx?.textContent).toContain('________');
+    expect(spellCtx?.textContent).not.toContain('accommodation');
+    expect(host!.querySelector('[data-fsrs-speak-sentence="true"]')).toBeNull();
+  });
 });

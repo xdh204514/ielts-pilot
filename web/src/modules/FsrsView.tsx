@@ -90,6 +90,27 @@ export function maskAnswerInContextSentence(
   return out;
 }
 
+function renderHighlightedWordInSentence(sentence: string, targetWord?: string): React.ReactNode {
+  const clean = (targetWord || '').replace(/^\([^)]+\)\s*/, '').trim();
+  if (!clean || clean.length < 2) return sentence;
+  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`(\\b${escaped}\\b)`, 'gi');
+  const parts = sentence.split(re);
+  if (parts.length <= 1) return sentence;
+  return parts.map((part, idx) =>
+    part.toLowerCase() === clean.toLowerCase() ? (
+      <mark
+        key={`${part}_${idx}`}
+        className="px-1 rounded bg-blue-600/12 text-blue-700 dark:text-blue-300 font-bold"
+      >
+        {part}
+      </mark>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
+}
+
 /**
  * V8.0 FSRS Deck Reservoir (ADR-08 / ADR-09):
  * - Strictly manages ONLY enrolled FSRS cards (review queue, mastery stats, topic/type search).
@@ -228,6 +249,14 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   const isConceptCard = currentCard ? isConceptFsrsCard(currentCard) : false;
   const isSpellCard =
     currentCard && !isConceptCard ? requiresMandatoryTyping(currentCard.snapshot.cardKind) : false;
+  const isEnglishPromptCard = Boolean(
+    currentCard &&
+      !isConceptCard &&
+      !isSpellCard &&
+      currentCard.cardType === 'vocab' &&
+      currentCard.snapshot.prompt.trim().toLowerCase() ===
+        currentCard.snapshot.word.trim().toLowerCase()
+  );
   const isUnexpiredAheadCard = Boolean(currentCard && practiceAhead && currentCard.due > nowCutoff);
 
   const allowedRatings = useMemo(
@@ -244,6 +273,16 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       accent: profile?.accent || 'en-GB',
     });
   }, [currentCard, profile?.accent]);
+
+  const speakContextSentence = useCallback(() => {
+    const sentence = currentCard?.snapshot.contextSentence?.trim();
+    if (!sentence || sentence.includes('________')) return;
+    playPronunciation({
+      text: sentence,
+      rate: 1.0,
+      accent: profile?.accent || 'en-GB',
+    });
+  }, [currentCard?.snapshot.contextSentence, profile?.accent]);
 
   // Anti-spoiler reset on card change (Guardrails §1.1)
   useEffect(() => {
@@ -805,7 +844,10 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                     {CARD_TYPE_LABELS[currentCard.cardType] || '词卡'}
                   </span>
                   <span className="text-slate-500">
-                    本批进度 {batchDone + 1} / {batchDone + activeQueue.length}
+                    本批 {batchDone + 1} / {batchDone + activeQueue.length}
+                    {!isUnexpiredAheadCard && deckOverview.dueToday > batchDone + activeQueue.length
+                      ? `（今日共 ${deckOverview.dueToday} 张到期，每批 15 张）`
+                      : ''}
                   </span>
                   {isSpellCard && spellTier && (
                     <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
@@ -826,30 +868,65 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                   <button
                     type="button"
                     onClick={speakCurrent}
-                    className="px-3 py-1 rounded-lg bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1"
+                    className="px-3 py-1 rounded-lg bg-blue-600/10 hover:bg-blue-600/15 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1 transition"
                   >
                     <Volume2 className="w-3.5 h-3.5" />
-                    <span>朗读</span>
+                    <span>
+                      {currentCard.cardType === 'colloc' || currentCard.cardType === 'sentence'
+                        ? '读表达'
+                        : '读单词'}
+                    </span>
                   </button>
                 </div>
               </div>
 
               {/* Prompt Front Face (Strictly Anti-Spoiler!) */}
               <div className="space-y-3">
-                <div className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
-                  {currentCard.snapshot.prompt}
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                    {currentCard.snapshot.prompt}
+                  </div>
+                  {!flipped && (
+                    <span className="text-[11px] font-semibold text-slate-400">
+                      {isEnglishPromptCard
+                        ? '看英文与例句，在脑中回想中文意思'
+                        : isSpellCard
+                          ? '听发音或看中文，凭记忆拼出英文'
+                          : '看中文提示，在脑中回想英文表达'}
+                    </span>
+                  )}
                 </div>
 
-                {/* Masked context sentence before flip; restored after flip (Guardrails §1.3) */}
+                {/* Context sentence: E->C recognition shows full sentence with highlighted word; C->E/spelling strictly masks until flip (Guardrails §1.3) */}
                 {currentCard.snapshot.contextSentence && (
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 font-serif text-sm text-slate-700 dark:text-slate-200">
-                    {flipped
-                      ? currentCard.snapshot.contextSentence
-                      : maskAnswerInContextSentence(
-                          currentCard.snapshot.contextSentence,
-                          currentCard.snapshot.answers,
-                          currentCard.snapshot.word
-                        )}
+                  <div
+                    data-fsrs-context-sentence="true"
+                    className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex items-start justify-between gap-3"
+                  >
+                    <div className="font-serif text-sm text-slate-700 dark:text-slate-200 leading-relaxed min-w-0">
+                      {flipped || isEnglishPromptCard
+                        ? renderHighlightedWordInSentence(
+                            currentCard.snapshot.contextSentence,
+                            currentCard.snapshot.word
+                          )
+                        : maskAnswerInContextSentence(
+                            currentCard.snapshot.contextSentence,
+                            currentCard.snapshot.answers,
+                            currentCard.snapshot.word
+                          )}
+                    </div>
+                    {(flipped || isEnglishPromptCard) &&
+                      !currentCard.snapshot.contextSentence.includes('________') && (
+                        <button
+                          type="button"
+                          data-fsrs-speak-sentence="true"
+                          onClick={speakContextSentence}
+                          className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 inline-flex items-center gap-1 shrink-0 transition"
+                        >
+                          <Volume2 className="w-3 h-3" />
+                          <span>听例句</span>
+                        </button>
+                      )}
                   </div>
                 )}
 
