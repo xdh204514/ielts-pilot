@@ -489,18 +489,24 @@ FOUNDATION_DE_EXAMIFY_REPLACEMENTS: List[Tuple[str, str]] = [
     ("雅思阅读里 90% 以上的长难句", "真实英文长文里 90% 以上的长难句"),
     ("你已经拿到了拆解一切考场长句的万能钥匙", "你已经拿到了拆解一切英文长难句的万能钥匙"),
     ("存进你的大作文段首/段尾王牌武器库，考场上写出这一句，整段逻辑与句式分直接封神！", "存进你的核心表达武器库，写观点总结时用出这一句，整段逻辑与节奏感瞬间拉满！"),
+    ("怎么写才合法不扣分？", "怎么写才合乎语法？"),
+    ("零基础写作文头号扣分大坑", "零基础写句子最常见的语法大坑"),
+    ("中国考生口语和写作第一大扣分重灾区", "中文母语者口语和写作中最常见的时态误区"),
+    ("中国学生写作文必踩的高频扣分大雷，就是打完逗号顺手写 that！死刑错例：..., that reduces traffic ❌；满分铁律：", "中文母语者写长句必踩的高频语法坑，就是打完逗号顺手写 that！错例：..., that reduces traffic ❌；正例铁律："),
+    ("必扣分", "属于典型语法错误"),
+    ("用客观学术腔时务必避开两个中国考生高频扣分雷区：", "用客观书面语时务必避开两个中文母语者高频语法雷区："),
 ]
 
 SPINE_LECTURE_META: Dict[str, Dict[str, Any]] = {
-    "L1.4": {"spineOrder": 1, "atomId": "atom:clinic:spine_l1_4", "linkedCategory": "简单句与介词修饰", "linkedBuilderGroupId": "sb_core_verbs"},
-    "L1.5": {"spineOrder": 2, "atomId": "atom:clinic:spine_l1_5", "linkedCategory": "简单句与介词修饰", "linkedBuilderGroupId": "sb_core_verbs"},
-    "L1.6": {"spineOrder": 3, "atomId": "atom:clinic:spine_l1_6", "linkedCategory": "简单句与介词修饰", "linkedBuilderGroupId": "sb_tense_voice"},
-    "L2.1": {"spineOrder": 4, "atomId": "atom:clinic:spine_l2_1", "linkedCategory": "定语从句与同位语", "linkedBuilderGroupId": "sb_clauses_mod"},
-    "L2.2": {"spineOrder": 5, "atomId": "atom:clinic:spine_l2_2", "linkedCategory": "定语从句与同位语", "linkedBuilderGroupId": "sb_clauses_mod"},
-    "L2.3": {"spineOrder": 6, "atomId": "atom:clinic:spine_l2_3", "linkedCategory": "让步转折与条件对比", "linkedBuilderGroupId": "sb_contrast_logic"},
-    "L2.4": {"spineOrder": 7, "atomId": "atom:clinic:spine_l2_4", "linkedCategory": "非谓语分词浓缩结构", "linkedBuilderGroupId": "sb_clauses_mod"},
-    "L2.5": {"spineOrder": 8, "atomId": "atom:clinic:spine_l2_5", "linkedCategory": "被动语态与学术论证", "linkedBuilderGroupId": "sb_it_patterns"},
-    "L2.6": {"spineOrder": 9, "atomId": "atom:clinic:spine_l2_6", "linkedCategory": "倒装强调与多重嵌套", "linkedBuilderGroupId": "sb_workplace_daily"},
+    "L1.4": {"spineOrder": 1, "atomId": "atom:clinic:spine_l1_4", "title": "句子骨架第 1 讲 · 五大基本句型与主谓宾主干", "catExemptMinCefr": 3, "linkedCategory": "简单句与介词修饰", "linkedBuilderGroupId": "sb_core_verbs"},
+    "L1.5": {"spineOrder": 2, "atomId": "atom:clinic:spine_l1_5", "title": "句子骨架第 2 讲 · 剥离介词短语“括号挂件”", "catExemptMinCefr": 3, "linkedCategory": "简单句与介词修饰", "linkedBuilderGroupId": "sb_core_verbs"},
+    "L1.6": {"spineOrder": 3, "atomId": "atom:clinic:spine_l1_6", "title": "句子骨架第 3 讲 · 三大核心时态（现在/过去/现在完成）", "catExemptMinCefr": 3, "linkedCategory": "简单句与介词修饰", "linkedBuilderGroupId": "sb_tense_voice"},
+    "L2.1": {"spineOrder": 4, "atomId": "atom:clinic:spine_l2_1", "title": "句子骨架第 4 讲 · which / that / who / where 定语从句", "catExemptMinCefr": 3, "linkedCategory": "定语从句与同位语", "linkedBuilderGroupId": "sb_clauses_mod"},
+    "L2.2": {"spineOrder": 5, "atomId": "atom:clinic:spine_l2_2", "title": "句子骨架第 5 讲 · that / whether / what 名词性与同位语从句", "catExemptMinCefr": 3, "linkedCategory": "定语从句与同位语", "linkedBuilderGroupId": "sb_clauses_mod"},
+    "L2.3": {"spineOrder": 6, "atomId": "atom:clinic:spine_l2_3", "title": "句子骨架第 6 讲 · Although / While / Whereas 让步对比", "catExemptMinCefr": 3, "linkedCategory": "让步转折与条件对比", "linkedBuilderGroupId": "sb_contrast_logic"},
+    "L2.4": {"spineOrder": 7, "atomId": "atom:clinic:spine_l2_4", "title": "句子骨架第 7 讲 · -ing / -ed 分词后置定语与伴随状语", "catExemptMinCefr": 4, "linkedCategory": "非谓语分词浓缩结构", "linkedBuilderGroupId": "sb_clauses_mod"},
+    "L2.5": {"spineOrder": 8, "atomId": "atom:clinic:spine_l2_5", "title": "句子骨架第 8 讲 · 被动语态、形式主语与 to do 目的状语", "catExemptMinCefr": 4, "linkedCategory": "被动语态与学术论证", "linkedBuilderGroupId": "sb_it_patterns"},
+    "L2.6": {"spineOrder": 9, "atomId": "atom:clinic:spine_l2_6", "title": "句子骨架第 9 讲 · 多层复合句拆解综合课", "catExemptMinCefr": 4, "linkedCategory": "倒装强调与多重嵌套", "linkedBuilderGroupId": "sb_workplace_daily"},
 }
 
 
@@ -1019,6 +1025,29 @@ def build_all_v8() -> None:
                             "catExemptMinCefr": 4,
                         }
                     )
+
+    # Register V8.3a foundation micro-course atoms (L1.1 phonetics + 9 syntax spine lectures)
+    clinic_atoms.append(
+        {
+            "atomId": "atom:clinic:phonetics_l1_1",
+            "domain": "clinic",
+            "group": "phonetics_clinic",
+            "title": "真实语流底盘：连读失爆、重音移位与 -s / -ed 尾音辨析",
+            "catExemptDim": "listening",
+            "catExemptMinCefr": 3,
+        }
+    )
+    for meta in sorted(SPINE_LECTURE_META.values(), key=lambda m: m["spineOrder"]):
+        clinic_atoms.append(
+            {
+                "atomId": meta["atomId"],
+                "domain": "clinic",
+                "group": "syntax_tree",
+                "title": meta["title"],
+                "catExemptDim": "grammar",
+                "catExemptMinCefr": meta["catExemptMinCefr"],
+            }
+        )
 
     # 7. manifest.json (fast-boot V8 directory)
     manifest_ver = write_pack(

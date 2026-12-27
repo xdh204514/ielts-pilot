@@ -5,7 +5,7 @@
     "starter_public": "8.0.0-929aa3585e90199a",
     "reading_vocab_core": "8.0.0-3208a5b6e854da83",
     "cat_placement": "8.0.0-fdba1cc2021b95be",
-    "ielts_guides": "8.0.0-d9dc732ca426f5a5",
+    "ielts_guides": "8.0.0-ee476586870cb5d0",
     "ielts_drills": "8.0.0-af1fced5086659b4",
     "paraphrase_bank": "8.0.0-8a55f7c260b4cbd5",
     "sentences_100": "8.0.0-502e831345641725",
@@ -683,5 +683,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-ad51592c0fbbb762"
+  "version": "8.0.0-aae76f893c5b55d5"
 }
