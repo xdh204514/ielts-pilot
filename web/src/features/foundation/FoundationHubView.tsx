@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowRight,
@@ -194,6 +194,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   );
   const [screenerChapterId, setScreenerChapterId] = useState<string | undefined>(undefined);
   const [ladderTier, setLadderTier] = useState<'rehab' | 'core' | 'mastery'>('rehab');
+  const userSelectedTierRef = useRef(false);
   const [topicFilter, setTopicFilter] = useState<'all' | UnifiedTopicTag>('all');
   const [expandedCollocChapterId, setExpandedCollocChapterId] = useState<string | null>(null);
 
@@ -203,15 +204,17 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     }
   }, [sub]);
   const [immersionPane, setImmersionPane] = useState<'fausa' | 'vault' | 'byoc'>(
-    sub === 'byoc' ? 'byoc' : sub === 'vault' ? 'vault' : 'fausa'
+    sub === 'fausa' || Boolean(activeActId) ? 'fausa' : sub === 'vault' ? 'vault' : 'byoc'
   );
   const [byocSubView, setByocSubView] = useState<'library' | 'free'>('library');
   const [activeImmersionArticle, setActiveImmersionArticle] = useState<ImmersionArticle | null>(null);
   useEffect(() => {
     if (sub === 'byoc' || sub === 'vault' || sub === 'fausa') {
       setImmersionPane(sub);
+    } else if (activeActId) {
+      setImmersionPane('fausa');
     }
-  }, [sub]);
+  }, [sub, activeActId]);
   const [clinicView, setClinicView] = useState<'overview' | 'phonetics' | 'sentences100' | 'builder'>(
     sub === 'phonetics'
       ? 'phonetics'
@@ -232,7 +235,19 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   const [spellingUnits, setSpellingUnits] = useState<ClinicSpellingUnit[]>([]);
   const [outputCards, setOutputCards] = useState<ClinicOutputCard[]>([]);
 
+  const profile = useLiveQuery(() => db.profile.get('singleton'), []);
   const chapters = useLiveQuery(() => db.chapterMeta.where('tier').equals('reading_vocab').toArray(), []) ?? [];
+
+  useEffect(() => {
+    if (userSelectedTierRef.current) return;
+    const vocabLevel = profile?.catProfile?.dimLevels.vocab;
+    if (typeof vocabLevel !== 'number') return;
+    if (vocabLevel >= 4) {
+      setLadderTier('mastery');
+    } else if (vocabLevel >= 3) {
+      setLadderTier('core');
+    }
+  }, [profile?.catProfile?.dimLevels.vocab]);
   const collocChapters = useLiveQuery(() => db.chapterMeta.where('tier').equals('collocation').toArray(), []) ?? [];
   const atomRows = useLiveQuery(() => db.atomProgress.toArray(), []) ?? [];
   const screeningRows = useLiveQuery(() => db.vocabScreening.toArray(), []) ?? [];
@@ -571,7 +586,10 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   <button
                     key={t.id}
                     type="button"
-                    onClick={() => setLadderTier(t.id)}
+                    onClick={() => {
+                      userSelectedTierRef.current = true;
+                      setLadderTier(t.id);
+                    }}
                     className={`p-3.5 rounded-2xl border text-left transition ${
                       ladderTier === t.id
                         ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
@@ -1027,10 +1045,23 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
         </div>
       )}
 
-      {/* 3. AUTHENTIC IMMERSION (FAUSA + Personal Articles + Bookmark Vault) */}
+      {/* 3. AUTHENTIC IMMERSION (Graded Library + FAUSA + Bookmark Vault) */}
       {tab === 'immersion' && (
         <div className="space-y-4">
           <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold gap-0.5">
+            <button
+              type="button"
+              onClick={() => {
+                setImmersionPane('byoc');
+                setByocSubView('library');
+                setActiveImmersionArticle(null);
+              }}
+              className={`px-3.5 py-1.5 rounded-lg ${
+                immersionPane === 'byoc' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+              }`}
+            >
+              ✨ 精选精读库与自由导入
+            </button>
             <button
               type="button"
               onClick={() => setImmersionPane('fausa')}
@@ -1039,15 +1070,6 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
               }`}
             >
               《走遍美国》情景对话（全 26 集）
-            </button>
-            <button
-              type="button"
-              onClick={() => setImmersionPane('byoc')}
-              className={`px-3.5 py-1.5 rounded-lg ${
-                immersionPane === 'byoc' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
-              }`}
-            >
-              ✨ 精选精读库与自由导入
             </button>
             <button
               type="button"
@@ -1069,40 +1091,6 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
               />
             ) : immersionPane === 'byoc' ? (
               <div className="space-y-4">
-                {/* Lightweight 2-view toggle: 16-Article Graded Library (default) vs Free Import */}
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <button
-                    type="button"
-                    data-byoc-subview-btn="library"
-                    onClick={() => {
-                      setByocSubView('library');
-                      setActiveImmersionArticle(null);
-                    }}
-                    className={`px-3.5 py-2 rounded-xl border font-extrabold transition ${
-                      byocSubView === 'library'
-                        ? 'border-blue-600 bg-blue-600/8 text-blue-700 dark:text-blue-300'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
-                    }`}
-                  >
-                    📚 精选分级精读库（16 篇）
-                  </button>
-                  <button
-                    type="button"
-                    data-byoc-subview-btn="free"
-                    onClick={() => {
-                      setByocSubView('free');
-                      setActiveImmersionArticle(null);
-                    }}
-                    className={`px-3.5 py-2 rounded-xl border font-extrabold transition ${
-                      byocSubView === 'free'
-                        ? 'border-blue-600 bg-blue-600/8 text-blue-700 dark:text-blue-300'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
-                    }`}
-                  >
-                    📋 自由导入（粘贴文章 / 拖入本地音频与字幕）
-                  </button>
-                </div>
-
                 {byocSubView === 'library' && !activeImmersionArticle ? (
                   <ImmersionLibraryShelf
                     onSelectArticle={(article) => setActiveImmersionArticle(article)}
@@ -1112,13 +1100,24 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                     }}
                   />
                 ) : (
-                  <ByocStudioView
-                    initialArticle={activeImmersionArticle}
-                    onBackToLibrary={
-                      activeImmersionArticle ? () => setActiveImmersionArticle(null) : undefined
-                    }
-                    onNotify={onNotify}
-                  />
+                  <div className="space-y-3">
+                    {!activeImmersionArticle && (
+                      <button
+                        type="button"
+                        onClick={() => setByocSubView('library')}
+                        className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 text-xs font-bold text-slate-700 dark:text-slate-200 transition"
+                      >
+                        ← 返回精选分级精读库（16 篇）
+                      </button>
+                    )}
+                    <ByocStudioView
+                      initialArticle={activeImmersionArticle}
+                      onBackToLibrary={
+                        activeImmersionArticle ? () => setActiveImmersionArticle(null) : undefined
+                      }
+                      onNotify={onNotify}
+                    />
+                  </div>
                 )}
               </div>
             ) : (

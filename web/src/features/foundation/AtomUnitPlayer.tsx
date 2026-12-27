@@ -19,8 +19,10 @@ import {
   addOrGetFsrsCard,
   db,
   enrollClinicRuleCards,
+  getStudyDayKey,
   loadV8ClinicOutputCards,
   loadV8ClinicSpellingUnits,
+  markFlowStepDone,
   recordAtomProgress,
   recordItemOutcome,
   recordMistakeEvent,
@@ -327,6 +329,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
     });
 
     await recordPracticeActivity({ field: 'reviewsCount', delta: 1 });
+    await markFlowStepDone(`step_clinic_${getStudyDayKey()}`);
     playMilestoneChord();
     setSettledInfo({ accuracy, enrolledRules, enrolledMissedWords });
     setStep(3);

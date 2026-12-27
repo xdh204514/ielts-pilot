@@ -1006,6 +1006,15 @@ def run_all_rules() -> List[RuleReport]:
             if c["atomId"] not in registered_atoms:
                 r_atom.add_hit(rel_path(co_path), c["atomId"], f"排雷卡 atomId 未注册至 manifest: {c['atomId']!r}")
 
+    # Check ielts_guides.json foundationGrammarGuides spineAtomId
+    ig_path, ig_data = packs["ielts_guides.json"]
+    for gc in ig_data.get("foundationGrammarGuides", []):
+        sp_aid = gc.get("spineAtomId")
+        if sp_aid:
+            atom_refs_checked += 1
+            if sp_aid not in registered_atoms:
+                r_atom.add_hit(rel_path(ig_path), gc.get("guideId", sp_aid), f"骨架微课 spineAtomId 未注册至 manifest: {sp_aid!r}")
+
     # Check atomStore.ts ERROR_TAG_TO_ATOM_IDS references
     atom_store_path = WEB_SRC_DIR / "db" / "atomStore.ts"
     if atom_store_path.exists():
@@ -1095,7 +1104,7 @@ def run_all_rules() -> List[RuleReport]:
     fg_rel = rel_path(fg_path)
     fg_cards = fg_data.get("foundationGrammarGuides", [])
     exam_jargon_re = re.compile(
-        r"雅思|剑桥|考场|考官|大作文|小作文|口语\s*Part\s*\d|判零分|0\.5\s*分|7\s*分|6\.5|万能客观开场白|观点题密码|第二阶"
+        r"雅思|剑桥|考场|考官|大作文|小作文|口语\s*Part\s*\d|判零分|0\.5\s*分|7\s*分|6\.5|万能客观开场白|观点题密码|第二阶|扣分"
     )
     if len(fg_cards) != 30:
         r_fg.add_hit(fg_rel, "count", f"foundationGrammarGuides 应为 30 卡，当前为 {len(fg_cards)} 卡")
@@ -1135,8 +1144,8 @@ def run_all_rules() -> List[RuleReport]:
     # -------------------------------------------------------------------------
     r_sb = RuleReport(
         "L-SENTENCE-BUILDER",
-        "V8.3a 微造句题库（6 组 × 10 句 = 60 句）防重复、9 值 topicTag、双版参考与 requiredPatterns 自匹配校验",
-        "60 句零重复、双版参考非空、每条 requiredPatterns 正则合法且能自匹配参考句",
+        "V8.3a 微造句题库（6 组 × 10 句 = 60 句）防重复、9 值 topicTag、双版参考与 requiredPatterns 双版自匹配校验",
+        "60 句零重复、双版参考非空、每条 requiredPatterns 正则合法且 naturalRef 与 formalRef 双版均须完整命中",
     )
     valid_sb_groups = {
         "sb_core_verbs",
@@ -1230,12 +1239,12 @@ def run_all_rules() -> List[RuleReport]:
                     m_frm = bool(cre.search(frm))
                     if not m_nat:
                         nat_all = False
+                        r_sb.add_hit(sb_rel, iid, f"requiredPatterns {p_str!r} 未匹配 naturalRef")
                     if not m_frm:
                         frm_all = False
-                    if not (m_nat or m_frm):
-                        r_sb.add_hit(sb_rel, iid, f"requiredPatterns {p_str!r} 无法匹配 naturalRef 或 formalRef")
-                if compiled and not (nat_all or frm_all):
-                    r_sb.add_hit(sb_rel, iid, "naturalRef 与 formalRef 均未能完整命中全部 requiredPatterns")
+                        r_sb.add_hit(sb_rel, iid, f"requiredPatterns {p_str!r} 未匹配 formalRef")
+                if compiled and not (nat_all and frm_all):
+                    r_sb.add_hit(sb_rel, iid, "naturalRef 与 formalRef 必须双版均完整命中全部 requiredPatterns")
 
         if len(sb_items) != 60:
             r_sb.add_hit(sb_rel, "total_count", f"微造句总数应为 60 句，当前为 {len(sb_items)} 句")

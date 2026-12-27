@@ -94,9 +94,9 @@ describe('fsrsScheduler engine & B8 self-grading constraints', () => {
     ).rejects.toThrow();
   });
 
-  it('B8: mandatory-typing card kinds include listening_spell and sentence_build', () => {
+  it('B8 / P0-3: mandatory-typing applies strictly to listening_spell (sentence_build uses active self-rating)', () => {
     expect(requiresMandatoryTyping('listening_spell')).toBe(true);
-    expect(requiresMandatoryTyping('sentence_build')).toBe(true);
+    expect(requiresMandatoryTyping('sentence_build')).toBe(false);
     expect(requiresMandatoryTyping('reading_synonym')).toBe(false);
     expect(requiresMandatoryTyping('writing_collocation')).toBe(false);
   });

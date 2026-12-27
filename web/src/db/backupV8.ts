@@ -54,6 +54,7 @@ const CardSnapshotV8Schema = z.object({
   topicTag: z.string().optional(),
   encounters: z.array(FsrsCardEncounterSchema).max(5).optional(),
   mySentence: z.string().optional(),
+  requiredPatterns: z.array(z.string()).optional(),
   atomId: z.string().optional(),
   rootId: z.string().optional(),
   rootFormula: z.string().optional(),
@@ -266,6 +267,7 @@ const UserProfileV8Schema = z.object({
   ttsSourceMode: z.enum(['auto', 'system_only']).optional(),
   mutedPlanModules: z.array(PlanConfigurableModuleIdSchema).optional(),
   pinnedPlanModule: PlanConfigurableModuleIdSchema.optional(),
+  pinnedAtDayKey: z.string().optional(),
 });
 
 export const ProgressSnapshotV8Schema = z.object({

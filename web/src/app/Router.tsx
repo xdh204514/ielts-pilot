@@ -108,6 +108,10 @@ export function buildClinicHash(atomId: string, from?: PracticeOriginId): string
       from,
     });
   }
+  // Phonetics clinic atoms (`atom:clinic:phonetics_*`) live in PhoneticsClinicPanel, never AtomUnitPlayer
+  if (atomId.startsWith('atom:clinic:phonetics_')) {
+    return '#/foundation/clinic?sub=phonetics';
+  }
   const qs = new URLSearchParams();
   if (from) qs.set('from', from);
   const qStr = qs.toString();
@@ -199,6 +203,13 @@ export function parseHashRoute(rawHash: string): AppRoute {
         module: 'sentences100',
         filterTag: decodedAtomId,
         from,
+      };
+    }
+    if (decodedAtomId.startsWith('atom:clinic:phonetics_')) {
+      return {
+        top: 'foundation',
+        tab: 'clinic',
+        sub: 'phonetics',
       };
     }
     return {

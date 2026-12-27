@@ -25,6 +25,8 @@ import {
   addOrGetFsrsCard,
   db,
   FSRS_MASTERED_STABILITY_DAYS,
+  getStudyDayKey,
+  markFlowStepDone,
   recordItemOutcome,
   recordPracticeActivity,
 } from '../../db/db';
@@ -34,6 +36,7 @@ import {
   buildByocDictoglossParagraph,
   classifyCoverageBand,
   parseSubtitleCues,
+  vocabDimLevelToBaselineCefr,
   type ByocWordItem,
 } from '../../engine/byocEngine';
 import {
@@ -133,6 +136,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
   const [dgShowOriginal, setDgShowOriginal] = useState(false);
   const [dgReport, setDgReport] = useState<DictoglossEvaluationReport | null>(null);
 
+  const profile = useLiveQuery(() => db.profile.get('singleton'), []);
   const fsrsCards = useLiveQuery(() => db.fsrsCards.toArray(), []) ?? [];
   const screenedKnown =
     useLiveQuery(() => db.vocabScreening.where('decision').equals('known').toArray(), []) ?? [];
@@ -369,6 +373,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
     });
     try {
       await recordPracticeActivity({ field: 'readingCount' });
+      await markFlowStepDone(`step_immersion_library_${getStudyDayKey()}`);
     } catch {
       // Non-blocking activity telemetry (Guardrails §2.4)
     }
@@ -397,6 +402,11 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
     return { knownWords: known, enrolledWords: enrolled };
   }, [fsrsCards, screenedKnown]);
 
+  const baselineCefr = useMemo(
+    () => vocabDimLevelToBaselineCefr(profile?.catProfile?.dimLevels.vocab),
+    [profile?.catProfile?.dimLevels.vocab]
+  );
+
   const analysis = useMemo(
     () =>
       analyzeByocCorpus({
@@ -405,9 +415,10 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
         rootIndex,
         knownWords,
         enrolledWords,
+        baselineCefr,
         chunkIndex,
       }),
-    [rawText, dict, rootIndex, knownWords, enrolledWords, chunkIndex]
+    [rawText, dict, rootIndex, knownWords, enrolledWords, baselineCefr, chunkIndex]
   );
 
   // Reset chunk & selections cleanly when text changes

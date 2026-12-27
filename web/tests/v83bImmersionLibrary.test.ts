@@ -10,7 +10,9 @@ import {
   cleanByocRawText,
   evaluateImmersionCoverage,
   getRecommendedCefrsForTargetLevel,
+  normalizeCefrLevel,
   parseSubtitleCues,
+  vocabDimLevelToBaselineCefr,
 } from '../src/engine/byocEngine';
 import {
   injectLookupDictForTests,
@@ -290,6 +292,45 @@ describe('V8.3b: Personal i+1 Coverage Band Classification', () => {
     expect(getRecommendedCefrsForTargetLevel('rehab_55')).toEqual(['A2', 'B1']);
     expect(getRecommendedCefrsForTargetLevel('ielts_65_70')).toEqual(['B1', 'B2']);
     expect(getRecommendedCefrsForTargetLevel('mastery_75_plus')).toEqual(['B2', 'C1']);
+
+    // P1-5: B2+ normalization and CAT vocab baseline CEFR progression
+    expect(normalizeCefrLevel('B2+')).toBe('B2');
+    expect(vocabDimLevelToBaselineCefr(undefined)).toBe('A2');
+    expect(vocabDimLevelToBaselineCefr(0)).toBe('A1');
+    expect(vocabDimLevelToBaselineCefr(1)).toBe('A2');
+    expect(vocabDimLevelToBaselineCefr(2)).toBe('B1');
+    expect(vocabDimLevelToBaselineCefr(3)).toBe('B2');
+    expect(vocabDimLevelToBaselineCefr(4)).toBe('C1');
+
+    const b2PlusDict: LookupDictPack = {
+      version: 'test-b2plus',
+      entries: {
+        ...MOCK_DICT.entries,
+        framework: { pos: 'n.', zh: '框架', cefr: 'B2+' },
+        assumption: { pos: 'n.', zh: '假设', cefr: 'B2+' },
+        complex: { pos: 'adj.', zh: '复杂的', cefr: 'B1' },
+      },
+      inflections: {},
+    };
+    const textWithB2 =
+      'In the morning a good habit can make a complex framework to use with the assumption and work with focus.';
+    const a2Cov = evaluateImmersionCoverage({
+      text: textWithB2,
+      dict: b2PlusDict,
+      knownWords: new Set<string>(),
+      enrolledWords: new Set<string>(),
+      baselineCefr: 'A2',
+    });
+    const b2Cov = evaluateImmersionCoverage({
+      text: textWithB2,
+      dict: b2PlusDict,
+      knownWords: new Set<string>(),
+      enrolledWords: new Set<string>(),
+      baselineCefr: 'B2',
+    });
+    expect(a2Cov.band).toBe('challenge');
+    expect(b2Cov.coveragePct).toBeGreaterThan(a2Cov.coveragePct);
+    expect(b2Cov.band).toBe('fluency');
   });
 });
 
@@ -326,6 +367,7 @@ describe('V8.3b: Pack Schema, ImmersionLibraryShelf & BYOC Local Audio Lifecycle
     expect(container.querySelector('[data-immersion-library-shelf="true"]')).not.toBeNull();
     expect(container.querySelectorAll('[data-immersion-article-card]').length).toBe(2);
     expect(container.querySelectorAll('[data-immersion-coverage-band]').length).toBe(2);
+    expect(container.querySelectorAll('[data-immersion-wpm]').length).toBe(2);
 
     // Filter to C1 only
     const c1Btn = container.querySelector('[data-immersion-cefr-filter="C1"]') as HTMLButtonElement;

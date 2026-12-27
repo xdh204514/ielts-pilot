@@ -1,3 +1,4 @@
+import type { CefrLevelNum } from '../types/curriculum';
 import type { WritingDictoglossBlank, WritingModelParagraph } from '../types/pack';
 import type {
   ImmersionCefr,
@@ -175,11 +176,38 @@ function splitByocSentences(text: string): string[] {
 const CEFR_RANK: Record<string, number> = {
   C2: 6,
   C1: 5,
+  'B2+': 4,
   B2: 4,
   B1: 3,
   A2: 2,
   A1: 1,
 };
+
+export function normalizeCefrLevel(raw?: string): string {
+  const clean = (raw || '').trim().toUpperCase();
+  if (clean === 'B2+') return 'B2';
+  return clean;
+}
+
+/**
+ * Maps CAT 4D vocab dimension level (`CefrLevelNum`: 0..4) to the learner's default
+ * known-word CEFR baseline for i+1 lexical coverage calculation.
+ * - undefined / 1 -> 'A2'
+ * - 0 -> 'A1'
+ * - 2 -> 'B1'
+ * - 3 -> 'B2'
+ * - 4 -> 'C1'
+ */
+export function vocabDimLevelToBaselineCefr(
+  vocabLevel?: CefrLevelNum | number | null
+): 'A1' | 'A2' | 'B1' | 'B2' | 'C1' {
+  if (typeof vocabLevel !== 'number' || !Number.isFinite(vocabLevel)) return 'A2';
+  if (vocabLevel <= 0) return 'A1';
+  if (vocabLevel === 1) return 'A2';
+  if (vocabLevel === 2) return 'B1';
+  if (vocabLevel === 3) return 'B2';
+  return 'C1';
+}
 
 export function analyzeByocCorpus(params: {
   rawText: string;
@@ -187,9 +215,11 @@ export function analyzeByocCorpus(params: {
   rootIndex: V8RootLookupIndex | null;
   knownWords: ReadonlySet<string>;
   enrolledWords: ReadonlySet<string>;
+  baselineCefr?: string;
   chunkIndex?: number;
   maxChunkChars?: number;
 }): ByocCorpusAnalysis {
+  const baselineRank = CEFR_RANK[normalizeCefrLevel(params.baselineCefr || 'A2')] ?? 2;
   const { text: fullCleaned, wasSubtitleCleaned } = cleanByocRawText(params.rawText);
   const chunks = sliceByocChunks(fullCleaned, params.maxChunkChars ?? MAX_BYOC_CHUNK_CHARS);
   const safeChunkIdx = Math.max(0, Math.min(chunks.length - 1, params.chunkIndex ?? 0));
@@ -231,14 +261,15 @@ export function analyzeByocCorpus(params: {
         resolveRootInfoSync(headword, params.rootIndex) ||
         resolveRootInfoSync(lower, params.rootIndex);
 
-      const cefr = resolved?.cefr || '';
+      const cefr = normalizeCefrLevel(resolved?.cefr);
+      const wordRank = CEFR_RANK[cefr] || 0;
+      const isEnrolled =
+        params.enrolledWords.has(headword) || params.enrolledWords.has(lower);
       const isKnown =
         params.knownWords.has(headword) ||
         params.knownWords.has(lower) ||
-        cefr === 'A1' ||
-        (cefr === 'A2' && !params.enrolledWords.has(headword));
-      const isEnrolled =
-        params.enrolledWords.has(headword) || params.enrolledWords.has(lower);
+        wordRank === 1 ||
+        (wordRank > 1 && wordRank <= baselineRank && !isEnrolled);
 
       const status: ByocWordItem['status'] = isEnrolled
         ? 'enrolled'
@@ -382,6 +413,7 @@ export function evaluateImmersionCoverage(params: {
   dict: LookupDictPack | null;
   knownWords: ReadonlySet<string>;
   enrolledWords: ReadonlySet<string>;
+  baselineCefr?: string;
 }): CoverageClassification & { unknownCount: number; totalWords: number } {
   const res = analyzeByocCorpus({
     rawText: params.text,
@@ -389,6 +421,7 @@ export function evaluateImmersionCoverage(params: {
     rootIndex: null,
     knownWords: params.knownWords,
     enrolledWords: params.enrolledWords,
+    baselineCefr: params.baselineCefr,
   });
   return {
     ...classifyCoverageBand(res.estimatedCoveragePct),
@@ -515,7 +548,7 @@ export function buildByocDictoglossParagraph(params: {
     const lower = raw.toLowerCase();
     if (COMMON_STOPWORDS.has(lower)) continue;
     const resolved = params.dict ? resolveWordSync(raw, params.dict) : null;
-    const cefr = resolved?.cefr || '';
+    const cefr = normalizeCefrLevel(resolved?.cefr);
     const isCohesion = COHESION_MARKERS.has(lower);
     const cefrScore = CEFR_RANK[cefr] || 2;
     const score = (isCohesion ? 10 : 0) + cefrScore * 2 + Math.min(4, Math.floor(raw.length / 3));

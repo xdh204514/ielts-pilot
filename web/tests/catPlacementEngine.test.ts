@@ -10,9 +10,12 @@ import {
   DIMENSIONS,
   estimateDimensionLevel,
   evaluateCatQuestionInput,
+  getCatProfileCefrLabel,
+  getCatSessionProgress,
   pickCurrentCatQuestion,
   pickWeakestDimension,
   prepareCatChoiceOptions,
+  PURE_ENGLISH_DIMENSIONS,
   type CatAnswerRecord,
 } from '../src/engine/catPlacementEngine';
 import type { PlacementQuestion } from '../src/types/curriculum';
@@ -188,5 +191,47 @@ describe('V8 Staircase Non-Compensatory CAT Placement Engine (48 Questions & Ato
       { questionId: 'r1', dimension: 'logic', tier: 'B2', isCorrect: false, isUnsure: false, diagnosticTag: 'L3.5' },
     ];
     expect(pickWeakestDimension(levels, ansUnsureTie)).toBe('grammar');
+  });
+
+  it('9. Pure English 3D CAT skips logic, keeps DIMENSIONS intact, fills logic with 3-dim rounded mean, and outputs CEFR tier', () => {
+    expect(DIMENSIONS).toEqual(['vocab', 'grammar', 'listening', 'logic']);
+
+    let state = createInitialCatSession(909, PURE_ENGLISH_DIMENSIONS);
+    const initialProgress = getCatSessionProgress(state);
+    expect(initialProgress.dimTotal).toBe(3);
+    expect(initialProgress.minTotal).toBe(9);
+    expect(initialProgress.maxTotal).toBe(12);
+
+    const askedDimensions = new Set<string>();
+    while (!state.finished) {
+      const q = pickCurrentCatQuestion(BANK, state);
+      if (!q) break;
+      askedDimensions.add(q.dimension);
+      // vocab -> C1 (4), grammar -> B1 (2), listening -> B2 (3) => mean = 3 (B2)
+      const passSet =
+        q.dimension === 'vocab'
+          ? new Set(['A2', 'B1', 'B2', 'C1'])
+          : q.dimension === 'listening'
+            ? new Set(['A2', 'B1', 'B2'])
+            : new Set(['A2', 'B1']);
+      const input = answerMatchingTiers(passSet)(q, state.sessionSeed);
+      const { isCorrect, isUnsure } = evaluateCatQuestionInput(q, input, state.sessionSeed);
+      state = advanceCatSession(state, q, isCorrect, isUnsure);
+    }
+
+    expect(askedDimensions.has('logic')).toBe(false);
+    expect(askedDimensions).toEqual(new Set(['vocab', 'grammar', 'listening']));
+
+    const catProfile = computeCatProfileV8({
+      answers: state.answers,
+      clinicAtomRegistry: MANIFEST.clinicAtomRegistry,
+      activeDimensions: PURE_ENGLISH_DIMENSIONS,
+    });
+    expect(catProfile.dimLevels.vocab).toBe(4);
+    expect(catProfile.dimLevels.grammar).toBe(2);
+    expect(catProfile.dimLevels.listening).toBe(3);
+    expect(catProfile.dimLevels.logic).toBe(Math.round((4 + 2 + 3) / 3));
+    expect(catProfile.weakestDimension).toBe('grammar');
+    expect(getCatProfileCefrLabel(catProfile, true)).toBe('B2');
   });
 });

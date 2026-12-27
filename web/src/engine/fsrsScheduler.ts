@@ -98,7 +98,7 @@ export function shuffleConceptOptionsForReview(
 }
 
 export function requiresMandatoryTyping(cardKind: CardKind): boolean {
-  return cardKind === 'listening_spell' || cardKind === 'sentence_build';
+  return cardKind === 'listening_spell';
 }
 
 export function getAllowedFsrsRatings(params: {

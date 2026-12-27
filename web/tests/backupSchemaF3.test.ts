@@ -36,6 +36,7 @@ describe('V8 Backup Round-Trip, 10 Corrupted Payloads, Legacy V7 Rejection & Siz
       onboardingStage: 'done',
       mutedPlanModules: ['fausa', 'speaking'],
       pinnedPlanModule: 'sentence_builder',
+      pinnedAtDayKey: '2026-12-27',
     });
 
     await addOrGetFsrsCard({
@@ -48,6 +49,21 @@ describe('V8 Backup Round-Trip, 10 Corrupted Payloads, Legacy V7 Rejection & Siz
         prompt: 'adj. 可持续的',
         answers: ['sustainable'],
         mySentence: 'Sustainable transport lowers urban pollution.',
+      },
+    });
+    await addOrGetFsrsCard({
+      cardId: 'sb_it_patterns_01',
+      itemId: 'sb_it_patterns_01',
+      source: '微造句 · 形式主语',
+      cardType: 'sentence',
+      snapshot: {
+        word: 'It is worth doing',
+        cardKind: 'sentence_build',
+        prompt: '在发送重要邮件前，花两分钟核对一遍是值得的。',
+        answers: [
+          'It is worth spending two minutes checking an important email before sending it.',
+        ],
+        requiredPatterns: ['\\bit\\s+(?:is|\'s)\\s+(?:well\\s+)?worth\\s+[a-z]+ing\\b', '\\bemail\\b'],
       },
     });
     await recordItemOutcome({
@@ -87,7 +103,7 @@ describe('V8 Backup Round-Trip, 10 Corrupted Payloads, Legacy V7 Rejection & Siz
     expect(syncCode.startsWith('IELTS_PILOT_V8:')).toBe(true);
     const syncPreview = parseAndValidateBackupV8(syncCode);
     expect(syncPreview.audioTakesCount).toBe(0);
-    expect(syncPreview.cardsCount).toBe(1);
+    expect(syncPreview.cardsCount).toBe(2);
     expect(syncPreview.atomsCount).toBe(1);
     expect(syncPreview.screeningCount).toBe(1);
 
@@ -100,12 +116,12 @@ describe('V8 Backup Round-Trip, 10 Corrupted Payloads, Legacy V7 Rejection & Siz
 
     // 3) Preview & import full backup file
     const preview = parseAndValidateBackupV8(backupJson);
-    expect(preview.cardsCount).toBe(1);
+    expect(preview.cardsCount).toBe(2);
     expect(preview.atomsCount).toBe(1);
     expect(preview.takesCount).toBe(1);
 
     const res = await applyValidatedBackupV8(preview);
-    expect(res.cardsRestored).toBe(1);
+    expect(res.cardsRestored).toBe(2);
     expect(res.atomsRestored).toBe(1);
     expect(res.takesRestored).toBe(1);
 
@@ -114,6 +130,12 @@ describe('V8 Backup Round-Trip, 10 Corrupted Payloads, Legacy V7 Rejection & Siz
     expect(restoredProf?.targetLevel).toBe('mastery_75_plus');
     expect(restoredProf?.mutedPlanModules).toEqual(['fausa', 'speaking']);
     expect(restoredProf?.pinnedPlanModule).toBe('sentence_builder');
+    expect(restoredProf?.pinnedAtDayKey).toBe('2026-12-27');
+    const restoredSbCard = await db.fsrsCards.get('sentence:sb_it_patterns_01');
+    expect(restoredSbCard?.snapshot.requiredPatterns).toEqual([
+      '\\bit\\s+(?:is|\'s)\\s+(?:well\\s+)?worth\\s+[a-z]+ing\\b',
+      '\\bemail\\b',
+    ]);
     const restoredAtom = await db.atomProgress.get('atom:clinic:spell_double_consonant');
     expect(restoredAtom?.status).toBe('mastered');
     const restoredScreen = await db.vocabScreening.get('rv_001');

@@ -4,7 +4,7 @@ import path from 'node:path';
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearV8MemoryCaches, db } from '../src/db/db';
+import { clearV8MemoryCaches, db, recordItemOutcome } from '../src/db/db';
 import {
   evaluateSentenceBuilderInput,
   groupFoundationGuidesByLesson,
@@ -124,6 +124,50 @@ describe('V8.3a — Foundation Grammar Spine & 60-Sentence Micro Builder', () =>
     );
     expect(badRes.coreSkeletonMatched).toBe(false);
     expect(badRes.tier).toBe('partial');
+
+    // P0-3 Anti-word-soup guard: concatenating hintKeywords or ultra-short fragments must NEVER get 'hit'
+    const soupRes = evaluateSentenceBuilderInput(item01.hintKeywords.join(' '), item01);
+    expect(soupRes.tier).toBe('partial');
+    const shortRes = evaluateSentenceBuilderInput('Date depends on results.', item01);
+    expect(shortRes.tier).toBe('partial');
+    for (const item of pack.items) {
+      expect(evaluateSentenceBuilderInput(item.hintKeywords.join(' '), item).tier).not.toBe('hit');
+    }
+  });
+
+  it('P2-10: recordItemOutcome preserves mastered status for sentence_builder on partial retry', async () => {
+    const first = await recordItemOutcome({
+      itemId: 'sb:sb_core_verbs_01',
+      module: 'sentence_builder',
+      chapterId: 'sb_core_verbs',
+      isCorrect: true,
+    });
+    expect(first.status).toBe('mastered');
+
+    const retryPartial = await recordItemOutcome({
+      itemId: 'sb:sb_core_verbs_01',
+      module: 'sentence_builder',
+      chapterId: 'sb_core_verbs',
+      isCorrect: false,
+    });
+    expect(retryPartial.status).toBe('mastered');
+    expect(retryPartial.attempts).toBe(2);
+  });
+
+  it('P1-8: GrammarSpinePanel auto-expands Lecture 1 when completedLecturesCount === 0', async () => {
+    const guidesPack = V8IeltsGuidesPackSchema.parse(readPack('ielts_guides.json'));
+    root = createRoot(container);
+    await act(async () => {
+      root!.render(
+        React.createElement(GrammarSpinePanel, {
+          mode: 'syntax_spine',
+          initialCards: guidesPack.foundationGrammarGuides,
+        })
+      );
+    });
+    await flushUi(5);
+    expect(container.querySelector('[data-spine-visual-example]')).not.toBeNull();
+    expect(container.textContent).toContain('第 1 讲 · L1.4');
   });
 
   it('SentenceBuilderView enforces strict anti-spoiler defaults, reset on switch, post-submit tutor & FSRS enrollment', async () => {

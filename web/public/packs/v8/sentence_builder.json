@@ -469,7 +469,7 @@
         "take the subway"
       ],
       "requiredPatterns": [
-        "\\bused\\s+to\\s+drive\\b",
+        "\\bused\\s+to\\s+(?:drive|commute(?:\\s+by\\s+car)?|go\\s+by\\s+car)\\b",
         "\\b(?:subway|metro|underground|train)\\b",
         "\\bnow\\b"
       ],
@@ -1169,7 +1169,7 @@
         "the calmer"
       ],
       "requiredPatterns": [
-        "\\bthe\\s+(?:earlier|sooner)\\b.+?,\\s*the\\s+(?:calmer|more\\s+calm|more\\s+confident|better|easier)\\b",
+        "\\bthe\\s+(?:earlier|sooner)\\b.+?,\\s*the\\s+(?:calmer|more\\s+calm|more\\s+composed|more\\s+confident|better|easier)\\b",
         "\\bprepar(?:e|ing|ation)\\b"
       ],
       "naturalRef": "The earlier you start preparing, the calmer you will feel when facing changes.",
@@ -1196,7 +1196,7 @@
         "important email"
       ],
       "requiredPatterns": [
-        "\\bit\\s+(?:is|'s)\\s+worth\\s+[a-z]+ing\\b",
+        "\\bit\\s+(?:is|\\'s)\\s+(?:well\\s+)?worth\\s+[a-z]+ing\\b",
         "\\bemail\\b",
         "\\b(?:check(?:ing)?|review(?:ing)?|double-?check(?:ing)?|proofread(?:ing)?)\\b"
       ],
@@ -1308,7 +1308,7 @@
         "devices"
       ],
       "requiredPatterns": [
-        "\\bmake(?:s|ing)?\\s+it\\s+(?:much\\s+|far\\s+)?easier\\b.+?\\bto\\s+[a-z]+\\b",
+        "\\bmake(?:s|ing)?\\s+it\\s+(?:(?:much|far|significantly|considerably|substantially)\\s+)?easier\\b.+?\\bto\\s+[a-z]+\\b",
         "\\bdevices?\\b",
         "\\b(?:cloud|sync(?:ing|hronization)?)\\b"
       ],
@@ -1504,7 +1504,7 @@
         "before finalizing"
       ],
       "requiredPatterns": [
-        "\\b(?:perhaps|maybe|might\\s+want\\s+to|could\\s+we|we\\s+could|it\\s+might\\s+be\\s+worth)\\b",
+        "\\b(?:perhaps|maybe|might\\s+want\\s+to|could\\s+we|we\\s+could|it\\s+might\\s+be\\s+(?:worth|advisable|helpful|useful))\\b",
         "\\b(?:test|trial|pilot)\\b",
         "\\bbefore\\b"
       ],

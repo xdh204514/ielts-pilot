@@ -30,14 +30,17 @@ import { Tooltip } from './components/Tooltip';
 import {
   applyCatExemptionsToAtoms,
   bootstrapStarterPackIfNeeded,
+  buildFlowStepId,
   db,
   getDueFsrsStats,
+  getStudyDayKey,
   loadV8Manifest,
   markFlowStepDone,
   PARAPHRASE_BANK_REFLOW_ATOM_ID,
   setAtomCooldown,
 } from './db/db';
 import { stopAllAudio } from './engine/audioEngine';
+import { getCatProfileCefrLabel } from './engine/catPlacementEngine';
 import {
   evaluateFirstDaySuppression,
   getEndOfTomorrowTimestamp,
@@ -233,9 +236,7 @@ export const App: React.FC = () => {
     async (forceRecalc = false, explicitManifest?: V8Manifest | null) => {
       const m = explicitManifest ?? manifest;
       if (!forceRecalc) {
-        const existing = await db.studyPlans.get(
-          new Date(Date.now() - 4 * 3600 * 1000).toISOString().slice(0, 10)
-        );
+        const existing = await db.studyPlans.get(getStudyDayKey());
         if (existing) {
           setPlan(existing);
           return;
@@ -299,7 +300,9 @@ export const App: React.FC = () => {
     await refreshPlan(true);
     notify(
       catProfile.mode === 'cat_assessed'
-        ? `🎯 水平测试已生效（估分 ${catProfile.estimatedBand}），${exempted.length} 项基础练习已标记达标`
+        ? profile?.pureEnglishMode
+          ? `🎯 水平测试已生效（CEFR ${getCatProfileCefrLabel(catProfile, true)}），${exempted.length} 项基础练习已标记达标`
+          : `🎯 水平测试已生效（估分 ${catProfile.estimatedBand}），${exempted.length} 项基础练习已标记达标`
         : '🌱 已切换为基础起步路线'
     );
   };
@@ -311,7 +314,7 @@ export const App: React.FC = () => {
       return;
     }
     if (step.module === 'vocab_screener') {
-      navigateHash('#/foundation/vocab');
+      navigateHash('#/foundation/vocab?sub=screener');
       return;
     }
     if (step.module === 'clinic') {
@@ -365,6 +368,10 @@ export const App: React.FC = () => {
     if (activeFlowStepId) {
       await markFlowStepDone(activeFlowStepId);
       setActiveFlowStepId(null);
+    } else if (route.top === 'practice') {
+      await markFlowStepDone(buildFlowStepId(route.module));
+    } else if (route.top === 'me' && route.section === 'deck') {
+      await markFlowStepDone(buildFlowStepId('fsrs'));
     }
     playMilestoneChord();
     const backHash =
@@ -834,6 +841,7 @@ export const App: React.FC = () => {
           <StageZeroAndCatModal
             open={stageZeroModal.open}
             initialMode={stageZeroModal.mode}
+            pureEnglishMode={Boolean(profile?.pureEnglishMode)}
             manifest={manifest}
             onClose={() => setStageZeroModal((s) => ({ ...s, open: false }))}
             onApplyCatProfile={handleApplyCatProfile}

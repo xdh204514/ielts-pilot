@@ -12,6 +12,7 @@ import { db, FSRS_MASTERED_STABILITY_DAYS, loadV8ImmersionLibrary } from '../../
 import {
   evaluateImmersionCoverage,
   getRecommendedCefrsForTargetLevel,
+  vocabDimLevelToBaselineCefr,
   type CoverageBandId,
 } from '../../engine/byocEngine';
 import { formatUnifiedTopicLabel } from '../../engine/semanticTokens';
@@ -45,6 +46,38 @@ const COVERAGE_BADGE_CLS: Record<CoverageBandId, string> = {
   challenge:
     'bg-amber-500/15 text-amber-800 dark:text-amber-200 border-amber-500/35',
 };
+
+function computeArticleWpm(article: ImmersionArticle): number | null {
+  const durSec =
+    article.durationSec && article.durationSec > 0
+      ? article.durationSec
+      : article.cues && article.cues.length > 0
+        ? article.cues[article.cues.length - 1].endSec
+        : 0;
+  if (!durSec || durSec <= 0 || !article.wordCount) return null;
+  return Math.round((article.wordCount / durSec) * 60);
+}
+
+function getArticleStyleTag(
+  article: ImmersionArticle
+): { label: string; cls: string } | null {
+  if (
+    article.genre === 'speeches_opinion' &&
+    (/speech|1[89]\d{2}/i.test(article.source.origin || '') || /\(1[89]\d{2}\)/.test(article.title))
+  ) {
+    return {
+      label: '历史演讲',
+      cls: 'bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-500/30',
+    };
+  }
+  if (article.genre === 'stories_essays') {
+    return {
+      label: '文学体裁',
+      cls: 'bg-rose-500/12 text-rose-800 dark:text-rose-300 border-rose-500/30',
+    };
+  }
+  return null;
+}
 
 export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
   onSelectArticle,
@@ -126,20 +159,28 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
     return map;
   }, [pack]);
 
+  const baselineCefr = useMemo(
+    () => vocabDimLevelToBaselineCefr(profile?.catProfile?.dimLevels.vocab),
+    [profile?.catProfile?.dimLevels.vocab]
+  );
+
   const enrichedArticles = useMemo(() => {
     if (!pack) return [];
     return pack.articles.map((article) => ({
       article,
+      wpm: computeArticleWpm(article),
+      styleTag: getArticleStyleTag(article),
       coverage: evaluateImmersionCoverage({
         text: article.text,
         dict,
         knownWords,
         enrolledWords,
+        baselineCefr,
       }),
       isRecommended: recommendedCefrs.includes(article.cefr),
       isCompleted: completedArticleIds.has(article.articleId),
     }));
-  }, [pack, dict, knownWords, enrolledWords, recommendedCefrs, completedArticleIds]);
+  }, [pack, dict, knownWords, enrolledWords, baselineCefr, recommendedCefrs, completedArticleIds]);
 
   const filtered = useMemo(() => {
     return enrichedArticles.filter(({ article }) => {
@@ -183,7 +224,7 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
               <span>精选多体裁分级精读库（{pack.articles.length} 篇 · 全配句级音频）</span>
             </div>
             <p className="text-slate-500 leading-relaxed">
-              4 大体裁 × 4 档难度（A2–C1），结合你已掌握词汇实时计算每篇文章的个人{' '}
+              4 大体裁 × 4 档难度（A2–C1），结合你当前词汇基线（<strong className="font-mono text-slate-700 dark:text-slate-200">{baselineCefr}</strong>）与已掌握词汇实时计算每篇文章的个人{' '}
               <strong className="text-emerald-700 dark:text-emerald-300">i+1 匹配度</strong>；点开即可点句精听、离线点词入复习本与挖空复原。
             </p>
           </div>
@@ -279,7 +320,7 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {filtered.map(({ article, coverage, isRecommended, isCompleted }) => (
+          {filtered.map(({ article, wpm, styleTag, coverage, isRecommended, isCompleted }) => (
             <div
               key={article.articleId}
               data-immersion-article-card={article.articleId}
@@ -301,6 +342,14 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
                     <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-[11px]">
                       {genreLabelMap.get(article.genre) || article.genre}
                     </span>
+                    {styleTag && (
+                      <span
+                        data-immersion-style-tag="true"
+                        className={`px-2 py-0.5 rounded-md border font-bold text-[10px] ${styleTag.cls}`}
+                      >
+                        {styleTag.label}
+                      </span>
+                    )}
                     <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 text-[10px] font-medium">
                       {formatUnifiedTopicLabel(article.topicTag)}
                     </span>
@@ -358,6 +407,18 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
               <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-slate-500">
                   <span className="font-mono">{article.wordCount} 词</span>
+                  {wpm !== null && (
+                    <span
+                      data-immersion-wpm={wpm}
+                      className={`px-1.5 py-0.5 rounded font-mono font-bold ${
+                        wpm >= 165
+                          ? 'bg-amber-500/12 text-amber-800 dark:text-amber-300'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      {wpm} WPM
+                    </span>
+                  )}
                   <span className="inline-flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     <span>约 {article.estimatedMinutes} 分钟</span>

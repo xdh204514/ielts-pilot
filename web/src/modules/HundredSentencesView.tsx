@@ -1,11 +1,13 @@
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { ContextualTutorDrawer } from '../components/ContextualTutorDrawer';
 import { DualModeSentenceBuilder } from '../components/DualModeSentenceBuilder';
 import { LookupText } from '../components/LookupText';
 import { Tooltip } from '../components/Tooltip';
 import {
+  getStudyDayKey,
   loadV8Sentences100,
+  markFlowStepDone,
   recordAtomProgress,
   recordItemOutcome,
   recordPracticeActivity,
@@ -50,6 +52,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
   const [selectedId, setSelectedId] = useState<string>('S001');
   const [backboneOn, setBackboneOn] = useState(true);
   const [showBuilder, setShowBuilder] = useState(false);
+  const sessionSolvedIdsRef = useRef<Set<string>>(new Set());
   const [solvedSet, setSolvedSet] = useState<Record<string, boolean>>(() => {
     try {
       const raw = localStorage.getItem('ielts_100_sentences_done_v6');
@@ -127,6 +130,10 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
       lessonId: activeLessonId,
     });
     void recordPracticeActivity({ field: 'readingCount', delta: 1 });
+    sessionSolvedIdsRef.current.add(currentSentence.sentenceId);
+    if (sessionSolvedIdsRef.current.size >= 3) {
+      void markFlowStepDone(`step_sentences100_${getStudyDayKey()}`);
+    }
     const targetAtomId =
       currentSentence.atomId ||
       (initialAtomId && initialAtomId.startsWith('atom:syntax:') ? initialAtomId : undefined);

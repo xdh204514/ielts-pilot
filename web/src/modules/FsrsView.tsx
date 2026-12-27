@@ -35,6 +35,7 @@ import {
 import { lookupRootInfo, lookupWordSyllables } from '../engine/wordLookup';
 import type { RootLookupEntry } from '../types/v8';
 import { playErrorThud, playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
+import { evaluateSentenceBuilderInput } from '../engine/sentenceBuilderEngine';
 import { computePureCharDiff, isAnswerAccepted, type PureSpellDiffResult } from '../engine/spellDiff';
 import {
   formatMaskedWordHint,
@@ -48,7 +49,7 @@ import {
   formatNextDueLabel,
   type DeckCardTypeFilter,
 } from '../features/vocab/vocabCatalogHelpers';
-import type { FsrsCardRecord, UserProfileRecord } from '../types/pack';
+import type { CardKind, FsrsCardRecord, UserProfileRecord } from '../types/pack';
 import type { FsrsCardTypeV8 } from '../types/v8';
 
 interface FsrsViewProps {
@@ -73,6 +74,15 @@ const CARD_TYPE_LABELS: Record<FsrsCardTypeV8, string> = {
   rule: '语法与拼写要点',
   sentence: '长难句',
 };
+
+export function canPlayFsrsFrontAudio(params: {
+  flipped: boolean;
+  isEnglishPromptCard: boolean;
+  cardKind: CardKind;
+}): boolean {
+  if (params.flipped) return true;
+  return params.isEnglishPromptCard || params.cardKind === 'listening_spell';
+}
 
 export function maskAnswerInContextSentence(
   sentence: string,
@@ -261,6 +271,9 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
   const currentCard = activeQueue[0] ?? null;
   const isConceptCard = currentCard ? isConceptFsrsCard(currentCard) : false;
+  const isSentenceBuildCard = Boolean(
+    currentCard && !isConceptCard && currentCard.snapshot.cardKind === 'sentence_build'
+  );
   const isSpellCard =
     currentCard && !isConceptCard ? requiresMandatoryTyping(currentCard.snapshot.cardKind) : false;
   const isEnglishPromptCard = Boolean(
@@ -271,6 +284,13 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       currentCard.snapshot.prompt.trim().toLowerCase() ===
         currentCard.snapshot.word.trim().toLowerCase()
   );
+  const showFrontSpeakButton = currentCard
+    ? canPlayFsrsFrontAudio({
+        flipped,
+        isEnglishPromptCard,
+        cardKind: currentCard.snapshot.cardKind,
+      })
+    : false;
   const isUnexpiredAheadCard = Boolean(currentCard && practiceAhead && currentCard.due > nowCutoff);
 
   const allowedRatings = useMemo(
@@ -280,8 +300,12 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
   const speakCurrent = useCallback(() => {
     if (!currentCard) return;
+    const textToSpeak =
+      currentCard.snapshot.cardKind === 'sentence_build'
+        ? currentCard.snapshot.answers[0] || currentCard.snapshot.word
+        : currentCard.snapshot.word;
     playPronunciation({
-      text: currentCard.snapshot.word,
+      text: textToSpeak,
       audioUrl: currentCard.snapshot.audioUrl,
       rate: 1.0,
       accent: profile?.accent || 'en-GB',
@@ -359,16 +383,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     const latency =
       firstKeyAtRef.current !== null ? firstKeyAtRef.current - cardShownAtRef.current : null;
     setFirstKeyLatencyMs(latency);
-    const normalizeSentence = (s: string) =>
-      s
-        .trim()
-        .replace(/[.?!]+$/, '')
-        .replace(/\s+/g, ' ')
-        .toLowerCase();
-    const ok =
-      currentCard.snapshot.cardKind === 'sentence_build'
-        ? currentCard.snapshot.answers.some((a) => normalizeSentence(a) === normalizeSentence(typed))
-        : isAnswerAccepted(currentCard.snapshot.answers, typed);
+    const ok = isAnswerAccepted(currentCard.snapshot.answers, typed);
 
     if (ok) {
       playSuccessDing();
@@ -892,18 +907,21 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                       撤销上一张
                     </button>
                   )}
-                  <button
-                    type="button"
-                    onClick={speakCurrent}
-                    className="px-3 py-1 rounded-lg bg-blue-600/10 hover:bg-blue-600/15 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1 transition"
-                  >
-                    <Volume2 className="w-3.5 h-3.5" />
-                    <span>
-                      {currentCard.cardType === 'colloc' || currentCard.cardType === 'sentence'
-                        ? '读表达'
-                        : '读单词'}
-                    </span>
-                  </button>
+                  {showFrontSpeakButton && (
+                    <button
+                      type="button"
+                      data-fsrs-speak-btn="true"
+                      onClick={speakCurrent}
+                      className="px-3 py-1 rounded-lg bg-blue-600/10 hover:bg-blue-600/15 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1 transition"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                      <span>
+                        {currentCard.cardType === 'colloc' || currentCard.cardType === 'sentence'
+                          ? '读表达'
+                          : '读单词'}
+                      </span>
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -919,13 +937,15 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                         ? '看英文与例句，在脑中回想中文意思'
                         : isSpellCard
                           ? '听发音或看中文，凭记忆拼出英文'
-                          : '看中文提示，在脑中回想英文表达'}
+                          : isSentenceBuildCard
+                            ? '看中文意图主动造句或口头回译，翻面对照双版参考自评'
+                            : '看中文提示，在脑中回想英文表达'}
                     </span>
                   )}
                 </div>
 
-                {/* Context sentence: E->C recognition shows full sentence with highlighted word; C->E/spelling strictly masks until flip (Guardrails §1.3) */}
-                {currentCard.snapshot.contextSentence && (
+                {/* Context sentence: hidden before flip for sentence_build (no "________." box); E->C shows highlighted sentence; C->E/spelling masks until flip */}
+                {currentCard.snapshot.contextSentence && !isSentenceBuildCard && (
                   <div
                     data-fsrs-context-sentence="true"
                     className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex items-start justify-between gap-3"
@@ -1041,6 +1061,31 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                       />
                     )}
                   </div>
+                ) : isSentenceBuildCard ? (
+                  <div className="space-y-3" data-fsrs-sentence-build-front="true">
+                    <textarea
+                      rows={2}
+                      data-fsrs-sb-optional-input="true"
+                      value={typed}
+                      onChange={(e) => setTyped(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                          e.preventDefault();
+                          handleFlipRecall();
+                        }
+                      }}
+                      placeholder="可选练习：试着输入你的英文造句（回车直接翻面核对，也可留空在脑中回译后自评）..."
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-serif text-sm sm:text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                    <button
+                      type="button"
+                      data-fsrs-sb-flip-btn="true"
+                      onClick={handleFlipRecall}
+                      className="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm transition"
+                    >
+                      翻面对照双版参考句并自评
+                    </button>
+                  </div>
                 ) : (
                   <button
                     type="button"
@@ -1053,30 +1098,134 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
               ) : (
                 /* Back Face (Post-Reveal Only: Answer + Root Breakdown + Word Passport Encounters) */
                 <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800 animate-fade-up">
-                  <div className="flex flex-wrap items-baseline gap-2.5">
-                    <span className="text-2xl font-extrabold font-serif text-slate-900 dark:text-white">
-                      {currentCard.snapshot.answers[0]}
-                    </span>
-                    {currentCard.snapshot.phonetic && (
-                      <span className="text-sm font-mono text-slate-500">
-                        {currentCard.snapshot.phonetic}
+                  {isSentenceBuildCard ? (
+                    <div data-fsrs-sentence-build-back="true" className="space-y-3">
+                      {typed.trim() && (
+                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-1.5">
+                          <div className="font-bold text-slate-500">你的回译练习：</div>
+                          <div className="font-serif text-sm text-slate-900 dark:text-white">
+                            {typed.trim()}
+                          </div>
+                          {currentCard.snapshot.requiredPatterns &&
+                            currentCard.snapshot.requiredPatterns.length > 0 &&
+                            (() => {
+                              const evalRes = evaluateSentenceBuilderInput(typed, {
+                                requiredPatterns: currentCard.snapshot.requiredPatterns!,
+                                naturalRef: currentCard.snapshot.answers[0] || '',
+                                formalRef:
+                                  currentCard.snapshot.answers[1] ||
+                                  currentCard.snapshot.answers[0] ||
+                                  '',
+                                keySkeleton: currentCard.snapshot.word,
+                              });
+                              const toneCls =
+                                evalRes.tier === 'hit'
+                                  ? 'bg-emerald-500/12 text-emerald-800 dark:text-emerald-200 border-emerald-500/30'
+                                  : evalRes.tier === 'partial'
+                                    ? 'bg-amber-500/12 text-amber-800 dark:text-amber-200 border-amber-500/30'
+                                    : 'bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700';
+                              return (
+                                <div
+                                  data-fsrs-sb-eval="true"
+                                  className={`p-2.5 rounded-lg border text-xs space-y-0.5 ${toneCls}`}
+                                >
+                                  <div className="font-extrabold">
+                                    骨架提示：{evalRes.label}（仅供参考，不限制下方自评）
+                                  </div>
+                                  <div className="opacity-90">{evalRes.summary}</div>
+                                </div>
+                              );
+                            })()}
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        <div className="p-3.5 rounded-xl border border-blue-500/25 bg-blue-50/45 dark:bg-blue-950/20 space-y-1.5">
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="font-extrabold text-blue-800 dark:text-blue-200">
+                              💬 日常自然版 (Natural)
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                playPronunciation({
+                                  text: currentCard.snapshot.answers[0] || '',
+                                  rate: 0.96,
+                                  accent: profile?.accent || 'en-GB',
+                                })
+                              }
+                              className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold inline-flex items-center gap-1"
+                            >
+                              <Volume2 className="w-3 h-3 text-blue-600" />
+                              <span>朗读</span>
+                            </button>
+                          </div>
+                          <div className="font-serif text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+                            {currentCard.snapshot.answers[0]}
+                          </div>
+                        </div>
+
+                        {currentCard.snapshot.answers[1] && (
+                          <div className="p-3.5 rounded-xl border border-indigo-500/25 bg-indigo-50/45 dark:bg-indigo-950/20 space-y-1.5">
+                            <div className="flex items-center justify-between gap-2 text-xs">
+                              <span className="font-extrabold text-indigo-800 dark:text-indigo-200">
+                                📝 正式书面版 (Formal)
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  playPronunciation({
+                                    text: currentCard.snapshot.answers[1] || '',
+                                    rate: 0.94,
+                                    accent: profile?.accent || 'en-GB',
+                                  })
+                                }
+                                className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold inline-flex items-center gap-1"
+                              >
+                                <Volume2 className="w-3 h-3 text-indigo-600" />
+                                <span>朗读</span>
+                              </button>
+                            </div>
+                            <div className="font-serif text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+                              {currentCard.snapshot.answers[1]}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="text-xs text-slate-600 dark:text-slate-300">
+                        <span className="font-bold">核心骨架：</span>
+                        <span className="font-mono font-bold text-slate-900 dark:text-white">
+                          {currentCard.snapshot.word}
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap items-baseline gap-2.5">
+                      <span className="text-2xl font-extrabold font-serif text-slate-900 dark:text-white">
+                        {currentCard.snapshot.answers[0]}
                       </span>
-                    )}
-                    {liveSyllables && (
-                      <span
-                        data-fsrs-syllables-back="true"
-                        title="按音节拆分记忆拼写（大写表示主重读音节）"
-                        className="text-xs px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/25 text-violet-700 dark:text-violet-300 font-mono font-bold"
-                      >
-                        ✂️ {liveSyllables}
-                      </span>
-                    )}
-                    {currentCard.snapshot.pos && (
-                      <span className="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                        {currentCard.snapshot.pos}
-                      </span>
-                    )}
-                  </div>
+                      {currentCard.snapshot.phonetic && (
+                        <span className="text-sm font-mono text-slate-500">
+                          {currentCard.snapshot.phonetic}
+                        </span>
+                      )}
+                      {liveSyllables && (
+                        <span
+                          data-fsrs-syllables-back="true"
+                          title="按音节拆分记忆拼写（大写表示主重读音节）"
+                          className="text-xs px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/25 text-violet-700 dark:text-violet-300 font-mono font-bold"
+                        >
+                          ✂️ {liveSyllables}
+                        </span>
+                      )}
+                      {currentCard.snapshot.pos && (
+                        <span className="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                          {currentCard.snapshot.pos}
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   {(() => {
                     const primary = (currentCard.snapshot.answers[0] || '').trim();

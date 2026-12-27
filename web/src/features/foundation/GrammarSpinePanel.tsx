@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowRight,
@@ -118,8 +118,10 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
   const [cardIdx, setCardIdx] = useState(0);
   const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
   const [checkedCardsByLesson, setCheckedCardsByLesson] = useState<Record<string, Record<string, boolean>>>({});
+  const userToggledRef = useRef(false);
 
-  const atomRows = useLiveQuery(() => db.atomProgress.where('domain').equals('clinic').toArray(), []) ?? [];
+  const rawAtomRows = useLiveQuery(() => db.atomProgress.where('domain').equals('clinic').toArray(), []);
+  const atomRows = rawAtomRows ?? [];
   const masteredAtomSet = useMemo(
     () => new Set(atomRows.filter((a) => a.status === 'mastered').map((a) => a.atomId)),
     [atomRows]
@@ -159,6 +161,24 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
       setExpanded(true);
     }
   }, [initialLessonId, lectures]);
+
+  // Default-expand Lecture 1 when no syntax spine lectures have been completed yet
+  useEffect(() => {
+    if (
+      mode !== 'syntax_spine' ||
+      initialLessonId ||
+      userToggledRef.current ||
+      rawAtomRows === undefined ||
+      lectures.length === 0
+    ) {
+      return;
+    }
+    const doneCount = lectures.filter((l) => masteredAtomSet.has(l.atomId)).length;
+    if (doneCount === 0) {
+      setActiveLessonId(lectures[0].lessonId);
+      setExpanded(true);
+    }
+  }, [initialLessonId, lectures, masteredAtomSet, mode, rawAtomRows]);
 
   const activeLecture = useMemo(
     () => lectures.find((l) => l.lessonId === activeLessonId) || lectures[0] || null,
@@ -265,7 +285,10 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
             <button
               type="button"
               data-spine-toggle-player="true"
-              onClick={() => setExpanded((v) => !v)}
+              onClick={() => {
+                userToggledRef.current = true;
+                setExpanded((v) => !v);
+              }}
               className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 transition"
             >
               <span>{expanded ? '收起微课播放器' : '展开微课播放器'}</span>

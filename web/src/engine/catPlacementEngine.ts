@@ -19,7 +19,31 @@ import { isAnswerAccepted } from './spellDiff';
 
 export const TIER_ORDER: CefrTier[] = ['A2', 'B1', 'B2', 'C1'];
 export const DIMENSIONS: AssessmentDimension[] = ['vocab', 'grammar', 'listening', 'logic'];
+export const PURE_ENGLISH_DIMENSIONS: AssessmentDimension[] = ['vocab', 'grammar', 'listening'];
 const STAGE_ORDER: StageId[] = ['stage_1', 'stage_2', 'stage_3', 'stage_4', 'stage_5', 'stage_6'];
+
+function resolveActiveDimensions(
+  activeDimensions?: readonly AssessmentDimension[],
+  stateDimensions?: readonly AssessmentDimension[]
+): AssessmentDimension[] {
+  const candidate = activeDimensions ?? stateDimensions;
+  return candidate && candidate.length > 0 ? [...candidate] : DIMENSIONS;
+}
+
+export function cefrLevelToTier(level: CefrLevelNum): CefrTier {
+  const idx = Math.min(TIER_ORDER.length - 1, Math.max(0, level - 1));
+  return TIER_ORDER[idx];
+}
+
+export function getCatProfileCefrLabel(
+  catProfile: CatProfileV8,
+  pureEnglishMode = false
+): CefrTier {
+  const dims = pureEnglishMode ? PURE_ENGLISH_DIMENSIONS : DIMENSIONS;
+  const avg = dims.reduce((sum, d) => sum + (catProfile.dimLevels[d] ?? 0), 0) / dims.length;
+  const rounded = Math.min(4, Math.max(0, Math.round(avg))) as CefrLevelNum;
+  return cefrLevelToTier(rounded);
+}
 
 export const CAT_UNSURE_OPTION_LABEL = '不确定 / 没听清';
 
@@ -80,6 +104,7 @@ export interface CatSessionState {
   usedQuestionIds: string[];
   answers: CatAnswerRecord[];
   finished: boolean;
+  activeDimensions?: AssessmentDimension[];
 }
 
 export interface CatSessionProgress {
@@ -92,9 +117,13 @@ export interface CatSessionProgress {
   dimTotal: number;
 }
 
-export function getCatSessionProgress(state: CatSessionState): CatSessionProgress {
+export function getCatSessionProgress(
+  state: CatSessionState,
+  activeDimensions?: AssessmentDimension[]
+): CatSessionProgress {
   const answered = state.answers.length;
-  const dimTotal = DIMENSIONS.length;
+  const dims = resolveActiveDimensions(activeDimensions, state.activeDimensions);
+  const dimTotal = dims.length;
   if (state.finished) {
     const total = Math.max(1, answered);
     return {
@@ -127,7 +156,10 @@ export function getCatSessionProgress(state: CatSessionState): CatSessionProgres
   };
 }
 
-export function createInitialCatSession(seed?: number): CatSessionState {
+export function createInitialCatSession(
+  seed?: number,
+  activeDimensions?: AssessmentDimension[]
+): CatSessionState {
   const resolvedSeed =
     typeof seed === 'number'
       ? seed
@@ -143,15 +175,20 @@ export function createInitialCatSession(seed?: number): CatSessionState {
     usedQuestionIds: [],
     answers: [],
     finished: false,
+    ...(activeDimensions && activeDimensions.length > 0
+      ? { activeDimensions: [...activeDimensions] }
+      : {}),
   };
 }
 
 export function pickCurrentCatQuestion(
   bank: PlacementQuestion[],
-  state: CatSessionState
+  state: CatSessionState,
+  activeDimensions?: AssessmentDimension[]
 ): PlacementQuestion | null {
-  if (state.finished || state.dimIdx >= DIMENSIONS.length) return null;
-  const dim = DIMENSIONS[state.dimIdx];
+  const dims = resolveActiveDimensions(activeDimensions, state.activeDimensions);
+  if (state.finished || state.dimIdx >= dims.length) return null;
+  const dim = dims[state.dimIdx];
   const targetTier = TIER_ORDER[state.currentTierIdx];
   const used = new Set(state.usedQuestionIds);
   const rng = createSeededRng(`${state.sessionSeed}:pick:${state.dimIdx}:${state.dimStepCount}`);
@@ -256,8 +293,10 @@ export function advanceCatSession(
   state: CatSessionState,
   question: PlacementQuestion,
   isCorrect: boolean,
-  isUnsure = false
+  isUnsure = false,
+  activeDimensions?: AssessmentDimension[]
 ): CatSessionState {
+  const dims = resolveActiveDimensions(activeDimensions, state.activeDimensions);
   const tierIdx = TIER_ORDER.indexOf(question.tier);
   const nextAnswers: CatAnswerRecord[] = [
     ...state.answers,
@@ -295,7 +334,8 @@ export function advanceCatSession(
       sameTierStreak: 0,
       usedQuestionIds: nextUsed,
       answers: nextAnswers,
-      finished: nextDimIdx >= DIMENSIONS.length,
+      finished: nextDimIdx >= dims.length,
+      ...(state.activeDimensions ? { activeDimensions: state.activeDimensions } : {}),
     };
   }
 
@@ -340,11 +380,14 @@ export function estimateDimensionLevel(dimAnswers: CatAnswerRecord[]): CefrLevel
 export function computeCatProfileV8(params: {
   answers: CatAnswerRecord[];
   clinicAtomRegistry?: readonly V8ClinicAtomRegistryEntry[];
+  activeDimensions?: AssessmentDimension[];
 }): CatProfileV8 {
+  const activeDims = resolveActiveDimensions(params.activeDimensions);
+  const activeSet = new Set<AssessmentDimension>(activeDims);
   const dimLevels = {} as Record<AssessmentDimension, CefrLevelNum>;
   const dimScores = {} as Record<AssessmentDimension, number>;
 
-  for (const dim of DIMENSIONS) {
+  for (const dim of activeDims) {
     const dimAns = params.answers.filter((a) => a.dimension === dim);
     const lvl = estimateDimensionLevel(dimAns);
     dimLevels[dim] = lvl;
@@ -353,10 +396,22 @@ export function computeCatProfileV8(params: {
     dimScores[dim] = Math.min(100, Math.max(15, Math.round(baseScore + okRate * 12)));
   }
 
-  const weakestDimension = pickWeakestDimension(dimLevels, params.answers);
-  const avgLevel =
-    (dimLevels.vocab + dimLevels.grammar + dimLevels.listening + dimLevels.logic) / 4;
-  const roundedLevel = Math.min(4, Math.max(0, Math.round(avgLevel))) as CefrLevelNum;
+  const avgActiveLevel =
+    activeDims.reduce((sum, dim) => sum + dimLevels[dim], 0) / activeDims.length;
+  const fallbackLevel = Math.min(4, Math.max(0, Math.round(avgActiveLevel))) as CefrLevelNum;
+  const avgActiveScore =
+    activeDims.reduce((sum, dim) => sum + dimScores[dim], 0) / activeDims.length;
+  const fallbackScore = Math.min(100, Math.max(15, Math.round(avgActiveScore)));
+
+  for (const dim of DIMENSIONS) {
+    if (!activeSet.has(dim)) {
+      dimLevels[dim] = fallbackLevel;
+      dimScores[dim] = fallbackScore;
+    }
+  }
+
+  const weakestDimension = pickWeakestDimension(dimLevels, params.answers, activeDims);
+  const roundedLevel = fallbackLevel;
   const estimatedBand = LEVEL_TO_BAND[roundedLevel];
 
   const exemptedAtomIds: string[] = [];
@@ -392,9 +447,11 @@ export function buildDirectStartCatProfileV8(): CatProfileV8 {
 
 export function pickWeakestDimension(
   levels: Record<AssessmentDimension, CefrLevelNum>,
-  answers: CatAnswerRecord[]
+  answers: CatAnswerRecord[],
+  activeDimensions?: AssessmentDimension[]
 ): AssessmentDimension {
-  const stats = DIMENSIONS.map((dim, orderIdx) => {
+  const dims = resolveActiveDimensions(activeDimensions);
+  const stats = dims.map((dim, orderIdx) => {
     const rows = answers.filter((a) => a.dimension === dim);
     const wrongRows = rows.filter((r) => !r.isCorrect);
     let minMissedTierIdx = Number.POSITIVE_INFINITY;

@@ -4,6 +4,8 @@ import { Check, RotateCcw, Sparkles, Volume2, X } from 'lucide-react';
 import {
   addOrGetFsrsCard,
   db,
+  getStudyDayKey,
+  markFlowStepDone,
   recordPracticeActivity,
   recordVocabScreening,
   undoVocabScreeningKnown,
@@ -187,6 +189,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
     if (nextIdx >= sessionQueue.length) {
       playMilestoneChord();
       await recordPracticeActivity({ field: 'reviewsCount', delta: 1 });
+      await markFlowStepDone(`step_vocab_screener_${getStudyDayKey()}`);
     }
   }, [currentItem, idx, revealedForgot, sessionQueue.length, tier]);
 
@@ -213,6 +216,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
     if (nextIdx >= sessionQueue.length) {
       playMilestoneChord();
       await recordPracticeActivity({ field: 'reviewsCount', delta: 1 });
+      await markFlowStepDone(`step_vocab_screener_${getStudyDayKey()}`);
     }
   }, [idx, sessionQueue.length]);
 

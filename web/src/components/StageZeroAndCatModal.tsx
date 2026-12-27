@@ -6,10 +6,13 @@ import {
   computeCatProfileV8,
   createInitialCatSession,
   DIMENSION_LABELS,
+  DIMENSIONS,
   evaluateCatQuestionInput,
+  getCatProfileCefrLabel,
   getCatSessionProgress,
   pickCurrentCatQuestion,
   prepareCatChoiceOptions,
+  PURE_ENGLISH_DIMENSIONS,
   type CatSessionState,
 } from '../engine/catPlacementEngine';
 import { loadV8CatPlacement, loadV8IeltsGuides } from '../db/db';
@@ -20,6 +23,7 @@ import type { CatProfileV8, V8Manifest } from '../types/v8';
 interface StageZeroAndCatModalProps {
   open: boolean;
   initialMode?: 'guide' | 'cat_quiz';
+  pureEnglishMode?: boolean;
   manifest: V8Manifest;
   onClose: () => void;
   onApplyCatProfile: (catProfile: CatProfileV8) => Promise<void>;
@@ -90,10 +94,15 @@ const RadarChartSvg: React.FC<{ scores: Record<AssessmentDimension, number> }> =
 export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
   open,
   initialMode = 'guide',
+  pureEnglishMode = false,
   manifest,
   onClose,
   onApplyCatProfile,
 }) => {
+  const activeDimensions = useMemo(
+    () => (pureEnglishMode ? PURE_ENGLISH_DIMENSIONS : DIMENSIONS),
+    [pureEnglishMode]
+  );
   const [mode, setMode] = useState<'guide' | 'cat_quiz' | 'result'>(initialMode);
   const [guideStep, setGuideStep] = useState<0 | 1 | 2>(0);
   const [targetBand, setTargetBand] = useState<'6.0' | '6.5' | '7.0' | '7.5'>('6.5');
@@ -101,7 +110,9 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
   const [placementBank, setPlacementBank] = useState<PlacementQuestion[]>([]);
   const [stageZeroGuide, setStageZeroGuide] = useState<StageZeroGuide | null>(null);
 
-  const [catState, setCatState] = useState<CatSessionState>(() => createInitialCatSession());
+  const [catState, setCatState] = useState<CatSessionState>(() =>
+    createInitialCatSession(undefined, activeDimensions)
+  );
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
   const [typedSpell, setTypedSpell] = useState('');
   const [lastFeedback, setLastFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
@@ -112,7 +123,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
     if (!open) return;
     setMode(initialMode);
     setGuideStep(0);
-    setCatState(createInitialCatSession());
+    setCatState(createInitialCatSession(undefined, activeDimensions));
     setSelectedChoice(null);
     setTypedSpell('');
     setLastFeedback(null);
@@ -128,11 +139,14 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
     return () => {
       alive = false;
     };
-  }, [open, initialMode]);
+  }, [open, initialMode, activeDimensions]);
 
   const currentQuestion = useMemo(
-    () => (placementBank.length > 0 ? pickCurrentCatQuestion(placementBank, catState) : null),
-    [placementBank, catState]
+    () =>
+      placementBank.length > 0
+        ? pickCurrentCatQuestion(placementBank, catState, activeDimensions)
+        : null,
+    [placementBank, catState, activeDimensions]
   );
 
   const preparedChoices = useMemo(
@@ -145,7 +159,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
 
   if (!open) return null;
 
-  const catProgress = getCatSessionProgress(catState);
+  const catProgress = getCatSessionProgress(catState, activeDimensions);
   const activeStrategy = stageZeroGuide?.tianjiStrategies[targetBand];
 
   const handleSubmitCatAnswer = (isUnsureClick = false) => {
@@ -172,7 +186,13 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
     });
 
     window.setTimeout(() => {
-      const next = advanceCatSession(catState, currentQuestion, isCorrect, isUnsure);
+      const next = advanceCatSession(
+        catState,
+        currentQuestion,
+        isCorrect,
+        isUnsure,
+        activeDimensions
+      );
       setCatState(next);
       setSelectedChoice(null);
       setTypedSpell('');
@@ -181,6 +201,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
         const result = computeCatProfileV8({
           answers: next.answers,
           clinicAtomRegistry: manifest.clinicAtomRegistry,
+          activeDimensions,
         });
         playMilestoneChord();
         setGeneratedProfile(result);
@@ -198,8 +219,12 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
               {mode === 'guide'
                 ? '📖 雅思算分与田忌赛马配分指南'
                 : mode === 'cat_quiz'
-                  ? `🧭 四项水平测试 · 第 ${catProgress.current} / ${catProgress.totalLabel} 题`
-                  : '🎯 四项水平测试结果与学习建议'}
+                  ? pureEnglishMode
+                    ? `🧭 三项英语定级 · 第 ${catProgress.current} / ${catProgress.totalLabel} 题`
+                    : `🧭 四项水平测试 · 第 ${catProgress.current} / ${catProgress.totalLabel} 题`
+                  : pureEnglishMode
+                    ? '🎯 三项英语定级结果与学习建议'
+                    : '🎯 四项水平测试结果与学习建议'}
             </div>
           </div>
           <button
@@ -323,7 +348,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    setCatState(createInitialCatSession());
+                    setCatState(createInitialCatSession(undefined, activeDimensions));
                     setMode('cat_quiz');
                   }}
                   className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold"
@@ -447,7 +472,19 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                 <RadarChartSvg scores={generatedProfile.dimScores} />
                 <div className="space-y-2.5">
                   <div className="text-lg font-extrabold">
-                    综合估分：<span className="text-blue-600 font-mono">{generatedProfile.estimatedBand}</span>
+                    {pureEnglishMode ? (
+                      <>
+                        当前综合等级：
+                        <span className="text-blue-600 font-mono">
+                          CEFR {getCatProfileCefrLabel(generatedProfile, true)}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        综合估分：
+                        <span className="text-blue-600 font-mono">{generatedProfile.estimatedBand}</span>
+                      </>
+                    )}
                   </div>
                   <div className="text-xs text-slate-600 dark:text-slate-300">
                     优先补强维度：<strong>{DIMENSION_LABELS[generatedProfile.weakestDimension]}</strong>

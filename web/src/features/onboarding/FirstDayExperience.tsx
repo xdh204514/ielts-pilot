@@ -82,21 +82,50 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
   const [flashPrev, setFlashPrev] = useState<ReadingVocabItem | null>(null);
   const [tomorrowDueCount, setTomorrowDueCount] = useState(4);
 
+  const firstDayVocabTier: 'rehab' | 'core' =
+    (profile.catProfile?.dimLevels.vocab ?? 0) >= 3 ? 'core' : 'rehab';
+
   useEffect(() => {
     if (stage !== 'first_try' || profile.firstDayTrialDone) return;
     let alive = true;
-    void db.readingVocabItems
-      .where('chapterId')
-      .equals('rv_ngsl_a2_01')
-      .limit(10)
-      .toArray()
-      .then((rows) => {
-        if (alive) setSampleWords(rows);
-      });
+    const loadSampleWords = async () => {
+      let rows: ReadingVocabItem[] = [];
+      if (firstDayVocabTier === 'core') {
+        const chapters = await db.chapterMeta
+          .where('tier')
+          .equals('reading_vocab')
+          .toArray();
+        const firstCoreChapter = chapters
+          .filter((c) => c.ladderTier === 'core')
+          .sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }))[0];
+        if (firstCoreChapter) {
+          rows = await db.readingVocabItems
+            .where('chapterId')
+            .equals(firstCoreChapter.chapterId)
+            .limit(10)
+            .toArray();
+        }
+        if (rows.length === 0) {
+          rows = await db.readingVocabItems
+            .filter((item) => item.ladderTier === 'core')
+            .limit(10)
+            .toArray();
+        }
+      }
+      if (rows.length === 0) {
+        rows = await db.readingVocabItems
+          .where('chapterId')
+          .equals('rv_ngsl_a2_01')
+          .limit(10)
+          .toArray();
+      }
+      if (alive) setSampleWords(rows);
+    };
+    void loadSampleWords();
     return () => {
       alive = false;
     };
-  }, [profile.firstDayTrialDone, stage]);
+  }, [firstDayVocabTier, profile.firstDayTrialDone, stage]);
 
   useEffect(() => {
     if (stage !== 'first_try' || !profile.firstDayTrialDone) return;
@@ -155,7 +184,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
     const cur = sampleWords[wordIdx];
     if (!cur) return;
     playKeyClick();
-    await recordVocabScreening(cur.itemId, 'rehab', decision);
+    await recordVocabScreening(cur.itemId, firstDayVocabTier, decision);
     if (decision === 'known') {
       setKnownCnt((c) => c + 1);
       setFlashPrev(cur);
@@ -169,11 +198,13 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
         snapshot: {
           word: cur.word,
           cardKind: 'reading_synonym',
-          prompt: cur.zh,
-          answers: [cur.word],
+          prompt: cur.word,
+          answers: [cur.zh],
+          zhHint: cur.zh,
           phonetic: cur.phonetic,
           pos: cur.pos,
           contextSentence: cur.exampleEn || undefined,
+          detail: cur.exampleZh || `${cur.pos} ${cur.zh}`,
         },
       });
     }
@@ -189,7 +220,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
   const handleUndoFlashPrev = async () => {
     if (!flashPrev) return;
-    await undoVocabScreeningKnown(flashPrev.itemId, 'rehab');
+    await undoVocabScreeningKnown(flashPrev.itemId, firstDayVocabTier);
     await addOrGetFsrsCard({
       itemId: flashPrev.itemId,
       source: '首日 10 词筛选（撤回加入）',
@@ -197,11 +228,13 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
       snapshot: {
         word: flashPrev.word,
         cardKind: 'reading_synonym',
-        prompt: flashPrev.zh,
-        answers: [flashPrev.word],
+        prompt: flashPrev.word,
+        answers: [flashPrev.zh],
+        zhHint: flashPrev.zh,
         phonetic: flashPrev.phonetic,
         pos: flashPrev.pos,
         contextSentence: flashPrev.exampleEn || undefined,
+        detail: flashPrev.exampleZh || `${flashPrev.pos} ${flashPrev.zh}`,
       },
     });
     setKnownCnt((c) => Math.max(0, c - 1));
@@ -383,10 +416,11 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
           </div>
         )}
 
-        {/* Step 2: 4D CAT Placement */}
+        {/* Step 2: 4D/3D CAT Placement */}
         {stage === 'placement' && (
           <FirstDayPlacementCard
             manifest={manifest}
+            pureEnglishMode={Boolean(profile.pureEnglishMode || pureEnglishMode)}
             onSkipPlacement={async () => {
               playSuccessDing();
               await handleApplyPlacement(buildDirectStartCatProfileV8());

@@ -1,6 +1,6 @@
 import type { CefrLevelNum, AssessmentDimension, ExternalResourceBookmark, ExternalResourcePack } from '../types/curriculum';
 import { ExternalResourcePackSchema } from '../types/curriculum';
-import type { ErrorTag, ItemProgressRecord, MistakeEventRecord } from '../types/pack';
+import type { ErrorTag, ItemProgressRecord, MistakeEventRecord, PlaylistStep } from '../types/pack';
 import type {
   AtomDomain,
   AtomProgressRecord,
@@ -279,6 +279,40 @@ export async function recordPracticeActivity(params: {
   await refreshCachedProfileStreak();
 }
 
+const MODULE_FLOW_STEP_PREFIXES: Record<PlaylistStep['module'], readonly string[]> = {
+  fsrs: ['step_fsrs'],
+  vocab_screener: ['step_vocab_screener', 'step_vocab_screen'],
+  clinic: ['step_clinic'],
+  sentences100: ['step_sentences100'],
+  sentence_builder: ['step_sentence_builder'],
+  immersion_library: ['step_immersion_library'],
+  fausa: ['step_fausa'],
+  listening: ['step_listening', 'step_ielts_listen'],
+  reading: ['step_reading', 'step_ielts_read'],
+  writing: ['step_writing', 'step_ielts_write'],
+  speaking: ['step_speaking', 'step_ielts_speak'],
+  paraphrase: ['step_paraphrase', 'step_remediation'],
+};
+
+export function buildFlowStepId(
+  module: PlaylistStep['module'],
+  dayKey: string = getStudyDayKey()
+): string {
+  return `step_${module}_${dayKey}`;
+}
+
+export function isFlowStepCompleted(
+  step: Pick<PlaylistStep, 'stepId' | 'module'>,
+  completedSteps: readonly string[]
+): boolean {
+  if (completedSteps.length === 0) return false;
+  if (completedSteps.includes(step.stepId)) return true;
+  const prefixes = MODULE_FLOW_STEP_PREFIXES[step.module] || [`step_${step.module}`];
+  return completedSteps.some((doneId) =>
+    prefixes.some((prefix) => doneId === prefix || doneId.startsWith(`${prefix}_`))
+  );
+}
+
 export async function markFlowStepDone(stepId: string): Promise<void> {
   const dayKey = getStudyDayKey();
   await db.transaction('rw', [db.dailyActivity], async () => {
@@ -315,11 +349,17 @@ export async function recordItemOutcome(params: {
         )
       : undefined;
 
+  const nextStatus: ItemProgressRecord['status'] = params.isCorrect
+    ? 'mastered'
+    : params.module === 'sentence_builder' && prev?.status === 'mastered'
+      ? 'mastered'
+      : 'mistake';
+
   const next: ItemProgressRecord = {
     itemId: params.itemId,
     module: params.module,
     chapterId: params.chapterId,
-    status: params.isCorrect ? 'mastered' : 'mistake',
+    status: nextStatus,
     attempts: (prev?.attempts || 0) + 1,
     correctCount: (prev?.correctCount || 0) + (params.isCorrect ? 1 : 0),
     bestLatencyMs:

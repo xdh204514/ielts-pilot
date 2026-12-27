@@ -10,6 +10,8 @@ import {
   CHUNK_RELOAD_STORAGE_KEY,
   isChunkLoadError,
 } from '../src/app/lazyWithRetry';
+import { db } from '../src/db/db';
+import { canPlayFsrsFrontAudio, FsrsView } from '../src/modules/FsrsView';
 import { DualModeSentenceBuilder } from '../src/components/DualModeSentenceBuilder';
 import {
   advanceCatSession,
@@ -200,5 +202,92 @@ describe('Anti-spoiler defaults, placement context/progress, DictationDrill & ch
     sessionStorage.setItem(CHUNK_RELOAD_STORAGE_KEY, String(t0));
     expect(canAttemptChunkReload(t0 + 5_000)).toBe(false);
     expect(canAttemptChunkReload(t0 + CHUNK_RELOAD_COOLDOWN_MS + 1)).toBe(true);
+  });
+
+  it('P0-4 & P0-3: FsrsView blocks front audio spoiler on C->E / sentence_build cards and unlocks Good/Easy without cloze box', async () => {
+    // Unit check of front-audio spoiler gate
+    expect(
+      canPlayFsrsFrontAudio({ flipped: false, isEnglishPromptCard: true, cardKind: 'reading_synonym' })
+    ).toBe(true);
+    expect(
+      canPlayFsrsFrontAudio({ flipped: false, isEnglishPromptCard: false, cardKind: 'listening_spell' })
+    ).toBe(true);
+    expect(
+      canPlayFsrsFrontAudio({ flipped: false, isEnglishPromptCard: false, cardKind: 'writing_collocation' })
+    ).toBe(false);
+    expect(
+      canPlayFsrsFrontAudio({ flipped: false, isEnglishPromptCard: false, cardKind: 'sentence_build' })
+    ).toBe(false);
+    expect(
+      canPlayFsrsFrontAudio({ flipped: true, isEnglishPromptCard: false, cardKind: 'sentence_build' })
+    ).toBe(true);
+
+    // Component check: sentence_build card hides front audio + "________." box, flips to dual refs with Good/Easy enabled
+    await db.fsrsCards.clear();
+    await db.fsrsCards.put({
+      cardId: 'sentence:sb_core_verbs_01',
+      itemId: 'sb_core_verbs_01',
+      source: '微造句',
+      cardType: 'sentence',
+      snapshot: {
+        word: 'depend on / rely on',
+        cardKind: 'sentence_build',
+        prompt: '我们最终的上线日期取决于测试结果。',
+        answers: [
+          'Our final launch date depends on the test results.',
+          'Our final release schedule relies heavily on the testing outcomes.',
+        ],
+        requiredPatterns: ['\\b(?:depend|rely|relies|depends)\\s+on\\b', '\\btest(?:ing)?\\b'],
+        contextSentence: 'Our final launch date depends on the test results.',
+      },
+      due: Date.now() - 10_000,
+      stability: 1,
+      difficulty: 5,
+      elapsed_days: 0,
+      scheduled_days: 1,
+      learning_steps: 0,
+      reps: 0,
+      lapses: 0,
+      state: 0,
+    });
+
+    await act(async () => {
+      root = createRoot(container);
+      root.render(
+        React.createElement(FsrsView, {
+          useSoftKeyboard: false,
+          onNotify: () => {},
+        })
+      );
+    });
+    for (let i = 0; i < 4; i++) {
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 15));
+      });
+    }
+
+    // Before flip: NO front speak button, NO "________" context sentence box
+    expect(container.querySelector('[data-fsrs-speak-btn]')).toBeNull();
+    expect(container.querySelector('[data-fsrs-context-sentence]')).toBeNull();
+    expect(container.textContent).not.toContain('________');
+
+    // Flip directly without exact-string lock -> back shows dual refs, speak button unlocked, Good & Easy enabled
+    const flipBtn = container.querySelector('[data-fsrs-sb-flip-btn]') as HTMLButtonElement;
+    expect(flipBtn).not.toBeNull();
+    await act(async () => {
+      flipBtn.click();
+    });
+    expect(container.querySelector('[data-fsrs-speak-btn]')).not.toBeNull();
+    expect(container.querySelector('[data-fsrs-sentence-build-back]')).not.toBeNull();
+    expect(container.textContent).toContain('Our final launch date depends on the test results.');
+    expect(container.textContent).toContain('Our final release schedule relies heavily on the testing outcomes.');
+    const goodBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('记得 (Good)')
+    ) as HTMLButtonElement;
+    const easyBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('秒答 (Easy)')
+    ) as HTMLButtonElement;
+    expect(goodBtn.disabled).toBe(false);
+    expect(easyBtn.disabled).toBe(false);
   });
 });

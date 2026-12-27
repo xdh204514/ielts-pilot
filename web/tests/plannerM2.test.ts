@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { db, recordMistakeEvent, upsertCorpusPack } from '../src/db/db';
+import { buildClinicHash, parseHashRoute } from '../src/app/Router';
+import { db, isFlowStepCompleted, recordMistakeEvent, upsertCorpusPack } from '../src/db/db';
 import { pickItems } from '../src/engine/itemPicker';
 import {
   buildOrUpdateDailyPlan,
@@ -419,5 +420,232 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
     });
     const purePinnedIelts = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-01' });
     expect(purePinnedIelts.playlist.some((s) => s.module === 'writing')).toBe(false);
+  });
+
+  it('Batch A: 14-day monotonic IELTS rotation (zero +2 skip), staggered 60m/90m pairing, and empty-ledger tag rotation', async () => {
+    const starter = CorpusPackSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(PACKS_DIR, 'starter_public.json'), 'utf-8'))
+    );
+    const manifest = V8ManifestSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(PACKS_DIR, 'v8/manifest.json'), 'utf-8'))
+    );
+    await upsertCorpusPack(starter);
+
+    const days14 = Array.from({ length: 14 }, (_, i) => `2026-12-${String(i + 1).padStart(2, '0')}`);
+
+    // 1) 30m ielts_65_70 & mastery_75_plus IELTS subIndex advances monotonically (+1 mod 4) with zero skipping
+    for (const level of ['ielts_65_70', 'mastery_75_plus'] as const) {
+      const ieltsIndices = days14
+        .map((dayKey) =>
+          resolveThirtyMinRotationSlot({
+            dayKey,
+            targetLevel: level,
+            pureEnglishMode: false,
+            startDayKey: '2026-12-01',
+          })
+        )
+        .filter((r) => r.slot === 'ielts')
+        .map((r) => r.subIndex);
+
+      expect(new Set(ieltsIndices)).toEqual(new Set([0, 1, 2, 3]));
+      for (let i = 1; i < ieltsIndices.length; i++) {
+        expect(ieltsIndices[i]).toBe((ieltsIndices[i - 1] + 1) % 4);
+      }
+    }
+
+    // 2) 60m dual-track breaks gcd(6,4)=2 fixed-pairing deadlock over 14 days
+    await seedProfile({
+      targetLevel: 'ielts_65_70',
+      pureEnglishMode: false,
+      dailyMinutes: 60,
+      firstDayCompletedAt: Date.parse('2026-12-01T12:00:00+08:00'),
+      mutedPlanModules: [],
+      pinnedPlanModule: undefined,
+      pinnedAtDayKey: undefined,
+      catProfile: undefined,
+    });
+    const plans60 = await Promise.all(
+      days14.map((dayKey) => buildOrUpdateDailyPlan(undefined, { manifest, dayKey }))
+    );
+    const vocabPairs = new Set(
+      plans60
+        .filter((p) => p.playlist[1]?.module === 'vocab_screener')
+        .map((p) => p.playlist[2]?.module)
+    );
+    expect(vocabPairs.size).toBeGreaterThanOrEqual(2);
+    expect(new Set(plans60.map((p) => p.playlist[1]?.module)).size).toBe(6);
+    expect(new Set(plans60.map((p) => p.playlist[2]?.module)).size).toBe(4);
+
+    // 3) 90m sprint track rotates all 6 foundation + all 4 IELTS skills without fixed pairing
+    await seedProfile({ dailyMinutes: 90 });
+    const plans90 = await Promise.all(
+      days14.map((dayKey) => buildOrUpdateDailyPlan(undefined, { manifest, dayKey }))
+    );
+    expect(new Set(plans90.map((p) => p.playlist[1]?.module)).size).toBe(6);
+    const ielts90Seen = new Set(
+      plans90.flatMap((p) => [p.playlist[2]?.module, p.playlist[3]?.module])
+    );
+    expect(ielts90Seen).toEqual(new Set(['listening', 'reading', 'writing', 'speaking']));
+
+    // 4) Empty mistakeLedger rotates listening tags & reading traps across 4 consecutive days
+    await seedProfile({
+      dailyMinutes: 60,
+      mutedPlanModules: ['reading', 'writing', 'speaking'],
+    });
+    const listenTags = await Promise.all(
+      days14.slice(0, 4).map(async (dayKey) => {
+        const p = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey });
+        return p.playlist.find((s) => s.module === 'listening')?.filterTag;
+      })
+    );
+    expect(new Set(listenTags).size).toBe(4);
+
+    await seedProfile({
+      dailyMinutes: 60,
+      mutedPlanModules: ['listening', 'writing', 'speaking'],
+    });
+    const readTraps = await Promise.all(
+      days14.slice(0, 4).map(async (dayKey) => {
+        const p = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey });
+        return p.playlist.find((s) => s.module === 'reading')?.filterTag;
+      })
+    );
+    expect(new Set(readTraps).size).toBe(4);
+  });
+
+  it('Batch A: pinnedAtDayKey takes immediate effect on odd day, 3-tier starting points, and unified step completion matching', async () => {
+    const starter = CorpusPackSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(PACKS_DIR, 'starter_public.json'), 'utf-8'))
+    );
+    const manifest = V8ManifestSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(PACKS_DIR, 'v8/manifest.json'), 'utf-8'))
+    );
+    await upsertCorpusPack(starter);
+
+    // 1) pinnedAtDayKey on odd day (2026-12-02) takes effect IMMEDIATELY that day, alternates off next day
+    await seedProfile({
+      targetLevel: 'ielts_65_70',
+      pureEnglishMode: false,
+      dailyMinutes: 30,
+      mutedPlanModules: [],
+      pinnedPlanModule: 'sentence_builder',
+      pinnedAtDayKey: '2026-12-02',
+    });
+    const pinDay0 = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-02' });
+    expect(pinDay0.playlist[1].module).toBe('sentence_builder');
+    expect(pinDay0.playlist[1].badge).toContain('📌 本周主攻');
+
+    const pinDay1 = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-03' });
+    expect(pinDay1.playlist[1].module).not.toBe('sentence_builder');
+
+    const pinDay2 = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-04' });
+    expect(pinDay2.playlist[1].module).toBe('sentence_builder');
+
+    // 2) rehab_55 / CAT A2 with firstDayCompletedAt: Day 0 vocab_screener (no writing/sentences100), Day 1 clinic
+    await seedProfile({
+      targetLevel: 'rehab_55',
+      pureEnglishMode: false,
+      dailyMinutes: 30,
+      firstDayCompletedAt: Date.parse('2026-12-10T10:00:00+08:00'),
+      pinnedPlanModule: undefined,
+      pinnedAtDayKey: undefined,
+      catProfile: {
+        assessedAt: Date.now(),
+        mode: 'cat_assessed',
+        dimLevels: { vocab: 1, grammar: 1, listening: 1, logic: 1 },
+        dimScores: { vocab: 34, grammar: 34, listening: 34, logic: 34 },
+        estimatedBand: '4.0',
+        weakestDimension: 'vocab',
+        exemptedAtomIds: [],
+      },
+    });
+    const rehabD0 = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-10' });
+    const rehabD1 = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-11' });
+    expect(rehabD0.playlist[1].module).toBe('vocab_screener');
+    expect(rehabD1.playlist[1].module).toBe('clinic');
+    expect(rehabD0.playlist.some((s) => s.module === 'writing' || s.module === 'sentences100')).toBe(
+      false
+    );
+
+    // 3) CAT vocab >= B2 (3) directs vocab copy to high-level collocations/paraphrase + first-week weakestDimension 1-time boost
+    await seedProfile({
+      targetLevel: 'ielts_65_70',
+      pureEnglishMode: false,
+      dailyMinutes: 30,
+      firstDayCompletedAt: Date.parse('2026-12-10T10:00:00+08:00'),
+      catProfile: {
+        assessedAt: Date.now(),
+        mode: 'cat_assessed',
+        dimLevels: { vocab: 3, grammar: 3, listening: 2, logic: 3 },
+        dimScores: { vocab: 82, grammar: 80, listening: 56, logic: 80 },
+        estimatedBand: '5.5-6.5',
+        weakestDimension: 'listening',
+        exemptedAtomIds: [],
+      },
+    });
+    const boostD0 = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-10' });
+    expect(boostD0.playlist[1].module).toBe('listening');
+
+    await seedProfile({ dailyMinutes: 60 });
+    const highVocab60 = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-10' });
+    const vocabStep = highVocab60.playlist.find((s) => s.module === 'vocab_screener');
+    expect(vocabStep?.title).toContain('搭配');
+    expect(vocabStep?.title).toContain('同义替换');
+
+    // 4) Unified step completion matching handles exact stepId and module-prefix fallback
+    expect(
+      isFlowStepCompleted(
+        { stepId: 'step_vocab_screen_2026-12-27', module: 'vocab_screener' },
+        ['step_vocab_screener_2026-12-27']
+      )
+    ).toBe(true);
+    expect(
+      isFlowStepCompleted(
+        { stepId: 'step_ielts_listen_2026-12-27', module: 'listening' },
+        ['step_listening_2026-12-27']
+      )
+    ).toBe(true);
+    expect(
+      isFlowStepCompleted(
+        { stepId: 'step_clinic_2026-12-27', module: 'clinic' },
+        ['step_fausa_2026-12-27']
+      )
+    ).toBe(false);
+
+    // 5) Phonetics clinic atoms are routed to PhoneticsClinicPanel and never dispatched to AtomUnitPlayer
+    expect(buildClinicHash('atom:clinic:phonetics_l1_1', 'today')).toBe(
+      '#/foundation/clinic?sub=phonetics'
+    );
+    expect(parseHashRoute('#/clinic/atom%3Aclinic%3Aphonetics_minimal_pairs')).toEqual({
+      top: 'foundation',
+      tab: 'clinic',
+      sub: 'phonetics',
+    });
+
+    const nonPhoneticsClinicAtoms = manifest.clinicAtomRegistry.filter(
+      (a) => a.domain === 'clinic' && a.group !== 'syntax_tree' && a.group !== 'phonetics_clinic'
+    );
+    await db.atomProgress.bulkPut(
+      nonPhoneticsClinicAtoms.map((a) => ({
+        atomId: a.atomId,
+        domain: 'clinic' as const,
+        status: 'exempt_by_cat' as const,
+        masteryScore: 85,
+        attempts: 0,
+        lastPracticedAt: Date.now(),
+      }))
+    );
+    await seedProfile({
+      dailyMinutes: 30,
+      pinnedPlanModule: 'clinic',
+      pinnedAtDayKey: '2026-12-27',
+    });
+    const clinicFallbackPlan = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-27',
+    });
+    const clinicStep = clinicFallbackPlan.playlist.find((s) => s.module === 'clinic');
+    expect(clinicStep?.atomId).toBe('atom:clinic:spell_double_consonant');
+    expect(clinicStep?.atomId?.startsWith('atom:clinic:phonetics_')).toBe(false);
   });
 });

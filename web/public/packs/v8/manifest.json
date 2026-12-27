@@ -576,6 +576,86 @@
       "title": "辨音与音节拼读规律",
       "catExemptDim": "listening",
       "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:clinic:phonetics_l1_1",
+      "domain": "clinic",
+      "group": "phonetics_clinic",
+      "title": "真实语流底盘：连读失爆、重音移位与 -s / -ed 尾音辨析",
+      "catExemptDim": "listening",
+      "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:clinic:spine_l1_4",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 1 讲 · 五大基本句型与主谓宾主干",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:clinic:spine_l1_5",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 2 讲 · 剥离介词短语“括号挂件”",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:clinic:spine_l1_6",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 3 讲 · 三大核心时态（现在/过去/现在完成）",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:clinic:spine_l2_1",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 4 讲 · which / that / who / where 定语从句",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:clinic:spine_l2_2",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 5 讲 · that / whether / what 名词性与同位语从句",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:clinic:spine_l2_3",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 6 讲 · Although / While / Whereas 让步对比",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:clinic:spine_l2_4",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 7 讲 · -ing / -ed 分词后置定语与伴随状语",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:spine_l2_5",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 8 讲 · 被动语态、形式主语与 to do 目的状语",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:spine_l2_6",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 9 讲 · 多层复合句拆解综合课",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
     }
   ],
   "stats": {

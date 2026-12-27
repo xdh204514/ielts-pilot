@@ -14,6 +14,7 @@ import {
   type PlaylistStep,
   type StudyPlanRecord,
 } from '../types/pack';
+import type { AssessmentDimension } from '../types/curriculum';
 import type { DailyMinutesV8, TargetLevelV8, V8Manifest } from '../types/v8';
 import {
   ERROR_TAG_TO_LISTENING_TAGS,
@@ -152,6 +153,20 @@ function dayIndexFromKey(dayKey: string): number {
 
 const IELTS_MODULE_SET = new Set<PlanConfigurableModuleId>(PLAN_IELTS_MODULE_IDS);
 
+const DEFAULT_LISTEN_TAG_ROTATION = [
+  'plural',
+  'double_consonant',
+  'numbers',
+  'silent_letter',
+] as const;
+
+const DEFAULT_READING_TRAP_ROTATION = [
+  'comparative_unmentioned',
+  'absolute_modifier',
+  'subject_reversal',
+  'synonym_paraphrase',
+] as const;
+
 export type ThirtyMinTrackSlot = 'foundation' | 'ielts';
 
 /**
@@ -165,8 +180,12 @@ export function resolveThirtyMinRotationSlot(params: {
   dayKey: string;
   targetLevel: TargetLevelV8;
   pureEnglishMode: boolean;
+  startDayKey?: string;
 }): { slot: ThirtyMinTrackSlot; subIndex: number } {
-  const dayIdx = Math.abs(dayIndexFromKey(params.dayKey));
+  const rawDayIdx = dayIndexFromKey(params.dayKey);
+  const startIdx = params.startDayKey ? dayIndexFromKey(params.startDayKey) : null;
+  const dayIdx =
+    startIdx !== null && rawDayIdx >= startIdx ? rawDayIdx - startIdx : Math.abs(rawDayIdx);
   const foundationSlotCount = PLAN_FOUNDATION_MODULE_IDS.length;
   const ieltsSlotCount = PLAN_IELTS_MODULE_IDS.length;
   if (params.pureEnglishMode) {
@@ -175,19 +194,34 @@ export function resolveThirtyMinRotationSlot(params: {
   const mod5 = dayIdx % 5;
   const cycleIdx = Math.floor(dayIdx / 5);
   if (params.targetLevel === 'rehab_55') {
+    const ieltsDaysPerCycle = 1;
+    const offsetInIeltsDays = mod5 - 4;
     return mod5 < 4
       ? { slot: 'foundation', subIndex: (cycleIdx * 4 + mod5) % foundationSlotCount }
-      : { slot: 'ielts', subIndex: cycleIdx % ieltsSlotCount };
+      : {
+          slot: 'ielts',
+          subIndex: (cycleIdx * ieltsDaysPerCycle + offsetInIeltsDays) % ieltsSlotCount,
+        };
   }
   if (params.targetLevel === 'mastery_75_plus') {
+    const ieltsDaysPerCycle = 4;
+    const offsetInIeltsDays = mod5 - 1;
     return mod5 === 0
       ? { slot: 'foundation', subIndex: cycleIdx % foundationSlotCount }
-      : { slot: 'ielts', subIndex: (dayIdx + mod5) % ieltsSlotCount };
+      : {
+          slot: 'ielts',
+          subIndex: (cycleIdx * ieltsDaysPerCycle + offsetInIeltsDays) % ieltsSlotCount,
+        };
   }
   // Default ielts_65_70: 2 days foundation : 3 days IELTS
+  const ieltsDaysPerCycle = 3;
+  const offsetInIeltsDays = mod5 - 2;
   return mod5 < 2
     ? { slot: 'foundation', subIndex: (cycleIdx * 2 + mod5) % foundationSlotCount }
-    : { slot: 'ielts', subIndex: (dayIdx + mod5) % ieltsSlotCount };
+    : {
+        slot: 'ielts',
+        subIndex: (cycleIdx * ieltsDaysPerCycle + offsetInIeltsDays) % ieltsSlotCount,
+      };
 }
 
 function pickNextUnmasteredClinicAtom(
@@ -195,7 +229,7 @@ function pickNextUnmasteredClinicAtom(
   statusMap: Map<string, string>
 ): { atomId: string; title: string } {
   const atoms = (manifest?.clinicAtomRegistry || []).filter(
-    (a) => a.domain === 'clinic' && a.group !== 'syntax_tree'
+    (a) => a.domain === 'clinic' && a.group !== 'syntax_tree' && a.group !== 'phonetics_clinic'
   );
   const next = atoms.find((a) => {
     const st = statusMap.get(a.atomId);
@@ -250,14 +284,26 @@ export async function buildOrUpdateDailyPlan(
   const dueCount = dueCards.length;
   const newCardsQuota = aiOverride?.payload.newCardsQuota ?? (targetLevel === 'rehab_55' ? 12 : 10);
 
-  // Pick targeted listening & reading items for IELTS blocks
+  const rawDayIdx = dayIndexFromKey(dayKey);
+  const dayIdx = Math.abs(rawDayIdx);
+  const startDayKey = profile?.firstDayCompletedAt
+    ? getStudyDayKey(new Date(profile.firstDayCompletedAt))
+    : undefined;
+  const startIdx = startDayKey ? dayIndexFromKey(startDayKey) : null;
+  const relativeDayIdx = startIdx !== null && rawDayIdx >= startIdx ? rawDayIdx - startIdx : null;
+  const effectiveDayIdx = relativeDayIdx ?? dayIdx;
+
+  // Pick targeted listening & reading items for IELTS blocks (rotate cleanly when mistakeLedger is empty)
   const topListenErr = (['plural_omission', 'double_consonant', 'listening_wordlimit'] as ErrorTag[]).sort(
     (a, b) => (ledger.counts[b] || 0) - (ledger.counts[a] || 0)
   )[0];
+  const hasListenMistakeData = (ledger.counts[topListenErr] || 0) > 0;
+  const fallbackListenTag =
+    DEFAULT_LISTEN_TAG_ROTATION[dayIdx % DEFAULT_LISTEN_TAG_ROTATION.length];
   const preferredListenTag =
     aiOverride?.payload.focusListeningTag ||
-    ERROR_TAG_TO_LISTENING_TAGS[topListenErr]?.[0] ||
-    'double_consonant';
+    (hasListenMistakeData ? ERROR_TAG_TO_LISTENING_TAGS[topListenErr]?.[0] : undefined) ||
+    fallbackListenTag;
 
   const nowMs = Date.now();
   const progressMap = new Map(itemProgressRows.map((r) => [r.itemId, r]));
@@ -273,8 +319,6 @@ export async function buildOrUpdateDailyPlan(
     `${dayKey}:listen`
   );
 
-  const dayIdx = Math.abs(dayIndexFromKey(dayKey));
-
   const topReadErr = (
     [
       'tfng_overinference',
@@ -285,11 +329,12 @@ export async function buildOrUpdateDailyPlan(
     ] as ErrorTag[]
   ).sort((a, b) => (ledger.counts[b] || 0) - (ledger.counts[a] || 0))[0];
   const hasReadMistakeData = (ledger.counts[topReadErr] || 0) > 0;
+  const fallbackReadTrap =
+    DEFAULT_READING_TRAP_ROTATION[dayIdx % DEFAULT_READING_TRAP_ROTATION.length];
   const preferredReadTrap =
     aiOverride?.payload.focusReadingTrap ||
     (hasReadMistakeData ? ERROR_TAG_TO_READING_TRAPS[topReadErr]?.[0] : undefined) ||
-    ERROR_TAG_TO_READING_TRAPS.tfng_overinference?.[0] ||
-    'comparative_unmentioned';
+    fallbackReadTrap;
   const readPool = inventory.readTrapCounts[preferredReadTrap]
     ? inventory.readItems.filter((item) => item.trapType === preferredReadTrap)
     : inventory.readItems;
@@ -345,7 +390,47 @@ export async function buildOrUpdateDailyPlan(
     !(pureEnglishMode && IELTS_MODULE_SET.has(rawPinned))
       ? rawPinned
       : undefined;
-  const usePinnedToday = Boolean(activePinnedModule) && dayIdx % 2 === 0;
+  const pinnedStartIdx = profile?.pinnedAtDayKey
+    ? Math.abs(dayIndexFromKey(profile.pinnedAtDayKey))
+    : 0;
+  const usePinnedToday =
+    Boolean(activePinnedModule) && Math.abs(dayIdx - pinnedStartIdx) % 2 === 0;
+
+  const catProfile = profile?.catProfile;
+  const isHighVocabCat = (catProfile?.dimLevels.vocab ?? 0) >= 3;
+  const isCatA2 = Boolean(
+    catProfile?.mode === 'cat_assessed' &&
+      (catProfile.estimatedBand === '<4.0' ||
+        catProfile.estimatedBand === '4.0' ||
+        Math.round(
+          (catProfile.dimLevels.vocab +
+            catProfile.dimLevels.grammar +
+            catProfile.dimLevels.listening) /
+            3
+        ) <= 1)
+  );
+  const isEarlyRehab = targetLevel === 'rehab_55' || isCatA2;
+  const isEarlyRehabFirstTwoDays =
+    relativeDayIdx !== null && relativeDayIdx < 2 && isEarlyRehab;
+
+  // Simple 1-time first-week weakestDimension boost when mistakeLedger is still empty
+  const weakBoostModule: PlanConfigurableModuleId | undefined = (() => {
+    if (ledger.totalEvents > 0) return undefined;
+    if (catProfile?.mode !== 'cat_assessed') return undefined;
+    if (relativeDayIdx === null || relativeDayIdx < 0 || relativeDayIdx >= 7) return undefined;
+    const boostDay = isEarlyRehab ? 2 : 0;
+    if (relativeDayIdx !== boostDay) return undefined;
+    const dimToModule: Record<AssessmentDimension, PlanConfigurableModuleId> = {
+      vocab: 'vocab_screener',
+      grammar: 'clinic',
+      listening: pureEnglishMode ? 'fausa' : 'listening',
+      logic: pureEnglishMode ? 'sentences100' : 'reading',
+    };
+    const candidate = dimToModule[catProfile.weakestDimension];
+    if (!candidate || mutedSet.has(candidate)) return undefined;
+    if (pureEnglishMode && IELTS_MODULE_SET.has(candidate)) return undefined;
+    return candidate;
+  })();
 
   const makeStepForModule = (mod: PlanConfigurableModuleId, mins: number): PlaylistStep => {
     const withPinnedBadge = (badge: string) =>
@@ -356,13 +441,18 @@ export async function buildOrUpdateDailyPlan(
         return {
           stepId: `step_vocab_screen_${dayKey}`,
           module: 'vocab_screener',
-          badge: withPinnedBadge('英语基础 · 分级词库'),
-          title:
-            targetLevel === 'rehab_55'
+          badge: withPinnedBadge(
+            isHighVocabCat ? '英语基础 · 高阶搭配与同义替换' : '英语基础 · 分级词库'
+          ),
+          title: isHighVocabCat
+            ? '高阶词库推进（核心短语搭配 + 英英同义替换）'
+            : targetLevel === 'rehab_55'
               ? '快速筛词（40 词快速跳过熟词、留下不熟词）'
               : '分级词库核心推进（快速筛词 + 短语搭配）',
-          description: '认识的词直接跳过不占复习配额，不熟的词自动加入复习本按遗忘曲线安排复习。',
-          targetCount: 40,
+          description: isHighVocabCat
+            ? '词汇摸底已达 B2+，跳过基础词，优先推进高阶词表、核心短语搭配与同义替换辨析。'
+            : '认识的词直接跳过不占复习配额，不熟的词自动加入复习本按遗忘曲线安排复习。',
+          targetCount: isHighVocabCat ? 30 : 40,
           estimatedMinutes: mins,
         };
       case 'clinic':
@@ -530,107 +620,136 @@ export async function buildOrUpdateDailyPlan(
   };
 
   // Strict §6.4 Anti-Fragmentation Block Assembly
-  const rotation = resolveThirtyMinRotationSlot({ dayKey, targetLevel, pureEnglishMode });
+  const rotationTargetLevel: TargetLevelV8 = isEarlyRehabFirstTwoDays ? 'rehab_55' : targetLevel;
+  const rotation = resolveThirtyMinRotationSlot({
+    dayKey,
+    targetLevel: rotationTargetLevel,
+    pureEnglishMode,
+    startDayKey,
+  });
+
+  // Day 0 guard for rehab_55 / CAT A2: never schedule writing or sentences100 on Day 0 when alternatives exist
+  const guardDay0Pool = (
+    pool: readonly PlanConfigurableModuleId[]
+  ): readonly PlanConfigurableModuleId[] => {
+    if (!isEarlyRehabFirstTwoDays || relativeDayIdx !== 0) return pool;
+    const safe = pool.filter((m) => m !== 'writing' && m !== 'sentences100');
+    return safe.length > 0 ? safe : pool;
+  };
+
+  // Independent staggered indices for 60m / 90m tracks (breaks gcd(6, 4)=2 fixed-pairing deadlock)
+  const foundationCycleSpan = Math.max(1, effectiveFoundationPool.length);
+  const foundationDayIdx = effectiveDayIdx;
+  const ieltsStaggerShift = Math.floor(effectiveDayIdx / foundationCycleSpan);
+  const ielts60Idx = effectiveDayIdx + ieltsStaggerShift;
+  const ielts90Idx = effectiveDayIdx * 2 + ieltsStaggerShift;
+
+  const priorityModule = usePinnedToday ? activePinnedModule : weakBoostModule;
+  const safeFoundationPool = guardDay0Pool(effectiveFoundationPool);
+  const safeIeltsPool = guardDay0Pool(effectiveIeltsPool);
 
   if (dailyMinutes === 15) {
-    // 15m minimal keep-alive: 8m FSRS + 7m screener/clinic (or pinned focus on even days)
-    if (usePinnedToday && activePinnedModule) {
-      pushMainStep(activePinnedModule, 7);
+    // 15m minimal keep-alive: 8m FSRS + 7m screener/clinic (or pinned/boosted focus)
+    if (priorityModule) {
+      pushMainStep(priorityModule, 7);
     } else {
       const keepAlivePool = (['vocab_screener', 'clinic'] as const).filter(
         (m) => !mutedSet.has(m)
       );
-      const pool15 = keepAlivePool.length > 0 ? keepAlivePool : effectiveFoundationPool;
+      const pool15 = keepAlivePool.length > 0 ? keepAlivePool : safeFoundationPool;
       pushMainStep(pool15[rotation.subIndex % pool15.length], 7);
     }
   } else if (dailyMinutes === 30) {
     // 30m flagship working-adult track: 8~10m FSRS + ONE solid 20m cognitive block (cross-day rotation!)
-    if (usePinnedToday && activePinnedModule) {
-      pushMainStep(activePinnedModule, 20);
+    if (priorityModule) {
+      pushMainStep(priorityModule, 20);
     } else {
-      const pool30 = rotation.slot === 'foundation' ? effectiveFoundationPool : effectiveIeltsPool;
+      const pool30 = rotation.slot === 'foundation' ? safeFoundationPool : safeIeltsPool;
       pushMainStep(pool30[rotation.subIndex % pool30.length], 20);
     }
   } else if (dailyMinutes === 60) {
     // 60m standard dual-track: 15m FSRS + 20m Foundation + 25m IELTS (or Immersion in pureEnglishMode)
-    if (usePinnedToday && activePinnedModule) {
+    const pureSecondIdx = foundationDayIdx + 2 + ieltsStaggerShift;
+    if (priorityModule) {
       if (pureEnglishMode) {
-        pushMainStep(activePinnedModule, 20);
-        const second = pickFromPool(effectiveFoundationPool, rotation.subIndex + 2, usedModules);
+        pushMainStep(priorityModule, 20);
+        const second = pickFromPool(safeFoundationPool, pureSecondIdx, usedModules);
         if (second) pushMainStep(second, 25);
         else extendLastMainStep(25);
-      } else if (IELTS_MODULE_SET.has(activePinnedModule)) {
+      } else if (IELTS_MODULE_SET.has(priorityModule)) {
         const first = pickFromPool(
-          effectiveFoundationPool,
-          rotation.subIndex,
-          new Set<PlanConfigurableModuleId>([activePinnedModule])
+          safeFoundationPool,
+          foundationDayIdx,
+          new Set<PlanConfigurableModuleId>([priorityModule])
         );
         if (first) pushMainStep(first, 20);
-        pushMainStep(activePinnedModule, first ? 25 : 45);
+        pushMainStep(priorityModule, first ? 25 : 45);
       } else {
-        pushMainStep(activePinnedModule, 20);
-        const second = pickFromPool(effectiveIeltsPool, rotation.subIndex, usedModules);
+        pushMainStep(priorityModule, 20);
+        const second = pickFromPool(safeIeltsPool, ielts60Idx, usedModules);
         if (second) pushMainStep(second, 25);
         else extendLastMainStep(25);
       }
     } else {
-      const first = pickFromPool(effectiveFoundationPool, rotation.subIndex, usedModules);
+      const first = pickFromPool(safeFoundationPool, foundationDayIdx, usedModules);
       if (first) pushMainStep(first, 20);
-      const secondPool = pureEnglishMode ? effectiveFoundationPool : effectiveIeltsPool;
-      const secondIdx = pureEnglishMode ? rotation.subIndex + 2 : rotation.subIndex;
+      const secondPool = pureEnglishMode ? safeFoundationPool : safeIeltsPool;
+      const secondIdx = pureEnglishMode ? pureSecondIdx : ielts60Idx;
       const second = pickFromPool(secondPool, secondIdx, usedModules);
       if (second) pushMainStep(second, 25);
       else extendLastMainStep(25);
     }
   } else {
     // 90m sprint track: 15m FSRS + 15m Foundation/Remediation + 60m Dual IELTS/Immersion
-    if (usePinnedToday && activePinnedModule) {
+    const pureSecondIdx = foundationDayIdx + 2 + ieltsStaggerShift;
+    const pureThirdIdx = foundationDayIdx + 4 + ieltsStaggerShift;
+    if (priorityModule) {
       if (pureEnglishMode) {
         const first = pickFromPool(
-          effectiveFoundationPool,
-          rotation.subIndex,
-          new Set<PlanConfigurableModuleId>([activePinnedModule])
+          safeFoundationPool,
+          foundationDayIdx,
+          new Set<PlanConfigurableModuleId>([priorityModule])
         );
         if (first) pushMainStep(first, 15);
-        pushMainStep(activePinnedModule, first ? 30 : 45);
-        const third = pickFromPool(effectiveFoundationPool, rotation.subIndex + 3, usedModules);
+        pushMainStep(priorityModule, first ? 30 : 45);
+        const third = pickFromPool(safeFoundationPool, pureThirdIdx, usedModules);
         if (third) pushMainStep(third, 30);
         else extendLastMainStep(30);
-      } else if (IELTS_MODULE_SET.has(activePinnedModule)) {
+      } else if (IELTS_MODULE_SET.has(priorityModule)) {
         const first = pickFromPool(
-          effectiveFoundationPool,
-          rotation.subIndex,
-          new Set<PlanConfigurableModuleId>([activePinnedModule])
+          safeFoundationPool,
+          foundationDayIdx,
+          new Set<PlanConfigurableModuleId>([priorityModule])
         );
         if (first) pushMainStep(first, 15);
-        pushMainStep(activePinnedModule, first ? 30 : 45);
-        const third = pickFromPool(effectiveIeltsPool, rotation.subIndex + 1, usedModules);
+        pushMainStep(priorityModule, first ? 30 : 45);
+        const third = pickFromPool(safeIeltsPool, ielts90Idx + 1, usedModules);
         if (third) pushMainStep(third, 30);
         else extendLastMainStep(30);
       } else {
-        pushMainStep(activePinnedModule, 15);
-        const second = pickFromPool(effectiveIeltsPool, rotation.subIndex, usedModules);
+        pushMainStep(priorityModule, 15);
+        const second = pickFromPool(safeIeltsPool, ielts90Idx, usedModules);
         if (second) pushMainStep(second, 30);
         else extendLastMainStep(30);
-        const third = pickFromPool(effectiveIeltsPool, rotation.subIndex + 1, usedModules);
+        const third = pickFromPool(safeIeltsPool, ielts90Idx + 1, usedModules);
         if (third) pushMainStep(third, 30);
         else extendLastMainStep(30);
       }
     } else {
-      const first = pickFromPool(effectiveFoundationPool, rotation.subIndex, usedModules);
+      const first = pickFromPool(safeFoundationPool, foundationDayIdx, usedModules);
       if (first) pushMainStep(first, 15);
       if (pureEnglishMode) {
-        const second = pickFromPool(effectiveFoundationPool, rotation.subIndex + 2, usedModules);
+        const second = pickFromPool(safeFoundationPool, pureSecondIdx, usedModules);
         if (second) pushMainStep(second, 30);
         else extendLastMainStep(30);
-        const third = pickFromPool(effectiveFoundationPool, rotation.subIndex + 3, usedModules);
+        const third = pickFromPool(safeFoundationPool, pureThirdIdx, usedModules);
         if (third) pushMainStep(third, 30);
         else extendLastMainStep(30);
       } else {
-        const second = pickFromPool(effectiveIeltsPool, rotation.subIndex, usedModules);
+        const second = pickFromPool(safeIeltsPool, ielts90Idx, usedModules);
         if (second) pushMainStep(second, 30);
         else extendLastMainStep(30);
-        const third = pickFromPool(effectiveIeltsPool, rotation.subIndex + 1, usedModules);
+        const third = pickFromPool(safeIeltsPool, ielts90Idx + 1, usedModules);
         if (third) pushMainStep(third, 30);
         else extendLastMainStep(30);
       }

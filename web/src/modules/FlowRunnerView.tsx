@@ -29,7 +29,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { db, getStudyDayKey } from '../db/db';
+import { db, getStudyDayKey, isFlowStepCompleted } from '../db/db';
 import { isWithinFirstDayTomorrowPreviewWindow } from '../engine/firstDayFlow';
 import { humanizePlannerText } from '../engine/localPlannerL0';
 import type {
@@ -211,13 +211,17 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   const persistPoolPrefs = async (
     nextMuted: PlanConfigurableModuleId[],
     nextPinned: PlanConfigurableModuleId | undefined,
-    toastText?: string
+    toastText?: string,
+    nextPinnedAtDayKey?: string
   ) => {
     setSavingPool(true);
     try {
       await db.profile.update('singleton', {
         mutedPlanModules: nextMuted,
         pinnedPlanModule: nextPinned,
+        pinnedAtDayKey: nextPinned
+          ? (nextPinnedAtDayKey ?? profile?.pinnedAtDayKey ?? getStudyDayKey())
+          : undefined,
       });
       onRefreshL0Plan();
       if (toastText && onNotify) onNotify(toastText);
@@ -237,11 +241,16 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   const handleTogglePin = (modId: PlanConfigurableModuleId) => {
     if (mutedSet.has(modId)) return;
     const nextPinned = pinnedModule === modId ? undefined : modId;
-    void persistPoolPrefs(mutedList, nextPinned);
+    void persistPoolPrefs(
+      mutedList,
+      nextPinned,
+      undefined,
+      nextPinned ? getStudyDayKey() : undefined
+    );
   };
 
   const handleResetPoolDefaults = () => {
-    void persistPoolPrefs([], undefined, '已恢复默认每日排课内容池');
+    void persistPoolPrefs([], undefined, '已恢复默认每日排课内容池', undefined);
   };
 
   if (!plan) {
@@ -251,8 +260,12 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   const mainSteps = plan.playlist.filter((s) => !s.isRemediation);
   const remediationStep = plan.playlist.find((s) => s.isRemediation) || null;
   const totalMinutes = mainSteps.reduce((acc, s) => acc + s.estimatedMinutes, 0);
-  const doneStepsCount = mainSteps.filter((s) => todayCompletedSteps.includes(s.stepId)).length;
-  const firstUnfinishedIdx = mainSteps.findIndex((s) => !todayCompletedSteps.includes(s.stepId));
+  const doneStepsCount = mainSteps.filter((s) =>
+    isFlowStepCompleted(s, todayCompletedSteps)
+  ).length;
+  const firstUnfinishedIdx = mainSteps.findIndex(
+    (s) => !isFlowStepCompleted(s, todayCompletedSteps)
+  );
   const nextStepIdx = firstUnfinishedIdx === -1 ? 0 : firstUnfinishedIdx;
   const progressPct = Math.round((doneStepsCount / Math.max(1, mainSteps.length)) * 100);
 
@@ -523,7 +536,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
       {/* Main Plan Steps */}
       <div className="space-y-3">
         {mainSteps.map((step, idx) => {
-          const done = todayCompletedSteps.includes(step.stepId);
+          const done = isFlowStepCompleted(step, todayCompletedSteps);
           const visual = STEP_VISUAL_META[step.module] || STEP_VISUAL_META.fsrs;
           const StepIcon = visual.Icon;
           return (

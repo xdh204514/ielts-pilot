@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   BookOpen,
@@ -16,7 +16,9 @@ import { LookupText } from '../../components/LookupText';
 import {
   addOrGetFsrsCard,
   db,
+  getStudyDayKey,
   loadV8SentenceBuilder,
+  markFlowStepDone,
   recordItemOutcome,
   recordPracticeActivity,
 } from '../../db/db';
@@ -75,6 +77,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
   const [showHint, setShowHint] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [evalResult, setEvalResult] = useState<SentenceBuilderEvalResult | null>(null);
+  const sessionPracticedIdsRef = useRef<Set<string>>(new Set());
 
   const progressRows =
     useLiveQuery(
@@ -119,14 +122,19 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
     }
   }, [initialGroupId, pack]);
 
-  const completedItemIds = useMemo(() => {
-    const set = new Set<string>();
+  const { masteredItemIds, attemptedItemIds } = useMemo(() => {
+    const mastered = new Set<string>();
+    const attempted = new Set<string>();
     for (const row of progressRows) {
       if (row.itemId.startsWith('sb:')) {
-        set.add(row.itemId.slice(3));
+        const bareId = row.itemId.slice(3);
+        attempted.add(bareId);
+        if (row.status === 'mastered') {
+          mastered.add(bareId);
+        }
       }
     }
-    return set;
+    return { masteredItemIds: mastered, attemptedItemIds: attempted };
   }, [progressRows]);
 
   const enrolledIds = useMemo(
@@ -177,6 +185,18 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
         isCorrect: res.tier === 'hit',
       });
       await recordPracticeActivity({ field: 'outputCount', delta: 1 });
+      if (!giveUp && (res.tier === 'hit' || res.tier === 'partial')) {
+        sessionPracticedIdsRef.current.add(currentItem.itemId);
+      }
+      const curGroupDone = groupItems.filter((it) => attemptedItemIds.has(it.itemId)).length;
+      const nextGroupDone =
+        curGroupDone + (attemptedItemIds.has(currentItem.itemId) ? 0 : 1);
+      if (
+        sessionPracticedIdsRef.current.size >= 3 ||
+        nextGroupDone >= groupItems.length
+      ) {
+        await markFlowStepDone(`step_sentence_builder_${getStudyDayKey()}`);
+      }
     } catch {
       // Non-blocking persistence
     }
@@ -203,6 +223,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
           cardKind: 'sentence_build',
           prompt: currentItem.zhPrompt,
           answers: [currentItem.naturalRef, currentItem.formalRef],
+          requiredPatterns: currentItem.requiredPatterns,
           contextSentence: currentItem.naturalRef,
           detail: `${currentItem.scene}｜${currentItem.pitfallTip}`,
           topicTag: currentItem.topicTag,
@@ -234,8 +255,10 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
     );
   }
 
-  const totalDoneCount = completedItemIds.size;
-  const groupDoneCount = groupItems.filter((it) => completedItemIds.has(it.itemId)).length;
+  const totalMasteredCount = masteredItemIds.size;
+  const totalAttemptedCount = attemptedItemIds.size;
+  const groupMasteredCount = groupItems.filter((it) => masteredItemIds.has(it.itemId)).length;
+  const groupAttemptedCount = groupItems.filter((it) => attemptedItemIds.has(it.itemId)).length;
   const isEnrolled = enrolledIds.has(currentItem.itemId);
   const progressPct = groupItems.length > 0 ? Math.round(((itemIdx + 1) / groupItems.length) * 100) : 0;
 
@@ -246,7 +269,9 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <span>✍️ 核心微造句（6 组 × 10 句 · 已练 {totalDoneCount} / {pack.items.length} 句）</span>
+              <span>
+                ✍️ 核心微造句（6 组 × 10 句 · 已掌握 {totalMasteredCount} / 已尝试 {totalAttemptedCount} / 共 {pack.items.length} 句）
+              </span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               先根据中文意图独立写出英文句子，提交后纯本地核对核心骨架，并对比「日常自然版」与「正式书面版」。
@@ -269,7 +294,8 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
           {pack.groups.map((g) => {
             const isActive = g.groupId === activeGroup.groupId;
             const gItems = pack.items.filter((it) => it.groupId === g.groupId);
-            const gDone = gItems.filter((it) => completedItemIds.has(it.itemId)).length;
+            const gMastered = gItems.filter((it) => masteredItemIds.has(it.itemId)).length;
+            const gAttempted = gItems.filter((it) => attemptedItemIds.has(it.itemId)).length;
             return (
               <button
                 key={g.groupId}
@@ -286,8 +312,11 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                   <span className="font-extrabold truncate" title={g.title}>
                     {g.title}
                   </span>
-                  <span className="font-mono text-[11px] px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0">
-                    {gDone}/{gItems.length}
+                  <span
+                    title={`已掌握 ${gMastered} / 已尝试 ${gAttempted} / 共 ${gItems.length}`}
+                    className="font-mono text-[11px] px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0"
+                  >
+                    {gMastered}/{gItems.length}
                   </span>
                 </div>
                 <div className="text-[11px] text-slate-500 line-clamp-1" title={g.subtitle}>
@@ -315,15 +344,19 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                 {formatUnifiedTopicLabel(currentItem.topicTag)}
               </span>
               <span className="text-slate-500">{currentItem.scene}</span>
-              {completedItemIds.has(currentItem.itemId) && (
+              {masteredItemIds.has(currentItem.itemId) ? (
                 <span className="text-emerald-600 font-bold inline-flex items-center gap-0.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>已练过</span>
+                  <span>已掌握</span>
                 </span>
-              )}
+              ) : attemptedItemIds.has(currentItem.itemId) ? (
+                <span className="text-amber-600 dark:text-amber-400 font-bold inline-flex items-center gap-0.5">
+                  <span>已尝试（待巩固）</span>
+                </span>
+              ) : null}
             </div>
             <span className="text-[11px] text-slate-400 font-mono">
-              本组完成 {groupDoneCount} / {groupItems.length}
+              本组已掌握 {groupMasteredCount} · 已尝试 {groupAttemptedCount} / {groupItems.length}
             </span>
           </div>
           <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
@@ -554,7 +587,8 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
           <div className="flex flex-wrap gap-1">
             {groupItems.map((it, idx) => {
               const active = idx === itemIdx;
-              const done = completedItemIds.has(it.itemId);
+              const mastered = masteredItemIds.has(it.itemId);
+              const attempted = attemptedItemIds.has(it.itemId);
               return (
                 <button
                   key={it.itemId}
@@ -563,9 +597,11 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                   className={`w-7 h-7 rounded-lg font-mono font-bold text-[11px] transition ${
                     active
                       ? 'bg-blue-600 text-white'
-                      : done
+                      : mastered
                         ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        : attempted
+                          ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >
                   {idx + 1}

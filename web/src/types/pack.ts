@@ -240,6 +240,8 @@ export interface CardSnapshot {
   // V8 Multi-context "Word Passport" & optional self-authored sentence (reserved in V8.0, UX in V8.2)
   encounters?: FsrsCardEncounter[];
   mySentence?: string;
+  // V8.3 Micro Sentence Builder optional local skeleton patterns (non-blocking back-face hint)
+  requiredPatterns?: string[];
   // V8 Root / Rule consolidation fields (reused directly by ConceptCardReviewStage)
   atomId?: string;
   rootId?: string;
@@ -561,4 +563,5 @@ export interface UserProfileRecord {
   catProfile?: CatProfileV8;
   mutedPlanModules?: PlanConfigurableModuleId[];
   pinnedPlanModule?: PlanConfigurableModuleId;
+  pinnedAtDayKey?: string;
 }

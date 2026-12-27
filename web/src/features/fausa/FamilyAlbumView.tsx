@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Check, Headphones, RefreshCw, Search, Sparkles, X } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
+import { getStudyDayKey, markFlowStepDone } from '../../db/db';
 import { FamilyAlbumStage } from './FamilyAlbumStage';
 import {
   loadFausaManifest,
@@ -96,6 +97,9 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
     const next = writeFausaProgress({ completedActIds: nextIds });
     setProgress(next);
     if (manifest) onCompletedCountChange?.(nextIds.length, manifest.actCount);
+    if (!exists) {
+      void markFlowStepDone(`step_fausa_${getStudyDayKey()}`).catch(() => {});
+    }
     onNotify(exists ? '已取消本幕精听标记' : '已标记本幕完成精听！');
   };
 
