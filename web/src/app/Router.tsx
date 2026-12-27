@@ -40,7 +40,7 @@ export type AppRoute =
       deckMode?: 'review' | 'deck_list';
       cardType?: DeckCardTypeParam;
     }
-  | { top: 'settings'; tab: SettingsTabId }
+  | { top: 'settings'; tab: SettingsTabId; section?: string }
   | { top: 'clinic'; atomId: string; from?: PracticeOriginId }
   | {
       top: 'practice';
@@ -186,7 +186,8 @@ export function parseHashRoute(rawHash: string): AppRoute {
       segs[1] && VALID_SETTINGS_TABS.has(segs[1] as SettingsTabId)
         ? (segs[1] as SettingsTabId)
         : 'preferences';
-    return { top: 'settings', tab };
+    const section = params.get('section') || undefined;
+    return section ? { top: 'settings', tab, section } : { top: 'settings', tab };
   }
 
   if (head === 'clinic' && segs[1]) {

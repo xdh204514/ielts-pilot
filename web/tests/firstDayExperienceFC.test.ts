@@ -107,7 +107,11 @@ describe('V8 <= 8-Minute First-Day Experience, CAT Atom Exemptions, Suppression 
     expect(welcomeHtml).toContain('90 分钟');
     expect(welcomeHtml).toContain('暂不备考 / 纯英语模式');
     expect(welcomeHtml).toContain('跳过引导');
-    expect(welcomeHtml).not.toMatch(/FSRS|CEFR|arena|3★/i);
+    expect(welcomeHtml).toContain('FSRS 动态遗忘曲线：只复快忘的词');
+    expect(welcomeHtml).toContain('防透题主动回忆：真记住不假会');
+    expect(welcomeHtml).toContain('纯本地离线零付费：进度录音全归你');
+    expect(welcomeHtml).toContain('30 秒了解学习原理');
+    expect(welcomeHtml).not.toMatch(/CEFR|arena|3★/i);
 
     const completeHtml = renderToStaticMarkup(
       React.createElement(FirstDayExperience, {

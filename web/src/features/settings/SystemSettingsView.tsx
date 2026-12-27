@@ -1,8 +1,7 @@
 import React from 'react';
 import {
-  Compass,
   HardDriveDownload,
-  Info,
+  HelpCircle,
   Keyboard,
   KeyRound,
   Monitor,
@@ -15,18 +14,14 @@ import {
 import type { SettingsTabId } from '../../app/Router';
 import { db } from '../../db/db';
 import { THEME_OPTIONS, type ThemeMode } from '../../engine/theme';
-import {
-  APP_BUILD_TIME,
-  APP_GIT_HASH,
-  APP_VERSION_TAG,
-  checkAndTriggerAppUpdate,
-} from '../../engine/version';
 import type { UserProfileRecord } from '../../types/pack';
 import { AiKeyVaultPanel } from './AiKeyVaultPanel';
 import { DataBackupPanel } from './DataBackupPanel';
+import { SystemGuideAboutPanel } from './SystemGuideAboutPanel';
 
 interface SystemSettingsViewProps {
   tab: SettingsTabId;
+  section?: string;
   onSelectTab: (tab: SettingsTabId) => void;
   profile?: UserProfileRecord;
   themeMode: ThemeMode;
@@ -48,11 +43,12 @@ const SETTINGS_TABS: Array<{
   { id: 'preferences', Icon: SlidersHorizontal, label: '训练偏好' },
   { id: 'backup', Icon: HardDriveDownload, label: '数据备份与迁移' },
   { id: 'ai_keys', Icon: KeyRound, label: 'AI 模型密钥' },
-  { id: 'about', Icon: Info, label: '关于与版本' },
+  { id: 'about', Icon: HelpCircle, label: '使用指南与关于' },
 ];
 
 export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
   tab,
+  section,
   onSelectTab,
   profile,
   themeMode,
@@ -342,71 +338,8 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
       {/* 3. AI MODEL KEYS */}
       {tab === 'ai_keys' && <AiKeyVaultPanel onNotify={onNotify} />}
 
-      {/* 4. ABOUT & OPEN LICENSES */}
-      {tab === 'about' && (
-        <div className="max-w-3xl xl:max-w-4xl p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 text-sm leading-relaxed shadow-2xs">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="text-base sm:text-lg font-extrabold inline-flex items-center gap-2">
-              <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-              <span>IELTS Pilot {APP_VERSION_TAG}</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono font-bold">
-                #{APP_GIT_HASH} · {APP_BUILD_TIME}
-              </span>
-              <button
-                type="button"
-                onClick={() => void checkAndTriggerAppUpdate(onNotify)}
-                className="px-2.5 py-0.5 rounded-full bg-blue-600/12 hover:bg-blue-600/20 text-blue-600 dark:text-blue-400 text-xs font-bold transition"
-              >
-                检查新版本
-              </button>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
-                纯本地离线优先 PWA
-              </span>
-            </div>
-          </div>
-          <p className="text-slate-600 dark:text-slate-300">
-            零付费服务器依赖、零商业教材侵权照搬的离线英语基础与雅思练习工具（记忆排期基于开源 FSRS 算法）。全部学习进度、记忆参数与录音均存储于用户本地浏览器 IndexedDB（IeltsPilotDB_V8）。
-          </p>
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs sm:text-sm">
-            <div className="font-bold">开源与内容许可声明</div>
-            <ul className="list-disc pl-5 space-y-1.5 text-slate-600 dark:text-slate-300">
-              <li>
-                <strong>应用源代码（Code）：</strong> 采用 <code>MIT License</code> 开源发布。
-              </li>
-              <li>
-                <strong>自研课程内容与词库（Content）：</strong> 由开源词表与原创自编练习材料融合构建，采用{' '}
-                <code>CC BY-SA 4.0</code> 许可发布（详见仓库 <code>LICENSE-CONTENT</code>）。所有自编文本与中文释义均在数据层标注 <code>self_generated</code>，不声称为官方真题。
-              </li>
-              <li>
-                <strong>语音合成与课外拓展说明：</strong> 课内预生成听力由 <code>Kokoro-82M</code>（Apache-2.0）离线合成；「课外拓展」中的外部情景视听资料与用户书签独立于仓库内置开源语料，仅供个人非商业学习参考。
-              </li>
-            </ul>
-          </div>
-
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
-            <div className="font-bold text-slate-800 dark:text-slate-100">开源数据与组件鸣谢（Attribution）</div>
-            <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
-              <li>
-                <strong>NGSL 1.01 &amp; NAWL 1.0</strong> — Browne, C., Culligan, B., &amp; Phillips, J. (<code>CC BY-SA 4.0</code>)
-              </li>
-              <li>
-                <strong>CEFR-J Vocabulary Profile 1.5</strong> (TUFS) &amp; <strong>Octanove C1/C2 1.0</strong> (<code>CC BY-SA 4.0</code>)
-              </li>
-              <li>
-                <strong>ipa-dict (en_UK)</strong> (<code>MIT</code>) &amp; <strong>CMU Pronouncing Dictionary</strong> (<code>BSD-2-Clause</code>) &amp; <strong>ECDICT</strong> (<code>MIT</code>，仅词性/变体元数据)
-              </li>
-              <li>
-                <strong>Tatoeba</strong> (<code>CC BY 2.0 FR</code>) · <strong>VOA Learning English</strong> (<code>Public Domain</code>) · <strong>Simple English Wikipedia</strong> (<code>CC BY-SA 4.0</code>)
-              </li>
-              <li>
-                <strong>Kokoro-82M</strong> &amp; <strong>Automattic Harper</strong> (<code>Apache-2.0</code>) · <strong>React / ts-fsrs / Zod / Tailwind CSS</strong> (<code>MIT</code>) · <strong>Dexie.js</strong> (<code>Apache-2.0</code>)
-              </li>
-            </ul>
-          </div>
-        </div>
-      )}
+      {/* 4. GUIDE, FSRS & OPEN LICENSES */}
+      {tab === 'about' && <SystemGuideAboutPanel section={section} onNotify={onNotify} />}
     </div>
   );
 };

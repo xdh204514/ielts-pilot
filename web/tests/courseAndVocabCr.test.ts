@@ -74,6 +74,20 @@ describe('V8 Fixed 4+1 Routes, Unified Vocab Deck Reservoir & Naming Hygiene', (
       top: 'settings',
       tab: 'backup',
     });
+    expect(parseHashRoute('#/settings/about')).toEqual({
+      top: 'settings',
+      tab: 'about',
+    });
+    expect(parseHashRoute('#/settings/about?section=fsrs')).toEqual({
+      top: 'settings',
+      tab: 'about',
+      section: 'fsrs',
+    });
+    expect(parseHashRoute('#/settings/unknown?section=fsrs')).toEqual({
+      top: 'settings',
+      tab: 'preferences',
+      section: 'fsrs',
+    });
     expect(parseHashRoute(buildClinicHash('atom:clinic:spell_double_consonant', 'foundation'))).toEqual({
       top: 'clinic',
       atomId: 'atom:clinic:spell_double_consonant',

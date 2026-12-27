@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Check, ChevronDown, ChevronUp, PenLine, Volume2 } from 'lucide-react';
+import { navigateHash } from '../app/Router';
 import { AntiCheatKeyboard } from '../components/AntiCheatKeyboard';
 import { LocalGrammarHintsPanel } from '../components/LocalGrammarHintsPanel';
 import {
@@ -1270,6 +1271,16 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                         </button>
                       );
                     })}
+                  </div>
+                  <div className="flex justify-center pt-0.5">
+                    <button
+                      type="button"
+                      data-fsrs-curve-link="true"
+                      onClick={() => navigateHash('#/settings/about?section=fsrs')}
+                      className="text-[11px] text-slate-400 hover:text-blue-600 dark:text-slate-500 dark:hover:text-blue-400 transition"
+                    >
+                      这些复习间隔是怎么算出来的？查看 FSRS 遗忘曲线原理 →
+                    </button>
                   </div>
                 </div>
               )}

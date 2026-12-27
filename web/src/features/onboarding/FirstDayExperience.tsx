@@ -1,5 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, Check, Clock, Compass, Sparkles, Volume2 } from 'lucide-react';
+import {
+  BookOpen,
+  Calendar,
+  Check,
+  Clock,
+  Compass,
+  ListChecks,
+  Sparkles,
+  Target,
+  User,
+  Volume2,
+  X,
+} from 'lucide-react';
 import {
   addOrGetFsrsCard,
   applyCatExemptionsToAtoms,
@@ -19,6 +31,7 @@ import { buildDailyReminderIcs, shareOrDownloadIcs } from '../../engine/icsRemin
 import { playKeyClick, playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
 import type { ReadingVocabItem, UserProfileRecord } from '../../types/pack';
 import type { CatProfileV8, DailyMinutesV8, TargetLevelV8, V8Manifest } from '../../types/v8';
+import { FsrsCurveSvg } from '../settings/SystemGuideAboutPanel';
 import { FirstDayPlacementCard } from './FirstDayPlacementCard';
 
 interface FirstDayExperienceProps {
@@ -50,6 +63,16 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
   const [dailyMinutes, setDailyMinutes] = useState<DailyMinutesV8>(profile.dailyMinutes || 30);
   const [examDate, setExamDate] = useState(profile.examDate || '');
   const [reminderTime, setReminderTime] = useState(profile.reminderTime || '20:00');
+  const [showGuideModal, setShowGuideModal] = useState(false);
+
+  useEffect(() => {
+    if (!showGuideModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowGuideModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showGuideModal]);
 
   // Step 3 mini-screener state (10 NGSL A2 words)
   const [sampleWords, setSampleWords] = useState<ReadingVocabItem[]>([]);
@@ -238,14 +261,30 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
         {/* Step 1: 30s Single Target Selector */}
         {stage === 'welcome' && (
           <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs animate-fade-up">
-            <div className="space-y-1.5">
-              <span className="px-3 py-1 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-bold">
+            <div className="space-y-2.5">
+              <span className="inline-block px-3 py-1 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-bold">
                 第 1 步 · 30 秒目标设定
               </span>
               <h1 className="text-xl sm:text-2xl font-extrabold">选择你当前最贴合的学习档位</h1>
-              <p className="text-xs sm:text-sm text-slate-500">
-                全站离线运行、零付费服务器依赖；只需选 1 次，随时可在系统设置微调。
-              </p>
+              <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] sm:text-xs">
+                <span className="px-2.5 py-1 rounded-full bg-blue-600/8 dark:bg-blue-500/15 text-blue-800 dark:text-blue-200 font-semibold border border-blue-500/20">
+                  FSRS 动态遗忘曲线：只复快忘的词
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-violet-500/8 dark:bg-violet-500/15 text-violet-800 dark:text-violet-200 font-semibold border border-violet-500/20">
+                  防透题主动回忆：真记住不假会
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-emerald-500/8 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-semibold border border-emerald-500/20">
+                  纯本地离线零付费：进度录音全归你
+                </span>
+                <button
+                  type="button"
+                  data-onboarding-guide-trigger="true"
+                  onClick={() => setShowGuideModal(true)}
+                  className="px-2 py-1 text-blue-600 dark:text-blue-400 hover:underline font-bold transition"
+                >
+                  30 秒了解学习原理 →
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
@@ -455,6 +494,125 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
           </div>
         )}
       </div>
+
+      {/* In-Place 30-Second Learning Principle Preview Modal (never breaks onboarding flow) */}
+      {showGuideModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="30 秒了解学习原理"
+          data-onboarding-guide-modal="true"
+          onClick={() => setShowGuideModal(false)}
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-4 flex items-center justify-center"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5 shadow-2xl animate-fade-up"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-0.5">
+                <div className="text-xs font-bold text-blue-600 dark:text-blue-400">
+                  IELTS Pilot 学习原理速览
+                </div>
+                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                  四大模块闭环 + 内置 FSRS 遗忘曲线
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowGuideModal(false)}
+                aria-label="关闭学习原理弹窗"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              {(
+                [
+                  {
+                    Icon: ListChecks,
+                    name: '今天',
+                    desc: '按目标与可用时长生成每日整块排课，不做碎片打卡。',
+                    cls: 'bg-blue-600/10 text-blue-700 dark:text-blue-300',
+                  },
+                  {
+                    Icon: BookOpen,
+                    name: '英语基础',
+                    desc: '高频词快筛 + 发音/拼写/句法诊所补洞 + 真实语境输入。',
+                    cls: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
+                  },
+                  {
+                    Icon: Target,
+                    name: '雅思实战',
+                    desc: '4 维定级摸底 + 听说读写四科限时定向提分。',
+                    cls: 'bg-violet-500/12 text-violet-700 dark:text-violet-300',
+                  },
+                  {
+                    Icon: User,
+                    name: '我的档案',
+                    desc: 'FSRS 复习本、高频错题本、英语时光机与月度复盘。',
+                    cls: 'bg-amber-500/12 text-amber-800 dark:text-amber-300',
+                  },
+                ] as const
+              ).map((item) => {
+                const Icon = item.Icon;
+                return (
+                  <div
+                    key={item.name}
+                    className="p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 flex items-start gap-2.5"
+                  >
+                    <span
+                      className={`w-7 h-7 rounded-lg inline-flex items-center justify-center shrink-0 ${item.cls}`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                    </span>
+                    <div className="space-y-0.5">
+                      <div className="font-extrabold text-slate-900 dark:text-white">{item.name}</div>
+                      <div className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {item.desc}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="space-y-2">
+              <FsrsCurveSvg compact />
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                系统为每张词卡独立追踪难度与稳定度，只在记忆快跌破 90% 临界线时才推给你复习；每次成功回忆后，间隔自动按 <strong>1天 → 4天 → 12天 → 30天</strong> 稳步拉长。
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                <strong className="text-slate-900 dark:text-white block mb-0.5">防透题主动回忆</strong>
+                释义、词根与拼写提示默认隐藏，先回忆再核对，真记住不假会。
+              </div>
+              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                <strong className="text-slate-900 dark:text-white block mb-0.5">整块跨天轮换</strong>
+                每次专注 ≥15 分钟，30 分钟档跨天整块轮换，防止无效打卡。
+              </div>
+              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                <strong className="text-slate-900 dark:text-white block mb-0.5">纯本地离线零付费</strong>
+                进度与录音 100% 存在本机，随时可导出备份，无订阅无广告。
+              </div>
+            </div>
+
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => setShowGuideModal(false)}
+                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold transition"
+              >
+                我知道了，继续设定 →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

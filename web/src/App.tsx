@@ -5,6 +5,7 @@ import {
   BookOpen,
   Compass,
   Flame,
+  HelpCircle,
   ListChecks,
   Settings,
   Target,
@@ -581,13 +582,27 @@ export const App: React.FC = () => {
             <Flame className="w-3.5 h-3.5" />
             <span>{liveStreakDays}d</span>
           </span>
+          <Tooltip content="使用指南与遗忘曲线原理" side="bottom">
+            <button
+              type="button"
+              onClick={() => navigateHash('#/settings/about')}
+              aria-label="使用指南与原理"
+              className={`relative p-2 rounded-xl transition ${
+                route.top === 'settings' && route.tab === 'about'
+                  ? 'bg-blue-600/10 text-blue-600 dark:text-blue-400'
+                  : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              <HelpCircle className="w-4 h-4" />
+            </button>
+          </Tooltip>
           <button
             type="button"
             onClick={() => navigateHash('#/settings/preferences')}
             aria-label="系统设置"
             className={`relative p-2 rounded-xl transition ${
-              activeTopTab === 'settings'
-                ? 'bg-blue-600/10 text-blue-600'
+              route.top === 'settings' && route.tab !== 'about'
+                ? 'bg-blue-600/10 text-blue-600 dark:text-blue-400'
                 : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
@@ -685,6 +700,7 @@ export const App: React.FC = () => {
             {route.top === 'settings' && (
               <SystemSettingsView
                 tab={route.tab}
+                section={route.section}
                 onSelectTab={(t: SettingsTabId) => navigateHash(`#/settings/${t}`)}
                 profile={profile}
                 themeMode={themeMode}
