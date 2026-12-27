@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowRight,
@@ -9,6 +9,9 @@ import {
   Compass,
   EyeOff,
   ListChecks,
+  Pause,
+  Play,
+  RotateCcw,
   ShieldCheck,
   Sparkles,
   Target,
@@ -28,51 +31,525 @@ export interface FsrsCurveSvgProps {
   compact?: boolean;
 }
 
-const RECALL_NODES = [
-  { x: 122, y: 46, label: '1天' },
-  { x: 226, y: 46, label: '4天' },
-  { x: 384, y: 46, label: '12天' },
-  { x: 592, y: 45, label: '30天' },
-] as const;
+type WordDifficultyMode = 'easy' | 'normal' | 'hard';
+type CompareBaselineMode = 'fixed' | 'frequent' | 'none';
+
+interface DecaySegment {
+  startDay: number;
+  endDay: number;
+  stability: number;
+}
+
+interface CurveScheduleSpec {
+  reviewDays: readonly number[];
+  segments: readonly DecaySegment[];
+}
+
+const MAX_DAY = 30;
+const PLOT_LEFT = 74;
+const PLOT_RIGHT = 602;
+const PLOT_WIDTH = PLOT_RIGHT - PLOT_LEFT; // 528px -> 17.6px per day
+const PLOT_TOP = 24;
+const PLOT_Y_90 = 64; // Dedicated 40px upper zone so 90%–100% recall sawtooth reads cleanly
+const PLOT_Y_70 = 112;
+const PLOT_BOTTOM = 194;
+
+const WORD_DIFFICULTY_OPTIONS: ReadonlyArray<{
+  id: WordDifficultyMode;
+  label: string;
+  shortHint: string;
+}> = [
+  { id: 'easy', label: '秒答熟词', shortHint: '记忆衰减慢' },
+  { id: 'normal', label: '普通新词', shortHint: '标准遗忘速率' },
+  { id: 'hard', label: '总忘难词', shortHint: '极易遗忘' },
+];
+
+const COMPARE_BASELINE_OPTIONS: ReadonlyArray<{
+  id: CompareBaselineMode;
+  label: string;
+  trackLabel: string;
+  legendLabel: string;
+}> = [
+  {
+    id: 'fixed',
+    label: '固定表 (1/2/4/7/15天)',
+    trackLabel: '固定表',
+    legendLabel: '传统固定表（一刀切 6 次）',
+  },
+  {
+    id: 'frequent',
+    label: '高频死刷 (隔天刷)',
+    trackLabel: '高频死刷',
+    legendLabel: '高频盲刷（隔天过一遍，15 次）',
+  },
+  {
+    id: 'none',
+    label: '只背不复习',
+    trackLabel: '不复习',
+    legendLabel: '只背不复习（0 次）',
+  },
+];
+
+// Real FSRS power-law forgetting curve: R(dt, S) = 100 / (1 + dt / (9 * S)).
+// When dt === S, R equals exactly 90.0%.
+const FSRS_SCHEDULES: Record<WordDifficultyMode, CurveScheduleSpec> = {
+  easy: {
+    reviewDays: [4, 23],
+    segments: [
+      { startDay: 0, endDay: 4, stability: 4 },
+      { startDay: 4, endDay: 23, stability: 19 },
+      { startDay: 23, endDay: 30, stability: 45 },
+    ],
+  },
+  normal: {
+    reviewDays: [1, 4, 12, 30],
+    segments: [
+      { startDay: 0, endDay: 1, stability: 1 },
+      { startDay: 1, endDay: 4, stability: 3 },
+      { startDay: 4, endDay: 12, stability: 8 },
+      { startDay: 12, endDay: 30, stability: 18 },
+    ],
+  },
+  hard: {
+    reviewDays: [1, 3, 6, 11, 19, 30],
+    segments: [
+      { startDay: 0, endDay: 1, stability: 1 },
+      { startDay: 1, endDay: 3, stability: 2 },
+      { startDay: 3, endDay: 6, stability: 3 },
+      { startDay: 6, endDay: 11, stability: 5 },
+      { startDay: 11, endDay: 19, stability: 8 },
+      { startDay: 19, endDay: 30, stability: 11 },
+    ],
+  },
+};
+
+const FIXED_DAYS = [1, 2, 4, 7, 15, 30] as const;
+const FREQUENT_DAYS = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30] as const;
+
+function buildSegmentsFromDays(
+  reviewDays: readonly number[],
+  stabilities: readonly number[]
+): DecaySegment[] {
+  const segs: DecaySegment[] = [];
+  let prev = 0;
+  for (let i = 0; i < reviewDays.length; i++) {
+    const end = reviewDays[i];
+    segs.push({
+      startDay: prev,
+      endDay: end,
+      stability: stabilities[Math.min(i, stabilities.length - 1)],
+    });
+    prev = end;
+  }
+  if (prev < MAX_DAY) {
+    segs.push({
+      startDay: prev,
+      endDay: MAX_DAY,
+      stability: stabilities[stabilities.length - 1],
+    });
+  }
+  return segs;
+}
+
+const BASELINE_SCHEDULES: Record<CompareBaselineMode, Record<WordDifficultyMode, CurveScheduleSpec>> = {
+  fixed: {
+    easy: {
+      reviewDays: FIXED_DAYS,
+      segments: buildSegmentsFromDays(FIXED_DAYS, [4, 8, 14, 24, 36, 50]),
+    },
+    normal: {
+      reviewDays: FIXED_DAYS,
+      segments: buildSegmentsFromDays(FIXED_DAYS, [1, 2, 3.5, 6, 11, 18]),
+    },
+    hard: {
+      reviewDays: FIXED_DAYS,
+      segments: buildSegmentsFromDays(FIXED_DAYS, [0.55, 0.8, 1.1, 1.45, 1.8, 2.3]),
+    },
+  },
+  frequent: {
+    easy: {
+      reviewDays: FREQUENT_DAYS,
+      segments: buildSegmentsFromDays(FREQUENT_DAYS, [4, 7, 11, 16, 22, 28, 34, 40, 46, 52, 58, 64, 70, 76, 82]),
+    },
+    normal: {
+      reviewDays: FREQUENT_DAYS,
+      segments: buildSegmentsFromDays(FREQUENT_DAYS, [1.2, 2.2, 3.6, 5.2, 7.2, 9.5, 12, 15, 18, 21, 24, 28, 32, 36, 40]),
+    },
+    hard: {
+      reviewDays: FREQUENT_DAYS,
+      segments: buildSegmentsFromDays(FREQUENT_DAYS, [0.7, 1.1, 1.6, 2.2, 2.9, 3.8, 4.8, 6.0, 7.2, 8.6, 10, 11.5, 13, 15, 17]),
+    },
+  },
+  none: {
+    easy: {
+      reviewDays: [],
+      segments: [{ startDay: 0, endDay: MAX_DAY, stability: 4 }],
+    },
+    normal: {
+      reviewDays: [],
+      segments: [{ startDay: 0, endDay: MAX_DAY, stability: 1 }],
+    },
+    hard: {
+      reviewDays: [],
+      segments: [{ startDay: 0, endDay: MAX_DAY, stability: 0.45 }],
+    },
+  },
+};
+
+function dayToX(day: number): number {
+  const clamped = Math.max(0, Math.min(MAX_DAY, day));
+  return PLOT_LEFT + (clamped / MAX_DAY) * PLOT_WIDTH;
+}
+
+function retentionToY(rPct: number): number {
+  const r = Math.max(0, Math.min(100, rPct));
+  if (r >= 90) {
+    return PLOT_TOP + ((100 - r) / 10) * (PLOT_Y_90 - PLOT_TOP);
+  }
+  if (r >= 70) {
+    return PLOT_Y_90 + ((90 - r) / 20) * (PLOT_Y_70 - PLOT_Y_90);
+  }
+  return PLOT_Y_70 + ((70 - r) / 70) * (PLOT_BOTTOM - PLOT_Y_70);
+}
+
+export function evaluateScheduleAtDay(schedule: CurveScheduleSpec, day: number): number {
+  const clamped = Math.max(0, Math.min(MAX_DAY, day));
+  for (const seg of schedule.segments) {
+    if (clamped >= seg.startDay && clamped <= seg.endDay) {
+      const dt = clamped - seg.startDay;
+      return 100 / (1 + dt / (9 * seg.stability));
+    }
+  }
+  const last = schedule.segments[schedule.segments.length - 1];
+  const dt = Math.max(0, clamped - last.startDay);
+  return 100 / (1 + dt / (9 * last.stability));
+}
+
+function buildSchedulePath(schedule: CurveScheduleSpec, upToDay: number, closedArea = false): string {
+  const limit = Math.max(0, Math.min(MAX_DAY, upToDay));
+  if (limit <= 0.001) return '';
+  const parts: string[] = [];
+  let lastX = PLOT_LEFT;
+
+  for (let i = 0; i < schedule.segments.length; i++) {
+    const seg = schedule.segments[i];
+    if (seg.startDay >= limit) break;
+    const segEnd = Math.min(seg.endDay, limit);
+    const steps = Math.max(4, Math.ceil((segEnd - seg.startDay) * 4));
+    for (let s = 0; s <= steps; s++) {
+      const t = seg.startDay + ((segEnd - seg.startDay) * s) / steps;
+      const dt = t - seg.startDay;
+      const r = 100 / (1 + dt / (9 * seg.stability));
+      const x = dayToX(t);
+      const y = retentionToY(r);
+      if (i === 0 && s === 0) {
+        parts.push(`M ${x.toFixed(1)} ${y.toFixed(1)}`);
+      } else if (s === 0 && !closedArea) {
+        parts.push(`M ${x.toFixed(1)} ${y.toFixed(1)}`);
+      } else {
+        parts.push(`L ${x.toFixed(1)} ${y.toFixed(1)}`);
+      }
+      lastX = x;
+    }
+  }
+
+  if (closedArea && parts.length > 0) {
+    parts.push(`L ${lastX.toFixed(1)} ${PLOT_BOTTOM}`);
+    parts.push(`L ${PLOT_LEFT} ${PLOT_BOTTOM} Z`);
+  }
+  return parts.join(' ');
+}
+
+function computeMinRetention(schedule: CurveScheduleSpec): number {
+  let minR = 100;
+  for (const seg of schedule.segments) {
+    const dt = seg.endDay - seg.startDay;
+    const endR = 100 / (1 + dt / (9 * seg.stability));
+    if (endR < minR) minR = endR;
+  }
+  return Math.round(minR);
+}
+
+function buildTakeawayText(
+  wordMode: WordDifficultyMode,
+  compareMode: CompareBaselineMode,
+  fsrsTotal: number,
+  baseTotal: number,
+  baseMinR: number
+): { badge: string; summary: string; tone: 'emerald' | 'blue' | 'amber' } {
+  if (compareMode === 'none') {
+    return {
+      badge: `防止跌至 ${baseMinR}%`,
+      summary: `只背不复习 30 天后记忆跌至 ${baseMinR}% 几乎白背；FSRS 仅需 ${fsrsTotal} 次精准拉回，全程稳在 90%↑。`,
+      tone: 'emerald',
+    };
+  }
+  if (compareMode === 'frequent') {
+    const savedPct = Math.round(((baseTotal - fsrsTotal) / baseTotal) * 100);
+    return {
+      badge: `省下 ${savedPct}% 无效重复`,
+      summary: `隔天硬刷 30 天要刷 ${baseTotal} 次；FSRS 只在快忘时拉 ${fsrsTotal} 次，省下 ${savedPct}% 时间去学新词。`,
+      tone: 'emerald',
+    };
+  }
+  // compareMode === 'fixed'
+  if (wordMode === 'easy') {
+    const savedPct = Math.round(((baseTotal - fsrsTotal) / baseTotal) * 100);
+    return {
+      badge: `熟词少打扰 ${savedPct}%`,
+      summary: `固定表不管熟不熟都硬刷 ${baseTotal} 次（每次保持率都在 96%↑）；FSRS 识别为熟词仅复 ${fsrsTotal} 次。`,
+      tone: 'emerald',
+    };
+  }
+  if (wordMode === 'hard') {
+    return {
+      badge: `避免难词跌破 ${baseMinR}% 忘光`,
+      summary: `固定表在 15→30 天空档让难词跌至 ${baseMinR}% 相当于从零重背；FSRS 自动加密拦截（${fsrsTotal} 次）稳守 90%↑。`,
+      tone: 'amber',
+    };
+  }
+  const savedPct = Math.round(((baseTotal - fsrsTotal) / baseTotal) * 100);
+  return {
+    badge: `省时 ${savedPct}% 且更稳`,
+    summary: `传统固定表机械刷 ${baseTotal} 次（前密后松）；FSRS 精准卡准 90% 拐点仅复 ${fsrsTotal} 次，越往后越省心。`,
+    tone: 'blue',
+  };
+}
 
 /**
- * Pure inline responsive SVG comparing "No Review" decay vs FSRS adaptive recall intervals.
- * Zero charting library dependencies; supports both light and dark themes via Tailwind classes.
+ * Interactive, animated 30-day FSRS vs Baseline forgetting-curve simulator.
+ * Pure inline SVG + React RAF playback (zero charting libraries; light/dark theme native).
  */
 export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) => {
   const gradId = useId().replace(/:/g, '');
+  const [wordMode, setWordMode] = useState<WordDifficultyMode>('normal');
+  const [compareMode, setCompareMode] = useState<CompareBaselineMode>('fixed');
+
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const [currentDay, setCurrentDay] = useState<number>(() => (prefersReducedMotion ? MAX_DAY : 0));
+  const [isPlaying, setIsPlaying] = useState<boolean>(() => !prefersReducedMotion);
+  const currentDayRef = useRef<number>(currentDay);
+  currentDayRef.current = currentDay;
+
+  const fsrsSchedule = FSRS_SCHEDULES[wordMode];
+  const baselineSchedule = BASELINE_SCHEDULES[compareMode][wordMode];
+  const compareMeta =
+    COMPARE_BASELINE_OPTIONS.find((o) => o.id === compareMode) || COMPARE_BASELINE_OPTIONS[0];
+
+  // Smooth 4.6-second animated sweep from Day 0 -> Day 30
+  useEffect(() => {
+    if (!isPlaying) return;
+    let rafId = 0;
+    let lastTs = performance.now();
+    const daysPerSec = MAX_DAY / 4.6;
+
+    const tick = (now: number) => {
+      const dtSec = Math.min(0.1, (now - lastTs) / 1000);
+      lastTs = now;
+      const next = currentDayRef.current + dtSec * daysPerSec;
+      if (next >= MAX_DAY) {
+        currentDayRef.current = MAX_DAY;
+        setCurrentDay(MAX_DAY);
+        setIsPlaying(false);
+        return;
+      }
+      currentDayRef.current = next;
+      setCurrentDay(next);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isPlaying]);
+
+  const handleRestartAnimation = () => {
+    if (prefersReducedMotion) {
+      currentDayRef.current = MAX_DAY;
+      setCurrentDay(MAX_DAY);
+      setIsPlaying(false);
+      return;
+    }
+    currentDayRef.current = 0;
+    setCurrentDay(0);
+    setIsPlaying(true);
+  };
+
+  const handleSelectWordMode = (next: WordDifficultyMode) => {
+    setWordMode(next);
+    if (!prefersReducedMotion) {
+      currentDayRef.current = 0;
+      setCurrentDay(0);
+      setIsPlaying(true);
+    } else {
+      currentDayRef.current = MAX_DAY;
+      setCurrentDay(MAX_DAY);
+    }
+  };
+
+  const handleSelectCompareMode = (next: CompareBaselineMode) => {
+    setCompareMode(next);
+    if (!prefersReducedMotion) {
+      currentDayRef.current = 0;
+      setCurrentDay(0);
+      setIsPlaying(true);
+    } else {
+      currentDayRef.current = MAX_DAY;
+      setCurrentDay(MAX_DAY);
+    }
+  };
+
+  const fullFsrsPath = useMemo(() => buildSchedulePath(fsrsSchedule, MAX_DAY), [fsrsSchedule]);
+  const fullBasePath = useMemo(
+    () => buildSchedulePath(baselineSchedule, MAX_DAY),
+    [baselineSchedule]
+  );
+
+  const activeFsrsPath = useMemo(
+    () => buildSchedulePath(fsrsSchedule, currentDay),
+    [fsrsSchedule, currentDay]
+  );
+  const activeFsrsArea = useMemo(
+    () => buildSchedulePath(fsrsSchedule, currentDay, true),
+    [fsrsSchedule, currentDay]
+  );
+  const activeBasePath = useMemo(
+    () => buildSchedulePath(baselineSchedule, currentDay),
+    [baselineSchedule, currentDay]
+  );
+
+  const fsrsRNow = Math.round(evaluateScheduleAtDay(fsrsSchedule, currentDay));
+  const baseRNow = Math.round(evaluateScheduleAtDay(baselineSchedule, currentDay));
+  const fsrsDoneCount = fsrsSchedule.reviewDays.filter((d) => currentDay >= d - 0.05).length;
+  const baseDoneCount = baselineSchedule.reviewDays.filter((d) => currentDay >= d - 0.05).length;
+
+  const baseMinR = useMemo(() => computeMinRetention(baselineSchedule), [baselineSchedule]);
+  const takeaway = useMemo(
+    () =>
+      buildTakeawayText(
+        wordMode,
+        compareMode,
+        fsrsSchedule.reviewDays.length,
+        baselineSchedule.reviewDays.length,
+        baseMinR
+      ),
+    [wordMode, compareMode, fsrsSchedule.reviewDays.length, baselineSchedule.reviewDays.length, baseMinR]
+  );
+
+  const cursorX = dayToX(currentDay);
+  const fsrsTipY = retentionToY(fsrsRNow);
+  const baseTipY = retentionToY(baseRNow);
+  const displayDay = Math.min(MAX_DAY, Math.round(currentDay));
+
+  const baselineStrokeCls =
+    compareMode === 'none'
+      ? 'stroke-slate-400 dark:stroke-slate-500'
+      : 'stroke-rose-500/85 dark:stroke-rose-400/85';
+  const baselineDotFillCls =
+    compareMode === 'none'
+      ? 'fill-slate-400 dark:fill-slate-500'
+      : 'fill-rose-500 dark:fill-rose-400';
 
   return (
     <div
       data-fsrs-curve-svg="true"
-      className={`rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/80 ${
-        compact ? 'p-3 space-y-2' : 'p-4 sm:p-5 space-y-3'
+      className={`rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-950/85 ${
+        compact ? 'p-3 space-y-2.5' : 'p-4 sm:p-5 space-y-3.5'
       }`}
     >
+      {/* Row 1: Interactive Scenario Controls (Word Difficulty × Comparison Method) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="font-bold text-slate-500 dark:text-slate-400 mr-0.5">词卡情景：</span>
+          <div className="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-900 p-0.5 gap-0.5">
+            {WORD_DIFFICULTY_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => handleSelectWordMode(opt.id)}
+                className={`px-2.5 py-1 rounded-lg font-bold transition ${
+                  wordMode === opt.id
+                    ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="font-bold text-slate-500 dark:text-slate-400 mr-0.5">对比方式：</span>
+          <div className="inline-flex flex-wrap rounded-xl bg-slate-200/70 dark:bg-slate-900 p-0.5 gap-0.5">
+            {COMPARE_BASELINE_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => handleSelectCompareMode(opt.id)}
+                className={`px-2.5 py-1 rounded-lg font-bold transition ${
+                  compareMode === opt.id
+                    ? 'bg-white dark:bg-slate-800 text-rose-600 dark:text-rose-400 shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Row 2: Crisp Legend + Live Takeaway Badge */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5 font-bold text-blue-700 dark:text-blue-300">
             <span className="w-4 h-0.5 rounded-full bg-gradient-to-r from-blue-600 to-emerald-500 inline-block" />
-            <span>FSRS 动态召回曲线</span>
+            <span>本系统 FSRS（{fsrsSchedule.reviewDays.length} 次）</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 font-medium text-slate-500 dark:text-slate-400">
-            <span className="w-4 border-t-2 border-dashed border-slate-400 dark:border-slate-500 inline-block" />
-            <span>不复习 / 死背</span>
+          <span
+            className={`inline-flex items-center gap-1.5 font-semibold ${
+              compareMode === 'none'
+                ? 'text-slate-500 dark:text-slate-400'
+                : 'text-rose-600 dark:text-rose-400'
+            }`}
+          >
+            <span
+              className={`w-4 border-t-2 border-dashed inline-block ${
+                compareMode === 'none'
+                  ? 'border-slate-400 dark:border-slate-500'
+                  : 'border-rose-500 dark:border-rose-400'
+              }`}
+            />
+            <span>{compareMeta.legendLabel}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 font-medium text-amber-700 dark:text-amber-300">
             <span className="w-4 border-t border-dashed border-amber-500 inline-block" />
-            <span>90% 遗忘临界线</span>
+            <span>90% 触发线</span>
           </span>
         </div>
-        <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-[10px] sm:text-[11px] font-bold">
-          间隔示例：1天 → 4天 → 12天 → 30天
+
+        <span
+          className={`px-2.5 py-0.5 rounded-full font-bold text-[11px] ${
+            takeaway.tone === 'amber'
+              ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+              : takeaway.tone === 'blue'
+                ? 'bg-blue-600/12 text-blue-700 dark:text-blue-300'
+                : 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+          }`}
+        >
+          {takeaway.badge}
         </span>
       </div>
 
+      {/* Main Linear 0->30 Day SVG Chart + Aligned 30-Day Workload Comparison Tracks */}
       <svg
-        viewBox="0 0 640 264"
+        viewBox="0 0 680 306"
         role="img"
-        aria-label="FSRS 动态遗忘曲线对比示意图：展示不复习时记忆迅速衰减，以及 FSRS 在接近 90% 遗忘临界线时自动安排复习、按 1天、4天、12天、30天逐步拉长间隔的原理"
+        aria-label={`FSRS 动态遗忘曲线与${compareMeta.label}30天动态对比图：同一真实时间轴展示记忆保持率演变与复习次数差异`}
         className="w-full h-auto block select-none"
       >
         <defs>
@@ -81,245 +558,458 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
             <stop offset="100%" stopColor="#10b981" />
           </linearGradient>
           <linearGradient id={`${gradId}-fill`} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.16" />
+            <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.14" />
             <stop offset="100%" stopColor="#10b981" stopOpacity="0.01" />
           </linearGradient>
         </defs>
 
-        {/* Horizontal grid lines */}
+        {/* Danger Zone Shading (<70% retention = high risk of total forgetting) */}
+        <rect
+          x={PLOT_LEFT}
+          y={PLOT_Y_70}
+          width={PLOT_WIDTH}
+          height={PLOT_BOTTOM - PLOT_Y_70}
+          className="fill-rose-500/[0.035] dark:fill-rose-500/[0.06]"
+        />
+
+        {/* Horizontal Reference Grid Lines */}
         <line
-          x1="52"
-          y1="26"
-          x2="612"
-          y2="26"
+          x1={PLOT_LEFT}
+          y1={PLOT_TOP}
+          x2={PLOT_RIGHT}
+          y2={PLOT_TOP}
           className="stroke-slate-200 dark:stroke-slate-800"
           strokeWidth="1"
         />
         <line
-          x1="52"
-          y1="123"
-          x2="612"
-          y2="123"
+          x1={PLOT_LEFT}
+          y1={PLOT_Y_70}
+          x2={PLOT_RIGHT}
+          y2={PLOT_Y_70}
           className="stroke-slate-200/80 dark:stroke-slate-800/80"
           strokeWidth="1"
           strokeDasharray="3 4"
         />
+        <line
+          x1={PLOT_LEFT}
+          y1={retentionToY(40)}
+          x2={PLOT_RIGHT}
+          y2={retentionToY(40)}
+          className="stroke-slate-200/60 dark:stroke-slate-800/60"
+          strokeWidth="1"
+          strokeDasharray="3 4"
+        />
+
+        {/* 90% Trigger Threshold Dashed Line */}
+        <line
+          x1={PLOT_LEFT}
+          y1={PLOT_Y_90}
+          x2={PLOT_RIGHT}
+          y2={PLOT_Y_90}
+          className="stroke-amber-500/85 dark:stroke-amber-400/80"
+          strokeWidth="1.5"
+          strokeDasharray="5 4"
+        />
+        <text
+          x={PLOT_RIGHT + 6}
+          y={PLOT_Y_90 + 4}
+          className="fill-amber-700 dark:fill-amber-300 text-[10px] font-bold"
+        >
+          90% 线
+        </text>
+        <text
+          x={PLOT_RIGHT + 6}
+          y={PLOT_Y_70 + 18}
+          className="fill-rose-500/75 dark:fill-rose-400/75 text-[10px] font-semibold"
+        >
+          易忘险区
+        </text>
 
         {/* Axes */}
         <line
-          x1="52"
-          y1="18"
-          x2="52"
-          y2="220"
+          x1={PLOT_LEFT}
+          y1={PLOT_TOP - 6}
+          x2={PLOT_LEFT}
+          y2={PLOT_BOTTOM}
           className="stroke-slate-300 dark:stroke-slate-700"
           strokeWidth="1.5"
         />
         <line
-          x1="52"
-          y1="220"
-          x2="614"
-          y2="220"
+          x1={PLOT_LEFT}
+          y1={PLOT_BOTTOM}
+          x2={PLOT_RIGHT}
+          y2={PLOT_BOTTOM}
           className="stroke-slate-300 dark:stroke-slate-700"
           strokeWidth="1.5"
         />
 
-        {/* Y-axis labels */}
-        <text
-          x="44"
-          y="30"
-          textAnchor="end"
-          className="fill-slate-500 dark:fill-slate-400 text-[11px] font-mono"
-        >
-          100%
-        </text>
-        <text
-          x="44"
-          y="50"
-          textAnchor="end"
-          className="fill-amber-600 dark:fill-amber-400 text-[11px] font-mono font-bold"
-        >
-          90%
-        </text>
-        <text
-          x="44"
-          y="127"
-          textAnchor="end"
-          className="fill-slate-400 dark:fill-slate-500 text-[11px] font-mono"
-        >
-          50%
-        </text>
-        <text
-          x="44"
-          y="223"
-          textAnchor="end"
-          className="fill-slate-400 dark:fill-slate-500 text-[11px] font-mono"
-        >
-          0%
-        </text>
+        {/* Y-Axis Labels (Cleanly Spaced, Zero Collision) */}
+        {[
+          { pct: 100, y: PLOT_TOP + 4, cls: 'fill-slate-500 dark:fill-slate-400' },
+          { pct: 90, y: PLOT_Y_90 + 4, cls: 'fill-amber-600 dark:fill-amber-400 font-bold' },
+          { pct: 70, y: PLOT_Y_70 + 4, cls: 'fill-slate-400 dark:fill-slate-500' },
+          { pct: 40, y: retentionToY(40) + 4, cls: 'fill-slate-400 dark:fill-slate-500' },
+          { pct: 0, y: PLOT_BOTTOM + 3, cls: 'fill-slate-400 dark:fill-slate-500' },
+        ].map((tick) => (
+          <text
+            key={tick.pct}
+            x={PLOT_LEFT - 8}
+            y={tick.y}
+            textAnchor="end"
+            className={`${tick.cls} text-[10.5px] font-mono`}
+          >
+            {tick.pct}%
+          </text>
+        ))}
 
-        {/* Soft area fill under FSRS recall envelope */}
+        {/* Ghost Full-30-Day Preview Curves (Subtle Orientation Before Cursor Passes) */}
         <path
-          d="M 52 26 Q 86 42, 122 46 L 122 26 Q 170 40, 226 46 L 226 26 Q 302 38, 384 46 L 384 26 Q 486 35, 592 45 L 592 220 L 52 220 Z"
-          fill={`url(#${gradId}-fill)`}
-        />
-
-        {/* 90% forgetting threshold dashed line */}
-        <line
-          x1="52"
-          y1="46"
-          x2="612"
-          y2="46"
-          className="stroke-amber-500/80 dark:stroke-amber-400/75"
-          strokeWidth="1.5"
-          strokeDasharray="6 4"
-        />
-        <text
-          x="608"
-          y="64"
-          textAnchor="end"
-          className="fill-amber-700 dark:fill-amber-300 text-[11px] font-bold"
-        >
-          90% 遗忘临界线（快忘时自动安排复习）
-        </text>
-
-        {/* Baseline: No review / rote memorization rapid decay */}
-        <path
-          d="M 52 26 C 76 78, 108 118, 154 148 C 228 188, 360 199, 600 204"
+          d={fullBasePath}
           fill="none"
-          className="stroke-slate-400 dark:stroke-slate-500"
-          strokeWidth="2.2"
-          strokeDasharray="6 5"
+          className={baselineStrokeCls}
+          strokeWidth="1.6"
+          strokeDasharray="4 4"
+          opacity="0.2"
         />
-        <text
-          x="336"
-          y="184"
-          textAnchor="middle"
-          className="fill-slate-500 dark:fill-slate-400 text-[11px] font-medium"
-        >
-          不复习 / 死背：记忆快速跌落
-        </text>
+        <path
+          d={fullFsrsPath}
+          fill="none"
+          stroke={`url(#${gradId}-stroke)`}
+          strokeWidth="2"
+          opacity="0.16"
+        />
 
-        {/* Vertical guide ticks & recall boost arrows */}
-        {RECALL_NODES.map((node) => (
-          <g key={node.label}>
+        {/* Soft Area Fill Under Active FSRS Curve */}
+        {activeFsrsArea && <path d={activeFsrsArea} fill={`url(#${gradId}-fill)`} />}
+
+        {/* Active Comparison Baseline Curve (Drawn Up To CurrentDay) */}
+        {activeBasePath && (
+          <path
+            d={activeBasePath}
+            fill="none"
+            className={baselineStrokeCls}
+            strokeWidth="2.2"
+            strokeDasharray="6 4"
+            strokeLinecap="round"
+          />
+        )}
+
+        {/* Vertical Recall Boost Lines for Triggered FSRS Nodes */}
+        {fsrsSchedule.reviewDays.map((day) => {
+          const x = dayToX(day);
+          const triggered = currentDay >= day - 0.05;
+          const justTriggered = Math.abs(currentDay - day) <= 0.65 && currentDay >= day - 0.1;
+          return (
+            <g key={`fsrs-node-${day}`} opacity={triggered ? 1 : 0.25}>
+              <line
+                x1={x}
+                y1={PLOT_Y_90}
+                x2={x}
+                y2={PLOT_TOP}
+                className="stroke-emerald-500 dark:stroke-emerald-400"
+                strokeWidth="1.8"
+                strokeDasharray="2.5 2.5"
+              />
+              {justTriggered && (
+                <circle
+                  cx={x}
+                  cy={PLOT_Y_90}
+                  r="10"
+                  className="fill-emerald-500/20 stroke-emerald-500/60"
+                  strokeWidth="1.5"
+                />
+              )}
+              <circle
+                cx={x}
+                cy={PLOT_Y_90}
+                r="4.2"
+                className="fill-blue-600 dark:fill-blue-400 stroke-white dark:stroke-slate-950"
+                strokeWidth="1.8"
+              />
+            </g>
+          );
+        })}
+
+        {/* Active FSRS Curve (Drawn Smoothly Up To CurrentDay) */}
+        {activeFsrsPath && (
+          <path
+            d={activeFsrsPath}
+            fill="none"
+            stroke={`url(#${gradId}-stroke)`}
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        )}
+
+        {/* Quiet-Gap Labels Above Wide FSRS Segments ("免打扰 X 天") */}
+        {fsrsSchedule.segments.map((seg, idx) => {
+          const spanDays = seg.endDay - seg.startDay;
+          const segWidthPx = (spanDays / MAX_DAY) * PLOT_WIDTH;
+          if (segWidthPx < 92) return null;
+          const midX = dayToX((seg.startDay + seg.endDay) / 2);
+          const visible = currentDay >= seg.startDay + spanDays * 0.35;
+          return (
+            <g key={`gap-${idx}`} opacity={visible ? 1 : 0.25}>
+              <rect
+                x={midX - 40}
+                y={PLOT_TOP - 17}
+                width="80"
+                height="16"
+                rx="8"
+                className="fill-emerald-500/12 dark:fill-emerald-400/15"
+              />
+              <text
+                x={midX}
+                y={PLOT_TOP - 6}
+                textAnchor="middle"
+                className="fill-emerald-700 dark:fill-emerald-300 text-[10px] font-bold"
+              >
+                免打扰 {spanDays} 天
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Animated Scanning Time Cursor Across Chart + Workload Tracks */}
+        {currentDay > 0.05 && (
+          <g>
             <line
-              x1={node.x}
-              y1={node.y}
-              x2={node.x}
-              y2="220"
-              className="stroke-blue-500/20 dark:stroke-blue-400/20"
-              strokeWidth="1"
+              x1={cursorX}
+              y1={PLOT_TOP - 4}
+              x2={cursorX}
+              y2="294"
+              className="stroke-blue-500/45 dark:stroke-blue-400/45"
+              strokeWidth="1.2"
               strokeDasharray="3 3"
             />
-            <line
-              x1={node.x}
-              y1={node.y}
-              x2={node.x}
-              y2="26"
-              className="stroke-emerald-500 dark:stroke-emerald-400"
-              strokeWidth="1.8"
-              strokeDasharray="2 2"
-            />
-          </g>
-        ))}
-
-        {/* FSRS adaptive recall curve segments */}
-        <path
-          d="M 52 26 Q 86 42, 122 46"
-          fill="none"
-          stroke={`url(#${gradId}-stroke)`}
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <path
-          d="M 122 26 Q 170 40, 226 46"
-          fill="none"
-          stroke={`url(#${gradId}-stroke)`}
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <path
-          d="M 226 26 Q 302 38, 384 46"
-          fill="none"
-          stroke={`url(#${gradId}-stroke)`}
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <path
-          d="M 384 26 Q 486 35, 592 45"
-          fill="none"
-          stroke={`url(#${gradId}-stroke)`}
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-
-        {/* Recall nodes (trigger at ~90% & refresh back to 100%) */}
-        {RECALL_NODES.map((node) => (
-          <g key={`dot-${node.label}`}>
             <circle
-              cx={node.x}
-              cy={node.y}
-              r="4.5"
-              className="fill-blue-600 dark:fill-blue-400 stroke-white dark:stroke-slate-950"
+              cx={cursorX}
+              cy={baseTipY}
+              r="3.8"
+              className={`${baselineDotFillCls} stroke-white dark:stroke-slate-950`}
+              strokeWidth="1.5"
+            />
+            <circle
+              cx={cursorX}
+              cy={fsrsTipY}
+              r="5"
+              className="fill-emerald-500 dark:fill-emerald-400 stroke-white dark:stroke-slate-950"
               strokeWidth="2"
             />
-            <circle
-              cx={node.x}
-              cy={26}
-              r="3.2"
-              className="fill-emerald-500 dark:fill-emerald-400"
-            />
           </g>
-        ))}
+        )}
 
-        {/* Highlight note for flattening decay */}
+        {/* Linear 0 -> 30 Day X-Axis Labels */}
+        {[0, 5, 10, 15, 20, 25, 30].map((d) => {
+          const x = dayToX(d);
+          return (
+            <g key={`xtick-${d}`}>
+              <line
+                x1={x}
+                y1={PLOT_BOTTOM}
+                x2={x}
+                y2={PLOT_BOTTOM + 4}
+                className="stroke-slate-300 dark:stroke-slate-700"
+                strokeWidth="1.2"
+              />
+              <text
+                x={x}
+                y={PLOT_BOTTOM + 16}
+                textAnchor="middle"
+                className="fill-slate-500 dark:fill-slate-400 text-[10px] font-mono font-semibold"
+              >
+                {d === 0 ? '初学' : `${d}天`}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Synchronized 30-Day Review Workload Comparison Tracks (Pixel-Aligned To Same X-Axis!) */}
         <text
-          x="488"
-          y="20"
-          textAnchor="middle"
-          className="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-bold"
+          x={PLOT_LEFT}
+          y="231"
+          className="fill-slate-500 dark:fill-slate-400 text-[10.5px] font-bold"
         >
-          每次成功回忆，曲线变缓、间隔拉长
+          同一 30 天内实际复习次数对比（每亮起 1 个点 = 复习 1 次）
         </text>
 
-        {/* X-axis tick labels */}
+        {/* Track 1: Baseline Comparison Method */}
         <text
-          x="52"
-          y="241"
-          textAnchor="middle"
-          className="fill-slate-500 dark:fill-slate-400 text-[11px] font-semibold"
-        >
-          初学
-        </text>
-        {RECALL_NODES.map((node) => (
-          <g key={`x-${node.label}`}>
-            <rect
-              x={node.x - 20}
-              y="227"
-              width="40"
-              height="19"
-              rx="9.5"
-              className="fill-blue-600/10 dark:fill-blue-400/15"
-            />
-            <text
-              x={node.x}
-              y="240"
-              textAnchor="middle"
-              className="fill-blue-700 dark:fill-blue-300 text-[11px] font-bold"
-            >
-              {node.label}
-            </text>
-          </g>
-        ))}
-        <text
-          x="614"
-          y="258"
+          x={PLOT_LEFT - 8}
+          y="254"
           textAnchor="end"
-          className="fill-slate-400 dark:fill-slate-500 text-[10px]"
+          className={`${
+            compareMode === 'none'
+              ? 'fill-slate-500 dark:fill-slate-400'
+              : 'fill-rose-600 dark:fill-rose-400'
+          } text-[11px] font-bold`}
         >
-          时间（天）→
+          {compareMeta.trackLabel}
+        </text>
+        <rect
+          x={PLOT_LEFT}
+          y="242"
+          width={PLOT_WIDTH}
+          height="18"
+          rx="9"
+          className="fill-slate-200/70 dark:fill-slate-800/80"
+        />
+        {baselineSchedule.reviewDays.length === 0 ? (
+          <text
+            x={PLOT_LEFT + PLOT_WIDTH / 2}
+            y="254"
+            textAnchor="middle"
+            className="fill-slate-400 dark:fill-slate-500 text-[10px] font-medium"
+          >
+            全程 0 次复习（记忆持续下滑）
+          </text>
+        ) : (
+          baselineSchedule.reviewDays.map((d) => {
+            const x = dayToX(d);
+            const reached = currentDay >= d - 0.05;
+            return (
+              <circle
+                key={`base-dot-${d}`}
+                cx={x}
+                cy="251"
+                r={reached ? 4.4 : 3}
+                className={
+                  reached
+                    ? 'fill-rose-500 dark:fill-rose-400'
+                    : 'fill-rose-300/50 dark:fill-rose-500/25'
+                }
+              />
+            );
+          })
+        )}
+        <text
+          x={PLOT_RIGHT + 8}
+          y="254"
+          className={`${
+            compareMode === 'none'
+              ? 'fill-slate-500 dark:fill-slate-400'
+              : 'fill-rose-600 dark:fill-rose-400'
+          } text-[11px] font-mono font-extrabold`}
+        >
+          {baseDoneCount}/{baselineSchedule.reviewDays.length} 次
+        </text>
+
+        {/* Track 2: FSRS Adaptive Recall */}
+        <text
+          x={PLOT_LEFT - 8}
+          y="285"
+          textAnchor="end"
+          className="fill-blue-700 dark:fill-blue-300 text-[11px] font-bold"
+        >
+          FSRS
+        </text>
+        <rect
+          x={PLOT_LEFT}
+          y="273"
+          width={PLOT_WIDTH}
+          height="18"
+          rx="9"
+          className="fill-blue-600/10 dark:fill-blue-500/15"
+        />
+        {fsrsSchedule.reviewDays.map((d) => {
+          const x = dayToX(d);
+          const reached = currentDay >= d - 0.05;
+          return (
+            <circle
+              key={`fsrs-dot-${d}`}
+              cx={x}
+              cy="282"
+              r={reached ? 5 : 3.2}
+              className={
+                reached
+                  ? 'fill-emerald-500 dark:fill-emerald-400 stroke-white dark:stroke-slate-950'
+                  : 'fill-blue-400/40 dark:fill-blue-400/25'
+              }
+              strokeWidth={reached ? 1.5 : 0}
+            />
+          );
+        })}
+        <text
+          x={PLOT_RIGHT + 8}
+          y="285"
+          className="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-mono font-extrabold"
+        >
+          {fsrsDoneCount}/{fsrsSchedule.reviewDays.length} 次
         </text>
       </svg>
+
+      {/* Row 3: Interactive Playback & Day Scrubber + Live Numeric Comparison */}
+      <div className="pt-1 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2.5">
+        <div className="flex flex-wrap items-center gap-2.5 text-xs">
+          <div className="inline-flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                if (!isPlaying && currentDay >= MAX_DAY - 0.1) {
+                  currentDayRef.current = 0;
+                  setCurrentDay(0);
+                  setIsPlaying(true);
+                } else {
+                  setIsPlaying((p) => !p);
+                }
+              }}
+              className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold inline-flex items-center gap-1 transition"
+            >
+              {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+              <span>{isPlaying ? '暂停' : currentDay >= MAX_DAY - 0.1 ? '重播演示' : '继续播放'}</span>
+            </button>
+            <button
+              type="button"
+              aria-label="重置到第 0 天重新播放"
+              onClick={handleRestartAnimation}
+              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-500 transition"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="flex-1 min-w-[140px] flex items-center gap-2">
+            <span className="font-mono font-bold text-slate-700 dark:text-slate-200 shrink-0 w-14">
+              第 {displayDay} 天
+            </span>
+            <input
+              type="range"
+              aria-label="拖动查看第 0 到第 30 天记忆对比"
+              min={0}
+              max={MAX_DAY}
+              step={0.25}
+              value={currentDay}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                currentDayRef.current = v;
+                setIsPlaying(false);
+                setCurrentDay(v);
+              }}
+              className="w-full accent-blue-600 cursor-pointer"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono shrink-0">
+            <span className="text-emerald-700 dark:text-emerald-300 font-bold">
+              FSRS {fsrsRNow}% ({fsrsDoneCount}次)
+            </span>
+            <span
+              className={
+                compareMode === 'none'
+                  ? 'text-slate-500 dark:text-slate-400 font-bold'
+                  : 'text-rose-600 dark:text-rose-400 font-bold'
+              }
+            >
+              {compareMeta.trackLabel} {baseRNow}% ({baseDoneCount}次)
+            </span>
+          </div>
+        </div>
+
+        <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          <strong className="text-slate-900 dark:text-white">核心结论：</strong>
+          {takeaway.summary}
+        </p>
+      </div>
     </div>
   );
 };
