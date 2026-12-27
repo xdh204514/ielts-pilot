@@ -546,7 +546,7 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
       targetLevel: 'rehab_55',
       pureEnglishMode: false,
       dailyMinutes: 30,
-      firstDayCompletedAt: Date.parse('2026-12-10T10:00:00+08:00'),
+      firstDayCompletedAt: new Date(2026, 11, 10, 10, 0, 0).getTime(),
       pinnedPlanModule: undefined,
       pinnedAtDayKey: undefined,
       catProfile: {
@@ -572,7 +572,7 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
       targetLevel: 'ielts_65_70',
       pureEnglishMode: false,
       dailyMinutes: 30,
-      firstDayCompletedAt: Date.parse('2026-12-10T10:00:00+08:00'),
+      firstDayCompletedAt: new Date(2026, 11, 10, 10, 0, 0).getTime(),
       catProfile: {
         assessedAt: Date.now(),
         mode: 'cat_assessed',
