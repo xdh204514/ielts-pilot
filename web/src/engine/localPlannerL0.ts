@@ -5,11 +5,14 @@ import {
   loadV8Manifest,
   PARAPHRASE_BANK_REFLOW_ATOM_ID,
 } from '../db/db';
-import type {
-  AiCoachPlanResponse,
-  ErrorTag,
-  PlaylistStep,
-  StudyPlanRecord,
+import {
+  PLAN_FOUNDATION_MODULE_IDS,
+  PLAN_IELTS_MODULE_IDS,
+  type AiCoachPlanResponse,
+  type ErrorTag,
+  type PlanConfigurableModuleId,
+  type PlaylistStep,
+  type StudyPlanRecord,
 } from '../types/pack';
 import type { DailyMinutesV8, TargetLevelV8, V8Manifest } from '../types/v8';
 import {
@@ -147,11 +150,13 @@ function dayIndexFromKey(dayKey: string): number {
   return Math.floor(ms / (24 * 3600 * 1000));
 }
 
+const IELTS_MODULE_SET = new Set<PlanConfigurableModuleId>(PLAN_IELTS_MODULE_IDS);
+
 export type ThirtyMinTrackSlot = 'foundation' | 'ielts';
 
 /**
  * V8.0 §6.4 Anti-Fragmentation Cross-Day Rotation for 30m Working-Adult Track:
- *   - pureEnglishMode === true -> 100% foundation / immersion rotation
+ *   - pureEnglishMode === true -> 100% foundation / immersion rotation (6-slot cycle)
  *   - rehab_55                 -> 4 days foundation : 1 day IELTS light check (cycle 5)
  *   - ielts_65_70              -> 2 days foundation : 3 days IELTS 4-skill rotation (cycle 5)
  *   - mastery_75_plus          -> 1 day foundation : 4 days IELTS deep practice (cycle 5)
@@ -162,24 +167,27 @@ export function resolveThirtyMinRotationSlot(params: {
   pureEnglishMode: boolean;
 }): { slot: ThirtyMinTrackSlot; subIndex: number } {
   const dayIdx = Math.abs(dayIndexFromKey(params.dayKey));
+  const foundationSlotCount = PLAN_FOUNDATION_MODULE_IDS.length;
+  const ieltsSlotCount = PLAN_IELTS_MODULE_IDS.length;
   if (params.pureEnglishMode) {
-    return { slot: 'foundation', subIndex: dayIdx % 4 };
+    return { slot: 'foundation', subIndex: dayIdx % foundationSlotCount };
   }
   const mod5 = dayIdx % 5;
+  const cycleIdx = Math.floor(dayIdx / 5);
   if (params.targetLevel === 'rehab_55') {
     return mod5 < 4
-      ? { slot: 'foundation', subIndex: mod5 }
-      : { slot: 'ielts', subIndex: Math.floor(dayIdx / 5) % 4 };
+      ? { slot: 'foundation', subIndex: (cycleIdx * 4 + mod5) % foundationSlotCount }
+      : { slot: 'ielts', subIndex: cycleIdx % ieltsSlotCount };
   }
   if (params.targetLevel === 'mastery_75_plus') {
     return mod5 === 0
-      ? { slot: 'foundation', subIndex: Math.floor(dayIdx / 5) % 3 }
-      : { slot: 'ielts', subIndex: (dayIdx + mod5) % 4 };
+      ? { slot: 'foundation', subIndex: cycleIdx % foundationSlotCount }
+      : { slot: 'ielts', subIndex: (dayIdx + mod5) % ieltsSlotCount };
   }
   // Default ielts_65_70: 2 days foundation : 3 days IELTS
   return mod5 < 2
-    ? { slot: 'foundation', subIndex: mod5 }
-    : { slot: 'ielts', subIndex: (dayIdx + mod5) % 4 };
+    ? { slot: 'foundation', subIndex: (cycleIdx * 2 + mod5) % foundationSlotCount }
+    : { slot: 'ielts', subIndex: (dayIdx + mod5) % ieltsSlotCount };
 }
 
 function pickNextUnmasteredClinicAtom(
@@ -265,8 +273,21 @@ export async function buildOrUpdateDailyPlan(
     `${dayKey}:listen`
   );
 
+  const dayIdx = Math.abs(dayIndexFromKey(dayKey));
+
+  const topReadErr = (
+    [
+      'tfng_overinference',
+      'absolute_modifier',
+      'subject_reversal',
+      'reading_anchor_miss',
+      'synonym_paraphrase',
+    ] as ErrorTag[]
+  ).sort((a, b) => (ledger.counts[b] || 0) - (ledger.counts[a] || 0))[0];
+  const hasReadMistakeData = (ledger.counts[topReadErr] || 0) > 0;
   const preferredReadTrap =
     aiOverride?.payload.focusReadingTrap ||
+    (hasReadMistakeData ? ERROR_TAG_TO_READING_TRAPS[topReadErr]?.[0] : undefined) ||
     ERROR_TAG_TO_READING_TRAPS.tfng_overinference?.[0] ||
     'comparative_unmentioned';
   const readPool = inventory.readTrapCounts[preferredReadTrap]
@@ -280,112 +301,188 @@ export async function buildOrUpdateDailyPlan(
     `${dayKey}:read`
   );
 
-  const makeFoundationBlock = (subIndex: number, mins: number): PlaylistStep => {
-    const slot = subIndex % 4;
-    if (slot === 0) {
-      return {
-        stepId: `step_vocab_screen_${dayKey}`,
-        module: 'vocab_screener',
-        badge: '英语基础 · 分级词库',
-        title:
-          targetLevel === 'rehab_55'
-            ? '快速筛词（40 词快速跳过熟词、留下不熟词）'
-            : '分级词库核心推进（快速筛词 + 短语搭配）',
-        description: '认识的词直接跳过不占复习配额，不熟的词自动加入复习本按遗忘曲线安排复习。',
-        targetCount: 40,
-        estimatedMinutes: mins,
-      };
-    }
-    if (slot === 1) {
-      return {
-        stepId: `step_clinic_${dayKey}`,
-        module: 'clinic',
-        badge: '英语基础 · 发音、拼写与语法',
-        title: `专项练习：${nextClinic.title}`,
-        description: '先看要点速览 + 6~8 道练习题 + 自动保存 1~2 张要点巩固卡到复习本。',
-        targetCount: 8,
-        atomId: nextClinic.atomId,
-        estimatedMinutes: mins,
-      };
-    }
-    if (slot === 2) {
-      return {
-        stepId: `step_sentences100_${dayKey}`,
-        module: 'sentences100',
-        badge: '英语基础 · 100 句长难句拆解',
-        title: '长难句拆解与遮原句回译（5 句精练）',
-        description: '先划主干、剥离介词括号，再遮住原句汉译英回译巩固动词结构。',
-        targetCount: 5,
-        estimatedMinutes: mins,
-      };
-    }
-    return {
-      stepId: `step_fausa_${dayKey}`,
-      module: 'fausa',
-      badge: '英语基础 · 真实语境输入',
-      title: '《走遍美国》情景剧场精听与跟读（1 幕）',
-      description: '在真实生活对话中吸收连读弱读与高频地道口语表达。',
-      targetCount: 1,
-      estimatedMinutes: mins,
-    };
-  };
+  // V8.3 progress signals for sentence_builder & immersion_library
+  const sbMasteredCount = itemProgressRows.filter(
+    (r) => r.module === 'sentence_builder' && r.status === 'mastered'
+  ).length;
+  const sbNextGroupIdx = Math.min(6, Math.floor(sbMasteredCount / 10) + 1);
+  const immersionMasteredCount = itemProgressRows.filter(
+    (r) => r.module === 'immersion_library' && r.status === 'mastered'
+  ).length;
+  const immersionCefrLabel =
+    targetLevel === 'rehab_55'
+      ? 'A2–B1'
+      : targetLevel === 'mastery_75_plus'
+        ? 'B2–C1'
+        : 'B1–B2';
 
-  const makeIeltsBlock = (subIndex: number, mins: number): PlaylistStep => {
-    const skillSlot = subIndex % 4;
-    if (skillSlot === 0) {
-      return {
-        stepId: `step_ielts_listen_${dayKey}`,
-        module: 'listening',
-        badge: '雅思实战 · 听力',
-        title: `语境听写练习（${LISTEN_TAG_LABELS[preferredListenTag] || '高频必拼词'}）`,
-        description: '三档进阶听写 + 真题型练习，稳稳拿住单复数与双写等易错分。',
-        targetCount: pickedListen.length || 14,
-        filterTag: preferredListenTag,
-        itemIds: pickedListen.map((i) => i.itemId),
-        estimatedMinutes: mins,
-      };
+  // User content-pool preferences: mute + optional pinned main focus (FSRS Step 1 is never mutable)
+  const mutedSet = new Set<PlanConfigurableModuleId>(profile?.mutedPlanModules || []);
+  const activeFoundationPool = PLAN_FOUNDATION_MODULE_IDS.filter((m) => !mutedSet.has(m));
+  const activeIeltsPool = pureEnglishMode
+    ? []
+    : PLAN_IELTS_MODULE_IDS.filter((m) => !mutedSet.has(m));
+
+  const fallbackPool: readonly PlanConfigurableModuleId[] =
+    activeFoundationPool.length > 0
+      ? activeFoundationPool
+      : activeIeltsPool.length > 0
+        ? activeIeltsPool
+        : PLAN_FOUNDATION_MODULE_IDS;
+
+  const effectiveFoundationPool: readonly PlanConfigurableModuleId[] =
+    activeFoundationPool.length > 0 ? activeFoundationPool : fallbackPool;
+  const effectiveIeltsPool: readonly PlanConfigurableModuleId[] = pureEnglishMode
+    ? effectiveFoundationPool
+    : activeIeltsPool.length > 0
+      ? activeIeltsPool
+      : effectiveFoundationPool;
+
+  const rawPinned = profile?.pinnedPlanModule;
+  const activePinnedModule: PlanConfigurableModuleId | undefined =
+    rawPinned &&
+    !mutedSet.has(rawPinned) &&
+    !(pureEnglishMode && IELTS_MODULE_SET.has(rawPinned))
+      ? rawPinned
+      : undefined;
+  const usePinnedToday = Boolean(activePinnedModule) && dayIdx % 2 === 0;
+
+  const makeStepForModule = (mod: PlanConfigurableModuleId, mins: number): PlaylistStep => {
+    const withPinnedBadge = (badge: string) =>
+      activePinnedModule === mod ? `${badge} · 📌 本周主攻` : badge;
+
+    switch (mod) {
+      case 'vocab_screener':
+        return {
+          stepId: `step_vocab_screen_${dayKey}`,
+          module: 'vocab_screener',
+          badge: withPinnedBadge('英语基础 · 分级词库'),
+          title:
+            targetLevel === 'rehab_55'
+              ? '快速筛词（40 词快速跳过熟词、留下不熟词）'
+              : '分级词库核心推进（快速筛词 + 短语搭配）',
+          description: '认识的词直接跳过不占复习配额，不熟的词自动加入复习本按遗忘曲线安排复习。',
+          targetCount: 40,
+          estimatedMinutes: mins,
+        };
+      case 'clinic':
+        return {
+          stepId: `step_clinic_${dayKey}`,
+          module: 'clinic',
+          badge: withPinnedBadge('英语基础 · 发音、拼写与语法'),
+          title: `专项练习：${nextClinic.title}`,
+          description: '先看要点速览 + 6~8 道练习题 + 自动保存 1~2 张要点巩固卡到复习本。',
+          targetCount: 8,
+          atomId: nextClinic.atomId,
+          estimatedMinutes: mins,
+        };
+      case 'sentences100':
+        return {
+          stepId: `step_sentences100_${dayKey}`,
+          module: 'sentences100',
+          badge: withPinnedBadge('英语基础 · 100 句长难句拆解'),
+          title: '长难句拆解与遮原句回译（5 句精练）',
+          description: '先划主干、剥离介词括号，再遮住原句汉译英回译巩固动词结构。',
+          targetCount: 5,
+          estimatedMinutes: mins,
+        };
+      case 'sentence_builder':
+        return {
+          stepId: `step_sentence_builder_${dayKey}`,
+          module: 'sentence_builder',
+          badge: withPinnedBadge('英语基础 · 60 句核心微造句'),
+          title:
+            sbMasteredCount >= 60
+              ? '核心微造句复盘巩固（已完成 60 / 60 句，抽练 10 句主动输出）'
+              : `核心微造句第 ${sbNextGroupIdx} 组 · 10 句主动造句（已完成 ${sbMasteredCount} / 60 句）`,
+          description: '看中文语境自己写出完整英文句，对照核心动词与句型支架修正表达，强化主动输出。',
+          targetCount: 10,
+          estimatedMinutes: mins,
+        };
+      case 'immersion_library':
+        return {
+          stepId: `step_immersion_library_${dayKey}`,
+          module: 'immersion_library',
+          badge: withPinnedBadge('英语基础 · 精选精读库'),
+          title:
+            immersionMasteredCount > 0
+              ? `推荐 ${immersionCefrLabel} 短文精听精读（已精读 ${immersionMasteredCount} 篇）`
+              : `推荐 ${immersionCefrLabel} 短文精听精读（1 篇入库精读）`,
+          description: `按当前目标档位推荐 ${immersionCefrLabel} 难度真实短文，边听边读点词查义并一键收入复习本。`,
+          targetCount: 1,
+          estimatedMinutes: mins,
+        };
+      case 'fausa':
+        return {
+          stepId: `step_fausa_${dayKey}`,
+          module: 'fausa',
+          badge: withPinnedBadge('英语基础 · 真实语境输入'),
+          title: '《走遍美国》情景剧场精听与跟读（1 幕）',
+          description: '在真实生活对话中吸收连读弱读与高频地道口语表达。',
+          targetCount: 1,
+          estimatedMinutes: mins,
+        };
+      case 'listening':
+        return {
+          stepId: `step_ielts_listen_${dayKey}`,
+          module: 'listening',
+          badge: withPinnedBadge('雅思实战 · 听力'),
+          title: `语境听写练习（${LISTEN_TAG_LABELS[preferredListenTag] || '高频必拼词'}）`,
+          description: '三档进阶听写 + 真题型练习，稳稳拿住单复数与双写等易错分。',
+          targetCount: pickedListen.length || 14,
+          filterTag: preferredListenTag,
+          itemIds: pickedListen.map((i) => i.itemId),
+          estimatedMinutes: mins,
+        };
+      case 'reading':
+        return {
+          stepId: `step_ielts_read_${dayKey}`,
+          module: 'reading',
+          badge: withPinnedBadge('雅思实战 · 阅读'),
+          title: `证据句定位与 TFNG 实战（${pickedRead.length || 3} 篇）`,
+          description: '先点原文证据句再判 TRUE/FALSE/NOT GIVEN，杜绝脑补丢分。',
+          targetCount: pickedRead.length || 3,
+          filterTag: preferredReadTrap,
+          itemIds: pickedRead.map((i) => i.itemId),
+          estimatedMinutes: mins,
+        };
+      case 'writing': {
+        const mode: 'task1' | 'task2' =
+          aiOverride?.payload.recommendedOutputMode === 'writing_task2'
+            ? 'task2'
+            : aiOverride?.payload.recommendedOutputMode === 'writing_task1'
+              ? 'task1'
+              : dayIdx % 2 === 0
+                ? 'task1'
+                : 'task2';
+        return {
+          stepId: `step_ielts_write_${dayKey}`,
+          module: 'writing',
+          badge: withPinnedBadge('雅思实战 · 写作'),
+          title: mode === 'task2' ? '大作文范文挖空复原 + 初稿修改对比' : '小作文 Overview 精练 + 本地检查',
+          description: '本地语法检查 + 逐句修改对比，写了就改才提分。',
+          targetCount: 1,
+          filterTag: mode,
+          estimatedMinutes: mins,
+        };
+      }
+      case 'speaking':
+        return {
+          stepId: `step_ielts_speak_${dayKey}`,
+          module: 'speaking',
+          badge: withPinnedBadge('雅思实战 · 口语'),
+          title: 'Part 1~3 录音连贯表达与语速停顿检查',
+          description: '完成 1 组母题录音并回听检查过去时态与语速停顿指标。',
+          targetCount: 1,
+          estimatedMinutes: mins,
+        };
     }
-    if (skillSlot === 1) {
-      return {
-        stepId: `step_ielts_read_${dayKey}`,
-        module: 'reading',
-        badge: '雅思实战 · 阅读',
-        title: `证据句定位与 TFNG 实战（${pickedRead.length || 3} 篇）`,
-        description: '先点原文证据句再判 TRUE/FALSE/NOT GIVEN，杜绝脑补丢分。',
-        targetCount: pickedRead.length || 3,
-        filterTag: preferredReadTrap,
-        itemIds: pickedRead.map((i) => i.itemId),
-        estimatedMinutes: mins,
-      };
-    }
-    if (skillSlot === 2) {
-      const mode = aiOverride?.payload.recommendedOutputMode === 'writing_task2' ? 'task2' : 'task1';
-      return {
-        stepId: `step_ielts_write_${dayKey}`,
-        module: 'writing',
-        badge: '雅思实战 · 写作',
-        title: mode === 'task2' ? '大作文范文挖空复原 + 初稿修改对比' : '小作文 Overview 精练 + 本地检查',
-        description: '本地语法检查 + 逐句修改对比，写了就改才提分。',
-        targetCount: 1,
-        filterTag: mode,
-        estimatedMinutes: mins,
-      };
-    }
-    return {
-      stepId: `step_ielts_speak_${dayKey}`,
-      module: 'speaking',
-      badge: '雅思实战 · 口语',
-      title: 'Part 1~3 录音连贯表达与语速停顿检查',
-      description: '完成 1 组母题录音并回听检查过去时态与语速停顿指标。',
-      targetCount: 1,
-      estimatedMinutes: mins,
-    };
   };
 
   const playlist: PlaylistStep[] = [];
   const fsrsMinutes = dailyMinutes <= 30 ? 8 : 15;
 
-  // Step 1: Always FSRS memory review (locked due queue)
+  // Step 1: Always FSRS memory review (locked due queue, never mutable)
   playlist.push({
     stepId: `step_fsrs_${dayKey}`,
     module: 'fsrs',
@@ -399,36 +496,144 @@ export async function buildOrUpdateDailyPlan(
     estimatedMinutes: fsrsMinutes,
   });
 
+  const usedModules = new Set<PlanConfigurableModuleId>();
+  const pickFromPool = (
+    pool: readonly PlanConfigurableModuleId[],
+    index: number,
+    exclude: ReadonlySet<PlanConfigurableModuleId>
+  ): PlanConfigurableModuleId | undefined => {
+    if (pool.length === 0) return undefined;
+    const len = pool.length;
+    for (let offset = 0; offset < len; offset++) {
+      const candidate = pool[(index + offset) % len];
+      if (!exclude.has(candidate)) return candidate;
+    }
+    return undefined;
+  };
+
+  const extendLastMainStep = (extraMins: number) => {
+    if (playlist.length > 1) {
+      playlist[playlist.length - 1] = {
+        ...playlist[playlist.length - 1],
+        estimatedMinutes: playlist[playlist.length - 1].estimatedMinutes + extraMins,
+      };
+    }
+  };
+
+  const pushMainStep = (mod: PlanConfigurableModuleId, mins: number) => {
+    if (usedModules.has(mod)) {
+      extendLastMainStep(mins);
+      return;
+    }
+    usedModules.add(mod);
+    playlist.push(makeStepForModule(mod, mins));
+  };
+
   // Strict §6.4 Anti-Fragmentation Block Assembly
   const rotation = resolveThirtyMinRotationSlot({ dayKey, targetLevel, pureEnglishMode });
 
   if (dailyMinutes === 15) {
-    // 15m minimal keep-alive: 8m FSRS + 7m screener/clinic
-    playlist.push(makeFoundationBlock(rotation.subIndex % 2, 7));
+    // 15m minimal keep-alive: 8m FSRS + 7m screener/clinic (or pinned focus on even days)
+    if (usePinnedToday && activePinnedModule) {
+      pushMainStep(activePinnedModule, 7);
+    } else {
+      const keepAlivePool = (['vocab_screener', 'clinic'] as const).filter(
+        (m) => !mutedSet.has(m)
+      );
+      const pool15 = keepAlivePool.length > 0 ? keepAlivePool : effectiveFoundationPool;
+      pushMainStep(pool15[rotation.subIndex % pool15.length], 7);
+    }
   } else if (dailyMinutes === 30) {
     // 30m flagship working-adult track: 8~10m FSRS + ONE solid 20m cognitive block (cross-day rotation!)
-    playlist.push(
-      rotation.slot === 'foundation'
-        ? makeFoundationBlock(rotation.subIndex, 20)
-        : makeIeltsBlock(rotation.subIndex, 20)
-    );
+    if (usePinnedToday && activePinnedModule) {
+      pushMainStep(activePinnedModule, 20);
+    } else {
+      const pool30 = rotation.slot === 'foundation' ? effectiveFoundationPool : effectiveIeltsPool;
+      pushMainStep(pool30[rotation.subIndex % pool30.length], 20);
+    }
   } else if (dailyMinutes === 60) {
     // 60m standard dual-track: 15m FSRS + 20m Foundation + 25m IELTS (or Immersion in pureEnglishMode)
-    playlist.push(makeFoundationBlock(rotation.subIndex, 20));
-    playlist.push(
-      pureEnglishMode
-        ? makeFoundationBlock((rotation.subIndex + 2) % 4, 25)
-        : makeIeltsBlock(rotation.subIndex, 25)
-    );
+    if (usePinnedToday && activePinnedModule) {
+      if (pureEnglishMode) {
+        pushMainStep(activePinnedModule, 20);
+        const second = pickFromPool(effectiveFoundationPool, rotation.subIndex + 2, usedModules);
+        if (second) pushMainStep(second, 25);
+        else extendLastMainStep(25);
+      } else if (IELTS_MODULE_SET.has(activePinnedModule)) {
+        const first = pickFromPool(
+          effectiveFoundationPool,
+          rotation.subIndex,
+          new Set<PlanConfigurableModuleId>([activePinnedModule])
+        );
+        if (first) pushMainStep(first, 20);
+        pushMainStep(activePinnedModule, first ? 25 : 45);
+      } else {
+        pushMainStep(activePinnedModule, 20);
+        const second = pickFromPool(effectiveIeltsPool, rotation.subIndex, usedModules);
+        if (second) pushMainStep(second, 25);
+        else extendLastMainStep(25);
+      }
+    } else {
+      const first = pickFromPool(effectiveFoundationPool, rotation.subIndex, usedModules);
+      if (first) pushMainStep(first, 20);
+      const secondPool = pureEnglishMode ? effectiveFoundationPool : effectiveIeltsPool;
+      const secondIdx = pureEnglishMode ? rotation.subIndex + 2 : rotation.subIndex;
+      const second = pickFromPool(secondPool, secondIdx, usedModules);
+      if (second) pushMainStep(second, 25);
+      else extendLastMainStep(25);
+    }
   } else {
     // 90m sprint track: 15m FSRS + 15m Foundation/Remediation + 60m Dual IELTS/Immersion
-    playlist.push(makeFoundationBlock(rotation.subIndex, 15));
-    if (pureEnglishMode) {
-      playlist.push(makeFoundationBlock((rotation.subIndex + 2) % 4, 30));
-      playlist.push(makeFoundationBlock((rotation.subIndex + 3) % 4, 30));
+    if (usePinnedToday && activePinnedModule) {
+      if (pureEnglishMode) {
+        const first = pickFromPool(
+          effectiveFoundationPool,
+          rotation.subIndex,
+          new Set<PlanConfigurableModuleId>([activePinnedModule])
+        );
+        if (first) pushMainStep(first, 15);
+        pushMainStep(activePinnedModule, first ? 30 : 45);
+        const third = pickFromPool(effectiveFoundationPool, rotation.subIndex + 3, usedModules);
+        if (third) pushMainStep(third, 30);
+        else extendLastMainStep(30);
+      } else if (IELTS_MODULE_SET.has(activePinnedModule)) {
+        const first = pickFromPool(
+          effectiveFoundationPool,
+          rotation.subIndex,
+          new Set<PlanConfigurableModuleId>([activePinnedModule])
+        );
+        if (first) pushMainStep(first, 15);
+        pushMainStep(activePinnedModule, first ? 30 : 45);
+        const third = pickFromPool(effectiveIeltsPool, rotation.subIndex + 1, usedModules);
+        if (third) pushMainStep(third, 30);
+        else extendLastMainStep(30);
+      } else {
+        pushMainStep(activePinnedModule, 15);
+        const second = pickFromPool(effectiveIeltsPool, rotation.subIndex, usedModules);
+        if (second) pushMainStep(second, 30);
+        else extendLastMainStep(30);
+        const third = pickFromPool(effectiveIeltsPool, rotation.subIndex + 1, usedModules);
+        if (third) pushMainStep(third, 30);
+        else extendLastMainStep(30);
+      }
     } else {
-      playlist.push(makeIeltsBlock(rotation.subIndex, 30));
-      playlist.push(makeIeltsBlock((rotation.subIndex + 1) % 4, 30));
+      const first = pickFromPool(effectiveFoundationPool, rotation.subIndex, usedModules);
+      if (first) pushMainStep(first, 15);
+      if (pureEnglishMode) {
+        const second = pickFromPool(effectiveFoundationPool, rotation.subIndex + 2, usedModules);
+        if (second) pushMainStep(second, 30);
+        else extendLastMainStep(30);
+        const third = pickFromPool(effectiveFoundationPool, rotation.subIndex + 3, usedModules);
+        if (third) pushMainStep(third, 30);
+        else extendLastMainStep(30);
+      } else {
+        const second = pickFromPool(effectiveIeltsPool, rotation.subIndex, usedModules);
+        if (second) pushMainStep(second, 30);
+        else extendLastMainStep(30);
+        const third = pickFromPool(effectiveIeltsPool, rotation.subIndex + 1, usedModules);
+        if (third) pushMainStep(third, 30);
+        else extendLastMainStep(30);
+      }
     }
   }
 
@@ -471,12 +676,18 @@ export async function buildOrUpdateDailyPlan(
     mastery_75_plus: '7.5+ 高分与原版精通档',
   };
 
+  const primaryMainStep = playlist.find((s) => s.module !== 'fsrs' && !s.isRemediation);
+  const actualThirtyMinSlotLabel =
+    primaryMainStep && IELTS_MODULE_SET.has(primaryMainStep.module as PlanConfigurableModuleId)
+      ? '雅思实战'
+      : '英语基础';
+
   const headline =
     aiOverride?.payload.encouragementHeadline ||
     (pureEnglishMode
       ? `纯英语模式 · 今日 ${dailyMinutes} 分钟专注基础提升与真实输入`
       : dailyMinutes === 30
-        ? `${targetTitleMap[targetLevel]} · 30 分钟整块推进（今日轮换：${rotation.slot === 'foundation' ? '英语基础' : '雅思实战'}）`
+        ? `${targetTitleMap[targetLevel]} · 30 分钟整块推进（今日轮换：${actualThirtyMinSlotLabel}）`
         : `${targetTitleMap[targetLevel]} · 今日 ${dailyMinutes} 分钟基础 × 实战双推进`);
 
   const summary =

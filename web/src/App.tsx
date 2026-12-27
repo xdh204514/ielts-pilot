@@ -322,12 +322,20 @@ export const App: React.FC = () => {
       );
       return;
     }
+    if (step.module === 'sentence_builder') {
+      navigateHash('#/foundation/clinic?sub=builder');
+      return;
+    }
     if (step.module === 'paraphrase' && step.isRemediation) {
       navigateHash('#/foundation/vocab?sub=paraphrase');
       return;
     }
+    if (step.module === 'immersion_library') {
+      navigateHash('#/foundation/immersion?sub=byoc');
+      return;
+    }
     if (step.module === 'fausa') {
-      navigateHash('#/foundation/immersion');
+      navigateHash('#/foundation/immersion?sub=fausa');
       return;
     }
     navigateHash(
@@ -640,6 +648,7 @@ export const App: React.FC = () => {
                 onGoMe={(sec = 'overview') => navigateHash(`#/me/${sec}`)}
                 onRefreshL0Plan={() => void refreshPlan(true)}
                 onOpenStageZero={(m) => setStageZeroModal({ open: true, mode: m })}
+                onNotify={notify}
               />
             )}
 

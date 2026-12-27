@@ -1,7 +1,12 @@
 import { jsonrepair } from 'jsonrepair';
 import { z } from 'zod';
 import { ExternalResourceBookmarkSchema, SlideHighlightSchema } from '../types/curriculum';
-import { AiEssayReviewSchema, type FsrsCardRecord, type UserProfileRecord } from '../types/pack';
+import {
+  AiEssayReviewSchema,
+  PlanConfigurableModuleIdSchema,
+  type FsrsCardRecord,
+  type UserProfileRecord,
+} from '../types/pack';
 import {
   AtomProgressRecordSchema,
   DailyMinutesV8Schema,
@@ -259,6 +264,8 @@ const UserProfileV8Schema = z.object({
   lastBackupExportedAt: z.number().optional(),
   backupReminderDisabled: z.boolean().optional(),
   ttsSourceMode: z.enum(['auto', 'system_only']).optional(),
+  mutedPlanModules: z.array(PlanConfigurableModuleIdSchema).optional(),
+  pinnedPlanModule: PlanConfigurableModuleIdSchema.optional(),
 });
 
 export const ProgressSnapshotV8Schema = z.object({

@@ -1,23 +1,43 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  AlertTriangle,
   ArrowRight,
+  BookMarked,
   BookOpen,
   Calendar,
   Check,
   Clock,
   Compass,
+  FileText,
   Flame,
+  Headphones,
+  Lock,
+  Mic,
+  PenLine,
+  Pin,
   Play,
   RefreshCw,
+  RotateCcw,
+  SlidersHorizontal,
+  Sparkles,
   Stethoscope,
   Target,
+  Tv,
   User,
+  Volume2,
+  VolumeX,
+  X,
 } from 'lucide-react';
 import { db, getStudyDayKey } from '../db/db';
 import { isWithinFirstDayTomorrowPreviewWindow } from '../engine/firstDayFlow';
 import { humanizePlannerText } from '../engine/localPlannerL0';
-import type { PlaylistStep, StudyPlanRecord, UserProfileRecord } from '../types/pack';
+import type {
+  PlanConfigurableModuleId,
+  PlaylistStep,
+  StudyPlanRecord,
+  UserProfileRecord,
+} from '../types/pack';
 
 interface FlowRunnerViewProps {
   plan: StudyPlanRecord | null;
@@ -33,7 +53,105 @@ interface FlowRunnerViewProps {
   onGoMe: (section?: 'overview' | 'deck' | 'mistakes') => void;
   onRefreshL0Plan: () => void;
   onOpenStageZero?: (mode: 'guide' | 'cat_quiz') => void;
+  onNotify?: (msg: string) => void;
 }
+
+interface StepVisualMeta {
+  Icon: React.ComponentType<{ className?: string }>;
+  badgeCls: string;
+  ctaLabel: string;
+}
+
+const STEP_VISUAL_META: Record<PlaylistStep['module'], StepVisualMeta> = {
+  fsrs: {
+    Icon: Sparkles,
+    badgeCls: 'bg-blue-500/12 text-blue-700 dark:text-blue-300',
+    ctaLabel: '立即复习',
+  },
+  vocab_screener: {
+    Icon: BookOpen,
+    badgeCls: 'bg-sky-500/12 text-sky-700 dark:text-sky-300',
+    ctaLabel: '开始筛词',
+  },
+  clinic: {
+    Icon: Stethoscope,
+    badgeCls: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
+    ctaLabel: '开始专项',
+  },
+  sentences100: {
+    Icon: FileText,
+    badgeCls: 'bg-cyan-500/12 text-cyan-700 dark:text-cyan-300',
+    ctaLabel: '开始拆句',
+  },
+  sentence_builder: {
+    Icon: PenLine,
+    badgeCls: 'bg-violet-500/12 text-violet-700 dark:text-violet-300',
+    ctaLabel: '开始造句',
+  },
+  immersion_library: {
+    Icon: BookMarked,
+    badgeCls: 'bg-teal-500/12 text-teal-700 dark:text-teal-300',
+    ctaLabel: '进入精读',
+  },
+  fausa: {
+    Icon: Tv,
+    badgeCls: 'bg-amber-500/12 text-amber-700 dark:text-amber-300',
+    ctaLabel: '进入剧场',
+  },
+  listening: {
+    Icon: Headphones,
+    badgeCls: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300',
+    ctaLabel: '开始听写',
+  },
+  reading: {
+    Icon: BookOpen,
+    badgeCls: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300',
+    ctaLabel: '开始阅读',
+  },
+  writing: {
+    Icon: PenLine,
+    badgeCls: 'bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300',
+    ctaLabel: '开始写作',
+  },
+  speaking: {
+    Icon: Mic,
+    badgeCls: 'bg-rose-500/12 text-rose-700 dark:text-rose-300',
+    ctaLabel: '开始口语',
+  },
+  paraphrase: {
+    Icon: Sparkles,
+    badgeCls: 'bg-amber-500/12 text-amber-700 dark:text-amber-300',
+    ctaLabel: '立即开始',
+  },
+};
+
+interface PoolModuleItem {
+  id: PlanConfigurableModuleId;
+  label: string;
+  desc: string;
+  isOutput?: boolean;
+}
+
+const FOUNDATION_POOL_ITEMS: readonly PoolModuleItem[] = [
+  { id: 'vocab_screener', label: '分级词库与快速筛词', desc: '跳过熟词，生词入复习本' },
+  { id: 'clinic', label: '发音、拼写与语法专项', desc: '音标、拼写规则与语法诊所' },
+  { id: 'sentences100', label: '100 句长难句拆解', desc: '划主干、遮原句汉译英回译' },
+  {
+    id: 'sentence_builder',
+    label: '60 句核心微造句',
+    desc: '看中文写英文，强化主动句型输出',
+    isOutput: true,
+  },
+  { id: 'immersion_library', label: '精选精读库', desc: '按档位推荐 A2–C1 短文精听精读' },
+  { id: 'fausa', label: '《走遍美国》情景剧场', desc: '生活对话精听与跟读输入' },
+];
+
+const IELTS_POOL_ITEMS: readonly PoolModuleItem[] = [
+  { id: 'listening', label: '雅思听力听写', desc: '三档进阶听写与高频错因扫雷' },
+  { id: 'reading', label: '雅思阅读 TFNG', desc: '先点证据句再判断，专克脑补陷阱' },
+  { id: 'writing', label: '雅思写作大小作文', desc: '奇偶日轮换 Task 1 / Task 2', isOutput: true },
+  { id: 'speaking', label: '雅思口语 Part 1~3', desc: '母题录音与语速停顿检查', isOutput: true },
+];
 
 export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   plan,
@@ -49,7 +167,11 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   onGoMe,
   onRefreshL0Plan,
   onOpenStageZero,
+  onNotify,
 }) => {
+  const [poolPanelOpen, setPoolPanelOpen] = useState(false);
+  const [savingPool, setSavingPool] = useState(false);
+
   const activityRows = useLiveQuery(() => db.dailyActivity.toArray(), []);
   const masteredAtomsCount =
     useLiveQuery(
@@ -72,6 +194,56 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
     return Math.ceil((target.getTime() - Date.now()) / (24 * 3600 * 1000));
   }, [profile?.examDate, profile?.pureEnglishMode]);
 
+  const mutedList = useMemo(
+    () => profile?.mutedPlanModules || [],
+    [profile?.mutedPlanModules]
+  );
+  const mutedSet = useMemo(() => new Set<PlanConfigurableModuleId>(mutedList), [mutedList]);
+  const pinnedModule = profile?.pinnedPlanModule;
+  const isPureEnglish = Boolean(profile?.pureEnglishMode);
+
+  const missingActiveOutput = isPureEnglish
+    ? mutedSet.has('sentence_builder')
+    : mutedSet.has('sentence_builder') && mutedSet.has('writing') && mutedSet.has('speaking');
+
+  const hasCustomPool = mutedList.length > 0 || Boolean(pinnedModule);
+
+  const persistPoolPrefs = async (
+    nextMuted: PlanConfigurableModuleId[],
+    nextPinned: PlanConfigurableModuleId | undefined,
+    toastText?: string
+  ) => {
+    setSavingPool(true);
+    try {
+      await db.profile.update('singleton', {
+        mutedPlanModules: nextMuted,
+        pinnedPlanModule: nextPinned,
+      });
+      onRefreshL0Plan();
+      if (toastText && onNotify) onNotify(toastText);
+    } finally {
+      setSavingPool(false);
+    }
+  };
+
+  const handleToggleMute = (modId: PlanConfigurableModuleId) => {
+    const nextMuted = mutedSet.has(modId)
+      ? mutedList.filter((id) => id !== modId)
+      : [...mutedList, modId];
+    const nextPinned = !mutedSet.has(modId) && pinnedModule === modId ? undefined : pinnedModule;
+    void persistPoolPrefs(nextMuted, nextPinned);
+  };
+
+  const handleTogglePin = (modId: PlanConfigurableModuleId) => {
+    if (mutedSet.has(modId)) return;
+    const nextPinned = pinnedModule === modId ? undefined : modId;
+    void persistPoolPrefs(mutedList, nextPinned);
+  };
+
+  const handleResetPoolDefaults = () => {
+    void persistPoolPrefs([], undefined, '已恢复默认每日排课内容池');
+  };
+
   if (!plan) {
     return <div className="p-12 text-center text-sm text-slate-500">正在生成今日整块学习清单...</div>;
   }
@@ -83,6 +255,79 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   const firstUnfinishedIdx = mainSteps.findIndex((s) => !todayCompletedSteps.includes(s.stepId));
   const nextStepIdx = firstUnfinishedIdx === -1 ? 0 : firstUnfinishedIdx;
   const progressPct = Math.round((doneStepsCount / Math.max(1, mainSteps.length)) * 100);
+
+  const renderPoolRow = (item: PoolModuleItem, disabledByPureMode = false) => {
+    const isMuted = mutedSet.has(item.id);
+    const isPinned = pinnedModule === item.id && !isMuted && !disabledByPureMode;
+
+    return (
+      <div
+        key={item.id}
+        data-pool-module={item.id}
+        className={`flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border text-xs transition ${
+          disabledByPureMode
+            ? 'border-slate-200/70 dark:border-slate-800/70 bg-slate-50/70 dark:bg-slate-900/40 opacity-55'
+            : isMuted
+              ? 'border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 text-slate-400'
+              : isPinned
+                ? 'border-blue-500/45 bg-blue-50/50 dark:bg-blue-950/20'
+                : 'border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900'
+        }`}
+      >
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-1.5 font-bold text-slate-800 dark:text-slate-100">
+            <span className={isMuted && !disabledByPureMode ? 'line-through text-slate-400' : ''}>
+              {item.label}
+            </span>
+            {item.isOutput && (
+              <span className="px-1.5 py-0.5 rounded bg-violet-500/12 text-violet-700 dark:text-violet-300 text-[10px] font-bold">
+                主动输出
+              </span>
+            )}
+            {isPinned && (
+              <span className="px-1.5 py-0.5 rounded bg-blue-600/15 text-blue-700 dark:text-blue-300 text-[10px] font-bold">
+                📌 本周主攻
+              </span>
+            )}
+          </div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{item.desc}</div>
+        </div>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            disabled={disabledByPureMode || isMuted || savingPool}
+            onClick={() => handleTogglePin(item.id)}
+            aria-pressed={isPinned}
+            title={isPinned ? '点击取消本周主攻' : '隔天优先排入当日核心整块'}
+            className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 transition disabled:opacity-40 disabled:cursor-not-allowed ${
+              isPinned
+                ? 'border-blue-600 bg-blue-600 text-white'
+                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-500'
+            }`}
+          >
+            <Pin className="w-3 h-3" />
+            <span>{isPinned ? '已设主攻' : '设为本周主攻'}</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={disabledByPureMode || savingPool}
+            onClick={() => handleToggleMute(item.id)}
+            aria-pressed={!isMuted}
+            className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 transition disabled:opacity-40 disabled:cursor-not-allowed ${
+              isMuted
+                ? 'border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500'
+                : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15'
+            }`}
+          >
+            {isMuted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
+            <span>{isMuted ? '已静音' : '已开启'}</span>
+          </button>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="w-full max-w-5xl xl:max-w-6xl mx-auto space-y-5">
@@ -134,6 +379,23 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             )}
             <button
               type="button"
+              onClick={() => setPoolPanelOpen((v) => !v)}
+              aria-expanded={poolPanelOpen}
+              data-toggle-content-pool="true"
+              className={`px-3 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
+                poolPanelOpen || hasCustomPool
+                  ? 'border-blue-500/45 bg-blue-600/10 text-blue-700 dark:text-blue-300'
+                  : 'border-slate-200 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-200'
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>调整今日内容池</span>
+              {hasCustomPool && (
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+              )}
+            </button>
+            <button
+              type="button"
               onClick={onRefreshL0Plan}
               className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-xs font-bold inline-flex items-center gap-1.5"
             >
@@ -142,6 +404,97 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             </button>
           </div>
         </div>
+
+        {/* Collapsible Content Pool Customization Panel (default collapsed) */}
+        {poolPanelOpen && (
+          <div
+            data-content-pool-panel="true"
+            className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-4"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-sm font-extrabold text-slate-900 dark:text-white">
+                  调整今日内容池
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  按需静音暂不练习的模块，或置顶 1 项「本周主攻」（隔天优先排入核心整块），修改即时生效。
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={!hasCustomPool || savingPool}
+                  onClick={handleResetPoolDefaults}
+                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:border-blue-500 inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>一键恢复默认</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPoolPanelOpen(false)}
+                  aria-label="收起内容池面板"
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 dark:hover:bg-slate-800"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Locked FSRS Row */}
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-blue-500/25 bg-blue-50/60 dark:bg-blue-950/25 text-xs">
+              <div className="flex items-center gap-2 font-bold text-blue-900 dark:text-blue-200">
+                <Lock className="w-3.5 h-3.5 shrink-0" />
+                <span>FSRS 记忆复习</span>
+              </div>
+              <span className="px-2 py-0.5 rounded-full bg-blue-600/15 text-blue-700 dark:text-blue-300 text-[11px] font-bold">
+                核心防线 · 固定开启
+              </span>
+            </div>
+
+            {/* Gentle Output Guardrail (Non-Blocking) */}
+            {missingActiveOutput && (
+              <div
+                data-output-guardrail-warning="true"
+                className="flex items-start gap-2 px-3 py-2.5 rounded-xl border border-amber-500/35 bg-amber-50/80 dark:bg-amber-950/25 text-xs text-amber-900 dark:text-amber-200"
+              >
+                <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <span>
+                  当前计划缺少主动输出训练，建议至少保留 1 项（如核心微造句）避免哑巴英语
+                </span>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {/* Foundation 6 */}
+              <div className="space-y-2">
+                <div className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+                  英语基础（6 项）
+                </div>
+                <div className="space-y-1.5">
+                  {FOUNDATION_POOL_ITEMS.map((item) => renderPoolRow(item, false))}
+                </div>
+              </div>
+
+              {/* IELTS 4 */}
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+                    雅思实战（4 项）
+                  </span>
+                  {isPureEnglish && (
+                    <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                      纯英语模式已开启，需先在系统设置关闭后再启用
+                    </span>
+                  )}
+                </div>
+                <div className="space-y-1.5">
+                  {IELTS_POOL_ITEMS.map((item) => renderPoolRow(item, isPureEnglish))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Progress Bar + Primary CTA */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -171,6 +524,8 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
       <div className="space-y-3">
         {mainSteps.map((step, idx) => {
           const done = todayCompletedSteps.includes(step.stepId);
+          const visual = STEP_VISUAL_META[step.module] || STEP_VISUAL_META.fsrs;
+          const StepIcon = visual.Icon;
           return (
             <div
               key={step.stepId}
@@ -192,8 +547,11 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
                 </div>
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold">
-                      {step.badge}
+                    <span
+                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-bold ${visual.badgeCls}`}
+                    >
+                      <StepIcon className="w-3.5 h-3.5" />
+                      <span>{step.badge}</span>
                     </span>
                     <span className="text-slate-400 font-mono">约 {step.estimatedMinutes} 分钟</span>
                   </div>
@@ -215,7 +573,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
                     : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90'
                 }`}
               >
-                <span>{done ? '再练一遍' : '立即开始'}</span>
+                <span>{done ? '再练一遍' : visual.ctaLabel}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

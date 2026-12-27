@@ -34,6 +34,8 @@ describe('V8 Backup Round-Trip, 10 Corrupted Payloads, Legacy V7 Rejection & Siz
       lastActiveDayKey: '2026-12-24',
       onboardingDone: true,
       onboardingStage: 'done',
+      mutedPlanModules: ['fausa', 'speaking'],
+      pinnedPlanModule: 'sentence_builder',
     });
 
     await addOrGetFsrsCard({
@@ -110,6 +112,8 @@ describe('V8 Backup Round-Trip, 10 Corrupted Payloads, Legacy V7 Rejection & Siz
     // 4) Deep compare restored rows
     const restoredProf = await db.profile.get('singleton');
     expect(restoredProf?.targetLevel).toBe('mastery_75_plus');
+    expect(restoredProf?.mutedPlanModules).toEqual(['fausa', 'speaking']);
+    expect(restoredProf?.pinnedPlanModule).toBe('sentence_builder');
     const restoredAtom = await db.atomProgress.get('atom:clinic:spell_double_consonant');
     expect(restoredAtom?.status).toBe('mastered');
     const restoredScreen = await db.vocabScreening.get('rv_001');

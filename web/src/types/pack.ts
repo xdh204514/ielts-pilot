@@ -461,6 +461,29 @@ export interface SpeakingSessionRecord {
   updatedAt: number;
 }
 
+export const PLAN_FOUNDATION_MODULE_IDS = [
+  'vocab_screener',
+  'clinic',
+  'sentences100',
+  'sentence_builder',
+  'immersion_library',
+  'fausa',
+] as const;
+
+export const PLAN_IELTS_MODULE_IDS = [
+  'listening',
+  'reading',
+  'writing',
+  'speaking',
+] as const;
+
+export const PlanConfigurableModuleIdSchema = z.enum([
+  ...PLAN_FOUNDATION_MODULE_IDS,
+  ...PLAN_IELTS_MODULE_IDS,
+]);
+
+export type PlanConfigurableModuleId = z.infer<typeof PlanConfigurableModuleIdSchema>;
+
 export interface PlaylistStep {
   stepId: string;
   module:
@@ -473,6 +496,8 @@ export interface PlaylistStep {
     | 'speaking'
     | 'paraphrase'
     | 'sentences100'
+    | 'sentence_builder'
+    | 'immersion_library'
     | 'fausa';
   badge: string;
   title: string;
@@ -534,4 +559,6 @@ export interface UserProfileRecord {
   backupReminderDisabled?: boolean;
   lastBackupExportedAt?: number;
   catProfile?: CatProfileV8;
+  mutedPlanModules?: PlanConfigurableModuleId[];
+  pinnedPlanModule?: PlanConfigurableModuleId;
 }
