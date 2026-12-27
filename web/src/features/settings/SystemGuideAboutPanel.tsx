@@ -31,8 +31,9 @@ export interface FsrsCurveSvgProps {
   compact?: boolean;
 }
 
-type WordDifficultyMode = 'easy' | 'normal' | 'hard';
+type WordDifficultyMode = 'hard' | 'easy' | 'normal';
 type CompareBaselineMode = 'fixed' | 'frequent' | 'none';
+type RatingDemoId = 'again' | 'hard' | 'good' | 'easy';
 
 interface DecaySegment {
   startDay: number;
@@ -57,11 +58,31 @@ const PLOT_BOTTOM = 194;
 const WORD_DIFFICULTY_OPTIONS: ReadonlyArray<{
   id: WordDifficultyMode;
   label: string;
-  shortHint: string;
+  exampleWord: string;
+  difficultyLabel: string;
+  difficultyTone: string;
 }> = [
-  { id: 'easy', label: '秒答熟词', shortHint: '记忆衰减慢' },
-  { id: 'normal', label: '普通新词', shortHint: '标准遗忘速率' },
-  { id: 'hard', label: '总忘难词', shortHint: '极易遗忘' },
+  {
+    id: 'hard',
+    label: '总忘难词',
+    exampleWord: 'ubiquitous',
+    difficultyLabel: '高难度 D',
+    difficultyTone: 'text-amber-700 dark:text-amber-300',
+  },
+  {
+    id: 'easy',
+    label: '秒答熟词',
+    exampleWord: 'environment',
+    difficultyLabel: '低难度 D',
+    difficultyTone: 'text-emerald-700 dark:text-emerald-300',
+  },
+  {
+    id: 'normal',
+    label: '普通新词',
+    exampleWord: 'sustain',
+    difficultyLabel: '中等难度 D',
+    difficultyTone: 'text-blue-700 dark:text-blue-300',
+  },
 ];
 
 const COMPARE_BASELINE_OPTIONS: ReadonlyArray<{
@@ -72,15 +93,15 @@ const COMPARE_BASELINE_OPTIONS: ReadonlyArray<{
 }> = [
   {
     id: 'fixed',
-    label: '固定表 (1/2/4/7/15天)',
+    label: '艾宾浩斯固定表 (1/2/4/7/15天)',
     trackLabel: '固定表',
-    legendLabel: '传统固定表（一刀切 6 次）',
+    legendLabel: '艾宾浩斯固定表（一刀切 6 次）',
   },
   {
     id: 'frequent',
-    label: '高频死刷 (隔天刷)',
-    trackLabel: '高频死刷',
-    legendLabel: '高频盲刷（隔天过一遍，15 次）',
+    label: '隔天盲刷 (15次)',
+    trackLabel: '隔天盲刷',
+    legendLabel: '隔天盲刷（不管会否都刷 15 次）',
   },
   {
     id: 'none',
@@ -225,6 +246,16 @@ export function evaluateScheduleAtDay(schedule: CurveScheduleSpec, day: number):
   return 100 / (1 + dt / (9 * last.stability));
 }
 
+function getActiveStabilityAtDay(schedule: CurveScheduleSpec, day: number): number {
+  const clamped = Math.max(0, Math.min(MAX_DAY, day));
+  for (const seg of schedule.segments) {
+    if (clamped >= seg.startDay && clamped <= seg.endDay) {
+      return seg.stability;
+    }
+  }
+  return schedule.segments[schedule.segments.length - 1].stability;
+}
+
 function buildSchedulePath(schedule: CurveScheduleSpec, upToDay: number, closedArea = false): string {
   const limit = Math.max(0, Math.min(MAX_DAY, upToDay));
   if (limit <= 0.001) return '';
@@ -280,15 +311,15 @@ function buildTakeawayText(
   if (compareMode === 'none') {
     return {
       badge: `防止跌至 ${baseMinR}%`,
-      summary: `只背不复习 30 天后记忆跌至 ${baseMinR}% 几乎白背；FSRS 仅需 ${fsrsTotal} 次精准拉回，全程稳在 90%↑。`,
+      summary: `只背不复习 30 天后记忆跌至 ${baseMinR}% 几乎白背；FSRS 仅需 ${fsrsTotal} 次精准拉回，每次稳定度 S 递增，全程稳守 90%↑。`,
       tone: 'emerald',
     };
   }
   if (compareMode === 'frequent') {
     const savedPct = Math.round(((baseTotal - fsrsTotal) / baseTotal) * 100);
     return {
-      badge: `省下 ${savedPct}% 无效重复`,
-      summary: `隔天硬刷 30 天要刷 ${baseTotal} 次；FSRS 只在快忘时拉 ${fsrsTotal} 次，省下 ${savedPct}% 时间去学新词。`,
+      badge: `省下 ${savedPct}% 无效刷屏`,
+      summary: `隔天盲刷 30 天硬刷 ${baseTotal} 次（大多在记忆还剩 97% 时白刷）；FSRS 只在快跌破 90% 时拉 ${fsrsTotal} 次，省下 ${savedPct}% 时间。`,
       tone: 'emerald',
     };
   }
@@ -297,32 +328,33 @@ function buildTakeawayText(
     const savedPct = Math.round(((baseTotal - fsrsTotal) / baseTotal) * 100);
     return {
       badge: `熟词少打扰 ${savedPct}%`,
-      summary: `固定表不管熟不熟都硬刷 ${baseTotal} 次（每次保持率都在 96%↑）；FSRS 识别为熟词仅复 ${fsrsTotal} 次。`,
+      summary: `固定表不管熟不熟都硬刷 ${baseTotal} 次（其实保持率一直在 96%↑）；FSRS 识别出低难度 D，稳定度 S 从 4天→19天→45天 飞涨，30 天只复 ${fsrsTotal} 次！`,
       tone: 'emerald',
     };
   }
   if (wordMode === 'hard') {
     return {
-      badge: `避免难词跌破 ${baseMinR}% 忘光`,
-      summary: `固定表在 15→30 天空档让难词跌至 ${baseMinR}% 相当于从零重背；FSRS 自动加密拦截（${fsrsTotal} 次）稳守 90%↑。`,
+      badge: `难词救回：固定表跌至 ${baseMinR}%`,
+      summary: `艾宾浩斯固定表在 7→15→30 天大空档里，让难词跌到 ${baseMinR}% 几乎忘光重背；FSRS 识别出高难度 D，自动放慢间隔增幅（1→2→3→5→8→11天），全程守住 90%↑。`,
       tone: 'amber',
     };
   }
   const savedPct = Math.round(((baseTotal - fsrsTotal) / baseTotal) * 100);
   return {
-    badge: `省时 ${savedPct}% 且更稳`,
-    summary: `传统固定表机械刷 ${baseTotal} 次（前密后松）；FSRS 精准卡准 90% 拐点仅复 ${fsrsTotal} 次，越往后越省心。`,
+    badge: `省时 ${savedPct}% 且坡度越来越平`,
+    summary: `艾宾浩斯固定表机械刷 ${baseTotal} 次（前密后松）；FSRS 每次都在 90% 边缘拉你一把，稳定度 S 顺着 1→3→8→18 天稳步拉长，只需 ${fsrsTotal} 次。`,
     tone: 'blue',
   };
 }
 
 /**
- * Interactive, animated 30-day FSRS vs Baseline forgetting-curve simulator.
+ * Interactive, animated 30-day FSRS vs Ebbinghaus/Baseline forgetting-curve simulator.
+ * Defaults to 'hard' vs 'fixed' so the Ebbinghaus "one-size-fits-all" failure is unmistakable at first glance.
  * Pure inline SVG + React RAF playback (zero charting libraries; light/dark theme native).
  */
 export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) => {
   const gradId = useId().replace(/:/g, '');
-  const [wordMode, setWordMode] = useState<WordDifficultyMode>('normal');
+  const [wordMode, setWordMode] = useState<WordDifficultyMode>('hard');
   const [compareMode, setCompareMode] = useState<CompareBaselineMode>('fixed');
 
   const prefersReducedMotion =
@@ -337,6 +369,8 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
 
   const fsrsSchedule = FSRS_SCHEDULES[wordMode];
   const baselineSchedule = BASELINE_SCHEDULES[compareMode][wordMode];
+  const wordMeta =
+    WORD_DIFFICULTY_OPTIONS.find((o) => o.id === wordMode) || WORD_DIFFICULTY_OPTIONS[0];
   const compareMeta =
     COMPARE_BASELINE_OPTIONS.find((o) => o.id === compareMode) || COMPARE_BASELINE_OPTIONS[0];
 
@@ -423,6 +457,7 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
 
   const fsrsRNow = Math.round(evaluateScheduleAtDay(fsrsSchedule, currentDay));
   const baseRNow = Math.round(evaluateScheduleAtDay(baselineSchedule, currentDay));
+  const activeStabilityNow = getActiveStabilityAtDay(fsrsSchedule, currentDay);
   const fsrsDoneCount = fsrsSchedule.reviewDays.filter((d) => currentDay >= d - 0.05).length;
   const baseDoneCount = baselineSchedule.reviewDays.filter((d) => currentDay >= d - 0.05).length;
 
@@ -460,10 +495,10 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
         compact ? 'p-3 space-y-2.5' : 'p-4 sm:p-5 space-y-3.5'
       }`}
     >
-      {/* Row 1: Interactive Scenario Controls (Word Difficulty × Comparison Method) */}
+      {/* Row 1: Interactive Scenario Controls (Switch Hard vs Easy to immediately see why fixed tables fail!) */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-bold text-slate-500 dark:text-slate-400 mr-0.5">词卡情景：</span>
+          <span className="font-bold text-slate-500 dark:text-slate-400 mr-0.5">切换词卡：</span>
           <div className="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-900 p-0.5 gap-0.5">
             {WORD_DIFFICULTY_OPTIONS.map((opt) => (
               <button
@@ -483,7 +518,7 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-bold text-slate-500 dark:text-slate-400 mr-0.5">对比方式：</span>
+          <span className="font-bold text-slate-500 dark:text-slate-400 mr-0.5">对比：</span>
           <div className="inline-flex flex-wrap rounded-xl bg-slate-200/70 dark:bg-slate-900 p-0.5 gap-0.5">
             {COMPARE_BASELINE_OPTIONS.map((opt) => (
               <button
@@ -502,6 +537,48 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           </div>
         </div>
       </div>
+
+      {/* Live FSRS D/S/R Telemetry Strip (Synchronized with Day Cursor!) */}
+      {!compact && (
+        <div
+          data-fsrs-dsr-hud="true"
+          className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-[11px] sm:text-xs"
+        >
+          <div className="space-y-0.5">
+            <div className="text-slate-400 dark:text-slate-500">当前模拟词卡 · 难度 D</div>
+            <div className="font-extrabold flex flex-wrap items-baseline gap-1.5">
+              <span className="font-mono text-slate-900 dark:text-white">{wordMeta.exampleWord}</span>
+              <span className={`text-[10px] sm:text-[11px] ${wordMeta.difficultyTone}`}>
+                {wordMeta.difficultyLabel}
+              </span>
+            </div>
+          </div>
+          <div className="space-y-0.5 border-l border-slate-100 dark:border-slate-800 pl-2.5">
+            <div className="text-slate-400 dark:text-slate-500">记忆稳定度 S（管用几天）</div>
+            <div className="font-mono font-extrabold text-blue-600 dark:text-blue-400">
+              {activeStabilityNow} 天
+              <span className="font-sans font-normal text-[10px] text-slate-400 ml-1">
+                (越复越长)
+              </span>
+            </div>
+          </div>
+          <div className="space-y-0.5 border-l border-slate-100 dark:border-slate-800 pl-2.5">
+            <div className="text-slate-400 dark:text-slate-500">第 {displayDay} 天记住概率 R</div>
+            <div className="font-mono font-extrabold flex flex-wrap items-baseline gap-1.5">
+              <span className="text-emerald-600 dark:text-emerald-400">FSRS {fsrsRNow}%</span>
+              <span
+                className={`text-[10px] sm:text-[11px] ${
+                  baseRNow < 70
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : 'text-slate-400 dark:text-slate-500'
+                }`}
+              >
+                vs {baseRNow}%
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Row 2: Crisp Legend + Live Takeaway Badge */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
@@ -569,7 +646,7 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           y={PLOT_Y_70}
           width={PLOT_WIDTH}
           height={PLOT_BOTTOM - PLOT_Y_70}
-          className="fill-rose-500/[0.035] dark:fill-rose-500/[0.06]"
+          className="fill-rose-500/[0.04] dark:fill-rose-500/[0.07]"
         />
 
         {/* Horizontal Reference Grid Lines */}
@@ -741,7 +818,7 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           />
         )}
 
-        {/* Quiet-Gap Labels Above Wide FSRS Segments ("免打扰 X 天") */}
+        {/* Quiet-Gap Labels Above Wide FSRS Segments ("S=X天 · 免打扰") */}
         {fsrsSchedule.segments.map((seg, idx) => {
           const spanDays = seg.endDay - seg.startDay;
           const segWidthPx = (spanDays / MAX_DAY) * PLOT_WIDTH;
@@ -751,9 +828,9 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           return (
             <g key={`gap-${idx}`} opacity={visible ? 1 : 0.25}>
               <rect
-                x={midX - 40}
+                x={midX - 46}
                 y={PLOT_TOP - 17}
-                width="80"
+                width="92"
                 height="16"
                 rx="8"
                 className="fill-emerald-500/12 dark:fill-emerald-400/15"
@@ -764,7 +841,7 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
                 textAnchor="middle"
                 className="fill-emerald-700 dark:fill-emerald-300 text-[10px] font-bold"
               >
-                免打扰 {spanDays} 天
+                S={seg.stability}天 免打扰
               </text>
             </g>
           );
@@ -1014,6 +1091,85 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
   );
 };
 
+const RATING_SIMULATOR_ITEMS: ReadonlyArray<{
+  id: RatingDemoId;
+  label: string;
+  nextS: string;
+  dDelta: string;
+  btnCls: string;
+  activeCls: string;
+  headline: string;
+  detail: string;
+}> = [
+  {
+    id: 'again',
+    label: '忘记 (Again)',
+    nextS: 'S：10天 → 3天',
+    dDelta: '难度 D 上调',
+    btnCls: 'border-rose-500/35 bg-rose-500/8 text-rose-700 dark:text-rose-300',
+    activeCls: 'ring-2 ring-rose-500 border-rose-500 bg-rose-500/15',
+    headline: '忘了也不会「一棒子打回第 1 天」',
+    detail:
+      '传统固定表常把遗忘的词清零重头背；FSRS 知道大脑仍有二次学习残留，只会把稳定度 S 回调到约 2–3 天并调高难度 D，帮你短时抢救而不浪费之前的积累。',
+  },
+  {
+    id: 'hard',
+    label: '模糊 (Hard)',
+    nextS: 'S：10天 → 12天',
+    dDelta: '难度 D 略升',
+    btnCls: 'border-amber-500/35 bg-amber-500/8 text-amber-800 dark:text-amber-300',
+    activeCls: 'ring-2 ring-amber-500 border-amber-500 bg-amber-500/15',
+    headline: '想起来很吃力：趁热早点再见一面',
+    detail:
+      '说明这条记忆通道还不够稳固。FSRS 只让稳定度 S 小幅增长（例如 10 天→12 天）并略升难度 D，避免像固定表那样贸然跳到 30 天后彻底忘光。',
+  },
+  {
+    id: 'good',
+    label: '记得 (Good)',
+    nextS: 'S：10天 → 25天',
+    dDelta: '难度 D 保持',
+    btnCls: 'border-blue-500/35 bg-blue-500/8 text-blue-700 dark:text-blue-300',
+    activeCls: 'ring-2 ring-blue-500 border-blue-500 bg-blue-500/15',
+    headline: '卡准 90% 边缘成功提取：记忆暴涨黄金点',
+    detail:
+      '刚好在快忘但还没忘时费点劲想起来，大脑会认为这条信息很重要！稳定度 S 从 10 天直接跃升到约 25 天，遗忘曲线明显变平，接下来大半个月都不打扰你。',
+  },
+  {
+    id: 'easy',
+    label: '秒答 (Easy)',
+    nextS: 'S：10天 → 42天',
+    dDelta: '难度 D 下调',
+    btnCls: 'border-emerald-500/35 bg-emerald-500/8 text-emerald-700 dark:text-emerald-300',
+    activeCls: 'ring-2 ring-emerald-500 border-emerald-500 bg-emerald-500/15',
+    headline: '脱口而出零压力：大幅拉长免打扰窗口',
+    detail:
+      '说明这词对你已经非常轻松。FSRS 下调它的难度 D 并大幅拉长稳定度 S（如直接跳到 42 天后），把每天宝贵的复习名额让给真正容易忘的词。',
+  },
+];
+
+const FSRS_VS_EBBINGHAUS_WINS = [
+  {
+    badge: '优势 1 · 一词一节奏',
+    title: '熟词不刷屏，难词不掉坑',
+    desc: '艾宾浩斯固定表让 2000 个词共用 1/2/4/7/15 天：熟词 98% 还记得却被迫白刷，难词在 15→30 天大空档直接忘光。FSRS 靠难度 D 自动分流，熟词少刷、难词加密护航。',
+  },
+  {
+    badge: '优势 2 · 重学不归零',
+    title: '忘了不会「一棒子打回解放前」',
+    desc: '背过一个月的词偶尔忘了，固定表常粗暴重置回第 1 天重来；FSRS 结合历史稳定度保留记忆残留，回调至更合理的巩固间隔，重学效率更高。',
+  },
+  {
+    badge: '优势 3 · 间隔效应红利',
+    title: '快忘边缘想起，记得反而更牢',
+    desc: '提前刷词（98% 保持率）大脑毫不费力，记忆几乎不增长；卡在 90% 边缘、甚至超期几天依然想起来时，大脑强化信号最强，FSRS 会直接奖励更长间隔。',
+  },
+  {
+    badge: '优势 4 · 全局省力 20%–35%',
+    title: '同样记住 90%，少做 1/3 复习量',
+    desc: '在真实大规模评测中，达到同样的 90% 长期记住率，FSRS 比固定间隔/传统算法少刷 20%–35% 的卡片——每天 30 分钟能省出更多时间练精听、阅读与写作。',
+  },
+] as const;
+
 interface SystemGuideAboutPanelProps {
   section?: string;
   onNotify: (msg: string) => void;
@@ -1095,6 +1251,7 @@ export const SystemGuideAboutPanel: React.FC<SystemGuideAboutPanelProps> = ({
 }) => {
   const fsrsSectionRef = useRef<HTMLElement | null>(null);
   const [highlightFsrs, setHighlightFsrs] = useState(false);
+  const [selectedRatingDemo, setSelectedRatingDemo] = useState<RatingDemoId>('good');
 
   useEffect(() => {
     if (section !== 'fsrs') return;
@@ -1126,6 +1283,10 @@ export const SystemGuideAboutPanel: React.FC<SystemGuideAboutPanelProps> = ({
   const totalCards = fsrsLiveStats?.total ?? 0;
   const dueToday = fsrsLiveStats?.dueToday ?? 0;
   const dueTomorrow = fsrsLiveStats?.dueTomorrow ?? 0;
+
+  const activeRatingMeta =
+    RATING_SIMULATOR_ITEMS.find((item) => item.id === selectedRatingDemo) ||
+    RATING_SIMULATOR_ITEMS[2];
 
   return (
     <div className="max-w-4xl space-y-6 text-sm leading-relaxed">
@@ -1223,53 +1384,150 @@ export const SystemGuideAboutPanel: React.FC<SystemGuideAboutPanelProps> = ({
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-bold">
             <Brain className="w-3.5 h-3.5" />
-            <span>核心记忆引擎 · 内置 FSRS 遗忘曲线</span>
+            <span>核心记忆引擎 · 3 分钟彻底看懂 FSRS vs 艾宾浩斯</span>
           </div>
           <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
-            为什么只复习「快忘的词」，反而记得更牢、花时更少？
+            艾宾浩斯是「死时刻表」，FSRS 是给每张词卡配的「专属记忆导航」
           </h2>
         </div>
 
-        <FsrsCurveSvg />
-
-        {/* 3 plain-Chinese explanations */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
-            <div className="font-extrabold text-slate-900 dark:text-white">
-              1. 告别「1/2/4/7 天一刀切」
+        {/* Step 1: One-Glance Contrast (Ebbinghaus Fixed Schedule vs FSRS) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div className="p-3.5 rounded-xl border border-rose-500/25 bg-rose-50/50 dark:bg-rose-950/15 space-y-1">
+            <div className="font-extrabold text-rose-700 dark:text-rose-300">
+              传统艾宾浩斯表 = 固定公交时刻表
             </div>
             <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-              传统固定艾宾浩斯表把简单词和硬骨头词绑在同一套节奏上，容易熟词刷屏、难词漏复。FSRS 会为<strong>每一张卡</strong>独立追踪难度与记忆稳定度：难词多照面，熟词放心拉长间隔。
+              1885 年测出的是一条<strong>全人类平均曲线</strong>。硬套成 <code>1 / 2 / 4 / 7 / 15 / 30 天</code> 后，不管词多简单还是多难、不管你上次答得有多费劲，全都盲目按同一张日历发车。
             </p>
           </div>
-
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
-            <div className="font-extrabold text-slate-900 dark:text-white">
-              2. 复习页 4 个按钮的实际作用
-            </div>
-            <ul className="space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed">
-              <li>
-                <strong className="text-rose-600 dark:text-rose-400">忘记 (Again)</strong>：短时或次日重来，及时抢救；
-              </li>
-              <li>
-                <strong className="text-amber-700 dark:text-amber-300">模糊 (Hard)</strong>：回忆吃力，缩短间隔趁热巩固；
-              </li>
-              <li>
-                <strong className="text-blue-700 dark:text-blue-300">记得 (Good)</strong>：顺利想起，按曲线稳步拉长；
-              </li>
-              <li>
-                <strong className="text-emerald-700 dark:text-emerald-300">秒答 (Easy)</strong>：脱口而出，大幅拉长减少打扰。
-              </li>
-            </ul>
-          </div>
-
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
-            <div className="font-extrabold text-slate-900 dark:text-white">
-              3. 卡准 90% 临界点精准拉一把
+          <div className="p-3.5 rounded-xl border border-blue-500/25 bg-blue-50/50 dark:bg-blue-950/20 space-y-1">
+            <div className="font-extrabold text-blue-700 dark:text-blue-300">
+              内置 FSRS 模型 = 一词一档的动态预测
             </div>
             <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-              系统会在某张卡的记忆保持率快跌破 90% 时自动推给你复习——既不提前浪费时间，也不拖到彻底忘光再重背，每次成功回忆都会让下一次遗忘变得更慢。
+              基于数亿条真实人类复习记录训练，为<strong>你的每一张词卡</strong>单独追踪 3 个动态指标（R / S / D），实时预测它哪一天快忘掉，只在临近遗忘前拉你一把。
             </p>
+          </div>
+        </div>
+
+        {/* Step 2: The 3 Plain-English Numbers Behind FSRS (R / S / D) */}
+        <div className="space-y-2">
+          <div className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+            FSRS 到底是怎么算「下次哪天复习」的？只需懂 3 个数字：
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1">
+              <div className="flex items-center gap-1.5 font-extrabold text-slate-900 dark:text-white">
+                <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-mono text-[11px]">
+                  R
+                </span>
+                <span>此刻想起概率（盯紧 90%）</span>
+              </div>
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                刚复完是 100%，随天数自然下滑。系统盯住 <strong>90% 警戒线</strong>：还没到快忘绝不打扰，快跌破时立刻推给你。
+              </p>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1">
+              <div className="flex items-center gap-1.5 font-extrabold text-slate-900 dark:text-white">
+                <span className="px-1.5 py-0.5 rounded bg-blue-600/12 text-blue-700 dark:text-blue-300 font-mono text-[11px]">
+                  S
+                </span>
+                <span>记忆稳定度（管用几天）</span>
+              </div>
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                代表「从 100% 掉到 90% 需要几天」。每次成功回忆，<code>S</code> 就会变大（如 1天→4天→12天→30天），<strong>下次复习日 = 今天 + S 天</strong>。
+              </p>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1">
+              <div className="flex items-center gap-1.5 font-extrabold text-slate-900 dark:text-white">
+                <span className="px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-700 dark:text-violet-300 font-mono text-[11px]">
+                  D
+                </span>
+                <span>词卡难度（对你有多难）</span>
+              </div>
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                熟词 <code>D</code> 低，<code>S</code> 每次翻倍飞涨；难词 <code>D</code> 高，<code>S</code> 稳步慢涨、自动加密拦截，绝不让你在长空档里掉队。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Step 3: Animated Interactive 30-Day Simulator (Default: Hard Word vs Ebbinghaus Fixed Table) */}
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+              动手切换「总忘难词 / 秒答熟词」，亲眼看一刀切固定表怎么「两头翻车」：
+            </div>
+            <span className="text-[11px] text-slate-500">支持拖动下方滑块逐天查看 S 与 R 的变化</span>
+          </div>
+          <FsrsCurveSvg />
+        </div>
+
+        {/* Step 4: Interactive 4-Button Rating Sandbox */}
+        <div
+          data-fsrs-rating-sandbox="true"
+          className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-3"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+              复习页 4 个按钮如何改写未来？点一下试试：
+            </div>
+            <span className="text-[11px] text-slate-500">
+              假设这张卡当前稳定度 <strong className="font-mono text-slate-700 dark:text-slate-200">S = 10 天</strong>，今天刚好到期
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {RATING_SIMULATOR_ITEMS.map((item) => {
+              const active = selectedRatingDemo === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSelectedRatingDemo(item.id)}
+                  className={`p-2.5 rounded-xl border text-left transition ${item.btnCls} ${
+                    active ? item.activeCls : 'opacity-85 hover:opacity-100'
+                  }`}
+                >
+                  <div className="text-xs font-extrabold">{item.label}</div>
+                  <div className="text-[10.5px] font-mono font-bold mt-0.5">{item.nextS}</div>
+                  <div className="text-[10px] opacity-80">{item.dDelta}</div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm space-y-1">
+            <div className="font-extrabold text-slate-900 dark:text-white">
+              {activeRatingMeta.headline}
+            </div>
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+              {activeRatingMeta.detail}
+            </p>
+          </div>
+        </div>
+
+        {/* Step 5: 4 Concrete Advantages Over Ebbinghaus Fixed Schedules */}
+        <div className="space-y-2">
+          <div className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+            放大到 2,000 个雅思词时，FSRS 相比艾宾浩斯固定表的 4 大真实优势：
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            {FSRS_VS_EBBINGHAUS_WINS.map((win) => (
+              <div
+                key={win.title}
+                className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1"
+              >
+                <div className="text-[11px] font-bold text-blue-600 dark:text-blue-400">
+                  {win.badge}
+                </div>
+                <div className="font-extrabold text-slate-900 dark:text-white">{win.title}</div>
+                <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{win.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
 
