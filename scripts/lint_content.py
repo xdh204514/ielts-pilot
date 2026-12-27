@@ -54,10 +54,11 @@ PROPER_NOUN_WHITELIST = {
 
 ALLOWED_LICENSES = {
     "CC0", "CC0-1.0",
-    "CC BY", "CC-BY-4.0", "CC BY 4.0",
+    "CC BY", "CC-BY-3.0", "CC BY 3.0", "CC-BY-4.0", "CC BY 4.0",
     "CC BY-SA", "CC-BY-SA-4.0", "CC BY-SA 4.0",
+    "OGL v3.0",
     "MIT", "Apache-2.0",
-    "Public-Domain", "公有领域",
+    "Public-Domain", "Public Domain", "公有领域",
     "CEFR-J-Citation",
 }
 
@@ -144,6 +145,8 @@ def load_v8_packs() -> Dict[str, Tuple[Path, Any]]:
         V8_DIR / "clinic_phonetics.json",
         V8_DIR / "graded_reading.json",
         V8_DIR / "academic_listening.json",
+        V8_DIR / "sentence_builder.json",
+        V8_DIR / "immersion_library.json",
     ]
     packs: Dict[str, Tuple[Path, Any]] = {}
     for p in required:
@@ -719,6 +722,14 @@ def run_all_rules() -> List[RuleReport]:
         gr_path, gr_data = packs["graded_reading.json"]
         for p in gr_data.get("passages", []):
             check_source_obj(rel_path(gr_path), p["passageId"], p)
+    if "sentence_builder.json" in packs:
+        sb_path, sb_data = packs["sentence_builder.json"]
+        for it in sb_data.get("items", []):
+            check_source_obj(rel_path(sb_path), it.get("itemId", "?"), it)
+    if "immersion_library.json" in packs:
+        im_path, im_data = packs["immersion_library.json"]
+        for art in im_data.get("articles", []):
+            check_source_obj(rel_path(im_path), art.get("articleId", "?"), art)
 
     r_src.total_count = src_checked
     r_src.hit_count = len(r_src.hits)
@@ -1071,6 +1082,293 @@ def run_all_rules() -> List[RuleReport]:
     r_topic.passed = r_topic.hit_count == 0
     r_topic.summary_note = f"扫描全部数据包 {topic_checked} 处 topicTag，越界 {r_topic.hit_count} 处"
     reports.append(r_topic)
+
+    # -------------------------------------------------------------------------
+    # 17. L-FOUNDATION-CLEAN: V8.3a foundationGrammarGuides 30-card cleanliness
+    # -------------------------------------------------------------------------
+    r_fg = RuleReport(
+        "L-FOUNDATION-CLEAN",
+        "V8.3a foundationGrammarGuides 保留 30 卡（L1.1 3 卡 + L1.4–L2.6 27 卡）且零 V7 应试腔残留",
+        "30 卡全合规、零 L1.2/L1.3、零考场/大作文/小作文/剑桥/考官违和词",
+    )
+    fg_path, fg_data = packs["ielts_guides.json"]
+    fg_rel = rel_path(fg_path)
+    fg_cards = fg_data.get("foundationGrammarGuides", [])
+    exam_jargon_re = re.compile(
+        r"雅思|剑桥|考场|考官|大作文|小作文|口语\s*Part\s*\d|判零分|0\.5\s*分|7\s*分|6\.5|万能客观开场白|观点题密码|第二阶"
+    )
+    if len(fg_cards) != 30:
+        r_fg.add_hit(fg_rel, "count", f"foundationGrammarGuides 应为 30 卡，当前为 {len(fg_cards)} 卡")
+    phonetics_cnt = 0
+    spine_cnt = 0
+    for c in fg_cards:
+        lid = c.get("sourceLessonId", "")
+        gid = c.get("guideId", "?")
+        if lid in {"L1.2", "L1.3"}:
+            r_fg.add_hit(fg_rel, gid, f"不应保留重复基础课 {lid}")
+        plc = c.get("placement")
+        if lid == "L1.1":
+            if plc != "phonetics":
+                r_fg.add_hit(fg_rel, gid, f"L1.1 卡片缺少 placement='phonetics'，当前为 {plc!r}")
+            else:
+                phonetics_cnt += 1
+        else:
+            if plc != "syntax_spine":
+                r_fg.add_hit(fg_rel, gid, f"{lid} 卡片缺少 placement='syntax_spine'，当前为 {plc!r}")
+            else:
+                spine_cnt += 1
+        check_fields = {k: v for k, v in c.items() if k != "source"}
+        txt = json.dumps(check_fields, ensure_ascii=False)
+        m_ex = exam_jargon_re.search(txt)
+        if m_ex:
+            r_fg.add_hit(fg_rel, gid, f"残留应试腔措辞 {m_ex.group(0)!r}")
+    if phonetics_cnt != 3 or spine_cnt != 27:
+        r_fg.add_hit(fg_rel, "placement_split", f"分布应为 phonetics=3 & syntax_spine=27，当前为 {phonetics_cnt} & {spine_cnt}")
+    r_fg.total_count = len(fg_cards)
+    r_fg.hit_count = len(r_fg.hits)
+    r_fg.passed = r_fg.hit_count == 0
+    r_fg.summary_note = f"核查 {len(fg_cards)} 张基础语法/语音卡（语音 {phonetics_cnt} + 骨架 {spine_cnt}），违规 {r_fg.hit_count} 处"
+    reports.append(r_fg)
+
+    # -------------------------------------------------------------------------
+    # 18. L-SENTENCE-BUILDER: V8.3a 60-sentence micro-builder schema, dedup & self-match
+    # -------------------------------------------------------------------------
+    r_sb = RuleReport(
+        "L-SENTENCE-BUILDER",
+        "V8.3a 微造句题库（6 组 × 10 句 = 60 句）防重复、9 值 topicTag、双版参考与 requiredPatterns 自匹配校验",
+        "60 句零重复、双版参考非空、每条 requiredPatterns 正则合法且能自匹配参考句",
+    )
+    valid_sb_groups = {
+        "sb_core_verbs",
+        "sb_tense_voice",
+        "sb_clauses_mod",
+        "sb_contrast_logic",
+        "sb_it_patterns",
+        "sb_workplace_daily",
+    }
+    valid_sb_levels = {"A2", "B1", "B2"}
+    valid_spine_ids = {"L1.4", "L1.5", "L1.6", "L2.1", "L2.2", "L2.3", "L2.4", "L2.5", "L2.6"}
+    sb_checked = 0
+    if "sentence_builder.json" in packs:
+        sb_path, sb_data = packs["sentence_builder.json"]
+        sb_rel = rel_path(sb_path)
+        sb_items = sb_data.get("items", [])
+        seen_ids: Set[str] = set()
+        seen_zh: Set[str] = set()
+        seen_refs: Set[str] = set()
+        group_counts: Counter[str] = Counter()
+
+        for it in sb_items:
+            sb_checked += 1
+            iid = str(it.get("itemId") or "").strip()
+            gid = str(it.get("groupId") or "").strip()
+            if not iid:
+                r_sb.add_hit(sb_rel, f"idx:{sb_checked}", "缺少 itemId")
+            elif iid in seen_ids:
+                r_sb.add_hit(sb_rel, iid, f"重复 itemId: {iid}")
+            seen_ids.add(iid)
+
+            if gid not in valid_sb_groups:
+                r_sb.add_hit(sb_rel, iid, f"非法 groupId: {gid!r}")
+            else:
+                group_counts[gid] += 1
+
+            l_spine = it.get("linkedSpineId")
+            if l_spine is not None and l_spine not in valid_spine_ids:
+                r_sb.add_hit(sb_rel, iid, f"非法 linkedSpineId: {l_spine!r}")
+
+            ttag = str(it.get("topicTag") or "")
+            if ttag not in valid_topic_tags:
+                r_sb.add_hit(sb_rel, iid, f"非法 topicTag: {ttag!r}")
+
+            lvl = str(it.get("level") or "")
+            if lvl not in valid_sb_levels:
+                r_sb.add_hit(sb_rel, iid, f"非法 level: {lvl!r}")
+
+            zh = str(it.get("zhPrompt") or "").strip()
+            nat = str(it.get("naturalRef") or "").strip()
+            frm = str(it.get("formalRef") or "").strip()
+            skel = str(it.get("keySkeleton") or "").strip()
+            scene = str(it.get("scene") or "").strip()
+            pit = str(it.get("pitfallTip") or "").strip()
+            hints = it.get("hintKeywords")
+            pats = it.get("requiredPatterns")
+
+            if not zh or not nat or not frm or not skel or not scene or not pit:
+                r_sb.add_hit(sb_rel, iid, "存在空字段（zhPrompt / naturalRef / formalRef / keySkeleton / scene / pitfallTip）")
+            if zh in seen_zh:
+                r_sb.add_hit(sb_rel, iid, f"重复 zhPrompt: {zh!r}")
+            seen_zh.add(zh)
+
+            norm_nat = re.sub(r"\s+", " ", nat.lower())
+            norm_frm = re.sub(r"\s+", " ", frm.lower())
+            if norm_nat in seen_refs:
+                r_sb.add_hit(sb_rel, iid, f"重复 naturalRef: {nat!r}")
+            seen_refs.add(norm_nat)
+            if norm_frm == norm_nat:
+                r_sb.add_hit(sb_rel, iid, "formalRef 与 naturalRef 完全相同，未体现双版表达差异")
+
+            if not isinstance(hints, list) or not (2 <= len(hints) <= 4) or not all(isinstance(h, str) and h.strip() for h in hints):
+                r_sb.add_hit(sb_rel, iid, f"hintKeywords 需为 2~4 个非空提示词，当前: {hints!r}")
+
+            if not isinstance(pats, list) or len(pats) == 0:
+                r_sb.add_hit(sb_rel, iid, "requiredPatterns 为空")
+            else:
+                compiled: List[Tuple[str, re.Pattern[str]]] = []
+                for p_str in pats:
+                    if not isinstance(p_str, str) or not p_str.strip():
+                        r_sb.add_hit(sb_rel, iid, f"requiredPatterns 包含空正则: {p_str!r}")
+                        continue
+                    try:
+                        compiled.append((p_str, re.compile(p_str, re.IGNORECASE)))
+                    except re.error as exc:
+                        r_sb.add_hit(sb_rel, iid, f"requiredPatterns 正则编译失败 {p_str!r}: {exc}")
+                nat_all = True
+                frm_all = True
+                for p_str, cre in compiled:
+                    m_nat = bool(cre.search(nat))
+                    m_frm = bool(cre.search(frm))
+                    if not m_nat:
+                        nat_all = False
+                    if not m_frm:
+                        frm_all = False
+                    if not (m_nat or m_frm):
+                        r_sb.add_hit(sb_rel, iid, f"requiredPatterns {p_str!r} 无法匹配 naturalRef 或 formalRef")
+                if compiled and not (nat_all or frm_all):
+                    r_sb.add_hit(sb_rel, iid, "naturalRef 与 formalRef 均未能完整命中全部 requiredPatterns")
+
+        if len(sb_items) != 60:
+            r_sb.add_hit(sb_rel, "total_count", f"微造句总数应为 60 句，当前为 {len(sb_items)} 句")
+        else:
+            for g in sorted(valid_sb_groups):
+                if group_counts[g] != 10:
+                    r_sb.add_hit(sb_rel, f"group:{g}", f"分组 {g} 应为 10 句，当前为 {group_counts[g]} 句")
+    else:
+        r_sb.add_hit("web/public/packs/v8/sentence_builder.json", "missing", "缺少 V8.3a 微造句数据包 sentence_builder.json")
+
+    r_sb.total_count = sb_checked
+    r_sb.hit_count = len(r_sb.hits)
+    r_sb.passed = r_sb.hit_count == 0
+    r_sb.summary_note = f"核查 {sb_checked} 条微造句题目与正则自匹配，违规 {r_sb.hit_count} 处"
+    reports.append(r_sb)
+
+    # -------------------------------------------------------------------------
+    # 19. L-IMMERSION-LIBRARY: V8.3b 16-article 4x4 graded immersion library & MP3 checks
+    # -------------------------------------------------------------------------
+    r_imm = RuleReport(
+        "L-IMMERSION-LIBRARY",
+        "V8.3b 精选精读库（4 体裁 × 4 难度 = 16 篇）词数、版权白名单、禁 ND/NC、9 值 topicTag、cues 与音频校验",
+        "16 篇完整矩阵、单篇 150–480 词、合法开源协议零 ND/NC、句级 cues 递增且 MP3 ≤ 2 MB",
+    )
+    valid_imm_genres = {"workplace_life", "science_society", "speeches_opinion", "stories_essays"}
+    valid_imm_cefrs = {"A2", "B1", "B2", "C1"}
+    nd_nc_re = re.compile(r"\b(?:BY-NC|BY-ND|NC-ND|NC-SA|ND|NC)\b", re.IGNORECASE)
+    imm_checked = 0
+    max_imm_audio_bytes = 2 * 1024 * 1024
+
+    if "immersion_library.json" in packs:
+        im_path, im_data = packs["immersion_library.json"]
+        im_rel = rel_path(im_path)
+        arts = im_data.get("articles", [])
+        seen_art_ids: Set[str] = set()
+        seen_titles: Set[str] = set()
+        matrix_cells: Counter[Tuple[str, str]] = Counter()
+
+        for art in arts:
+            imm_checked += 1
+            aid = str(art.get("articleId") or "").strip()
+            title = str(art.get("title") or "").strip()
+            zh_title = str(art.get("zhTitle") or "").strip()
+            genre = str(art.get("genre") or "").strip()
+            cefr = str(art.get("cefr") or "").strip()
+            ttag = str(art.get("topicTag") or "").strip()
+            text = str(art.get("text") or "").strip()
+            summary_zh = str(art.get("summaryZh") or "").strip()
+            audio_url = str(art.get("audioUrl") or "").strip()
+            cues = art.get("cues")
+            src = art.get("source")
+
+            if not aid:
+                r_imm.add_hit(im_rel, f"idx:{imm_checked}", "缺少 articleId")
+            elif aid in seen_art_ids:
+                r_imm.add_hit(im_rel, aid, f"重复 articleId: {aid}")
+            seen_art_ids.add(aid)
+
+            if not title or not zh_title or not summary_zh:
+                r_imm.add_hit(im_rel, aid or f"idx:{imm_checked}", "缺少 title / zhTitle / summaryZh")
+            elif title.lower() in seen_titles:
+                r_imm.add_hit(im_rel, aid, f"重复标题: {title!r}")
+            seen_titles.add(title.lower())
+
+            if genre not in valid_imm_genres:
+                r_imm.add_hit(im_rel, aid, f"非法 genre: {genre!r}")
+            if cefr not in valid_imm_cefrs:
+                r_imm.add_hit(im_rel, aid, f"非法 cefr: {cefr!r}")
+            if genre in valid_imm_genres and cefr in valid_imm_cefrs:
+                matrix_cells[(genre, cefr)] += 1
+
+            if ttag not in valid_topic_tags:
+                r_imm.add_hit(im_rel, aid, f"非法 topicTag: {ttag!r}")
+
+            wc = count_en_words(text)
+            if not (150 <= wc <= 480):
+                r_imm.add_hit(im_rel, aid, f"词数 {wc} 超出 [150, 480] 范围")
+            declared_wc = art.get("wordCount")
+            if not isinstance(declared_wc, int) or abs(declared_wc - wc) > 5:
+                r_imm.add_hit(im_rel, aid, f"wordCount ({declared_wc}) 与实际词数 ({wc}) 偏差过大")
+
+            if not isinstance(src, dict):
+                r_imm.add_hit(im_rel, aid, "缺少结构化 source 溯源")
+            else:
+                lic = str(src.get("license") or "").strip()
+                origin = str(src.get("origin") or "").strip()
+                attrib = str(src.get("attribution") or "").strip()
+                if not origin or not attrib:
+                    r_imm.add_hit(im_rel, aid, "source.origin 或 source.attribution 为空")
+                if lic not in ALLOWED_LICENSES:
+                    r_imm.add_hit(im_rel, aid, f"source.license 不在白名单内: {lic!r}")
+                if nd_nc_re.search(lic) or nd_nc_re.search(attrib):
+                    r_imm.add_hit(im_rel, aid, f"严禁使用 ND/NC 协议素材: {lic!r}")
+
+            if not isinstance(cues, list) or len(cues) < 4:
+                r_imm.add_hit(im_rel, aid, f"cues 句级时间戳不完整（当前 {len(cues) if isinstance(cues, list) else 0} 条）")
+            else:
+                prev_end = -1.0
+                for c_idx, cue in enumerate(cues):
+                    st_s = float(cue.get("startSec", -1))
+                    en_s = float(cue.get("endSec", -1))
+                    c_txt = str(cue.get("text") or "").strip()
+                    if not c_txt or st_s < 0 or en_s <= st_s:
+                        r_imm.add_hit(im_rel, f"{aid}#cue{c_idx}", f"无效 cue: start={st_s}, end={en_s}")
+                    if prev_end >= 0 and st_s < prev_end - 0.02:
+                        r_imm.add_hit(im_rel, f"{aid}#cue{c_idx}", f"cue 时间戳重叠: {st_s} < {prev_end}")
+                    prev_end = en_s
+
+            if not audio_url.startswith("audio/v8/immersion/") or not audio_url.endswith(".mp3"):
+                r_imm.add_hit(im_rel, aid, f"非法 audioUrl 路径: {audio_url!r}")
+            else:
+                mp3_path = public_dir / audio_url
+                if not mp3_path.exists():
+                    r_imm.add_hit(im_rel, aid, f"缺失对应音频文件: {audio_url}")
+                else:
+                    sz = mp3_path.stat().st_size
+                    if sz <= 1024 or sz > max_imm_audio_bytes:
+                        r_imm.add_hit(im_rel, aid, f"MP3 体积越界 ({sz} bytes，要求 1 KB ~ 2 MB)")
+
+        if len(arts) != 16:
+            r_imm.add_hit(im_rel, "total_count", f"精读库应为 16 篇，当前为 {len(arts)} 篇")
+        for g in sorted(valid_imm_genres):
+            for c in ("A2", "B1", "B2", "C1"):
+                if matrix_cells[(g, c)] != 1:
+                    r_imm.add_hit(im_rel, f"matrix:{g}:{c}", f"矩阵单元 ({g}, {c}) 应为 1 篇，当前 {matrix_cells[(g, c)]} 篇")
+    else:
+        r_imm.add_hit("web/public/packs/v8/immersion_library.json", "missing", "缺少 V8.3b 精读库数据包 immersion_library.json")
+
+    r_imm.total_count = imm_checked
+    r_imm.hit_count = len(r_imm.hits)
+    r_imm.passed = r_imm.hit_count == 0
+    r_imm.summary_note = f"核查 {imm_checked} 篇精读文章、版权白名单、cues 与 MP3 体积，违规 {r_imm.hit_count} 处"
+    reports.append(r_imm)
 
     return reports
 

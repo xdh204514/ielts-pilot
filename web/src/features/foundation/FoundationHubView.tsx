@@ -30,7 +30,7 @@ import {
   UNIFIED_TOPIC_LIST,
   type UnifiedTopicTag,
 } from '../../engine/semanticTokens';
-import type { ClinicOutputCard, ClinicSpellingUnit } from '../../types/v8';
+import type { ClinicOutputCard, ClinicSpellingUnit, ImmersionArticle } from '../../types/v8';
 
 const ParaphraseReflexView = lazyWithRetry(() =>
   import('../../modules/ParaphraseReflexView').then((m) => ({ default: m.ParaphraseReflexView }))
@@ -53,8 +53,14 @@ const RootsWorkshopView = lazyWithRetry(() =>
 const ByocStudioView = lazyWithRetry(() =>
   import('./ByocStudioView').then((m) => ({ default: m.ByocStudioView }))
 );
+const ImmersionLibraryShelf = lazyWithRetry(() =>
+  import('./ImmersionLibraryShelf').then((m) => ({ default: m.ImmersionLibraryShelf }))
+);
 const PhoneticsClinicPanel = lazyWithRetry(() =>
   import('./PhoneticsClinicPanel').then((m) => ({ default: m.PhoneticsClinicPanel }))
+);
+const SentenceBuilderView = lazyWithRetry(() =>
+  import('./SentenceBuilderView').then((m) => ({ default: m.SentenceBuilderView }))
 );
 
 interface FoundationHubViewProps {
@@ -111,7 +117,7 @@ const TAB_GUIDE_CONTENT: Record<
     steps: [
       {
         title: '① 按薄弱项挑选',
-        body: '包含 6 组拼写易错点、5 组常见中式表达纠错、14 组辨音与 8 条音节重音规律，以及 100 句长难句拆解，不必按顺序全做。',
+        body: '包含拼写与中式表达纠错、辨音与真实语流微课、句子骨架 9 讲 + 100 句长难句拆解，以及 60 句核心微造句，按需切换即可。',
       },
       {
         title: '② 5 分钟三步练习',
@@ -124,11 +130,11 @@ const TAB_GUIDE_CONTENT: Record<
     ],
   },
   immersion: {
-    headline: '真实语境输入怎么用？边看剧、读文章边攒生词',
+    headline: '真实语境输入怎么用？精读库 + 看剧 + 自带音视频一步到位',
     steps: [
       {
         title: '① 选择真实材料',
-        body: '在《走遍美国》精听跟读，或在「导入自己的文章」粘贴英文文章或字幕，离线自动标出生词。',
+        body: '可在 16 篇分级精读库按个人 i+1 匹配度点句精听，也可看《走遍美国》或粘贴文章/挂载本地音频与 .vtt/.srt 字幕。',
       },
       {
         title: '② 点词即查即收',
@@ -149,8 +155,8 @@ const FOUNDATION_TABS: Array<{
   desc: string;
 }> = [
   { id: 'vocab', Icon: BookOpen, label: '分级词库', desc: '三档词表 · 快速筛词 · 词根记词 · 同义替换 · 短语搭配' },
-  { id: 'clinic', Icon: Stethoscope, label: '发音、拼写与语法', desc: '拼写与表达纠错 · 辨音与音节规律 · 100 句长难句拆解' },
-  { id: 'immersion', Icon: Headphones, label: '真实语境输入', desc: '《走遍美国》情景对话 · 导入自己的文章 · 个人英文书签' },
+  { id: 'clinic', Icon: Stethoscope, label: '发音、拼写与语法', desc: '拼写与改错 · 辨音与语流 · 句子骨架与长难句 · 60 句核心微造句' },
+  { id: 'immersion', Icon: Headphones, label: '真实语境输入', desc: '《走遍美国》情景对话 · 16 篇精选精读库与自由导入 · 个人英文书签' },
 ];
 
 /**
@@ -199,16 +205,26 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   const [immersionPane, setImmersionPane] = useState<'fausa' | 'vault' | 'byoc'>(
     sub === 'byoc' ? 'byoc' : sub === 'vault' ? 'vault' : 'fausa'
   );
+  const [byocSubView, setByocSubView] = useState<'library' | 'free'>('library');
+  const [activeImmersionArticle, setActiveImmersionArticle] = useState<ImmersionArticle | null>(null);
   useEffect(() => {
     if (sub === 'byoc' || sub === 'vault' || sub === 'fausa') {
       setImmersionPane(sub);
     }
   }, [sub]);
-  const [clinicView, setClinicView] = useState<'overview' | 'phonetics' | 'sentences100'>(
-    sub === 'phonetics' ? 'phonetics' : sub === 'sentences100' ? 'sentences100' : 'overview'
+  const [clinicView, setClinicView] = useState<'overview' | 'phonetics' | 'sentences100' | 'builder'>(
+    sub === 'phonetics'
+      ? 'phonetics'
+      : sub === 'sentences100'
+        ? 'sentences100'
+        : sub === 'builder'
+          ? 'builder'
+          : 'overview'
   );
+  const [activeSpineLessonId, setActiveSpineLessonId] = useState<string | undefined>(undefined);
+  const [activeBuilderGroupId, setActiveBuilderGroupId] = useState<string | undefined>(undefined);
   useEffect(() => {
-    if (sub === 'phonetics' || sub === 'sentences100' || sub === 'overview') {
+    if (sub === 'phonetics' || sub === 'sentences100' || sub === 'overview' || sub === 'builder') {
       setClinicView(sub);
     }
   }, [sub]);
@@ -826,7 +842,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
         </div>
       )}
 
-      {/* 2. PRONUNCIATION, SPELLING & GRAMMAR (3 Peer Sub-Tabs, No Redundant Nesting) */}
+      {/* 2. PRONUNCIATION, SPELLING & GRAMMAR (4 Peer Sub-Tabs, Zero Deep Nesting) */}
       {tab === 'clinic' && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -838,7 +854,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   clinicView === 'overview' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
                 }`}
               >
-                拼写与表达纠错（{spellingUnits.length + outputCards.length} 组）
+                拼写与改错（{spellingUnits.length + outputCards.length} 组）
               </button>
               <button
                 type="button"
@@ -847,7 +863,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   clinicView === 'phonetics' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
                 }`}
               >
-                🎧 辨音与音节规律（14 组 + 8 条）
+                🎧 辨音与语流（14 组 + 8 条 + 3 卡）
               </button>
               <button
                 type="button"
@@ -856,7 +872,17 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   clinicView === 'sentences100' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
                 }`}
               >
-                100 句长难句拆解
+                🦴 句子骨架与长难句（9 讲 + 100 句）
+              </button>
+              <button
+                type="button"
+                data-clinic-builder-tab="true"
+                onClick={() => setClinicView('builder')}
+                className={`px-3 py-1.5 rounded-lg ${
+                  clinicView === 'builder' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+                }`}
+              >
+                ✍️ 核心微造句（60 句）
               </button>
             </div>
           </div>
@@ -950,14 +976,52 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   </div>
                 </div>
               )}
+
+              {/* Natural CTA from Overview to Micro Sentence Builder */}
+              <div className="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-50/60 dark:bg-emerald-950/20 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="space-y-0.5">
+                  <div className="font-extrabold text-emerald-900 dark:text-emerald-200">
+                    ✍️ 练完拼写与改错？去「核心微造句」把中文意图亲手拼成地道英文
+                  </div>
+                  <div className="text-slate-600 dark:text-slate-300">
+                    6 组共 60 句高频骨架实操（动介铁搭 / 时态被动 / 后置定语 / 让步对比 / 职场表达），纯本地实时核对，练完一键收进复习本。
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setClinicView('builder')}
+                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold inline-flex items-center gap-1 shrink-0 transition"
+                >
+                  <span>去练核心微造句</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           ) : clinicView === 'phonetics' ? (
-            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载辨音与音节规律...</div>}>
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载辨音与语流微课...</div>}>
               <PhoneticsClinicPanel onNotify={onNotify} />
             </Suspense>
+          ) : clinicView === 'builder' ? (
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 60 句核心微造句...</div>}>
+              <SentenceBuilderView
+                initialGroupId={activeBuilderGroupId}
+                onJumpToSpine={(lessonId) => {
+                  setActiveSpineLessonId(lessonId);
+                  setClinicView('sentences100');
+                }}
+                onNotify={onNotify}
+              />
+            </Suspense>
           ) : (
-            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 100 句长难句拆解...</div>}>
-              <HundredSentencesView />
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载句子骨架与 100 句长难句拆解...</div>}>
+              <HundredSentencesView
+                initialSpineLessonId={activeSpineLessonId}
+                onJumpToBuilderGroup={(groupId) => {
+                  setActiveBuilderGroupId(groupId);
+                  setClinicView('builder');
+                }}
+                onNotify={onNotify}
+              />
             </Suspense>
           )}
         </div>
@@ -983,7 +1047,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 immersionPane === 'byoc' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
               }`}
             >
-              ✨ 导入自己的文章
+              ✨ 精选精读库与自由导入
             </button>
             <button
               type="button"
@@ -1004,7 +1068,59 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 onNotify={onNotify}
               />
             ) : immersionPane === 'byoc' ? (
-              <ByocStudioView onNotify={onNotify} />
+              <div className="space-y-4">
+                {/* Lightweight 2-view toggle: 16-Article Graded Library (default) vs Free Import */}
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <button
+                    type="button"
+                    data-byoc-subview-btn="library"
+                    onClick={() => {
+                      setByocSubView('library');
+                      setActiveImmersionArticle(null);
+                    }}
+                    className={`px-3.5 py-2 rounded-xl border font-extrabold transition ${
+                      byocSubView === 'library'
+                        ? 'border-blue-600 bg-blue-600/8 text-blue-700 dark:text-blue-300'
+                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    📚 精选分级精读库（16 篇）
+                  </button>
+                  <button
+                    type="button"
+                    data-byoc-subview-btn="free"
+                    onClick={() => {
+                      setByocSubView('free');
+                      setActiveImmersionArticle(null);
+                    }}
+                    className={`px-3.5 py-2 rounded-xl border font-extrabold transition ${
+                      byocSubView === 'free'
+                        ? 'border-blue-600 bg-blue-600/8 text-blue-700 dark:text-blue-300'
+                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    📋 自由导入（粘贴文章 / 拖入本地音频与字幕）
+                  </button>
+                </div>
+
+                {byocSubView === 'library' && !activeImmersionArticle ? (
+                  <ImmersionLibraryShelf
+                    onSelectArticle={(article) => setActiveImmersionArticle(article)}
+                    onSwitchToFreeImport={() => {
+                      setActiveImmersionArticle(null);
+                      setByocSubView('free');
+                    }}
+                  />
+                ) : (
+                  <ByocStudioView
+                    initialArticle={activeImmersionArticle}
+                    onBackToLibrary={
+                      activeImmersionArticle ? () => setActiveImmersionArticle(null) : undefined
+                    }
+                    onNotify={onNotify}
+                  />
+                )}
+              </div>
             ) : (
               <BookmarkVaultView onNotify={onNotify} />
             )}

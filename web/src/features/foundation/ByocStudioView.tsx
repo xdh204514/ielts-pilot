@@ -1,21 +1,39 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  ArrowLeft,
   BookPlus,
   Check,
+  CheckCircle2,
   FileText,
+  Headphones,
   Layers,
+  Pause,
+  Play,
+  Repeat,
   RotateCcw,
+  SkipBack,
+  SkipForward,
   Sparkles,
+  Upload,
   Volume2,
+  X,
 } from 'lucide-react';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
-import { addOrGetFsrsCard, db, FSRS_MASTERED_STABILITY_DAYS } from '../../db/db';
-import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
+import {
+  addOrGetFsrsCard,
+  db,
+  FSRS_MASTERED_STABILITY_DAYS,
+  recordItemOutcome,
+  recordPracticeActivity,
+} from '../../db/db';
+import { playPronunciation, registerAudioStopHook, stopAllAudio } from '../../engine/audioEngine';
 import {
   analyzeByocCorpus,
   buildByocDictoglossParagraph,
+  classifyCoverageBand,
+  parseSubtitleCues,
   type ByocWordItem,
 } from '../../engine/byocEngine';
 import {
@@ -31,10 +49,29 @@ import {
   type LookupDictPack,
 } from '../../engine/wordLookup';
 import type { WritingModelParagraph } from '../../types/pack';
-import type { V8RootLookupIndex } from '../../types/v8';
+import type { ImmersionArticle, ImmersionCue, V8RootLookupIndex } from '../../types/v8';
 
 interface ByocStudioViewProps {
+  initialArticle?: ImmersionArticle | null;
+  onBackToLibrary?: () => void;
   onNotify: (msg: string) => void;
+}
+
+const SPEED_OPTIONS = [0.75, 1, 1.25] as const;
+
+function resolvePublicAssetUrl(relPath: string): string {
+  const baseUrl =
+    (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
+  const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  return `${cleanBase}${relPath.replace(/^\/+/, '')}`;
+}
+
+function formatSecClock(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return '0:00';
+  const total = Math.floor(sec);
+  const mins = Math.floor(total / 60);
+  const rem = total % 60;
+  return `${mins}:${String(rem).padStart(2, '0')}`;
 }
 
 const SAMPLE_ARTICLE = `Although remote collaboration tools have dramatically accelerated software delivery, many engineering teams report that unstructured asynchronous discussions still obscure accountability. Consequently, high-performing organizations establish explicit decision logs that separate empirical observations from tentative hypotheses. When new contributors inspect these concise records, they reconstruct the rationale behind architectural trade-offs without interrupting senior maintainers.`;
@@ -56,14 +93,33 @@ However, retrofitting car-dependent suburbs requires substantial municipal inves
  * - ContextualTutorDrawer (ADR-11 Node #4: `byoc_syntax`) mounted ONLY for syntax breakdown,
  *   STRICTLY hidden during Dictogloss answering/cloze mode.
  */
-export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
-  const [rawText, setRawText] = useState('');
+export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
+  initialArticle = null,
+  onBackToLibrary,
+  onNotify,
+}) => {
+  const [rawText, setRawText] = useState(initialArticle?.text || '');
   const [chunkIndex, setChunkIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<'radar' | 'syntax' | 'dictogloss'>('radar');
   const [cefrFilter, setCefrFilter] = useState<'all' | 'B1' | 'B2' | 'C1+' | 'roots'>('all');
   const [selectedSentenceIds, setSelectedSentenceIds] = useState<string[]>([]);
   const [activeSyntaxSentenceId, setActiveSyntaxSentenceId] = useState<string | null>(null);
   const [enrolledNow, setEnrolledNow] = useState<Record<string, boolean>>({});
+
+  // Local media & synchronized cue player state (strictly memory ObjectURL, NEVER IndexedDB)
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const localAudioUrlRef = useRef<string | null>(null);
+  const [localAudioUrl, setLocalAudioUrl] = useState<string | null>(null);
+  const [localAudioName, setLocalAudioName] = useState<string>('');
+  const [localSubtitleName, setLocalSubtitleName] = useState<string>('');
+  const [localCues, setLocalCues] = useState<ImmersionCue[]>([]);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [audioCurrentSec, setAudioCurrentSec] = useState(0);
+  const [audioDurationSec, setAudioDurationSec] = useState(0);
+  const [playbackRate, setPlaybackRate] = useState<number>(1);
+  const [loopSingleCue, setLoopSingleCue] = useState(false);
+  const [activeCueIdx, setActiveCueIdx] = useState<number>(0);
+  const [audioFallbackTts, setAudioFallbackTts] = useState(false);
 
   // Local dictionary & root index (100% offline cached JSON packs)
   const [dict, setDict] = useState<LookupDictPack | null>(null);
@@ -80,6 +136,25 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
   const fsrsCards = useLiveQuery(() => db.fsrsCards.toArray(), []) ?? [];
   const screenedKnown =
     useLiveQuery(() => db.vocabScreening.where('decision').equals('known').toArray(), []) ?? [];
+  const articleProgressRow = useLiveQuery(
+    async () =>
+      initialArticle
+        ? await db.itemProgress.get(`immersion:${initialArticle.articleId}`)
+        : undefined,
+    [initialArticle?.articleId]
+  );
+  const isArticleCompleted = articleProgressRow?.status === 'mastered';
+
+  const revokeLocalAudioUrl = () => {
+    if (localAudioUrlRef.current) {
+      try {
+        URL.revokeObjectURL(localAudioUrlRef.current);
+      } catch {
+        // Ignore revoke errors
+      }
+      localAudioUrlRef.current = null;
+    }
+  };
 
   useEffect(() => {
     let alive = true;
@@ -92,11 +167,214 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
       setRootIndex(r);
       setLoadingPacks(false);
     });
+    const unhook = registerAudioStopHook(() => {
+      const el = audioRef.current;
+      if (el && !el.paused) {
+        el.pause();
+      }
+      setIsPlaying(false);
+    });
     return () => {
       alive = false;
+      unhook();
+      revokeLocalAudioUrl();
       stopAllAudio();
     };
   }, []);
+
+  // Sync incoming library article cleanly
+  useEffect(() => {
+    stopAllAudio();
+    setIsPlaying(false);
+    setAudioCurrentSec(0);
+    setAudioDurationSec(initialArticle?.durationSec || 0);
+    setActiveCueIdx(0);
+    setLoopSingleCue(false);
+    setAudioFallbackTts(false);
+    if (initialArticle) {
+      setRawText(initialArticle.text);
+    }
+  }, [initialArticle?.articleId]);
+
+  const activeAudioSrc = useMemo(() => {
+    if (localAudioUrl) return localAudioUrl;
+    if (initialArticle?.audioUrl) return resolvePublicAssetUrl(initialArticle.audioUrl);
+    return null;
+  }, [localAudioUrl, initialArticle?.audioUrl]);
+
+  const parsedPastedCues = useMemo(() => {
+    if (initialArticle || localCues.length > 0) return [];
+    if (!localAudioUrl) return [];
+    return parseSubtitleCues(rawText);
+  }, [initialArticle, localCues.length, localAudioUrl, rawText]);
+
+  const activeCues: readonly ImmersionCue[] = useMemo(() => {
+    if (initialArticle?.cues && initialArticle.cues.length > 0) return initialArticle.cues;
+    if (localCues.length > 0) return localCues;
+    return parsedPastedCues;
+  }, [initialArticle?.cues, localCues, parsedPastedCues]);
+
+  const activeSourceLabel = initialArticle
+    ? `精读库 · ${initialArticle.zhTitle}`
+    : localAudioName
+      ? `本地语料 · ${localAudioName}`
+      : '导入的文章';
+
+  // Keep audio element playbackRate synchronized
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.playbackRate = playbackRate;
+    }
+  }, [playbackRate]);
+
+  const handleSelectLocalAudio = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    stopAllAudio();
+    revokeLocalAudioUrl();
+    const nextUrl = URL.createObjectURL(file);
+    localAudioUrlRef.current = nextUrl;
+    setLocalAudioUrl(nextUrl);
+    setLocalAudioName(file.name);
+    setAudioFallbackTts(false);
+    setAudioCurrentSec(0);
+    setAudioDurationSec(0);
+    setIsPlaying(false);
+    onNotify(`已载入本地音频「${file.name}」（纯内存播放，不占用本地数据库空间）`);
+  };
+
+  const handleSelectLocalSubtitle = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const content = await file.text();
+      const cues = parseSubtitleCues(content);
+      setLocalSubtitleName(file.name);
+      setLocalCues(cues);
+      setActiveCueIdx(0);
+      if (cues.length > 0) {
+        setRawText(cues.map((c) => c.text).join('\n'));
+        onNotify(`已解析字幕「${file.name}」共 ${cues.length} 句时间轴，点击任意句可跳播！`);
+      } else {
+        setRawText(content);
+        onNotify(`未检测到标准 VTT/SRT 时间轴，已按纯文本载入「${file.name}」。`);
+      }
+    } catch {
+      onNotify('读取字幕文件失败，请确认文件为 UTF-8 编码的 .vtt 或 .srt。');
+    }
+  };
+
+  const handleClearLocalMedia = () => {
+    stopAllAudio();
+    revokeLocalAudioUrl();
+    setLocalAudioUrl(null);
+    setLocalAudioName('');
+    setLocalSubtitleName('');
+    setLocalCues([]);
+    setIsPlaying(false);
+    setAudioCurrentSec(0);
+    setAudioDurationSec(0);
+    setActiveCueIdx(0);
+    setAudioFallbackTts(false);
+  };
+
+  const speakCueFallback = (cueIdx: number) => {
+    const targetCue = activeCues[cueIdx];
+    const speakText = targetCue?.text || analysis.cleanedText.slice(0, 600);
+    if (!speakText) return;
+    playPronunciation({ text: speakText, rate: playbackRate, accent: 'en-GB' });
+  };
+
+  const handleToggleAudioPlay = () => {
+    const el = audioRef.current;
+    if (!activeAudioSrc || audioFallbackTts || !el) {
+      speakCueFallback(activeCueIdx);
+      return;
+    }
+    if (!el.paused) {
+      el.pause();
+      setIsPlaying(false);
+      return;
+    }
+    el.playbackRate = playbackRate;
+    void el
+      .play()
+      .then(() => {
+        setIsPlaying(true);
+      })
+      .catch(() => {
+        setAudioFallbackTts(true);
+        setIsPlaying(false);
+        speakCueFallback(activeCueIdx);
+        onNotify('音频暂不可用，已自动切换为系统朗读。');
+      });
+  };
+
+  const handleSeekAndPlayCue = (cueIdx: number) => {
+    const cue = activeCues[cueIdx];
+    if (!cue) return;
+    setActiveCueIdx(cueIdx);
+    const el = audioRef.current;
+    if (!activeAudioSrc || audioFallbackTts || !el) {
+      playPronunciation({ text: cue.text, rate: playbackRate, accent: 'en-GB' });
+      return;
+    }
+    try {
+      el.currentTime = cue.startSec;
+      el.playbackRate = playbackRate;
+      void el
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {
+          setAudioFallbackTts(true);
+          setIsPlaying(false);
+          playPronunciation({ text: cue.text, rate: playbackRate, accent: 'en-GB' });
+        });
+    } catch {
+      setAudioFallbackTts(true);
+      playPronunciation({ text: cue.text, rate: playbackRate, accent: 'en-GB' });
+    }
+  };
+
+  const handleAudioTimeUpdate = () => {
+    const el = audioRef.current;
+    if (!el) return;
+    const now = el.currentTime;
+    setAudioCurrentSec(now);
+    if (activeCues.length === 0) return;
+
+    if (loopSingleCue) {
+      const currentCue = activeCues[activeCueIdx];
+      if (currentCue && now >= currentCue.endSec - 0.03) {
+        el.currentTime = currentCue.startSec;
+        return;
+      }
+    }
+
+    const foundIdx = activeCues.findIndex((c) => now >= c.startSec - 0.08 && now <= c.endSec + 0.12);
+    if (foundIdx >= 0 && foundIdx !== activeCueIdx) {
+      setActiveCueIdx(foundIdx);
+    }
+  };
+
+  const handleMarkArticleCompleted = async () => {
+    if (!initialArticle) return;
+    await recordItemOutcome({
+      itemId: `immersion:${initialArticle.articleId}`,
+      module: 'immersion_library',
+      chapterId: initialArticle.genre,
+      isCorrect: true,
+    });
+    try {
+      await recordPracticeActivity({ field: 'readingCount' });
+    } catch {
+      // Non-blocking activity telemetry (Guardrails §2.4)
+    }
+    playSuccessDing();
+    onNotify(`🎉 已标记「${initialArticle.zhTitle}」为已完成精读！`);
+  };
 
   const { knownWords, enrolledWords } = useMemo(() => {
     const known = new Set<string>();
@@ -176,7 +454,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
   const handleEnrollByocWord = async (w: ByocWordItem) => {
     const res = await addOrGetFsrsCard({
       itemId: `byoc_vocab:${w.headword}`,
-      source: '导入的文章',
+      source: activeSourceLabel,
       cardType: 'vocab',
       snapshot: {
         word: w.headword,
@@ -194,7 +472,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
         detail: `${w.pos ? `${w.pos} ` : ''}${w.zh}`,
       },
       encounter: {
-        sourceLabel: '导入的文章',
+        sourceLabel: activeSourceLabel,
         sentence: w.sampleSentence,
       },
     });
@@ -218,7 +496,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
     for (const w of targets) {
       const res = await addOrGetFsrsCard({
         itemId: `byoc_vocab:${w.headword}`,
-        source: '导入的文章',
+        source: activeSourceLabel,
         cardType: 'vocab',
         snapshot: {
           word: w.headword,
@@ -236,7 +514,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
           detail: `${w.pos ? `${w.pos} ` : ''}${w.zh}`,
         },
         encounter: {
-          sourceLabel: '导入的文章',
+          sourceLabel: activeSourceLabel,
           sentence: w.sampleSentence,
         },
       });
@@ -323,103 +601,368 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
     );
   };
 
+  const coverageMeta = useMemo(
+    () => classifyCoverageBand(analysis.estimatedCoveragePct),
+    [analysis.estimatedCoveragePct]
+  );
+
   return (
-    <div data-lookup-source="导入的文章" data-byoc-studio="true" className="space-y-4">
-      {/* Header & Input Card */}
-      <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5 text-xs">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1">
-            <div className="text-sm sm:text-base font-extrabold flex items-center gap-2">
-              <FileText className="w-4 h-4 text-blue-600" />
-              <span>导入自己的文章（完全离线处理）</span>
+    <div data-lookup-source={activeSourceLabel} data-byoc-studio="true" className="space-y-4">
+      {/* Mode A: Built-in Library Article Banner */}
+      {initialArticle ? (
+        <div
+          data-immersion-active-article={initialArticle.articleId}
+          className="p-4 sm:p-5 rounded-2xl border border-blue-500/30 bg-white dark:bg-slate-900 space-y-3 text-xs"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {onBackToLibrary && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    stopAllAudio();
+                    onBackToLibrary();
+                  }}
+                  className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1 transition"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>返回精读库</span>
+                </button>
+              )}
+              <span className="px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono font-extrabold">
+                {initialArticle.cefr}
+              </span>
+              <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
+                {initialArticle.synthesisLabel || '合成语音（Kokoro）'}
+              </span>
+              <span
+                data-byoc-origin-badge="original"
+                className="px-2 py-0.5 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold"
+              >
+                📄 精读原文（{initialArticle.source.license}）
+              </span>
+              <span
+                data-byoc-origin-badge="ai"
+                className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-900 dark:text-amber-200 font-bold"
+              >
+                ✨ AI 拓展表达（按需展开）
+              </span>
             </div>
-            <p className="text-slate-500 leading-relaxed">
-              粘贴任意英文文章、工作邮件、论文段落或 SRT/VTT 字幕，离线自动标出生词、同根词与长难句，可一键生成文章挖空复原练习并将原句加入复习本。
-            </p>
+
+            <button
+              type="button"
+              data-mark-immersion-done="true"
+              onClick={() => void handleMarkArticleCompleted()}
+              className={`px-3.5 py-1.5 rounded-xl font-extrabold inline-flex items-center gap-1.5 transition ${
+                isArticleCompleted
+                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35'
+                  : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+              }`}
+            >
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>{isArticleCompleted ? '已完成精读 ✓' : '标记已精读'}</span>
+            </button>
           </div>
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setRawText(SAMPLE_ARTICLE)}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold"
-            >
-              填入技术文章示例
-            </button>
-            <button
-              type="button"
-              onClick={() => setRawText(SAMPLE_SUBTITLE)}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold"
-            >
-              填入字幕示例
-            </button>
-            {rawText && (
+
+          <div className="space-y-1">
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+              {initialArticle.title}
+            </h2>
+            <div className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
+              {initialArticle.zhTitle}
+            </div>
+            <p className="text-slate-500 leading-relaxed">{initialArticle.summaryZh}</p>
+            <div className="text-[11px] text-slate-400">
+              来源与许可：{initialArticle.source.attribution || initialArticle.source.origin}（{initialArticle.source.license}）
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* Mode B: Free BYOC Paste & Local Audio/Subtitle Input Card */
+        <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5 text-xs">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-1">
+              <div className="text-sm sm:text-base font-extrabold flex items-center gap-2">
+                <FileText className="w-4 h-4 text-blue-600" />
+                <span>自由导入（粘贴文章 / 挂载本地音频与字幕）</span>
+              </div>
+              <p className="text-slate-500 leading-relaxed">
+                粘贴任意英文文章、工作邮件、论文段落或 SRT/VTT 字幕，或挂载本机 MP3/M4A/WAV + 字幕联动精听（纯浏览器内存播放，不上传、不写入数据库）。
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
-                onClick={() => setRawText('')}
-                className="px-2.5 py-1.5 rounded-lg border border-rose-500/30 text-rose-600 font-bold"
+                onClick={() => setRawText(SAMPLE_ARTICLE)}
+                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold"
               >
-                清空
+                填入技术文章示例
               </button>
+              <button
+                type="button"
+                onClick={() => setRawText(SAMPLE_SUBTITLE)}
+                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold"
+              >
+                填入字幕示例
+              </button>
+              {rawText && (
+                <button
+                  type="button"
+                  onClick={() => setRawText('')}
+                  className="px-2.5 py-1.5 rounded-lg border border-rose-500/30 text-rose-600 font-bold"
+                >
+                  清空
+                </button>
+              )}
+            </div>
+          </div>
+
+          <textarea
+            rows={5}
+            value={rawText}
+            onChange={(e) => setRawText(e.target.value)}
+            placeholder="在此粘贴英文文章、技术文档、播客逐字稿或 SRT/WebVTT 字幕（纯本地离线解析，不上传任何文本）..."
+            className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500"
+          />
+
+          {/* Optional Local Audio + VTT/SRT Subtitle Mount */}
+          <div
+            data-byoc-local-media-zone="true"
+            className="p-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-2.5"
+          >
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+              <Headphones className="w-4 h-4 text-blue-600 shrink-0" />
+              <span className="font-bold">🎧 挂载本地音频（MP3/M4A/WAV）与字幕（.vtt/.srt）</span>
+              {localAudioName && (
+                <span className="px-2 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono font-bold truncate max-w-[200px]" title={localAudioName}>
+                  🎵 {localAudioName}
+                </span>
+              )}
+              {localSubtitleName && (
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-mono font-bold truncate max-w-[200px]" title={localSubtitleName}>
+                  📝 {localSubtitleName}（{localCues.length} 句）
+                </span>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <label className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold cursor-pointer inline-flex items-center gap-1 transition">
+                <Upload className="w-3 h-3" />
+                <span>选本地音频</span>
+                <input
+                  type="file"
+                  accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac"
+                  onChange={handleSelectLocalAudio}
+                  className="hidden"
+                />
+              </label>
+              <label className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 font-bold cursor-pointer inline-flex items-center gap-1 transition">
+                <Upload className="w-3 h-3" />
+                <span>选 .vtt / .srt 字幕</span>
+                <input
+                  type="file"
+                  accept=".vtt,.srt,text/vtt,text/plain"
+                  onChange={(e) => void handleSelectLocalSubtitle(e)}
+                  className="hidden"
+                />
+              </label>
+              {(localAudioUrl || localCues.length > 0) && (
+                <button
+                  type="button"
+                  onClick={handleClearLocalMedia}
+                  title="卸载本地音频并释放内存"
+                  className="px-2 py-1.5 rounded-lg border border-rose-500/30 text-rose-600 font-bold inline-flex items-center gap-1"
+                >
+                  <X className="w-3 h-3" />
+                  <span>卸载</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Explicit Source Distinction Legend */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px]">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                data-byoc-origin-badge="original"
+                className="px-2 py-0.5 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold"
+              >
+                📄 原文例句（用户语料直出）
+              </span>
+              <span
+                data-byoc-origin-badge="ai"
+                className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-900 dark:text-amber-200 font-bold"
+              >
+                ✨ AI 拓展表达（按需展开）
+              </span>
+              {analysis.wasSubtitleCleaned && (
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold">
+                  ✓ 已自动清理 SRT/VTT 时间轴
+                </span>
+              )}
+            </div>
+
+            {analysis.totalChunks > 1 && (
+              <div className="flex items-center gap-1.5 font-mono">
+                <span className="text-slate-500">大文本自动分片防卡顿：</span>
+                <button
+                  type="button"
+                  disabled={chunkIndex <= 0}
+                  onClick={() => setChunkIndex((i) => Math.max(0, i - 1))}
+                  className="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 disabled:opacity-40 font-bold"
+                >
+                  上片
+                </button>
+                <span className="font-bold">
+                  {chunkIndex + 1} / {analysis.totalChunks}
+                </span>
+                <button
+                  type="button"
+                  disabled={chunkIndex >= analysis.totalChunks - 1}
+                  onClick={() => setChunkIndex((i) => Math.min(analysis.totalChunks - 1, i + 1))}
+                  className="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 disabled:opacity-40 font-bold"
+                >
+                  下片
+                </button>
+              </div>
             )}
           </div>
         </div>
+      )}
 
-        <textarea
-          rows={5}
-          value={rawText}
-          onChange={(e) => setRawText(e.target.value)}
-          placeholder="在此粘贴英文文章、技术文档、播客逐字稿或 SRT/WebVTT 字幕（纯本地离线解析，不上传任何文本）..."
-          className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500"
-        />
+      {/* Synchronized Audio + Sentence Cue Player Bar (for Library Articles OR Local Audio/Subtitle) */}
+      {(activeAudioSrc || activeCues.length > 0) && (
+        <div
+          data-byoc-audio-player="true"
+          className="p-3.5 sm:p-4 rounded-2xl border border-blue-500/30 bg-blue-50/50 dark:bg-blue-950/20 space-y-2.5 text-xs"
+        >
+          {activeAudioSrc && (
+            <audio
+              ref={audioRef}
+              src={activeAudioSrc}
+              preload="metadata"
+              onLoadedMetadata={(e) => {
+                const dur = e.currentTarget.duration;
+                if (Number.isFinite(dur) && dur > 0) setAudioDurationSec(dur);
+              }}
+              onTimeUpdate={handleAudioTimeUpdate}
+              onEnded={() => {
+                if (loopSingleCue && activeCues[activeCueIdx] && audioRef.current) {
+                  audioRef.current.currentTime = activeCues[activeCueIdx].startSec;
+                  void audioRef.current.play().catch(() => {});
+                } else {
+                  setIsPlaying(false);
+                }
+              }}
+              onError={() => {
+                setAudioFallbackTts(true);
+                setIsPlaying(false);
+              }}
+            />
+          )}
 
-        {/* Explicit Source Distinction Legend */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px]">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              data-byoc-origin-badge="original"
-              className="px-2 py-0.5 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold"
-            >
-              📄 原文例句（用户语料直出）
-            </span>
-            <span
-              data-byoc-origin-badge="ai"
-              className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-900 dark:text-amber-200 font-bold"
-            >
-              ✨ AI 拓展表达（按需展开）
-            </span>
-            {analysis.wasSubtitleCleaned && (
-              <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold">
-                ✓ 已自动清理 SRT/VTT 时间轴
-              </span>
-            )}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleToggleAudioPlay}
+                className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold inline-flex items-center gap-1.5 transition"
+              >
+                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                <span>
+                  {audioFallbackTts
+                    ? '系统朗读当前句'
+                    : isPlaying
+                      ? '暂停播放'
+                      : '播放精听音频'}
+                </span>
+              </button>
+
+              {activeCues.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    title="上一句"
+                    onClick={() => handleSeekAndPlayCue(Math.max(0, activeCueIdx - 1))}
+                    className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500"
+                  >
+                    <SkipBack className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    title="下一句"
+                    onClick={() =>
+                      handleSeekAndPlayCue(Math.min(activeCues.length - 1, activeCueIdx + 1))
+                    }
+                    className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500"
+                  >
+                    <SkipForward className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLoopSingleCue((v) => !v)}
+                    className={`px-2.5 py-1.5 rounded-lg border font-bold inline-flex items-center gap-1 transition ${
+                      loopSingleCue
+                        ? 'bg-emerald-600 text-white border-emerald-600'
+                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    <Repeat className="w-3.5 h-3.5" />
+                    <span>{loopSingleCue ? '单句循环中' : '单句循环'}</span>
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] text-slate-500">语速：</span>
+              {SPEED_OPTIONS.map((spd) => (
+                <button
+                  key={spd}
+                  type="button"
+                  onClick={() => setPlaybackRate(spd)}
+                  className={`px-2 py-1 rounded-lg font-mono font-bold text-[11px] transition ${
+                    playbackRate === spd
+                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+                      : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  {spd}x
+                </button>
+              ))}
+            </div>
           </div>
 
-          {analysis.totalChunks > 1 && (
-            <div className="flex items-center gap-1.5 font-mono">
-              <span className="text-slate-500">大文本自动分片防卡顿：</span>
-              <button
-                type="button"
-                disabled={chunkIndex <= 0}
-                onClick={() => setChunkIndex((i) => Math.max(0, i - 1))}
-                className="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 disabled:opacity-40 font-bold"
-              >
-                上片
-              </button>
-              <span className="font-bold">
-                {chunkIndex + 1} / {analysis.totalChunks}
-              </span>
-              <button
-                type="button"
-                disabled={chunkIndex >= analysis.totalChunks - 1}
-                onClick={() => setChunkIndex((i) => Math.min(analysis.totalChunks - 1, i + 1))}
-                className="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 disabled:opacity-40 font-bold"
-              >
-                下片
-              </button>
+          {activeAudioSrc && !audioFallbackTts && (
+            <div className="flex items-center gap-2.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+              <span>{formatSecClock(audioCurrentSec)}</span>
+              <input
+                type="range"
+                min={0}
+                max={Math.max(1, audioDurationSec || 1)}
+                step={0.1}
+                value={Math.min(audioCurrentSec, Math.max(1, audioDurationSec || 1))}
+                aria-label="音频播放进度"
+                onChange={(e) => {
+                  const next = Number(e.target.value);
+                  setAudioCurrentSec(next);
+                  if (audioRef.current) {
+                    audioRef.current.currentTime = next;
+                  }
+                }}
+                className="flex-1 accent-blue-600"
+              />
+              <span>{formatSecClock(audioDurationSec)}</span>
+            </div>
+          )}
+
+          {audioFallbackTts && (
+            <div className="text-[11px] text-amber-800 dark:text-amber-300 font-semibold">
+              本地音频暂不可用（如离线未缓存），已无缝降级为浏览器系统 TTS 朗读，可照常点句精听。
             </div>
           )}
         </div>
-      </div>
+      )}
 
       {loadingPacks && (
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs text-slate-500 text-center">
@@ -438,13 +981,20 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
               </div>
             </div>
             <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <div className="text-slate-500">预估词汇覆盖率</div>
+              <div className="text-slate-500">个人覆盖率（i+1）</div>
               <div
                 className={`text-lg font-extrabold font-mono mt-0.5 ${
-                  analysis.estimatedCoveragePct >= 95 ? 'text-emerald-600' : 'text-amber-600'
+                  coverageMeta.tone === 'emerald'
+                    ? 'text-emerald-600'
+                    : coverageMeta.tone === 'slate'
+                      ? 'text-blue-600'
+                      : 'text-amber-600'
                 }`}
               >
                 {analysis.estimatedCoveragePct}%
+              </div>
+              <div className="text-[10px] text-slate-500 truncate" title={coverageMeta.badgeText}>
+                {coverageMeta.shortLabel}
               </div>
             </div>
             <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
@@ -532,13 +1082,24 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                 <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
                   {analysis.sentences.map((s) => {
                     const checked = selectedSentenceIds.includes(s.id);
+                    const matchedCueIdx =
+                      activeCues.length > 0
+                        ? activeCues.findIndex(
+                            (c, i) =>
+                              i === s.index ||
+                              c.text.slice(0, 32).toLowerCase() === s.text.slice(0, 32).toLowerCase()
+                          )
+                        : -1;
+                    const isCueActive = matchedCueIdx >= 0 && matchedCueIdx === activeCueIdx;
                     return (
                       <div
                         key={s.id}
                         className={`p-3 rounded-xl border text-xs sm:text-sm leading-relaxed transition ${
-                          checked
-                            ? 'border-blue-600 bg-blue-50/60 dark:bg-blue-950/25'
-                            : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50'
+                          isCueActive
+                            ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/25'
+                            : checked
+                              ? 'border-blue-600 bg-blue-50/60 dark:bg-blue-950/25'
+                              : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50'
                         }`}
                       >
                         <div className="flex items-start gap-2.5">
@@ -551,12 +1112,35 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                           />
                           <div className="space-y-1.5 flex-1 min-w-0">
                             <div className="text-slate-800 dark:text-slate-100">
-                              <LookupText text={s.text} sourceLabel="导入的文章" />
+                              <LookupText text={s.text} sourceLabel={activeSourceLabel} />
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
                               <span className="font-mono text-slate-400">
                                 #{s.index + 1} · {s.wordCount} 词
                               </span>
+                              {matchedCueIdx >= 0 ? (
+                                <button
+                                  type="button"
+                                  onClick={() => handleSeekAndPlayCue(matchedCueIdx)}
+                                  className="px-1.5 py-0.5 rounded bg-blue-600/10 hover:bg-blue-600/20 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1"
+                                >
+                                  <Volume2 className="w-3 h-3" />
+                                  <span>
+                                    点句跳播 ({formatSecClock(activeCues[matchedCueIdx].startSec)})
+                                  </span>
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    playPronunciation({ text: s.text, rate: playbackRate, accent: 'en-GB' })
+                                  }
+                                  className="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold inline-flex items-center gap-1"
+                                >
+                                  <Volume2 className="w-3 h-3" />
+                                  <span>朗读</span>
+                                </button>
+                              )}
                               {s.isLongSentence && (
                                 <button
                                   type="button"

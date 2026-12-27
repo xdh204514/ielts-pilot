@@ -1,11 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Headphones, Volume2 } from 'lucide-react';
+import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { loadV8ClinicPhonetics, recordAtomProgress, recordPracticeActivity } from '../../db/db';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
 import { MinimalPairDrill } from '../drills/MinimalPairDrill';
 import type { DrillResult } from '../../types/curriculum';
 import type { V8ClinicPhoneticsPack } from '../../types/v8';
+
+const GrammarSpinePanel = lazyWithRetry(() =>
+  import('./GrammarSpinePanel').then((m) => ({ default: m.GrammarSpinePanel }))
+);
 
 interface PhoneticsClinicPanelProps {
   onBack?: () => void;
@@ -24,7 +29,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
 }) => {
   const [pack, setPack] = useState<V8ClinicPhoneticsPack | null>(null);
   const [loading, setLoading] = useState(true);
-  const [subTab, setSubTab] = useState<'pairs' | 'stress'>('pairs');
+  const [subTab, setSubTab] = useState<'pairs' | 'stress' | 'connected'>('pairs');
   const [groupIdx, setGroupIdx] = useState(0);
   const [solvedGroups, setSolvedGroups] = useState<Record<string, boolean>>({});
 
@@ -112,7 +117,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
           <div className="text-slate-500">{pack.subtitle}</div>
         </div>
 
-        <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 font-bold">
+        <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 font-bold gap-0.5">
           <button
             type="button"
             onClick={() => setSubTab('pairs')}
@@ -130,6 +135,16 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
             }`}
           >
             音节拼读与重音规律（{pack.stressCards.length} 条）
+          </button>
+          <button
+            type="button"
+            data-phonetics-connected-tab="true"
+            onClick={() => setSubTab('connected')}
+            className={`px-3 py-1.5 rounded-lg ${
+              subTab === 'connected' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+            }`}
+          >
+            连读与语流微课（3 卡）
           </button>
         </div>
       </div>
@@ -303,6 +318,12 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
           </div>
         );
       })()}
+
+      {subTab === 'connected' && (
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载连读与语流微课...</div>}>
+          <GrammarSpinePanel mode="phonetics" onNotify={onNotify} />
+        </Suspense>
+      )}
     </div>
   );
 };

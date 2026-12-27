@@ -1,0 +1,1750 @@
+{
+  "packId": "v8_sentence_builder",
+  "version": "8.3.0-bb3e27e1f22de339",
+  "totalGroups": 6,
+  "totalItems": 60,
+  "groups": [
+    {
+      "groupId": "sb_core_verbs",
+      "title": "核心动词 + 介词铁搭",
+      "subtitle": "告别直译漏介词或搭错介词，练透高频动介固定搭配",
+      "linkedSpineIds": [
+        "L1.4",
+        "L1.5"
+      ]
+    },
+    {
+      "groupId": "sb_tense_voice",
+      "title": "核心时态与自然被动",
+      "subtitle": "区分一般过去与现在完成，自然运用状态被动与习惯趋势表达",
+      "linkedSpineIds": [
+        "L1.6",
+        "L2.5"
+      ]
+    },
+    {
+      "groupId": "sb_clauses_mod",
+      "title": "定语从句与后置修饰",
+      "subtitle": "告别把很长的中文定语堆在名词前面，练熟英文后置修饰语序",
+      "linkedSpineIds": [
+        "L2.1",
+        "L2.2",
+        "L2.4"
+      ]
+    },
+    {
+      "groupId": "sb_contrast_logic",
+      "title": "让步、因果与对比骨架",
+      "subtitle": "告别中式连词重复，打通让步、因果与对称对比逻辑",
+      "linkedSpineIds": [
+        "L2.3",
+        "L2.6"
+      ]
+    },
+    {
+      "groupId": "sb_it_patterns",
+      "title": "实用高频句式",
+      "subtitle": "告别头重脚轻中式句，练熟实用形式主语与高频地道骨架",
+      "linkedSpineIds": [
+        "L2.5",
+        "L2.2"
+      ]
+    },
+    {
+      "groupId": "sb_workplace_daily",
+      "title": "职场与现代生活高频沟通句",
+      "subtitle": "委婉建议、解释原因、权衡利弊与汇报进展，直通邮件会议与日常交流",
+      "linkedSpineIds": [
+        "L1.6",
+        "L2.3",
+        "L2.6"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "itemId": "sb_core_verbs_01",
+      "groupId": "sb_core_verbs",
+      "linkedSpineId": "L1.4",
+      "topicTag": "work_economy",
+      "level": "A2",
+      "scene": "职场邮件 · 说明依赖条件",
+      "zhPrompt": "我们的最终发布日期取决于测试结果。",
+      "keySkeleton": "depend on",
+      "hintKeywords": [
+        "launch date",
+        "depend on",
+        "test results"
+      ],
+      "requiredPatterns": [
+        "\\b(?:depend(?:s|ed|ing)?|rely|relies|hinge(?:s|d)?)\\s+on\\b",
+        "\\b(?:launch|release)\\b|\\bdate\\b|\\bschedule\\b",
+        "\\btest(?:ing)?\\s+(?:results?|outcomes?)\\b"
+      ],
+      "naturalRef": "Our final launch date depends on the test results.",
+      "formalRef": "The final release schedule depends on the testing outcomes.",
+      "pitfallTip": "depend 是不及物动词，后面接宾语时必须带介词 on，切忌直译成 depend the test results。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_core_verbs_02",
+      "groupId": "sb_core_verbs",
+      "linkedSpineId": "L1.5",
+      "topicTag": "transport_travel",
+      "level": "B1",
+      "scene": "日常沟通 · 解释突发延误",
+      "zhPrompt": "这场大雨阻止了我们按时出发。",
+      "keySkeleton": "prevent ... from doing",
+      "hintKeywords": [
+        "heavy rain",
+        "prevent ... from",
+        "leave on time"
+      ],
+      "requiredPatterns": [
+        "\\b(?:prevent(?:s|ed|ing)?|stop(?:s|ped|ping)?|keep|kept)\\b.+?\\bfrom\\s+[a-z]+ing\\b",
+        "\\brain(?:fall)?\\b|\\bstorm\\b",
+        "\\bon\\s+time\\b|\\bon\\s+schedule\\b"
+      ],
+      "naturalRef": "The heavy rain prevented us from leaving on time.",
+      "formalRef": "Severe rainfall prevented the team from departing on schedule.",
+      "pitfallTip": "表达“阻止某人做某事”要用 prevent/stop sb from doing，不能套用中文写成 prevent us to leave。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_core_verbs_03",
+      "groupId": "sb_core_verbs",
+      "linkedSpineId": "L1.4",
+      "topicTag": "health",
+      "level": "B1",
+      "scene": "健康科普 · 说明因果后果",
+      "zhPrompt": "长期睡眠不足会导致严重的健康问题。",
+      "keySkeleton": "lead to",
+      "hintKeywords": [
+        "lack of sleep",
+        "lead to",
+        "health problems"
+      ],
+      "requiredPatterns": [
+        "\\b(?:lead(?:s|ing)?|led)\\s+to\\b|\\bresult(?:s|ed|ing)?\\s+in\\b",
+        "\\bsleep\\b",
+        "\\bhealth\\b"
+      ],
+      "naturalRef": "A long-term lack of sleep can lead to serious health problems.",
+      "formalRef": "Chronic sleep deprivation often leads to severe health issues.",
+      "pitfallTip": "lead to 里的 to 是介词，后面接名词或动名词；且不可数名词作主语时第三人称单数别漏加 -s。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_core_verbs_04",
+      "groupId": "sb_core_verbs",
+      "linkedSpineId": "L1.5",
+      "topicTag": "work_economy",
+      "level": "A2",
+      "scene": "客服与协作 · 说明处理事项",
+      "zhPrompt": "我们需要先处理最紧急的客户投诉。",
+      "keySkeleton": "deal with",
+      "hintKeywords": [
+        "deal with",
+        "urgent",
+        "customer complaints"
+      ],
+      "requiredPatterns": [
+        "\\b(?:deal(?:s|ing)?|dealt)\\s+with\\b|\\baddress(?:es|ed|ing)?\\b|\\bhandle(?:s|d)?\\b",
+        "\\burgent\\b|\\bpressing\\b|\\bcritical\\b",
+        "\\bcomplaints?\\b|\\bissues?\\b"
+      ],
+      "naturalRef": "We need to deal with the most urgent customer complaints first.",
+      "formalRef": "We must first deal with the most urgent client complaints.",
+      "pitfallTip": "deal 表示“处理”时必须搭配 with（deal with sth），直接写 deal the complaints 是典型中式漏介词错误。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_core_verbs_05",
+      "groupId": "sb_core_verbs",
+      "linkedSpineId": "L1.4",
+      "topicTag": "work_economy",
+      "level": "A2",
+      "scene": "会议发言 · 聚焦核心目标",
+      "zhPrompt": "今年我们应该把重点放在提升产品质量上。",
+      "keySkeleton": "focus on doing",
+      "hintKeywords": [
+        "focus on",
+        "improving",
+        "product quality"
+      ],
+      "requiredPatterns": [
+        "\\b(?:focus(?:es|ed|ing)?|concentrate(?:s|d)?)\\s+on\\b",
+        "\\b(?:improv|enhanc)(?:e|es|ed|ing)\\b",
+        "\\bquality\\b"
+      ],
+      "naturalRef": "This year we should focus on improving product quality.",
+      "formalRef": "We ought to focus on enhancing overall product quality this year.",
+      "pitfallTip": "focus on 后接动作时必须用动名词（-ing），不能写成 focus on improve。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_core_verbs_06",
+      "groupId": "sb_core_verbs",
+      "linkedSpineId": "L1.5",
+      "topicTag": "environment",
+      "level": "B1",
+      "scene": "环保讨论 · 表达造成影响",
+      "zhPrompt": "塑料垃圾对海洋生物产生了巨大的负面影响。",
+      "keySkeleton": "have an impact on",
+      "hintKeywords": [
+        "plastic waste",
+        "impact on",
+        "marine life"
+      ],
+      "requiredPatterns": [
+        "\\b(?:impact|effect|influence)s?\\s+on\\b|\\baffect(?:s|ed|ing)?\\b",
+        "\\bplastic\\b",
+        "\\bmarine\\b|\\bocean\\b|\\bsea\\b"
+      ],
+      "naturalRef": "Plastic waste has a huge negative impact on marine life.",
+      "formalRef": "Plastic waste exerts a profound negative impact on marine ecosystems.",
+      "pitfallTip": "名词 impact / effect 后接对象要用介词 on；若改用动词 affect 则直接接宾语，不加 on。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_core_verbs_07",
+      "groupId": "sb_core_verbs",
+      "linkedSpineId": "L1.4",
+      "topicTag": "environment",
+      "level": "B1",
+      "scene": "城市治理 · 说明促成因素",
+      "zhPrompt": "清洁能源的普及有助于减少空气污染。",
+      "keySkeleton": "contribute to doing",
+      "hintKeywords": [
+        "clean energy",
+        "contribute to",
+        "reducing air pollution"
+      ],
+      "requiredPatterns": [
+        "\\bcontribut(?:e|es|ed|ing)\\s+to\\b|\\bhelp(?:s|ed)?\\s+(?:to\\s+)?reduc",
+        "\\b(?:clean|renewable)\\s+energy\\b",
+        "\\bair\\s+pollution\\b|\\bemissions?\\b"
+      ],
+      "naturalRef": "Wider use of clean energy contributes to reducing air pollution.",
+      "formalRef": "The widespread adoption of clean energy contributes to curbing air pollution.",
+      "pitfallTip": "contribute to 中的 to 是介词而非不定式符号，后面接动词时必须用 -ing（contributing to reducing）。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_core_verbs_08",
+      "groupId": "sb_core_verbs",
+      "linkedSpineId": "L1.5",
+      "topicTag": "technology",
+      "level": "B1",
+      "scene": "工作学习 · 表达受益于",
+      "zhPrompt": "远程办公让许多上班族从更灵活的时间安排中受益。",
+      "keySkeleton": "benefit from",
+      "hintKeywords": [
+        "benefit from",
+        "flexible",
+        "schedules"
+      ],
+      "requiredPatterns": [
+        "\\bbenefit(?:s|ed|ted|ing)?\\s+from\\b",
+        "\\bflexib(?:le|ility)\\b",
+        "\\b(?:schedul|hour|work|commut)\\w*\\b"
+      ],
+      "naturalRef": "Many commuters benefit from more flexible schedules through remote work.",
+      "formalRef": "Numerous employees benefit from greater scheduling flexibility enabled by remote work.",
+      "pitfallTip": "表示“某人从某事中受益”时，主语是受益者 + benefit from + 受益来源，不要误写成 benefit by 或被动语态。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_core_verbs_09",
+      "groupId": "sb_core_verbs",
+      "linkedSpineId": "L1.4",
+      "topicTag": "education",
+      "level": "A2",
+      "scene": "日常表达 · 说明结果源自",
+      "zhPrompt": "这场误会源于双方缺乏清晰的沟通。",
+      "keySkeleton": "result from",
+      "hintKeywords": [
+        "misunderstanding",
+        "result from",
+        "clear communication"
+      ],
+      "requiredPatterns": [
+        "\\b(?:result(?:s|ed|ing)?|stem(?:s|med)?|arise|arose)\\s+from\\b",
+        "\\bmisunderstanding\\b|\\bconfusion\\b",
+        "\\bcommunication\\b"
+      ],
+      "naturalRef": "The misunderstanding resulted from a lack of clear communication.",
+      "formalRef": "This misunderstanding stemmed from insufficient clear communication between both sides.",
+      "pitfallTip": "分清方向：result in 后接“结果”（导致），result from 后接“原因”（源于），两者方向恰好相反。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_core_verbs_10",
+      "groupId": "sb_core_verbs",
+      "linkedSpineId": "L1.5",
+      "topicTag": "city_housing",
+      "level": "B1",
+      "scene": "公共政策 · 说明资源投入",
+      "zhPrompt": "市政府计划在公共交通上投入更多资金。",
+      "keySkeleton": "invest ... in",
+      "hintKeywords": [
+        "invest ... in",
+        "public transport",
+        "more funding"
+      ],
+      "requiredPatterns": [
+        "\\binvest(?:s|ed|ing)?\\b.+?\\bin\\b",
+        "\\bpublic\\s+(?:transport(?:ation)?|transit)\\b",
+        "\\b(?:fund(?:s|ing)?|money|capital|resources?)\\b"
+      ],
+      "naturalRef": "The city plans to invest more money in public transport.",
+      "formalRef": "The municipal government intends to invest additional funding in public transportation.",
+      "pitfallTip": "invest 搭配介词 in（invest money in sth），不要受中文“投资到……上”影响误写成 invest on。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_tense_voice_01",
+      "groupId": "sb_tense_voice",
+      "linkedSpineId": "L1.6",
+      "topicTag": "work_economy",
+      "level": "A2",
+      "scene": "自我介绍 · 过去延续至今",
+      "zhPrompt": "我在这家公司已经工作五年了。",
+      "keySkeleton": "have worked ... for",
+      "hintKeywords": [
+        "have worked",
+        "company",
+        "for five years"
+      ],
+      "requiredPatterns": [
+        "\\b(?:have|has|'ve)\\s+(?:been\\s+working|worked)\\b",
+        "\\bfor\\s+(?:five|5)\\s+years?\\b",
+        "\\b(?:company|firm|organization)\\b"
+      ],
+      "naturalRef": "I have worked at this company for five years.",
+      "formalRef": "I have been working at this firm for five years.",
+      "pitfallTip": "从过去持续到现在的动作要用现在完成时（have worked / have been working），不能直接写 I work here for five years。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_tense_voice_02",
+      "groupId": "sb_tense_voice",
+      "linkedSpineId": "L1.6",
+      "topicTag": "city_housing",
+      "level": "A2",
+      "scene": "日常闲聊 · 明确过去时间点",
+      "zhPrompt": "我们三年前搬到了这个安静的社区。",
+      "keySkeleton": "moved ... three years ago",
+      "hintKeywords": [
+        "moved to",
+        "quiet neighborhood",
+        "three years ago"
+      ],
+      "requiredPatterns": [
+        "\\bmoved\\b|\\brelocated\\b",
+        "\\b(?:three|3)\\s+years?\\s+ago\\b",
+        "\\b(?:neighborhood|neighbourhood|community|area)\\b"
+      ],
+      "naturalRef": "We moved to this quiet neighborhood three years ago.",
+      "formalRef": "We relocated to this peaceful residential community three years ago.",
+      "pitfallTip": "句子里出现明确的过去时间点（three years ago / in 2021）时，必须用一般过去时，不能用 have moved。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_tense_voice_03",
+      "groupId": "sb_tense_voice",
+      "linkedSpineId": "L1.6",
+      "topicTag": "technology",
+      "level": "B1",
+      "scene": "趋势观察 · 近年来持续变化",
+      "zhPrompt": "过去十年里，线上购物彻底改变了人们的消费习惯。",
+      "keySkeleton": "has changed ... over the past decade",
+      "hintKeywords": [
+        "online shopping",
+        "has changed",
+        "spending habits"
+      ],
+      "requiredPatterns": [
+        "\\b(?:has|have)\\s+(?:completely\\s+|dramatically\\s+|fundamentally\\s+)?(?:changed|transformed|reshaped|altered)\\b",
+        "\\bonline\\s+shopping\\b|\\be-?commerce\\b",
+        "\\b(?:decade|ten\\s+years|10\\s+years)\\b"
+      ],
+      "naturalRef": "Online shopping has completely changed people's spending habits over the past ten years.",
+      "formalRef": "Over the past decade, online shopping has fundamentally transformed consumer spending habits.",
+      "pitfallTip": "搭配 over the past decade / in recent years 描述“持续至今的变化”时，主力时态是现在完成时（has changed）。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_tense_voice_04",
+      "groupId": "sb_tense_voice",
+      "linkedSpineId": "L2.5",
+      "topicTag": "work_economy",
+      "level": "B1",
+      "scene": "行政通知 · 自然被动表达",
+      "zhPrompt": "由于天气原因，原定周五的会议已被推迟到下周。",
+      "keySkeleton": "has been postponed until",
+      "hintKeywords": [
+        "meeting",
+        "has been postponed",
+        "next week"
+      ],
+      "requiredPatterns": [
+        "\\b(?:has|was|is)\\s+been\\s+(?:postponed|delayed|rescheduled)\\b|\\b(?:was|is)\\s+(?:postponed|delayed|rescheduled)\\b",
+        "\\bmeeting\\b",
+        "\\bnext\\s+week\\b"
+      ],
+      "naturalRef": "Friday's meeting has been postponed until next week due to the weather.",
+      "formalRef": "The meeting scheduled for Friday has been postponed until next week owing to weather conditions.",
+      "pitfallTip": "会议不会自己推迟，必须用被动语态（has been postponed），切忌漏掉 be 动词写成 The meeting has postponed。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_tense_voice_05",
+      "groupId": "sb_tense_voice",
+      "linkedSpineId": "L1.6",
+      "topicTag": "transport_travel",
+      "level": "A2",
+      "scene": "今昔对比 · 过去常常",
+      "zhPrompt": "我以前每天开车上班，但现在改坐地铁了。",
+      "keySkeleton": "used to do",
+      "hintKeywords": [
+        "used to",
+        "drive to work",
+        "take the subway"
+      ],
+      "requiredPatterns": [
+        "\\bused\\s+to\\s+drive\\b",
+        "\\b(?:subway|metro|underground|train)\\b",
+        "\\bnow\\b"
+      ],
+      "naturalRef": "I used to drive to work every day, but now I take the subway.",
+      "formalRef": "I used to commute by car daily, whereas now I rely on the metro.",
+      "pitfallTip": "表示“过去常常（现在不再如此）”用 used to + 动词原形；别与 be used to doing（习惯于做某事）混淆。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_tense_voice_06",
+      "groupId": "sb_tense_voice",
+      "linkedSpineId": "L1.6",
+      "topicTag": "society_culture",
+      "level": "B1",
+      "scene": "社会观察 · 表达普遍倾向",
+      "zhPrompt": "在压力大的时候，人们往往容易做出草率的决定。",
+      "keySkeleton": "tend to do",
+      "hintKeywords": [
+        "under pressure",
+        "tend to",
+        "hasty decisions"
+      ],
+      "requiredPatterns": [
+        "\\btend(?:s)?\\s+to\\b|\\bare\\s+(?:prone|likely)\\s+to\\b",
+        "\\b(?:pressure|stress(?:ed)?)\\b",
+        "\\bdecisions?\\b"
+      ],
+      "naturalRef": "People tend to make hasty decisions when they are under pressure.",
+      "formalRef": "Individuals tend to make impulsive decisions when operating under severe stress.",
+      "pitfallTip": "表达“往往/倾向于”用 tend to + 动词原形，既自然又避免写绝对化的 always。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_tense_voice_07",
+      "groupId": "sb_tense_voice",
+      "linkedSpineId": "L2.5",
+      "topicTag": "technology",
+      "level": "B1",
+      "scene": "技术说明 · 状态被动",
+      "zhPrompt": "这款新应用是为帮助初学者每天练习口语而设计的。",
+      "keySkeleton": "is designed to",
+      "hintKeywords": [
+        "new app",
+        "is designed to",
+        "beginners"
+      ],
+      "requiredPatterns": [
+        "\\b(?:is|was)\\s+(?:designed|built|created|intended)\\s+to\\b",
+        "\\bapp(?:lication)?\\b",
+        "\\bbeginners?\\b"
+      ],
+      "naturalRef": "This new app is designed to help beginners practice speaking every day.",
+      "formalRef": "The new application is designed to assist beginners in practicing spoken English daily.",
+      "pitfallTip": "表示产品“为……而设计”用固定状态被动 be designed to do，不要写成 The app designs to help。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_tense_voice_08",
+      "groupId": "sb_tense_voice",
+      "linkedSpineId": "L2.5",
+      "topicTag": "data_process",
+      "level": "B1",
+      "scene": "进度更新 · 正在被处理",
+      "zhPrompt": "这套老旧的供暖系统目前正在接受全面检修。",
+      "keySkeleton": "is being repaired / overhauled",
+      "hintKeywords": [
+        "heating system",
+        "is being",
+        "repaired"
+      ],
+      "requiredPatterns": [
+        "\\b(?:is|are)\\s+(?:currently\\s+)?being\\s+[a-z]+ed\\b|\\bunder\\s+(?:repair|maintenance|inspection|overhaul)\\b",
+        "\\bheating\\s+system\\b",
+        "\\b(?:currently|now|at\\s+the\\s+moment|presently)\\b"
+      ],
+      "naturalRef": "The old heating system is currently being repaired.",
+      "formalRef": "The aging heating system is currently being overhauled in full.",
+      "pitfallTip": "表示“目前正在被做某事”要用现在进行时被动（is/are being + 过去分词），不要漏掉 being。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_tense_voice_09",
+      "groupId": "sb_tense_voice",
+      "linkedSpineId": "L2.5",
+      "topicTag": "education",
+      "level": "B1",
+      "scene": "经验总结 · 不及物动词禁被动",
+      "zhPrompt": "随着报名人数激增，这个项目去年出现了资金短缺。",
+      "keySkeleton": "occurred / arose (no passive)",
+      "hintKeywords": [
+        "funding shortage",
+        "occurred",
+        "last year"
+      ],
+      "requiredPatterns": [
+        "\\b(?:occurred|happened|arose|emerged|faced|experienced)\\b",
+        "\\b(?:funding|budget|financial)\\s+shortage\\b|\\bshortage\\s+of\\s+fund",
+        "\\blast\\s+year\\b"
+      ],
+      "naturalRef": "A funding shortage occurred in this program last year as enrollment surged.",
+      "formalRef": "As enrollment surged last year, a severe funding shortage arose within the program.",
+      "pitfallTip": "occur / happen / arise 都是不及物动词，绝不能写成 was occurred 或 was happened。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_tense_voice_10",
+      "groupId": "sb_tense_voice",
+      "linkedSpineId": "L1.6",
+      "topicTag": "health",
+      "level": "B1",
+      "scene": "生活习惯 · 已经适应某事",
+      "zhPrompt": "经过几个月的锻炼，他已经习惯了早起跑步。",
+      "keySkeleton": "be/get used to doing",
+      "hintKeywords": [
+        "used to",
+        "waking up early",
+        "running"
+      ],
+      "requiredPatterns": [
+        "\\b(?:is|has\\s+gotten|has\\s+become|got)\\s+(?:already\\s+)?(?:used|accustomed)\\s+to\\s+[a-z]+ing\\b",
+        "\\bearly\\b",
+        "\\b(?:run(?:ning)?|jog(?:ging)?)\\b"
+      ],
+      "naturalRef": "After a few months of exercise, he is used to getting up early for a run.",
+      "formalRef": "Following several months of training, he has become accustomed to waking up early to run.",
+      "pitfallTip": "be/get used to 表示“习惯于”，其中的 to 是介词，后面必须跟动名词（getting / waking），不能写动词原形。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_clauses_mod_01",
+      "groupId": "sb_clauses_mod",
+      "linkedSpineId": "L2.1",
+      "topicTag": "work_economy",
+      "level": "A2",
+      "scene": "日常推荐 · 人物后置定语",
+      "zhPrompt": "我认识一位在这个行业有十年经验的设计师。",
+      "keySkeleton": "a designer who has ...",
+      "hintKeywords": [
+        "designer",
+        "who has",
+        "ten years of experience"
+      ],
+      "requiredPatterns": [
+        "\\bdesigner\\s+(?:who|that)\\s+has\\b|\\bdesigner\\s+with\\b",
+        "\\b(?:ten|10)\\s+years\\b|\\bdecade\\b",
+        "\\bexperience\\b"
+      ],
+      "naturalRef": "I know a designer who has ten years of experience in this industry.",
+      "formalRef": "I am acquainted with a designer who has a decade of experience in this sector.",
+      "pitfallTip": "英文把较长的修饰语放在名词后面（a designer who has...），绝不要照搬中文语序把修饰语塞到名词前面。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_clauses_mod_02",
+      "groupId": "sb_clauses_mod",
+      "linkedSpineId": "L2.1",
+      "topicTag": "transport_travel",
+      "level": "B1",
+      "scene": "城市新闻 · 逗号 + which 指代整句",
+      "zhPrompt": "这座城市开通了新的地铁线路，这大大缩短了通勤时间。",
+      "keySkeleton": "..., which greatly reduced ...",
+      "hintKeywords": [
+        "metro line",
+        ", which",
+        "commuting time"
+      ],
+      "requiredPatterns": [
+        ",\\s*which\\b",
+        "\\b(?:subway|metro|rail)\\s+line\\b",
+        "\\b(?:reduc|cut|shorten)(?:ed|es|s|ing)?\\b"
+      ],
+      "naturalRef": "The city opened a new metro line, which greatly reduced commuting time.",
+      "formalRef": "The municipality launched a new metro line, which significantly shortened daily commutes.",
+      "pitfallTip": "逗号后面引导非限制性定语从句只能用 which，严禁用 that（绝不能写 , that greatly reduced）。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_clauses_mod_03",
+      "groupId": "sb_clauses_mod",
+      "linkedSpineId": "L2.1",
+      "topicTag": "health",
+      "level": "B1",
+      "scene": "健康提醒 · 主语后插定语从句",
+      "zhPrompt": "长时间久坐的上班族更容易出现颈椎和腰部问题。",
+      "keySkeleton": "Office workers who sit ... are more likely to ...",
+      "hintKeywords": [
+        "who sit for long hours",
+        "more likely to",
+        "back problems"
+      ],
+      "requiredPatterns": [
+        "\\b(?:workers|employees|people)\\s+(?:who|that)\\s+sit\\b",
+        "\\b(?:likely|prone)\\s+to\\b|\\btend\\s+to\\b",
+        "\\b(?:neck|back|spine|spinal)\\b"
+      ],
+      "naturalRef": "Office workers who sit for long hours are more likely to develop neck and back problems.",
+      "formalRef": "Employees who sit for extended periods are more prone to experiencing neck and lower-back issues.",
+      "pitfallTip": "主语后面插入 who sit... 定语从句时，记住主句仍需要自己的真谓语（are more likely to...），切忌缺主句动词。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_clauses_mod_04",
+      "groupId": "sb_clauses_mod",
+      "linkedSpineId": "L2.1",
+      "topicTag": "city_housing",
+      "level": "B1",
+      "scene": "生活分享 · 地点状语 where 从句",
+      "zhPrompt": "这正是我去年冬天租住过两个月的那家小旅馆。",
+      "keySkeleton": "the small hotel where I stayed ...",
+      "hintKeywords": [
+        "small hotel",
+        "where",
+        "last winter"
+      ],
+      "requiredPatterns": [
+        "\\b(?:hotel|inn|guesthouse)\\s+(?:where|in\\s+which)\\b",
+        "\\blast\\s+winter\\b",
+        "\\b(?:two|2)\\s+months?\\b"
+      ],
+      "naturalRef": "This is the small hotel where I stayed for two months last winter.",
+      "formalRef": "This is the small guesthouse in which I resided for two months last winter.",
+      "pitfallTip": "定语从句里不缺主语或宾语、只缺“在这个地点”状语时，要用 where（或 in which），不能直接用 which 漏掉介词。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_clauses_mod_05",
+      "groupId": "sb_clauses_mod",
+      "linkedSpineId": "L2.4",
+      "topicTag": "data_process",
+      "level": "B2",
+      "scene": "报告摘要 · -ed 过去分词后置定语",
+      "zhPrompt": "这项研究收集的数据显示，城市绿化能明显降低夏季气温。",
+      "keySkeleton": "The data collected in this study show(s) that ...",
+      "hintKeywords": [
+        "data collected in",
+        "show that",
+        "urban greenery"
+      ],
+      "requiredPatterns": [
+        "\\bdata\\s+(?:collected|gathered)\\b",
+        "\\b(?:show|shows|indicate|indicates|reveal|reveals)\\s+that\\b",
+        "\\b(?:summer\\s+)?temperatures?\\b"
+      ],
+      "naturalRef": "The data collected in this study show that urban greenery clearly lowers summer temperatures.",
+      "formalRef": "Data gathered in this study indicate that urban greenery significantly reduces summer temperatures.",
+      "pitfallTip": "data collected in... 相当于 data which were collected in...；跳过过去分词修饰后，后面必须接主句真谓语 show/indicate。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_clauses_mod_06",
+      "groupId": "sb_clauses_mod",
+      "linkedSpineId": "L2.4",
+      "topicTag": "environment",
+      "level": "B2",
+      "scene": "新闻表达 · -ing 现在分词后置定语",
+      "zhPrompt": "住在机场附近的居民经常抱怨夜间噪音。",
+      "keySkeleton": "Residents living near the airport ...",
+      "hintKeywords": [
+        "residents living near",
+        "airport",
+        "complain about"
+      ],
+      "requiredPatterns": [
+        "\\b(?:residents|people)\\s+(?:living|who\\s+live)\\s+near\\b",
+        "\\bairport\\b",
+        "\\bcomplain(?:s|ed|ing)?\\s+about\\b"
+      ],
+      "naturalRef": "Residents living near the airport often complain about nighttime noise.",
+      "formalRef": "Residents living near the airport frequently complain about nocturnal noise.",
+      "pitfallTip": "居民是“主动住”在附近，用 -ing（living near the airport）；如果写成 lived near 就变成“被住”了。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_clauses_mod_07",
+      "groupId": "sb_clauses_mod",
+      "linkedSpineId": "L2.2",
+      "topicTag": "education",
+      "level": "B1",
+      "scene": "观点阐述 · 抽象名词 + that 同位语从句",
+      "zhPrompt": "我们不能忽视这样一个事实：阅读习惯需要从小培养。",
+      "keySkeleton": "the fact that ...",
+      "hintKeywords": [
+        "ignore the fact that",
+        "reading habits",
+        "early age"
+      ],
+      "requiredPatterns": [
+        "\\bthe\\s+fact\\s+that\\b",
+        "\\breading\\s+habits?\\b",
+        "\\b(?:ignore|overlook|neglect)\\b"
+      ],
+      "naturalRef": "We cannot ignore the fact that reading habits need to be built from an early age.",
+      "formalRef": "We must not overlook the fact that reading habits should be cultivated from early childhood.",
+      "pitfallTip": "the fact that 后接完整句子解释“这个事实的具体内容”，此处只能用 that，不能用 which。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_clauses_mod_08",
+      "groupId": "sb_clauses_mod",
+      "linkedSpineId": "L2.2",
+      "topicTag": "work_economy",
+      "level": "B1",
+      "scene": "复盘总结 · what 名词性从句作主语",
+      "zhPrompt": "真正让我印象深刻的是他们团队解决问题的速度。",
+      "keySkeleton": "What impressed me most was ...",
+      "hintKeywords": [
+        "What impressed me",
+        "speed",
+        "solve problems"
+      ],
+      "requiredPatterns": [
+        "\\bwhat\\s+(?:really\\s+|truly\\s+)?impressed\\s+me\\b",
+        "\\b(?:was|is)\\b",
+        "\\b(?:speed|quickly|fast)\\b"
+      ],
+      "naturalRef": "What really impressed me was how fast their team solved problems.",
+      "formalRef": "What truly impressed me was the speed with which their team resolved issues.",
+      "pitfallTip": "what 相当于 the thing that，已经自带“事物”含义，前面不能再多加 the thing what。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_clauses_mod_09",
+      "groupId": "sb_clauses_mod",
+      "linkedSpineId": "L2.4",
+      "topicTag": "technology",
+      "level": "B2",
+      "scene": "产品介绍 · 句尾 , -ing 结果伴随",
+      "zhPrompt": "新工具自动整理会议记录，从而每周为团队节省了数小时。",
+      "keySkeleton": "..., saving the team hours every week",
+      "hintKeywords": [
+        "meeting notes",
+        ", saving",
+        "every week"
+      ],
+      "requiredPatterns": [
+        ",\\s*(?:thereby\\s+|thus\\s+)?saving\\b",
+        "\\b(?:meeting\\s+notes|minutes)\\b",
+        "\\b(?:hours?|time)\\b"
+      ],
+      "naturalRef": "The new tool organizes meeting notes automatically, saving the team hours every week.",
+      "formalRef": "This new tool automatically compiles meeting minutes, thereby saving the team several hours each week.",
+      "pitfallTip": "逗号后面不能直接塞第二个完整句子（如 , it saves hours ❌），改为 , saving... 或 , which saves... 才合规。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_clauses_mod_10",
+      "groupId": "sb_clauses_mod",
+      "linkedSpineId": "L2.2",
+      "topicTag": "society_culture",
+      "level": "B1",
+      "scene": "理性讨论 · whether 引导主语/宾语从句",
+      "zhPrompt": "这项新政策是否有效，取决于地方执行得有多彻底。",
+      "keySkeleton": "Whether ... depends on ...",
+      "hintKeywords": [
+        "Whether",
+        "new policy",
+        "depends on"
+      ],
+      "requiredPatterns": [
+        "\\bwhether\\b",
+        "\\b(?:depend(?:s)?|rely|relies)\\s+on\\b",
+        "\\bpolicy\\b"
+      ],
+      "naturalRef": "Whether this new policy works depends on how thoroughly it is carried out locally.",
+      "formalRef": "Whether the new policy proves effective depends on how rigorously it is implemented at the local level.",
+      "pitfallTip": "放在句首作主语表达“是否……”时只能用 Whether，不能用 If 放句首作主语从句。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_contrast_logic_01",
+      "groupId": "sb_contrast_logic",
+      "linkedSpineId": "L2.3",
+      "topicTag": "city_housing",
+      "level": "A2",
+      "scene": "日常评价 · 戒掉 Although...but",
+      "zhPrompt": "虽然这套公寓面积不大，但离地铁站非常近。",
+      "keySkeleton": "Although ..., ... (no but)",
+      "hintKeywords": [
+        "Although",
+        "apartment",
+        "close to the subway"
+      ],
+      "requiredPatterns": [
+        "\\b(?:although|though|while|even\\s+though)\\b(?!.*\\bbut\\b)",
+        "\\b(?:apartment|flat)\\b",
+        "\\b(?:subway|metro|station)\\b"
+      ],
+      "naturalRef": "Although this apartment is small, it is very close to the subway station.",
+      "formalRef": "Although the apartment is relatively compact, it is conveniently close to the metro station.",
+      "pitfallTip": "中式最高频扣分点：用了 Although / Though，逗号后面绝不能再加 but，两个连词只能留一个。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_contrast_logic_02",
+      "groupId": "sb_contrast_logic",
+      "linkedSpineId": "L2.3",
+      "topicTag": "work_economy",
+      "level": "B1",
+      "scene": "项目复盘 · Despite + 名词短语",
+      "zhPrompt": "尽管预算有限，团队还是按期交付了核心功能。",
+      "keySkeleton": "Despite + noun phrase, ...",
+      "hintKeywords": [
+        "Despite",
+        "limited budget",
+        "delivered on schedule"
+      ],
+      "requiredPatterns": [
+        "\\b(?:despite|in\\s+spite\\s+of)\\b",
+        "\\bbudget\\b",
+        "\\b(?:deliver(?:ed)?|complet(?:ed)?|finish(?:ed)?)\\b"
+      ],
+      "naturalRef": "Despite the limited budget, the team still delivered the core features on time.",
+      "formalRef": "Despite a constrained budget, the team delivered the core functionality on schedule.",
+      "pitfallTip": "Despite 是介词，后面直接接名词或动名词（Despite the limited budget），不能加 of，也不能直接跟完整句子。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_contrast_logic_03",
+      "groupId": "sb_contrast_logic",
+      "linkedSpineId": "L2.3",
+      "topicTag": "environment",
+      "level": "B1",
+      "scene": "环保建议 · instead of doing",
+      "zhPrompt": "你可以把旧书捐给社区图书馆，而不是直接扔掉。",
+      "keySkeleton": "instead of doing",
+      "hintKeywords": [
+        "donate",
+        "instead of",
+        "throwing them away"
+      ],
+      "requiredPatterns": [
+        "\\binstead\\s+of\\s+[a-z]+ing\\b|\\brather\\s+than\\b",
+        "\\bdonat(?:e|ing)\\b",
+        "\\b(?:books?|library)\\b"
+      ],
+      "naturalRef": "You can donate old books to a community library instead of throwing them away.",
+      "formalRef": "Residents can donate used books to local community libraries instead of discarding them.",
+      "pitfallTip": "instead of 是介词短语，后面接动作时必须用 -ing（instead of throwing），不能写成 instead of throw。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_contrast_logic_04",
+      "groupId": "sb_contrast_logic",
+      "linkedSpineId": "L2.3",
+      "topicTag": "health",
+      "level": "B1",
+      "scene": "生活科普 · not only ... but also",
+      "zhPrompt": "规律散步不仅能改善睡眠，还能有效缓解焦虑。",
+      "keySkeleton": "not only ... but also ...",
+      "hintKeywords": [
+        "regular walking",
+        "not only",
+        "but also"
+      ],
+      "requiredPatterns": [
+        "\\bnot\\s+only\\b.+?\\bbut\\s+(?:also\\s+)?\\b",
+        "\\bsleep\\b",
+        "\\b(?:anxiety|stress)\\b"
+      ],
+      "naturalRef": "Regular walking not only improves sleep, but also helps reduce anxiety.",
+      "formalRef": "Regular walking not only enhances sleep quality, but also effectively alleviates anxiety.",
+      "pitfallTip": "not only 和 but also 后面的词性结构要尽量对称（如两个动词短语 improves... / alleviates...）。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_contrast_logic_05",
+      "groupId": "sb_contrast_logic",
+      "linkedSpineId": "L2.3",
+      "topicTag": "data_process",
+      "level": "B1",
+      "scene": "数据对比 · 句中对称反差 whereas",
+      "zhPrompt": "年轻读者偏好电子书，而年长群体依然更喜欢纸质书。",
+      "keySkeleton": "..., whereas ...",
+      "hintKeywords": [
+        "e-books",
+        "whereas",
+        "printed books"
+      ],
+      "requiredPatterns": [
+        "\\b(?:whereas|while)\\b",
+        "\\be-?books?\\b|\\bdigital\\s+books?\\b",
+        "\\b(?:paper|printed|physical)\\s+books?\\b"
+      ],
+      "naturalRef": "Younger readers prefer e-books, whereas older people still like printed books.",
+      "formalRef": "Younger readers tend to favor e-books, whereas older age groups still prefer printed books.",
+      "pitfallTip": "对称对比两个群体差异时，用逗号加 whereas（或 while）把两句连成一个紧致复句，比干巴巴用 but 更地道。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_contrast_logic_06",
+      "groupId": "sb_contrast_logic",
+      "linkedSpineId": "L2.3",
+      "topicTag": "technology",
+      "level": "B1",
+      "scene": "辩证观点 · While 让步重心在后",
+      "zhPrompt": "尽管自动化提高了工厂效率，但也减少了一些基础岗位。",
+      "keySkeleton": "While ..., ...",
+      "hintKeywords": [
+        "While",
+        "automation",
+        "efficiency"
+      ],
+      "requiredPatterns": [
+        "\\b(?:while|although|even\\s+though)\\b(?!.*\\bbut\\b)",
+        "\\bautomation\\b",
+        "\\b(?:jobs?|positions?|roles?)\\b"
+      ],
+      "naturalRef": "While automation improves factory efficiency, it also reduces some entry-level jobs.",
+      "formalRef": "While automation enhances industrial efficiency, it has simultaneously reduced certain routine positions.",
+      "pitfallTip": "While 放句首表让步“尽管”时，逗号后的主句才是你想强调的重心，同样严禁在逗号后加 but。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_contrast_logic_07",
+      "groupId": "sb_contrast_logic",
+      "linkedSpineId": "L2.3",
+      "topicTag": "transport_travel",
+      "level": "A2",
+      "scene": "出行解释 · because of + 名词短语",
+      "zhPrompt": "因为交通严重拥堵，我们错过了那班早班火车。",
+      "keySkeleton": "because of + noun phrase",
+      "hintKeywords": [
+        "because of",
+        "heavy traffic",
+        "missed the early train"
+      ],
+      "requiredPatterns": [
+        "\\b(?:because\\s+of|due\\s+to|owing\\s+to)\\b",
+        "\\btraffic\\b",
+        "\\btrain\\b"
+      ],
+      "naturalRef": "We missed the early train because of the heavy traffic.",
+      "formalRef": "Owing to severe traffic congestion, we missed the morning train.",
+      "pitfallTip": "because 后接完整句子（主谓齐全），because of / due to 后只能接名词或名词短语，切勿混用。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_contrast_logic_08",
+      "groupId": "sb_contrast_logic",
+      "linkedSpineId": "L2.3",
+      "topicTag": "education",
+      "level": "B1",
+      "scene": "条件提醒 · unless = if ... not",
+      "zhPrompt": "除非每天开口练习，否则很难快速提高口语流利度。",
+      "keySkeleton": "Unless ..., it is hard to ...",
+      "hintKeywords": [
+        "Unless",
+        "practice speaking",
+        "fluency"
+      ],
+      "requiredPatterns": [
+        "\\bunless\\b",
+        "\\b(?:practice|practise)\\b",
+        "\\b(?:fluency|fluently|speaking)\\b"
+      ],
+      "naturalRef": "Unless you practice speaking every day, it is hard to improve fluency quickly.",
+      "formalRef": "Unless learners practice speaking daily, it is difficult to build oral fluency rapidly.",
+      "pitfallTip": "unless 本身已包含否定含义（= if...not），从句中不要再重复加 don't（不能写 Unless you don't practice）。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_contrast_logic_09",
+      "groupId": "sb_contrast_logic",
+      "linkedSpineId": "L2.6",
+      "topicTag": "environment",
+      "level": "B2",
+      "scene": "政策分析 · 目的状语 so that",
+      "zhPrompt": "学校重新安排了校车路线，以便更多学生能安全准时到校。",
+      "keySkeleton": "... so that ... can ...",
+      "hintKeywords": [
+        "school bus routes",
+        "so that",
+        "safely and on time"
+      ],
+      "requiredPatterns": [
+        "\\bso\\s+that\\b|\\bin\\s+order\\s+that\\b",
+        "\\bbus\\s+routes?\\b",
+        "\\bstudents?\\b"
+      ],
+      "naturalRef": "The school adjusted the bus routes so that more students can arrive safely and on time.",
+      "formalRef": "The school reorganized its bus routes so that more students could reach campus safely and punctually.",
+      "pitfallTip": "so that 引导目的从句时后面接完整句子，常搭配 can / could / may 表示“以便能够”。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_contrast_logic_10",
+      "groupId": "sb_contrast_logic",
+      "linkedSpineId": "L2.6",
+      "topicTag": "society_culture",
+      "level": "B2",
+      "scene": "深度评论 · 越……越……结构",
+      "zhPrompt": "你越早开始准备，面对变化时就会越从容。",
+      "keySkeleton": "The earlier ..., the calmer ...",
+      "hintKeywords": [
+        "The earlier",
+        "prepare",
+        "the calmer"
+      ],
+      "requiredPatterns": [
+        "\\bthe\\s+(?:earlier|sooner)\\b.+?,\\s*the\\s+(?:calmer|more\\s+calm|more\\s+confident|better|easier)\\b",
+        "\\bprepar(?:e|ing|ation)\\b"
+      ],
+      "naturalRef": "The earlier you start preparing, the calmer you will feel when facing changes.",
+      "formalRef": "The earlier one begins preparing, the more composed one remains when confronting change.",
+      "pitfallTip": "“越……越……”固定用 The + 比较级 + 主谓, the + 比较级 + 主谓，千万不要逐字直译成 More early, more calm。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_it_patterns_01",
+      "groupId": "sb_it_patterns",
+      "linkedSpineId": "L2.5",
+      "topicTag": "work_economy",
+      "level": "A2",
+      "scene": "经验建议 · 值得做某事",
+      "zhPrompt": "在发送重要邮件前，花两分钟核对一遍是值得的。",
+      "keySkeleton": "It is worth doing",
+      "hintKeywords": [
+        "It is worth",
+        "spending two minutes",
+        "important email"
+      ],
+      "requiredPatterns": [
+        "\\bit\\s+(?:is|'s)\\s+worth\\s+[a-z]+ing\\b",
+        "\\bemail\\b",
+        "\\b(?:check(?:ing)?|review(?:ing)?|double-?check(?:ing)?|proofread(?:ing)?)\\b"
+      ],
+      "naturalRef": "It is worth spending two minutes checking an important email before sending it.",
+      "formalRef": "It is well worth taking two minutes to review an important email prior to sending it.",
+      "pitfallTip": "It is worth 后面直接接动名词（worth spending / worth taking），不要误写成 It is worth to spend。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_it_patterns_02",
+      "groupId": "sb_it_patterns",
+      "linkedSpineId": "L2.5",
+      "topicTag": "education",
+      "level": "A2",
+      "scene": "学习体会 · 花费时间做某事",
+      "zhPrompt": "养成一个新习惯通常需要大约两个月的时间。",
+      "keySkeleton": "It takes ... to do",
+      "hintKeywords": [
+        "It usually takes",
+        "two months",
+        "to build a new habit"
+      ],
+      "requiredPatterns": [
+        "\\bit\\s+(?:usually\\s+|typically\\s+|often\\s+)?takes\\b.+?\\bto\\s+[a-z]+\\b",
+        "\\b(?:two|2)\\s+months?\\b",
+        "\\bhabit\\b"
+      ],
+      "naturalRef": "It usually takes about two months to build a new habit.",
+      "formalRef": "It typically takes approximately two months to establish a new habit.",
+      "pitfallTip": "用形式主语 It takes + 时间 + to do 最地道；主语是人时才用 spend time doing。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_it_patterns_03",
+      "groupId": "sb_it_patterns",
+      "linkedSpineId": "L2.2",
+      "topicTag": "city_housing",
+      "level": "B1",
+      "scene": "现象解释 · 之所以……是因为",
+      "zhPrompt": "房价居高不下的主要原因是市中心土地稀缺。",
+      "keySkeleton": "The main reason why ... is that ...",
+      "hintKeywords": [
+        "The main reason",
+        "housing prices",
+        "is that"
+      ],
+      "requiredPatterns": [
+        "\\bthe\\s+(?:main\\s+|primary\\s+)?reason\\s+(?:why\\s+)?.+?\\bis\\s+that\\b",
+        "\\b(?:housing|house|property)\\s+prices?\\b",
+        "\\bland\\b"
+      ],
+      "naturalRef": "The main reason why housing prices stay high is that land in the city center is scarce.",
+      "formalRef": "The primary reason why property prices remain elevated is that urban land is scarce.",
+      "pitfallTip": "The reason (why)... is that... 后面不能再用 because（切忌写成 The reason is because... 的重复病句）。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_it_patterns_04",
+      "groupId": "sb_it_patterns",
+      "linkedSpineId": "L2.5",
+      "topicTag": "transport_travel",
+      "level": "B1",
+      "scene": "日常吐槽 · 结果落得/最终做了",
+      "zhPrompt": "因为导航出了错，我们最后多花了将近一个小时才到。",
+      "keySkeleton": "end up doing",
+      "hintKeywords": [
+        "ended up",
+        "spending",
+        "nearly an hour"
+      ],
+      "requiredPatterns": [
+        "\\bend(?:s|ed|ing)?\\s+up\\s+[a-z]+ing\\b",
+        "\\bhour\\b",
+        "\\b(?:navigation|gps|map|wrong\\s+turn)\\b"
+      ],
+      "naturalRef": "We ended up spending nearly an extra hour getting there because the navigation went wrong.",
+      "formalRef": "Due to a navigation error, we ended up spending almost an additional hour reaching our destination.",
+      "pitfallTip": "end up 表示“最终落得某种意料之外的结果”，后接动词时必须用 -ing（ended up spending）。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_it_patterns_05",
+      "groupId": "sb_it_patterns",
+      "linkedSpineId": "L2.5",
+      "topicTag": "technology",
+      "level": "B1",
+      "scene": "功能评价 · 使某事变得更……",
+      "zhPrompt": "云同步功能让人们在不同设备间切换变得容易多了。",
+      "keySkeleton": "make it + adj + for sb to do",
+      "hintKeywords": [
+        "makes it much easier",
+        "to switch",
+        "devices"
+      ],
+      "requiredPatterns": [
+        "\\bmake(?:s|ing)?\\s+it\\s+(?:much\\s+|far\\s+)?easier\\b.+?\\bto\\s+[a-z]+\\b",
+        "\\bdevices?\\b",
+        "\\b(?:cloud|sync(?:ing|hronization)?)\\b"
+      ],
+      "naturalRef": "Cloud syncing makes it much easier for people to switch between devices.",
+      "formalRef": "Cloud synchronization makes it significantly easier for users to switch across devices.",
+      "pitfallTip": "make 后面接“形式宾语 it + 形容词 + to do”，绝不能漏掉 it（不能写 makes easier to switch）。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_it_patterns_06",
+      "groupId": "sb_it_patterns",
+      "linkedSpineId": "L2.5",
+      "topicTag": "society_culture",
+      "level": "B2",
+      "scene": "客观陈述 · 普遍公认",
+      "zhPrompt": "人们普遍认为，早期教育对孩子的长期发展至关重要。",
+      "keySkeleton": "It is widely acknowledged / believed that ...",
+      "hintKeywords": [
+        "It is widely",
+        "early education",
+        "crucial"
+      ],
+      "requiredPatterns": [
+        "\\bit\\s+is\\s+(?:widely|generally|commonly)\\s+(?:believed|acknowledged|recognized|accepted|agreed)\\s+that\\b",
+        "\\bearly\\s+(?:childhood\\s+)?education\\b",
+        "\\bdevelopment\\b"
+      ],
+      "naturalRef": "It is widely believed that early education is crucial for a child's long-term development.",
+      "formalRef": "It is widely acknowledged that early childhood education plays a vital role in long-term development.",
+      "pitfallTip": "想客观引出共识时，用 It is widely believed/acknowledged that... 代替口语化的 Many people think...。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_it_patterns_07",
+      "groupId": "sb_it_patterns",
+      "linkedSpineId": "L2.5",
+      "topicTag": "health",
+      "level": "A2",
+      "scene": "日常提醒 · 有必要做某事",
+      "zhPrompt": "在高强度工作之后，给自己留出放松的时间很有必要。",
+      "keySkeleton": "It is necessary / important to do",
+      "hintKeywords": [
+        "It is necessary",
+        "time to relax",
+        "intense work"
+      ],
+      "requiredPatterns": [
+        "\\bit\\s+is\\s+(?:necessary|important|essential)\\b.+?\\bto\\s+[a-z]+\\b",
+        "\\b(?:relax|unwind|rest)\\b",
+        "\\bwork\\b"
+      ],
+      "naturalRef": "It is necessary to leave yourself some time to relax after intense work.",
+      "formalRef": "It is essential to set aside time to unwind following periods of intensive work.",
+      "pitfallTip": "用 It is necessary/essential to do 避免头重脚轻；不要把中文的“很有必要”直译成 Have necessary to。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_it_patterns_08",
+      "groupId": "sb_it_patterns",
+      "linkedSpineId": "L2.5",
+      "topicTag": "work_economy",
+      "level": "B1",
+      "scene": "实用表达 · 做某事有困难",
+      "zhPrompt": "许多新员工在第一周很难记住所有的内部流程。",
+      "keySkeleton": "have difficulty / trouble doing",
+      "hintKeywords": [
+        "have difficulty",
+        "remembering",
+        "internal procedures"
+      ],
+      "requiredPatterns": [
+        "\\bhave\\s+(?:difficulty|trouble|a\\s+hard\\s+time)\\s+(?:in\\s+)?[a-z]+ing\\b",
+        "\\b(?:new\\s+)?(?:employees|staff|hires)\\b",
+        "\\b(?:procedures?|processes?|workflows?)\\b"
+      ],
+      "naturalRef": "Many new employees have trouble remembering all the internal procedures in their first week.",
+      "formalRef": "Numerous new hires have difficulty memorizing all internal procedures during their initial week.",
+      "pitfallTip": "have difficulty / trouble 后接动名词（(in) doing），不要写成 have difficulty to remember。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_it_patterns_09",
+      "groupId": "sb_it_patterns",
+      "linkedSpineId": "L2.2",
+      "topicTag": "data_process",
+      "level": "B1",
+      "scene": "原因说明 · 似乎 / 看起来",
+      "zhPrompt": "从最新反馈来看，用户似乎更喜欢简洁的界面设计。",
+      "keySkeleton": "It seems that ... / seem to ...",
+      "hintKeywords": [
+        "It seems that",
+        "latest feedback",
+        "clean interface"
+      ],
+      "requiredPatterns": [
+        "\\bit\\s+(?:seems|appears)\\s+that\\b|\\b(?:users?|customers?)\\s+(?:seem|appear)\\s+to\\b",
+        "\\bfeedback\\b",
+        "\\binterface\\b|\\bdesign\\b"
+      ],
+      "naturalRef": "Based on the latest feedback, it seems that users prefer a cleaner interface design.",
+      "formalRef": "Judging from the latest feedback, users appear to favor a simpler interface design.",
+      "pitfallTip": "用 It seems that... 或 sb seems to... 表达谨慎推断，语气比武断的 users definitely like 更自然得体。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_it_patterns_10",
+      "groupId": "sb_it_patterns",
+      "linkedSpineId": "L2.5",
+      "topicTag": "environment",
+      "level": "B2",
+      "scene": "观点呼吁 · 没必要 / 毫无意义",
+      "zhPrompt": "如果不改变消费方式，仅仅争论谁该负责是没有意义的。",
+      "keySkeleton": "There is no point (in) doing ...",
+      "hintKeywords": [
+        "There is no point",
+        "arguing",
+        "consumption habits"
+      ],
+      "requiredPatterns": [
+        "\\bthere\\s+is\\s+(?:no\\s+point|little\\s+point|no\\s+sense)\\s+(?:in\\s+)?[a-z]+ing\\b",
+        "\\b(?:argu|debat)(?:e|ing)\\b",
+        "\\b(?:consumption|consume|spending)\\b"
+      ],
+      "naturalRef": "There is no point arguing over who is to blame without changing our consumption habits.",
+      "formalRef": "There is little point in debating responsibility unless we alter our consumption patterns.",
+      "pitfallTip": "固定句型 There is no point (in) doing sth 表示“做某事毫无意义”，不要写成 No meaning to argue。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_workplace_daily_01",
+      "groupId": "sb_workplace_daily",
+      "linkedSpineId": "L1.6",
+      "topicTag": "work_economy",
+      "level": "A2",
+      "scene": "职场邮件 · 礼貌跟进确认",
+      "zhPrompt": "我写这封邮件是想确认一下，您是否收到了上周的方案。",
+      "keySkeleton": "I am writing to check whether ...",
+      "hintKeywords": [
+        "writing to",
+        "confirm whether",
+        "last week's proposal"
+      ],
+      "requiredPatterns": [
+        "\\b(?:am|'m)\\s+writing\\s+to\\s+(?:check|confirm|ask)\\b",
+        "\\b(?:whether|if)\\b",
+        "\\bproposal\\b"
+      ],
+      "naturalRef": "I'm writing to check if you received last week's proposal.",
+      "formalRef": "I am writing to confirm whether you have received the proposal sent last week.",
+      "pitfallTip": "英文邮件开场惯用 I am writing to...（现在进行时表当前写信目的），比生硬的 I write this email to... 更地道。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_workplace_daily_02",
+      "groupId": "sb_workplace_daily",
+      "linkedSpineId": "L2.3",
+      "topicTag": "work_economy",
+      "level": "B1",
+      "scene": "会议沟通 · 委婉提出建议",
+      "zhPrompt": "在最终敲定前，或许我们可以先拿出一周时间做小范围测试。",
+      "keySkeleton": "Perhaps we could ... before ...",
+      "hintKeywords": [
+        "Perhaps we could",
+        "small-scale test",
+        "before finalizing"
+      ],
+      "requiredPatterns": [
+        "\\b(?:perhaps|maybe|might\\s+want\\s+to|could\\s+we|we\\s+could|it\\s+might\\s+be\\s+worth)\\b",
+        "\\b(?:test|trial|pilot)\\b",
+        "\\bbefore\\b"
+      ],
+      "naturalRef": "Perhaps we could run a small test for a week before finalizing the plan.",
+      "formalRef": "It might be advisable to conduct a one-week pilot test before finalizing the proposal.",
+      "pitfallTip": "职场提建议避免命令式的 We must / You should，用 Perhaps we could... 或 It might be worth... 更显合作诚意。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_workplace_daily_03",
+      "groupId": "sb_workplace_daily",
+      "linkedSpineId": "L1.6",
+      "topicTag": "work_economy",
+      "level": "B1",
+      "scene": "项目汇报 · 清晰同步进展",
+      "zhPrompt": "截至目前，我们已经完成了第一阶段，正在整理用户反馈。",
+      "keySkeleton": "So far, we have completed ..., and are now ...",
+      "hintKeywords": [
+        "So far",
+        "have completed",
+        "user feedback"
+      ],
+      "requiredPatterns": [
+        "\\b(?:so\\s+far|to\\s+date|up\\s+to\\s+now)\\b",
+        "\\bhave\\s+(?:completed|finished)\\b",
+        "\\bfeedback\\b"
+      ],
+      "naturalRef": "So far, we have finished phase one and are now organizing user feedback.",
+      "formalRef": "To date, we have completed the first phase and are currently compiling user feedback.",
+      "pitfallTip": "汇报进展最经典的时态搭配：已完成部分用现在完成时（have completed），手头正做部分用现在进行时（are compiling）。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_workplace_daily_04",
+      "groupId": "sb_workplace_daily",
+      "linkedSpineId": "L2.3",
+      "topicTag": "work_economy",
+      "level": "B2",
+      "scene": "方案权衡 · 权衡利弊做取舍",
+      "zhPrompt": "虽然外包能节省短期人力成本，但可能会削弱团队的核心能力。",
+      "keySkeleton": "While ... can save ..., it may ...",
+      "hintKeywords": [
+        "outsourcing",
+        "short-term",
+        "core capabilities"
+      ],
+      "requiredPatterns": [
+        "\\b(?:while|although)\\b(?!.*\\bbut\\b)",
+        "\\boutsourcing\\b",
+        "\\b(?:cost|costs|expense|expenses)\\b"
+      ],
+      "naturalRef": "While outsourcing can save short-term labor costs, it may weaken our team's core skills.",
+      "formalRef": "Although outsourcing reduces short-term labor expenses, it risks undermining the team's core capabilities.",
+      "pitfallTip": "权衡利弊时用 While A, B（先认可优点，再落到风险）结构最清晰，注意别在逗号后补 but。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_workplace_daily_05",
+      "groupId": "sb_workplace_daily",
+      "linkedSpineId": "L1.6",
+      "topicTag": "work_economy",
+      "level": "A2",
+      "scene": "日程协调 · 礼貌改约时间",
+      "zhPrompt": "抱歉临时通知，我们能不能把明天下午的通话改到周四上午？",
+      "keySkeleton": "Could we reschedule ... to ...?",
+      "hintKeywords": [
+        "short notice",
+        "reschedule",
+        "Thursday morning"
+      ],
+      "requiredPatterns": [
+        "\\b(?:reschedule|move|push)\\b",
+        "\\b(?:call|meeting)\\b",
+        "\\bthursday\\s+morning\\b"
+      ],
+      "naturalRef": "Sorry for the short notice, but could we move tomorrow afternoon's call to Thursday morning?",
+      "formalRef": "Apologies for the short notice, but could we reschedule tomorrow afternoon's call to Thursday morning?",
+      "pitfallTip": "表达“临时通知真抱歉”地道说法是 Sorry/Apologies for the short notice，而不是 Sorry for temporary notice。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_workplace_daily_06",
+      "groupId": "sb_workplace_daily",
+      "linkedSpineId": "L2.6",
+      "topicTag": "data_process",
+      "level": "B2",
+      "scene": "数据分析 · 解释异常原因",
+      "zhPrompt": "上个月销量下滑，很大程度上归因于供应链延误而非需求减弱。",
+      "keySkeleton": "... was largely due to ... rather than ...",
+      "hintKeywords": [
+        "sales drop",
+        "largely due to",
+        "rather than"
+      ],
+      "requiredPatterns": [
+        "\\b(?:due\\s+to|attributed\\s+to|caused\\s+by)\\b",
+        "\\brather\\s+than\\b|\\binstead\\s+of\\b",
+        "\\bsupply\\s+chain\\b"
+      ],
+      "naturalRef": "Last month's sales drop was largely due to supply chain delays rather than weaker demand.",
+      "formalRef": "The decline in sales last month was largely attributed to supply chain disruptions rather than softening demand.",
+      "pitfallTip": "排除误解、点明真因时用 due to A rather than B（归因于 A 而非 B），逻辑对比一目了然。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_workplace_daily_07",
+      "groupId": "sb_workplace_daily",
+      "linkedSpineId": "L2.3",
+      "topicTag": "technology",
+      "level": "B1",
+      "scene": "团队协作 · 礼貌表达不同看法",
+      "zhPrompt": "我理解你的顾虑，不过我认为这个改动对长期维护更有好处。",
+      "keySkeleton": "I see your concern, but I think ...",
+      "hintKeywords": [
+        "understand your concern",
+        "long-term",
+        "maintenance"
+      ],
+      "requiredPatterns": [
+        "\\b(?:understand|see|appreciate)\\s+your\\s+(?:concern|point|worry)\\b",
+        "\\blong-?term\\b",
+        "\\bmaintenance\\b|\\bmaintaining\\b"
+      ],
+      "naturalRef": "I understand your concern, but I think this change is better for long-term maintenance.",
+      "formalRef": "I appreciate your concern; however, I believe this revision is more beneficial for long-term maintenance.",
+      "pitfallTip": "表达异议时先承接对方观点（I understand/appreciate your concern），再转折亮观点，避免生硬说 I disagree with you。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_workplace_daily_08",
+      "groupId": "sb_workplace_daily",
+      "linkedSpineId": "L2.6",
+      "topicTag": "health",
+      "level": "B1",
+      "scene": "日常沟通 · 礼貌拒绝并给替代方案",
+      "zhPrompt": "我这周末实在抽不出空，但下周二晚上我很乐意和你碰面。",
+      "keySkeleton": "I won't be able to make it ..., but I'd be happy to ...",
+      "hintKeywords": [
+        "this weekend",
+        "happy to",
+        "next Tuesday evening"
+      ],
+      "requiredPatterns": [
+        "\\b(?:weekend)\\b",
+        "\\b(?:happy|glad|available|free)\\s+to\\b|\\bcan\\s+meet\\b",
+        "\\btuesday\\s+(?:evening|night)\\b"
+      ],
+      "naturalRef": "I can't make it this weekend, but I'd be happy to meet up next Tuesday evening.",
+      "formalRef": "I am afraid I will not be available this weekend, though I would be glad to meet next Tuesday evening.",
+      "pitfallTip": "地道口语用 can't make it（抽不开身/赴不了约）比直译的 I have no time 更柔和自然。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_workplace_daily_09",
+      "groupId": "sb_workplace_daily",
+      "linkedSpineId": "L2.6",
+      "topicTag": "education",
+      "level": "B2",
+      "scene": "复盘总结 · 条件与预期结果",
+      "zhPrompt": "只要我们提前明确分工，就能避免在截止日期前手忙脚乱。",
+      "keySkeleton": "As long as ..., we can avoid ...",
+      "hintKeywords": [
+        "As long as",
+        "define roles",
+        "before the deadline"
+      ],
+      "requiredPatterns": [
+        "\\b(?:as\\s+long\\s+as|provided\\s+that|if)\\b",
+        "\\bavoid\\b",
+        "\\bdeadline\\b"
+      ],
+      "naturalRef": "As long as we clarify everyone's roles in advance, we can avoid rushing before the deadline.",
+      "formalRef": "Provided that we clearly define responsibilities in advance, we can avoid a last-minute rush before the deadline.",
+      "pitfallTip": "avoid 后面接动词必须用动名词（avoid rushing），切忌写成 avoid to rush；as long as 引导条件从句用一般现在时代替将来时。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    },
+    {
+      "itemId": "sb_workplace_daily_10",
+      "groupId": "sb_workplace_daily",
+      "linkedSpineId": "L2.6",
+      "topicTag": "society_culture",
+      "level": "B1",
+      "scene": "邮件收尾 · 请求对方反馈",
+      "zhPrompt": "如果你对这份时间表有任何疑问，请随时告诉我。",
+      "keySkeleton": "Please feel free to let me know if ...",
+      "hintKeywords": [
+        "feel free to",
+        "questions",
+        "schedule"
+      ],
+      "requiredPatterns": [
+        "\\b(?:feel\\s+free\\s+to|do\\s+not\\s+hesitate\\s+to|don't\\s+hesitate\\s+to|please\\s+let\\s+me\\s+know)\\b",
+        "\\b(?:questions?|concerns?|queries)\\b",
+        "\\b(?:schedule|timeline|timetable)\\b"
+      ],
+      "naturalRef": "Please feel free to let me know if you have any questions about this schedule.",
+      "formalRef": "Please do not hesitate to contact me if you have any queries regarding this timeline.",
+      "pitfallTip": "“随时告诉我”地道表达是 feel free to let me know 或 do not hesitate to contact me，不要直译成 tell me any time。",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Project (self_generated)"
+      }
+    }
+  ],
+  "source": {
+    "origin": "self_generated",
+    "license": "CC BY-SA 4.0",
+    "attribution": "IELTS Pilot Project (self_generated)"
+  }
+}

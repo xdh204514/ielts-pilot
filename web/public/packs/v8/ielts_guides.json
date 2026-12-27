@@ -11317,11 +11317,11 @@
     {
       "guideId": "guide:L1.1:L1.1_s1",
       "sourceLessonId": "L1.1",
-      "sourceLessonTitle": "听说语音底盘：连读失爆、重音移位与 -s / -ed 尾音辨析",
+      "sourceLessonTitle": "真实语流底盘：连读失爆、重音移位与 -s / -ed 尾音辨析",
       "order": 11,
       "badge": "语音破冰 1/3",
       "headline": "为什么每个词都背过，老外连起来读却像“外星语”？",
-      "explanation": "中国学生习惯把单词一颗颗蹦出来（pick · it · up），但英语母语者说话像“连笔字”！考场最核心的两条语流铁律：①【辅元连读】：前词以辅音结尾、后词以元音开头时，直接拼成一个音节（如 pick an option 读作 pi-ka-nop-tion）；②【失去爆破】：当 /p, b, t, d, k, g/ 撞上另一个辅音时，只做口型停顿半拍而不喷气（如 next day 里的 t 只憋住不读出来）！",
+      "explanation": "中国学生习惯把单词一颗颗蹦出来（pick · it · up），但英语母语者说话像“连笔字”！真实英语中最核心的两条语流铁律：①【辅元连读】：前词以辅音结尾、后词以元音开头时，直接拼成一个音节（如 pick an option 读作 pi-ka-nop-tion）；②【失去爆破】：当 /p, b, t, d, k, g/ 撞上另一个辅音时，只做口型停顿半拍而不喷气（如 next day 里的 t 只憋住不读出来）！",
       "visualExample": {
         "sentence": "Students pick up an application pack at the front desk.",
         "highlights": [
@@ -11349,7 +11349,7 @@
         "zhTranslation": "学生们在前台领取一份申请资料包。"
       },
       "quickCheck": {
-        "question": "在雅思听力原速音频里，“an English advisor” 听起来最接近哪种切分节奏？",
+        "question": "在母语者原速音频里，“an English advisor” 听起来最接近哪种切分节奏？",
         "options": [
           "a-nEng-li-shad-vi-sor 辅元连读成顺滑语流",
           "an-Eng-lish-ad-vi-sor 三个词之间逐个停顿断开读",
@@ -11360,7 +11360,7 @@
       },
       "tutorGuide": {
         "audioCompare": {
-          "labelLeft": "逐词崩豆子读（考场听不到）",
+          "labelLeft": "逐词崩豆子读（真实语流听不到）",
           "labelRight": "老外真实连读与憋音吞读",
           "sayLeft": "Pick. Up. An. Application. Pack. At. The. Front. Desk.",
           "sayRight": "Students pick up an application pack at the front desk.",
@@ -11369,7 +11369,7 @@
         },
         "commonQuestions": [
           {
-            "a": "完全能！哪怕你开口说英语还是慢吞吞的，只要你亲自试着把“憋住半拍不喷气”模仿两遍，耳朵就会瞬间记住那种“顿一下”的节奏，考场上一下子就能认出原本背过的熟词。",
+            "a": "完全能！哪怕你开口说英语还是慢吞吞的，只要你亲自试着把“憋住半拍不喷气”模仿两遍，耳朵就会瞬间记住那种“顿一下”的节奏，听原速英语时一下子就能认出原本背过的熟词。",
             "q": "我自己口语说不来这么溜的连读，听力也能听懂吗？"
           },
           {
@@ -11381,23 +11381,25 @@
         "stepByStep": [
           "第一步：把老外的偷懒嘴型拆成两招练——① 粘着滑过去：比如 pick（拿）+ up（起），把 k 顺势滑进 up，读成“皮-卡普”；② 憋住半拍：比如 front（前面的）+ desk（桌子），读到 t 时舌尖顶住上牙堂憋半秒，直接蹦出 desk（桌子）。",
           "第二步：零基础最容易踩的坑，是在耳机里苦等每个词尾巴清晰的“特、克”喷气声。比如你以为会听到一板一眼的 next（下一个）day（天），老外嘴里其实是吞掉 t 只顿半拍的 nex(t) day（第二天）。",
-          "第三步：听力审题时，看到题干或常识搭配里有 pick up（领取）、first day（第一天）、at the（在那个），提前在心里按“粘成一片”预演一遍声音，播音时就能一秒对上号！"
+          "第三步：听英语前，看到高频词组搭配里有 pick up（领取）、first day（第一天）、at the（在那个），提前在心里按“粘成一片”预演一遍声音，播音时就能一秒对上号！"
         ]
       },
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "phonetics",
+      "spineAtomId": "atom:clinic:phonetics_l1_1"
     },
     {
       "guideId": "guide:L1.1:L1.1_s2",
       "sourceLessonId": "L1.1",
-      "sourceLessonTitle": "听说语音底盘：连读失爆、重音移位与 -s / -ed 尾音辨析",
+      "sourceLessonTitle": "真实语流底盘：连读失爆、重音移位与 -s / -ed 尾音辨析",
       "order": 12,
       "badge": "语音破冰 2/3",
       "headline": "功能词“隐身术”与派生词重音大挪移",
-      "explanation": "英语是【重音计时节奏】语言：实义词（名词、核心动词、形容词）读得重而清晰，而语法小词（a / an / of / to / for / and）会被严重压缩成极轻极短的央元音 /ə/（比如 a cup of tea 读作 ə-CUP-əv-TEA）。同时要高度警惕同根词的【重音移位】：PHO·to·graph（重音在首）变成 pho·TOG·ra·phy（重音跳到中间 tog），没听过重音移位考场根本认不出是熟词！",
+      "explanation": "英语是【重音计时节奏】语言：实义词（名词、核心动词、形容词）读得重而清晰，而语法小词（a / an / of / to / for / and）会被严重压缩成极轻极短的央元音 /ə/（比如 a cup of tea 读作 ə-CUP-əv-TEA）。同时要高度警惕同根词的【重音移位】：PHO·to·graph（重音在首）变成 pho·TOG·ra·phy（重音跳到中间 tog），没听过重音移位，实际听音时根本认不出是熟词！",
       "visualExample": {
         "sentence": "A keen club member recorded a dialogue on photography.",
         "highlights": [
@@ -11432,7 +11434,7 @@
           "pronunciation"
         ],
         "correctIndex": 2,
-        "why": "动词是 pronounce（含 oun），但变名词后重音移位至 /prəˌnʌnsiˈeɪʃn/，中间音节缩减为 nun（没有字母 o），后面保留 ci-a-tion；误多写 o 成 pronounciation 或漏写 i 成 pronuncation 均判零分！"
+        "why": "动词是 pronounce（含 oun），但变名词后重音移位至 /prəˌnʌnsiˈeɪʃn/，中间音节缩减为 nun（没有字母 o），后面保留 ci-a-tion；误多写 o 成 pronounciation 或漏写 i 成 pronuncation 都属于典型拼写错误！"
       },
       "tutorGuide": {
         "audioCompare": {
@@ -11449,14 +11451,14 @@
             "q": "卡片上写的那个倒过来的 e（/ə/）到底是啥音呀？我没学过音标怎么办？"
           },
           {
-            "a": "常考的其实就二三十组，比如照片变摄影、经济变经济学。平时每学一组就点右边对比音频听三次“重音跳槽”，耳朵一旦有了印象，考场上反而觉得那个重音特别扎眼好认！",
-            "q": "重音会搬家的词多不多？考场上一下没反应过来怎么救命？"
+            "a": "日常高频的其实就二三十组，比如照片变摄影、经济变经济学。平时每学一组就点右边对比音频听三次“重音跳槽”，耳朵一旦有了印象，听原速音频时反而觉得那个重音特别清晰好认！",
+            "q": "重音会搬家的词多不多？听的时候一下没反应过来怎么办？"
           }
         ],
         "plainAnalogy": "中文说话像机关枪“哒-哒-哒-哒”，每个字用力差不多；英语说话却像敲架子鼓“咚—哒哒—咚”！只有脑子里能画出画面的大词（比如杯子、茶、拍照）才会重重砸下去，中间那些搭桥的小词老外全都偷懒，含糊轻哼成一声“额”。更调皮的是，同一个词加了尾巴变长后，重重砸下去的那一拍还会往后搬家！",
         "stepByStep": [
           "第一步：学会抓大放小——听 a（一个）cup（杯子）of（的）tea（茶）时，耳朵只抓重读的 CUP（杯子）和 TEA（茶），中间的 a 和 of 全被糊弄成极轻的“额”；再看重音搬家：PHO-to-graph（照片）重音在第一拍，变长成 pho-TOG-ra-phy（摄影）后，重音跳到了中间的 TOG！",
-          "第二步：零基础最容易死盯每个小词不放，或者按老印象去等新词。比如只认得第一拍重读的 PHO-to（照片），考场一听到中间砸重音的 pho-TOG-ra-phy（摄影），就慌神以为是没背过的生词。",
+          "第二步：零基础最容易死盯每个小词不放，或者按老印象去等新词。比如只认得第一拍重读的 PHO-to（照片），实际一听到中间砸重音的 pho-TOG-ra-phy（摄影），就慌神以为是没背过的生词。",
           "第三步：以后背长单词严禁只默看字母！一定要点开喇叭听清哪一拍声音最响；听力里遇到 a（一个）、of（的）、to（去）、for（为了）听不清非常正常，抓住重读大词再按语法补全即可。"
         ]
       },
@@ -11464,15 +11466,17 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "phonetics",
+      "spineAtomId": "atom:clinic:phonetics_l1_1"
     },
     {
       "guideId": "guide:L1.1:L1.1_s3",
       "sourceLessonId": "L1.1",
-      "sourceLessonTitle": "听说语音底盘：连读失爆、重音移位与 -s / -ed 尾音辨析",
+      "sourceLessonTitle": "真实语流底盘：连读失爆、重音移位与 -s / -ed 尾音辨析",
       "order": 13,
-      "badge": "考场必杀 3/3",
-      "headline": "决定 0.5 分生死的尾巴：-s 与 -ed 的三种变音规律",
+      "badge": "实用核心 3/3",
+      "headline": "决定语义准确度的尾巴：-s 与 -ed 的三种变音规律",
       "explanation": "为什么你总漏听过去时 -ed 和复数 -s？因为它们会根据前一个音“变色”！以过去式 -ed 为例：① 清辅音后读轻促的 **/t/**（如 booked / checked，极易在后面辅音前失爆隐身）；② 浊辅音或元音后读 **/d/**（如 stayed / confirmed）；③ 只有遇到 **/t/ 或 /d/ 结尾**时，才会多读出一个清晰音节 **/ɪd/**（如 `rented / guided / recorded`——听力考 a guided tour 时，这个 /ɪd/ 绝对听得见，千万别漏写 ed）！",
       "visualExample": {
         "sentence": "Visitors booked a guided tour and practiced local accents.",
@@ -11522,7 +11526,7 @@
         "commonQuestions": [
           {
             "a": "耳朵听不清时立刻用眼睛救命！瞄一眼题干前后的时间词（比如昨天、去年），或者看同一句话里别的动作是不是过去式，按上下文时间把 -ed 补齐就行，千万别只赌耳朵。",
-            "q": "既然 booked 尾巴那个音轻到听不见，考场上我怎么判断它是不是过去的事？"
+            "q": "既然 booked 尾巴那个音轻到听不见，听对话时我怎么判断它是不是过去的事？"
           },
           {
             "a": "不是别的词！复数尾巴 -s 也是变色龙，有时读清脆的“嘶”（如 accents 口音），有时读震嗓子的“兹”（如 visitors 游客）。听到词尾带“嘶”或“兹”，90% 是在提醒你填空要加 s！",
@@ -11540,453 +11544,9 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
-    },
-    {
-      "guideId": "guide:L1.2:L1.2_s1",
-      "sourceLessonId": "L1.2",
-      "sourceLessonTitle": "专治单词“又长又臭”：元音切音节法与四大词性后缀",
-      "order": 21,
-      "badge": "核心概念 1/3",
-      "headline": "长单词不是乱码，而是拼在一起的“拼音积木”",
-      "explanation": "千万别再“a-c-c-o-m-m-o-d-a-t-i-o-n”这样死背字母表了！英文是表音文字，只要盯住 5 个元音字母（a, e, i, o, u），每个元音带着它前面的辅音切一刀，13 个字母的恐怖长词就会碎成 5 个超好读的小音节：ac · com · mo · da · tion。会读音节，拼写自然就顺着声音写出来了！",
-      "visualExample": {
-        "sentence": "Campus accommodation requires an early application.",
-        "highlights": [
-          {
-            "text": "Campus accommodation",
-            "role": "subject",
-            "label": "主语(ac·com·mo·da·tion)"
-          },
-          {
-            "text": "requires",
-            "role": "verb",
-            "label": "核心动词"
-          },
-          {
-            "text": "an early application",
-            "role": "object",
-            "label": "宾语(ap·pli·ca·tion)"
-          }
-        ],
-        "zhTranslation": "校内住宿需要尽早提交申请。"
       },
-      "quickCheck": {
-        "question": "按照“跟着发音切音节”的方法，environment（环境）最自然的音节切分是哪一组？",
-        "options": [
-          "env · ir · onm · ent",
-          "en · vir · on · me · nt",
-          "en · vi · ron · ment"
-        ],
-        "correctIndex": 2,
-        "why": "顺着每个元音切分为 en · vi · ron · ment 四块后，不仅一口气就能顺畅读出来，还能清楚提醒第三块是 ron，彻底治好 80% 考生漏写中间字母 n 的老毛病！"
-      },
-      "tutorGuide": {
-        "audioCompare": {
-          "labelLeft": "按五块声音积木慢速拆读",
-          "labelRight": "拼回整词放进真句自然朗读",
-          "sayLeft": "ac, com, mo, da, tion. accommodation.",
-          "sayRight": "Campus accommodation requires an early application.",
-          "speedLeft": 0.78,
-          "speedRight": 1.02
-        },
-        "commonQuestions": [
-          {
-            "a": "一点都不要紧！考试从不考你怎么画斜杠切词，切积木纯粹是为了帮咱们自己把长词变短、顺着声音不漏字母。只要你切完觉得顺口好记、最后拼出来的完整单词一个字母不差就是满分！",
-            "q": "我自己切出来的小积木块跟词典上的标准音节差了一个字母，要紧吗？"
-          },
-          {
-            "a": "送你一个超好记的生活小口诀：“住进双人房，两张床（cc）配两扇门（mm）”！再配合刚才切开的五块声音积木出声读三遍，考场上写到这个词手自然就会双写，想错都难。",
-            "q": "住宿 accommodation 里面有两个 c 还有两个 m，老是少写一个怎么办？"
-          }
-        ],
-        "plainAnalogy": "背十几位字母的长单词，千万别像背微信号乱码一样一个字母一个字母硬抠！其实英文长词跟咱们小时候拼汉语拼音一模一样，也是由一小块一小块声音拼起来的“乐高积木”。只要把长词顺着嘴巴的拍子剁成四五小节，读出一节写一节，哪怕十三个字母的吓人大词，练三次也能顺着声音默写全对。",
-        "stepByStep": [
-          "第一步：盯住 a, e, i, o, u 这五个核心发音字母当刀口，每个带上前头的字母切一刀——比如把大魔王 accommodation（住宿）切成 ac · com · mo · da · tion 五小块，边拍手念“阿克-康-么-得-申”，边顺着声音写出来！",
-          "第二步：零基础最吃亏的背词坑，就是嘴里干巴巴念“a-c-c-o-m...”，背到第八个字母早就忘了前头写啥。反例：死记 13 个零散字母 ❌；正例：按 5 块声音积木 ac-com-mo-da-tion（住宿）顺拼 ✅。",
-          "第三步：以后在听力必考词表里遇到超过 8 个字母的长词，比如 application（申请）、environment（环境），先拿笔用斜杠把声音积木切开，边出声读边默写两遍，专治漏字母。"
-        ]
-      },
-      "source": {
-        "origin": "self_generated",
-        "license": "CC-BY-SA-4.0",
-        "attribution": "IELTS Pilot Project (self_generated)"
-      }
-    },
-    {
-      "guideId": "guide:L1.2:L1.2_s2",
-      "sourceLessonId": "L1.2",
-      "sourceLessonTitle": "专治单词“又长又臭”：元音切音节法与四大词性后缀",
-      "order": 22,
-      "badge": "核心概念 2/3",
-      "headline": "名词两大金牌尾巴：-tion 与 -ment",
-      "explanation": "就算考场上遇到没背过的长词，只要看一眼尾巴就能猜出它在句子里演什么角色！以 -tion / -sion 或 -ment 结尾的词，99% 都是【名词】（表示某种行为、结果或事物），在句中专门充当【主语】或【宾语】。",
-      "visualExample": {
-        "sentence": "Strict requirement protects our natural environment.",
-        "highlights": [
-          {
-            "text": "Strict requirement",
-            "role": "subject",
-            "label": "-ment 名词作主语"
-          },
-          {
-            "text": "protects",
-            "role": "verb",
-            "label": "核心动词"
-          },
-          {
-            "text": "our natural environment",
-            "role": "object",
-            "label": "-ment 名词作宾语"
-          }
-        ],
-        "zhTranslation": "严格的要求保护着我们的自然环境。"
-      },
-      "quickCheck": {
-        "question": "看到生词 “implementation” 站在句首，虽然不确定具体词义，你能立刻断定它是什么词性吗？",
-        "options": [
-          "名词，带 -tion 后缀且常在句首充当主语核心词",
-          "动词，位于句首第一个位置通常充当核心谓语动作",
-          "副词，放在句首主要用来修饰整句话发生的时间背景"
-        ],
-        "correctIndex": 0,
-        "why": "-tion 是英文最标准的名词后缀，站在句首紧跟谓语动词前，妥妥就是主语核心词！"
-      },
-      "tutorGuide": {
-        "audioCompare": {
-          "labelLeft": "不带尾巴的原形动作词",
-          "labelRight": "挂上 ment 尾巴在句中挑大梁当主角",
-          "sayLeft": "require, protect, apply",
-          "sayRight": "Strict requirement protects our natural environment.",
-          "speedLeft": 0.82,
-          "speedRight": 1.0
-        },
-        "commonQuestions": [
-          {
-            "a": "在雅思考场上，99% 的情况你闭眼当它是“事物主角”准没错！像政府 government、环境 environment、设备 equipment、评估 assessment 全是这个家族的高频常客，稳稳当主角。",
-            "q": "只要看到 -ment 结尾的词，百分百都是代表事物的词吗？"
-          },
-          {
-            "a": "放心，这俩尾巴读出来的声音天差地别！-tion 读“申”（比如 application 阿普利-凯-申），-ment 读“门特”（比如 requirement 瑞快尔-门特），录音里尾音很清楚，顺着耳朵写就行。",
-            "q": "听力填空时我听出了前半截，但忘了尾巴该加 -tion 还是 -ment 怎么办？"
-          }
-        ],
-        "plainAnalogy": "去大公司开会时，就算你不认识屋里坐着的所有人，只要看一眼他们胸前挂的工牌颜色，就知道谁是坐主位拍板的负责人。英文单词的“尾巴”就是它的工牌！不管前面的字母有多眼生，只要尾巴挂着 -tion 或 -ment，它就一定是代表“某件事或某个东西”的主角词，专门在句子里挑大梁。",
-        "stepByStep": [
-          "第一步：认准两张最好认的主角工牌——① 动作 apply（申请）挂上 -tion 变成事物 application（申请表/申请这件事）；② 动作 require（要求）挂上 -ment 变成事物 requirement（具体要求），它们专门坐在动作前面或后面当主角。",
-          "第二步：零基础造句最爱把“动作”和“事情”混为一谈。错例：Protect（保护，纯动作）is important ❌；正例：挂上工牌变成事情 Protection（保护这件事）is（是）important（重要的）✅。",
-          "第三步：做阅读遇到没背过的长词先瞄一眼尾巴，只要看到 -tion / -sion / -ment，不用查词典也知道它是“某个事物或现象”，直接把它当成句子的“谁”或“什么对象”继续往下读！"
-        ]
-      },
-      "source": {
-        "origin": "self_generated",
-        "license": "CC-BY-SA-4.0",
-        "attribution": "IELTS Pilot Project (self_generated)"
-      }
-    },
-    {
-      "guideId": "guide:L1.2:L1.2_s3",
-      "sourceLessonId": "L1.2",
-      "sourceLessonTitle": "专治单词“又长又臭”：元音切音节法与四大词性后缀",
-      "order": 23,
-      "badge": "核心概念 3/3",
-      "headline": "形容词两大高频尾巴：-able（能…的）与 -ive（有…性质的）",
-      "explanation": "看到词尾挂着 -able / -ible（表示“可以…的、值得…的”，如 affordable 买得起的）或者 -ive（表示“具有某种属性”，如 effective 有效的），它们通常是【形容词】，专门站在名词前面给名词“化妆”，自己不单独当主语！（唯一高频特例：alternative 既可作形容词“替代的”，也可直接当名词“替代方案”！）",
-      "visualExample": {
-        "sentence": "Solar buses offer an affordable sustainable transport option.",
-        "highlights": [
-          {
-            "text": "Solar buses",
-            "role": "subject",
-            "label": "主语"
-          },
-          {
-            "text": "offer",
-            "role": "verb",
-            "label": "核心动词"
-          },
-          {
-            "text": "affordable sustainable",
-            "role": "modifier",
-            "label": "双 -able 形容词修饰"
-          },
-          {
-            "text": "transport option",
-            "role": "object",
-            "label": "宾语核心名词"
-          }
-        ],
-        "zhTranslation": "太阳能公交车提供了一种实惠且可持续的出行选择。"
-      },
-      "quickCheck": {
-        "question": "在短语 “an effective requirement” 中，哪一个词才是被修饰的核心名词？",
-        "options": [
-          "带 -ive 后缀位于中间位置的 effective",
-          "带 -ment 后缀位于短语末尾的 requirement",
-          "位于最前端引出整个名词结构的冠词组合 an effective"
-        ],
-        "correctIndex": 1,
-        "why": "effective 带 -ive 尾巴是形容词（“有效的”），用来修饰后面带 -ment 尾巴的核心名词 requirement（“要求”）。"
-      },
-      "tutorGuide": {
-        "audioCompare": {
-          "labelLeft": "没请造型师的极简骨架句",
-          "labelRight": "加上两个 able 造型师后的饱满真句",
-          "sayLeft": "Solar buses offer an option.",
-          "sayRight": "Solar buses offer an affordable sustainable transport option.",
-          "speedLeft": 0.9,
-          "speedRight": 1.02
-        },
-        "commonQuestions": [
-          {
-            "a": "它是个超好用的双面手！站在别的词前面时是造型师，叫“可替代的”（如 alternative energy 替代能源）；自己单独站出来时就是主角“替代方案”，阅读和听力里几乎场场必见！",
-            "q": "卡片最后提到的特例 alternative 到底怎么记才不会搞混？"
-          },
-          {
-            "a": "意思一模一样，都是“能…的”！90% 的高频词（如 affordable 实惠的、renewable 可再生的）全写 a，只有极少数如 possible（可能的）、flexible（灵活的）写 i。",
-            "q": "-able 和 -ible 只差一个字母，意思一样吗？拼写怎么防错？"
-          }
-        ],
-        "plainAnalogy": "如果说刚才的名词是舞台中央的“演员”，那挂着 -able 和 -ive 尾巴的词就是专门给演员化妆穿衣的“造型师”。它们翻译成中文往往带个白勺“的”字（比如“买得起的”、“有效的”），造型师自己一般不单独上台演主角，而是乖乖站在演员前面，把这位演员的特点打扮得更清楚。",
-        "stepByStep": [
-          "第一步：记住两位高频造型师的拿手绝活——① -able 表示“能被…的”，比如 afford（买得起）➔ affordable（价格实惠买得起的）；② -ive 表示“有…性质的”，比如 effect（效果）➔ effective（有效的）。",
-          "第二步：小白读长句时常把造型师错认成主角，读到一半找不到重点。看这串词：an（一个）affordable（买得起的）sustainable（可持续的）option（选择），前两个词全在给最后的真主角 option（选择）化妆！",
-          "第三步：听力填空如果看到空格后面紧跟着一个事物名词，比如 ______ transport（交通），说明空格大概率缺个“造型师”，一听到尾巴读“额波（-able）”或“伊夫（-ive）”立刻警觉抓词！"
-        ]
-      },
-      "source": {
-        "origin": "self_generated",
-        "license": "CC-BY-SA-4.0",
-        "attribution": "IELTS Pilot Project (self_generated)"
-      }
-    },
-    {
-      "guideId": "guide:L1.3:L1.3_s1",
-      "sourceLessonId": "L1.3",
-      "sourceLessonTitle": "高频词根词缀倍增器：12 个核心前缀后缀秒猜生词词义与正负色彩",
-      "order": 31,
-      "badge": "倍增密码 1/3",
-      "headline": "考场猜词第一神技：四大否定/反向前缀秒定“正负感情色彩”！",
-      "explanation": "做雅思阅读判断题和态度题时，很多生词根本不用查字典，只要认出它的前缀是“唱反调”家族，就能直接锁定负向或反转逻辑：① **un- / in-（im- / ir-）**：表示“不、缺乏”（如 `insufficient` 不足的）；② **dis-**：表示“否定、拆散”（如 `disapprove` 不赞成）；③ **mis-**：表示“搞错、误导”（如 `misleading` 误导人的）。前缀定方向，词根定领域！",
-      "visualExample": {
-        "sentence": "Misleading advertisements hide insufficient safety data from buyers.",
-        "highlights": [
-          {
-            "text": "Misleading advertisements",
-            "role": "subject",
-            "label": "mis-(错误引导) ➔ 误导广告"
-          },
-          {
-            "text": "hide",
-            "role": "verb",
-            "label": "核心动词(隐瞒)"
-          },
-          {
-            "text": "insufficient safety data",
-            "role": "object",
-            "label": "in-(不/缺乏) ➔ 不足的数据"
-          },
-          {
-            "text": "from buyers",
-            "role": "modifier",
-            "label": "介词挂件"
-          }
-        ],
-        "zhTranslation": "具有误导性的广告向买家隐瞒了并不充分的安全数据。"
-      },
-      "quickCheck": {
-        "question": "阅读中遇到没背过的长词 “irreversible environmental damage”，靠前缀 ir- 和后缀 -ible 能瞬间猜出什么意思？",
-        "options": [
-          "周期性反复出现且容易在短期内修复的环境损耗",
-          "无法逆转恢复原状、已经造成永久后果的环境破坏",
-          "尚未被官方环境监测报告充分证实的潜在局部生态风险"
-        ],
-        "correctIndex": 1,
-        "why": "ir- 是 in- 在 r 开头词根前的变体（表否定“不”），revers 是翻转/逆转，-ible 是“能够…的”，三块一拼立刻得出“无法翻回来的、不可逆转的环境破坏”！"
-      },
-      "tutorGuide": {
-        "audioCompare": {
-          "labelLeft": "不带否定贴纸的正向句子",
-          "labelRight": "贴上 mis 与 in 后整句变成负面批评",
-          "sayLeft": "Clear advertisements show sufficient safety data.",
-          "sayRight": "Misleading advertisements hide insufficient safety data from buyers.",
-          "speedLeft": 0.92,
-          "speedRight": 1.0
-        },
-        "commonQuestions": [
-          {
-            "a": "问到点子上了！in- 有两副面孔：贴在好坏状态词前（如 insufficient 不足的、incorrect 不对的）通常是“不”；贴在位置前（如 indoor 室内的）则是“往里”，看上下文秒分清！",
-            "q": "in- 开头的词全都是“不、唱反调”的意思吗？比如 indoor 也是吗？"
-          },
-          {
-            "a": "纯粹是为了嘴巴省力好读！后面跟着闭嘴唇的 b 或 p（如 impossible 不可能的）时，顺嘴就读成了 m；后面跟着卷舌的 r（如 irregular 不规则的）就同化成了 r，它们全都是表示“不”的亲兄弟。",
-            "q": "为什么有时候写 in-，有时候又变成 im- 或 ir- 呢？"
-          }
-        ],
-        "plainAnalogy": "做阅读遇到大长生词别慌，很多词就像戴了“唱反调面具”的熟人！不管后面的脸你认不认识，只要看到它脑门上贴着 un-、in-、dis-、mis- 这四张黑脸贴纸，就能一秒看穿它是个“坏消息、唱反调、不够好或者搞砸了”的负面词。考场上做判断和态度题，看清正负好坏往往就能直接选对答案！",
-        "stepByStep": [
-          "第一步：把四张黑脸贴纸一次认熟——① in- / un- = 不够、没做到，如 sufficient（充足的）➔ insufficient（不足的）；② dis- = 反对，如 approve（赞成）➔ disapprove（不赞成）；③ mis- = 搞歪了，如 lead（引导）➔ misleading（误导人的）。",
-          "第二步：零基础一看到十几字母的生词就心态崩盘整句放弃。其实你看 insufficient（不足的）safety（安全）data（数据），哪怕遮住中间不认识，光认出开头的否定贴纸 in-，也知道数据“不够用、有问题”！",
-          "第三步：做阅读判断题（对/错/未提及）或态度选择题时，先拿笔把题干和原文里的否定词头 un- / in- / im- / ir- / dis- / mis- 圈出来，两边正负方向一比对，出题人的反转陷阱一秒现原形！"
-        ]
-      },
-      "source": {
-        "origin": "self_generated",
-        "license": "CC-BY-SA-4.0",
-        "attribution": "IELTS Pilot Project (self_generated)"
-      }
-    },
-    {
-      "guideId": "guide:L1.3:L1.3_s2",
-      "sourceLessonId": "L1.3",
-      "sourceLessonTitle": "高频词根词缀倍增器：12 个核心前缀后缀秒猜生词词义与正负色彩",
-      "order": 32,
-      "badge": "倍增密码 2/3",
-      "headline": "程度与方向四兄弟：over- vs under-，re- vs de-",
-      "explanation": "雅思高频考点最爱考“过度”与“低估”的精准对比：\n• **over-（超过/过度）** vs **under-（在下面/不足）**：如 `overcrowded`（过度拥挤的）vs `underestimate`（低估，等于 fail to recognize the true scale）；\n• **re-（重新/再次）** vs **de-（向下/去掉）**：如 `renewable`（可再生的：re 再 + new 新 + able）vs `deforestation`（滥伐森林：de 砍掉去除 + forest 森林 + ation）！",
-      "visualExample": {
-        "sentence": "Planners must not underestimate severe deforestation near overcrowded cities.",
-        "highlights": [
-          {
-            "text": "Planners",
-            "role": "subject",
-            "label": "主语(规划者)"
-          },
-          {
-            "text": "must not underestimate",
-            "role": "verb",
-            "label": "under-(偏低) ➔ 绝不可低估"
-          },
-          {
-            "text": "severe deforestation",
-            "role": "object",
-            "label": "de-(去除森林) ➔ 森林砍伐"
-          },
-          {
-            "text": "near overcrowded cities",
-            "role": "modifier",
-            "label": "over-(过度) ➔ 过度拥挤城市"
-          }
-        ],
-        "zhTranslation": "城市规划者绝不能低估过度拥挤城市周边的严重森林砍伐问题。"
-      },
-      "quickCheck": {
-        "question": "如果文章说 “Many factory owners underestimate the cost of water treatment.”，对应判断题哪种意思？",
-        "options": [
-          "许多工厂主对水处理所需成本的预估低于实际水平",
-          "许多工厂主把水处理所需成本预估得比实际支出水平更高",
-          "许多工厂主因水处理费用过高而削减日常治污预算"
-        ],
-        "correctIndex": 0,
-        "why": "under- 代表“在标准之下/低于实际水平”（underestimate = 低估），而认为成本比实际更高则是 overestimate（高估）；看清这两个前缀就能躲开 90% 的程度反转陷阱！"
-      },
-      "tutorGuide": {
-        "audioCompare": {
-          "labelLeft": "没装方向词头的基础简单词",
-          "labelRight": "装上 under / de / over 方向键的考场真句",
-          "sayLeft": "estimate the forest near crowded cities",
-          "sayRight": "Planners must not underestimate severe deforestation near overcrowded cities.",
-          "speedLeft": 0.88,
-          "speedRight": 1.0
-        },
-        "commonQuestions": [
-          {
-            "a": "太推荐了！比如写“城市太挤”换成 overcrowded cities，“清洁能源”用 renewable energy，“砍树”用 deforestation，考官一看就觉得你用词超地道！",
-            "q": "写作文聊环保或城市话题时，我也能自己用这几个带词头的词吗？"
-          },
-          {
-            "a": "在生态和社会文章里，de- 后面只要粘着好东西（如 forest 森林、value 价值），合起来几乎全是“砍伐、贬值、退化”这类往下掉的负面词，闭眼按“减少变糟”猜准对！",
-            "q": "怎么确定 de- 是“砍掉、往坏里变”的意思？"
-          }
-        ],
-        "plainAnalogy": "这四个词头就像空调遥控器上的“上下加减键”，画面感特别强：over- 是火力开猛了、爆表超标；under- 是火力不够、偏低吃亏；re- 是按下重播键再来一回；de- 则是拿大斧头往下砍掉、清除掉。只要看懂这四个方向键，阅读里一大半环保、能源和城市治理的大词都能当场拆穿！",
-        "stepByStep": [
-          "第一步：拿初中熟词套上方向键秒记——① crowded（挤的）➔ overcrowded（过度拥挤的）；estimate（估计）➔ underestimate（低估）；② new（新的）➔ renewable（可再生的）；forest（森林）➔ deforestation（砍掉森林/滥伐）。",
-          "第二步：小白最容易把 underestimate（低估）看反成“深入估计”。盯紧这个考场常客：must not（绝不能）underestimate（低估）the risk（风险），意思是“必须高度重视风险”，千万别把方向读反！",
-          "第三步：阅读和听力里只要题干出现 too much（太多）、fail to recognize（没意识到严重性）、use again（循环再用）或 loss of trees（树木减少），立刻去原文找 over-、under-、re-、de- 开头的词对号入座！"
-        ]
-      },
-      "source": {
-        "origin": "self_generated",
-        "license": "CC-BY-SA-4.0",
-        "attribution": "IELTS Pilot Project (self_generated)"
-      }
-    },
-    {
-      "guideId": "guide:L1.3:L1.3_s3",
-      "sourceLessonId": "L1.3",
-      "sourceLessonTitle": "高频词根词缀倍增器：12 个核心前缀后缀秒猜生词词义与正负色彩",
-      "order": 33,
-      "badge": "倍增密码 3/3",
-      "headline": "四大高频造词后缀：-ify / -ize（动词化）、-less vs -ful、-ist（专家）",
-      "explanation": "背一个词根顺手收割一串家族词：\n1. **-ify / -ize**：把简单词变成【动词“使变成…”】（如 `pure` 纯净 ➔ `purify` 净化；`modern` ➔ `modernize` 使现代化）；\n2. **-ful（充满…的）** vs **-less（毫无…的）**：如 `harmful`（有害的）vs `harmless`（无害的）；\n3. **-ist / -er / -or**：专门指【研究某领域的学者或从业者】（如 `ecology` 生态学 ➔ `ecologist` 生态学家）！",
-      "visualExample": {
-        "sentence": "Ecologists use renewable solar devices to purify polluted river water.",
-        "highlights": [
-          {
-            "text": "Ecologists",
-            "role": "subject",
-            "label": "-ist 专家名词(生态学家)"
-          },
-          {
-            "text": "use",
-            "role": "verb",
-            "label": "核心动词"
-          },
-          {
-            "text": "renewable solar devices",
-            "role": "object",
-            "label": "re-new-able(可再生太阳能装置)"
-          },
-          {
-            "text": "to purify polluted river water",
-            "role": "modifier",
-            "label": "-ify 动词化(去净化河水)"
-          }
-        ],
-        "zhTranslation": "生态学家使用可再生太阳能装置来净化受污染的河水。"
-      },
-      "quickCheck": {
-        "question": "看到句子 “Wetland plants naturally purify agricultural wastewater.” 中间的 purify 是什么词性和含义？",
-        "options": [
-          "形容词，修饰后面的农业废水并表示水质已经十分纯净",
-          "名词，指代湿地植物分泌出的一种天然水体过滤物",
-          "动词，表示使受污染的农业废水变纯净并充当谓语"
-        ],
-        "correctIndex": 2,
-        "why": "-ify 是典型的使动动词后缀（pure + ify ➔ purify 使纯净/净化），在主语 Wetland plants 后面充当核心谓语动词。"
-      },
-      "tutorGuide": {
-        "audioCompare": {
-          "labelLeft": "变形前的基础简单词",
-          "labelRight": "加上专家词尾 ist 与动作词尾 ify 的真句",
-          "sayLeft": "ecology, pure water, harmful waste",
-          "sayRight": "Ecologists use renewable solar devices to purify polluted river water.",
-          "speedLeft": 0.85,
-          "speedRight": 1.0
-        },
-        "commonQuestions": [
-          {
-            "a": "两个都算满分！写 z 是美式拼法，写 s 是英式拼法，雅思考场对英美两种拼写全都认可。唯一注意：同一篇作文里选定一种习惯写到底就好，别上一句英式下一句美式混着来。",
-            "q": "我看有的地方写 modernize，有的却写 modernise，最后写 z 还是 s 算对？"
-          },
-          {
-            "a": "阅读认出是“人”就够用；听力填空里，干实操活儿常见 -er/-or（如 trainer 教练），搞科研专业的学者几乎全挂 -ist（尾音读“伊斯特”，如 ecologist），听尾音稳分清！",
-            "q": "怎么快速分清 -ist、-er、-or 这三种表示“人”的尾巴？"
-          }
-        ],
-        "plainAnalogy": "学会这四个词尾就像拿到了“单词变形魔杖”，背一个简单词能白捡四五个新词！给普通词点一下 -ify 或 -ize，它就活过来变成“动手去改造”的动作；挂上 -ful 是“装得满满当当”，换成 -less 瞬间变成“掏空了、一点没有”；要是挂上 -ist，那就是专门研究这一行的专家学者！",
-        "stepByStep": [
-          "第一步：拿简单词变个魔术——① pure（纯净的）+ -ify ➔ purify（去净化）；② harm（伤害）换尾巴 ➔ harmful（有害的）对比 harmless（无害的）；③ ecology（生态）+ -ist ➔ ecologist（生态学家）。",
-          "第二步：零基础做听力和阅读最冤的丢分，就是看漏 -less 和 -ful 的一字之差导致黑白颠倒！对比：harmful（有害的）chemicals（化学品）vs harmless（无害的）chemicals（化学品），意思完全相反！",
-          "第三步：阅读文章里遇到一串不认识的学科词挂着 -ist 尾巴（如 biologist 生物学家、psychologist 心理学家），不用纠结具体是哪一科，直接当成“某领域专家出来发话”，紧盯他后面的核心观点即可！"
-        ]
-      },
-      "source": {
-        "origin": "self_generated",
-        "license": "CC-BY-SA-4.0",
-        "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      "placement": "phonetics",
+      "spineAtomId": "atom:clinic:phonetics_l1_1"
     },
     {
       "guideId": "guide:L1.4:L1.4_s1",
@@ -12030,7 +11590,7 @@
       "tutorGuide": {
         "audioCompare": {
           "labelLeft": "抽出来的三词核心铁签子",
-          "labelRight": "裹上修饰词后的完整考场句",
+          "labelRight": "裹上修饰词后的完整长句",
           "sayLeft": "Students confirm schedules.",
           "sayRight": "International students confirm their campus schedule.",
           "speedLeft": 0.88,
@@ -12038,7 +11598,7 @@
         },
         "commonQuestions": [
           {
-            "a": "千万别死背名字！考官从不考你它叫什么句型。你只要记住英文句子八成以上都是“谁干了某事（动作句）”或者“谁处于什么状态（状态句）”，能一眼抽出中间那根铁签子就已经彻底入门啦！",
+            "a": "千万别死背名字！日常沟通和读写根本不考它叫什么术语。你只要记住英文句子八成以上都是“谁干了某事（动作句）”或者“谁处于什么状态（状态句）”，能一眼抽出中间那根铁签子就已经彻底入门啦！",
             "q": "卡片上说的“五大基本句型”，我要像背语法书那样死记硬背五种名字吗？"
           },
           {
@@ -12057,7 +11617,12 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 1,
+      "spineAtomId": "atom:clinic:spine_l1_4",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_core_verbs"
     },
     {
       "guideId": "guide:L1.4:L1.4_s2",
@@ -12128,14 +11693,19 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 1,
+      "spineAtomId": "atom:clinic:spine_l1_4",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_core_verbs"
     },
     {
       "guideId": "guide:L1.4:L1.4_s3",
       "sourceLessonId": "L1.4",
       "sourceLessonTitle": "英文句子的脊椎骨：五大基本句型与一眼揪出 [主语 + 核心动词 + 宾语]",
       "order": 43,
-      "badge": "考场避坑 3/3",
+      "badge": "避坑红线 3/3",
       "headline": "警惕“假发动机”：戴上小帽子 to 的动词绝不是主干谓语！",
       "explanation": "新手拆句和写作文最容易踩的大坑，就是把 “to + 动词原形”（比如 `to submit / to confirm`）当成句子的主谓语！记住黄金铁律：一旦动词前面戴上了小帽子 **to**（不定式），它就退化成了表示“目的或计划要去做的事”的配件（充当宾语、宾补或目的状语），绝对不能当整句话的主发动机！",
       "visualExample": {
@@ -12189,7 +11759,7 @@
             "q": "这个小帽子 to 跟“去学校 go to school”里的那个 to 是一回事吗？"
           },
           {
-            "a": "完全可以！搬到句首再打个逗号，比如 To pass the test, students study hard（为了通过考试，学生努力学习），专门用来讲“为了达成什么目的”，写大小作文时用出来特别地道加分！",
+            "a": "完全可以！搬到句首再打个逗号，比如 To pass the test, students study hard（为了通过考试，学生努力学习），专门用来讲“为了达成什么目的”，写邮件、报告或文章时用出来特别地道！",
             "q": "戴了小帽子 to 的动作词组，除了放后面还能搬到句子最开头吗？"
           }
         ],
@@ -12204,7 +11774,12 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 1,
+      "spineAtomId": "atom:clinic:spine_l1_4",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_core_verbs"
     },
     {
       "guideId": "guide:L1.5:L1.5_s1",
@@ -12285,7 +11860,12 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 2,
+      "spineAtomId": "atom:clinic:spine_l1_5",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_core_verbs"
     },
     {
       "guideId": "guide:L1.5:L1.5_s2",
@@ -12294,7 +11874,7 @@
       "order": 52,
       "badge": "核心概念 2/3",
       "headline": "专治主谓分离：主语和动词中间插了一长串 of / in / near 怎么办？",
-      "explanation": "剑桥阅读和听力填空最阴险的招数，就是在【主语】和【谓语动词】中间硬塞两三个介词短语，让你读到动词时早忘了主语是单数还是复数！破解招数：从主语后的第一个介词（of / in / near / with）画左括号 `(`, 一直画到真谓语动词前画右括号 `)`，主谓一致永远只看【括号左边那个真主语】！",
+      "explanation": "英文长句和报道里最常见的阅读障碍，就是在【主语】和【谓语动词】中间硬塞两三个介词短语，让你读到动词时早忘了主语是单数还是复数！破解招数：从主语后的第一个介词（of / in / near / with）画左括号 `(`, 一直画到真谓语动词前画右括号 `)`，主谓一致永远只看【括号左边那个真主语】！",
       "visualExample": {
         "sentence": "The sports facility near central subway stations attracts many pedestrians.",
         "highlights": [
@@ -12334,7 +11914,7 @@
       "tutorGuide": {
         "audioCompare": {
           "labelLeft": "真队长直接挨着动作的清爽骨架",
-          "labelRight": "中间插进复数地铁站随从后的考场真句",
+          "labelRight": "中间插进复数介词修饰后的真实长句",
           "sayLeft": "The sports facility attracts many pedestrians.",
           "sayRight": "The sports facility near central subway stations attracts many pedestrians.",
           "speedLeft": 0.9,
@@ -12361,7 +11941,12 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 2,
+      "spineAtomId": "atom:clinic:spine_l1_5",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_core_verbs"
     },
     {
       "guideId": "guide:L1.5:L1.5_s3",
@@ -12442,16 +12027,21 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 2,
+      "spineAtomId": "atom:clinic:spine_l1_5",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_core_verbs"
     },
     {
       "guideId": "guide:L1.6:L1.6_s1",
       "sourceLessonId": "L1.6",
-      "sourceLessonTitle": "雅思三大生死时态：一般现在、一般过去与现在完成",
+      "sourceLessonTitle": "三大核心时态：一般现在、一般过去与现在完成",
       "order": 61,
       "badge": "核心概念 1/3",
       "headline": "一般现在时（do / does）：讲客观规律、普遍现象与无年份流程图",
-      "explanation": "千万别看到中文没写时间词就滥用 be 动词（写出 `people are commute ❌` 这种中式病句）！只要描述客观事实、大作文普遍社会规律、或小作文循环流程图，直接上【一般现在时实义动词】。唯一生死线：主语是第三人称单数或不可数名词时，动词尾巴必须加 `-s / -es`！",
+      "explanation": "千万别看到中文没写时间词就滥用 be 动词（写出 `people are commute ❌` 这种中式病句）！只要描述客观事实、普遍社会规律、或客观原理与流程说明，直接上【一般现在时实义动词】。唯一生死线：主语是第三人称单数或不可数名词时，动词尾巴必须加 `-s / -es`！",
       "visualExample": {
         "sentence": "Public transport reduces fuel consumption in major cities.",
         "highlights": [
@@ -12479,7 +12069,7 @@
         "zhTranslation": "公共交通能减少大城市的燃料消耗。（客观普遍规律 ➔ 一般现在时）"
       },
       "quickCheck": {
-        "question": "在大作文里表达“现代科技彻底改变了日常沟通（客观常态）”，哪一句语法完全正确？",
+        "question": "在书面英文里表达“现代科技彻底改变了日常沟通（客观常态）”，哪一句语法完全正确？",
         "options": [
           "Modern technology is transform daily communication.",
           "Modern technology transform daily communication.",
@@ -12511,22 +12101,27 @@
         "stepByStep": [
           "第一步：讲普遍规律直接上动作词，别塞多余的“是”——看 Public transport（公共交通，单数整体）reduces（减少，挂上 s！）fuel consumption（燃料消耗），干脆利落讲清一条城市常识。",
           "第二步：零基础写作文两大高频坑：要么乱塞 are，要么单数主角忘加 s！错例：People are drive cars ❌ 或 Traffic cause noise ❌；正例：Traffic（交通，不可数算单数）causes（造成）noise（噪音）✅。",
-          "第三步：大作文讲社会普遍现象（比如科技改变生活、公交减少污染），或者小作文碰到没写年份的工序流程图，全篇主力直接锁定这个“平时状态”，写完专门检查单数主角后面的动作有没有加 -s！"
+          "第三步：平时写文章讲社会普遍现象（比如科技改变生活、公交减少污染），或介绍客观工序流程，全篇主力直接锁定这个“平时状态”，写完专门检查单数主角后面的动作有没有加 -s！"
         ]
       },
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 3,
+      "spineAtomId": "atom:clinic:spine_l1_6",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_tense_voice"
     },
     {
       "guideId": "guide:L1.6:L1.6_s2",
       "sourceLessonId": "L1.6",
-      "sourceLessonTitle": "雅思三大生死时态：一般现在、一般过去与现在完成",
+      "sourceLessonTitle": "三大核心时态：一般现在、一般过去与现在完成",
       "order": 62,
       "badge": "核心概念 2/3",
-      "headline": "一般过去时（did）：历史年份图表与口语 Part 2 讲往事的唯一主力！",
+      "headline": "一般过去时（did）：叙述过去事件与历史数据的唯一主力！",
       "explanation": "中国考生口语和写作第一大扣分重灾区，就是“嘴上讲着 `last year / in 2015 / when I was a child` 的事，动词却全用原形现在时”。记住铁律：只要时间点已经彻底成为历史、与现在断开，100% 切换成【一般过去时（-ed 或不规则过去式如 `overtook`）】！",
       "visualExample": {
         "sentence": "In 2015, online sales overtook traditional store revenue.",
@@ -12555,7 +12150,7 @@
         "zhTranslation": "在 2015 年，线上销售额反超了传统门店收入。"
       },
       "quickCheck": {
-        "question": "小作文折线图横轴是 1995 年到 2015 年，写“煤炭使用量在 2008 年下降了”，该选哪个词形？",
+        "question": "描述 1995 年到 2015 年的历史数据变化时，写“煤炭使用量在 2008 年下降了”，该选哪个词形？",
         "options": [
           "declined — 2008 年属于已完结的过去时间点",
           "declines — 图表题描述客观统计数据一律用一般现在时",
@@ -12575,31 +12170,36 @@
         },
         "commonQuestions": [
           {
-            "a": "别慌，考场高频“不规则变身词”拢共不到三十个！比如写涨跌的 rise 变 rose、fall 变 fell、overtake 变 overtook，遇到一个攒一个，一周就能全拿捏！",
+            "a": "别慌，日常高频“不规则变身词”拢共不到三十个！比如写涨跌的 rise 变 rose、fall 变 fell、overtake 变 overtook，遇到一个攒一个，一周就能全拿捏！",
             "q": "过去式除了加 -ed，那些像 overtook 一样不讲道理乱变的词太多了背不完怎么办？"
           },
           {
-            "a": "完全来得及，而且改口还能保分！一旦意识到说漏了，紧接着顺嘴补一句正确的过去式（比如 I go... sorry, I went there），考官反而知道你心里有清晰的时间意识，比一路错到底强十倍！",
+            "a": "完全来得及，而且自然更正完全没问题！一旦意识到说漏了，紧接着顺嘴补一句正确的过去式（比如 I go... sorry, I went there），听者反而能清楚接收你准确的时间意识，比一路错到底强十倍！",
             "q": "口语考试时我嘴瓢把过去式说成原形了，当场改口来得及吗？"
           }
         ],
-        "plainAnalogy": "中文讲故事全靠时间词撑场面：“我去年去北京”，去还是那个“去”；但英文里的动作词是有“历史记忆”的！只要这件事发生在过去、跟今天已经彻底翻篇断开了（比如在二零一五年、昨天、我小时候），句子里的核心动作就必须集体换上“复古旧衣服”（加 -ed 或变过去模样），穿错一件都会让考官浑身难受！",
+        "plainAnalogy": "中文讲故事全靠时间词撑场面：“我去年去北京”，去还是那个“去”；但英文里的动作词是有“历史记忆”的！只要这件事发生在过去、跟今天已经彻底翻篇断开了（比如在二零一五年、昨天、我小时候），句子里的核心动作就必须集体换上“复古旧衣服”（加 -ed 或变过去模样），用错时态很容易让读者产生时间误解！",
         "stepByStep": [
           "第一步：看见历史时间牌，立刻给动作换旧衣——句首亮出历史年份，后面 online sales（线上销售额）的动作就不能写原形 overtake（反超），必须换成过去模样 overtook（反超了）！",
           "第二步：中国考生口语和写图表题第一大冤案，就是嘴上说着“去年”，动作却还在穿今天的新衣服！错例：Last year, sales rise fast ❌；正例：Last year（去年），sales（销量）rose（上涨了）fast（很快）✅。",
-          "第三步：小作文审题第一眼先看横轴年份——只要全是已经过去的年份（如 2000 到 2015），或者口语第二部分让你讲“印象深刻的一次往事”，立刻在草稿纸顶上画个大大的 -ed 警报提醒自己！"
+          "第三步：描述过去年份的数据（如 2000 到 2015），或开口讲“印象深刻的一次往事”时，立刻在草稿纸顶上画个大大的 -ed 警报提醒自己！"
         ]
       },
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 3,
+      "spineAtomId": "atom:clinic:spine_l1_6",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_tense_voice"
     },
     {
       "guideId": "guide:L1.6:L1.6_s3",
       "sourceLessonId": "L1.6",
-      "sourceLessonTitle": "雅思三大生死时态：一般现在、一般过去与现在完成",
+      "sourceLessonTitle": "三大核心时态：一般现在、一般过去与现在完成",
       "order": 63,
       "badge": "核心概念 3/3",
       "headline": "现在完成时（have / has + done）：连接“过去 ➔ 现在”的时间大桥",
@@ -12655,8 +12255,8 @@
             "q": "什么时候用 have，什么时候用 has，我老是临场反应不过来怎么办？"
           },
           {
-            "a": "绝对是大作文开篇王炸！几乎所有大作文话题都可以用 In recent years, ... has become a heated topic（近年来，某事已成为热议话题）开场，第一句话就向考官秀出精准的高级时间跨度！",
-            "q": "大作文开头段写背景句，用这座“时间大桥”真的更容易拿高分吗？"
+            "a": "非常实用的话题开篇句！几乎所有社会或职场话题都可以用 In recent years, ... has become a heated topic（近年来，某事已成为热议话题）开场，第一句话就能精准交代延续至今的背景！",
+            "q": "文章开头交代背景时，用这座“时间大桥”真的更地道吗？"
           }
         ],
         "plainAnalogy": "如果说刚才的“过去时”是一张尘封在老相册里的旧照片，跟今天没半毛钱关系；那 have / has + done 就是一座从过去一直修到你脚底下的“跨海时间大桥”！比如“过去十年来图书馆一直在扩建”，十年前就开始建，直到今天这一秒还在大着呢！只要一件事横跨了“过去到现在”，就必须架起这座时间大桥。",
@@ -12670,7 +12270,12 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 3,
+      "spineAtomId": "atom:clinic:spine_l1_6",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_tense_voice"
     },
     {
       "guideId": "guide:L2.1:L2.1_s1",
@@ -12731,8 +12336,8 @@
             "q": "这个挂钩词 which 本身要不要翻译成“哪一个”呀？我老觉得是问句！"
           },
           {
-            "a": "提分立竿见影！雅思考官给写作 6 分以上的硬指标就是“会熟练使用复合句”。与其干巴巴写两句短话（出台了政策。它缓解了拥堵。），不如直接用 which 挂成一节丝滑小拖车，句子高级感立刻拉满！",
-            "q": "大作文里我把两句短话用 which 拼成一句拖车句，真能提语法分吗？"
+            "a": "表达升级立竿见影！成熟英文写作的重要标志就是能自然使用复合句。与其干巴巴写两句短话（出台了政策。它缓解了拥堵。），不如直接用 which 挂成一节丝滑小拖车，句子高级感立刻拉满！",
+            "q": "写作时把两句短话用 which 拼成一句拖车句，真的更地道吗？"
           }
         ],
         "plainAnalogy": "中文特爱把一长串修饰全背在名词脑门前头：“地方当局出台了一项【能有效缓解市中心交通拥堵的】政策”，修饰一长脖子都快压断了！英文最讨厌头重脚轻，它的脾气是：先把核心词“一项政策（a policy）”干脆扔出来，紧接着用挂钩词 which 往屁股后面挂一节“解释小拖车”，慢慢补充这是啥样的政策！",
@@ -12746,7 +12351,12 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 4,
+      "spineAtomId": "atom:clinic:spine_l2_1",
+      "linkedCategory": "定语从句与同位语",
+      "linkedBuilderGroupId": "sb_clauses_mod"
     },
     {
       "guideId": "guide:L2.1:L2.1_s2",
@@ -12754,7 +12364,7 @@
       "sourceLessonTitle": "名词后的“解释拖车”：which / that / who / where 定语从句拆解与组装",
       "order": 92,
       "badge": "核心概念 2/3",
-      "headline": "四大挂钩分工 & 写作黄金铁律：逗号后面严禁用 that！",
+      "headline": "四大挂钩分工 & 书面表达铁律：逗号后面严禁用 that！",
       "explanation": "看到这四个词紧贴在名词后面，立刻启动拖车雷达：\n• 先行词是人 ➔ **who / that**；是物 ➔ **which / that**；是地点且从句不缺主宾 ➔ **where**（如 `habitats where birds breed`）。\n• 区分有无逗号：无逗号叫【限制性定从】（锁定到底是哪一类）；有逗号叫【非限制性定从】（顺带补充额外信息，**写作铁律：逗号后面只能用 `, which` 或 `, who`，绝对禁止写 `, that ❌`**）！",
       "visualExample": {
         "sentence": "Scientists protect coastal habitats where endangered birds breed.",
@@ -12783,7 +12393,7 @@
         "zhTranslation": "科学家保护沿海栖息地——（那里是）濒危鸟类繁衍的地方。"
       },
       "quickCheck": {
-        "question": "大作文想写非限制性定语从句：“政府投资了地铁网络，这缓解了交通拥堵。” 逗号后面该选哪个？“The government invested in metro networks, ______ eased traffic congestion.”",
+        "question": "想用非限制性定语从句表达：“政府投资了地铁网络，这缓解了交通拥堵。” 逗号后面该选哪个？“The government invested in metro networks, ______ eased traffic congestion.”",
         "options": [
           "which — 逗号后引导非限制性定语从句指代前文事物或整件事",
           "that — 定语从句万能关系词，可直接放在逗号后面指代地铁网",
@@ -12807,7 +12417,7 @@
             "q": "前面明明是个地点（比如 coastal habitats），为什么有时候后面却用 which 不用 where 呢？"
           },
           {
-            "a": "不加逗号是“锁定哪一类”（特指缓解拥堵那项政策）；加逗号的“, which”是顺嘴补一句额外信息，而且它还能指代前面整句话带来的好结果，写大作文超好用！",
+            "a": "不加逗号是“锁定哪一类”（特指缓解拥堵那项政策）；加逗号的“, which”是顺嘴补一句额外信息，而且它还能指代前面整句话带来的好结果，书面表达超好用！",
             "q": "加逗号的“, which”和不加逗号的 which 到底有啥区别？"
           }
         ],
@@ -12822,16 +12432,21 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 4,
+      "spineAtomId": "atom:clinic:spine_l2_1",
+      "linkedCategory": "定语从句与同位语",
+      "linkedBuilderGroupId": "sb_clauses_mod"
     },
     {
       "guideId": "guide:L2.1:L2.1_s3",
       "sourceLessonId": "L2.1",
       "sourceLessonTitle": "名词后的“解释拖车”：which / that / who / where 定语从句拆解与组装",
       "order": 93,
-      "badge": "考场必杀 3/3",
+      "badge": "实用核心 3/3",
       "headline": "最凶险的位置：主语后面直接挂拖车，跳过第一个动词抓【第二个真谓语】！",
-      "explanation": "当拖车挂在句尾宾语后时很好懂；但剑桥阅读最爱把拖车直接插在【句首主语】和【主句谓语】中间！这时句中会出现两个动词：第一个动词被关在 `who/which/that` 拖车里打工，**跳过拖车后的第二个动词，才是整句话真正的谓语发动机**！",
+      "explanation": "当拖车挂在句尾宾语后时很好懂；但英文长文最常把拖车直接插在【句首主语】和【主句谓语】中间！这时句中会出现两个动词：第一个动词被关在 `who/which/that` 拖车里打工，**跳过拖车后的第二个动词，才是整句话真正的谓语发动机**！",
       "visualExample": {
         "sentence": "Urban residents who live near busy highways suffer from air pollution.",
         "highlights": [
@@ -12871,7 +12486,7 @@
       "tutorGuide": {
         "audioCompare": {
           "labelLeft": "跨过中间拖车后的五词真主干",
-          "labelRight": "主语后插进 who 拖车的考场真句",
+          "labelRight": "主语后插进 who 拖车的真实长句",
           "sayLeft": "Urban residents suffer from air pollution.",
           "sayRight": "Urban residents who live near busy highways suffer from air pollution.",
           "speedLeft": 0.88,
@@ -12883,8 +12498,8 @@
             "q": "万一小拖车里还套着别的小词，我怎么精准找到打右括号 ) 的位置？"
           },
           {
-            "a": "太能了，这是冲 6.5 分的标志句式！直接写 People (who eat fast food) face health risks（吃快餐的人面临健康风险），主语瞬间既有画面感又极其地道！",
-            "q": "我自己写大作文也能用这种“主语中间插拖车”的句式吗？"
+            "a": "太能了，这是告别碎短句的标志句式！直接写 People (who eat fast food) face health risks（吃快餐的人面临健康风险），主语瞬间既有画面感又极其地道！",
+            "q": "自己写英文时也能用这种“主语中间插拖车”的句式吗？"
           }
         ],
         "plainAnalogy": "小拖车如果老老实实挂在整列火车最后面，谁都能一眼看懂；可阅读出题人最阴险的一招，是把小拖车直接塞进“火车头（主角）”和“主发动机（核心动作）”正中间！这时候句子里会先后蹦出两个动作：第一个动作只是被关在小拖车车厢里打零工的，你必须画括号跨过整节拖车，揪出后面第二个动作，那才是带动全车的总发动机！",
@@ -12898,7 +12513,12 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 4,
+      "spineAtomId": "atom:clinic:spine_l2_1",
+      "linkedCategory": "定语从句与同位语",
+      "linkedBuilderGroupId": "sb_clauses_mod"
     },
     {
       "guideId": "guide:L2.2:L2.2_s1",
@@ -12956,7 +12576,7 @@
         "commonQuestions": [
           {
             "a": "写作里无脑选 whether 最稳当！因为 if 有很多禁区（放句首当主角会错、跟在 over/about 后面会错、配 or not 也会别扭），而 whether 走到哪儿都通行无阻，而且学术味比 if 浓得多！",
-            "q": "表示“是否”的时候，用 whether 和用 if 有区别吗？考场上写哪个更稳？"
+            "q": "表示“是否”的时候，用 whether 和用 if 有区别吗？平时写哪个更稳？"
           },
           {
             "a": "因为 what 一个人干两份活，自带“所…的东西”！比如 What we eat shapes health（我们所吃的塑造健康），what 自己顶上了 eat 的对象，放句首当主角超帅！",
@@ -12974,7 +12594,12 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 5,
+      "spineAtomId": "atom:clinic:spine_l2_2",
+      "linkedCategory": "定语从句与同位语",
+      "linkedBuilderGroupId": "sb_clauses_mod"
     },
     {
       "guideId": "guide:L2.2:L2.2_s2",
@@ -12982,7 +12607,7 @@
       "sourceLessonTitle": "把句子塞进主语和宾语槽：that / whether / what 名词性从句与同位语从句",
       "order": 102,
       "badge": "阅读必杀 2/3",
-      "headline": "剑桥阅读观点题密码：抽象名词 + that 同位语从句（中间直接画等号 =）！",
+      "headline": "长难句高频密码：抽象名词 + that 同位语从句（中间直接画等号 =）！",
       "explanation": "阅读配对题和判断题最爱出现：`the notion that...`（…的观念）、`the assumption that...`（…的假设）、`the consensus that...`（…的共识）、`the controversy over whether...`。这种跟在抽象思想名词后面、**直接揭示该观念具体内容**的从句就叫【同位语从句】！读的时候直接在名词和 that 从句中间画个等号 `=`，核心论点一眼看穿！",
       "visualExample": {
         "sentence": "Recent trials challenge the assumption that multitasking improves study outcomes.",
@@ -13018,7 +12643,7 @@
           "明确反对，因为主句动词直接质疑并推翻了这一流行假设"
         ],
         "correctIndex": 2,
-        "why": "这就是雅思阅读最经典的同位语陷阱！that 从句只是摆出靶子观点（假设的内容），主句谓语 challenge 才是作者和实验对这个靶子的否定态度！"
+        "why": "这就是长难句里最常见的同位语理解陷阱！that 从句只是摆出靶子观点（假设的内容），主句谓语 challenge 才是作者和实验对这个靶子的否定态度！"
       },
       "tutorGuide": {
         "audioCompare": {
@@ -13036,7 +12661,7 @@
           },
           {
             "a": "简直是黄金反驳模板！比如写 Critics challenge the notion that...（批评者质疑一种观念，即……），比干巴巴写 Some people think 高出整整一个档次！",
-            "q": "写大作文引出别人的错误观点准备反驳时，能套用这个盲盒句型吗？"
+            "q": "写作时想先引出别人的观点再展开反驳，能套用这个盲盒句型吗？"
           }
         ],
         "plainAnalogy": "阅读里常冒出“挑战了这项假设”、“达成了这项共识”——光看“假设、共识”，就像收到一个没拆封的“盲盒空纸箱”，你压根不知里面装的啥观点！紧跟在它身后的“that + 完整句子”就是贴在箱上的“开箱清单”，直接在空纸箱和清单中间画个等号 =，盲盒瞬间透明！",
@@ -13050,14 +12675,19 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 5,
+      "spineAtomId": "atom:clinic:spine_l2_2",
+      "linkedCategory": "定语从句与同位语",
+      "linkedBuilderGroupId": "sb_clauses_mod"
     },
     {
       "guideId": "guide:L2.2:L2.2_s3",
       "sourceLessonId": "L2.2",
       "sourceLessonTitle": "把句子塞进主语和宾语槽：that / whether / what 名词性从句与同位语从句",
       "order": 103,
-      "badge": "高分进阶 3/3",
+      "badge": "进阶提升 3/3",
       "headline": "三秒鉴定“同位语从句” vs “定语从句”：只看 that 后面缺不缺零件！",
       "explanation": "同样是 `名词 + that...`，怎么一秒分清？\n• **定语从句**：`that` 在从句里要兼职当主语或宾语，去掉 `that` 后面的句子是**残缺的**（如 `the assumption [that misled the public]` 缺主语 ➔ 误导公众的那个假设）；\n• **同位语从句**：`that` 只当纯打包袋，去掉 `that` 后面的句子依然**主谓宾齐全**（如 `the assumption [that the earth is flat]` 主系表完整 ➔ “地球是平的”这一假设）！",
       "visualExample": {
@@ -13119,23 +12749,28 @@
         "stepByStep": [
           "第一步：盖住 that 往后瞄一眼完不完整——看 Scientists（科学家）reached（达成）a consensus（一项共识）that [early intervention（早期干预）shapes（塑造）cognitive outcomes（认知成果）]，括号里“谁+塑造+啥”零件齐全 ➔ 直接画等号 =，这就是共识的具体内容！",
           "第二步：对比缺零件的小拖车防踩坑——如果写 a consensus that [changed medical rules]（改变了医疗规则的那项共识），盖住 that 后 changed（改变）左边缺了“谁改变的”，缺零件的就是形容这共识厉害的小拖车 ✅！",
-          "第三步：考场实战其实更轻松：阅读时根本不用纠结给它起啥语法学名！不管它是小拖车还是盲盒，只要在名词后撞见 that，顺着往右看它是“形容这个词做了啥”还是“揭晓这个观点是啥”，句意一秒就通；写作造盲盒句时，务必检查 that 后面自己写的句子零件齐不齐！"
+          "第三步：实际阅读时其实更轻松：阅读时根本不用纠结给它起啥语法学名！不管它是小拖车还是盲盒，只要在名词后撞见 that，顺着往右看它是“形容这个词做了啥”还是“揭晓这个观点是啥”，句意一秒就通；写作造盲盒句时，务必检查 that 后面自己写的句子零件齐不齐！"
         ]
       },
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 5,
+      "spineAtomId": "atom:clinic:spine_l2_2",
+      "linkedCategory": "定语从句与同位语",
+      "linkedBuilderGroupId": "sb_clauses_mod"
     },
     {
       "guideId": "guide:L2.3:L2.3_s1",
       "sourceLessonId": "L2.3",
-      "sourceLessonTitle": "雅思第一黄金逻辑：Although / While / Whereas 让步对比（逗号后主句永远是重心）",
+      "sourceLessonTitle": "高频逻辑骨架：Although / While / Whereas 让步对比（逗号后主句永远是重心）",
       "order": 111,
       "badge": "核心概念 1/3",
       "headline": "第一铁律：用了 Although / While，逗号后面绝不能再写 but！",
-      "explanation": "受中文“虽然…但是…”惯性影响，无数考生顺手写出 `Although electric cars are clean, but they are expensive ❌`——这在雅思考官眼里是直接把语法分压到 5.5 的硬伤！英文规定两分句之间只能有一个连词老板：前半句既然用了 **Although / While / Even though**，逗号后面直接摆干净的主句，严禁画蛇添足加 `but`！",
+      "explanation": "受中文“虽然…但是…”惯性影响，很多中国学习者顺手写出 `Although electric cars are clean, but they are expensive ❌`——这是母语者一眼就能看出的典型语法硬伤！英文规定两分句之间只能有一个连词老板：前半句既然用了 **Although / While / Even though**，逗号后面直接摆干净的主句，严禁画蛇添足加 `but`！",
       "visualExample": {
         "sentence": "Although electric buses require high initial investment, cities save maintenance costs.",
         "highlights": [
@@ -13168,7 +12803,7 @@
         "zhTranslation": "虽然电动公交需要高昂的初期投资，（但是）城市能省下长期的维护成本。"
       },
       "quickCheck": {
-        "question": "下面哪一句是零语法错误、能直接写进大作文的 7 分让步句？",
+        "question": "下面哪一句是零语法错误、自然地道的英文让步句？",
         "options": [
           "Although remote work is flexible, but teamwork may suffer.",
           "Although remote work is flexible, teamwork may suffer.",
@@ -13180,7 +12815,7 @@
       "tutorGuide": {
         "audioCompare": {
           "labelLeft": "用 but 连接的普通口语并列句",
-          "labelRight": "用 Although 开场的高分主从句（逗号后绝无 but）",
+          "labelRight": "用 Although 开场的地道主从句（逗号后绝无 but）",
           "sayLeft": "Electric buses are costly, but cities save maintenance costs.",
           "sayRight": "Although electric buses require high initial investment, cities save maintenance costs.",
           "speedLeft": 0.9,
@@ -13192,7 +12827,7 @@
             "q": "那中文里的“因为……所以……”写英文时，是不是也不能 because 和 so 一起写？"
           },
           {
-            "a": "放句首当“尽管、虽然”讲时，这三个完全可以换着用！平时大作文第一段用 While 引出让步，第三段换成 Although 或语气更强的 Even though（哪怕/就算），考官一看就会夸你句式衔接词丰富多变！",
+            "a": "放句首当“尽管、虽然”讲时，这三个完全可以换着用！平时写作可以交替使用 While、Although 或语气更强的 Even though（哪怕/就算），避免整篇反复只用同一个连词！",
             "q": "Although、Even though 和 While 放句首意思都一样吗？写作文换着用行不行？"
           }
         ],
@@ -13207,16 +12842,21 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 6,
+      "spineAtomId": "atom:clinic:spine_l2_3",
+      "linkedCategory": "让步转折与条件对比",
+      "linkedBuilderGroupId": "sb_contrast_logic"
     },
     {
       "guideId": "guide:L2.3:L2.3_s2",
       "sourceLessonId": "L2.3",
-      "sourceLessonTitle": "雅思第一黄金逻辑：Although / While / Whereas 让步对比（逗号后主句永远是重心）",
+      "sourceLessonTitle": "高频逻辑骨架：Although / While / Whereas 让步对比（逗号后主句永远是重心）",
       "order": 112,
       "badge": "核心概念 2/3",
-      "headline": "阅读主旨与态度题神器：看到 While / Although A, B ➔ 重心 100% 在【B】！",
-      "explanation": "想象老板对你说：“虽然你这个月加班很辛苦（A），但方案客户还是不满意（B）。”老板真正想说的是 A 还是 B？当然是 **B**！剑桥阅读考段落大意和作者态度时，最喜欢拿前半句 `While/Although A` 编造诱饵干扰项——记住：**逗号后面的主句 B 才是作者真正的底牌！**",
+      "headline": "抓取作者真实态度的神器：看到 While / Although A, B ➔ 重心 100% 在【B】！",
+      "explanation": "想象老板对你说：“虽然你这个月加班很辛苦（A），但方案客户还是不满意（B）。”老板真正想说的是 A 还是 B？当然是 **B**！阅读长文和新闻评论时，如果只盯前半句 `While/Although A` 很容易误判作者立场——记住：**逗号后面的主句 B 才是作者真正的底牌！**",
       "visualExample": {
         "sentence": "While tourism boosts local income, fragile ecosystems deteriorate rapidly.",
         "highlights": [
@@ -13268,8 +12908,8 @@
             "q": "While 不是“当…的时候”吗？我怎么一秒看出它是“当…时候”还是“尽管”？"
           },
           {
-            "a": "这正是大作文拿 7 分的招牌辩证写法！比如你想支持环保，别一上来就硬怼经济发展，先写“尽管旅游业确实带来了短期收入（退一步承认对方有理），但生态恶化的代价更大（亮出你的底牌）”，逻辑瞬间无懈可击！",
-            "q": "大作文想写得客观不偏激，是不是也可以用这招“先退一步再亮底牌”？"
+            "a": "这正是成熟英文表达的招牌辩证写法！比如你想支持环保，别一上来就硬怼经济发展，先写“尽管旅游业确实带来了短期收入（退一步承认对方有理），但生态恶化的代价更大（亮出你的底牌）”，逻辑瞬间无懈可击！",
+            "q": "写观点类文章想显得客观不偏激，是不是也可以用这招“先退一步再亮底牌”？"
           }
         ],
         "plainAnalogy": "你想想生活里别人跟你说：“虽然你是个大好人（A），但咱们真的不合适（B）。”对方铺垫前半句“你是好人”有用吗？纯属客套铺垫！真正扎心、算数的话百分百在逗号后面的 B！阅读考试的出题人最狡猾，总爱拿前半句的客套话 A 编一个看似一模一样的选项哄你选，记住：逗号后面那半句才是作者真正的底牌！",
@@ -13283,16 +12923,21 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 6,
+      "spineAtomId": "atom:clinic:spine_l2_3",
+      "linkedCategory": "让步转折与条件对比",
+      "linkedBuilderGroupId": "sb_contrast_logic"
     },
     {
       "guideId": "guide:L2.3:L2.3_s3",
       "sourceLessonId": "L2.3",
-      "sourceLessonTitle": "雅思第一黄金逻辑：Although / While / Whereas 让步对比（逗号后主句永远是重心）",
+      "sourceLessonTitle": "高频逻辑骨架：Although / While / Whereas 让步对比（逗号后主句永远是重心）",
       "order": 113,
-      "badge": "高分进阶 3/3",
+      "badge": "进阶提升 3/3",
       "headline": "对比双子星：句中对称反差用 whereas，句间强转折用 nevertheless",
-      "explanation": "除了句首的 Although / While，再把两个高频高分逻辑词收入囊中：\n1. **`, whereas`**（然而/反观）：专门在句中连接两个截然相反的对比群体（小作文静态对比神词：甲方偏爱 X，`, whereas` 乙方依赖 Y）；\n2. **`Nevertheless,`**（然而/尽管如此）：高级学术版 `However,`，独立放在第二句句首加逗号，转折气场瞬间拉满！",
+      "explanation": "除了句首的 Although / While，再把两个高频书面逻辑词收入囊中：\n1. **`, whereas`**（然而/反观）：专门在句中连接两个截然相反的对比群体（数据对比常用词：甲方偏爱 X，`, whereas` 乙方依赖 Y）；\n2. **`Nevertheless,`**（然而/尽管如此）：高级学术版 `However,`，独立放在第二句句首加逗号，转折气场瞬间拉满！",
       "visualExample": {
         "sentence": "Older citizens prefer printed newspapers, whereas young adults rely on mobile feeds.",
         "highlights": [
@@ -13325,14 +12970,14 @@
         "zhTranslation": "年长市民偏爱纸质报纸，反观年轻人则依赖手机信息流。"
       },
       "quickCheck": {
-        "question": "小作文对比两类能源数据时：“法国核电占比高达 70%，______ 邻国德国更依赖风能与太阳能。” 空格填哪个词最地道？",
+        "question": "对比两类能源数据时：“法国核电占比高达 70%，______ 邻国德国更依赖风能与太阳能。” 空格填哪个词最地道？",
         "options": [
           "because — 引出法国核电占比偏高的深层原因",
           "therefore — 顺势推导邻国发展风光能源的结果",
           "whereas — 在句中连接两类对象的对称反差对比"
         ],
         "correctIndex": 2,
-        "why": "法国重核电 vs 德国重风光，属于典型的双边对称反差，用逗号加 whereas 连接既紧凑又极具剑桥学术感。"
+        "why": "法国重核电 vs 德国重风光，属于典型的双边对称反差，用逗号加 whereas 连接既紧凑又极具地道书面感。"
       },
       "tutorGuide": {
         "audioCompare": {
@@ -13345,8 +12990,8 @@
         },
         "commonQuestions": [
           {
-            "a": "完全可以互换！句中打逗号表“反观另一边”时，“, whereas”和“, while”都是满分对比词。建议小作文第一段用“, whereas”，第二段换成“, while”，轻松避开重复用词！",
-            "q": "小作文对比男女或者两个国家的数据时，whereas 和 while 能互换吗？"
+            "a": "完全可以互换！句中打逗号表“反观另一边”时，“, whereas”和“, while”都是非常地道的对比词。建议前一段用“, whereas”，第二段换成“, while”，轻松避开重复用词！",
+            "q": "对比不同群体或两个国家的数据时，whereas 和 while 能互换吗？"
           },
           {
             "a": "拆成三个初中超简单的小词瞬间秒记：never（从不）+ the（那个）+ less（更少），合起来连写成一个词 never·the·less（尽管如此/然而）！记住句号后大写开头，紧跟一个逗号就行，零拼写门槛！",
@@ -13357,23 +13002,28 @@
         "stepByStep": [
           "第一步：两组人群对着比，句中打逗号接 whereas——左边甲方 Older citizens（年长市民）prefer（偏爱）printed newspapers（纸质报纸），打逗号加 whereas（反观/然而），右边乙方 young adults（年轻人）rely on（依赖）mobile feeds（手机信息流）！",
           "第二步：零基础最容易把标点用混！错例：两句中间只打逗号硬塞 however（..., however, ... ❌ 算双句粘连错句！）；正例：句中用逗号直接连选“, whereas” ✅，若用“Nevertheless,”必须在前面先打句号另起新句 ✅！",
-          "第三步：写小作文图表题（饼图、柱状图、表格）对比A组最高、B组最低时，把用烂的 but 换成“, whereas”；写大作文段中强力转折另起一句时，把“However,”升级成“Nevertheless,”，考官眼前绝对一亮！"
+          "第三步：描述数据对比两组差异时，可以把重复的 but 换成“, whereas”；段中需要强力转折另起一句时，把“However,”换成“Nevertheless,”，语气更沉稳正式！"
         ]
       },
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 6,
+      "spineAtomId": "atom:clinic:spine_l2_3",
+      "linkedCategory": "让步转折与条件对比",
+      "linkedBuilderGroupId": "sb_contrast_logic"
     },
     {
       "guideId": "guide:L2.4:L2.4_s1",
       "sourceLessonId": "L2.4",
-      "sourceLessonTitle": "高分无连词浓缩器：-ing 主动分词与 -ed 被动分词作后置定语及伴随状语",
+      "sourceLessonTitle": "无连词浓缩器：-ing 主动分词与 -ed 被动分词作后置定语及伴随状语",
       "order": 121,
       "badge": "核心概念 1/3",
       "headline": "为什么一句话没连词却冒出两个 -ed？揭秘“定语从句瘦身术”！",
-      "explanation": "很多同学读剑桥阅读最崩溃的瞬间：`The components manufactured in Asia passed the test.`——怎么没连词就冒出两个动词？！真相是：第一个 `manufactured in Asia` 原本是 `which were manufactured in Asia`，作者嫌 `which were` 啰嗦直接删掉了！铁律：**名词后紧跟【-ed + 介词短语】，99% 是“被…的”修饰挂件，跳过它，后面那个才是唯一真谓语！**",
+      "explanation": "很多人读英文长文最容易卡壳的瞬间：`The components manufactured in Asia passed the test.`——怎么没连词就冒出两个动词？！真相是：第一个 `manufactured in Asia` 原本是 `which were manufactured in Asia`，作者嫌 `which were` 啰嗦直接删掉了！铁律：**名词后紧跟【-ed + 介词短语】，99% 是“被…的”修饰挂件，跳过它，后面那个才是唯一真谓语！**",
       "visualExample": {
         "sentence": "Electronic components manufactured in automated plants require strict inspection.",
         "highlights": [
@@ -13425,8 +13075,8 @@
             "q": "一个词加了 -ed 既可能是过去式真发动机，也可能是这个“被…的”小挂件，怎么一秒分清？"
           },
           {
-            "a": "绝对的高分杀手锏！写“政府资助的项目”，把啰嗦的 which are 剪掉，直接写 programs funded by the government，句子精炼度瞬间飙升！",
-            "q": "我自己写作文时，把 which were 删掉直接写 -ed 挂件会更高分吗？"
+            "a": "非常实用的精炼写法！写“政府资助的项目”，把啰嗦的 which are 剪掉，直接写 programs funded by the government，句子精炼度瞬间飙升！",
+            "q": "我自己写作文时，把 which were 删掉直接写 -ed 挂件会更地道吗？"
           }
         ],
         "plainAnalogy": "读长句最懵的一幕：全句没见着 which 和 and，怎么平白冒出两个带 -ed 的词？其实这是“拖车瘦身术”！原本完整拖车带“which were + -ed”，作者嫌前俩词啰嗦，直接一剪刀咔嚓剪掉，只留 -ed 贴在名词后面当“被…的”浓缩标签，跳过它后面才是真动作！",
@@ -13440,12 +13090,17 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 7,
+      "spineAtomId": "atom:clinic:spine_l2_4",
+      "linkedCategory": "非谓语分词浓缩结构",
+      "linkedBuilderGroupId": "sb_clauses_mod"
     },
     {
       "guideId": "guide:L2.4:L2.4_s2",
       "sourceLessonId": "L2.4",
-      "sourceLessonTitle": "高分无连词浓缩器：-ing 主动分词与 -ed 被动分词作后置定语及伴随状语",
+      "sourceLessonTitle": "无连词浓缩器：-ing 主动分词与 -ed 被动分词作后置定语及伴随状语",
       "order": 122,
       "badge": "核心概念 2/3",
       "headline": "-ing 主动 vs -ed 被动一秒口诀：看前面的名词是“自己干”还是“被别人干”！",
@@ -13502,7 +13157,7 @@
           },
           {
             "a": "好用到飞起！写“骑车上班人数大涨”，直接写 The number of commuters cycling to work rose sharply，不凑啰嗦从句就把人群锁得死死的！",
-            "q": "小作文写图表数据时，能用这个 -ing 挂件吗？"
+            "q": "描述数据或工作汇报时，能用这个 -ing 挂件吗？"
           }
         ],
         "plainAnalogy": "同样是剪掉挂钩浓缩出来的小挂件，有时尾巴是 -ing，有时是 -ed，写作文到底选哪个？千万别死背拗口的语法术语！你只需扭头问问站在它正前方的那个名词老大哥一句话：“这活儿是你自己动手干的，还是你躺那儿被别人干的？”自己动手干挂 -ing，被别人干就挂 -ed！",
@@ -13516,16 +13171,21 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 7,
+      "spineAtomId": "atom:clinic:spine_l2_4",
+      "linkedCategory": "非谓语分词浓缩结构",
+      "linkedBuilderGroupId": "sb_clauses_mod"
     },
     {
       "guideId": "guide:L2.4:L2.4_s3",
       "sourceLessonId": "L2.4",
-      "sourceLessonTitle": "高分无连词浓缩器：-ing 主动分词与 -ed 被动分词作后置定语及伴随状语",
+      "sourceLessonTitle": "无连词浓缩器：-ing 主动分词与 -ed 被动分词作后置定语及伴随状语",
       "order": 123,
       "badge": "写作提分 3/3",
-      "headline": "句尾 “, doing...” 结果伴随挂件：大作文和小作文丝滑衔接的秘密武器",
-      "explanation": "写完一个完整主句后，想顺势写出“这件事自然带来的结果”或“小作文数据最终达到的数值”，不用另起短句写 `And this improves...`，直接在句尾打逗号加 **`, doing...`**（如 `, eliminating human errors.` 或小作文 `, overtaking coal in 2018.`），彻底杜绝逗号粘连句（Comma Splice），句式档次立涨 0.5 分！",
+      "headline": "句尾 “, doing...” 结果伴随挂件：让书面表达丝滑衔接的秘密武器",
+      "explanation": "写完一个完整主句后，想顺势写出“这件事自然带来的结果”或“数据变化最终带来的结果”，不用另起短句写 `And this improves...`，直接在句尾打逗号加 **`, doing...`**（如 `, eliminating human errors.` 或 `, overtaking coal in 2018.`），彻底杜绝逗号粘连句（Comma Splice），句子立刻显得紧凑地道！",
       "visualExample": {
         "sentence": "Factories automate assembly lines, eliminating repetitive manual tasks.",
         "highlights": [
@@ -13553,7 +13213,7 @@
         "zhTranslation": "工厂使流水线实现自动化，从而消除了重复性的体力任务。"
       },
       "quickCheck": {
-        "question": "用句尾分词升级大作文句子：“Cities expand metro lines, ______ severe road congestion.”（从而缓解了严重的道路拥堵），该填哪个？",
+        "question": "用句尾分词升级下面这句英文：“Cities expand metro lines, ______ severe road congestion.”（从而缓解了严重的道路拥堵），该填哪个？",
         "options": [
           "reducing — 逗号后用现在分词顺势引出自然伴随的结果",
           "reduce — 逗号后直接跟动词原形与前面主句构成并列谓语动作",
@@ -13577,31 +13237,36 @@
             "q": "句尾挂“, doing...”的时候，怎么确认没有挂错主人闹笑话？"
           },
           {
-            "a": "太地道了！写成“, thereby eliminating...”或“, thus reducing...”（从而消除/减少了……），逻辑感更强更学术，是大作文冲 7 分的加分组合拳！",
+            "a": "太地道了！写成“, thereby eliminating...”或“, thus reducing...”（从而消除/减少了……），逻辑感更强更学术，是书面表达非常地道的组合拳！",
             "q": "可以在“, doing”前面加个 thereby 或 thus（从而）吗？我看范文里常有！"
           }
         ],
         "plainAnalogy": "写完“工厂实现了流水线自动化”，还想顺嘴夸一句连锁好结果“消除了体力活”，新手常打逗号硬接 it eliminates（双句粘连必扣分！）。高手的做法像推多米诺骨牌：前一张主句骨牌倒下后，句尾打个逗号直接挂上“, doing...”，丝滑带出自然滚出来的连锁结果！",
         "stepByStep": [
           "第一步：主句写完整，句尾打逗号挂“, -ing”表“从而带来…结果”——主句 Factories（工厂）automate（使…自动化）assembly lines（流水线），打逗号顺势推出结果：, eliminating（从而消除了）repetitive manual tasks（重复的体力任务）！",
-          "第二步：零基础写大小作文必踩的“逗号粘连死穴”：Factories automate lines, this saves labor ❌（逗号不能直接连两台真发动机！）；改成 , saving labor（从而节省了人力）或 , which saves labor 立刻变成满分句 ✅！",
-          "第三步：大作文写“某措施带来某好处”，或小作文写“某数据猛涨，最终反超了对手（, overtaking coal）”，句尾直接祭出“, doing...”结果挂件，一句话写出两层因果纵深！"
+          "第二步：写英文时最容易踩的“逗号粘连坑”：Factories automate lines, this saves labor ❌（逗号不能直接连两台真发动机！）；改成 , saving labor（从而节省了人力）或 , which saves labor 立刻变成地道正确句 ✅！",
+          "第三步：写“某措施带来某好处”或“某数据增长并反超对手（, overtaking coal）”时，句尾直接祭出“, doing...”结果挂件，一句话写出两层因果纵深！"
         ]
       },
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 7,
+      "spineAtomId": "atom:clinic:spine_l2_4",
+      "linkedCategory": "非谓语分词浓缩结构",
+      "linkedBuilderGroupId": "sb_clauses_mod"
     },
     {
       "guideId": "guide:L2.5:L2.5_s1",
       "sourceLessonId": "L2.5",
-      "sourceLessonTitle": "客观学术腔的秘密：被动语态、It is argued that... 形式主语与 to do 目的状语",
+      "sourceLessonTitle": "客观书面表达：被动语态、It is argued that... 形式主语与 to do 目的状语",
       "order": 131,
       "badge": "核心概念 1/3",
-      "headline": "为什么剑桥文章极少写“我们做了实验”？被动语态 + to do 目的状语！",
-      "explanation": "日常聊天会说 `We did three trials to test the idea.`，但学术论文与雅思大小作文更关注【研究对象与工序本身】！把受事对象提到主语位，套上 **【be 动词 + 过去分词 (-ed)】**，再搭配句首或句尾的 **`To + 动词原形`（为了…目的状语）**，口语大白话一秒变身地道剑桥科研腔！",
+      "headline": "为什么正式文章极少写“我们做了实验”？被动语态 + to do 目的状语！",
+      "explanation": "日常聊天会说 `We did three trials to test the idea.`，但正式报告、新闻和科普文章更关注【研究对象与工序本身】！把受事对象提到主语位，套上 **【be 动词 + 过去分词 (-ed)】**，再搭配句首或句尾的 **`To + 动词原形`（为了…目的状语）**，口语大白话一秒变身地道客观书面腔！",
       "visualExample": {
         "sentence": "To test the hypothesis, controlled experiments were conducted in a university laboratory.",
         "highlights": [
@@ -13629,7 +13294,7 @@
         "zhTranslation": "为了检验这项假说，对照实验在一所大学实验室里进行（被实施）。"
       },
       "quickCheck": {
-        "question": "小作文工业流程图写“废玻璃首先在工厂里被分类和清洗”，下面哪一句被动语态完全正确？",
+        "question": "说明工业流程“废玻璃首先在工厂里被分类和清洗”时，下面哪一句被动语态完全正确？",
         "options": [
           "Waste glass is first sorted and cleaned in the plant.",
           "Waste glass first sorts and cleans inside the plant.",
@@ -13657,26 +13322,31 @@
             "q": "句首那个 To test the hypothesis（为了检验假说），能不能挪到句子最后面？"
           }
         ],
-        "plainAnalogy": "美食博主拍视频镜头总对准自己：“我切了肉、我炖了汤”；可央视科学纪录片谁关心厨师长啥样？镜头全程只对准实验台：“实验在实验室里被进行”！学术阅读和雅思作文就是拍纪录片——把被研究的东西推上主位，用“be + 变形动作(-ed)”讲它怎么被处理，专业感一秒拉满！",
+        "plainAnalogy": "美食博主拍视频镜头总对准自己：“我切了肉、我炖了汤”；可央视科学纪录片谁关心厨师长啥样？镜头全程只对准实验台：“实验在实验室里被进行”！正式读写和科普报道就像拍纪录片——把被研究的东西推上主位，用“be + 变形动作(-ed)”讲它怎么被处理，专业感一秒拉满！",
         "stepByStep": [
           "第一步：句首摆目的，主句把研究对象推上主位配 be + -ed ——先挂小帽子目的 To test（为了检验）the hypothesis（这项假说），再把对象推上前台：controlled experiments（对照实验，复数）were conducted（被实施了）in a laboratory（在实验室里）！",
           "第二步：零基础写“被…”时最容易漏掉前面的 be（is/are/was/were），或漏掉后面的 -ed！错例：Experiments conducted yesterday ❌（漏了 were 就变成实验自己实施别人！）；正例：Experiments（实验）were conducted（被实施）✅。",
-          "第三步：写小作文工业生产流程图（如牛奶怎么被杀菌打包），或大作文不想满篇写口语化的 We should... 时，把“法规、资金”提到主位改成 Strict laws should be introduced（严厉法规应被出台）！"
+          "第三步：介绍工艺流程（如牛奶怎么被杀菌打包），或写建议时不想满篇口语化的 We should...，把“法规、资金”提到主位改成 Strict laws should be introduced（严厉法规应被出台）！"
         ]
       },
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 8,
+      "spineAtomId": "atom:clinic:spine_l2_5",
+      "linkedCategory": "被动语态与学术论证",
+      "linkedBuilderGroupId": "sb_it_patterns"
     },
     {
       "guideId": "guide:L2.5:L2.5_s2",
       "sourceLessonId": "L2.5",
-      "sourceLessonTitle": "客观学术腔的秘密：被动语态、It is argued that... 形式主语与 to do 目的状语",
+      "sourceLessonTitle": "客观书面表达：被动语态、It is argued that... 形式主语与 to do 目的状语",
       "order": 132,
       "badge": "核心概念 2/3",
-      "headline": "大作文万能客观开场白：It is + 被动过去分词 + that 从句（形式主语）！",
+      "headline": "客观表达高频开场句：It is + 被动过去分词 + that 从句（形式主语）！",
       "explanation": "当你想引出普遍共识或学界观点时，别再千篇一律写 `Many people think...`！英文派“形式假主语” **It** 先占住句首，把真正的主语大从句甩到 **that** 后面：\n• **It is widely acknowledged that...**（人们普遍公认…）\n• **It is frequently argued that...**（常有观点认为…）\n• **It has been demonstrated that...**（已有研究证实…）\n阅读遇到它，目光直接跳到 `that` 后面抓核心命题！",
       "visualExample": {
         "sentence": "It is widely acknowledged that early childhood education shapes lifelong habits.",
@@ -13712,7 +13382,7 @@
       "tutorGuide": {
         "audioCompare": {
           "labelLeft": "小学生口语开场白（很多人觉得…）",
-          "labelRight": "考官青睐的替身占座学术开场白",
+          "labelRight": "地道客观的替身占座书面开场句",
           "sayLeft": "Many people think that early education shapes lifelong habits.",
           "sayRight": "It is widely acknowledged that early childhood education shapes lifelong habits.",
           "speedLeft": 0.92,
@@ -13721,7 +13391,7 @@
         "commonQuestions": [
           {
             "a": "这是绝佳的“引出靶子”句式！It is argued that... 意思是“社会上有这种说法”，你第二句紧接 However, I believe... 就能帅气反转亮出你自己的真实立场！",
-            "q": "如果大作文第一句用了 It is often argued that...（常有人认为），这是我自己的观点还是别人的观点？"
+            "q": "如果文章开头用了 It is often argued that...（常有人认为），这是我自己的观点还是别人的观点？"
           },
           {
             "a": "不写也全对，但加个程度词会让学术味翻倍！比如配 acknowledged 用 widely（广泛公认），配 argued 用 frequently（常有人争辩），全是母语固定搭档！",
@@ -13732,21 +13402,26 @@
         "stepByStep": [
           "第一步：句首派替身 It 占座，真正的核心观点全部看 that 后面——It（占座假替身）is widely acknowledged（被普遍公认）that [early childhood education（幼儿早期教育）shapes（塑造）lifelong habits（终身习惯）]！",
           "第二步：零基础阅读时最爱死抠句首那个 It 指代前文哪样东西 ❌，越找越迷糊！记住：看到 It is + -ed + that...，这个 It 啥前文都不指，纯粹是空壳占位符，眼睛直接跳到 that 后面抓核心结论就行 ✅！",
-          "第三步：大作文开头段引出大众观点或研究结论时，彻底戒掉小学生句式 Many people think...！直接换上黄金三件套：It is widely acknowledged that...（普遍公认）、It is often argued that...（常有观点认为）、It has been proven that...（已有证实）！"
+          "第三步：文章或报告开头引出大众观点或研究结论时，彻底戒掉小学生句式 Many people think...！直接换上黄金三件套：It is widely acknowledged that...（普遍公认）、It is often argued that...（常有观点认为）、It has been proven that...（已有证实）！"
         ]
       },
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 8,
+      "spineAtomId": "atom:clinic:spine_l2_5",
+      "linkedCategory": "被动语态与学术论证",
+      "linkedBuilderGroupId": "sb_it_patterns"
     },
     {
       "guideId": "guide:L2.5:L2.5_s3",
       "sourceLessonId": "L2.5",
-      "sourceLessonTitle": "客观学术腔的秘密：被动语态、It is argued that... 形式主语与 to do 目的状语",
+      "sourceLessonTitle": "客观书面表达：被动语态、It is argued that... 形式主语与 to do 目的状语",
       "order": 133,
-      "badge": "考场避坑 3/3",
+      "badge": "避坑红线 3/3",
       "headline": "学术写作两大红线：evidence 永远不可数，不及物动词永远无被动！",
       "explanation": "用客观学术腔时务必避开两个中国考生高频扣分雷区：\n1. **evidence（证据 / 依据）** 是纯正的【不可数名词】！严禁写 `an evidence` 或 `evidences`，表达“有力证据”请写 `compelling / significant evidence`（配单数谓语 `demonstrates / was found`）；\n2. 像 `occur / happen（发生）`、`disappear（消失）`、`deteriorate（恶化）` 这类不及物动词，**永远不能写成被动语态**（严禁写 `was happened ❌`）！",
       "visualExample": {
@@ -13771,7 +13446,7 @@
         "zhTranslation": "确凿有力的证据表明，睡眠不足会损害记忆力。"
       },
       "quickCheck": {
-        "question": "下面哪一句是符合剑桥学术规范的零语病句子？",
+        "question": "下面哪一句是符合正式英文规范的零语病句子？",
         "options": [
           "Many new evidences were happened inside the laboratory.",
           "Significant evidence was collected to test the hypothesis.",
@@ -13792,7 +13467,7 @@
         "commonQuestions": [
           {
             "a": "把这五个钉子户一起记牢就稳了：rise（涨）、fall（跌）、remain（保持）、deteriorate（恶化）、emerge（出现）！它们全都是“自己变化”的词，一辈子不准加 was/were！",
-            "q": "除了 happen / occur（发生）和 disappear（消失），考场上还有哪几个常考词绝对不能写“被…”？"
+            "q": "除了 happen / occur（发生）和 disappear（消失），平时还有哪几个高频词绝对不能写“被…”？"
           },
           {
             "a": "一万个放心！因为 evidence 天生没有复数形式，只要你在听力里锁定了“证据”这个词，闭着眼睛只写原形 evidence，多写一个 s 反而一分不得！",
@@ -13803,14 +13478,19 @@
         "stepByStep": [
           "第一步：牢记不可数证据配单数动作——Significant evidence（确凿有力的证据，绝不加 s！）demonstrates（证明，按单数加 s！）that sleep loss（睡眠不足）impairs（损害）memory（记忆力）。",
           "第二步：零基础写作两大万年高频雷区：① 写 many evidences show ❌（必须改成 abundant / significant evidence shows ✅）；② 写 Great changes were happened ❌（发生 happen / occur 严禁加 be，直接写 Great changes occurred ✅）！",
-          "第三步：小作文写“某年发生了剧烈变化 / 某物种消失了”以及大作文列举“大量证据表明”时，下笔前默念两遍口诀：“证据不可数动词加 s，发生消失恶化永远自己动”！"
+          "第三步：平时写“某年发生了剧烈变化 / 某物种消失了”或“大量证据表明”时，下笔前默念两遍口诀：“证据不可数动词加 s，发生消失恶化永远自己动”！"
         ]
       },
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 8,
+      "spineAtomId": "atom:clinic:spine_l2_5",
+      "linkedCategory": "被动语态与学术论证",
+      "linkedBuilderGroupId": "sb_it_patterns"
     },
     {
       "guideId": "guide:L2.6:L2.6_s1",
@@ -13819,7 +13499,7 @@
       "order": 141,
       "badge": "多层嵌套 1/3",
       "headline": "三步剥洋葱法：当「让步状语从句」撞上「主语后定语拖车」",
-      "explanation": "前五课我们分别攻克了定从、名从、让步状从和分词，而真实雅思阅读最爱把它们叠进同一句 20~25 词复合句！遇到【Although 让步状从 + 主语 + which/that 定从 + 主句谓语】时，牢记前两刀：① 先在逗号处一刀切掉句首 `Although / While / Even though` 让步外皮；② 在主句主语后给 `which / that / who` 定语从句打上括号跳过，紧随其后的动词才是统领全句的【主句真谓语】！",
+      "explanation": "前五课我们分别攻克了定从、名从、让步状从和分词，而真实英文长文经常把它们叠进同一句 20~25 词复合句！遇到【Although 让步状从 + 主语 + which/that 定从 + 主句谓语】时，牢记前两刀：① 先在逗号处一刀切掉句首 `Although / While / Even though` 让步外皮；② 在主句主语后给 `which / that / who` 定语从句打上括号跳过，紧随其后的动词才是统领全句的【主句真谓语】！",
       "visualExample": {
         "sentence": "Although coastal wetlands face rapid urban expansion, regional policies which restrict commercial logging effectively protect fragile marine biodiversity.",
         "highlights": [
@@ -13864,7 +13544,7 @@
       "tutorGuide": {
         "audioCompare": {
           "labelLeft": "剥掉两层洋葱皮后的核心嫩心",
-          "labelRight": "裹上 Although 外皮与 which 拖车的二十词考场真句",
+          "labelRight": "裹上 Although 外皮与 which 拖车的二十词长句",
           "sayLeft": "Regional policies effectively protect marine biodiversity.",
           "sayRight": "Although coastal wetlands face rapid urban expansion, regional policies which restrict commercial logging effectively protect fragile marine biodiversity.",
           "speedLeft": 0.9,
@@ -13872,7 +13552,7 @@
         },
         "commonQuestions": [
           {
-            "a": "平时练习时拿笔真画二三十句，你的眼睛就会自动长出“透视滤镜”！到了真考场上，不用动笔，目光扫过逗号和 which 时大脑会自动折叠跳过，读二十词长句反而比以前逐词硬抠快两倍以上！",
+            "a": "平时练习时拿笔真画二三十句，你的眼睛就会自动长出“透视滤镜”！实际读英文文章时，不用动笔，目光扫过逗号和 which 时大脑会自动折叠跳过，读二十词长句反而比以前逐词硬抠快两倍以上！",
             "q": "考试时间那么紧，每句都拿铅笔画斜杠画括号来得及吗？"
           },
           {
@@ -13880,7 +13560,7 @@
             "q": "如果题目偏偏考到了被我切掉的 Although 外皮或者 which 拖车里的细节怎么办？"
           }
         ],
-        "plainAnalogy": "考场上的二十多词长难句，其实就是把前几课的老熟人像“洋葱皮”一样一层层裹在了同一颗核心外面！对付大洋葱别一口生啃：第一刀顺着逗号切掉最外层 Although 客套外皮；第二刀在主角身后拿括号把 which 小拖车圈起来跳过——两刀下去，立刻露出四五词的脆嫩洋葱心！",
+        "plainAnalogy": "真实英文里的二十多词长难句，其实就是把前几课的老熟人像“洋葱皮”一样一层层裹在了同一颗核心外面！对付大洋葱别一口生啃：第一刀顺着逗号切掉最外层 Although 客套外皮；第二刀在主角身后拿括号把 which 小拖车圈起来跳过——两刀下去，立刻露出四五词的脆嫩洋葱心！",
         "stepByStep": [
           "第一步：按两刀剥洋葱法实战拆解——【第一刀切外皮】：(Although 尽管 coastal wetlands 沿海湿地 face 面临 urban expansion 城市扩张,)；【第二刀括拖车】：regional policies（区域政策，★真主角）+ (which restrict commercial logging 限制商业伐木的，跳过！) + effectively protect（有效保护，★真发动机！）fragile marine biodiversity（脆弱的海洋生物多样性）！",
           "第二步：零基础看到一句里有 face、restrict、protect 三个动作词就彻底乱套 ❌！用剥洋葱法一筛：face 归 Although 外皮管，restrict 归 which 拖车管，唯独没有任何连词管着的 protect 才是统领全句的总司令 ✅！",
@@ -13891,7 +13571,12 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 9,
+      "spineAtomId": "atom:clinic:spine_l2_6",
+      "linkedCategory": "倒装强调与多重嵌套",
+      "linkedBuilderGroupId": "sb_workplace_daily"
     },
     {
       "guideId": "guide:L2.6:L2.6_s2",
@@ -13900,7 +13585,7 @@
       "order": 142,
       "badge": "多层嵌套 2/3",
       "headline": "叠加第三层挂件：句中 -ed 被动分词 + 句尾 , -ing 结果伴随状语",
-      "explanation": "剑桥学术复合句还常在主句内部塞进无连词的【非谓语分词】：① 名词后紧跟 `-ed` 过去分词短语（如 `treaties endorsed by coastal nations`），相当于省略了 `which were` 的被动定语；② 主句末尾用逗号挂上 `, mitigating... / , accelerating...` 现在分词短语，表示主句动作自然引发的**伴随结果**（译为“从而减轻了… / 进而加速了…”）。拆句时先把句中 `-ed` 括起来，读完主干再顺着逗号读句尾 `-ing` 结果！",
+      "explanation": "英文复合句还常在主句内部塞进无连词的【非谓语分词】：① 名词后紧跟 `-ed` 过去分词短语（如 `treaties endorsed by coastal nations`），相当于省略了 `which were` 的被动定语；② 主句末尾用逗号挂上 `, mitigating... / , accelerating...` 现在分词短语，表示主句动作自然引发的**伴随结果**（译为“从而减轻了… / 进而加速了…”）。拆句时先把句中 `-ed` 括起来，读完主干再顺着逗号读句尾 `-ing` 结果！",
       "visualExample": {
         "sentence": "Climate agreements endorsed by coastal nations strictly regulate industrial emissions, mitigating unprecedented threats across fragile coral reefs.",
         "highlights": [
@@ -13957,8 +13642,8 @@
             "q": "例句里 endorsed（签署认可）、mitigating（减轻）、unprecedented（史无前例的）这几个词不认识，还能拆对句子吗？"
           },
           {
-            "a": "妥妥的 7 分+ 语法水准！一篇大作文里哪怕只精准写出两句这样的无连词浓缩句，考官立刻就能看出你彻底摆脱了中式碎短句，对高级非谓语结构驾轻就熟！",
-            "q": "大作文要是能写出这种“中间带 -ed，句尾带 , -ing”的句子，大概是什么分数水平？"
+            "a": "已经是很成熟的英文书面水准了！文章或邮件里精准用上一两句这样的无连词浓缩句，就能彻底摆脱中式碎短句，显得非常地道老练！",
+            "q": "写作时能用出这种“中间带 -ed，句尾带 , -ing”的句子，算什么水平？"
           }
         ],
         "plainAnalogy": "如果一句话里连一个连接词的影子都没见着，却长得喘不过气，那八成是塞进了两位“隐形瘦身高手”：句中主角身后贴着 -ed 标签（说明主角是被谁签署或制造的），句尾逗号后面又拖着一条“, -ing”结果尾巴（说明顺带产生了啥效果）。一括中间、二顺尾巴，长句照样秒破！",
@@ -13972,7 +13657,12 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 9,
+      "spineAtomId": "atom:clinic:spine_l2_6",
+      "linkedCategory": "倒装强调与多重嵌套",
+      "linkedBuilderGroupId": "sb_workplace_daily"
     },
     {
       "guideId": "guide:L2.6:L2.6_s3",
@@ -13981,7 +13671,7 @@
       "order": 143,
       "badge": "实战总装 3/3",
       "headline": "25 词三层复合句满级合体：让步状从 + 定语从句 + 分词伴随一气呵成！",
-      "explanation": "把三大模块拼在一起，你就掌握了第二阶最高频的 25 词学术复合句全景模板——**【句首 Although/If 状从 + 主句主语 + which/that 定从（或 -ed 分词）+ 主句谓语宾语 + 句尾 , -ing 结果伴随】**！无论是阅读扫读还是写作造句，只要盯准“一个主句只能有一个真谓语，其余动词全靠连词或分词降级”，25 词嵌套复合句也能三秒拆穿！",
+      "explanation": "把三大模块拼在一起，你就掌握了英文中最核心的 25 词长难句全景模板——**【句首 Although/If 状从 + 主句主语 + which/that 定从（或 -ed 分词）+ 主句谓语宾语 + 句尾 , -ing 结果伴随】**！无论是阅读扫读还是写作造句，只要盯准“一个主句只能有一个真谓语，其余动词全靠连词或分词降级”，25 词嵌套复合句也能三秒拆穿！",
       "visualExample": {
         "sentence": "Although rapid urban expansion seems inevitable in developing regions, metropolitan councils that upgrade electric rail networks can curb fuel consumption, preventing severe habitat degradation.",
         "highlights": [
@@ -14034,11 +13724,11 @@
         },
         "commonQuestions": [
           {
-            "a": "千万别全篇都写这么长！全是大长句考官读着也会喘不过气。最地道的高分节奏是“长短交错”：用一句 8~12 词的精炼短句亮出观点，紧跟一句 20~25 词的多层复合句展开原因与结果，有张有弛才是真高手！",
-            "q": "写大作文的时候，整篇文章全写这种二十多词的三层大长句会不会越高分？"
+            "a": "千万别全篇都写这么长！全是大长句读者也会喘不过气。最地道的英文节奏是“长短交错”：用一句 8~12 词的精炼短句亮出观点，紧跟一句 20~25 词的多层复合句展开原因与结果，有张有弛才是真高手！",
+            "q": "写文章的时候，是不是整篇全写这种二十多词的长句就越好？"
           },
           {
-            "a": "底盘已经彻底打通了！雅思阅读里 90% 以上的长难句，全都是由咱们刚练熟的介词挂件、定语拖车、盲盒从句、让步外皮和分词尾巴自由排列组合出来的，你已经拿到了拆解一切考场长句的万能钥匙！",
+            "a": "底盘已经彻底打通了！真实英文长文里 90% 以上的长难句，全都是由咱们刚练熟的介词挂件、定语拖车、盲盒从句、让步外皮和分词尾巴自由排列组合出来的，你已经拿到了拆解一切英文长难句的万能钥匙！",
             "q": "现在我能看懂这三层结构了，接下来做长篇阅读是不是就不用怕长难句了？"
           }
         ],
@@ -14046,14 +13736,19 @@
         "stepByStep": [
           "第一步：三刀剥穿 25 词满级合体句——① 切头盔：(Although 尽管 urban expansion 城市扩张 seems inevitable 看似不可避免,)；② 括拖车：metropolitan councils（大都市议会，★真主角）+ (that upgrade electric rail networks 升级电动轨道网的)；③ 抓主干顺披风：can curb（能够遏制，★真发动机）fuel consumption（燃料消耗）, preventing（从而防止）habitat degradation（栖息地退化）！",
           "第二步：零基础自己模仿组装长句时，最怕贪多把主句真发动机给写丢了！错例：Although..., councils that upgrade rails, preventing degradation ❌（光顾着穿盔甲披风，中间忘了写主句核心动作 can curb...！）；记住：主句必须有一台不戴任何连接词和 ing 的真发动机 ✅！",
-          "第三步：把这套【Although 让步铺垫, + 主语 (that/which 锁定特征) + 核心动词宾语, + doing 自然好结果】存进你的大作文段首/段尾王牌武器库，考场上写出这一句，整段逻辑与句式分直接封神！"
+          "第三步：把这套【Although 让步铺垫, + 主语 (that/which 锁定特征) + 核心动词宾语, + doing 自然好结果】存进你的核心表达武器库，写观点总结时用出这一句，整段逻辑与节奏感瞬间拉满！"
         ]
       },
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 9,
+      "spineAtomId": "atom:clinic:spine_l2_6",
+      "linkedCategory": "倒装强调与多重嵌套",
+      "linkedBuilderGroupId": "sb_workplace_daily"
     }
   ],
   "source": {
@@ -14061,5 +13756,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-4c84786b5342a497"
+  "version": "8.0.0-d9dc732ca426f5a5"
 }

@@ -1,5 +1,11 @@
 import type { WritingDictoglossBlank, WritingModelParagraph } from '../types/pack';
-import type { RootLookupEntry, V8RootLookupIndex } from '../types/v8';
+import type {
+  ImmersionCefr,
+  ImmersionCue,
+  RootLookupEntry,
+  TargetLevelV8,
+  V8RootLookupIndex,
+} from '../types/v8';
 import {
   resolveRootInfoSync,
   resolveWordSync,
@@ -310,6 +316,170 @@ export function analyzeByocCorpus(params: {
     sentences,
     estimatedCoveragePct,
   };
+}
+
+export type CoverageBandId = 'i_plus_1' | 'fluency' | 'challenge';
+
+export interface CoverageClassification {
+  coveragePct: number;
+  band: CoverageBandId;
+  shortLabel: string;
+  badgeText: string;
+  tone: 'emerald' | 'slate' | 'amber';
+}
+
+/**
+ * Classifies lexical coverage percentage into the 3 comprehensible-input tiers:
+ * - 92%–97%: optimal i+1 intensive reading zone (emerald)
+ * - >=98%: high-familiarity fluency / blind-listening zone (slate/blue)
+ * - <92%: high unknown-word density challenge zone (amber)
+ */
+export function classifyCoverageBand(coveragePct: number): CoverageClassification {
+  const pct = Math.max(0, Math.min(100, Math.round(coveragePct)));
+  if (pct >= 98) {
+    return {
+      coveragePct: pct,
+      band: 'fluency',
+      shortLabel: '适合盲听流利度',
+      badgeText: `${pct}% 熟悉 · 适合盲听流利度`,
+      tone: 'slate',
+    };
+  }
+  if (pct >= 92) {
+    return {
+      coveragePct: pct,
+      band: 'i_plus_1',
+      shortLabel: '最佳精读区 (i+1)',
+      badgeText: `${pct}% 熟悉 · 最佳精读区 (i+1)`,
+      tone: 'emerald',
+    };
+  }
+  return {
+    coveragePct: pct,
+    band: 'challenge',
+    shortLabel: '生词较多，挑战级',
+    badgeText: `${pct}% 熟悉 · 生词较多，挑战级`,
+    tone: 'amber',
+  };
+}
+
+/**
+ * Maps learner target level (`profile.targetLevel`) to recommended CEFR tiers in the immersion shelf.
+ */
+export function getRecommendedCefrsForTargetLevel(
+  targetLevel?: TargetLevelV8 | string
+): ReadonlyArray<ImmersionCefr> {
+  if (targetLevel === 'rehab_55') return ['A2', 'B1'];
+  if (targetLevel === 'mastery_75_plus') return ['B2', 'C1'];
+  return ['B1', 'B2'];
+}
+
+/**
+ * Lightweight lexical coverage evaluator reusing `analyzeByocCorpus` for immersion library cards.
+ */
+export function evaluateImmersionCoverage(params: {
+  text: string;
+  dict: LookupDictPack | null;
+  knownWords: ReadonlySet<string>;
+  enrolledWords: ReadonlySet<string>;
+}): CoverageClassification & { unknownCount: number; totalWords: number } {
+  const res = analyzeByocCorpus({
+    rawText: params.text,
+    dict: params.dict,
+    rootIndex: null,
+    knownWords: params.knownWords,
+    enrolledWords: params.enrolledWords,
+  });
+  return {
+    ...classifyCoverageBand(res.estimatedCoveragePct),
+    unknownCount: res.unknownWords.length,
+    totalWords: res.totalWords,
+  };
+}
+
+function parseSubtitleTimestampSec(raw: string): number | null {
+  const clean = (raw || '').trim().replace(',', '.');
+  const m = clean.match(/^(?:(\d{1,2}):)?(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?$/);
+  if (!m) return null;
+  const hrs = m[1] ? Number(m[1]) : 0;
+  const mins = Number(m[2]);
+  const secs = Number(m[3]);
+  const msStr = (m[4] || '0').padEnd(3, '0').slice(0, 3);
+  const ms = Number(msStr);
+  if (!Number.isFinite(hrs) || !Number.isFinite(mins) || !Number.isFinite(secs) || !Number.isFinite(ms)) {
+    return null;
+  }
+  if (mins >= 60 || secs >= 60) return null;
+  return Math.round((hrs * 3600 + mins * 60 + secs + ms / 1000) * 1000) / 1000;
+}
+
+/**
+ * Pure WebVTT / SRT cue parser for local audio + subtitle synced playback.
+ * Leaves `cleanByocRawText` untouched for plain-text corpus mode.
+ */
+export function parseSubtitleCues(raw: string): ImmersionCue[] {
+  const normalized = (raw || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
+  if (!normalized) return [];
+
+  const blocks = normalized.split(/\n{2,}/);
+  const tsLineRe =
+    /^((?:\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3})\s*-->\s*((?:\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3})(?:\s+.*)?$/;
+
+  const parsed: Array<{ startSec: number; endSec: number; text: string }> = [];
+
+  for (const block of blocks) {
+    const lines = block
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0);
+    if (lines.length === 0) continue;
+
+    // Skip WebVTT header / NOTE / STYLE / REGION metadata blocks
+    const first = lines[0];
+    if (/^(?:WEBVTT|NOTE\b|STYLE\b|REGION\b)/i.test(first)) {
+      continue;
+    }
+
+    let tsIdx = -1;
+    let tsMatch: RegExpMatchArray | null = null;
+    for (let i = 0; i < Math.min(2, lines.length); i++) {
+      const m = lines[i].match(tsLineRe);
+      if (m) {
+        tsIdx = i;
+        tsMatch = m;
+        break;
+      }
+    }
+    if (tsIdx < 0 || !tsMatch) continue;
+
+    const startSec = parseSubtitleTimestampSec(tsMatch[1]);
+    const endSec = parseSubtitleTimestampSec(tsMatch[2]);
+    if (startSec === null || endSec === null || endSec <= startSec) continue;
+
+    const textLines = lines
+      .slice(tsIdx + 1)
+      .map((line) =>
+        line
+          .replace(/<\d{1,2}:\d{2}(?::\d{2})?[.,]\d{3}>/g, '')
+          .replace(/<\/?(?:i|b|u|font|c|v|lang|ruby|rt)[^>]*>/gi, '')
+          .replace(/\{\\[^}]+\}/g, '')
+          .trim()
+      )
+      .filter(Boolean);
+
+    const cueText = textLines.join(' ').replace(/\s+/g, ' ').trim();
+    if (!cueText) continue;
+
+    parsed.push({ startSec, endSec, text: cueText });
+  }
+
+  parsed.sort((a, b) => a.startSec - b.startSec || a.endSec - b.endSec);
+  return parsed.map((c, idx) => ({
+    idx,
+    startSec: c.startSec,
+    endSec: c.endSec,
+    text: c.text,
+  }));
 }
 
 /**

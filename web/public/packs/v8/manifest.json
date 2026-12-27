@@ -5,7 +5,7 @@
     "starter_public": "8.0.0-929aa3585e90199a",
     "reading_vocab_core": "8.0.0-3208a5b6e854da83",
     "cat_placement": "8.0.0-fdba1cc2021b95be",
-    "ielts_guides": "8.0.0-4c84786b5342a497",
+    "ielts_guides": "8.0.0-d9dc732ca426f5a5",
     "ielts_drills": "8.0.0-af1fced5086659b4",
     "paraphrase_bank": "8.0.0-8a55f7c260b4cbd5",
     "sentences_100": "8.0.0-502e831345641725",
@@ -15,7 +15,9 @@
     "clinic_output_cards": "8.0.0-448a3fffac022530",
     "clinic_phonetics": "8.0.0-de1ea792e3d8b995",
     "graded_reading": "8.1.0-a17d0fbf8cdff2d1",
-    "academic_listening": "v8.2-53fcebac"
+    "academic_listening": "v8.2-53fcebac",
+    "sentence_builder": "8.3.0-bb3e27e1f22de339",
+    "immersion_library": "8.3.0"
   },
   "topicTags": [
     {
@@ -584,7 +586,7 @@
       "writing": 39,
       "speaking": 15
     },
-    "foundationGrammarGuides": 36,
+    "foundationGrammarGuides": 30,
     "ieltsDrills": {
       "listening": 39,
       "reading": 44,
@@ -601,5 +603,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-9674d252d7f37804"
+  "version": "8.0.0-ad51592c0fbbb762"
 }

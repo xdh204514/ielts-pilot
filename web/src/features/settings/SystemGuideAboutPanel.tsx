@@ -1665,6 +1665,9 @@ export const SystemGuideAboutPanel: React.FC<SystemGuideAboutPanelProps> = ({
                 <strong>Tatoeba</strong> (<code>CC BY 2.0 FR</code>) · <strong>VOA Learning English</strong> (<code>Public Domain</code>) · <strong>Simple English Wikipedia</strong> (<code>CC BY-SA 4.0</code>)
               </li>
               <li>
+                <strong>OpenStax</strong> (<code>CC BY 4.0</code>) · <strong>Project Gutenberg</strong> (<code>Public Domain</code>) · <strong>Global Voices</strong> (<code>CC BY 3.0</code>) · <strong>U.S. NIH / Public Domain Speeches</strong> (<code>Public Domain</code>)
+              </li>
+              <li>
                 <strong>Kokoro-82M</strong> &amp; <strong>Automattic Harper</strong> (<code>Apache-2.0</code>) · <strong>React / ts-fsrs / Zod / Tailwind CSS</strong> (<code>MIT</code>) · <strong>Dexie.js</strong> (<code>Apache-2.0</code>)
               </li>
             </ul>

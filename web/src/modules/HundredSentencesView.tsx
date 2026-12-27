@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import { lazyWithRetry } from '../app/lazyWithRetry';
 import { ContextualTutorDrawer } from '../components/ContextualTutorDrawer';
 import { DualModeSentenceBuilder } from '../components/DualModeSentenceBuilder';
 import { LookupText } from '../components/LookupText';
@@ -12,9 +13,17 @@ import {
 import { playPronunciation } from '../engine/audioEngine';
 import type { HundredSentencesPackV6 } from '../types/curriculum';
 
+const GrammarSpinePanel = lazyWithRetry(() =>
+  import('../features/foundation/GrammarSpinePanel').then((m) => ({
+    default: m.GrammarSpinePanel,
+  }))
+);
+
 interface HundredSentencesViewProps {
   activeLessonId?: string;
   initialAtomId?: string;
+  initialSpineLessonId?: string;
+  onJumpToBuilderGroup?: (groupId: string) => void;
   onNotify?: (msg: string) => void;
   onPlanUpdated?: () => void;
 }
@@ -30,6 +39,8 @@ const ROLE_LABELS: Record<string, string> = {
 export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
   activeLessonId,
   initialAtomId,
+  initialSpineLessonId,
+  onJumpToBuilderGroup,
   onNotify = () => {},
   onPlanUpdated,
 }) => {
@@ -139,6 +150,22 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
 
   return (
     <div className="space-y-5">
+      {/* V8.3a Progressive 9-Lecture Syntax Spine Strip (L1.4–L2.6, 27 cards) */}
+      <Suspense fallback={null}>
+        <GrammarSpinePanel
+          mode="syntax_spine"
+          initialLessonId={initialSpineLessonId}
+          onJumpToCategory={(cat) => {
+            if (categories.includes(cat)) {
+              setCategoryFilter(cat);
+              setShowBuilder(false);
+            }
+          }}
+          onJumpToBuilderGroup={onJumpToBuilderGroup}
+          onNotify={onNotify}
+        />
+      </Suspense>
+
       {/* Header + Category Filter */}
       <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">

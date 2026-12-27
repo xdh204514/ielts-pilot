@@ -1,0 +1,598 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import {
+  BookOpen,
+  BookmarkPlus,
+  CheckCircle2,
+  Eye,
+  Lightbulb,
+  RotateCcw,
+  Send,
+  Sparkles,
+  Volume2,
+} from 'lucide-react';
+import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
+import { LookupText } from '../../components/LookupText';
+import {
+  addOrGetFsrsCard,
+  db,
+  loadV8SentenceBuilder,
+  recordItemOutcome,
+  recordPracticeActivity,
+} from '../../db/db';
+import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
+import { formatUnifiedTopicLabel } from '../../engine/semanticTokens';
+import {
+  evaluateSentenceBuilderInput,
+  type SentenceBuilderEvalResult,
+} from '../../engine/sentenceBuilderEngine';
+import type { V8SentenceBuilderPack } from '../../types/v8';
+
+export interface SentenceBuilderViewProps {
+  /** Optional pre-injected pack (used by unit tests) */
+  initialPack?: V8SentenceBuilderPack;
+  initialGroupId?: string;
+  onJumpToSpine?: (lessonId: string) => void;
+  onNotify?: (msg: string) => void;
+}
+
+const TIER_STYLES = {
+  hit: {
+    box: 'border-emerald-500/35 bg-emerald-50/75 dark:bg-emerald-950/25 text-emerald-900 dark:text-emerald-200',
+    badge: 'bg-emerald-600 text-white',
+  },
+  partial: {
+    box: 'border-amber-500/35 bg-amber-50/75 dark:bg-amber-950/25 text-amber-900 dark:text-amber-200',
+    badge: 'bg-amber-600 text-white',
+  },
+  review: {
+    box: 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200',
+    badge: 'bg-slate-700 text-white',
+  },
+} as const;
+
+/**
+ * V8.3a Core Micro Sentence Builder (6 groups × 10 sentences = 60 items):
+ * - Strict anti-spoiler: before submission ONLY `scene` + `zhPrompt` + input box are visible.
+ *   `hintKeywords` / `keySkeleton` default hidden behind an opt-in toggle and reset on item switch.
+ *   `naturalRef`, `formalRef`, `pitfallTip`, and `ContextualTutorDrawer` stay hidden until submitted.
+ * - Pure local zero-LLM pattern validation (`evaluateSentenceBuilderInput`).
+ * - Direct FSRS enrollment (`cardType: 'sentence'`) + `itemProgress` (`module: 'sentence_builder'`).
+ */
+export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
+  initialPack,
+  initialGroupId,
+  onJumpToSpine,
+  onNotify = () => {},
+}) => {
+  const [pack, setPack] = useState<V8SentenceBuilderPack | null>(initialPack ?? null);
+  const [loading, setLoading] = useState(!initialPack);
+  const [activeGroupId, setActiveGroupId] = useState<string>(initialGroupId || 'sb_core_verbs');
+  const [itemIdx, setItemIdx] = useState(0);
+
+  // Per-item ephemeral state (strictly reset on item or group change!)
+  const [userInput, setUserInput] = useState('');
+  const [showHint, setShowHint] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [evalResult, setEvalResult] = useState<SentenceBuilderEvalResult | null>(null);
+
+  const progressRows =
+    useLiveQuery(
+      () => db.itemProgress.where('module').equals('sentence_builder').toArray(),
+      []
+    ) ?? [];
+  const enrolledSentenceCards =
+    useLiveQuery(
+      () => db.fsrsCards.where('cardType').equals('sentence').toArray(),
+      []
+    ) ?? [];
+
+  useEffect(() => {
+    if (initialPack) {
+      setPack(initialPack);
+      setLoading(false);
+      return;
+    }
+    let alive = true;
+    void loadV8SentenceBuilder()
+      .then((p) => {
+        if (alive) setPack(p);
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+      stopAllAudio();
+    };
+  }, [initialPack]);
+
+  useEffect(() => {
+    if (initialGroupId && pack?.groups.some((g) => g.groupId === initialGroupId)) {
+      stopAllAudio();
+      setActiveGroupId(initialGroupId);
+      setItemIdx(0);
+      setUserInput('');
+      setShowHint(false);
+      setSubmitted(false);
+      setEvalResult(null);
+    }
+  }, [initialGroupId, pack]);
+
+  const completedItemIds = useMemo(() => {
+    const set = new Set<string>();
+    for (const row of progressRows) {
+      if (row.itemId.startsWith('sb:')) {
+        set.add(row.itemId.slice(3));
+      }
+    }
+    return set;
+  }, [progressRows]);
+
+  const enrolledIds = useMemo(
+    () => new Set(enrolledSentenceCards.map((c) => c.itemId)),
+    [enrolledSentenceCards]
+  );
+
+  const groupItems = useMemo(() => {
+    if (!pack) return [];
+    return pack.items.filter((it) => it.groupId === activeGroupId);
+  }, [pack, activeGroupId]);
+
+  const activeGroup = useMemo(
+    () => pack?.groups.find((g) => g.groupId === activeGroupId) || pack?.groups[0] || null,
+    [pack, activeGroupId]
+  );
+
+  const currentItem = groupItems[itemIdx] || groupItems[0] || null;
+
+  const resetForNext = (nextIdx: number, nextGroupId?: string) => {
+    stopAllAudio();
+    if (nextGroupId && nextGroupId !== activeGroupId) {
+      setActiveGroupId(nextGroupId);
+    }
+    setItemIdx(nextIdx);
+    setUserInput('');
+    setShowHint(false);
+    setSubmitted(false);
+    setEvalResult(null);
+  };
+
+  const handleSubmit = async (giveUp = false) => {
+    if (!currentItem) return;
+    const textToEval = giveUp ? '' : userInput.trim();
+    if (!giveUp && !textToEval) {
+      onNotify('请先输入你的英文造句，或点击「直接看参考句」对照学习');
+      return;
+    }
+    const res = evaluateSentenceBuilderInput(textToEval, currentItem);
+    setEvalResult(res);
+    setSubmitted(true);
+
+    try {
+      await recordItemOutcome({
+        itemId: `sb:${currentItem.itemId}`,
+        module: 'sentence_builder',
+        chapterId: currentItem.groupId,
+        isCorrect: res.tier === 'hit',
+      });
+      await recordPracticeActivity({ field: 'outputCount', delta: 1 });
+    } catch {
+      // Non-blocking persistence
+    }
+  };
+
+  const handleRetry = () => {
+    stopAllAudio();
+    setSubmitted(false);
+    setEvalResult(null);
+    setShowHint(false);
+    setUserInput('');
+  };
+
+  const handleEnrollFsrs = async () => {
+    if (!currentItem || !activeGroup) return;
+    try {
+      const res = await addOrGetFsrsCard({
+        cardId: currentItem.itemId,
+        itemId: currentItem.itemId,
+        source: `微造句 · ${activeGroup.title}`,
+        cardType: 'sentence',
+        snapshot: {
+          word: currentItem.keySkeleton,
+          cardKind: 'sentence_build',
+          prompt: currentItem.zhPrompt,
+          answers: [currentItem.naturalRef, currentItem.formalRef],
+          contextSentence: currentItem.naturalRef,
+          detail: `${currentItem.scene}｜${currentItem.pitfallTip}`,
+          topicTag: currentItem.topicTag,
+        },
+      });
+      onNotify(
+        res.created
+          ? `✅ 已收录句型「${currentItem.keySkeleton}」到复习本！`
+          : `该句型「${currentItem.keySkeleton}」已在复习本中`
+      );
+    } catch {
+      onNotify('收录复习本失败，请稍后重试');
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="p-8 text-center text-xs text-slate-500">
+        正在加载 60 句核心微造句题库...
+      </div>
+    );
+  }
+
+  if (!pack || !activeGroup || !currentItem) {
+    return (
+      <div className="p-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
+        微造句数据包暂不可用，请刷新页面重试。
+      </div>
+    );
+  }
+
+  const totalDoneCount = completedItemIds.size;
+  const groupDoneCount = groupItems.filter((it) => completedItemIds.has(it.itemId)).length;
+  const isEnrolled = enrolledIds.has(currentItem.itemId);
+  const progressPct = groupItems.length > 0 ? Math.round(((itemIdx + 1) / groupItems.length) * 100) : 0;
+
+  return (
+    <div data-sentence-builder-view="true" className="space-y-5">
+      {/* Group Selector Header */}
+      <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span>✍️ 核心微造句（6 组 × 10 句 · 已练 {totalDoneCount} / {pack.items.length} 句）</span>
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              先根据中文意图独立写出英文句子，提交后纯本地核对核心骨架，并对比「日常自然版」与「正式书面版」。
+            </p>
+          </div>
+          {currentItem.linkedSpineId && onJumpToSpine && (
+            <button
+              type="button"
+              onClick={() => onJumpToSpine(currentItem.linkedSpineId!)}
+              className="px-3 py-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/8 text-indigo-700 dark:text-indigo-300 text-xs font-bold inline-flex items-center gap-1 hover:bg-indigo-500/15 transition shrink-0"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>看关联骨架课（{currentItem.linkedSpineId}）</span>
+            </button>
+          )}
+        </div>
+
+        {/* 6 Group Pills */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+          {pack.groups.map((g) => {
+            const isActive = g.groupId === activeGroup.groupId;
+            const gItems = pack.items.filter((it) => it.groupId === g.groupId);
+            const gDone = gItems.filter((it) => completedItemIds.has(it.itemId)).length;
+            return (
+              <button
+                key={g.groupId}
+                type="button"
+                data-sb-group-btn={g.groupId}
+                onClick={() => resetForNext(0, g.groupId)}
+                className={`p-3 rounded-xl border text-left transition space-y-1 ${
+                  isActive
+                    ? 'border-blue-600 bg-blue-600/8 text-blue-900 dark:text-blue-100'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-extrabold truncate" title={g.title}>
+                    {g.title}
+                  </span>
+                  <span className="font-mono text-[11px] px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0">
+                    {gDone}/{gItems.length}
+                  </span>
+                </div>
+                <div className="text-[11px] text-slate-500 line-clamp-1" title={g.subtitle}>
+                  {g.subtitle}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Active Drill Card */}
+      <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
+        {/* Progress Bar & Meta */}
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono font-extrabold text-blue-600 dark:text-blue-400">
+                第 {itemIdx + 1} / {groupItems.length} 题
+              </span>
+              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                {currentItem.level}
+              </span>
+              <span className="px-2 py-0.5 rounded-md bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold">
+                {formatUnifiedTopicLabel(currentItem.topicTag)}
+              </span>
+              <span className="text-slate-500">{currentItem.scene}</span>
+              {completedItemIds.has(currentItem.itemId) && (
+                <span className="text-emerald-600 font-bold inline-flex items-center gap-0.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>已练过</span>
+                </span>
+              )}
+            </div>
+            <span className="text-[11px] text-slate-400 font-mono">
+              本组完成 {groupDoneCount} / {groupItems.length}
+            </span>
+          </div>
+          <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div
+              className="h-full bg-blue-600 transition-all duration-300"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        </div>
+
+        {/* ONLY default visible Chinese intent */}
+        <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
+          <div className="text-[11px] font-bold text-slate-400">中文表达意图</div>
+          <div
+            data-sb-zh-prompt="true"
+            className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-relaxed"
+          >
+            {currentItem.zhPrompt}
+          </div>
+        </div>
+
+        {/* Opt-In Hint Toggle (Strictly collapsed by default & reset on item switch!) */}
+        {!submitted && (
+          <div className="space-y-2">
+            <button
+              type="button"
+              data-sb-hint-toggle="true"
+              onClick={() => setShowHint((v) => !v)}
+              className="px-3 py-1.5 rounded-xl border border-amber-500/35 bg-amber-500/8 hover:bg-amber-500/15 text-amber-800 dark:text-amber-200 text-xs font-bold inline-flex items-center gap-1.5 transition"
+            >
+              <Lightbulb className="w-3.5 h-3.5" />
+              <span>{showHint ? '收起核心词提示' : '💡 提示核心词（默认隐藏）'}</span>
+            </button>
+
+            {showHint && (
+              <div
+                data-sb-hint-box="true"
+                className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-50/70 dark:bg-amber-950/20 text-xs space-y-2 animate-fade-up"
+              >
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-bold text-amber-900 dark:text-amber-200">核心骨架：</span>
+                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-amber-400/50 font-mono font-bold text-slate-900 dark:text-white">
+                    {currentItem.keySkeleton}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-bold text-amber-900 dark:text-amber-200">参考关键词：</span>
+                  {currentItem.hintKeywords.map((kw) => (
+                    <span
+                      key={kw}
+                      className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-slate-700 dark:text-slate-200"
+                    >
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Input Box */}
+        <div className="space-y-2.5">
+          <textarea
+            data-sb-input="true"
+            rows={2}
+            value={userInput}
+            disabled={submitted}
+            onChange={(e) => setUserInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey && !submitted) {
+                e.preventDefault();
+                void handleSubmit(false);
+              }
+            }}
+            placeholder="在这里输入你的英文句子（回车提交，Shift+回车换行）..."
+            className="w-full px-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm sm:text-base font-serif text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-75"
+          />
+
+          {!submitted ? (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => void handleSubmit(true)}
+                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:border-slate-400 inline-flex items-center gap-1.5"
+              >
+                <Eye className="w-3.5 h-3.5" />
+                <span>直接看双版参考</span>
+              </button>
+              <button
+                type="button"
+                data-sb-submit-btn="true"
+                onClick={() => void handleSubmit(false)}
+                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 shadow-2xs transition"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>提交核对核心骨架</span>
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold inline-flex items-center gap-1.5 hover:border-blue-500"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>清空重造一次</span>
+              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-sb-enroll-fsrs="true"
+                  disabled={isEnrolled}
+                  onClick={() => void handleEnrollFsrs()}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 transition ${
+                    isEnrolled
+                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  }`}
+                >
+                  <BookmarkPlus className="w-3.5 h-3.5" />
+                  <span>{isEnrolled ? '✓ 已收录到复习本' : '+ 收录该句型到复习本'}</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Post-Submission Reveal Area (Strictly hidden before submission!) */}
+        {submitted && evalResult && (
+          <div data-sb-reveal-panel="true" className="space-y-4 pt-2 border-t border-slate-100 dark:border-slate-800 animate-fade-up">
+            {/* 3-Tier Local Skeleton Feedback */}
+            <div className={`p-4 rounded-2xl border space-y-1.5 text-xs sm:text-sm ${TIER_STYLES[evalResult.tier].box}`}>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold ${TIER_STYLES[evalResult.tier].badge}`}>
+                  {evalResult.label}
+                </span>
+                <span className="font-mono text-xs font-bold">
+                  考察骨架：{currentItem.keySkeleton}
+                </span>
+              </div>
+              <p className="text-xs leading-relaxed opacity-95">{evalResult.summary}</p>
+            </div>
+
+            {/* Dual Reference Sentences (Natural + Formal) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div
+                data-sb-natural-ref="true"
+                className="p-4 rounded-2xl border border-blue-500/25 bg-blue-50/45 dark:bg-blue-950/20 space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-extrabold text-blue-800 dark:text-blue-200">
+                    💬 日常自然版（点词即查）
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      playPronunciation({ text: currentItem.naturalRef, rate: 0.96, accent: 'en-GB' })
+                    }
+                    className="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-xs font-bold inline-flex items-center gap-1"
+                  >
+                    <Volume2 className="w-3.5 h-3.5 text-blue-600" />
+                    <span>朗读</span>
+                  </button>
+                </div>
+                <div className="font-serif text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed">
+                  <LookupText text={currentItem.naturalRef} />
+                </div>
+              </div>
+
+              <div
+                data-sb-formal-ref="true"
+                className="p-4 rounded-2xl border border-indigo-500/25 bg-indigo-50/45 dark:bg-indigo-950/20 space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-extrabold text-indigo-800 dark:text-indigo-200">
+                    📝 正式书面版（点词即查）
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      playPronunciation({ text: currentItem.formalRef, rate: 0.94, accent: 'en-GB' })
+                    }
+                    className="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-xs font-bold inline-flex items-center gap-1"
+                  >
+                    <Volume2 className="w-3.5 h-3.5 text-indigo-600" />
+                    <span>朗读</span>
+                  </button>
+                </div>
+                <div className="font-serif text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed">
+                  <LookupText text={currentItem.formalRef} />
+                </div>
+              </div>
+            </div>
+
+            {/* Pitfall Tip */}
+            <div
+              data-sb-pitfall-tip="true"
+              className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-950 dark:text-amber-100 leading-relaxed flex items-start gap-2"
+            >
+              <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <div>
+                <strong>中式直译避坑：</strong>
+                {currentItem.pitfallTip}
+              </div>
+            </div>
+
+            {/* Controlled Tutor Drawer: STRICTLY ONLY mounted after submission! */}
+            <div data-sb-tutor="true">
+              <ContextualTutorDrawer
+                scene="clinic_wrong"
+                contextId={`sb:${currentItem.itemId}`}
+                title={`核心微造句 · ${currentItem.keySkeleton} (${currentItem.scene})`}
+                content={`中文意图：${currentItem.zhPrompt}\n核心骨架：${currentItem.keySkeleton}\n避坑要点：${currentItem.pitfallTip}`}
+                exampleSentence={currentItem.naturalRef}
+                userAnswer={userInput.trim() || '（未作答，直接查看参考句）'}
+                officialExplanation={`日常版：${currentItem.naturalRef}\n书面版：${currentItem.formalRef}\n要点：${currentItem.pitfallTip}`}
+                triggerLabel="问助教：我写的句子哪里不地道？"
+                onNotify={onNotify}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Item Stepper Footer */}
+        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap gap-1">
+            {groupItems.map((it, idx) => {
+              const active = idx === itemIdx;
+              const done = completedItemIds.has(it.itemId);
+              return (
+                <button
+                  key={it.itemId}
+                  type="button"
+                  onClick={() => resetForNext(idx)}
+                  className={`w-7 h-7 rounded-lg font-mono font-bold text-[11px] transition ${
+                    active
+                      ? 'bg-blue-600 text-white'
+                      : done
+                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  {idx + 1}
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={itemIdx <= 0}
+              onClick={() => resetForNext(itemIdx - 1)}
+              className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 disabled:opacity-40 font-bold"
+            >
+              ← 上一题
+            </button>
+            <button
+              type="button"
+              disabled={itemIdx >= groupItems.length - 1}
+              onClick={() => resetForNext(itemIdx + 1)}
+              className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-extrabold"
+            >
+              下一题 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

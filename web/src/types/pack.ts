@@ -299,6 +299,8 @@ export interface ItemProgressRecord {
     | 'collocation'
     | 'paraphrase'
     | 'sentences100'
+    | 'sentence_builder'
+    | 'immersion_library'
     | 'guide'
     | 'drill';
   chapterId: string;

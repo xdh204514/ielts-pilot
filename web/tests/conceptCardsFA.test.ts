@@ -232,7 +232,7 @@ describe('V8 Concept Cards (rule / root FSRS integration, auto-grading, mixed ba
     }
   });
 
-  it('verifies all 180 lossless V8 ielts_guides.json slides pass L-LEN and L-POS option balance checks', () => {
+  it('verifies all 174 V8 ielts_guides.json slides (144 exam + 30 cleaned foundation) pass L-LEN and L-POS option balance checks', () => {
     const guidesPack = readV8Json<V8IeltsGuidesPack>('ielts_guides.json');
     const allSlides = [
       ...guidesPack.skillGuides.listening,
@@ -241,7 +241,7 @@ describe('V8 Concept Cards (rule / root FSRS integration, auto-grading, mixed ba
       ...guidesPack.skillGuides.speaking,
       ...guidesPack.foundationGrammarGuides,
     ];
-    expect(allSlides).toHaveLength(180);
+    expect(allSlides).toHaveLength(174);
 
     let longestIsAnswer = 0;
     const posCounts = [0, 0, 0];
@@ -261,9 +261,9 @@ describe('V8 Concept Cards (rule / root FSRS integration, auto-grading, mixed ba
       }
     }
 
-    expect(longestIsAnswer / 180).toBeLessThanOrEqual(0.43);
+    expect(longestIsAnswer / allSlides.length).toBeLessThanOrEqual(0.43);
     for (const count of posCounts) {
-      expect(count / 180).toBeLessThanOrEqual(0.42);
+      expect(count / allSlides.length).toBeLessThanOrEqual(0.42);
     }
   });
 });

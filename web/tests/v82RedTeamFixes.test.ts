@@ -784,17 +784,19 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     });
     await flushUi();
 
-    // Clean plain-Chinese peer tabs & zero jargon
+    // Clean plain-Chinese peer tabs & zero jargon (V8.3a upgraded 4 peer capsules)
     expect(host!.textContent).toContain('发音、拼写与语法');
-    expect(host!.textContent).toContain('拼写与表达纠错');
-    expect(host!.textContent).toContain('辨音与音节规律');
+    expect(host!.textContent).toContain('拼写与改错');
+    expect(host!.textContent).toContain('辨音与语流');
+    expect(host!.textContent).toContain('句子骨架与长难句');
+    expect(host!.textContent).toContain('核心微造句');
     expect(host!.textContent).not.toContain('红线诊所总览');
     expect(host!.textContent).not.toContain('排雷急救箱');
     expect(host!.textContent).not.toContain('进入辨音与重音诊所');
 
-    // Switch to peer tab "辨音与音节规律" -> NO redundant "返回诊所总览" button
+    // Switch to peer tab "辨音与语流" -> NO redundant "返回诊所总览" button
     const phoneticsTab = Array.from(host!.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('辨音与音节规律')
+      b.textContent?.includes('辨音与语流')
     );
     expect(phoneticsTab).toBeTruthy();
     await act(async () => {

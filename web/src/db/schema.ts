@@ -31,9 +31,11 @@ import {
   V8GradedReadingPackSchema,
   V8IeltsDrillsPackSchema,
   V8IeltsGuidesPackSchema,
+  V8ImmersionLibraryPackSchema,
   V8ManifestSchema,
   V8ParaphraseBankSchema,
   V8RootsDrillsPackSchema,
+  V8SentenceBuilderPackSchema,
   V8Sentences100PackSchema,
   type AtomProgressRecord,
   type TimeMachineSnapshotRecord,
@@ -45,9 +47,11 @@ import {
   type V8GradedReadingPack,
   type V8IeltsDrillsPack,
   type V8IeltsGuidesPack,
+  type V8ImmersionLibraryPack,
   type V8Manifest,
   type V8ParaphraseBank,
   type V8RootsDrillsPack,
+  type V8SentenceBuilderPack,
   type V8Sentences100Pack,
   type VocabScreeningRecord,
 } from '../types/v8';
@@ -246,6 +250,8 @@ let cachedPhoneticsClinicV8: V8ClinicPhoneticsPack | null = null;
 let cachedRootsDrillsV8: V8RootsDrillsPack | null = null;
 let cachedGradedReadingV8: V8GradedReadingPack | null = null;
 let cachedAcademicListeningV8: V8AcademicListeningPack | null = null;
+let cachedSentenceBuilderV8: V8SentenceBuilderPack | null = null;
+let cachedImmersionLibraryV8: V8ImmersionLibraryPack | null = null;
 
 export function clearV8MemoryCaches(): void {
   cachedManifestV8 = null;
@@ -260,6 +266,8 @@ export function clearV8MemoryCaches(): void {
   cachedRootsDrillsV8 = null;
   cachedGradedReadingV8 = null;
   cachedAcademicListeningV8 = null;
+  cachedSentenceBuilderV8 = null;
+  cachedImmersionLibraryV8 = null;
 }
 
 async function fetchJsonPack(relPath: string): Promise<unknown> {
@@ -369,6 +377,28 @@ export async function loadV8AcademicListening(): Promise<V8AcademicListeningPack
     const raw = await fetchJsonPack('v8/academic_listening.json');
     cachedAcademicListeningV8 = V8AcademicListeningPackSchema.parse(raw);
     return cachedAcademicListeningV8;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadV8SentenceBuilder(): Promise<V8SentenceBuilderPack | null> {
+  if (cachedSentenceBuilderV8) return cachedSentenceBuilderV8;
+  try {
+    const raw = await fetchJsonPack('v8/sentence_builder.json');
+    cachedSentenceBuilderV8 = V8SentenceBuilderPackSchema.parse(raw);
+    return cachedSentenceBuilderV8;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadV8ImmersionLibrary(): Promise<V8ImmersionLibraryPack | null> {
+  if (cachedImmersionLibraryV8) return cachedImmersionLibraryV8;
+  try {
+    const raw = await fetchJsonPack('v8/immersion_library.json');
+    cachedImmersionLibraryV8 = V8ImmersionLibraryPackSchema.parse(raw);
+    return cachedImmersionLibraryV8;
   } catch {
     return null;
   }

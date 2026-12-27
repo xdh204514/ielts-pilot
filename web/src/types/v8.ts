@@ -141,6 +141,11 @@ export const V8GuideCardSchema = z.object({
   visualExample: LessonSlideSchema.shape.visualExample,
   quickCheck: LessonSlideSchema.shape.quickCheck,
   tutorGuide: SlideTutorGuideSchema.optional(),
+  placement: z.enum(['phonetics', 'syntax_spine']).optional(),
+  spineOrder: z.number().int().positive().optional(),
+  spineAtomId: z.string().min(1).optional(),
+  linkedCategory: z.string().min(1).optional(),
+  linkedBuilderGroupId: z.string().min(1).optional(),
   source: SourceMetaSchema.optional(),
 });
 export type V8GuideCard = z.infer<typeof V8GuideCardSchema>;
@@ -601,3 +606,110 @@ export const V8AcademicListeningPackSchema = z.object({
   source: SourceMetaSchema.optional(),
 });
 export type V8AcademicListeningPack = z.infer<typeof V8AcademicListeningPackSchema>;
+
+// ==================== V8.3a Core Micro Sentence Builder Pack (60 items) ====================
+export const UnifiedTopicTagSchema = z.enum([
+  'environment',
+  'education',
+  'technology',
+  'health',
+  'work_economy',
+  'city_housing',
+  'transport_travel',
+  'society_culture',
+  'data_process',
+]);
+
+export const SentenceBuilderGroupSchema = z.object({
+  groupId: z.string().min(1),
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  linkedSpineIds: z.array(z.string().min(1)).default([]),
+});
+export type SentenceBuilderGroup = z.infer<typeof SentenceBuilderGroupSchema>;
+
+export const SentenceBuilderItemSchema = z.object({
+  itemId: z.string().min(1),
+  groupId: z.string().min(1),
+  linkedSpineId: z.string().min(1).optional(),
+  topicTag: UnifiedTopicTagSchema,
+  level: z.enum(['A2', 'B1', 'B2']),
+  scene: z.string().min(1),
+  zhPrompt: z.string().min(1),
+  keySkeleton: z.string().min(1),
+  hintKeywords: z.array(z.string().min(1)).min(2).max(4),
+  requiredPatterns: z.array(z.string().min(1)).min(1),
+  naturalRef: z.string().min(1),
+  formalRef: z.string().min(1),
+  pitfallTip: z.string().min(1),
+  source: SourceMetaSchema,
+});
+export type SentenceBuilderItem = z.infer<typeof SentenceBuilderItemSchema>;
+
+export const V8SentenceBuilderPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalGroups: z.number().int().positive(),
+  totalItems: z.number().int().positive(),
+  groups: z.array(SentenceBuilderGroupSchema).min(1),
+  items: z.array(SentenceBuilderItemSchema).min(1),
+  source: SourceMetaSchema.optional(),
+});
+export type V8SentenceBuilderPack = z.infer<typeof V8SentenceBuilderPackSchema>;
+
+// ==================== V8.3b Multi-Genre Graded Immersion Library (16 articles) ====================
+export const ImmersionGenreIdSchema = z.enum([
+  'workplace_life',
+  'science_society',
+  'speeches_opinion',
+  'stories_essays',
+]);
+export type ImmersionGenreId = z.infer<typeof ImmersionGenreIdSchema>;
+
+export const ImmersionCefrSchema = z.enum(['A2', 'B1', 'B2', 'C1']);
+export type ImmersionCefr = z.infer<typeof ImmersionCefrSchema>;
+
+export const ImmersionCueSchema = z.object({
+  idx: z.number().int().nonnegative(),
+  startSec: z.number().nonnegative(),
+  endSec: z.number().nonnegative(),
+  text: z.string().min(1),
+});
+export type ImmersionCue = z.infer<typeof ImmersionCueSchema>;
+
+export const ImmersionGenreMetaSchema = z.object({
+  genreId: ImmersionGenreIdSchema,
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+});
+export type ImmersionGenreMeta = z.infer<typeof ImmersionGenreMetaSchema>;
+
+export const ImmersionArticleSchema = z.object({
+  articleId: z.string().min(1),
+  title: z.string().min(1),
+  zhTitle: z.string().min(1),
+  genre: ImmersionGenreIdSchema,
+  cefr: ImmersionCefrSchema,
+  topicTag: UnifiedTopicTagSchema,
+  wordCount: z.number().int().positive(),
+  estimatedMinutes: z.number().int().positive(),
+  summaryZh: z.string().min(1),
+  text: z.string().min(1),
+  audioUrl: z.string().min(1),
+  synthesisLabel: z.string().default('合成语音（Kokoro）'),
+  voice: z.string().optional(),
+  durationSec: z.number().nonnegative().optional(),
+  cues: z.array(ImmersionCueSchema).optional(),
+  source: SourceMetaSchema,
+});
+export type ImmersionArticle = z.infer<typeof ImmersionArticleSchema>;
+
+export const V8ImmersionLibraryPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalArticles: z.number().int().positive(),
+  genres: z.array(ImmersionGenreMetaSchema).min(1),
+  articles: z.array(ImmersionArticleSchema).min(1),
+  source: SourceMetaSchema.optional(),
+});
+export type V8ImmersionLibraryPack = z.infer<typeof V8ImmersionLibraryPackSchema>;

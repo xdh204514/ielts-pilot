@@ -368,6 +368,160 @@ def load_tutor_guides() -> Dict[str, Dict[str, Any]]:
     return tutor_map
 
 
+EXCLUDED_FOUNDATION_LESSONS = {"L1.2", "L1.3"}
+
+FOUNDATION_LESSON_TITLE_OVERRIDES: Dict[str, str] = {
+    "L1.1": "真实语流底盘：连读失爆、重音移位与 -s / -ed 尾音辨析",
+    "L1.4": "英文句子的脊椎骨：五大基本句型与一眼揪出 [主语 + 核心动词 + 宾语]",
+    "L1.5": "句子的“括号挂件”：剥离时间/地点/方式介词短语，秒懂 20 词长句",
+    "L1.6": "三大核心时态：一般现在、一般过去与现在完成",
+    "L2.1": "名词后的“解释拖车”：which / that / who / where 定语从句拆解与组装",
+    "L2.2": "把句子塞进主语和宾语槽：that / whether / what 名词性从句与同位语从句",
+    "L2.3": "高频逻辑骨架：Although / While / Whereas 让步对比（逗号后主句永远是重心）",
+    "L2.4": "无连词浓缩器：-ing 主动分词与 -ed 被动分词作后置定语及伴随状语",
+    "L2.5": "客观书面表达：被动语态、It is argued that... 形式主语与 to do 目的状语",
+    "L2.6": "多层复合句拆解综合课：定语从句 + 让步状从 + 分词伴随的 25 词长句嵌套",
+}
+
+FOUNDATION_DE_EXAMIFY_REPLACEMENTS: List[Tuple[str, str]] = [
+    # Exact headline / badge / phrase replacements (ordered longest-first)
+    ("考场必杀 3/3", "实用核心 3/3"),
+    ("考场避坑 3/3", "避坑红线 3/3"),
+    ("高分进阶 3/3", "进阶提升 3/3"),
+    ("决定 0.5 分生死的尾巴：-s 与 -ed 的三种变音规律", "决定语义准确度的尾巴：-s 与 -ed 的三种变音规律"),
+    ("一般过去时（did）：历史年份图表与口语 Part 2 讲往事的唯一主力！", "一般过去时（did）：叙述过去事件与历史数据的唯一主力！"),
+    ("四大挂钩分工 & 写作黄金铁律：逗号后面严禁用 that！", "四大挂钩分工 & 书面表达铁律：逗号后面严禁用 that！"),
+    ("剑桥阅读观点题密码：抽象名词 + that 同位语从句（中间直接画等号 =）！", "长难句高频密码：抽象名词 + that 同位语从句（中间直接画等号 =）！"),
+    ("阅读主旨与态度题神器：看到 While / Although A, B ➔ 重心 100% 在【B】！", "抓取作者真实态度的神器：看到 While / Although A, B ➔ 重心 100% 在【B】！"),
+    ("句尾 “, doing...” 结果伴随挂件：大作文和小作文丝滑衔接的秘密武器", "句尾 “, doing...” 结果伴随挂件：让书面表达丝滑衔接的秘密武器"),
+    ("为什么剑桥文章极少写“我们做了实验”？被动语态 + to do 目的状语！", "为什么正式文章极少写“我们做了实验”？被动语态 + to do 目的状语！"),
+    ("大作文万能客观开场白：It is + 被动过去分词 + that 从句（形式主语）！", "客观表达高频开场句：It is + 被动过去分词 + that 从句（形式主语）！"),
+    ("逐词崩豆子读（考场听不到）", "逐词崩豆子读（真实语流听不到）"),
+    ("裹上修饰词后的完整考场句", "裹上修饰词后的完整长句"),
+    ("中间插进复数地铁站随从后的考场真句", "中间插进复数介词修饰后的真实长句"),
+    ("主语后插进 who 拖车的考场真句", "主语后插进 who 拖车的真实长句"),
+    ("用 Although 开场的高分主从句（逗号后绝无 but）", "用 Although 开场的地道主从句（逗号后绝无 but）"),
+    ("考官青睐的替身占座学术开场白", "地道客观的替身占座书面开场句"),
+    ("裹上 Although 外皮与 which 拖车的二十词考场真句", "裹上 Although 外皮与 which 拖车的二十词长句"),
+    # Body text de-examification
+    ("在雅思听力原速音频里", "在母语者原速音频里"),
+    ("考场最核心的两条语流铁律", "真实英语中最核心的两条语流铁律"),
+    ("听力审题时，看到题干或常识搭配里有", "听英语前，看到高频词组搭配里有"),
+    ("考场上一下子就能认出原本背过的熟词", "听原速英语时一下子就能认出原本背过的熟词"),
+    ("没听过重音移位考场根本认不出是熟词", "没听过重音移位，实际听音时根本认不出是熟词"),
+    ("均判零分", "都属于典型拼写错误"),
+    ("常考的其实就二三十组", "日常高频的其实就二三十组"),
+    ("考场上反而觉得那个重音特别扎眼好认", "听原速音频时反而觉得那个重音特别清晰好认"),
+    ("考场上一下没反应过来怎么救命", "听的时候一下没反应过来怎么办"),
+    ("考场一听到中间砸重音的", "实际一听到中间砸重音的"),
+    ("考场上我怎么判断它是不是过去的事", "听对话时我怎么判断它是不是过去的事"),
+    ("考官从不考你它叫什么句型", "日常沟通和读写根本不考它叫什么术语"),
+    ("写大小作文时用出来特别地道加分", "写邮件、报告或文章时用出来特别地道"),
+    ("剑桥阅读和听力填空最阴险的招数", "英文长句和报道里最常见的阅读障碍"),
+    ("大作文普遍社会规律、或小作文循环流程图", "普遍社会规律、或客观原理与流程说明"),
+    ("在大作文里表达", "在书面英文里表达"),
+    ("大作文讲社会普遍现象（比如科技改变生活、公交减少污染），或者小作文碰到没写年份的工序流程图", "平时写文章讲社会普遍现象（比如科技改变生活、公交减少污染），或介绍客观工序流程"),
+    ("小作文折线图横轴是 1995 年到 2015 年", "描述 1995 年到 2015 年的历史数据变化时"),
+    ("考场高频“不规则变身词”", "日常高频“不规则变身词”"),
+    ("而且改口还能保分", "而且自然更正完全没问题"),
+    ("考官反而知道你心里有清晰的时间意识", "听者反而能清楚接收你准确的时间意识"),
+    ("穿错一件都会让考官浑身难受", "用错时态很容易让读者产生时间误解"),
+    ("小作文审题第一眼先看横轴年份——只要全是已经过去的年份（如 2000 到 2015），或者口语第二部分让你讲“印象深刻的一次往事”", "描述过去年份的数据（如 2000 到 2015），或开口讲“印象深刻的一次往事”时"),
+    ("绝对是大作文开篇王炸！几乎所有大作文话题都可以用", "非常实用的话题开篇句！几乎所有社会或职场话题都可以用"),
+    ("第一句话就向考官秀出精准的高级时间跨度", "第一句话就能精准交代延续至今的背景"),
+    ("大作文开头段写背景句，用这座“时间大桥”真的更容易拿高分吗？", "文章开头交代背景时，用这座“时间大桥”真的更地道吗？"),
+    ("提分立竿见影！雅思考官给写作 6 分以上的硬指标就是“会熟练使用复合句”。", "表达升级立竿见影！成熟英文写作的重要标志就是能自然使用复合句。"),
+    ("大作文里我把两句短话用 which 拼成一句拖车句，真能提语法分吗？", "写作时把两句短话用 which 拼成一句拖车句，真的更地道吗？"),
+    ("大作文想写非限制性定语从句", "想用非限制性定语从句表达"),
+    ("写大作文超好用", "书面表达超好用"),
+    ("但剑桥阅读最爱把拖车直接插在", "但英文长文最常把拖车直接插在"),
+    ("这是冲 6.5 分的标志句式", "这是告别碎短句的标志句式"),
+    ("我自己写大作文也能用这种“主语中间插拖车”的句式吗？", "自己写英文时也能用这种“主语中间插拖车”的句式吗？"),
+    ("考场上写哪个更稳？", "平时写哪个更稳？"),
+    ("这就是雅思阅读最经典的同位语陷阱", "这就是长难句里最常见的同位语理解陷阱"),
+    ("写大作文引出别人的错误观点准备反驳时", "写作时想先引出别人的观点再展开反驳"),
+    ("考场实战其实更轻松", "实际阅读时其实更轻松"),
+    ("无数考生顺手写出", "很多中国学习者顺手写出"),
+    ("这在雅思考官眼里是直接把语法分压到 5.5 的硬伤", "这是母语者一眼就能看出的典型语法硬伤"),
+    ("能直接写进大作文的 7 分让步句", "自然地道的英文让步句"),
+    ("平时大作文第一段用 While 引出让步，第三段换成 Although 或语气更强的 Even though（哪怕/就算），考官一看就会夸你句式衔接词丰富多变", "平时写作可以交替使用 While、Although 或语气更强的 Even though（哪怕/就算），避免整篇反复只用同一个连词"),
+    ("剑桥阅读考段落大意和作者态度时，最喜欢拿前半句 `While/Although A` 编造诱饵干扰项", "阅读长文和新闻评论时，如果只盯前半句 `While/Although A` 很容易误判作者立场"),
+    ("这正是大作文拿 7 分的招牌辩证写法", "这正是成熟英文表达的招牌辩证写法"),
+    ("大作文想写得客观不偏激", "写观点类文章想显得客观不偏激"),
+    ("再把两个高频高分逻辑词收入囊中", "再把两个高频书面逻辑词收入囊中"),
+    ("小作文静态对比神词", "数据对比常用词"),
+    ("小作文对比两类能源数据时", "对比两类能源数据时"),
+    ("极具剑桥学术感", "极具地道书面感"),
+    ("都是满分对比词。建议小作文第一段用", "都是非常地道的对比词。建议前一段用"),
+    ("小作文对比男女或者两个国家的数据时", "对比不同群体或两个国家的数据时"),
+    ("写小作文图表题（饼图、柱状图、表格）对比A组最高、B组最低时，把用烂的 but 换成“, whereas”；写大作文段中强力转折另起一句时，把“However,”升级成“Nevertheless,”，考官眼前绝对一亮！", "描述数据对比两组差异时，可以把重复的 but 换成“, whereas”；段中需要强力转折另起一句时，把“However,”换成“Nevertheless,”，语气更沉稳正式！"),
+    ("很多同学读剑桥阅读最崩溃的瞬间", "很多人读英文长文最容易卡壳的瞬间"),
+    ("绝对的高分杀手锏", "非常实用的精炼写法"),
+    ("把 which were 删掉直接写 -ed 挂件会更高分吗？", "把 which were 删掉直接写 -ed 挂件会更地道吗？"),
+    ("小作文写图表数据时，能用这个 -ing 挂件吗？", "描述数据或工作汇报时，能用这个 -ing 挂件吗？"),
+    ("或“小作文数据最终达到的数值”", "或“数据变化最终带来的结果”"),
+    ("或小作文 `, overtaking coal in 2018.`", "或 `, overtaking coal in 2018.`"),
+    ("句式档次立涨 0.5 分", "句子立刻显得紧凑地道"),
+    ("用句尾分词升级大作文句子", "用句尾分词升级下面这句英文"),
+    ("是大作文冲 7 分的加分组合拳", "是书面表达非常地道的组合拳"),
+    ("零基础写大小作文必踩的“逗号粘连死穴”", "写英文时最容易踩的“逗号粘连坑”"),
+    ("立刻变成满分句", "立刻变成地道正确句"),
+    ("大作文写“某措施带来某好处”，或小作文写“某数据猛涨，最终反超了对手（, overtaking coal）”", "写“某措施带来某好处”或“某数据增长并反超对手（, overtaking coal）”时"),
+    ("但学术论文与雅思大小作文更关注", "但正式报告、新闻和科普文章更关注"),
+    ("口语大白话一秒变身地道剑桥科研腔", "口语大白话一秒变身地道客观书面腔"),
+    ("小作文工业流程图写“废玻璃首先在工厂里被分类和清洗”", "说明工业流程“废玻璃首先在工厂里被分类和清洗”时"),
+    ("学术阅读和雅思作文就是拍纪录片", "正式读写和科普报道就像拍纪录片"),
+    ("写小作文工业生产流程图（如牛奶怎么被杀菌打包），或大作文不想满篇写口语化的 We should... 时", "介绍工艺流程（如牛奶怎么被杀菌打包），或写建议时不想满篇口语化的 We should..."),
+    ("如果大作文第一句用了", "如果文章开头用了"),
+    ("大作文开头段引出大众观点或研究结论时", "文章或报告开头引出大众观点或研究结论时"),
+    ("符合剑桥学术规范的零语病句子", "符合正式英文规范的零语病句子"),
+    ("考场上还有哪几个常考词绝对不能写", "平时还有哪几个高频词绝对不能写"),
+    ("小作文写“某年发生了剧烈变化 / 某物种消失了”以及大作文列举“大量证据表明”时", "平时写“某年发生了剧烈变化 / 某物种消失了”或“大量证据表明”时"),
+    ("而真实雅思阅读最爱把它们叠进同一句", "而真实英文长文经常把它们叠进同一句"),
+    ("到了真考场上", "实际读英文文章时"),
+    ("考场上的二十多词长难句", "真实英文里的二十多词长难句"),
+    ("剑桥学术复合句还常在主句内部塞进无连词的", "英文复合句还常在主句内部塞进无连词的"),
+    ("妥妥的 7 分+ 语法水准！一篇大作文里哪怕只精准写出两句这样的无连词浓缩句，考官立刻就能看出你彻底摆脱了中式碎短句，对高级非谓语结构驾轻就熟！", "已经是很成熟的英文书面水准了！文章或邮件里精准用上一两句这样的无连词浓缩句，就能彻底摆脱中式碎短句，显得非常地道老练！"),
+    ("大作文要是能写出这种“中间带 -ed，句尾带 , -ing”的句子，大概是什么分数水平？", "写作时能用出这种“中间带 -ed，句尾带 , -ing”的句子，算什么水平？"),
+    ("你就掌握了第二阶最高频的 25 词学术复合句全景模板", "你就掌握了英文中最核心的 25 词长难句全景模板"),
+    ("全是大长句考官读着也会喘不过气。最地道的高分节奏是“长短交错”", "全是大长句读者也会喘不过气。最地道的英文节奏是“长短交错”"),
+    ("写大作文的时候，整篇文章全写这种二十多词的三层大长句会不会越高分？", "写文章的时候，是不是整篇全写这种二十多词的长句就越好？"),
+    ("雅思阅读里 90% 以上的长难句", "真实英文长文里 90% 以上的长难句"),
+    ("你已经拿到了拆解一切考场长句的万能钥匙", "你已经拿到了拆解一切英文长难句的万能钥匙"),
+    ("存进你的大作文段首/段尾王牌武器库，考场上写出这一句，整段逻辑与句式分直接封神！", "存进你的核心表达武器库，写观点总结时用出这一句，整段逻辑与节奏感瞬间拉满！"),
+]
+
+SPINE_LECTURE_META: Dict[str, Dict[str, Any]] = {
+    "L1.4": {"spineOrder": 1, "atomId": "atom:clinic:spine_l1_4", "linkedCategory": "简单句与介词修饰", "linkedBuilderGroupId": "sb_core_verbs"},
+    "L1.5": {"spineOrder": 2, "atomId": "atom:clinic:spine_l1_5", "linkedCategory": "简单句与介词修饰", "linkedBuilderGroupId": "sb_core_verbs"},
+    "L1.6": {"spineOrder": 3, "atomId": "atom:clinic:spine_l1_6", "linkedCategory": "简单句与介词修饰", "linkedBuilderGroupId": "sb_tense_voice"},
+    "L2.1": {"spineOrder": 4, "atomId": "atom:clinic:spine_l2_1", "linkedCategory": "定语从句与同位语", "linkedBuilderGroupId": "sb_clauses_mod"},
+    "L2.2": {"spineOrder": 5, "atomId": "atom:clinic:spine_l2_2", "linkedCategory": "定语从句与同位语", "linkedBuilderGroupId": "sb_clauses_mod"},
+    "L2.3": {"spineOrder": 6, "atomId": "atom:clinic:spine_l2_3", "linkedCategory": "让步转折与条件对比", "linkedBuilderGroupId": "sb_contrast_logic"},
+    "L2.4": {"spineOrder": 7, "atomId": "atom:clinic:spine_l2_4", "linkedCategory": "非谓语分词浓缩结构", "linkedBuilderGroupId": "sb_clauses_mod"},
+    "L2.5": {"spineOrder": 8, "atomId": "atom:clinic:spine_l2_5", "linkedCategory": "被动语态与学术论证", "linkedBuilderGroupId": "sb_it_patterns"},
+    "L2.6": {"spineOrder": 9, "atomId": "atom:clinic:spine_l2_6", "linkedCategory": "倒装强调与多重嵌套", "linkedBuilderGroupId": "sb_workplace_daily"},
+}
+
+
+def de_examify_text(text: str) -> str:
+    out = text
+    for old, new in FOUNDATION_DE_EXAMIFY_REPLACEMENTS:
+        if old in out:
+            out = out.replace(old, new)
+    return out
+
+
+def de_examify_obj(obj: Any) -> Any:
+    if isinstance(obj, str):
+        return de_examify_text(obj)
+    if isinstance(obj, list):
+        return [de_examify_obj(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: (v if k == "source" else de_examify_obj(v)) for k, v in obj.items()}
+    return obj
+
+
 def classify_lesson_guide_bucket(lesson_id: str) -> str:
     """Route all 60 lessons' slides losslessly into 4 IELTS skill guides or foundation grammar guides."""
     if lesson_id in {"L1.7", "L1.8", "L2.7", "L2.8", "L2.9", "L2.10", "L2.11", "L2.12", "L6.5"} or lesson_id.startswith("L4."):
@@ -518,6 +672,8 @@ def build_all_v8() -> None:
     for les in raw_lessons:
         lid = les["lessonId"]
         bucket = classify_lesson_guide_bucket(lid)
+        if bucket == "foundation" and lid in EXCLUDED_FOUNDATION_LESSONS:
+            continue
         for s_idx, sl in enumerate(les.get("slides", []), start=1):
             key = f"{lid}::{sl['slideId']}"
             tg = tutor_map.get(key)
@@ -526,7 +682,7 @@ def build_all_v8() -> None:
             card = {
                 "guideId": f"guide:{lid}:{sl['slideId']}",
                 "sourceLessonId": lid,
-                "sourceLessonTitle": les["title"],
+                "sourceLessonTitle": FOUNDATION_LESSON_TITLE_OVERRIDES.get(lid, les["title"]) if bucket == "foundation" else les["title"],
                 "order": les["order"] * 10 + s_idx,
                 "badge": sl["badge"],
                 "headline": sl["headline"],
@@ -537,11 +693,23 @@ def build_all_v8() -> None:
                 "source": dict(SELF_GEN_SOURCE),
             }
             if bucket == "foundation":
-                foundation_slides.append(card)
+                cleaned_card = de_examify_obj(card)
+                if lid == "L1.1":
+                    cleaned_card["placement"] = "phonetics"
+                    cleaned_card["spineAtomId"] = "atom:clinic:phonetics_l1_1"
+                else:
+                    meta = SPINE_LECTURE_META[lid]
+                    cleaned_card["placement"] = "syntax_spine"
+                    cleaned_card["spineOrder"] = meta["spineOrder"]
+                    cleaned_card["spineAtomId"] = meta["atomId"]
+                    cleaned_card["linkedCategory"] = meta["linkedCategory"]
+                    cleaned_card["linkedBuilderGroupId"] = meta["linkedBuilderGroupId"]
+                foundation_slides.append(cleaned_card)
             else:
                 skill_guides[bucket].append(card)
 
-    assert attached_tutors == 180, f"Expected 180 attached tutorGuides, got {attached_tutors}"
+    assert len(foundation_slides) == 30, f"Expected 30 cleaned foundationGrammarGuides, got {len(foundation_slides)}"
+    assert attached_tutors == 174, f"Expected 174 attached tutorGuides (180 minus L1.2/L1.3), got {attached_tutors}"
     versions["ielts_guides"] = write_pack(
         V8_DIR / "ielts_guides.json",
         {
@@ -808,6 +976,8 @@ def build_all_v8() -> None:
         ("clinic_phonetics", "clinic_phonetics.json"),
         ("graded_reading", "graded_reading.json"),
         ("academic_listening", "academic_listening.json"),
+        ("sentence_builder", "sentence_builder.json"),
+        ("immersion_library", "immersion_library.json"),
     ):
         opt_path = V8_DIR / opt_file
         if opt_path.exists():
@@ -878,7 +1048,7 @@ def build_all_v8() -> None:
     print("------------------------------------------------------------------")
     print(f"  • v8/manifest.json              : {os.path.getsize(V8_DIR / 'manifest.json')/1024:6.1f} KB ({manifest_ver})")
     print(f"  • v8/cat_placement.json         : {os.path.getsize(V8_DIR / 'cat_placement.json')/1024:6.1f} KB (48 CAT questions)")
-    print(f"  • v8/ielts_guides.json          : {os.path.getsize(V8_DIR / 'ielts_guides.json')/1024:6.1f} KB (180 slides + 180 tutorGuides)")
+    print(f"  • v8/ielts_guides.json          : {os.path.getsize(V8_DIR / 'ielts_guides.json')/1024:6.1f} KB (174 slides: 144 exam + 30 cleaned foundation)")
     print(f"  • v8/ielts_drills.json          : {os.path.getsize(V8_DIR / 'ielts_drills.json')/1024:6.1f} KB (L:{len(drills_by_skill['listening'])} R:{len(drills_by_skill['reading'])} W:{len(drills_by_skill['writing'])} S:{len(drills_by_skill['speaking'])}, sprite cues={verified_sprite_cues})")
     print(f"  • v8/paraphrase_bank.json       : {os.path.getsize(V8_DIR / 'paraphrase_bank.json')/1024:6.1f} KB ({total_pairs} pairs)")
     print(f"  • v8/sentences_100.json         : {os.path.getsize(V8_DIR / 'sentences_100.json')/1024:6.1f} KB ({len(sentences_enriched)} sentences)")
