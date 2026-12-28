@@ -1,0 +1,40 @@
+{
+  "itemId": "word_usage:exist",
+  "contentHash": "9093a251cf280c0de27c3e7f342f5da87944b74385dec791dea62d8813d0a119",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "word_usage:exist",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

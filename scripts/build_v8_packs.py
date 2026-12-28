@@ -997,8 +997,16 @@ def build_all_v8() -> None:
         if all(s["passageId"] in al_stage for s in _AL_SPECS):
             write_final_academic_listening_pack(al_stage)
 
+    # V8.4b deterministic word_usage_index.json rebuild from git-tracked source
+    wu_source_path = ROOT / "scripts" / "resources" / "build" / "v84_word_usage_source.json"
+    if wu_source_path.exists():
+        from build_v84_word_usage import build_word_usage_pack as _build_wu_pack
+
+        _build_wu_pack()
+
     for opt_key, opt_file in (
         ("root_lookup_index", "root_lookup_index.json"),
+        ("word_usage_index", "word_usage_index.json"),
         ("roots_drills", "roots_drills.json"),
         ("clinic_output_cards", "clinic_output_cards.json"),
         ("clinic_phonetics", "clinic_phonetics.json"),

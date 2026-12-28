@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:see",
+  "contentHash": "7e3d6e4bf286c563cd879444c5bc90f7e35dbca17c97caa240d3491fec4d42d3",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

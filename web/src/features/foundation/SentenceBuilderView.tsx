@@ -380,7 +380,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
 
         {/* Opt-In Hint Toggle (Strictly collapsed by default & reset on item switch!) */}
         {!submitted && (
-          <div className="space-y-2">
+          <div data-no-lookup="true" className="space-y-2">
             <button
               type="button"
               data-sb-hint-toggle="true"

@@ -1,0 +1,40 @@
+{
+  "itemId": "word_usage:lay",
+  "contentHash": "9b2a1de8ec9ea45931ad355ed941fe906c14b6d7396ed14203488be6606ca5cc",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "flash",
+          "tokens": 33,
+          "raw": {
+            "fix": "",
+            "id": "word_usage:lay",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

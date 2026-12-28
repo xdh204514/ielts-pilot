@@ -722,3 +722,64 @@ export const V8ImmersionLibraryPackSchema = z.object({
   source: SourceMetaSchema.optional(),
 });
 export type V8ImmersionLibraryPack = z.infer<typeof V8ImmersionLibraryPackSchema>;
+
+// ==================== V8.4b Offline Rich Word Usage Index (<= 60 KB) ====================
+export const WordUsageEntrySchema = z.object({
+  word: z.string().min(1),
+  cefr: z.enum(['A1', 'A2', 'B1', 'B2', 'C1']).optional(),
+  syllables: z.string().min(1).optional(), // 重音拆音节，如 "sug·GEST"
+  grammarTags: z.array(z.string().min(1)).min(1).max(5), // 如 ['vt. 及物动词', '+ doing', '+ that sb (should) do']
+  forms: z
+    .array(
+      z.object({
+        label: z.string().min(1),
+        value: z.string().min(1),
+      })
+    )
+    .max(4)
+    .optional(), // 过去式/过去分词/复数等
+  spellingNote: z.string().min(1).optional(), // 双写/去e/单双字母等拼写提醒
+  pitfall: z
+    .object({
+      wrong: z.string().min(1),
+      right: z.string().min(1),
+      noteZh: z.string().min(1),
+    })
+    .optional(), // 中式高频避坑对照
+  family: z
+    .array(
+      z.object({
+        word: z.string().min(1),
+        pos: z.string().min(1),
+        zh: z.string().min(1),
+      })
+    )
+    .max(4)
+    .optional(), // MorphyNet 同根词族
+  collocations: z
+    .array(
+      z.object({
+        en: z.string().min(1),
+        zh: z.string().min(1),
+      })
+    )
+    .max(3)
+    .optional(), // 高频搭配
+  example: z
+    .object({
+      en: z.string().min(1),
+      zh: z.string().min(1),
+    })
+    .optional(),
+  source: SourceMetaSchema.optional(),
+});
+export type WordUsageEntry = z.infer<typeof WordUsageEntrySchema>;
+
+export const V8WordUsageIndexPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalWords: z.number().int().positive(),
+  entries: z.array(WordUsageEntrySchema).min(1),
+  source: SourceMetaSchema,
+});
+export type V8WordUsageIndexPack = z.infer<typeof V8WordUsageIndexPackSchema>;

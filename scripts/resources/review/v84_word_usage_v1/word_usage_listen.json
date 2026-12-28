@@ -1,0 +1,46 @@
+{
+  "itemId": "word_usage:listen",
+  "contentHash": "b67b85915726896c8369d96691ffd9ab2aa525117512095ef88d5979bc9086b8",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "grammarTags (vi., + to), past/past participle form (listened), and word family (listener, n., 听众) are accurate.",
+            "spellingNote usefully addresses both the silent t and non-doubling of n in concise Simplified Chinese."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 73,
+          "raw": {
+            "fix": "",
+            "id": "word_usage:listen",
+            "reasons": [
+              "grammarTags (vi., + to), past/past participle form (listened), and word family (listener, n., 听众) are accurate.",
+              "spellingNote usefully addresses both the silent t and non-doubling of n in concise Simplified Chinese."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

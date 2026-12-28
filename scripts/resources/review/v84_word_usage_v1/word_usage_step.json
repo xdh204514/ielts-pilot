@@ -1,0 +1,46 @@
+{
+  "itemId": "word_usage:step",
+  "contentHash": "1c18d6cb6bdb20c2e889166d00cdafd22aa90d57721f04c3490e7bd1486a8f06",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "grammarTags (vi./n., 尾辅音双写) and inflected forms (stepped, stepping) are accurate.",
+            "spellingNote clearly explains single-syllable CVC doubling of p in concise Simplified Chinese."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 73,
+          "raw": {
+            "fix": "",
+            "id": "word_usage:step",
+            "reasons": [
+              "grammarTags (vi./n., 尾辅音双写) and inflected forms (stepped, stepping) are accurate.",
+              "spellingNote clearly explains single-syllable CVC doubling of p in concise Simplified Chinese."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

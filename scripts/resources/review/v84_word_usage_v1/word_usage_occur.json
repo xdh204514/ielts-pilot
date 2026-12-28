@@ -1,0 +1,40 @@
+{
+  "itemId": "word_usage:occur",
+  "contentHash": "2567916110ee819f3c9342dd60d241ea73f7d42465f46287ca8bc0e78bc438d8",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "flash",
+          "tokens": 33,
+          "raw": {
+            "fix": "",
+            "id": "word_usage:occur",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

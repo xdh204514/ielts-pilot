@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:wear",
+  "contentHash": "90a625ce572a06c4d301151db0f9da6d2ef45e4fef75f61f3254de5a03852989",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

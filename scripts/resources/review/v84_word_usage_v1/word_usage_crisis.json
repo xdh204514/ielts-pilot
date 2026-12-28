@@ -1,0 +1,46 @@
+{
+  "itemId": "word_usage:crisis",
+  "contentHash": "112500de9ce0a2ff5de0374484a7c99ea0decf1da7b1ac482fa0d579c4916297",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "grammarTags (n.) and irregular plural form (crises) are accurate.",
+            "spellingNote concisely highlights the -sis -> -ses rule in clear Simplified Chinese, helping learners avoid *crisises."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 73,
+          "raw": {
+            "fix": "",
+            "id": "word_usage:crisis",
+            "reasons": [
+              "grammarTags (n.) and irregular plural form (crises) are accurate.",
+              "spellingNote concisely highlights the -sis -> -ses rule in clear Simplified Chinese, helping learners avoid *crisises."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

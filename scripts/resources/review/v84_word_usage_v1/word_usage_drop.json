@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:drop",
+  "contentHash": "e0f5de142a5bdcf9ef2a7b868871653e8aeddeffae019be9d8ecd1bbac315e2f",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

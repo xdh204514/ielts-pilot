@@ -640,14 +640,17 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
               </div>
 
               {currentOutputQ.sentence && (
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-serif text-base leading-relaxed">
+                <div
+                  data-no-lookup={selectedOpt === null ? 'true' : undefined}
+                  className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-serif text-base leading-relaxed"
+                >
                   {currentOutputQ.sentence}
                 </div>
               )}
 
               {/* Opt-in Hint (strictly hidden by default & reset per item!) */}
               {currentOutputQ.hint && selectedOpt === null && (
-                <div>
+                <div data-no-lookup="true">
                   <button
                     type="button"
                     onClick={() => setShowHint((v) => !v)}
@@ -667,7 +670,10 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                 </div>
               )}
 
-              <div className="space-y-2.5">
+              <div
+                data-no-lookup={selectedOpt === null ? 'true' : undefined}
+                className="space-y-2.5"
+              >
                 {shuffledOutputQ.options.map((opt, idx) => {
                   const isChosen = selectedOpt === idx;
                   const isRight = idx === shuffledOutputQ.correctIndex;
@@ -758,7 +764,10 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div
+                data-no-lookup={submittedSpell === null ? 'true' : undefined}
+                className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5"
+              >
                 <div className="font-serif text-base">
                   {currentSpellItem.contextBefore}{' '}
                   <span className="px-2 py-0.5 rounded bg-blue-600/12 font-mono font-bold text-blue-700 dark:text-blue-300">
@@ -804,7 +813,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
 
               {/* Opt-in spelling skeleton hint (strictly hidden by default & reset per item!) */}
               {submittedSpell === null && (
-                <div>
+                <div data-no-lookup="true">
                   <button
                     type="button"
                     onClick={() => setShowHint((v) => !v)}

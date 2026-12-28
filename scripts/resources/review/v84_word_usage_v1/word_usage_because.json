@@ -1,0 +1,40 @@
+{
+  "itemId": "word_usage:because",
+  "contentHash": "e4c1776c8f17be2569c22d14a9e0593ea700b8eee315644fe25c58726d8c2f59",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "flash",
+          "tokens": 33,
+          "raw": {
+            "fix": "",
+            "id": "word_usage:because",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

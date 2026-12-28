@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:mind",
+  "contentHash": "c3ac3e4715e696775d50cd1387db211a47e73e18b72ad3b2b1c93adff94f2fb7",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

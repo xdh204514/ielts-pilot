@@ -148,6 +148,7 @@ def load_v8_packs() -> Dict[str, Tuple[Path, Any]]:
         V8_DIR / "academic_listening.json",
         V8_DIR / "sentence_builder.json",
         V8_DIR / "immersion_library.json",
+        V8_DIR / "word_usage_index.json",
     ]
     packs: Dict[str, Tuple[Path, Any]] = {}
     for p in required:
@@ -749,6 +750,9 @@ def run_all_rules() -> List[RuleReport]:
         im_path, im_data = packs["immersion_library.json"]
         for art in im_data.get("articles", []):
             check_source_obj(rel_path(im_path), art.get("articleId", "?"), art)
+    if "word_usage_index.json" in packs:
+        wu_path, wu_data = packs["word_usage_index.json"]
+        check_source_obj(rel_path(wu_path), "word_usage_index", wu_data)
 
     r_src.total_count = src_checked
     r_src.hit_count = len(r_src.hits)
@@ -1418,6 +1422,142 @@ def run_all_rules() -> List[RuleReport]:
     r_imm.passed = r_imm.hit_count == 0
     r_imm.summary_note = f"核查 {imm_checked} 篇精读文章、版权白名单、cues 与 MP3 体积，违规 {r_imm.hit_count} 处"
     reports.append(r_imm)
+
+    # -------------------------------------------------------------------------
+    # 20. L-WORD-USAGE: V8.4b word_usage_index.json (<= 60 KB, schema, lookup_dict consistency & licenses)
+    # -------------------------------------------------------------------------
+    r_wu = RuleReport(
+        "L-WORD-USAGE",
+        "V8.4b 离线富查词用法索引（250~400 词、<= 60 KB、Schema、lookup_dict 一致性与许可白名单）",
+        "原始体积 <= 60 KB、250~400 词头唯一且存在于 lookup_dict.json、pitfall.right/example.en 非空、许可合规零 NC/ND",
+    )
+    wu_checked = 0
+    max_wu_bytes = 60 * 1024
+    valid_wu_cefr = {"A1", "A2", "B1", "B2", "C1"}
+
+    if "word_usage_index.json" in packs:
+        wu_path, wu_data = packs["word_usage_index.json"]
+        wu_rel = rel_path(wu_path)
+        wu_size = wu_path.stat().st_size
+        if wu_size > max_wu_bytes:
+            r_wu.add_hit(wu_rel, "file_size", f"体积 {wu_size / 1024:.1f} KB 超过 60 KB 上限 ({wu_size} bytes)")
+
+        dict_path = public_dir / "packs" / "lookup_dict.json"
+        dict_entries: Set[str] = set()
+        if dict_path.exists():
+            dict_entries = set(json.loads(dict_path.read_text(encoding="utf-8")).get("entries", {}).keys())
+        else:
+            r_wu.add_hit(wu_rel, "lookup_dict", "缺少 web/public/packs/lookup_dict.json 无法核对词头一致性")
+
+        # Pack-level source check
+        pack_src = wu_data.get("source")
+        if not isinstance(pack_src, dict):
+            r_wu.add_hit(wu_rel, "pack.source", "缺少顶层 source 溯源字段")
+        else:
+            p_lic = str(pack_src.get("license") or "").strip()
+            p_org = str(pack_src.get("origin") or "").strip()
+            if not p_org or p_lic not in ALLOWED_LICENSES or nd_nc_re.search(p_lic):
+                r_wu.add_hit(wu_rel, "pack.source", f"非法顶层许可或来源: origin={p_org!r}, license={p_lic!r}")
+
+        entries_list = wu_data.get("entries", [])
+        if not isinstance(entries_list, list) or not (250 <= len(entries_list) <= 400):
+            r_wu.add_hit(
+                wu_rel,
+                "total_count",
+                f"词条数量应为 250~400，当前为 {len(entries_list) if isinstance(entries_list, list) else 0}",
+            )
+        if wu_data.get("totalWords") != len(entries_list):
+            r_wu.add_hit(wu_rel, "totalWords", f"totalWords ({wu_data.get('totalWords')}) 与 entries 长度 ({len(entries_list)}) 不一致")
+
+        seen_words: Set[str] = set()
+        for entry in entries_list:
+            wu_checked += 1
+            word = str(entry.get("word") or "").strip()
+            if not word or word != word.lower():
+                r_wu.add_hit(wu_rel, f"idx:{wu_checked}", f"词头必须为非空小写: {word!r}")
+                continue
+            if word in seen_words:
+                r_wu.add_hit(wu_rel, word, f"重复词头: {word}")
+            seen_words.add(word)
+            if dict_entries and word not in dict_entries:
+                r_wu.add_hit(wu_rel, word, "词头不存在于 lookup_dict.json 中")
+
+            cefr = entry.get("cefr")
+            if cefr is not None and cefr not in valid_wu_cefr:
+                r_wu.add_hit(wu_rel, word, f"非法 cefr: {cefr!r}")
+
+            gtags = entry.get("grammarTags")
+            if not isinstance(gtags, list) or not (1 <= len(gtags) <= 5) or any(not str(t).strip() for t in gtags):
+                r_wu.add_hit(wu_rel, word, "grammarTags 必须为 1~5 个非空字符串")
+
+            forms = entry.get("forms")
+            if forms is not None:
+                if not isinstance(forms, list) or len(forms) > 4:
+                    r_wu.add_hit(wu_rel, word, "forms 最多 4 项")
+                else:
+                    for fm in forms:
+                        if not str(fm.get("label") or "").strip() or not str(fm.get("value") or "").strip():
+                            r_wu.add_hit(wu_rel, word, "forms 条目缺少 label 或 value")
+
+            pitfall = entry.get("pitfall")
+            if pitfall is not None:
+                if (
+                    not isinstance(pitfall, dict)
+                    or not str(pitfall.get("wrong") or "").strip()
+                    or not str(pitfall.get("right") or "").strip()
+                    or not str(pitfall.get("noteZh") or "").strip()
+                ):
+                    r_wu.add_hit(wu_rel, word, "pitfall 必须包含非空 wrong / right / noteZh")
+
+            fam = entry.get("family")
+            if fam is not None:
+                if not isinstance(fam, list) or len(fam) > 4:
+                    r_wu.add_hit(wu_rel, word, "family 最多 4 项")
+                else:
+                    for fm in fam:
+                        if (
+                            not str(fm.get("word") or "").strip()
+                            or not str(fm.get("pos") or "").strip()
+                            or not str(fm.get("zh") or "").strip()
+                        ):
+                            r_wu.add_hit(wu_rel, word, "family 条目缺少 word / pos / zh")
+
+            colls = entry.get("collocations")
+            if colls is not None:
+                if not isinstance(colls, list) or len(colls) > 3:
+                    r_wu.add_hit(wu_rel, word, "collocations 最多 3 项")
+                else:
+                    for c in colls:
+                        if not str(c.get("en") or "").strip() or not str(c.get("zh") or "").strip():
+                            r_wu.add_hit(wu_rel, word, "collocations 条目缺少 en 或 zh")
+
+            ex = entry.get("example")
+            if ex is not None:
+                if not isinstance(ex, dict) or not str(ex.get("en") or "").strip() or not str(ex.get("zh") or "").strip():
+                    r_wu.add_hit(wu_rel, word, "example 必须包含非空 en 与 zh")
+
+            esrc = entry.get("source")
+            if esrc is not None:
+                if not isinstance(esrc, dict):
+                    r_wu.add_hit(wu_rel, word, "entry.source 必须为结构化对象")
+                else:
+                    elic = str(esrc.get("license") or "").strip()
+                    eorg = str(esrc.get("origin") or "").strip()
+                    if not eorg or elic not in ALLOWED_LICENSES or nd_nc_re.search(elic):
+                        r_wu.add_hit(wu_rel, word, f"非法词条许可或来源: origin={eorg!r}, license={elic!r}")
+    else:
+        r_wu.add_hit("web/public/packs/v8/word_usage_index.json", "missing", "缺少 V8.4b 富查词索引包 word_usage_index.json")
+
+    r_wu.total_count = wu_checked
+    r_wu.hit_count = len(r_wu.hits)
+    r_wu.passed = r_wu.hit_count == 0
+    wu_kb_str = (
+        f"{packs['word_usage_index.json'][0].stat().st_size / 1024:.1f} KB"
+        if "word_usage_index.json" in packs
+        else "missing"
+    )
+    r_wu.summary_note = f"核查 {wu_checked} 条富查词索引（{wu_kb_str}）、lookup_dict 一致性与许可白名单，违规 {r_wu.hit_count} 处"
+    reports.append(r_wu)
 
     return reports
 

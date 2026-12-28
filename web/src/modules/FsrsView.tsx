@@ -926,7 +926,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
               </div>
 
               {/* Prompt Front Face (Strictly Anti-Spoiler!) */}
-              <div className="space-y-3">
+              <div data-no-lookup={!flipped ? 'true' : undefined} className="space-y-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
                     {currentCard.snapshot.prompt}

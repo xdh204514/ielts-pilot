@@ -6,6 +6,7 @@ V8 Bundle Size Budget Checker (§8.2):
   - Any individual JS chunk (`chunk-v8-*.js` / vendor chunk) <= 200 KB raw
   - Proactive near-cap warning >= 195 KB raw (especially tracking `vendor-react-client`)
   - Optional `web/public/packs/v8/root_lookup_index.json` <= 30 KB raw (ADR-06)
+  - Optional `web/public/packs/v8/word_usage_index.json` <= 60 KB raw (V8.4b)
 """
 
 import gzip
@@ -15,12 +16,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "web" / "dist" / "assets"
 ROOT_INDEX_PATH = ROOT / "web" / "public" / "packs" / "v8" / "root_lookup_index.json"
+WORD_USAGE_INDEX_PATH = ROOT / "web" / "public" / "packs" / "v8" / "word_usage_index.json"
 
 MAX_ENTRY_RAW_KB = 250.0
 MAX_ENTRY_GZIP_KB = 90.0
 MAX_CHUNK_RAW_KB = 200.0
 WARN_CHUNK_RAW_KB = 195.0
 MAX_ROOT_INDEX_RAW_KB = 30.0
+MAX_WORD_USAGE_INDEX_RAW_KB = 60.0
 
 
 def main() -> None:
@@ -71,6 +74,18 @@ def main() -> None:
         print(f"  [PACK ] {'v8/root_lookup_index.json':36s} | raw: {root_kb:6.1f} KB (limit <= {MAX_ROOT_INDEX_RAW_KB:.0f} KB)")
         if root_kb > MAX_ROOT_INDEX_RAW_KB:
             failures.append(f"root_lookup_index.json raw {root_kb:.1f}KB > {MAX_ROOT_INDEX_RAW_KB}KB")
+
+    if WORD_USAGE_INDEX_PATH.exists():
+        usage_bytes = WORD_USAGE_INDEX_PATH.read_bytes()
+        usage_kb = len(usage_bytes) / 1024.0
+        usage_gz_kb = len(gzip.compress(usage_bytes, compresslevel=9)) / 1024.0
+        print(
+            f"  [PACK ] {'v8/word_usage_index.json':36s} | raw: {usage_kb:6.1f} KB | gzip: {usage_gz_kb:5.1f} KB (limit <= {MAX_WORD_USAGE_INDEX_RAW_KB:.0f} KB)"
+        )
+        if usage_kb > MAX_WORD_USAGE_INDEX_RAW_KB:
+            failures.append(
+                f"word_usage_index.json raw {usage_kb:.1f}KB > {MAX_WORD_USAGE_INDEX_RAW_KB}KB"
+            )
 
     print("=================================================================")
 

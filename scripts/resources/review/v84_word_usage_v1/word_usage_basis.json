@@ -1,0 +1,46 @@
+{
+  "itemId": "word_usage:basis",
+  "contentHash": "f8bca29ee262b456a0950f04877145259195a607799243941de4e54438f24833",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "grammarTags (n.) and plural form (bases) are accurate.",
+            "spellingNote concisely highlights the irregular -sis -> -ses pattern in clear Simplified Chinese, which directly prevents common *basises errors."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 73,
+          "raw": {
+            "fix": "",
+            "id": "word_usage:basis",
+            "reasons": [
+              "grammarTags (n.) and plural form (bases) are accurate.",
+              "spellingNote concisely highlights the irregular -sis -> -ses pattern in clear Simplified Chinese, which directly prevents common *basises errors."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

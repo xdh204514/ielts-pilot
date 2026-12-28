@@ -1,4 +1,10 @@
-import type { RootLookupEntry, V8RootLookupIndex } from '../types/v8';
+import type {
+  RootLookupEntry,
+  V8RootLookupIndex,
+  V8WordUsageIndexPack,
+  WordUsageEntry,
+} from '../types/v8';
+import { APP_VERSION } from './version';
 
 export interface LookupDictEntry {
   p?: string; // IPA phonetic, e.g. "/fəˈtɒɡrəfi/"
@@ -27,6 +33,7 @@ export interface WordLookupResult {
   note: string;
   compoundParts?: Array<{ word: string; pos: string; zh: string }>;
   rootInfo?: RootLookupEntry;
+  usageInfo?: WordUsageEntry;
 }
 
 export interface GlobalWordLookupPayload {
@@ -153,6 +160,51 @@ let inflightLoad: Promise<LookupDictPack> | null = null;
 let cachedRootIndex: V8RootLookupIndex | null = null;
 let inflightRootLoad: Promise<V8RootLookupIndex | null> | null = null;
 let rootIndexInjected = false;
+let cachedUsageIndex: V8WordUsageIndexPack | null = null;
+let cachedUsageMaps: {
+  byWord: Map<string, WordUsageEntry>;
+  byForm: Map<string, string>;
+} | null = null;
+let inflightUsageLoad: Promise<V8WordUsageIndexPack | null> | null = null;
+let usageIndexInjected = false;
+
+function buildPackUrl(relPath: string): string {
+  const baseUrl =
+    (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
+  const prefix = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const ver =
+    typeof __APP_VERSION__ !== 'undefined' && __APP_VERSION__
+      ? __APP_VERSION__
+      : APP_VERSION;
+  return `${prefix}${relPath}?v=${encodeURIComponent(ver)}`;
+}
+
+function buildUsageMaps(index: V8WordUsageIndexPack): {
+  byWord: Map<string, WordUsageEntry>;
+  byForm: Map<string, string>;
+} {
+  const byWord = new Map<string, WordUsageEntry>();
+  const byForm = new Map<string, string>();
+  for (const rawEntry of index.entries) {
+    const key = rawEntry.word.trim().toLowerCase();
+    if (!key) continue;
+    const entry: WordUsageEntry = rawEntry.source
+      ? rawEntry
+      : { ...rawEntry, source: index.source };
+    byWord.set(key, entry);
+    if (entry.forms) {
+      for (const f of entry.forms) {
+        for (const piece of f.value.split(/[/,;\s]+/)) {
+          const cleanForm = sanitizeLookupToken(piece).toLowerCase();
+          if (cleanForm && cleanForm !== key && !byForm.has(cleanForm)) {
+            byForm.set(cleanForm, key);
+          }
+        }
+      }
+    }
+  }
+  return { byWord, byForm };
+}
 
 export function injectLookupDictForTests(pack: LookupDictPack | null): void {
   cachedDict = pack;
@@ -165,13 +217,18 @@ export function injectRootLookupIndexForTests(index: V8RootLookupIndex | null): 
   rootIndexInjected = index !== null;
 }
 
+export function injectWordUsageIndexForTests(index: V8WordUsageIndexPack | null): void {
+  cachedUsageIndex = index;
+  cachedUsageMaps = index ? buildUsageMaps(index) : null;
+  inflightUsageLoad = null;
+  usageIndexInjected = index !== null;
+}
+
 export async function loadRootLookupIndex(): Promise<V8RootLookupIndex | null> {
   if (cachedRootIndex) return cachedRootIndex;
   if (rootIndexInjected) return null;
   if (inflightRootLoad) return inflightRootLoad;
-  const baseUrl =
-    (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
-  const packUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/v8/root_lookup_index.json`;
+  const packUrl = buildPackUrl('packs/v8/root_lookup_index.json');
   inflightRootLoad = fetch(packUrl)
     .then(async (res) => {
       if (!res.ok) return null;
@@ -187,6 +244,86 @@ export async function loadRootLookupIndex(): Promise<V8RootLookupIndex | null> {
       inflightRootLoad = null;
     });
   return inflightRootLoad;
+}
+
+export async function loadWordUsageIndex(): Promise<V8WordUsageIndexPack | null> {
+  if (cachedUsageIndex) return cachedUsageIndex;
+  if (usageIndexInjected) return null;
+  if (inflightUsageLoad) return inflightUsageLoad;
+  const packUrl = buildPackUrl('packs/v8/word_usage_index.json');
+  inflightUsageLoad = fetch(packUrl)
+    .then(async (res) => {
+      if (!res.ok) return null;
+      const data = (await res.json()) as V8WordUsageIndexPack;
+      if (data && Array.isArray(data.entries)) {
+        cachedUsageIndex = data;
+        cachedUsageMaps = buildUsageMaps(data);
+        return data;
+      }
+      return null;
+    })
+    .catch(() => null)
+    .finally(() => {
+      inflightUsageLoad = null;
+    });
+  return inflightUsageLoad;
+}
+
+export function resolveWordUsageSync(
+  rawToken: string,
+  index: V8WordUsageIndexPack | null,
+  dict?: LookupDictPack | null
+): WordUsageEntry | undefined {
+  if (!index || !rawToken) return undefined;
+  const clean = sanitizeLookupToken(rawToken);
+  if (!clean) return undefined;
+  const lower = clean.toLowerCase();
+
+  const maps =
+    index === cachedUsageIndex && cachedUsageMaps ? cachedUsageMaps : buildUsageMaps(index);
+
+  // 1. Direct headword hit
+  const direct = maps.byWord.get(lower);
+  if (direct) return direct;
+
+  // 2. Direct inflected-form reverse index (e.g. suggested / occurred / equipped / laid)
+  const formLemma = maps.byForm.get(lower);
+  if (formLemma) {
+    const hit = maps.byWord.get(formLemma);
+    if (hit) return hit;
+  }
+
+  // 3. Dictionary lemma resolution (if lookup_dict is available)
+  if (dict) {
+    const resolved = resolveWordSync(clean, dict);
+    if (resolved) {
+      const hit = maps.byWord.get(resolved.headword.toLowerCase());
+      if (hit) return hit;
+    }
+  }
+
+  // 4. UK <-> US alternates
+  for (const alt of generateUkUsAlternates(lower)) {
+    const hit = maps.byWord.get(alt);
+    if (hit) return hit;
+    const altFormLemma = maps.byForm.get(alt);
+    if (altFormLemma) {
+      const formHit = maps.byWord.get(altFormLemma);
+      if (formHit) return formHit;
+    }
+  }
+
+  // 5. Rule-based morphological suffix stripping (handles doubled consonants e.g. occurred -> occur, equipping -> equip)
+  for (const [cand] of generateSuffixCandidates(lower)) {
+    const hit = maps.byWord.get(cand);
+    if (hit) return hit;
+    for (const alt of generateUkUsAlternates(cand)) {
+      const altHit = maps.byWord.get(alt);
+      if (altHit) return altHit;
+    }
+  }
+
+  return undefined;
 }
 
 export function resolveRootInfoSync(
@@ -218,9 +355,7 @@ export async function lookupRootInfo(word: string): Promise<RootLookupEntry | un
 export async function loadLookupDictionary(): Promise<LookupDictPack> {
   if (cachedDict) return cachedDict;
   if (inflightLoad) return inflightLoad;
-  const baseUrl =
-    (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
-  const packUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/lookup_dict.json`;
+  const packUrl = buildPackUrl('packs/lookup_dict.json');
   inflightLoad = fetch(packUrl)
     .then(async (res) => {
       if (!res.ok) throw new Error(`词典包加载失败 (${res.status})`);
@@ -437,12 +572,30 @@ export function resolveWordSync(
 export async function lookupEnglishWord(rawToken: string): Promise<WordLookupResult | null> {
   const clean = sanitizeLookupToken(rawToken);
   if (!clean) return null;
-  const [dict, rootIndex] = await Promise.all([loadLookupDictionary(), loadRootLookupIndex()]);
+  const [dict, rootIndex, usageIndex] = await Promise.all([
+    loadLookupDictionary(),
+    loadRootLookupIndex(),
+    loadWordUsageIndex(),
+  ]);
   const res = resolveWordSync(clean, dict);
   if (!res) return null;
   const rootInfo =
     resolveRootInfoSync(res.headword, rootIndex) || resolveRootInfoSync(clean, rootIndex);
-  return rootInfo ? { ...res, rootInfo } : res;
+  const usageInfo =
+    resolveWordUsageSync(res.headword, usageIndex, dict) ||
+    resolveWordUsageSync(clean, usageIndex, dict);
+  const mergedSyllables =
+    usageInfo?.syllables && (!res.syllables || res.syllables === res.headword || !/[A-Z]/.test(res.syllables))
+      ? usageInfo.syllables
+      : res.syllables;
+  const mergedCefr = res.cefr || usageInfo?.cefr || '';
+  return {
+    ...res,
+    syllables: mergedSyllables,
+    cefr: mergedCefr,
+    ...(rootInfo ? { rootInfo } : {}),
+    ...(usageInfo ? { usageInfo } : {}),
+  };
 }
 
 /**

@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:put",
+  "contentHash": "63c3099c7dd8afc5608e7eddbabad40df4ec28a483fcd30672f0a4c50a26777a",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

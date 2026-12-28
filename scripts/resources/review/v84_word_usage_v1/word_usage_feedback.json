@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:feedback",
+  "contentHash": "6632773f33f8f9985d7b339b28864102d4e21cfb3e1c611eda42fdfdcd1a2841",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

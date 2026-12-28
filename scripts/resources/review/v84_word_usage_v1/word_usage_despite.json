@@ -1,0 +1,44 @@
+{
+  "itemId": "word_usage:despite",
+  "contentHash": "4b0d042e84ef4000ed75f6be9f6552d2140da295f1b2800fcec29590638430c7",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "reject",
+          "reasons": [
+            "pitfall.right (\"Despite the cold, they walked out.\") uses unnatural English phrasing: bare \"walk out\" idiomatically means to leave in protest, go on strike, or abandon someone, rather than going outside in cold weather (Chinglish transfer from 走出去/出门)."
+          ],
+          "fix": "Change pitfall.wrong to \"Despite it was cold, they went out.\" and pitfall.right to \"Despite the cold, they went out.\" (or \"Despite the cold, they went for a walk.\").",
+          "model": "flash",
+          "tokens": 33,
+          "raw": {
+            "fix": "Change pitfall.wrong to \"Despite it was cold, they went out.\" and pitfall.right to \"Despite the cold, they went out.\" (or \"Despite the cold, they went for a walk.\").",
+            "id": "word_usage:despite",
+            "reasons": [
+              "pitfall.right (\"Despite the cold, they walked out.\") uses unnatural English phrasing: bare \"walk out\" idiomatically means to leave in protest, go on strike, or abandon someone, rather than going outside in cold weather (Chinglish transfer from 走出去/出门)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

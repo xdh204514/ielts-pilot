@@ -1,0 +1,44 @@
+{
+  "itemId": "word_usage:research",
+  "contentHash": "d3d79fc80abb39c38145cb2e7f418b4614ecd8c45bf0df435b135ef960383e8f",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "reject",
+          "reasons": [
+            "pitfall.right (\"He has done much research on sleep.\") is unnatural in modern English because \"much\" is normally avoided in bare affirmative statements; learners should be given \"a lot of research\" or \"extensive research\"."
+          ],
+          "fix": "Replace pitfall.right with \"He has done a lot of research on sleep.\" (or \"extensive research\") instead of using \"much\" in an affirmative statement.",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "Replace pitfall.right with \"He has done a lot of research on sleep.\" (or \"extensive research\") instead of using \"much\" in an affirmative statement.",
+            "id": "word_usage:research",
+            "reasons": [
+              "pitfall.right (\"He has done much research on sleep.\") is unnatural in modern English because \"much\" is normally avoided in bare affirmative statements; learners should be given \"a lot of research\" or \"extensive research\"."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

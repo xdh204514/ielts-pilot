@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:measure",
+  "contentHash": "83ee16661176054f650803a957c6bd0b2cc7d10542e390f5b33f550d1200992f",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

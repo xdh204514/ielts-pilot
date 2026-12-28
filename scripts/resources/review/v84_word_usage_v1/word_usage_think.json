@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:think",
+  "contentHash": "5b9a385bf93b3c8042decd47e831805b592036e3916f858984d59573e90b284b",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

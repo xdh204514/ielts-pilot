@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:ban",
+  "contentHash": "b21f115725aca5b8b8677df94f8b2edfd766146600ed584a7b22987cb79a665b",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

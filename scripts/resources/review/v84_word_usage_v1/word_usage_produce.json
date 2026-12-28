@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:produce",
+  "contentHash": "11c0bbc35e29e710115eb6f62b1b375c0af81387c3db0b65a099846c06c7b74b",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

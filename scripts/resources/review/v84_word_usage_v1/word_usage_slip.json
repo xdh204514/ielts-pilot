@@ -1,0 +1,46 @@
+{
+  "itemId": "word_usage:slip",
+  "contentHash": "ca5aaa3b3fc0db1870f03972e38c600f46bc03106eef7009e4df69143bb265d3",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "grammarTags (vi., 尾辅音双写) and inflected forms (slipped, slipping) are accurate for the core verb usage.",
+            "spellingNote clearly explains single-syllable CVC doubling of p in concise Simplified Chinese."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 73,
+          "raw": {
+            "fix": "",
+            "id": "word_usage:slip",
+            "reasons": [
+              "grammarTags (vi., 尾辅音双写) and inflected forms (slipped, slipping) are accurate for the core verb usage.",
+              "spellingNote clearly explains single-syllable CVC doubling of p in concise Simplified Chinese."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

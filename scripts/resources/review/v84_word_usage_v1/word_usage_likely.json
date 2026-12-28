@@ -1,0 +1,37 @@
+{
+  "itemId": "word_usage:likely",
+  "contentHash": "45520f03eb638f9ddb76e4ac82b2fff0c2a683989d0f785fe6b91b44450c9174",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "error",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "sampled",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [
+    "[combined] json_fragment_in_fix:word_usage:likely"
+  ],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "error",
+          "reasons": [],
+          "fix": "",
+          "model": "flash",
+          "tokens": 0,
+          "raw": null,
+          "error_detail": "json_fragment_in_fix:word_usage:likely"
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

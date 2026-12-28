@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:different",
+  "contentHash": "08e174abf33ee1884abd931ac818addaba19604a1aa5a0b0c688ffc5937359e7",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

@@ -32,6 +32,7 @@ export const LookupText: React.FC<LookupTextProps> = ({ text, className, sourceL
                 key={idx}
                 data-lookup-word={clean}
                 onClick={(e) => {
+                  if (e.currentTarget.closest('[data-no-lookup="true"]')) return;
                   e.stopPropagation();
                   const contextSentence = extractSentenceContainingWord(text, clean);
                   const resolvedSource =

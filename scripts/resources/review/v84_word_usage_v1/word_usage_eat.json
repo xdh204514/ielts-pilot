@@ -1,0 +1,16 @@
+{
+  "itemId": "word_usage:eat",
+  "contentHash": "7d7e5f55f46f76bb70316e8680f00b111c4a88e8845553eb125e2a4fb2080640",
+  "riskLevel": "medium",
+  "category": "word_usage_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

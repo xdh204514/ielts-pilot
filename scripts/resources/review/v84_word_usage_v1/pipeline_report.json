@@ -1,0 +1,83 @@
+{
+  "batch_name": "v84_word_usage_v1",
+  "budget": {
+    "total_items": 43,
+    "cache_hits": 0,
+    "uncached_items": 43,
+    "by_risk": {
+      "medium:short": {
+        "count": 43,
+        "batchSize": 25,
+        "batches": 2,
+        "perspectives": [
+          "combined"
+        ],
+        "model": "flash",
+        "reviewCalls": 2,
+        "simulationCalls": 0,
+        "rewriteCalls": 0,
+        "auditCalls": 0
+      }
+    },
+    "estimated_review_calls": 2,
+    "estimated_simulation_calls": 0,
+    "estimated_rewrite_calls": 0,
+    "estimated_audit_calls": 0,
+    "total_estimated_calls": 2
+  },
+  "total_items": 43,
+  "passed_count": 40,
+  "rejected_count": 2,
+  "error_count": 1,
+  "cache_hits": 0,
+  "objective_rejected_first_round": 0,
+  "actual_calls": {
+    "review": 3,
+    "review_retry": 3
+  },
+  "calls_by_model": {
+    "flash": 6
+  },
+  "estimated_tokens": 2568,
+  "first_pass_rate_by_risk": {
+    "low": null,
+    "medium": 0.9524,
+    "high": null
+  },
+  "overall_first_pass_rate": 0.9524,
+  "spec_card_update_required": false,
+  "error_rate": 0.0233,
+  "error_reasons": [
+    "combined:json_fragment_in_fix:word_usage:likely"
+  ],
+  "halted_high_error_rate": true,
+  "sampling_stats": {
+    "word_usage_card:medium:short": {
+      "warmupEvaluated": 30,
+      "warmupPassRate": 0.9333,
+      "switchedToSampling": true,
+      "fallbackTriggered": false,
+      "sampledReviewedCount": 1,
+      "unsampledCount": 12
+    }
+  },
+  "audit_verdict": null,
+  "top_rejection_reasons": [
+    {
+      "reason": "combined: pitfall.right (\"despite the cold, they walked out.\") uses unnatural english phra",
+      "count": 1
+    },
+    {
+      "reason": "pitfall.right (\"despite the cold, they walked out.\") uses unnatural english phra",
+      "count": 1
+    },
+    {
+      "reason": "combined: pitfall.right (\"he has done much research on sleep.\") is unnatural in modern eng",
+      "count": 1
+    },
+    {
+      "reason": "pitfall.right (\"he has done much research on sleep.\") is unnatural in modern eng",
+      "count": 1
+    }
+  ]
+}
