@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Pilot V8.4 交互设计稿 V3（书架大厅 · 专注页 · 富查词卡片）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .lookup-word {
+      text-decoration: underline dotted;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 0 2px;
+      transition: background-color 0.15s ease;
+    }
+    .lookup-word:hover {
+      background-color: color-mix(in srgb, var(--primary) 16%, transparent);
+    }
+    .course-card {
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+    @keyframes fadeUp {
+      from { transform: translateY(5px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-fade {
+      animation: fadeUp 0.15s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="flex flex-col pb-12"></div>
+
+  <script>
+    // ==================== Rich Offline Word Dictionary (Kaikki + MorphyNet + verb.forms + fraze-finder) ====================
+    const WORD_USAGE_DB = {
+      suggest: {
+        word: 'suggest',
+        ipa: '/səˈdʒest/',
+        syllables: 'sug·GEST',
+        pos: 'v.',
+        cefr: 'B1',
+        zh: '建议；提议；表明，暗示',
+        grammarTags: ['vt. 及物动词', '+ doing', '+ that sb (should) do'],
+        forms: [
+          { label: '过去式', value: 'suggested' },
+          { label: '过去分词', value: 'suggested' },
+          { label: '现在分词', value: 'suggesting' },
+        ],
+        spellingNote: null,
+        pitfall: {
+          wrong: 'I suggest you to move the meeting to Friday.',
+          right: 'I suggest moving the meeting to Friday.',
+          note: '不能用 suggest sb to do！改用 suggest + doing，或 suggest that sb (should) do。',
+        },
+        family: [
+          { word: 'suggestion', pos: 'n.', zh: '建议（可数 [C]）' },
+          { word: 'suggestive', pos: 'adj.', zh: '引人联想的；暗示性的' },
+        ],
+        collocations: [
+          { en: 'suggest doing sth', zh: '建议做某事' },
+          { en: 'evidence suggests that...', zh: '证据表明……' },
+          { en: 'make a suggestion', zh: '提出建议' },
+        ],
+        example: {
+          en: 'I suggest booking the train tickets early before prices go up.',
+          zh: '我建议在涨价前趁早把火车票订好。',
+        },
+        source: 'Kaikki.org · MorphyNet · fraze-finder',
+      },
+      equipment: {
+        word: 'equipment',
+        ipa: '/ɪˈkwɪpmənt/',
+        syllables: 'e·QUIP·ment',
+        pos: 'n.',
+        cefr: 'B1',
+        zh: '设备；器材；装备',
+        grammarTags: ['[U] 不可数名词', '单数谓语', '量词: a piece of'],
+        forms: [{ label: '复数', value: '无复数形式（禁加 -s）' }],
+        spellingNote: '构词拆解：equip（装备 v.）+ -ment（名词后缀）→ 抽象集合名词，因此不可数。',
+        pitfall: {
+          wrong: 'The lab bought three new equipments last month.',
+          right: 'The lab bought three pieces of new equipment last month.',
+          note: '高频不可数同族词：information / advice / furniture / luggage / research 同样不能加 -s 或直接加 a/an。',
+        },
+        family: [
+          { word: 'equip', pos: 'v.', zh: '装备；使具备（过去式 equipped，双写 p）' },
+          { word: 'equipped', pos: 'adj.', zh: '配备齐全的（be equipped with）' },
+        ],
+        collocations: [
+          { en: 'a piece of equipment', zh: '一件设备' },
+          { en: 'safety / medical equipment', zh: '安全 / 医疗设备' },
+          { en: 'be well equipped for', zh: '为……做好充分装备' },
+        ],
+        example: {
+          en: 'The hospital invested heavily in new diagnostic equipment.',
+          zh: '这家医院投入重金购置了新的诊断设备。',
+        },
+        source: 'Kaikki.org · MorphyNet · NGSL',
+      },
+      occur: {
+        word: 'occur',
+        ipa: '/əˈkɜːr/',
+        syllables: 'oc·CUR',
+        pos: 'v.',
+        cefr: 'B1',
+        zh: '发生；出现；存在于；（念头）浮现',
+        grammarTags: ['vi. 不及物动词', '无被动语态', 'occur to sb'],
+        forms: [
+          { label: '过去式', value: 'occurred' },
+          { label: '过去分词', value: 'occurred' },
+          { label: '现在分词', value: 'occurring' },
+        ],
+        spellingNote: '双写规律：末音节重读闭音节（oc·CUR）→ 加 -ed/-ing 必须双写 r；对比 OF·fer → offered（非重读不双写）。',
+        pitfall: {
+          wrong: 'A power outage was occurred at 3 a.m. yesterday.',
+          right: 'A power outage occurred at 3 a.m. yesterday.',
+          note: 'occur / happen / appear / exist 均为不及物动词，绝不用 be + done 被动语态。',
+        },
+        family: [
+          { word: 'occurrence', pos: 'n.', zh: '发生的事情；出现频率（双写 r）' },
+          { word: 'reoccur', pos: 'v.', zh: '再次发生' },
+        ],
+        collocations: [
+          { en: 'it occurs to sb that...', zh: '某人突然想到……' },
+          { en: 'occur naturally', zh: '自然发生' },
+          { en: 'a common occurrence', zh: '司空见惯的事' },
+        ],
+        example: {
+          en: 'It never occurred to me that she might decline the offer.',
+          zh: '我从来没想到她可能会拒绝这个提议。',
+        },
+        source: 'verb.forms.dictionary · Kaikki.org · MorphyNet',
+      },
+      avoid: {
+        word: 'avoid',
+        ipa: '/əˈvɔɪd/',
+        syllables: 'a·VOID',
+        pos: 'v.',
+        cefr: 'A2',
+        zh: '避免；避开；防止',
+        grammarTags: ['vt. 及物动词', '+ doing', '+ n.'],
+        forms: [
+          { label: '过去式', value: 'avoided' },
+          { label: '过去分词', value: 'avoided' },
+          { label: '现在分词', value: 'avoiding' },
+        ],
+        spellingNote: null,
+        pitfall: {
+          wrong: 'We left early to avoid to get stuck in traffic.',
+          right: 'We left early to avoid getting stuck in traffic.',
+          note: 'avoid 后只接 doing 或名词，绝不接 to do（同组：enjoy / finish / mind / consider）。',
+        },
+        family: [
+          { word: 'avoidable', pos: 'adj.', zh: '可避免的' },
+          { word: 'unavoidable', pos: 'adj.', zh: '不可避免的' },
+          { word: 'avoidance', pos: 'n.', zh: '回避；避开' },
+        ],
+        collocations: [
+          { en: 'avoid making mistakes', zh: '避免犯错' },
+          { en: 'narrowly avoid', zh: '险些没避开；勉强躲过' },
+          { en: 'avoid eye contact', zh: '回避眼神接触' },
+        ],
+        example: {
+          en: 'Try to avoid checking work emails right before going to sleep.',
+          zh: '尽量避免在临睡前查看工作邮件。',
+        },
+        source: 'Kaikki.org · MorphyNet · CEFR-J',
+      },
+      recommend: {
+        word: 'recommend',
+        ipa: '/ˌrekəˈmend/',
+        syllables: 'rec·om·MEND',
+        pos: 'v.',
+        cefr: 'B1',
+        zh: '推荐；建议；劝告',
+        grammarTags: ['vt. 及物动词', '+ doing', '+ that sb (should) do', '+ sth to sb'],
+        forms: [
+          { label: '过去式', value: 'recommended' },
+          { label: '过去分词', value: 'recommended' },
+          { label: '现在分词', value: 'recommending' },
+        ],
+        spellingNote: '拼写高频错点：单 c 双 m（re- + commend），切勿写成 reccomend。',
+        pitfall: {
+          wrong: 'I recommend you to try that small noodle shop.',
+          right: 'I recommend trying that small noodle shop.',
+          note: '推荐做某事用 recommend doing，或 recommend that you try...。',
+        },
+        family: [
+          { word: 'recommendation', pos: 'n.', zh: '推荐；建议信' },
+          { word: 'recommended', pos: 'adj.', zh: '被推荐的' },
+        ],
+        collocations: [
+          { en: 'highly recommend', zh: '强烈推荐' },
+          { en: 'recommend sth to sb', zh: '向某人推荐某物' },
+          { en: 'letter of recommendation', zh: '推荐信' },
+        ],
+        example: {
+          en: 'The guide highly recommended visiting the museum on a weekday morning.',
+          zh: '导游强烈建议在工作日上午参观这座博物馆。',
+        },
+        source: 'Kaikki.org · MorphyNet · fraze-finder',
+      },
+      granted: {
+        word: 'granted',
+        ipa: '/ˈɡrɑːntɪd/',
+        syllables: 'GRANT·ed',
+        pos: 'v./adv.',
+        cefr: 'B2',
+        zh: '理所当然的；姑且承认；授予（grant 过去分词）',
+        grammarTags: ['固定词块: take ... for granted', '让步词: Granted, ...'],
+        forms: [
+          { label: '原形', value: 'grant' },
+          { label: '过去式/分词', value: 'granted' },
+        ],
+        spellingNote: null,
+        pitfall: {
+          wrong: 'Don’t take it granted.',
+          right: 'Don’t take it for granted.',
+          note: '不能漏掉介词 for，完整结构必须是 take sth for granted。',
+        },
+        family: [
+          { word: 'grant', pos: 'v./n.', zh: '准予；拨款；助学金' },
+        ],
+        collocations: [
+          { en: 'take ... for granted', zh: '把……视为理所当然' },
+          { en: 'grant permission / access', zh: '授予许可 / 权限' },
+          { en: 'research grant', zh: '科研经费拨款' },
+        ],
+        example: {
+          en: 'We often take fast Wi-Fi for granted until we lose signal on a train.',
+          zh: '我们常常把高速 Wi-Fi 视为理所当然，直到在火车上断网。',
+        },
+        source: 'fraze-finder · Kaikki.org',
+      },
+    };
+
+    const COURSE_GROUPS = [
+      {
+        id: 'vocab_group',
+        index: '01',
+        title: '词汇与词块',
+        subtitle: '先认词、串词根，再把高频日常短语和写作搭配用顺手',
+        courses: [
+          {
+            id: 'vocab_ladder',
+            icon: '📚',
+            title: '分级词表与筛词',
+            desc: 'NGSL 阶梯词表，先快筛熟词再收生词',
+            meta: '已收 320 / 2,800',
+            progress: 24,
+            tag: '日常基础',
+          },
+          {
+            id: 'roots_workshop',
+            icon: '🌱',
+            title: '词根词缀工坊',
+            desc: '按词根与前后缀成族记忆高频衍生词',
+            meta: '48 组词族',
+            progress: 35,
+            tag: '构词法',
+          },
+          {
+            id: 'collocations',
+            icon: '🧩',
+            title: '短语词块与搭配',
+            desc: '日常通用词块 145 组 + 学术写作搭配 304 组',
+            meta: 'V8.4 新增日常词块',
+            progress: 18,
+            tag: '新内容',
+            highlight: true,
+          },
+        ],
+      },
+      {
+        id: 'sound_group',
+        index: '02',
+        title: '语音与拼写',
+        subtitle: '先打通听得清与读得准，再掌握通用拼写规律',
+        courses: [
+          {
+            id: 'phonetics',
+            icon: '🎧',
+            title: '语音与真实语流',
+            desc: '元音/辅音辨音、易混音对与连读弱读规律',
+            meta: '6 节微课',
+            progress: 50,
+            tag: '听说地基',
+          },
+          {
+            id: 'spelling',
+            icon: '✏️',
+            title: '高频拼写规律',
+            desc: '重读闭音节双写、词缀变形、ie/ei 通用拼写',
+            meta: '3 组通用规律',
+            progress: 33,
+            tag: 'V8.4 通用化',
+            highlight: true,
+          },
+        ],
+      },
+      {
+        id: 'grammar_group',
+        index: '03',
+        title: '语法与表达输出',
+        subtitle: '每门课独立专注，不再上下堆叠——学懂骨架、避开坑、开口造句',
+        courses: [
+          {
+            id: 'spine',
+            icon: '🧱',
+            title: '语法骨架 12 讲',
+            desc: '从主谓宾到动词配价、非谓语与虚拟语气的 3 阶体系课',
+            meta: '8 / 12 讲 · 含 G10–G12',
+            progress: 67,
+            tag: '核心主课',
+            highlight: true,
+          },
+          {
+            id: 'redlines',
+            icon: '🩺',
+            title: '中式表达纠错',
+            desc: '5 组高频母语负迁移红线（独立 5 分钟专项诊所）',
+            meta: '已通关 2 / 5 组',
+            progress: 40,
+            tag: '已去备考化',
+          },
+          {
+            id: 'builder',
+            icon: '✍️',
+            title: '核心微造句',
+            desc: '80 句日常与职场汉译英主动产出（含 20 句进阶配价）',
+            meta: '已练 22 / 80 句',
+            progress: 28,
+            tag: '含行内跟读',
+          },
+          {
+            id: 's100',
+            icon: '🦴',
+            title: '100 句长难句拆解',
+            desc: '一键剥离从句主干 + 隐藏原句反译回写训练',
+            meta: '已拆 14 / 100 句',
+            progress: 14,
+            tag: '联动骨架课',
+          },
+        ],
+      },
+      {
+        id: 'immersion_group',
+        index: '04',
+        title: '真实语境输入',
+        subtitle: '把学过的词块和句型放进真实对话与文章里听懂、读顺、跟读出来',
+        courses: [
+          {
+            id: 'fausa',
+            icon: '🎬',
+            title: '《走遍美国》情景对话',
+            desc: '78 幕经典生活美剧对话，单句锁定行内跟读对比',
+            meta: 'Act 1 / 78',
+            progress: 12,
+            tag: 'V8.4 跟读升级',
+            highlight: true,
+          },
+          {
+            id: 'byoc',
+            icon: '📖',
+            title: '分级精读与自带材料',
+            desc: '16 篇 i+1 精读库，支持导入本地音频与字幕',
+            meta: '16 篇精读',
+            progress: 25,
+            tag: '泛读精听',
+          },
+          {
+            id: 'vault',
+            icon: '🔖',
+            title: '个人英文书签',
+            desc: '收藏地道例句与语境片段，点词随时查和收',
+            meta: '18 条书签',
+            progress: 0,
+            tag: '随时积累',
+          },
+        ],
+      },
+    ];
+
+    const GENERAL_CHUNKS = [
+      {
+        id: 'gc_01',
+        phrase: 'take ... for granted',
+        group: 'daily_life',
+        groupLabel: '日常高频',
+        cefr: 'B1',
+        zh: '把……视为理所当然',
+        example: 'We often take clean drinking water for granted until the tap runs dry.',
+        frontClozeSentence: 'We often ____ clean drinking water ____ ____ until the tap runs dry.',
+        source: 'fraze-finder (MIT)',
+      },
+      {
+        id: 'gc_02',
+        phrase: 'figure out',
+        group: 'workplace',
+        groupLabel: '职场协作',
+        cefr: 'A2',
+        zh: '弄清楚；想出解决办法',
+        example: 'It took our team two hours to figure out why the error occurred.',
+        frontClozeSentence: 'It took our team two hours to ____ ____ why the error occurred.',
+        source: 'generated-english-phrasal-verbs (MIT)',
+      },
+      {
+        id: 'gc_03',
+        phrase: 'on the other hand',
+        group: 'connectors',
+        groupLabel: '逻辑衔接',
+        cefr: 'B1',
+        zh: '另一方面（引出对比观点）',
+        example: 'Working remotely helps avoid long commutes; on the other hand, it blurs work-life boundaries.',
+        frontClozeSentence: 'Working remotely helps avoid long commutes; ____ ____ ____ ____, it blurs work-life boundaries.',
+        source: 'CEFR-J × Tatoeba',
+      },
+      {
+        id: 'gc_04',
+        phrase: 'be supposed to',
+        group: 'stance',
+        groupLabel: '态度表达',
+        cefr: 'B1',
+        zh: '本应该；按规定应当',
+        example: 'The new equipment was supposed to arrive on Monday, but rain delayed it.',
+        frontClozeSentence: 'The new equipment was ____ ____ arrive on Monday, but rain delayed it.',
+        source: 'CEFR-J × Tatoeba',
+      },
+    ];
+
+    const ACADEMIC_COLLOCS = [
+      {
+        id: 'ac_01',
+        phrase: 'pose a serious threat to',
+        topic: 'environment',
+        topicLabel: '环境与能源',
+        zh: '对……构成严重威胁',
+        example: 'Plastic waste continues to pose a serious threat to marine ecosystems.',
+        frontClozeSentence: 'Plastic waste continues to ____ ____ ____ ____ ____ marine ecosystems.',
+      },
+      {
+        id: 'ac_02',
+        phrase: 'bridge the digital divide',
+        topic: 'technology',
+        topicLabel: '科技与社会',
+        zh: '弥合数字鸿沟',
+        example: 'Affordable broadband helps bridge the digital divide in rural areas.',
+        frontClozeSentence: 'Affordable broadband helps ____ ____ ____ ____ in rural areas.',
+      },
+      {
+        id: 'ac_03',
+        phrase: 'experience a sharp upward trend',
+        topic: 'data_process',
+        topicLabel: '图表与流程（备考专属）',
+        zh: '呈现急剧上升趋势',
+        example: 'Solar electricity generation experienced a sharp upward trend between 2015 and 2022.',
+        frontClozeSentence: 'Solar electricity generation ____ ____ ____ ____ ____ between 2015 and 2022.',
+      },
+    ];
+
+    const SPINE_LESSONS = [
+      { id: 'L1.4', title: '主谓宾与系表', done: true },
+      { id: 'L1.5', title: '冠词与单复数', done: true },
+      { id: 'L1.6', title: '四大核心时态', done: true },
+      { id: 'L2.1', title: '定语从句剥壳', done: true },
+      { id: 'L2.2', title: '状语从句逻辑', done: true },
+      { id: 'L2.3', title: '宾语/主语从句', done: true },
+      { id: 'L2.4', title: '被动语态主线', done: true },
+      { id: 'L2.5', title: '比较与强调结构', done: true },
+      { id: 'L2.6', title: '复杂长句总拆解', done: false },
+      { id: 'G10', title: '非谓语全景', done: false, isNew: true },
+      { id: 'G11', title: '动词配价与句型', done: false, isNew: true },
+      { id: 'G12', title: '情态与虚拟语气', done: false, isNew: true },
+    ];
+
+    const SPINE_CONTENT = {
+      G10: {
+        subtitle: '第三阶进阶 · V8.4 新增',
+        takeaway: '一个英文单句只能有 1 个真谓语；其余动作必须通过 to do（目的/将来）、doing（主动/进行）或 done（被动/完成）退居二线。',
+        examples: [
+          'Seen from the hill, the small town looks peaceful.',
+          'She stayed late to finish the report and avoid delaying the team.',
+        ],
+        quizQ: '下面哪一句没有犯“单句双谓语”错误？',
+        quizOpts: [
+          'There are many people work from home now.',
+          'Many people working from home save two hours a day.',
+          'Many people are work from home save time.',
+        ],
+        quizRight: 1,
+        quizExplain: 'working from home 用现在分词做后置定语，全句只有 save 一个真谓语动词。',
+      },
+      G11: {
+        subtitle: '第三阶进阶 · V8.4 新增',
+        takeaway: '英文不是“单词 + 单词”硬拼，而是动词自带“插槽”（配价）：有的只接 doing（suggest / avoid），有的只做不及物且不能被动（occur / happen）。',
+        examples: [
+          'I suggest moving the weekly meeting to Friday morning.',
+          'A similar problem can occur if we skip the final check.',
+        ],
+        quizQ: '想建议同事“把会议改到周五”，哪一句符合英文动词配价？',
+        quizOpts: [
+          'I suggest you to move the meeting to Friday.',
+          'I suggest moving the meeting to Friday.',
+          'I suggest move the meeting to Friday.',
+        ],
+        quizRight: 1,
+        quizExplain: 'suggest 不接 sb to do，正确结构为 suggest + doing 或 suggest that sb (should) do。',
+      },
+      G12: {
+        subtitle: '第三阶进阶 · V8.4 新增',
+        takeaway: '虚拟语气本质是“时态往过去退一步”来表达“并非事实”或“职场礼貌缓冲”，高频记住 If I were / would have done / could you 即可。',
+        examples: [
+          'If I had left ten minutes earlier, I would have caught the express train.',
+          'I would recommend checking the equipment before tomorrow’s demo.',
+        ],
+        quizQ: '表达“如果昨天没下雨，我们就会去徒步了”，应选哪一句？',
+        quizOpts: [
+          'If it did not rain yesterday, we will go hiking.',
+          'If it had not rained yesterday, we would have gone hiking.',
+          'If it has not rained yesterday, we would go hiking.',
+        ],
+        quizRight: 1,
+        quizExplain: '对过去的反事实假设：从句用 had done，主句用 would have done。',
+      },
+    };
+
+    const REDLINE_CARDS = [
+      {
+        id: 'rl_1',
+        title: '红线 1 · 时间锚点与主被动',
+        desc: '杜绝过去事件忘变过去式、客观流程漏 be 动词，或不及物动词误用被动',
+        status: 'passed',
+        bad: 'A network outage was occur at 3 a.m. yesterday.',
+        good: 'A network outage occurred at 3 a.m. yesterday.',
+        why: 'occur 是不及物动词（vi.），没有被动语态，且过去式双写 r → occurred。',
+      },
+      {
+        id: 'rl_2',
+        title: '红线 2 · 单句双谓语与动词残缺',
+        desc: '一个单句只保留 1 个真谓语，消灭 “There have ... do” 与形容词前漏系动词 be',
+        status: 'passed',
+        bad: 'There have many commuters use the subway every day.',
+        good: 'Many commuters use the subway every day.',
+        why: '“某地有……”用 there be，且后面多出的动词要改为分词或直接提主语。',
+      },
+      {
+        id: 'rl_3',
+        title: '红线 3 · 冠词与高频不可数名词',
+        desc: '消灭 equipment / information / advice 加 -s 与可数单数名词裸奔',
+        status: 'todo',
+        bad: 'The lab bought three new equipment and useful advices.',
+        good: 'The lab bought three pieces of new equipment and useful advice.',
+        why: 'equipment 与 advice 均为不可数名词 [U]，不能直接加 s 或 a/an。点上方 equipment 可看完整词族与同族黑名单。',
+      },
+      {
+        id: 'rl_4',
+        title: '红线 4 · 逗号粘连与中式断句',
+        desc: '拒绝用逗号硬粘两个完整句子，用连词、分号或分词自然衔接',
+        status: 'todo',
+        bad: 'The app is easy to use, it saves me twenty minutes every morning.',
+        good: 'The app is easy to use, and it saves me twenty minutes every morning.',
+        why: '英文中逗号不能单独连接两个独立主谓句，必须加并列连词或改用分号/从句。',
+      },
+      {
+        id: 'rl_5',
+        title: '红线 5 · 动词配价与介词误搭',
+        desc: '修正 suggest sb to do、discuss about 等典型中式直译',
+        status: 'todo',
+        bad: 'I suggest you to check the schedule before Friday.',
+        good: 'I suggest checking the schedule before Friday.',
+        why: 'suggest 不接 sb to do，直接接 doing 或 that 从句。点上方 suggest 可看完整用法卡。',
+      },
+    ];
+
+    const FAUSA_LINES = [
+      {
+        idx: 1,
+        speaker: 'Richard',
+        en: 'Excuse me, could you recommend the fastest way to the ferry terminal?',
+        zh: '打扰一下，您能推荐去渡轮码头最快怎么走吗？',
+        stressTargets: ['rec·om·MEND', 'ferry', 'terminal'],
+      },
+      {
+        idx: 2,
+        speaker: 'Passerby',
+        en: 'Sure, I suggest walking two blocks down this street to avoid the traffic.',
+        zh: '当然，我建议顺着这条街走两个街区，这样可以避开堵车。',
+        stressTargets: ['sug·GEST', 'two blocks', 'a·VOID'],
+      },
+      {
+        idx: 3,
+        speaker: 'Richard',
+        en: 'Thanks a lot! I never take local advice for granted.',
+        zh: '太感谢了！我从不把当地人的好心建议当成理所当然。',
+        stressTargets: ['local', 'GRANT·ed'],
+      },
+    ];
+
+    // ==================== App State ====================
+    const state = {
+      topTab: 'foundation', // 'today' | 'foundation' | 'ielts' | 'profile'
+      activeCourse: null,
+      fromToday: false,
+      pureEnglishMode: false,
+
+      // Today
+      todayFsrsFlipped: false,
+      todayClinicKind: 'spine',
+
+      // Collocations Studio
+      collocMode: 'general',
+      gcGroupFilter: 'all',
+      acTopicFilter: 'all',
+      expandedChunkId: 'gc_01',
+
+      // Phonetics Studio
+      phoneticsTab: 'connected',
+
+      // Spelling Studio
+      showIeltsSpellingFold: false,
+
+      // Spine Studio
+      activeSpineId: 'G11',
+      spineQuizOpt: null,
+
+      // Redlines Studio
+      activeRedlineId: 'rl_3',
+      redlineRevealed: {},
+
+      // Builder Studio
+      sbInput: '',
+      sbShowHint: false,
+      sbSubmitted: false,
+      sbShowRecorder: false,
+      sbRecState: 'idle',
+
+      // 100 Sentences Studio
+      s100HideSentence: false,
+
+      // FAUSA Studio
+      fausaActiveLine: 1,
+      fausaShadowOpen: true,
+      fausaRecState: 'ready',
+
+      // IELTS Studio
+      ieltsPlayerOpen: false,
+      ieltsReturnNotice: '',
+
+      // Rich Word Lookup Modal (Single clean overlay!)
+      lookupWord: 'suggest', // Open on load? Wait—let's start closed so shelf is clean, OR let user click 1-tap demo chips!
+      enrolledWords: {},
+
+      toast: '',
+    };
+    state.lookupWord = null;
+
+    let toastTimer = null;
+    function showToast(msg) {
+      state.toast = msg;
+      render();
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        state.toast = '';
+        render();
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderLookupText(sentence) {
+      return sentence
+        .split(/(\b[A-Za-z]+\b)/g)
+        .map((part) => {
+          const lower = part.toLowerCase();
+          if (WORD_USAGE_DB[lower]) {
+            return `<span data-lookup="${lower}" class="lookup-word font-medium text-[var(--primary)]" title="点击查看完整词典用法卡">${escapeHtml(part)}</span>`;
+          }
+          return escapeHtml(part);
+        })
+        .join('');
+    }
+
+    function openLookup(word) {
+      const key = word.toLowerCase();
+      if (WORD_USAGE_DB[key]) {
+        state.lookupWord = key;
+        render();
+      }
+    }
+
+    function openCourse(courseId, fromToday = false) {
+      state.topTab = 'foundation';
+      state.activeCourse = courseId;
+      state.fromToday = fromToday;
+      render();
+    }
+
+    function findCourseMeta(courseId) {
+      for (const g of COURSE_GROUPS) {
+        const c = g.courses.find((x) => x.id === courseId);
+        if (c) return { group: g, course: c };
+      }
+      return null;
+    }
+
+    // ==================== Ultra-Clean 4+1 Global Header (ZERO extra clutter!) ====================
+    function renderHeader() {
+      const navItems = [
+        { id: 'today', label: '今天' },
+        { id: 'foundation', label: '英语基础' },
+        { id: 'ielts', label: '雅思实战' },
+        { id: 'profile', label: '我的档案' },
+      ];
+      return `
+        <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-5 min-w-0">
+              <button data-nav="foundation" class="flex items-center gap-2 shrink-0 text-left">
+                <span class="w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold text-xs flex items-center justify-center">IP</span>
+                <span class="font-extrabold text-sm tracking-tight hidden sm:inline">IELTS Pilot</span>
+              </button>
+              <nav class="flex items-center gap-1 overflow-x-auto">
+                ${navItems
+                  .map((item) => {
+                    const active = state.topTab === item.id;
+                    return `<button data-nav="${item.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition ${
+                      active
+                        ? 'bg-[var(--secondary)] text-[var(--foreground)]'
+                        : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)]'
+                    }">${item.label}</button>`;
+                  })
+                  .join('')}
+              </nav>
+            </div>
+            <button data-nav="profile" title="设置（含纯英语模式开关）" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] shrink-0">
+              <span>⚙️</span>
+              <span class="hidden sm:inline">${state.pureEnglishMode ? '纯英语模式' : '设置'}</span>
+            </button>
+          </div>
+        </header>
+      `;
+    }
+
+    // ==================== Tab 1: Today ====================
+    function renderToday() {
+      const clinicSlots = [
+        { id: 'spine', title: '语法骨架 · G11 动词配价', sub: '今天轮换：语法微课（约 5 分钟）', course: 'spine' },
+        { id: 'phonetics', title: '语音与真实语流 · 连读弱读', sub: '今天轮换：听说地基（约 5 分钟）', course: 'phonetics' },
+        { id: 'output', title: '中式表达纠错 · 冠词与不可数名词', sub: '今天轮换：避坑诊所（约 5 分钟）', course: 'redlines' },
+        { id: 'spelling', title: '高频拼写规律 · 重读闭音节双写', sub: '今天轮换：拼写专练（约 5 分钟）', course: 'spelling' },
+      ];
+      const activeSlot = clinicSlots.find((s) => s.id === state.todayClinicKind) || clinicSlots[0];
+
+      return `
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-6 animate-fade">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h1 class="text-lg font-extrabold">今日 30 分钟计划</h1>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">先清到期复习，再完成今日 1 节短课；任意带虚线英文词均可点开富查词卡片</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-xs font-bold text-[var(--primary)]">已完成 1 / 3 步</span>
+          </div>
+
+          <!-- Step 1: FSRS Zero-Spoiler Card -->
+          <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-xs font-bold text-[var(--primary)]">步骤 1</span>
+                <h2 class="text-sm font-extrabold">复习到期卡片（FSRS 显式挖空 · 零剧透）</h2>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]">剩余 12 张</span>
+            </div>
+
+            <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-5 space-y-3">
+              <div class="text-xs text-[var(--muted-foreground)]">日常词块 · 根据语境回忆空缺短语</div>
+              <p class="text-base font-semibold leading-relaxed">
+                ${
+                  state.todayFsrsFlipped
+                    ? `We often <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--primary)] font-extrabold">take</span> clean drinking water <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--primary)] font-extrabold">for ${renderLookupText('granted')}</span> until the tap runs dry.`
+                    : 'We often ____ clean drinking water ____ ____ until the tap runs dry.'
+                }
+              </p>
+              ${
+                state.todayFsrsFlipped
+                  ? `
+                    <div class="pt-3 border-t border-[var(--border)] space-y-2 text-xs animate-fade">
+                      <div class="font-bold text-sm">take ... for granted <span class="font-normal text-[var(--muted-foreground)]">把……视为理所当然</span></div>
+                      <p class="text-[var(--muted-foreground)]">我们常常把干净的饮用水视为理所当然，直到水龙头停水。</p>
+                      <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button data-action="toast-fsrs-rate" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--error)] font-bold">重来</button>
+                        <button data-action="toast-fsrs-rate" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--warning)] font-bold">模糊</button>
+                        <button data-action="toast-fsrs-rate" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">记得牢</button>
+                      </div>
+                    </div>
+                  `
+                  : `
+                    <div class="pt-2">
+                      <button data-action="toggle-fsrs-flip" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
+                        显示答案与解析
+                      </button>
+                    </div>
+                  `
+              }
+            </div>
+          </section>
+
+          <!-- Step 2: Interleaved Clinic Slot -->
+          <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-xs font-bold text-[var(--primary)]">步骤 2</span>
+                <h2 class="text-sm font-extrabold">今日 5 分钟专项短课（轮换调度）</h2>
+              </div>
+              <div class="flex items-center gap-1 text-xs">
+                ${clinicSlots
+                  .map(
+                    (s) => `<button data-today-slot="${s.id}" class="px-2 py-1 rounded-md border transition ${
+                      state.todayClinicKind === s.id
+                        ? 'border-[var(--primary)] bg-[var(--secondary)] font-bold text-[var(--primary)]'
+                        : 'border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+                    }">${s.id === 'spine' ? '骨架' : s.id === 'phonetics' ? '语音' : s.id === 'output' ? '改错' : '拼写'}</button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="text-sm font-extrabold">${activeSlot.title}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${activeSlot.sub} · 学完自动勾选今日计划</div>
+              </div>
+              <button data-open-course-today="${activeSlot.course}" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0">
+                进入专注学习 →
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // ==================== Tab 2A: Foundation Hub Shelf ====================
+    function renderFoundationShelf() {
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-8 animate-fade">
+          <!-- Calm Resume Bar + Quick Rich Lookup Preview Chips -->
+          <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="text-xs font-bold text-[var(--primary)]">上次学到 · 点击任意课程进入独立专注页</div>
+                <h1 class="text-base font-extrabold">🧱 语法骨架 12 讲 · 第 11 讲：动词配价与句型骨架</h1>
+              </div>
+              <button data-open-course="spine" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0">
+                继续学习 →
+              </button>
+            </div>
+
+            <!-- Prototype Demo Strip: Try the Upgraded Rich Word Lookup Card -->
+            <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2 text-xs">
+              <span class="text-[var(--muted-foreground)] font-semibold">🔎 点词体验升级版「富查词卡片」（替代原图谱抽屉）：</span>
+              ${[
+                ['suggest', 'suggest（配价红线）'],
+                ['equipment', 'equipment（不可数 + 词族）'],
+                ['occur', 'occur（不及物 + 双写规律）'],
+                ['recommend', 'recommend（拼写 + 搭配）'],
+              ]
+                .map(
+                  ([w, label]) => `<button data-lookup="${w}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-bold text-[var(--primary)] transition">${label}</button>`
+                )
+                .join('')}
+            </div>
+          </section>
+
+          <!-- 4 Clean Course Shelf Groups -->
+          ${COURSE_GROUPS.map(
+            (group) => `
+            <section class="space-y-3">
+              <div class="flex items-baseline justify-between gap-3">
+                <div class="flex items-baseline gap-2.5">
+                  <span class="text-xs font-mono font-bold text-[var(--primary)]">${group.index}</span>
+                  <h2 class="text-sm font-extrabold">${group.title}</h2>
+                  <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">${group.subtitle}</span>
+                </div>
+                <span class="text-xs text-[var(--muted-foreground)]">${group.courses.length} 门课</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 ${group.courses.length === 4 ? 'lg:grid-cols-4' : group.courses.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'} gap-3.5">
+                ${group.courses
+                  .map(
+                    (c) => `
+                  <button data-open-course="${c.id}" class="course-card text-left rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-4">
+                    <div class="space-y-2.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <span class="w-9 h-9 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-center text-base shrink-0">${c.icon}</span>
+                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${
+                          c.highlight
+                            ? 'bg-[var(--secondary)] text-[var(--primary)]'
+                            : 'bg-[var(--background)] text-[var(--muted-foreground)]'
+                        }">${c.tag}</span>
+                      </div>
+                      <div class="space-y-1">
+                        <div class="text-sm font-extrabold leading-snug">${c.title}</div>
+                        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${c.desc}</p>
+                      </div>
+                    </div>
+
+                    <div class="space-y-1.5 pt-2 border-t border-[var(--card-border)]">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-[var(--muted-foreground)]">${c.meta}</span>
+                        <span class="font-bold text-[var(--primary)]">进入 →</span>
+                      </div>
+                      ${
+                        c.progress > 0
+                          ? `<div class="h-1.5 w-full rounded-full bg-[var(--background)] overflow-hidden">
+                              <div class="h-full rounded-full bg-[var(--primary)]" style="width:${c.progress}%"></div>
+                            </div>`
+                          : ''
+                      }
+                    </div>
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+            </section>
+          `
+          ).join('')}
+        </div>
+      `;
+    }
+
+    // ==================== Tab 2B: Focused Course Studio Wrapper ====================
+    function renderCourseStudioShell(courseId, bodyHtml, rightActionHtml = '') {
+      const info = findCourseMeta(courseId);
+      const title = info ? `${info.course.icon} ${info.course.title}` : '专注学习';
+      const groupTitle = info ? info.group.title : '英语基础';
+
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-5 animate-fade">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button data-action="${state.fromToday ? 'back-to-today' : 'back-to-shelf'}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-bold shrink-0">
+                <span>←</span>
+                <span>${state.fromToday ? '返回今天' : '返回英语基础'}</span>
+              </button>
+              <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">${groupTitle} /</span>
+              <h1 class="text-sm sm:text-base font-extrabold truncate">${title}</h1>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${rightActionHtml}
+            </div>
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    // ---- Studio 1: Collocations & General Chunks ----
+    function renderCollocationsStudio() {
+      const isGeneral = state.collocMode === 'general';
+      const filteredGeneral = GENERAL_CHUNKS.filter(
+        (c) => state.gcGroupFilter === 'all' || c.group === state.gcGroupFilter
+      );
+      const filteredAcademic = ACADEMIC_COLLOCS.filter((c) => {
+        if (state.pureEnglishMode && c.topic === 'data_process') return false;
+        return state.acTopicFilter === 'all' || c.topic === state.acTopicFilter;
+      });
+
+      const body = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs">
+              <button data-colloc-mode="general" class="px-3.5 py-1.5 rounded-lg font-bold transition ${
+                isGeneral ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'
+              }">日常通用词块 (145)</button>
+              <button data-colloc-mode="academic" class="px-3.5 py-1.5 rounded-lg font-bold transition ${
+                !isGeneral ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'
+              }">学术写作搭配 (304)</button>
+            </div>
+
+            ${
+              isGeneral
+                ? `
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    ${[
+                      ['all', '全部'],
+                      ['daily_life', '日常高频'],
+                      ['workplace', '职场协作'],
+                      ['connectors', '逻辑衔接'],
+                      ['stance', '态度表达'],
+                    ]
+                      .map(
+                        ([k, l]) => `<button data-gc-group="${k}" class="px-2.5 py-1 rounded-lg border transition ${
+                          state.gcGroupFilter === k
+                            ? 'border-[var(--primary)] bg-[var(--secondary)] font-bold text-[var(--primary)]'
+                            : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]'
+                        }">${l}</button>`
+                      )
+                      .join('')}
+                  </div>
+                `
+                : `
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    ${[
+                      ['all', '全部话题'],
+                      ['environment', '环境'],
+                      ['technology', '科技'],
+                      ...(state.pureEnglishMode ? [] : [['data_process', '图表流程（备考）']]),
+                    ]
+                      .map(
+                        ([k, l]) => `<button data-ac-topic="${k}" class="px-2.5 py-1 rounded-lg border transition ${
+                          state.acTopicFilter === k
+                            ? 'border-[var(--primary)] bg-[var(--secondary)] font-bold text-[var(--primary)]'
+                            : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]'
+                        }">${l}</button>`
+                      )
+                      .join('')}
+                    ${state.pureEnglishMode ? '<span class="text-[var(--success)] font-semibold ml-1">🌱 纯英语模式已隐藏图表话题</span>' : ''}
+                  </div>
+                `
+            }
+          </div>
+
+          <div class="space-y-3">
+            ${(isGeneral ? filteredGeneral : filteredAcademic)
+              .map((item) => {
+                const open = state.expandedChunkId === item.id;
+                return `
+                  <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <button data-expand-chunk="${item.id}" class="text-left flex items-center gap-2.5">
+                        <span class="text-sm font-extrabold">${escapeHtml(item.phrase)}</span>
+                        <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(item.zh)}</span>
+                      </button>
+                      <div class="flex items-center gap-2 text-xs">
+                        <span class="px-2 py-0.5 rounded-full bg-[var(--background)] text-[var(--muted-foreground)]">${item.groupLabel || item.topicLabel}${item.cefr ? ' · ' + item.cefr : ''}</span>
+                        <button data-action="toast-enroll-chunk" class="px-2.5 py-1 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] font-bold">+ 收录复习</button>
+                      </div>
+                    </div>
+                    ${
+                      open
+                        ? `
+                          <div class="pt-3 border-t border-[var(--card-border)] space-y-2.5 text-xs animate-fade">
+                            <p class="text-sm leading-relaxed">${renderLookupText(item.example)}</p>
+                            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                              <div class="text-[var(--muted-foreground)] font-semibold">FSRS 复习正面挖空（显式预置，防分离式短语漏题）：</div>
+                              <div class="font-mono text-[var(--foreground)]">${escapeHtml(item.frontClozeSentence)}</div>
+                            </div>
+                            <div class="text-[var(--muted-foreground)]">数据来源：${item.source || '仓库核心搭配库'} · 点击例句中带虚线的词可打开富查词卡</div>
+                          </div>
+                        `
+                        : ''
+                    }
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+      return renderCourseStudioShell('collocations', body);
+    }
+
+    // ---- Studio 2: Phonetics ----
+    function renderPhoneticsStudio() {
+      const body = `
+        <div class="space-y-4">
+          <div class="inline-flex p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs">
+            ${[
+              ['connected', '连读与弱读'],
+              ['pairs', '易混音对'],
+              ['ipa', '音标发音位'],
+            ]
+              .map(
+                ([id, label]) => `<button data-phon-tab="${id}" class="px-3.5 py-1.5 rounded-lg font-bold transition ${
+                  state.phoneticsTab === id ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'
+                }">${label}</button>`
+              )
+              .join('')}
+          </div>
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-extrabold">
+                  ${state.phoneticsTab === 'connected' ? '高频辅元连读 + 功能词弱读' : state.phoneticsTab === 'pairs' ? '元音长短易混对：/iː/ vs /ɪ/' : '48 音标口型与舌位图'}
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">专注练发音本身，拼写规律已拆分到独立课程</p>
+              </div>
+              <button data-action="toast-play-ref" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0">🔊 听示范</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+                <div class="font-bold text-sm">check it out → /tʃe-kɪ-taʊt/</div>
+                <p class="text-[var(--muted-foreground)]">前词尾辅音与后词首元音自然顺滑拼读，不要逐词停顿。</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+                <div class="font-bold text-sm">figure it out → /fɪɡ-jə-rɪ-taʊt/</div>
+                <p class="text-[var(--muted-foreground)]">搭配高频词块一起练，听辨与口语同步提升。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      return renderCourseStudioShell('phonetics', body);
+    }
+
+    // ---- Studio 3: General Spelling ----
+    function renderSpellingStudio() {
+      const units = [
+        {
+          title: '规律 1 · 重读闭音节双写尾辅音',
+          rule: '末音节重读 + 单元音 + 单辅音结尾 → 双写（点击下方 occur 看详细双写解析）',
+          word: 'occur',
+          progress: '已练 1/1',
+        },
+        {
+          title: '规律 2 · 高频前缀双写与单双字母辨析',
+          rule: '记住词根拼接结构即可告别死记硬背（点击 recommend 看 re- + commend 拆解）',
+          word: 'recommend',
+          progress: '待练习',
+        },
+        {
+          title: '规律 3 · 加后缀去哑音 e 与辅音 + y 变 i',
+          rule: 'manage → manageable，apply → applied，词缀变形一次掌握',
+          word: 'equipment',
+          progress: '待练习',
+        },
+      ];
+
+      const body = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 gap-3">
+            ${units
+              .map(
+                (u) => `
+              <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="space-y-1 max-w-2xl">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-extrabold">${u.title}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-[var(--background)] text-xs text-[var(--muted-foreground)]">${u.progress}</span>
+                  </div>
+                  <p class="text-xs text-[var(--muted-foreground)]">${u.rule}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button data-lookup="${u.word}" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-bold hover:border-[var(--primary)]">🔎 查 ${u.word}</button>
+                  <button data-action="toast-start-unit" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">开始 5 分钟听写</button>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+
+          ${
+            state.pureEnglishMode
+              ? `<div class="p-3.5 rounded-xl bg-[var(--secondary)] text-xs text-[var(--success)] font-semibold">🌱 纯英语模式下已自动隐藏「雅思听力 Section 1 专练」折叠区</div>`
+              : `
+                <div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+                  <button data-action="toggle-ielts-spell-fold" class="w-full flex items-center justify-between text-xs font-bold">
+                    <span>🎯 雅思听力 Section 1 专项听写（人名拼写 / 日期邮编 / 数字）</span>
+                    <span class="text-[var(--muted-foreground)]">${state.showIeltsSpellingFold ? '收起 ▲' : '按需展开 ▼'}</span>
+                  </button>
+                  ${
+                    state.showIeltsSpellingFold
+                      ? `<div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-3 text-xs animate-fade">
+                          <span class="text-[var(--muted-foreground)]">主入口已迁至「雅思实战 → 听力」，此处仅作折叠捷径。</span>
+                          <button data-nav="ielts" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--primary)] font-bold">去雅思听力专练 →</button>
+                        </div>`
+                      : ''
+                  }
+                </div>
+              `
+          }
+        </div>
+      `;
+      return renderCourseStudioShell('spelling', body);
+    }
+
+    // ---- Studio 4: Grammar Spine 12 Lectures ----
+    function renderSpineStudio() {
+      const lessonId = SPINE_CONTENT[state.activeSpineId] ? state.activeSpineId : 'G11';
+      const detail = SPINE_CONTENT[lessonId];
+
+      const body = `
+        <div class="space-y-5">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-[var(--muted-foreground)]">选择课时（共 12 讲 · G10–G12 为 V8.4 新增进阶课）</span>
+              <span class="font-bold text-[var(--primary)]">已完成 8 / 12</span>
+            </div>
+            <div class="flex gap-2 overflow-x-auto pb-1">
+              ${SPINE_LESSONS.map((l) => {
+                const active = l.id === lessonId;
+                return `<button data-spine-lesson="${l.id}" class="px-3 py-2 rounded-xl border text-left shrink-0 transition ${
+                  active
+                    ? 'border-[var(--primary)] bg-[var(--secondary)]'
+                    : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]'
+                }">
+                  <div class="flex items-center gap-1.5 text-xs font-extrabold">
+                    <span>${l.id}</span>
+                    ${l.done ? '<span class="text-[var(--success)]">✓</span>' : ''}
+                    ${l.isNew ? '<span class="text-[var(--primary)]">NEW</span>' : ''}
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${l.title}</div>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-5">
+            <div>
+              <div class="text-xs font-bold text-[var(--primary)]">${detail.subtitle}</div>
+              <h2 class="text-base font-extrabold mt-1">${lessonId} · ${SPINE_LESSONS.find((x) => x.id === lessonId).title}</h2>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2 text-sm leading-relaxed">
+              <div class="text-xs font-bold text-[var(--muted-foreground)]">一句话抓住核心骨架</div>
+              <p>${detail.takeaway}</p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[var(--muted-foreground)]">地道例句（点虚线词直接看完整用法/变形/避坑卡）</div>
+              ${detail.examples
+                .map((ex) => `<div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-sm">${renderLookupText(ex)}</div>`)
+                .join('')}
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3 text-xs">
+              <div class="font-extrabold text-sm">⚡ 随堂一题自测（做完自动沉淀 1 张 rule 巩固卡进复习本）</div>
+              <div class="text-sm">${detail.quizQ}</div>
+              <div class="space-y-2">
+                ${detail.quizOpts
+                  .map((opt, idx) => {
+                    const answered = state.spineQuizOpt !== null;
+                    const isRight = idx === detail.quizRight;
+                    const chosen = state.spineQuizOpt === idx;
+                    let cls = 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]';
+                    if (answered) {
+                      if (isRight) cls = 'border-[var(--success)] bg-[var(--secondary)] font-bold text-[var(--success)]';
+                      else if (chosen) cls = 'border-[var(--error)] text-[var(--error)]';
+                      else cls = 'opacity-50 border-[var(--border)]';
+                    }
+                    return `<button data-spine-opt="${idx}" ${answered ? 'disabled' : ''} class="w-full text-left px-3.5 py-2.5 rounded-xl border transition ${cls}">
+                      <span class="font-mono font-bold mr-2">${String.fromCharCode(65 + idx)}.</span>${opt}
+                    </button>`;
+                  })
+                  .join('')}
+              </div>
+              ${
+                state.spineQuizOpt !== null
+                  ? `<div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--success)] space-y-1.5 animate-fade">
+                      <div class="font-bold text-[var(--success)]">✓ 解析：${detail.quizExplain}</div>
+                      <div class="text-[var(--primary)] font-bold">📥 已自动沉淀 1 张 <code>rule:atom:clinic:spine_${lessonId.toLowerCase()}</code> 巩固卡至 FSRS 复习本！</div>
+                    </div>`
+                  : ''
+              }
+            </div>
+          </article>
+        </div>
+      `;
+      return renderCourseStudioShell('spine', body);
+    }
+
+    // ---- Studio 5: Chinese-Output Redlines ----
+    function renderRedlinesStudio() {
+      const active = REDLINE_CARDS.find((r) => r.id === state.activeRedlineId) || REDLINE_CARDS[0];
+      const revealed = Boolean(state.redlineRevealed[active.id]);
+
+      const body = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-5 space-y-2">
+            ${REDLINE_CARDS.map((r) => {
+              const isSel = r.id === active.id;
+              return `<button data-redline-id="${r.id}" class="w-full text-left p-3.5 rounded-xl border transition ${
+                isSel ? 'border-[var(--primary)] bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]'
+              }">
+                <div class="flex items-center justify-between gap-2 text-xs font-extrabold">
+                  <span>${r.title}</span>
+                  <span class="${r.status === 'passed' ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${r.status === 'passed' ? '已通关 ✓' : '待练'}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">${r.desc}</p>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div class="md:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+            <div>
+              <h2 class="text-sm font-extrabold">${active.title}</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">${active.desc}</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+              <div class="text-xs font-bold text-[var(--error)]">先自己找错（零剧透，点击下方按钮再看修正）：</div>
+              <div class="text-sm font-semibold">${renderLookupText(active.bad)}</div>
+            </div>
+
+            ${
+              revealed
+                ? `
+                  <div class="p-4 rounded-xl bg-[var(--secondary)] border border-[var(--success)] space-y-2 text-xs animate-fade">
+                    <div class="font-bold text-[var(--success)]">✓ 正确表达</div>
+                    <div class="text-sm font-bold text-[var(--foreground)]">${renderLookupText(active.good)}</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${active.why}</p>
+                  </div>
+                `
+                : `
+                  <button data-reveal-redline="${active.id}" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
+                    我看出来了，核对修正与原因
+                  </button>
+                `
+            }
+
+            <div class="pt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">已彻底清除 Task 1 流程图/考官扣分措辞</span>
+              <button data-action="toast-start-unit" class="font-bold text-[var(--primary)] hover:underline">开始本组 5 分钟专项练 →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return renderCourseStudioShell('redlines', body);
+    }
+
+    // ---- Studio 6: Sentence Builder ----
+    function renderBuilderStudio() {
+      const body = `
+        <div class="max-w-2xl mx-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span class="font-bold text-[var(--primary)]">第 63 / 80 句 · 动词配价进阶（V8.4 新增）</span>
+            <span>提交前严格零剧透</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+            <div class="text-xs text-[var(--muted-foreground)]">请用英文自然表达：</div>
+            <div class="text-base font-extrabold">我建议把每周例会改到周五上午，这样可以避免耽误项目上线。</div>
+          </div>
+
+          <textarea id="sb-textarea" rows="3" placeholder="先凭自己语感打一句英文，再看参考与解析..." class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 text-sm focus:outline-none focus:border-[var(--primary)]">${escapeHtml(state.sbInput)}</textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <button data-action="toggle-sb-hint" class="px-3 py-1.5 rounded-lg border border-[var(--border)] font-bold hover:border-[var(--primary)]">
+              ${state.sbShowHint ? '🙈 隐藏提示' : '💡 需要一点提示（默认隐藏）'}
+            </button>
+            <div class="flex items-center gap-2">
+              <button data-action="sb-giveup" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] font-bold">直接看参考</button>
+              <button data-action="sb-submit" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">提交核对</button>
+            </div>
+          </div>
+
+          ${
+            state.sbShowHint
+              ? `<div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] animate-fade">
+                  提示：留意 <strong>suggest + doing</strong> 与 <strong>avoid + doing</strong> 的动词配价结构。
+                </div>`
+              : ''
+          }
+
+          ${
+            state.sbSubmitted
+              ? `
+                <div class="pt-4 border-t border-[var(--border)] space-y-3 text-xs animate-fade">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                      <div class="font-bold text-[var(--primary)]">自然口语版（点虚线词看富查词卡）</div>
+                      <p class="text-sm">${renderLookupText('I suggest moving our weekly meeting to Friday morning to avoid delaying the launch.')}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                      <div class="font-bold text-[var(--success)]">正式书面版</div>
+                      <p class="text-sm">${renderLookupText('I recommend rescheduling the weekly meeting to Friday morning so that we can avoid delaying the release.')}</p>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button data-action="toast-sb-enroll" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--primary)] border border-[var(--primary)] font-bold">⭐ 收录本句型进 FSRS</button>
+                    <button data-action="toggle-sb-recorder" class="font-bold text-[var(--primary)] hover:underline">
+                      ${state.sbShowRecorder ? '收起跟读 ▲' : '🎙️ 顺手跟读一遍 ▼'}
+                    </button>
+                  </div>
+
+                  ${
+                    state.sbShowRecorder
+                      ? `
+                        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3 animate-fade">
+                          <div class="space-y-0.5">
+                            <div class="font-bold">行内跟读对比（仅存内存，退出释放）</div>
+                            <div class="text-[var(--muted-foreground)]">重音参考：sug·GEST · MOV·ing · a·VOID</div>
+                          </div>
+                          <div class="flex items-center gap-2">
+                            <button data-action="toast-play-ref" class="px-3 py-1.5 rounded-lg border border-[var(--border)] font-bold">🔊 听原声</button>
+                            <button data-action="toggle-sb-rec" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+                              ${state.sbRecState === 'recording' ? '⏹ 停止录制' : '🎙️ 录一句'}
+                            </button>
+                            ${state.sbRecState === 'ready' ? `<button data-action="toast-play-mine" class="px-3 py-1.5 rounded-lg border border-[var(--success)] text-[var(--success)] font-bold">▶️ 听我的</button>` : ''}
+                          </div>
+                        </div>
+                      `
+                      : ''
+                  }
+                </div>
+              `
+              : ''
+          }
+        </div>
+      `;
+      return renderCourseStudioShell('builder', body);
+    }
+
+    // ---- Studio 7: 100 Sentences ----
+    function renderS100Studio() {
+      const body = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs">
+            <span>🔗 本句涉及「定语从句 + 动词配价」，看不懂可随时跳回骨架课</span>
+            <button data-jump-spine="G11" class="font-bold text-[var(--primary)] hover:underline">去读《语法骨架 · G11 动词配价》→</button>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-[var(--muted-foreground)]">长难句 #14 / 100</span>
+              <label class="inline-flex items-center gap-2 cursor-pointer font-bold">
+                <input id="s100-hide-chk" type="checkbox" ${state.s100HideSentence ? 'checked' : ''} class="accent-[var(--primary)]" />
+                <span>隐藏原句做反译练习</span>
+              </label>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+              ${
+                state.s100HideSentence
+                  ? `<div class="text-sm font-bold text-[var(--muted-foreground)]">🙈 原句已隐藏，请看下方中文尝试口头或打字回译</div>`
+                  : `<p class="text-base font-semibold leading-relaxed">${renderLookupText('People who avoid checking reliable information often rely on outdated equipment, which slows down the entire team.')}</p>`
+              }
+              <p class="text-xs text-[var(--muted-foreground)] pt-1">中文：回避核实可靠信息的人往往会依赖过时的设备，这会拖慢整个团队的进度。</p>
+            </div>
+          </div>
+        </div>
+      `;
+      return renderCourseStudioShell('s100', body);
+    }
+
+    // ---- Studio 8: Family Album USA ----
+    function renderFausaStudio() {
+      const body = `
+        <div class="space-y-3">
+          ${FAUSA_LINES.map((line) => {
+            const isActive = state.fausaActiveLine === line.idx;
+            return `
+              <div class="rounded-2xl border p-4 space-y-3 transition ${
+                isActive ? 'border-[var(--primary)] bg-[var(--card)]' : 'border-[var(--border)] bg-[var(--card)] opacity-85'
+              }">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="space-y-1 flex-1">
+                    <button data-fausa-line="${line.idx}" class="text-xs font-bold text-[var(--primary)]">第 ${line.idx} 句 · ${line.speaker}</button>
+                    <div class="text-sm font-semibold leading-relaxed">${renderLookupText(line.en)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${line.zh}</div>
+                  </div>
+                  <button data-fausa-toggle-shadow="${line.idx}" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-bold hover:border-[var(--primary)] shrink-0">
+                    ${isActive && state.fausaShadowOpen ? '收起跟读' : '🎙️ 跟读本句'}
+                  </button>
+                </div>
+
+                ${
+                  isActive && state.fausaShadowOpen
+                    ? `
+                      <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-3 text-xs animate-fade">
+                        <div class="space-y-1">
+                          <div class="font-bold">🔒 跟读锁定第 ${line.idx} 句（单句专注，不自动切句）</div>
+                          <div class="text-[var(--muted-foreground)]">重音参考词：${line.stressTargets.map((w) => `<span class="px-1.5 py-0.5 rounded bg-[var(--background)] font-bold text-[var(--foreground)] mr-1">${w}</span>`).join('')}</div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                          <button data-action="toast-play-ref" class="px-3 py-1.5 rounded-lg border border-[var(--border)] font-bold">🔊 听原声</button>
+                          <button data-action="toggle-fausa-rec" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+                            ${state.fausaRecState === 'recording' ? '⏹ 停止录制' : '🎙️ 重新录制'}
+                          </button>
+                          ${state.fausaRecState === 'ready' ? `<button data-action="toast-play-mine" class="px-3 py-1.5 rounded-lg border border-[var(--success)] text-[var(--success)] font-bold">▶️ 听我的跟读</button>` : ''}
+                        </div>
+                      </div>
+                    `
+                    : ''
+                }
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      return renderCourseStudioShell('fausa', body, `<span class="text-xs text-[var(--muted-foreground)]">Act 1 · 46th Street</span>`);
+    }
+
+    function renderPlaceholderStudio(courseId) {
+      const info = findCourseMeta(courseId);
+      const body = `
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-3 text-xs">
+          <div class="text-sm font-extrabold">${info.course.icon} ${info.course.title}（既有成熟模块 · 独立专注页）</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${info.course.desc}。保留全部既有功能，去掉顶部套娃标签，点开即进入干净专注工作区。</p>
+          <div class="pt-2">
+            <button data-action="back-to-shelf" class="px-3.5 py-2 rounded-xl bg-[var(--secondary)] text-[var(--primary)] font-bold">← 返回英语基础书架</button>
+          </div>
+        </div>
+      `;
+      return renderCourseStudioShell(courseId, body);
+    }
+
+    // ==================== Tab 3: IELTS ====================
+    function renderIelts() {
+      if (state.ieltsPlayerOpen) {
+        return `
+          <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-5 animate-fade">
+            <div class="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+              <button data-action="exit-ielts-atom" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-bold">
+                ← 退出练习并返回雅思听力
+              </button>
+              <span class="text-xs text-[var(--muted-foreground)]">AtomUnitPlayer · 独立全屏模式</span>
+            </div>
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-3">
+              <h2 class="text-base font-extrabold">🎯 Section 1 专练：人名拼写 / 日期 / 邮编听写</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">退出后精准回到 <code>#/ielts/listening</code>，不再误跳去写作页。</p>
+              <button data-action="exit-ielts-atom" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">验证完成并精准返回</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-5 animate-fade">
+          <div>
+            <h1 class="text-lg font-extrabold">雅思实战 · 听力模块</h1>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">备考专属听写已收归此处，保持「英语基础」纯净通用</p>
+          </div>
+          ${
+            state.ieltsReturnNotice
+              ? `<div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--success)] text-xs font-bold text-[var(--success)] animate-fade">${state.ieltsReturnNotice}</div>`
+              : ''
+          }
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-sm font-extrabold">🎧 Section 1 高频失分听写专练（人名 / 日期 / 邮编 / 数字）</div>
+              <p class="text-xs text-[var(--muted-foreground)]">点击进入 5 分钟专练，退出后精准回到当前听力视图</p>
+            </div>
+            <button data-action="open-ielts-atom" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">开始专练 →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== Tab 4: Profile & Settings ====================
+    function renderProfile() {
+      return `
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-4 animate-fade">
+          <h1 class="text-lg font-extrabold">我的档案与设置</h1>
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1 max-w-xl">
+              <div class="text-sm font-extrabold">纯英语模式（仓库既有设置开关）</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                关闭时：英语基础 + 雅思备考两条线一起安排；开启后：只学日常与职场英语，自动隐藏雅思倒计时、Section 1 听写与 Task 1 图表搭配。
+              </p>
+            </div>
+            <button data-action="toggle-pure" class="px-4 py-2 rounded-xl text-xs font-bold shrink-0 ${
+              state.pureEnglishMode ? 'bg-[var(--success)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]'
+            }">${state.pureEnglishMode ? '纯英语模式：已开启' : '纯英语模式：关'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== Upgraded Rich Word Lookup Card (GlobalWordLookupLayer) ====================
+    function renderRichLookupModal() {
+      if (!state.lookupWord) return '';
+      const entry = WORD_USAGE_DB[state.lookupWord];
+      if (!entry) return '';
+      const isEnrolled = Boolean(state.enrolledWords[entry.word]);
+
+      return `
+        <div data-action="close-lookup" class="fixed inset-0 z-[100] bg-black/45 flex items-center justify-center p-3 sm:p-4">
+          <div data-stop-prop="1" class="animate-fade w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] flex flex-col">
+            <!-- 1. Word Header: Word + Audio + IPA + Stress + CEFR -->
+            <div class="p-5 pb-4 border-b border-[var(--card-border)] flex items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xl font-extrabold tracking-tight">${entry.word}</span>
+                  <button data-action="toast-play-ref" class="px-2 py-0.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold" title="播放离线发音">🔊 ${entry.ipa}</button>
+                  <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-xs font-bold text-[var(--primary)]">${entry.pos} · ${entry.cefr}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                  <span>重音音节：<strong class="text-[var(--foreground)] font-mono">${entry.syllables}</strong></span>
+                  <span>·</span>
+                  <span class="text-sm font-bold text-[var(--foreground)]">${entry.zh}</span>
+                </div>
+              </div>
+              <button data-action="close-lookup" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-bold shrink-0">✕</button>
+            </div>
+
+            <!-- Scrollable Rich Content -->
+            <div class="p-5 space-y-4 text-xs">
+              <!-- 2. Grammar & Valency Tags -->
+              <div class="space-y-1.5">
+                <div class="font-bold text-[var(--muted-foreground)]">核心词性与用法</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${entry.grammarTags
+                    .map(
+                      (t) => `<span class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--primary)] font-bold">${escapeHtml(t)}</span>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <!-- 3. Word Forms & Spelling Rule -->
+              ${
+                entry.forms && entry.forms.length
+                  ? `
+                    <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+                      <div class="font-bold text-[var(--muted-foreground)]">词形变化与拼写要点</div>
+                      <div class="flex flex-wrap gap-x-4 gap-y-1">
+                        ${entry.forms
+                          .map((f) => `<span><span class="text-[var(--muted-foreground)]">${f.label}：</span><strong class="font-mono text-[var(--foreground)]">${escapeHtml(f.value)}</strong></span>`)
+                          .join('')}
+                      </div>
+                      ${
+                        entry.spellingNote
+                          ? `<div class="pt-1.5 border-t border-[var(--card-border)] text-[var(--foreground)] leading-relaxed">✏️ ${escapeHtml(entry.spellingNote)}</div>`
+                          : ''
+                      }
+                    </div>
+                  `
+                  : ''
+              }
+
+              <!-- 4. High-Frequency Pitfall Redline -->
+              ${
+                entry.pitfall
+                  ? `
+                    <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--error)] space-y-1.5">
+                      <div class="font-extrabold text-[var(--error)]">⚠️ 中式常见误区</div>
+                      <div class="line-through text-[var(--muted-foreground)]">❌ ${escapeHtml(entry.pitfall.wrong)}</div>
+                      <div class="font-bold text-[var(--success)]">✓ ${escapeHtml(entry.pitfall.right)}</div>
+                      <p class="text-[var(--muted-foreground)] leading-relaxed pt-0.5">${escapeHtml(entry.pitfall.note)}</p>
+                    </div>
+                  `
+                  : ''
+              }
+
+              <!-- 5. Word Family (MorphyNet) -->
+              ${
+                entry.family && entry.family.length
+                  ? `
+                    <div class="space-y-1.5">
+                      <div class="font-bold text-[var(--muted-foreground)]">同根词族（MorphyNet）</div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${entry.family
+                          .map(
+                            (f) => `<div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex items-baseline justify-between gap-2">
+                              <span class="font-bold text-[var(--foreground)]">${escapeHtml(f.word)} <span class="font-normal text-[var(--primary)]">${escapeHtml(f.pos)}</span></span>
+                              <span class="text-[var(--muted-foreground)] text-right">${escapeHtml(f.zh)}</span>
+                            </div>`
+                          )
+                          .join('')}
+                      </div>
+                    </div>
+                  `
+                  : ''
+              }
+
+              <!-- 6. High-Frequency Collocations + Bilingual Example -->
+              <div class="space-y-2">
+                <div class="font-bold text-[var(--muted-foreground)]">高频搭配与语境例句</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${entry.collocations
+                    .map(
+                      (c) => `<span class="px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">
+                        <strong class="text-[var(--foreground)]">${escapeHtml(c.en)}</strong>
+                        <span class="text-[var(--muted-foreground)] ml-1">${escapeHtml(c.zh)}</span>
+                      </span>`
+                    )
+                    .join('')}
+                </div>
+                <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="text-sm font-semibold leading-relaxed">${escapeHtml(entry.example.en)}</p>
+                    <button data-action="toast-play-ref" class="px-2 py-0.5 rounded border border-[var(--border)] shrink-0 font-bold">🔊</button>
+                  </div>
+                  <p class="text-[var(--muted-foreground)]">${escapeHtml(entry.example.zh)}</p>
+                </div>
+              </div>
+
+              <!-- Quick Switch Other Sample Words (Prototype Convenience) -->
+              <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-1.5">
+                <span class="text-[var(--muted-foreground)]">切换示例词：</span>
+                ${Object.keys(WORD_USAGE_DB)
+                  .map(
+                    (w) => `<button data-lookup="${w}" class="px-2 py-0.5 rounded-md border text-xs font-bold ${
+                      w === entry.word
+                        ? 'border-[var(--primary)] bg-[var(--secondary)] text-[var(--primary)]'
+                        : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+                    }">${w}</button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <!-- 7. Sticky Bottom Action Bar -->
+            <div class="px-5 py-3.5 border-t border-[var(--card-border)] bg-[var(--background)] rounded-b-2xl flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-[var(--muted-foreground)]">离线源：${entry.source}</span>
+              <button data-enroll-word="${entry.word}" class="px-4 py-2 rounded-xl font-bold transition ${
+                isEnrolled
+                  ? 'bg-[var(--secondary)] text-[var(--success)] border border-[var(--success)]'
+                  : 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+              }">${isEnrolled ? '✓ 已收入 FSRS 复习本' : '+ 连同语境收入复习本'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== Main Render ====================
+    function renderMain() {
+      if (state.topTab === 'today') return renderToday();
+      if (state.topTab === 'ielts') return renderIelts();
+      if (state.topTab === 'profile') return renderProfile();
+
+      if (!state.activeCourse) return renderFoundationShelf();
+      if (state.activeCourse === 'collocations') return renderCollocationsStudio();
+      if (state.activeCourse === 'phonetics') return renderPhoneticsStudio();
+      if (state.activeCourse === 'spelling') return renderSpellingStudio();
+      if (state.activeCourse === 'spine') return renderSpineStudio();
+      if (state.activeCourse === 'redlines') return renderRedlinesStudio();
+      if (state.activeCourse === 'builder') return renderBuilderStudio();
+      if (state.activeCourse === 's100') return renderS100Studio();
+      if (state.activeCourse === 'fausa') return renderFausaStudio();
+      return renderPlaceholderStudio(state.activeCourse);
+    }
+
+    function render() {
+      const activeId = document.activeElement ? document.activeElement.id : null;
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        ${renderHeader()}
+        <main class="flex-1">
+          ${renderMain()}
+        </main>
+        ${renderRichLookupModal()}
+        ${
+          state.toast
+            ? `<div class="fixed bottom-5 right-5 z-[120] max-w-sm rounded-xl bg-[var(--foreground)] text-[var(--background)] px-4 py-2.5 text-xs font-bold animate-fade">${escapeHtml(state.toast)}</div>`
+            : ''
+        }
+      `;
+      bindEvents();
+      if (activeId) {
+        const el = document.getElementById(activeId);
+        if (el) {
+          el.focus();
+          if (typeof el.setSelectionRange === 'function' && el.value) {
+            el.setSelectionRange(el.value.length, el.value.length);
+          }
+        }
+      }
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('[data-stop-prop]').forEach((el) => {
+        el.addEventListener('click', (e) => e.stopPropagation());
+      });
+
+      document.querySelectorAll('[data-nav]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.topTab = el.getAttribute('data-nav');
+          if (state.topTab === 'foundation') {
+            state.activeCourse = null;
+            state.fromToday = false;
+          }
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-open-course]').forEach((el) => {
+        el.addEventListener('click', () => openCourse(el.getAttribute('data-open-course'), false));
+      });
+
+      document.querySelectorAll('[data-open-course-today]').forEach((el) => {
+        el.addEventListener('click', () => openCourse(el.getAttribute('data-open-course-today'), true));
+      });
+
+      document.querySelectorAll('[data-today-slot]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.todayClinicKind = el.getAttribute('data-today-slot');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-colloc-mode]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.collocMode = el.getAttribute('data-colloc-mode');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-gc-group]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.gcGroupFilter = el.getAttribute('data-gc-group');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-ac-topic]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.acTopicFilter = el.getAttribute('data-ac-topic');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-expand-chunk]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const id = el.getAttribute('data-expand-chunk');
+          state.expandedChunkId = state.expandedChunkId === id ? null : id;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-phon-tab]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.phoneticsTab = el.getAttribute('data-phon-tab');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-spine-lesson]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const id = el.getAttribute('data-spine-lesson');
+          if (!SPINE_CONTENT[id]) {
+            showToast(`课时 ${id} 保持既有内容，本原型重点展示 V8.4 新增的 G10–G12 进阶课`);
+            return;
+          }
+          state.activeSpineId = id;
+          state.spineQuizOpt = null;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-spine-opt]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.spineQuizOpt = Number(el.getAttribute('data-spine-opt'));
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-redline-id]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.activeRedlineId = el.getAttribute('data-redline-id');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-reveal-redline]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.redlineRevealed[el.getAttribute('data-reveal-redline')] = true;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-jump-spine]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.activeSpineId = el.getAttribute('data-jump-spine');
+          state.spineQuizOpt = null;
+          openCourse('spine', false);
+        });
+      });
+
+      document.querySelectorAll('[data-fausa-line]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.fausaActiveLine = Number(el.getAttribute('data-fausa-line'));
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-fausa-toggle-shadow]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const idx = Number(el.getAttribute('data-fausa-toggle-shadow'));
+          if (state.fausaActiveLine === idx) {
+            state.fausaShadowOpen = !state.fausaShadowOpen;
+          } else {
+            state.fausaActiveLine = idx;
+            state.fausaShadowOpen = true;
+          }
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-lookup]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openLookup(el.getAttribute('data-lookup'));
+        });
+      });
+
+      document.querySelectorAll('[data-enroll-word]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const w = el.getAttribute('data-enroll-word');
+          state.enrolledWords[w] = true;
+          showToast(`✅ 已将 ${w} 连同原句语境收录进 FSRS 复习本`);
+        });
+      });
+
+      const sbArea = document.getElementById('sb-textarea');
+      if (sbArea) {
+        sbArea.addEventListener('input', (e) => {
+          state.sbInput = e.target.value;
+        });
+      }
+
+      const s100Chk = document.getElementById('s100-hide-chk');
+      if (s100Chk) {
+        s100Chk.addEventListener('change', (e) => {
+          state.s100HideSentence = e.target.checked;
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-action]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const act = el.getAttribute('data-action');
+          if (act === 'toggle-pure') {
+            state.pureEnglishMode = !state.pureEnglishMode;
+            showToast(
+              state.pureEnglishMode
+                ? '🌱 纯英语模式已开启：隐藏雅思图表话题与 Section 1 折叠区'
+                : '🎯 纯英语模式已关闭：恢复显示全部备考专项'
+            );
+          } else if (act === 'close-lookup') {
+            state.lookupWord = null;
+            render();
+          } else if (act === 'back-to-shelf') {
+            state.activeCourse = null;
+            state.fromToday = false;
+            render();
+          } else if (act === 'back-to-today') {
+            state.topTab = 'today';
+            state.activeCourse = null;
+            state.fromToday = false;
+            render();
+          } else if (act === 'toggle-fsrs-flip') {
+            state.todayFsrsFlipped = !state.todayFsrsFlipped;
+            render();
+          } else if (act === 'toggle-ielts-spell-fold') {
+            state.showIeltsSpellingFold = !state.showIeltsSpellingFold;
+            render();
+          } else if (act === 'toggle-sb-hint') {
+            state.sbShowHint = !state.sbShowHint;
+            render();
+          } else if (act === 'sb-submit') {
+            if (!state.sbInput.trim()) {
+              showToast('请先输入英文句子，或点“直接看参考”');
+              return;
+            }
+            state.sbSubmitted = true;
+            render();
+          } else if (act === 'sb-giveup') {
+            state.sbSubmitted = true;
+            render();
+          } else if (act === 'toggle-sb-recorder') {
+            state.sbShowRecorder = !state.sbShowRecorder;
+            render();
+          } else if (act === 'toggle-sb-rec') {
+            state.sbRecState = state.sbRecState === 'recording' ? 'ready' : 'recording';
+            render();
+          } else if (act === 'toggle-fausa-rec') {
+            state.fausaRecState = state.fausaRecState === 'recording' ? 'ready' : 'recording';
+            render();
+          } else if (act === 'open-ielts-atom') {
+            state.ieltsPlayerOpen = true;
+            state.ieltsReturnNotice = '';
+            render();
+          } else if (act === 'exit-ielts-atom') {
+            state.ieltsPlayerOpen = false;
+            state.ieltsReturnNotice = '✅ 已精准返回 #/ielts/listening';
+            render();
+          } else if (act === 'toast-fsrs-rate') {
+            state.todayFsrsFlipped = false;
+            showToast('✅ 已记录记忆反馈，切换下一张到期卡');
+          } else if (act === 'toast-enroll-chunk') {
+            showToast('✅ 已将词块连同显式挖空例句收录进复习本');
+          } else if (act === 'toast-play-ref') {
+            showToast('🔊 模拟播放离线发音');
+          } else if (act === 'toast-play-mine') {
+            showToast('▶️ 模拟回放我的临时跟读（Safari 手势安全）');
+          } else if (act === 'toast-sb-enroll') {
+            showToast('✅ 已收录本句型至 FSRS 复习本');
+          } else if (act === 'toast-start-unit') {
+            showToast('🩺 将打开 5 分钟三步专项练习');
+          }
+        });
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.lookupWord) {
+        state.lookupWord = null;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
