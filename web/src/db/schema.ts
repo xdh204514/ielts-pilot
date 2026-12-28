@@ -28,6 +28,7 @@ import {
   V8ClinicOutputCardsPackSchema,
   V8ClinicPhoneticsPackSchema,
   V8ClinicSpellingPackSchema,
+  V8FoundationSpinePackSchema,
   V8GradedReadingPackSchema,
   V8IeltsDrillsPackSchema,
   V8IeltsGuidesPackSchema,
@@ -44,6 +45,7 @@ import {
   type V8ClinicOutputCardsPack,
   type V8ClinicPhoneticsPack,
   type V8ClinicSpellingPack,
+  type V8FoundationSpinePack,
   type V8GradedReadingPack,
   type V8IeltsDrillsPack,
   type V8IeltsGuidesPack,
@@ -241,6 +243,7 @@ function resolvePackUrl(relPath: string): string {
 let cachedManifestV8: V8Manifest | null = null;
 let cachedCatV8: V8CatPlacementPack | null = null;
 let cachedGuidesV8: V8IeltsGuidesPack | null = null;
+let cachedFoundationSpineV8: V8FoundationSpinePack | null = null;
 let cachedDrillsV8: V8IeltsDrillsPack | null = null;
 let cachedParaphraseV8: V8ParaphraseBank | null = null;
 let cachedSentencesV8: V8Sentences100Pack | null = null;
@@ -257,6 +260,7 @@ export function clearV8MemoryCaches(): void {
   cachedManifestV8 = null;
   cachedCatV8 = null;
   cachedGuidesV8 = null;
+  cachedFoundationSpineV8 = null;
   cachedDrillsV8 = null;
   cachedParaphraseV8 = null;
   cachedSentencesV8 = null;
@@ -297,6 +301,13 @@ export async function loadV8IeltsGuides(): Promise<V8IeltsGuidesPack> {
   const raw = await fetchJsonPack('v8/ielts_guides.json');
   cachedGuidesV8 = V8IeltsGuidesPackSchema.parse(raw);
   return cachedGuidesV8;
+}
+
+export async function loadV8FoundationSpine(): Promise<V8FoundationSpinePack> {
+  if (cachedFoundationSpineV8) return cachedFoundationSpineV8;
+  const raw = await fetchJsonPack('v8/foundation_spine.json');
+  cachedFoundationSpineV8 = V8FoundationSpinePackSchema.parse(raw);
+  return cachedFoundationSpineV8;
 }
 
 export async function loadV8IeltsDrills(): Promise<V8IeltsDrillsPack> {

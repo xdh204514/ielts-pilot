@@ -1,7 +1,13 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Headphones, Volume2 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
-import { loadV8ClinicPhonetics, recordAtomProgress, recordPracticeActivity } from '../../db/db';
+import {
+  getStudyDayKey,
+  loadV8ClinicPhonetics,
+  markFlowStepDone,
+  recordAtomProgress,
+  recordPracticeActivity,
+} from '../../db/db';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
 import { MinimalPairDrill } from '../drills/MinimalPairDrill';
@@ -12,7 +18,8 @@ const GrammarSpinePanel = lazyWithRetry(() =>
   import('./GrammarSpinePanel').then((m) => ({ default: m.GrammarSpinePanel }))
 );
 
-interface PhoneticsClinicPanelProps {
+export interface PhoneticsClinicPanelProps {
+  initialSubTab?: 'pairs' | 'stress' | 'connected';
   onBack?: () => void;
   onNotify: (msg: string) => void;
 }
@@ -24,14 +31,21 @@ interface PhoneticsClinicPanelProps {
  *   (strictly NO redundant isolated `stress_tap` drills per §2.2).
  */
 export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
+  initialSubTab,
   onBack,
   onNotify,
 }) => {
   const [pack, setPack] = useState<V8ClinicPhoneticsPack | null>(null);
   const [loading, setLoading] = useState(true);
-  const [subTab, setSubTab] = useState<'pairs' | 'stress' | 'connected'>('pairs');
+  const [subTab, setSubTab] = useState<'pairs' | 'stress' | 'connected'>(initialSubTab || 'pairs');
   const [groupIdx, setGroupIdx] = useState(0);
   const [solvedGroups, setSolvedGroups] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (initialSubTab) {
+      setSubTab(initialSubTab);
+    }
+  }, [initialSubTab]);
 
   useEffect(() => {
     let alive = true;
@@ -81,6 +95,13 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
         score: Math.max(pct, count >= 4 ? 80 : pct),
         markMastered: count >= 4,
       });
+      if (count >= 4) {
+        try {
+          await markFlowStepDone(`step_clinic_${getStudyDayKey()}`);
+        } catch {
+          // Non-blocking daily step checkoff
+        }
+      }
       await recordPracticeActivity({ field: 'listeningCount', delta: activeGroup.items.length });
       onNotify(
         count >= 4

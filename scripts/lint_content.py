@@ -132,6 +132,7 @@ def load_v8_packs() -> Dict[str, Tuple[Path, Any]]:
         PACKS_DIR / "lookup_dict.json",
         V8_DIR / "manifest.json",
         V8_DIR / "cat_placement.json",
+        V8_DIR / "foundation_spine.json",
         V8_DIR / "ielts_guides.json",
         V8_DIR / "ielts_drills.json",
         V8_DIR / "paraphrase_bank.json",
@@ -178,7 +179,7 @@ def collect_v8_mcqs(packs: Dict[str, Tuple[Path, Any]]) -> List[Dict[str, Any]]:
                 "isCat": True,
             })
 
-    # 2. IELTS Guides & Foundation Grammar quickChecks
+    # 2. IELTS Guides & Foundation Spine quickChecks
     g_path, g_data = packs["ielts_guides.json"]
     g_rel = rel_path(g_path)
     all_guides = list(g_data.get("foundationGrammarGuides", []))
@@ -190,6 +191,21 @@ def collect_v8_mcqs(packs: Dict[str, Tuple[Path, Any]]) -> List[Dict[str, Any]]:
             items.append({
                 "category": "guide_quickCheck",
                 "file": g_rel,
+                "itemId": g["guideId"],
+                "prompt": qc.get("question", ""),
+                "rawOptions": qc["options"],
+                "rawCorrectIndex": qc["correctIndex"],
+                "isCat": False,
+            })
+
+    fs_path, fs_data = packs["foundation_spine.json"]
+    fs_rel = rel_path(fs_path)
+    for g in fs_data.get("cards", []):
+        qc = g.get("quickCheck")
+        if qc and isinstance(qc.get("options"), list):
+            items.append({
+                "category": "foundation_spine_quickCheck",
+                "file": fs_rel,
                 "itemId": g["guideId"],
                 "prompt": qc.get("question", ""),
                 "rawOptions": qc["options"],
@@ -707,6 +723,9 @@ def run_all_rules() -> List[RuleReport]:
     cs_path, cs_data = packs["clinic_spelling_units.json"]
     for u in cs_data.get("units", []):
         check_source_obj(rel_path(cs_path), u["atomId"], u)
+    fs_src_path, fs_src_data = packs["foundation_spine.json"]
+    for fc in fs_src_data.get("cards", []):
+        check_source_obj(rel_path(fs_src_path), fc.get("guideId", "?"), fc)
     if "clinic_output_cards.json" in packs:
         co_path, co_data = packs["clinic_output_cards.json"]
         for c in co_data.get("cards", []):
@@ -1006,14 +1025,14 @@ def run_all_rules() -> List[RuleReport]:
             if c["atomId"] not in registered_atoms:
                 r_atom.add_hit(rel_path(co_path), c["atomId"], f"排雷卡 atomId 未注册至 manifest: {c['atomId']!r}")
 
-    # Check ielts_guides.json foundationGrammarGuides spineAtomId
-    ig_path, ig_data = packs["ielts_guides.json"]
-    for gc in ig_data.get("foundationGrammarGuides", []):
+    # Check foundation_spine.json spineAtomId
+    fs_atom_path, fs_atom_data = packs["foundation_spine.json"]
+    for gc in fs_atom_data.get("cards", []):
         sp_aid = gc.get("spineAtomId")
         if sp_aid:
             atom_refs_checked += 1
             if sp_aid not in registered_atoms:
-                r_atom.add_hit(rel_path(ig_path), gc.get("guideId", sp_aid), f"骨架微课 spineAtomId 未注册至 manifest: {sp_aid!r}")
+                r_atom.add_hit(rel_path(fs_atom_path), gc.get("guideId", sp_aid), f"骨架微课 spineAtomId 未注册至 manifest: {sp_aid!r}")
 
     # Check atomStore.ts ERROR_TAG_TO_ATOM_IDS references
     atom_store_path = WEB_SRC_DIR / "db" / "atomStore.ts"
@@ -1093,26 +1112,47 @@ def run_all_rules() -> List[RuleReport]:
     reports.append(r_topic)
 
     # -------------------------------------------------------------------------
-    # 17. L-FOUNDATION-CLEAN: V8.3a foundationGrammarGuides 30-card cleanliness
+    # 17. L-FOUNDATION-CLEAN: V8.4a foundation_spine.json 30-card cleanliness & cross-pack mutual exclusion
     # -------------------------------------------------------------------------
     r_fg = RuleReport(
         "L-FOUNDATION-CLEAN",
-        "V8.3a foundationGrammarGuides 保留 30 卡（L1.1 3 卡 + L1.4–L2.6 27 卡）且零 V7 应试腔残留",
-        "30 卡全合规、零 L1.2/L1.3、零考场/大作文/小作文/剑桥/考官违和词",
+        "V8.4a foundation_spine.json 保留 30 卡（L1.1 3 卡 + L1.4–L2.6 27 卡）、零应试腔且与 ielts_guides.json 互斥",
+        "30 卡全合规、零 L1.2/L1.3、ielts_guides.foundationGrammarGuides=[]、跨包 sourceLessonId/guideId 零冲突",
     )
-    fg_path, fg_data = packs["ielts_guides.json"]
+    fg_path, fg_data = packs["foundation_spine.json"]
     fg_rel = rel_path(fg_path)
-    fg_cards = fg_data.get("foundationGrammarGuides", [])
+    fg_cards = fg_data.get("cards", [])
+    ig_clean_path, ig_clean_data = packs["ielts_guides.json"]
+    ig_clean_rel = rel_path(ig_clean_path)
+    if ig_clean_data.get("foundationGrammarGuides"):
+        r_fg.add_hit(
+            ig_clean_rel,
+            "foundationGrammarGuides",
+            f"ielts_guides.json 的 foundationGrammarGuides 必须为空数组（已拆入 foundation_spine.json），当前有 {len(ig_clean_data.get('foundationGrammarGuides', []))} 卡",
+        )
+    ielts_guide_ids: Set[str] = set()
+    ielts_lesson_ids: Set[str] = set()
+    for skill_list in ig_clean_data.get("skillGuides", {}).values():
+        for igc in skill_list:
+            if igc.get("guideId"):
+                ielts_guide_ids.add(igc["guideId"])
+            if igc.get("sourceLessonId"):
+                ielts_lesson_ids.add(igc["sourceLessonId"])
+
     exam_jargon_re = re.compile(
         r"雅思|剑桥|考场|考官|大作文|小作文|口语\s*Part\s*\d|判零分|0\.5\s*分|7\s*分|6\.5|万能客观开场白|观点题密码|第二阶|扣分"
     )
     if len(fg_cards) != 30:
-        r_fg.add_hit(fg_rel, "count", f"foundationGrammarGuides 应为 30 卡，当前为 {len(fg_cards)} 卡")
+        r_fg.add_hit(fg_rel, "count", f"foundation_spine.json 应为 30 卡，当前为 {len(fg_cards)} 卡")
     phonetics_cnt = 0
     spine_cnt = 0
     for c in fg_cards:
         lid = c.get("sourceLessonId", "")
         gid = c.get("guideId", "?")
+        if gid in ielts_guide_ids:
+            r_fg.add_hit(fg_rel, gid, f"guideId 与 ielts_guides.json 发生跨包冲突: {gid}")
+        if lid in ielts_lesson_ids:
+            r_fg.add_hit(fg_rel, gid, f"sourceLessonId 与 ielts_guides.json 发生跨包冲突: {lid}")
         if lid in {"L1.2", "L1.3"}:
             r_fg.add_hit(fg_rel, gid, f"不应保留重复基础课 {lid}")
         plc = c.get("placement")

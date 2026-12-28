@@ -71,11 +71,13 @@ describe('V8.0 M1 — Lossless Repackaging, Vocab Reorder & ContextualTutorDrawe
   it('builds lossless V8 packs (48 CAT, 180 tutorGuides, Stage 3~6 drills with sprite refs, 6 spelling clinics)', () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(V8_DIR, 'manifest.json'), 'utf-8'));
     const cat = JSON.parse(fs.readFileSync(path.join(V8_DIR, 'cat_placement.json'), 'utf-8'));
+    const foundationSpine = JSON.parse(fs.readFileSync(path.join(V8_DIR, 'foundation_spine.json'), 'utf-8'));
     const guides = JSON.parse(fs.readFileSync(path.join(V8_DIR, 'ielts_guides.json'), 'utf-8'));
     const drills = JSON.parse(fs.readFileSync(path.join(V8_DIR, 'ielts_drills.json'), 'utf-8'));
     const spelling = JSON.parse(fs.readFileSync(path.join(V8_DIR, 'clinic_spelling_units.json'), 'utf-8'));
 
     expect(manifest.schemaVersion).toBe(8);
+    expect(manifest.contentVersions.foundation_spine).toBeTruthy();
     expect(cat.questions.length).toBe(48);
     expect(cat.questions.every((q: { subText?: string }) => Boolean(q.subText))).toBe(true);
 
@@ -84,8 +86,9 @@ describe('V8.0 M1 — Lossless Repackaging, Vocab Reorder & ContextualTutorDrawe
       guides.skillGuides.reading.length +
       guides.skillGuides.writing.length +
       guides.skillGuides.speaking.length +
-      guides.foundationGrammarGuides.length;
-    expect(guides.foundationGrammarGuides.length).toBe(30);
+      foundationSpine.cards.length;
+    expect(guides.foundationGrammarGuides.length).toBe(0);
+    expect(foundationSpine.cards.length).toBe(30);
     expect(totalGuides).toBe(174);
 
     // Real IELTS drills preserved & filler drills stripped

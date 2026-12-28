@@ -242,7 +242,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
   if (loading) {
     return (
       <div className="p-8 text-center text-xs text-slate-500">
-        正在加载 60 句核心微造句题库...
+        正在加载核心微造句题库...
       </div>
     );
   }

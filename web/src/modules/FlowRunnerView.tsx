@@ -138,7 +138,7 @@ const FOUNDATION_POOL_ITEMS: readonly PoolModuleItem[] = [
   { id: 'sentences100', label: '100 句长难句拆解', desc: '划主干、遮原句汉译英回译' },
   {
     id: 'sentence_builder',
-    label: '60 句核心微造句',
+    label: '核心微造句',
     desc: '看中文写英文，强化主动句型输出',
     isOutput: true,
   },

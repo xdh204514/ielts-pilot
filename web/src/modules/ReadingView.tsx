@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { LookupText } from '../components/LookupText';
@@ -27,6 +27,8 @@ interface ReadingViewProps {
   initialTrapFilter?: string;
   initialItemIds?: string[];
   activeLessonId?: string;
+  initialTierTab?: 'warmup_short' | 'medium_450' | 'full_800';
+  defaultToMedium?: boolean;
   useSoftKeyboard: boolean;
   onNotify: (msg: string) => void;
   onAdvanceFlow?: () => void;
@@ -51,6 +53,8 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   initialTrapFilter,
   initialItemIds,
   activeLessonId,
+  initialTierTab,
+  defaultToMedium = false,
   useSoftKeyboard,
   onNotify,
   onAdvanceFlow,
@@ -63,11 +67,28 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       ? 'exam'
       : 'catalog'
   );
-  const [tierTab, setTierTab] = useState<'warmup_short' | 'medium_450' | 'full_800'>('warmup_short');
+  const [tierTab, setTierTab] = useState<'warmup_short' | 'medium_450' | 'full_800'>(
+    initialTierTab ?? (defaultToMedium ? 'medium_450' : 'warmup_short')
+  );
+  const userPickedTierRef = useRef(false);
   const [gradedPack, setGradedPack] = useState<V8GradedReadingPack | null>(null);
   const [activeGradedPassage, setActiveGradedPassage] = useState<V8GradedReadingPassage | null>(null);
   const [filterTrap, setFilterTrap] = useState<string>(initialTrapFilter || 'all');
   const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    if (initialTierTab) {
+      setTierTab(initialTierTab);
+      setActiveGradedPassage(null);
+      setViewMode('catalog');
+    }
+  }, [initialTierTab]);
+
+  useEffect(() => {
+    if (!initialTierTab && defaultToMedium && !userPickedTierRef.current) {
+      setTierTab('medium_450');
+    }
+  }, [initialTierTab, defaultToMedium]);
 
   useEffect(() => {
     let alive = true;
@@ -303,7 +324,10 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
           <div data-reading-tier-tabs="true" className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs font-bold">
             <button
               type="button"
-              onClick={() => setTierTab('warmup_short')}
+              onClick={() => {
+                userPickedTierRef.current = true;
+                setTierTab('warmup_short');
+              }}
               className={`px-3 py-1.5 rounded-lg transition ${
                 tierTab === 'warmup_short' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
               }`}
@@ -312,7 +336,10 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => setTierTab('medium_450')}
+              onClick={() => {
+                userPickedTierRef.current = true;
+                setTierTab('medium_450');
+              }}
               className={`px-3 py-1.5 rounded-lg transition ${
                 tierTab === 'medium_450' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
               }`}
@@ -321,7 +348,10 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => setTierTab('full_800')}
+              onClick={() => {
+                userPickedTierRef.current = true;
+                setTierTab('full_800');
+              }}
               className={`px-3 py-1.5 rounded-lg transition ${
                 tierTab === 'full_800' ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-2xs' : 'text-slate-500'
               }`}

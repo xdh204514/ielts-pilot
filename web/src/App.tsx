@@ -15,9 +15,11 @@ import { lazyWithRetry } from './app/lazyWithRetry';
 import {
   buildClinicHash,
   buildDeckHash,
+  buildFoundationCourseHash,
   buildPracticeHash,
   navigateHash,
   useHashRoute,
+  type FoundationCourseId,
   type FoundationTabId,
   type IeltsSkillTabId,
   type MeSectionId,
@@ -37,6 +39,7 @@ import {
   loadV8Manifest,
   markFlowStepDone,
   PARAPHRASE_BANK_REFLOW_ATOM_ID,
+  reconcileCatExemptionsWithRegistry,
   setAtomCooldown,
 } from './db/db';
 import { stopAllAudio } from './engine/audioEngine';
@@ -135,7 +138,7 @@ const TOP_DESTINATIONS = [
   },
   {
     id: 'foundation' as const,
-    hash: '#/foundation/vocab',
+    hash: '#/foundation',
     Icon: BookOpen,
     label: '英语基础',
     mobileLabel: '英语基础',
@@ -254,6 +257,13 @@ export const App: React.FC = () => {
       try {
         const loadedManifest = await loadV8Manifest();
         const bootRes = await bootstrapStarterPackIfNeeded(loadedManifest);
+        const currentProfile = await db.profile.get('singleton');
+        if (currentProfile?.catProfile?.mode === 'cat_assessed') {
+          await reconcileCatExemptionsWithRegistry(
+            currentProfile.catProfile.dimLevels,
+            loadedManifest.clinicAtomRegistry
+          );
+        }
         if (mounted) {
           setManifest(loadedManifest);
           if (bootRes.errataUpdatedCards > 0) {
@@ -314,31 +324,31 @@ export const App: React.FC = () => {
       return;
     }
     if (step.module === 'vocab_screener') {
-      navigateHash('#/foundation/vocab?sub=screener');
+      navigateHash(buildFoundationCourseHash('vocab_ladder', { sub: 'screener', from: 'today' }));
       return;
     }
     if (step.module === 'clinic') {
       navigateHash(
         step.atomId
           ? buildClinicHash(step.atomId, 'today')
-          : '#/foundation/clinic'
+          : '#/foundation'
       );
       return;
     }
     if (step.module === 'sentence_builder') {
-      navigateHash('#/foundation/clinic?sub=builder');
+      navigateHash(buildFoundationCourseHash('builder', { from: 'today' }));
       return;
     }
     if (step.module === 'paraphrase' && step.isRemediation) {
-      navigateHash('#/foundation/vocab?sub=paraphrase');
+      navigateHash(buildFoundationCourseHash('collocations', { sub: 'paraphrase', from: 'today' }));
       return;
     }
     if (step.module === 'immersion_library') {
-      navigateHash('#/foundation/immersion?sub=byoc');
+      navigateHash(buildFoundationCourseHash('byoc', { from: 'today' }));
       return;
     }
     if (step.module === 'fausa') {
-      navigateHash('#/foundation/immersion?sub=fausa');
+      navigateHash(buildFoundationCourseHash('fausa', { from: 'today' }));
       return;
     }
     navigateHash(
@@ -536,7 +546,17 @@ export const App: React.FC = () => {
             onClick={() =>
               navigateHash(
                 route.top === 'clinic'
-                  ? '#/foundation/clinic'
+                  ? route.from === 'today'
+                    ? '#/today'
+                    : route.from === 'ielts'
+                      ? `#/ielts/${route.ieltsSkill || 'overview'}`
+                      : route.from === 'me'
+                        ? '#/me/mistakes'
+                        : route.atomId.startsWith('atom:clinic:spell_')
+                          ? '#/foundation/spelling'
+                          : route.atomId.startsWith('atom:clinic:out_')
+                            ? '#/foundation/redlines'
+                            : '#/foundation'
                   : route.from === 'ielts'
                     ? '#/ielts/overview'
                     : '#/today'
@@ -650,7 +670,7 @@ export const App: React.FC = () => {
                 tomorrowDueCount={tomorrowDueCount}
                 onStartStep={(step) => handleStartTodayStep(step)}
                 onDismissRemediation={(step) => void handleDismissRemediation(step)}
-                onGoFoundation={(tab = 'vocab') => navigateHash(`#/foundation/${tab}`)}
+                onGoFoundation={(tab) => navigateHash(tab ? `#/foundation/${tab}` : '#/foundation')}
                 onGoIelts={() => navigateHash('#/ielts/overview')}
                 onGoMe={(sec = 'overview') => navigateHash(`#/me/${sec}`)}
                 onRefreshL0Plan={() => void refreshPlan(true)}
@@ -662,15 +682,25 @@ export const App: React.FC = () => {
             {route.top === 'foundation' && (
               <FoundationHubView
                 tab={route.tab}
+                course={route.course}
                 sub={route.sub}
+                lesson={route.lesson}
+                ptab={route.ptab}
+                from={route.from}
                 activeActId={route.actId}
+                pureEnglishMode={Boolean(profile?.pureEnglishMode)}
                 onSelectTab={(t: FoundationTabId) => navigateHash(`#/foundation/${t}`)}
+                onSelectCourse={(c: FoundationCourseId, opts) =>
+                  navigateHash(buildFoundationCourseHash(c, opts))
+                }
+                onBackToShelf={() => navigateHash('#/foundation')}
+                onBackToToday={() => navigateHash('#/today')}
                 onOpenClinicAtom={(atomId) => navigateHash(buildClinicHash(atomId, 'foundation'))}
                 onSelectFausaAct={(actId) =>
                   navigateHash(
                     actId
-                      ? `#/foundation/immersion/${encodeURIComponent(actId)}`
-                      : '#/foundation/immersion'
+                      ? buildFoundationCourseHash('fausa', { actId })
+                      : buildFoundationCourseHash('fausa')
                   )
                 }
                 onGoDeck={() => navigateHash('#/me/deck')}
@@ -687,7 +717,9 @@ export const App: React.FC = () => {
                 onSelectSkill={(s: IeltsSkillTabId) => navigateHash(`#/ielts/${s}`)}
                 onOpenStageZero={(m) => setStageZeroModal({ open: true, mode: m })}
                 onOpenCambridgeModal={() => setCambridgeOpen(true)}
-                onOpenClinicAtom={(atomId) => navigateHash(buildClinicHash(atomId, 'ielts'))}
+                onOpenClinicAtom={(atomId, ieltsSkill) =>
+                  navigateHash(buildClinicHash(atomId, 'ielts', ieltsSkill || route.skill))
+                }
                 onNotify={notify}
               />
             )}
@@ -748,10 +780,14 @@ export const App: React.FC = () => {
                     route.from === 'today'
                       ? '#/today'
                       : route.from === 'ielts'
-                        ? '#/ielts/writing'
+                        ? `#/ielts/${route.ieltsSkill || 'overview'}`
                         : route.from === 'me'
                           ? '#/me/mistakes'
-                          : '#/foundation/clinic'
+                          : route.atomId.startsWith('atom:clinic:spell_')
+                            ? '#/foundation/spelling'
+                            : route.atomId.startsWith('atom:clinic:out_')
+                              ? '#/foundation/redlines'
+                              : '#/foundation'
                   );
                 }}
                 onNotify={notify}
@@ -801,6 +837,9 @@ export const App: React.FC = () => {
             {route.top === 'practice' && route.module === 'sentences100' && (
               <HundredSentencesView
                 initialAtomId={route.filterTag}
+                onOpenSpineLesson={(lessonId) =>
+                  navigateHash(buildFoundationCourseHash('spine', { lesson: lessonId, from: route.from }))
+                }
                 onNotify={notify}
                 onPlanUpdated={() => void refreshPlan(true)}
               />

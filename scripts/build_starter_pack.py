@@ -266,8 +266,11 @@ def build_all() -> tuple[dict, dict, dict]:
             "chapterId": theme_id,
             "tier": "collocation",
             "title": theme_title,
-            "subtitle": "雅思写作 Task 1/2 与口语 Part 3 高分地道英式词伙",
+            "subtitle": "图表趋势与流程表达高频搭配（雅思 Task 1 专项）"
+            if theme_id == "wcolloc_d01"
+            else "书面与正式口语高频地道搭配",
             "topicTag": col_topic,
+            "examScope": "ielts" if theme_id == "wcolloc_d01" else "general",
             "itemCount": len(pairs),
         })
         for phrase, zh in pairs:

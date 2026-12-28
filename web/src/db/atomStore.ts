@@ -25,6 +25,7 @@ export const ERROR_TAG_TO_ATOM_IDS: Partial<Record<ErrorTag, string[]>> = {
   double_consonant: ['atom:clinic:spell_double_consonant'],
   silent_letter: ['atom:clinic:spell_silent_suffixes'],
   listening_wordlimit: ['atom:clinic:spell_numbers_currency'],
+  listening_distractor: ['atom:clinic:phonetics_l1_1'],
   tfng_overinference: ['atom:clinic:out_discourse_logic'],
   absolute_modifier: ['atom:clinic:out_discourse_logic'],
   subject_reversal: ['atom:syntax:s100_l1'],
@@ -120,6 +121,40 @@ export async function applyCatExemptionsToAtoms(
   });
 
   return exemptedIds;
+}
+
+/**
+ * V8.4a Startup CAT Exemption Reconciliation (§2.2):
+ * Downgrades stale `exempt_by_cat` records back to `not_started` when the user's
+ * CAT dimension level no longer clears the updated `catExemptMinCefr` threshold
+ * (e.g. listening B2=3 when phonetics threshold raised to C1=4).
+ * Strictly NEVER overwrites `mastered` or `in_progress`.
+ */
+export async function reconcileCatExemptionsWithRegistry(
+  dimLevels: Record<AssessmentDimension, CefrLevelNum>,
+  registry: readonly V8ClinicAtomRegistryEntry[]
+): Promise<string[]> {
+  const downgradedIds: string[] = [];
+
+  await db.transaction('rw', [db.atomProgress], async () => {
+    for (const entry of registry) {
+      if (!entry.catExemptDim || !entry.catExemptMinCefr) continue;
+      const achieved = dimLevels[entry.catExemptDim] ?? 0;
+      if (achieved >= entry.catExemptMinCefr) continue;
+
+      const prev = await db.atomProgress.get(entry.atomId);
+      if (!prev || prev.status !== 'exempt_by_cat') continue;
+
+      await db.atomProgress.put({
+        ...prev,
+        status: 'not_started',
+        masteryScore: 0,
+      });
+      downgradedIds.push(entry.atomId);
+    }
+  });
+
+  return downgradedIds;
 }
 
 // ==================== 30s Quick Vocab Screening (ADR-05) ====================

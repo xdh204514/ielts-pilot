@@ -12,7 +12,14 @@ import {
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
 import { Tooltip } from '../../components/Tooltip';
-import { db, loadV8IeltsGuides, recordAtomProgress } from '../../db/db';
+import {
+  db,
+  enrollClinicRuleCards,
+  getStudyDayKey,
+  loadV8FoundationSpine,
+  markFlowStepDone,
+  recordAtomProgress,
+} from '../../db/db';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
 import {
   groupFoundationGuidesByLesson,
@@ -134,9 +141,9 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
       return;
     }
     let alive = true;
-    void loadV8IeltsGuides()
+    void loadV8FoundationSpine()
       .then((pack) => {
-        if (alive) setCards(pack.foundationGrammarGuides || []);
+        if (alive) setCards(pack.cards || []);
       })
       .catch(() => {})
       .finally(() => {
@@ -220,10 +227,52 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
           score: 100,
           markMastered: true,
         });
+        const lastQcCard = [...activeLecture.cards].reverse().find((c) => Boolean(c.quickCheck));
+        if (lastQcCard?.quickCheck) {
+          try {
+            await enrollClinicRuleCards({
+              atomId: activeLecture.atomId,
+              badgeTitle:
+                mode === 'phonetics'
+                  ? '真实语流底盘 · 语流规律'
+                  : `语法骨架第 ${activeLecture.spineOrder} 讲 · ${activeLecture.lessonId}`,
+              cardType: 'rule',
+              rules: [
+                {
+                  ruleIdx: 1,
+                  headline: lastQcCard.headline,
+                  question: lastQcCard.quickCheck.question,
+                  options: lastQcCard.quickCheck.options,
+                  correctIndex: lastQcCard.quickCheck.correctIndex,
+                  why: lastQcCard.quickCheck.why,
+                },
+              ],
+            });
+          } catch {
+            // Non-blocking FSRS rule enrollment
+          }
+        }
+        try {
+          const todayKey = getStudyDayKey();
+          await markFlowStepDone(`step_clinic_${todayKey}`);
+          if (activeLecture.atomId === 'atom:clinic:phonetics_l1_1') {
+            const todayPlan = await db.studyPlans.get(todayKey);
+            const hasMatchingRemediation = todayPlan?.playlist?.some(
+              (s) =>
+                s.stepId === `step_remediation_${todayKey}` &&
+                s.atomId === 'atom:clinic:phonetics_l1_1'
+            );
+            if (hasMatchingRemediation) {
+              await markFlowStepDone(`step_remediation_${todayKey}`);
+            }
+          }
+        } catch {
+          // Non-blocking daily flow checkoff
+        }
         onNotify(
           mode === 'phonetics'
-            ? '✅ 已完成「真实语流底盘（3 张卡）」微课学习！'
-            : `✅ 已完成第 ${activeLecture.spineOrder} 讲「${activeLecture.lessonId}」全部 3 张骨架卡！`
+            ? `✅ 已完成「真实语流底盘（${activeLecture.cards.length} 张卡）」并沉淀巩固卡至复习本！`
+            : `✅ 已完成第 ${activeLecture.spineOrder} 讲「${activeLecture.lessonId}」全部 ${activeLecture.cards.length} 张骨架卡，并沉淀 1 张巩固卡至复习本！`
         );
       } catch {
         // Non-blocking progress write
@@ -244,11 +293,13 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
   }
 
   const completedLecturesCount = lectures.filter((l) => masteredAtomSet.has(l.atomId)).length;
+  const totalSpineCards = lectures.reduce((sum, l) => sum + l.cards.length, 0);
   const activeLectureCheckedCount = Object.keys(checkedCardsByLesson[activeLecture.lessonId] || {}).length;
   const isLectureMastered = masteredAtomSet.has(activeLecture.atomId);
 
   const foundationLectures = lectures.filter((l) => l.spineOrder <= 3);
-  const complexLectures = lectures.filter((l) => l.spineOrder > 3);
+  const complexLectures = lectures.filter((l) => l.spineOrder >= 4 && l.spineOrder <= 9);
+  const advancedLectures = lectures.filter((l) => l.spineOrder >= 10);
 
   return (
     <div
@@ -264,8 +315,8 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
                 <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span>
                   {mode === 'phonetics'
-                    ? '真实语流底盘微课（3 张卡：连读失爆 · 弱读重音 · -s/-ed 尾音）'
-                    : `英语句子骨架 9 讲（L1.4–L2.6 · 共 27 卡 · 已学完 ${completedLecturesCount} / ${lectures.length} 讲）`}
+                    ? `真实语流底盘微课（${activeLecture.cards.length} 张卡：连读失爆 · 弱读重音 · -s/-ed 尾音）`
+                    : `英语句子骨架 ${lectures.length} 讲（共 ${totalSpineCards} 卡 · 已学完 ${completedLecturesCount} / ${lectures.length} 讲）`}
                 </span>
               </span>
               {mode === 'phonetics' && isLectureMastered && (
@@ -297,12 +348,18 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
           )}
         </div>
 
-        {/* 9-Lecture Progressive Strip for syntax_spine */}
+        {/* Progressive Lecture Strip for syntax_spine */}
         {mode === 'syntax_spine' && (
           <div className="space-y-2 text-xs">
             {[
               { label: '第 1–3 讲 · 基础地基', items: foundationLectures },
-              { label: '第 4–9 讲 · 长句组装', items: complexLectures },
+              {
+                label: `第 4–${Math.min(9, lectures.length)} 讲 · 长句组装`,
+                items: complexLectures,
+              },
+              ...(advancedLectures.length > 0
+                ? [{ label: `第 10–${lectures.length} 讲 · 进阶配价`, items: advancedLectures }]
+                : []),
             ].map((tier) => (
               <div key={tier.label} className="flex flex-wrap items-center gap-1.5">
                 <span className="text-[11px] font-extrabold text-indigo-700 dark:text-indigo-300 mr-1">

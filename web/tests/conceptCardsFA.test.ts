@@ -19,7 +19,7 @@ import {
 import { ConceptCardReviewStage } from '../src/features/vocab/ConceptCardReviewStage';
 import { computeVocabDeckOverview } from '../src/features/vocab/vocabCatalogHelpers';
 import type { FsrsCardRecord } from '../src/types/pack';
-import type { V8ClinicSpellingPack, V8IeltsGuidesPack } from '../src/types/v8';
+import type { V8ClinicSpellingPack, V8FoundationSpinePack, V8IeltsGuidesPack } from '../src/types/v8';
 
 const PACKS_V8_DIR = path.resolve(__dirname, '../public/packs/v8');
 
@@ -232,14 +232,17 @@ describe('V8 Concept Cards (rule / root FSRS integration, auto-grading, mixed ba
     }
   });
 
-  it('verifies all 174 V8 ielts_guides.json slides (144 exam + 30 cleaned foundation) pass L-LEN and L-POS option balance checks', () => {
+  it('verifies all 174 V8 guide slides (144 exam in ielts_guides.json + 30 cleaned foundation in foundation_spine.json) pass L-LEN and L-POS option balance checks', () => {
     const guidesPack = readV8Json<V8IeltsGuidesPack>('ielts_guides.json');
+    const spinePack = readV8Json<V8FoundationSpinePack>('foundation_spine.json');
+    expect(guidesPack.foundationGrammarGuides).toHaveLength(0);
+    expect(spinePack.cards).toHaveLength(30);
     const allSlides = [
       ...guidesPack.skillGuides.listening,
       ...guidesPack.skillGuides.reading,
       ...guidesPack.skillGuides.writing,
       ...guidesPack.skillGuides.speaking,
-      ...guidesPack.foundationGrammarGuides,
+      ...spinePack.cards,
     ];
     expect(allSlides).toHaveLength(174);
 

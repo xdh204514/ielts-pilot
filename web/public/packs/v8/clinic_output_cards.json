@@ -7,29 +7,29 @@
       "domain": "clinic",
       "group": "output_redline",
       "title": "语法纠错 1 · 时间与主被动（附 50 高频不规则动词表）",
-      "subtitle": "锁定过去/现在/完成态时间锚点，杜绝 Task 1 流程图漏 be 动词或误用不及物动词被动",
+      "subtitle": "锁定过去/现在/完成态时间锚点，杜绝描述工作流程漏 be 动词或误用不及物动词被动",
       "catExemptDim": "grammar",
       "catExemptMinCefr": 3,
       "diagram": {
-        "explanation": "看到 2015 这种过去年份，全句立刻切过去式。rise 是“自己涨”，天生不能配 was；瓶子不会自己分类，必须凑齐 were + sorted 两件套。考场口诀：先锁时间点，再问主语自己动还是被人动。",
+        "explanation": "看到 2015 这种过去年份，全句立刻切过去式。rise 是“自己涨”，天生不能配 was；瓶子不会自己分类，必须凑齐 were + sorted 两件套。自检口诀：先锁时间点，再问主语自己动还是被人动。",
         "headline": "中文动词不变形，英文动词却自带“时间 + 主动/被动”双标签，漏改一步就踩红线",
         "rightExample": "In 2015, glass waste rose sharply, and more bottles were sorted at the local recycling centre.",
         "staticGuide": {
           "commonQuestions": [
             {
-              "a": "在雅思图表里写“数字自己涨跌”时，rise、fall、grow、increase、decrease 全都用主动（如 Sales rose / Sales increased），不要写 were risen 或 were increased。只有明确表达“政府把税率调高了”这类被人推动的动作，increase 才能用被动，而 rise 任何时候都不带被动。",
+              "a": "在数据报告里写“数字自己涨跌”时，rise、fall、grow、increase、decrease 全都用主动（如 Sales rose / Sales increased），不要写 were risen 或 were increased。只有明确表达“政府把税率调高了”这类被人推动的动作，increase 才能用被动，而 rise 任何时候都不带被动。",
               "q": "既然 rise 不能用被动，那 increase 和 decrease 呢？"
             },
             {
-              "a": "没有标具体年份的生产流程图、生命周期图，说的都是“平时一直这么运作”的客观流程，通篇用一般现在时即可，重点是把被动两件套写全，比如 is heated、are sorted、are packed。",
-              "q": "Task 1 流程图既没有过去年份，也没有 since，到底用什么时态？"
+              "a": "没有标具体年份的生产工序或生命周期说明，说的都是“平时一直这么运作”的客观流程，通篇用一般现在时即可，重点是把被动两件套写全，比如 is heated、are sorted、are packed。",
+              "q": "描述生产工序或工作流程时既没有过去年份，也没有 since，到底用什么时态？"
             },
             {
               "a": "核心看时间线有没有“断在过去”。in 2010 是已经合上的历史相册，只用过去式 grew；since 2010 是从 2010 年一路亮到今天的进度条，必须用 has/have + 过去分词（has grown）把过去和现在连起来。",
               "q": "为什么 2010 年发生的事用 grew，而从 2010 年至今却必须用 has grown？"
             }
           ],
-          "plainAnalogy": "英文动词就像快递单上的双印章：一枚盖“几时发的货”（过去/现在/一直持续到现在），另一枚盖“自己跑还是被打包”（主动还是被动）。两枚章缺一枚或盖反了，考官一眼就拦下扣分。",
+          "plainAnalogy": "英文动词就像快递单上的双印章：一枚盖“几时发的货”（过去/现在/一直持续到现在），另一枚盖“自己跑还是被打包”（主动还是被动）。两枚章缺一枚或盖反了，读者一眼就会觉得句子别扭或表意不清。",
           "stepByStep": [
             "第一步锁时间：看到 in 2010、between 2005 and 2015 等已经翻篇的时间，动词一律改过去式；看到 since 2010 这种从过去一路拉到今天的时间，改用 has/have + 过去分词。",
             "第二步查“谁干活”：看主语能不能自己完成动作。瓶子不会自己洗、液体不会自己加温，只要表示“被处理”，必须写全 be 动词 + 过去分词，绝不能只写一个过去分词。",
@@ -48,7 +48,7 @@
             "was risen steadily",
             "rises steadily"
           ],
-          "prompt": "图表展示的是 2005 至 2015 年的英国数据，请选择正确填入空白处的动词形式。",
+          "prompt": "年度报告展示的是 2005 至 2015 年的英国数据，请选择正确填入空白处的动词形式。",
           "questionId": "tense_passive_q1",
           "sentence": "Between 2005 and 2015, household energy use in Britain ____."
         },
@@ -100,7 +100,7 @@
             "is heated slowly",
             "is heating slowly"
           ],
-          "prompt": "下面是一句生产流程图的中间步骤描述，请选出正确的主被动与时态形式。",
+          "prompt": "下面是一句生产工作流程的中间步骤描述，请选出正确的主被动与时态形式。",
           "questionId": "tense_passive_q5",
           "sentence": "Next, the liquid mixture ____ by electric coils before it cools."
         },
@@ -126,7 +126,7 @@
             "is consisted of four main stages",
             "is consisting of four main stages"
           ],
-          "prompt": "下面是一句 Task 1 流程图总览句，请选出表达“由四个主要阶段组成”的正确写法。",
+          "prompt": "下面是一句回收工艺流程的总览句，请选出表达“由四个主要阶段组成”的正确写法。",
           "questionId": "tense_passive_q7",
           "sentence": "According to the diagram, the water treatment process ____."
         }
@@ -140,7 +140,7 @@
             "前者配一般过去式 grew，后者从过去连到今天配 has grown",
             "前者配现在完成时 has grown，后者配进行态 is growing"
           ],
-          "question": "图表句出现 in 2010 与 since 2010 两种时间标志，哪组动词搭配正确？",
+          "question": "数据报告中出现 in 2010 与 since 2010 两种时间标志，哪组动词搭配正确？",
           "ruleIdx": 1,
           "why": "in 2010 是已经翻篇的过去年份，动词必须用一般过去式（如 grew、fell、spent）；since 2010 把过去一路拉到现在，必须用现在完成时 has/have + 过去分词（如 has grown），不能只用过去式或进行态。"
         },
@@ -148,13 +148,13 @@
           "correctIndex": 2,
           "headline": "铁律 2 · 区分“被人动”与“自己动”，避开主被动双坑",
           "options": [
-            "客观图表里动词统统改被动，像 happen、rise 和 consist of 前面都要加 be 动词",
-            "流程图的物品被加工时直接写过去分词就行，比如 sorted 或 heated，不必多加 be 动词",
+            "数据报告里动词统统改被动，像 happen、rise 和 consist of 前面都要加 be 动词",
+            "工序中的物品被加工时直接写过去分词就行，比如 sorted 或 heated，不必多加 be 动词",
             "物品被处理要写全 be 加过去分词，而 happen、rise 和 consist of 只用主动"
           ],
           "question": "描写回收流程或数据变化时，遇到被动步骤与“发生/上升/组成”类动词，下面哪种判断完全正确？",
           "ruleIdx": 2,
-          "why": "流程图中“物品被分类、原料被加热”必须凑齐 be 动词 + 过去分词（如 are sorted、is heated），漏掉 be 动词就是残缺句；而 occur、happen、rise、fall、consist of 这类动作没有承受对象，天生只能用主动。"
+          "why": "描述工作流程中“物品被分类、原料被加热”必须凑齐 be 动词 + 过去分词（如 are sorted、is heated），漏掉 be 动词就是残缺句；而 occur、happen、rise、fall、consist of 这类动作没有承受对象，天生只能用主动。"
         }
       ],
       "source": {
@@ -474,7 +474,7 @@
       "catExemptDim": "grammar",
       "catExemptMinCefr": 3,
       "diagram": {
-        "explanation": "中文常说“有人住”“很方便”，直译就会在一句里塞两个动词，或漏掉动词。考场口诀：每句只留一个“当家动词”——表存在用 there be；形容词单独描述状态补 be；多出动作套 to/-ing/连词；情态词后接原形。",
+        "explanation": "中文常说“有人住”“很方便”，直译就会在一句里塞两个动词，或漏掉动词。自检口诀：每句只留一个“当家动词”——表存在用 there be；形容词单独描述状态补 be；多出动作套 to/-ing/连词；情态词后接原形。",
         "headline": "一个英文简单句只能有一个“当家动词”，不能多塞，也不能缺席",
         "rightExample": "There are many residents who live near the station, and public transport is very convenient.",
         "staticGuide": {
@@ -597,7 +597,7 @@
       "consolidationRules": [
         {
           "correctIndex": 2,
-          "headline": "考场红线：描述“某处有人做事”",
+          "headline": "表达红线：描述“某处有人做事”",
           "options": [
             "There have many young professionals working in the city centre.",
             "There are many young professionals work in the city centre.",
@@ -609,7 +609,7 @@
         },
         {
           "correctIndex": 0,
-          "headline": "考场红线：评价事物现状与给出建议",
+          "headline": "表达红线：评价事物现状与给出建议",
           "options": [
             "The train fare is high, so the council should support local bus services.",
             "The train fare is high, so the council should supports local bus services.",
@@ -635,13 +635,13 @@
       "catExemptDim": "grammar",
       "catExemptMinCefr": 4,
       "diagram": {
-        "explanation": "错句里 council 和 school 没戴冠词也没变复数，等于单数裸奔；information、equipment 不可数却硬加了 s。考场口诀：见名词先问能否按个数，能数就戴帽或变复数，不能数绝不加 a 和 s。",
+        "explanation": "错句里 council 和 school 没戴冠词也没变复数，等于单数裸奔；information、equipment 不可数却硬加了 s。自检口诀：见名词先问能否按个数，能数就戴帽或变复数，不能数绝不加 a 和 s。",
         "headline": "可数名词单数绝不能裸奔，不可数词绝不能乱加 s",
         "rightExample": "The local council should provide useful information and modern equipment for primary schools.",
         "staticGuide": {
           "commonQuestions": [
             {
-              "a": "借用量词“盒子”来装就行！一条信息说 a piece of information，两台设备说 two pieces of equipment；平时写大作文也可以直接用 some、much 或形容词修饰（如 strong evidence、clear guidance），千万不要在核心词后面偷偷加 s。",
+              "a": "借用量词“盒子”来装就行！一条信息说 a piece of information，两台设备说 two pieces of equipment；平时写正式英文也可以直接用 some、much 或形容词修饰（如 strong evidence、clear guidance），千万不要在核心词后面偷偷加 s。",
               "q": "我想表达“一条信息”或“两台设备”，不可数名词不能加 a 和 s 怎么办？"
             },
             {
@@ -649,13 +649,13 @@
               "q": "为什么 useful 是 u 开头却用 a，而 urgent 和 hour 却用 an？"
             },
             {
-              "a": "大作文谈普遍群体或现象时，优先直接用复数（如 primary schools、modern cities），既省去反复纠结冠词的风险，又更自然地道；只有在固定短语（如 solve a major problem）或特指某一个对象（如 the local council）时，再配单数加冠词。",
-              "q": "写雅思大作文泛指“学校”“城市”时，用单数加冠词还是直接用复数更好？"
+              "a": "谈论普遍群体或现象时，优先直接用复数（如 primary schools、modern cities），既省去反复纠结冠词的风险，又更自然地道；只有在固定短语（如 solve a major problem）或特指某一个对象（如 the local council）时，再配单数加冠词。",
+              "q": "在英文表达中泛指“学校”“城市”时，用单数加冠词还是直接用复数更好？"
             }
           ],
           "plainAnalogy": "把英语名词想象成超市货架上的两种货：苹果、杯子这类能按个拿的“单件货”（可数名词），出门必须套上包装袋（a/an/the/their）或成箱带走（变复数），绝不能光溜溜单个拎出门；而水、大米、信息这类“散装称重货”（不可数名词）本来就没有单个形态，既不能说“一个水”，也不能给它贴上复数标签 s。",
           "stepByStep": [
-            "第一步：扫一眼句中每个名词，先分清它是“能按个数”还是“打包称重”。像 information、advice、equipment、research、transport、furniture、evidence、traffic 都是雅思高频“打包货”，直接锁死：不加 a/an，不加 s，后面配单数动词。",
+            "第一步：扫一眼句中每个名词，先分清它是“能按个数”还是“打包称重”。像 information、advice、equipment、research、transport、furniture、evidence、traffic 都是英文高频“打包货”，直接锁死：不加 a/an，不加 s，后面配单数动词。",
             "第二步：只要是能按个数的名词，绝不允许光着身子当单数——要么前面戴帽子（a / an / the / their 等），要么直接变复数表泛指（如 primary schools、modern cities）。",
             "第三步：复查两处高频翻车点——选 a 还是 an 只听开头读音不看拼写（an urgent issue、an hour，但 a useful tool、a European city）；表达“更少”时，能按个数的复数配 fewer，打包称重的不可数配 less。"
           ]
@@ -672,7 +672,7 @@
             "a important role",
             "an important role"
           ],
-          "prompt": "雅思大作文里想表达“起着重要作用”，选出语法无硬伤的一项填入空白处：",
+          "prompt": "在日常书面表达中想说“起着重要作用”，选出语法无硬伤的一项填入空白处：",
           "questionId": "out_articles_q1",
           "sentence": "Public libraries play ____ in supporting lifelong learning across local communities."
         },
@@ -724,7 +724,7 @@
             "Recent researches show",
             "A recent research shows"
           ],
-          "prompt": "想在雅思写作中表达“近期研究表明……”，选出名词和动词搭配都正确的一项：",
+          "prompt": "想在正式英文中表达“近期研究表明……”，选出名词和动词搭配都正确的一项：",
           "questionId": "out_articles_q5",
           "sentence": "____ that regular sleep improves memory, focus, and mood in teenagers."
         },
@@ -764,7 +764,7 @@
             "前面加了形容词就能直接省掉冠词，见到元音字母开头就必须用 an",
             "只要放在句首作主语或泛指一类事物，单数名词前面就可以省掉冠词"
           ],
-          "question": "雅思写作检查句子时，遇到能按个数的单数名词，哪条规则完全正确？",
+          "question": "英文书面表达检查句子时，遇到能按个数的单数名词，哪条规则完全正确？",
           "ruleIdx": 1,
           "why": "单数可数名词不管放在句首还是泛指一类事物，哪怕前面加了形容词，也必须配冠词、my/their 这类表归属的词，或直接改成复数（如 a vital role、local schools）；同时 a 与 an 只听后面单词的开头读音，不看字母拼写（如 a university、an urban area）。"
         },
@@ -778,7 +778,7 @@
           ],
           "question": "使用 information、equipment、evidence、furniture 等高频词并比较数量时，哪条做法无硬伤？",
           "ruleIdx": 2,
-          "why": "information、equipment、evidence、furniture、advice、research、transport、traffic 都是雅思高频不可数词，严禁加 a/an 或 s，作主语配单数动词，要表示“一条/一件”需借用 a piece of；比较“更少”时记住分界线：不可数用 less（less traffic），可数复数用 fewer（fewer families）。"
+          "why": "information、equipment、evidence、furniture、advice、research、transport、traffic 都是英文高频不可数词，严禁加 a/an 或 s，作主语配单数动词，要表示“一条/一件”需借用 a piece of；比较“更少”时记住分界线：不可数用 less（less traffic），可数复数用 fewer（fewer families）。"
         }
       ],
       "source": {
@@ -806,12 +806,12 @@
               "q": "既然不能用逗号连接两句完整话，那什么时候可以在两句之间用逗号？"
             },
             {
-              "a": "分号就像“语气更紧凑的句号”：它左右两边都必须是能独立站住的完整话，而且意思紧密相关，比如“The scheme was popular; however, funding ran out.”。雅思写作不强制用分号，拿不准时直接拆成句号照样稳拿高分；但一旦用了分号，后面第一个普通词要小写，千万别再用分号去接半句话。",
-              "q": "分号（;）到底该怎么用？雅思写作里一定要用分号吗？"
+              "a": "分号就像“语气更紧凑的句号”：它左右两边都必须是能独立站住的完整话，而且意思紧密相关，比如“The scheme was popular; however, funding ran out.”。日常和职场写作并不强制用分号，拿不准时直接拆成句号照样清晰地道；但一旦用了分号，后面第一个普通词要小写，千万别再用分号去接半句话。",
+              "q": "分号（;）到底该怎么用？正式英文写作里一定要用分号吗？"
             },
             {
-              "a": "日常聊天有上下文托底，回答“为什么”时可以只说半句原因；但雅思大作文和小作文属于正式书面表达，每一句在句号落笔前都必须把“正事”（主句）交代完整。单写一句“Because cities grew rapidly.”只给了原因没给结果，考官会直接判成残缺句，拖累语法得分。",
-              "q": "口语里经常听到外国人说“Because it was raining.”就结束了，为什么雅思写作这样算错？"
+              "a": "日常聊天有上下文托底，回答“为什么”时可以只说半句原因；但在正式书面表达中，每一句在句号落笔前都必须把“正事”（主句）交代完整。单写一句“Because cities grew rapidly.”只给了原因没给结果，读者会觉得句子戛然而止、结构残缺。",
+              "q": "口语里经常听到母语者说“Because it was raining.”就结束了，为什么正式书面语这样算错？"
             }
           ],
           "plainAnalogy": "把每句能独立站住的话想象成一节火车车厢。中文里逗号像绳子，随便绑几节都能跑；但在英文里，逗号只是一张便利贴，根本拉不住两节完整车厢。想把两节车厢连起来，要么直接脱钩各自开（换句号），要么用硬车钩扣紧（换分号），要么给便利贴配上真正的钢锁扣（逗号 + and/but/so 这类连接胶水词）。而 however、therefore 只是贴在车厢上的“逻辑提示牌”（插话词，只负责提示转折或结果，不是锁扣）；至于 although、because、while 这类“铺垫词”，一旦放在句首，整半句就像挂在车头前的半截拖车，不能单独上路，必须紧跟主句车厢。",
@@ -957,25 +957,25 @@
       "catExemptDim": "logic",
       "catExemptMinCefr": 4,
       "diagram": {
-        "explanation": "前后都在夸铁路好，属于同向加码，塞进转折词 However 就像直行路插了掉头牌。考场自检口诀：先给前后句标“同向/反向/因果”，再配路标——同向递进用 Furthermore，真正反转才用 However。",
-        "headline": "逻辑路标不是高级贴纸：方向指反了，比不写扣分更狠",
+        "explanation": "前后都在夸铁路好，属于同向加码，塞进转折词 However 就像直行路插了掉头牌。自检口诀：先给前后句标“同向/反向/因果”，再配路标——同向递进用 Furthermore，真正反转才用 However。",
+        "headline": "逻辑路标不是高级贴纸：方向指反了，比不写更容易误导读者",
         "rightExample": "The new rail link saves commuters time. Furthermore, it reduces air pollution across the city centre.",
         "staticGuide": {
           "commonQuestions": [
             {
               "a": "两组数据或两类人群直接打擂台（比如城市对乡村、年轻人对老年人），用 whereas 最干净利落，几乎不会产生歧义；while 除了对比还能表示“在……期间”，语境里涉及时间同步时容易串味，纯对比优先用 whereas。",
-              "q": "while 和 whereas 都能表对比，在雅思小作文和大作文里怎么选？"
+              "q": "while 和 whereas 都能表对比，在英文表达和报告里怎么选？"
             },
             {
               "a": "看后面是不是完整的一句话就行：although 后面必须跟带当家动词的完整句子（如 Although prices rose）；despite 后面只能接名词短语或 -ing 开头的短语（如 Despite high prices 或 Despite facing high costs），而且 despite 后面千万不能多加 of，只有 in spite of 才带 of。",
-              "q": "despite 和 although 意思都是“尽管”，考场上怎么一秒分清？"
+              "q": "despite 和 although 意思都是“尽管”，写句子时怎么一秒分清？"
             },
             {
-              "a": "恰恰相反。考官看重的是逻辑路标贴得准不准，而不是贴得多不多。如果两句话根本没有因果关系却硬写 consequently，或者同向观点硬写 however，反而会被判机械套模板，衔接分卡在 6 分以下。",
+              "a": "恰恰相反。地道英文看重的是逻辑路标贴得准不准，而不是贴得多不多。如果两句话根本没有因果关系却硬写 consequently，或者同向观点硬写 however，反而会显得生硬机械、让读者摸不着头脑。",
               "q": "句首多用 furthermore、consequently 这些长词，是不是一定能拉高衔接分？"
             }
           ],
-          "plainAnalogy": "把衔接词当成马路上的交通指示牌：Furthermore 是“直行加一车道”（同向补充），Consequently 是“前方结果出口”（前因后果），Whereas 是“左右双车道对照”（两组对比），However 和 Despite 才是“掉头急转弯”（态度反转）。贴错路牌，考官顺着你的字读就会一脚踩空。",
+          "plainAnalogy": "把衔接词当成马路上的交通指示牌：Furthermore 是“直行加一车道”（同向补充），Consequently 是“前方结果出口”（前因后果），Whereas 是“左右双车道对照”（两组对比），However 和 Despite 才是“掉头急转弯”（态度反转）。贴错路牌，读者顺着你的字读就会一脚踩空。",
           "stepByStep": [
             "第一步：先遮住连接词，给前后两件事贴标签——是同向补充（+接+或-接-）、前因后果（因推果）、两组对照（A对B），还是态度反转（预期落空）。",
             "第二步：再看空位后面跟着什么——后面是完整的一句话（有人有动作），用 although 或 whereas；后面只是名词或短语（没有当家动词），用 despite 或 in spite of。",
@@ -1115,5 +1115,5 @@
     "license": "CC BY-SA 4.0",
     "notes": "V8.0 5 Chinese-output redline clinic cards"
   },
-  "version": "8.0.0-448a3fffac022530"
+  "version": "8.0.0-4d1bd6f471de5702"
 }

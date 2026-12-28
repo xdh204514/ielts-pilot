@@ -31,6 +31,7 @@ export const ChapterMetaSchema = z.object({
   tier: z.enum(['listening_spell', 'reading_vocab', 'collocation']),
   ladderTier: z.enum(['rehab', 'core', 'mastery']).optional(),
   topicTag: z.string().optional(),
+  examScope: z.enum(['general', 'ielts', 'cet']).optional(),
   title: z.string().min(1),
   subtitle: z.string().default(''),
   itemCount: z.number().int().nonnegative().default(0),

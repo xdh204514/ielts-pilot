@@ -12,8 +12,10 @@ import {
 import { GrammarSpinePanel } from '../src/features/foundation/GrammarSpinePanel';
 import { SentenceBuilderView } from '../src/features/foundation/SentenceBuilderView';
 import {
+  V8FoundationSpinePackSchema,
   V8IeltsGuidesPackSchema,
   V8SentenceBuilderPackSchema,
+  type V8FoundationSpinePack,
   type V8IeltsGuidesPack,
   type V8SentenceBuilderPack,
 } from '../src/types/v8';
@@ -59,9 +61,11 @@ describe('V8.3a — Foundation Grammar Spine & 60-Sentence Micro Builder', () =>
     vi.restoreAllMocks();
   });
 
-  it('validates cleaned ielts_guides.json (30 foundation cards: 3 phonetics + 27 syntax_spine, zero L1.2/L1.3)', () => {
-    const parsed: V8IeltsGuidesPack = V8IeltsGuidesPackSchema.parse(readPack('ielts_guides.json'));
-    const fg = parsed.foundationGrammarGuides;
+  it('validates split foundation_spine.json (30 foundation cards: 3 phonetics + 27 syntax_spine, zero L1.2/L1.3) and empty ielts_guides.foundationGrammarGuides', () => {
+    const spinePack: V8FoundationSpinePack = V8FoundationSpinePackSchema.parse(readPack('foundation_spine.json'));
+    const guidesPack: V8IeltsGuidesPack = V8IeltsGuidesPackSchema.parse(readPack('ielts_guides.json'));
+    expect(guidesPack.foundationGrammarGuides).toHaveLength(0);
+    const fg = spinePack.cards;
     expect(fg).toHaveLength(30);
     expect(fg.some((c) => c.sourceLessonId === 'L1.2' || c.sourceLessonId === 'L1.3')).toBe(false);
 
@@ -155,13 +159,13 @@ describe('V8.3a — Foundation Grammar Spine & 60-Sentence Micro Builder', () =>
   });
 
   it('P1-8: GrammarSpinePanel auto-expands Lecture 1 when completedLecturesCount === 0', async () => {
-    const guidesPack = V8IeltsGuidesPackSchema.parse(readPack('ielts_guides.json'));
+    const spinePack = V8FoundationSpinePackSchema.parse(readPack('foundation_spine.json'));
     root = createRoot(container);
     await act(async () => {
       root!.render(
         React.createElement(GrammarSpinePanel, {
           mode: 'syntax_spine',
-          initialCards: guidesPack.foundationGrammarGuides,
+          initialCards: spinePack.cards,
         })
       );
     });
@@ -267,7 +271,7 @@ describe('V8.3a — Foundation Grammar Spine & 60-Sentence Micro Builder', () =>
   });
 
   it('GrammarSpinePanel hides quickCheck explanation by default, resets on card switch, and marks atomProgress mastered after 3 cards', async () => {
-    const guidesPack = V8IeltsGuidesPackSchema.parse(readPack('ielts_guides.json'));
+    const spinePack = V8FoundationSpinePackSchema.parse(readPack('foundation_spine.json'));
     const onNotify = vi.fn();
 
     root = createRoot(container);
@@ -275,7 +279,7 @@ describe('V8.3a — Foundation Grammar Spine & 60-Sentence Micro Builder', () =>
       root!.render(
         React.createElement(GrammarSpinePanel, {
           mode: 'syntax_spine',
-          initialCards: guidesPack.foundationGrammarGuides,
+          initialCards: spinePack.cards,
           initialLessonId: 'L1.4',
           onNotify,
         })

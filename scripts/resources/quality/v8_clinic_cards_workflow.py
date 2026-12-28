@@ -126,7 +126,7 @@ CLINIC_CARD_SPECS: List[Dict[str, Any]] = [
     {
         "atomId": "atom:clinic:out_tense_passive",
         "title": "语法纠错 1 · 时间与主被动（附 50 高频不规则动词表）",
-        "subtitle": "锁定过去/现在/完成态时间锚点，杜绝 Task 1 流程图漏 be 动词或误用不及物动词被动",
+        "subtitle": "锁定过去/现在/完成态时间锚点，杜绝描述工作流程漏 be 动词或误用不及物动词被动",
         "catExemptDim": "grammar",
         "catExemptMinCefr": 3,
         "focusBrief": (

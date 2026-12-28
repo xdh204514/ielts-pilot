@@ -45,18 +45,21 @@ describe('V8 Fixed 4+1 Routes, Unified Vocab Deck Reservoir & Naming Hygiene', (
     expect(parseHashRoute('#/foundation')).toEqual({
       top: 'foundation',
       tab: 'vocab',
+      course: undefined,
       sub: undefined,
       actId: undefined,
     });
     expect(parseHashRoute('#/foundation/clinic')).toEqual({
       top: 'foundation',
       tab: 'clinic',
+      course: 'redlines',
       sub: undefined,
       actId: undefined,
     });
     expect(parseHashRoute('#/foundation/immersion/ep01_act1')).toEqual({
       top: 'foundation',
       tab: 'immersion',
+      course: 'fausa',
       sub: undefined,
       actId: 'ep01_act1',
     });

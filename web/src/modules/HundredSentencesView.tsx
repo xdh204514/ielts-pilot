@@ -1,5 +1,5 @@
-import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { lazyWithRetry } from '../app/lazyWithRetry';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import { ContextualTutorDrawer } from '../components/ContextualTutorDrawer';
 import { DualModeSentenceBuilder } from '../components/DualModeSentenceBuilder';
 import { LookupText } from '../components/LookupText';
@@ -15,16 +15,21 @@ import {
 import { playPronunciation } from '../engine/audioEngine';
 import type { HundredSentencesPackV6 } from '../types/curriculum';
 
-const GrammarSpinePanel = lazyWithRetry(() =>
-  import('../features/foundation/GrammarSpinePanel').then((m) => ({
-    default: m.GrammarSpinePanel,
-  }))
-);
+const CATEGORY_TO_SPINE_LINK: Record<string, { lessonId: string; order: number; label: string }> = {
+  简单句与介词修饰: { lessonId: 'L1.4', order: 1, label: '五大基本句型与介词括号' },
+  定语从句与同位语: { lessonId: 'L2.1', order: 4, label: '定语从句与名词性同位语' },
+  让步转折与条件对比: { lessonId: 'L2.3', order: 6, label: 'Although / While / Whereas 让步对比' },
+  非谓语分词浓缩结构: { lessonId: 'L2.4', order: 7, label: '-ing / -ed 分词后置定语与伴随状语' },
+  被动语态与学术论证: { lessonId: 'L2.5', order: 8, label: '被动语态、形式主语与 to do' },
+  倒装强调与多重嵌套: { lessonId: 'L2.6', order: 9, label: '多层复合句拆解综合课' },
+};
 
 interface HundredSentencesViewProps {
   activeLessonId?: string;
   initialAtomId?: string;
+  initialCategory?: string;
   initialSpineLessonId?: string;
+  onOpenSpineLesson?: (lessonId: string) => void;
   onJumpToBuilderGroup?: (groupId: string) => void;
   onNotify?: (msg: string) => void;
   onPlanUpdated?: () => void;
@@ -41,14 +46,15 @@ const ROLE_LABELS: Record<string, string> = {
 export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
   activeLessonId,
   initialAtomId,
+  initialCategory,
   initialSpineLessonId,
-  onJumpToBuilderGroup,
+  onOpenSpineLesson,
   onNotify = () => {},
   onPlanUpdated,
 }) => {
   const [pack, setPack] = useState<HundredSentencesPackV6 | null>(null);
   const [loading, setLoading] = useState(true);
-  const [categoryFilter, setCategoryFilter] = useState<string>('全部');
+  const [categoryFilter, setCategoryFilter] = useState<string>(initialCategory || '全部');
   const [selectedId, setSelectedId] = useState<string>('S001');
   const [backboneOn, setBackboneOn] = useState(true);
   const [showBuilder, setShowBuilder] = useState(false);
@@ -83,6 +89,13 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
       mounted = false;
     };
   }, [initialAtomId]);
+
+  useEffect(() => {
+    if (initialCategory && pack?.sentences.some((s) => s.category === initialCategory)) {
+      setCategoryFilter(initialCategory);
+      setShowBuilder(false);
+    }
+  }, [initialCategory, pack]);
 
   const categories = useMemo(() => {
     if (!pack) return ['全部'];
@@ -155,33 +168,47 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
     }
   };
 
+  const linkedSpine =
+    CATEGORY_TO_SPINE_LINK[currentSentence.category] ||
+    (initialSpineLessonId
+      ? { lessonId: initialSpineLessonId, order: 1, label: initialSpineLessonId }
+      : CATEGORY_TO_SPINE_LINK['简单句与介词修饰']);
+
   return (
-    <div className="space-y-5">
-      {/* V8.3a Progressive 9-Lecture Syntax Spine Strip (L1.4–L2.6, 27 cards) */}
-      <Suspense fallback={null}>
-        <GrammarSpinePanel
-          mode="syntax_spine"
-          initialLessonId={initialSpineLessonId}
-          onJumpToCategory={(cat) => {
-            if (categories.includes(cat)) {
-              setCategoryFilter(cat);
-              setShowBuilder(false);
-            }
-          }}
-          onJumpToBuilderGroup={onJumpToBuilderGroup}
-          onNotify={onNotify}
-        />
-      </Suspense>
+    <div className="space-y-4">
+      {/* V8.4a Lightweight 1-line Syntax Spine Link Strip (replaces nested GrammarSpinePanel) */}
+      <div
+        data-s100-spine-link-bar="true"
+        className="px-4 py-2.5 rounded-xl border border-indigo-500/25 bg-indigo-50/60 dark:bg-indigo-950/20 flex flex-wrap items-center justify-between gap-2 text-xs"
+      >
+        <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200 min-w-0">
+          <BookOpen className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+          <span className="truncate">
+            关联语法骨架课：<strong className="text-indigo-700 dark:text-indigo-300">第 {linkedSpine.order} 讲（{linkedSpine.lessonId} · {linkedSpine.label}）</strong>
+          </span>
+        </div>
+        {onOpenSpineLesson && (
+          <button
+            type="button"
+            data-s100-open-spine={linkedSpine.lessonId}
+            onClick={() => onOpenSpineLesson(linkedSpine.lessonId)}
+            className="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold inline-flex items-center gap-1 shrink-0 transition"
+          >
+            <span>去回顾</span>
+            <ArrowRight className="w-3 h-3" />
+          </button>
+        )}
+      </div>
 
       {/* Header + Category Filter */}
       <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-extrabold">
-              🦴 100 句学术长难句剥洋葱专库（按句长与从句层数循序渐进 · 已拆透 {solvedCount} / {pack.sentences.length} 句）
+              🦴 100 句长难句剥洋葱专库（按句长与从句层数循序渐进 · 已拆透 {solvedCount} / {pack.sentences.length} 句）
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              先用「一键高亮主干」把 35 词复合句缩成 6 词简单句看懂结构，再切到「双模回译造句」亲手拼/敲出来，彻底打通阅读与大作文！
+              先用「一键高亮主干」把 35 词复合句缩成 6 词简单句看懂结构，再切到「双模回译造句」亲手拼/敲出来，打通长句理解与书面输出！
             </p>
           </div>
         </div>

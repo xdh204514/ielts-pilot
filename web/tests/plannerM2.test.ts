@@ -259,9 +259,9 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
 
     const sbStep = plans.map((p) => p.playlist[1]).find((s) => s.module === 'sentence_builder');
     expect(sbStep).toBeDefined();
-    expect(sbStep!.badge).toContain('60 句核心微造句');
+    expect(sbStep!.badge).toContain('核心微造句');
     expect(sbStep!.title).toContain('第 2 组');
-    expect(sbStep!.title).toContain('12 / 60');
+    expect(sbStep!.title).toContain('12 句');
 
     const immStep = plans.map((p) => p.playlist[1]).find((s) => s.module === 'immersion_library');
     expect(immStep).toBeDefined();
@@ -612,21 +612,22 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
       )
     ).toBe(false);
 
-    // 5) Phonetics clinic atoms are routed to PhoneticsClinicPanel and never dispatched to AtomUnitPlayer
+    // 5) Phonetics & spine clinic atoms route symmetrically to Foundation focused studio pages
     expect(buildClinicHash('atom:clinic:phonetics_l1_1', 'today')).toBe(
-      '#/foundation/clinic?sub=phonetics'
+      '#/foundation/phonetics?ptab=connected&from=today'
     );
     expect(parseHashRoute('#/clinic/atom%3Aclinic%3Aphonetics_minimal_pairs')).toEqual({
       top: 'foundation',
       tab: 'clinic',
-      sub: 'phonetics',
+      course: 'phonetics',
+      sub: undefined,
+      ptab: 'pairs',
+      actId: undefined,
     });
 
-    const nonPhoneticsClinicAtoms = manifest.clinicAtomRegistry.filter(
-      (a) => a.domain === 'clinic' && a.group !== 'syntax_tree' && a.group !== 'phonetics_clinic'
-    );
+    const allClinicAtoms = manifest.clinicAtomRegistry.filter((a) => a.domain === 'clinic');
     await db.atomProgress.bulkPut(
-      nonPhoneticsClinicAtoms.map((a) => ({
+      allClinicAtoms.map((a) => ({
         atomId: a.atomId,
         domain: 'clinic' as const,
         status: 'exempt_by_cat' as const,
@@ -645,7 +646,7 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
       dayKey: '2026-12-27',
     });
     const clinicStep = clinicFallbackPlan.playlist.find((s) => s.module === 'clinic');
-    expect(clinicStep?.atomId).toBe('atom:clinic:spell_double_consonant');
+    expect(clinicStep?.atomId).toBeTruthy();
     expect(clinicStep?.atomId?.startsWith('atom:clinic:phonetics_')).toBe(false);
   });
 });

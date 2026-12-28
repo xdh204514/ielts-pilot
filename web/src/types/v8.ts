@@ -165,6 +165,15 @@ export const V8IeltsGuidesPackSchema = z.object({
 });
 export type V8IeltsGuidesPack = z.infer<typeof V8IeltsGuidesPackSchema>;
 
+export const V8FoundationSpinePackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalCards: z.number().int().nonnegative().optional(),
+  cards: z.array(V8GuideCardSchema),
+  source: SourceMetaSchema.optional(),
+});
+export type V8FoundationSpinePack = z.infer<typeof V8FoundationSpinePackSchema>;
+
 export const V8IeltsDrillEntrySchema = z.object({
   drillId: z.string().min(1),
   skill: z.enum(['listening', 'reading', 'writing', 'speaking']),

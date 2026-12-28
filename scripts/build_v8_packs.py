@@ -419,6 +419,7 @@ FOUNDATION_DE_EXAMIFY_REPLACEMENTS: List[Tuple[str, str]] = [
     ("写大小作文时用出来特别地道加分", "写邮件、报告或文章时用出来特别地道"),
     ("剑桥阅读和听力填空最阴险的招数", "英文长句和报道里最常见的阅读障碍"),
     ("大作文普遍社会规律、或小作文循环流程图", "普遍社会规律、或客观原理与流程说明"),
+    ("讲客观规律、普遍现象与无年份流程图", "讲客观规律、普遍现象与常态工作流程"),
     ("在大作文里表达", "在书面英文里表达"),
     ("大作文讲社会普遍现象（比如科技改变生活、公交减少污染），或者小作文碰到没写年份的工序流程图", "平时写文章讲社会普遍现象（比如科技改变生活、公交减少污染），或介绍客观工序流程"),
     ("小作文折线图横轴是 1995 年到 2015 年", "描述 1995 年到 2015 年的历史数据变化时"),
@@ -716,13 +717,22 @@ def build_all_v8() -> None:
 
     assert len(foundation_slides) == 30, f"Expected 30 cleaned foundationGrammarGuides, got {len(foundation_slides)}"
     assert attached_tutors == 174, f"Expected 174 attached tutorGuides (180 minus L1.2/L1.3), got {attached_tutors}"
+    versions["foundation_spine"] = write_pack(
+        V8_DIR / "foundation_spine.json",
+        {
+            "packId": "v8_foundation_spine",
+            "totalCards": len(foundation_slides),
+            "cards": foundation_slides,
+            "source": dict(SELF_GEN_SOURCE),
+        },
+    )
     versions["ielts_guides"] = write_pack(
         V8_DIR / "ielts_guides.json",
         {
             "packId": "v8_ielts_guides",
             "stageZeroGuide": STAGE_ZERO_GUIDE_V6,
             "skillGuides": skill_guides,
-            "foundationGrammarGuides": foundation_slides,
+            "foundationGrammarGuides": [],
             "source": dict(SELF_GEN_SOURCE),
         },
     )
@@ -963,6 +973,18 @@ def build_all_v8() -> None:
             },
         )
 
+    # V8.4a deterministic clinic_output_cards rebuild from single-source staging
+    co_staging_path = ROOT / "scripts" / "resources" / "build" / "v8_clinic_output_staging.json"
+    if co_staging_path.exists():
+        import sys as _sys
+        _qdir = str(ROOT / "scripts" / "resources" / "quality")
+        if _qdir not in _sys.path:
+            _sys.path.insert(0, _qdir)
+        from v8_clinic_cards_workflow import CLINIC_CARD_SPECS as _CO_SPECS, write_final_clinic_pack
+        co_stage = json.loads(co_staging_path.read_text(encoding="utf-8"))
+        if all(s["atomId"] in co_stage for s in _CO_SPECS):
+            write_final_clinic_pack(co_stage)
+
     # Optional V8.2 academic listening staging rebuild (ensures clean CI checkout consistency)
     al_staging_path = ROOT / "scripts" / "resources" / "build" / "v82_academic_listening_staging.json"
     if al_staging_path.exists():
@@ -1010,7 +1032,7 @@ def build_all_v8() -> None:
                         "group": "phonetics_clinic",
                         "title": opt_data.get("title", "辨音与音节拼读规律"),
                         "catExemptDim": "listening",
-                        "catExemptMinCefr": 3,
+                        "catExemptMinCefr": 4,
                     }
                 )
             elif opt_key == "roots_drills":
@@ -1034,7 +1056,7 @@ def build_all_v8() -> None:
             "group": "phonetics_clinic",
             "title": "真实语流底盘：连读失爆、重音移位与 -s / -ed 尾音辨析",
             "catExemptDim": "listening",
-            "catExemptMinCefr": 3,
+            "catExemptMinCefr": 4,
         }
     )
     for meta in sorted(SPINE_LECTURE_META.values(), key=lambda m: m["spineOrder"]):
@@ -1077,7 +1099,8 @@ def build_all_v8() -> None:
     print("------------------------------------------------------------------")
     print(f"  • v8/manifest.json              : {os.path.getsize(V8_DIR / 'manifest.json')/1024:6.1f} KB ({manifest_ver})")
     print(f"  • v8/cat_placement.json         : {os.path.getsize(V8_DIR / 'cat_placement.json')/1024:6.1f} KB (48 CAT questions)")
-    print(f"  • v8/ielts_guides.json          : {os.path.getsize(V8_DIR / 'ielts_guides.json')/1024:6.1f} KB (174 slides: 144 exam + 30 cleaned foundation)")
+    print(f"  • v8/foundation_spine.json      : {os.path.getsize(V8_DIR / 'foundation_spine.json')/1024:6.1f} KB ({len(foundation_slides)} cleaned foundation slides)")
+    print(f"  • v8/ielts_guides.json          : {os.path.getsize(V8_DIR / 'ielts_guides.json')/1024:6.1f} KB (144 exam slides)")
     print(f"  • v8/ielts_drills.json          : {os.path.getsize(V8_DIR / 'ielts_drills.json')/1024:6.1f} KB (L:{len(drills_by_skill['listening'])} R:{len(drills_by_skill['reading'])} W:{len(drills_by_skill['writing'])} S:{len(drills_by_skill['speaking'])}, sprite cues={verified_sprite_cues})")
     print(f"  • v8/paraphrase_bank.json       : {os.path.getsize(V8_DIR / 'paraphrase_bank.json')/1024:6.1f} KB ({total_pairs} pairs)")
     print(f"  • v8/sentences_100.json         : {os.path.getsize(V8_DIR / 'sentences_100.json')/1024:6.1f} KB ({len(sentences_enriched)} sentences)")

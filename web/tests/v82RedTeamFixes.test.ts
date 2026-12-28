@@ -370,6 +370,7 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
       root!.render(
         React.createElement(FoundationHubView, {
           tab: 'vocab',
+          course: 'vocab_ladder',
           onSelectTab: () => {},
           onOpenClinicAtom: () => {},
           onSelectFausaAct: () => {},
@@ -382,38 +383,9 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     });
     await flushUi();
 
-    // Guide card visible by default for first-time user, and topic filter bar MUST NOT show on difficulty-tiered ladder
-    expect(host!.querySelector('[data-foundation-guide-card="vocab"]')).toBeTruthy();
+    // Focused vocab_ladder studio: no topic filter bar on difficulty-tiered ladder
+    expect(host!.querySelector('[data-vocab-ladder-studio="true"]')).toBeTruthy();
     expect(host!.querySelector('[data-vocab-topic-filter="true"]')).toBeNull();
-
-    // Switching to "304 短语搭配" shows the real topic filter bar
-    const collocTabBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('304 短语搭配')
-    );
-    expect(collocTabBtn).toBeTruthy();
-    await act(async () => {
-      collocTabBtn!.click();
-    });
-    await flushUi();
-    expect(host!.querySelector('[data-vocab-topic-filter="true"]')).toBeTruthy();
-    const ladderTabBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('分级词表')
-    );
-    await act(async () => {
-      ladderTabBtn!.click();
-    });
-    await flushUi();
-
-    // Dismiss guide -> collapses & persists
-    const dismissBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('知道了，收起')
-    );
-    expect(dismissBtn).toBeTruthy();
-    await act(async () => {
-      dismissBtn!.click();
-    });
-    await flushUi();
-    expect(host!.querySelector('[data-foundation-guide-card="vocab"]')).toBeNull();
 
     // Click "+25 加入复习" -> updates live enrolled badge and shows Go-to-Deck banner
     const enrollBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
@@ -439,6 +411,23 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
       goDeckBtn!.click();
     });
     expect(wentToDeck).toBe(true);
+
+    // Collocations focused studio shows the real unified topic filter bar
+    await act(async () => {
+      root!.render(
+        React.createElement(FoundationHubView, {
+          tab: 'vocab',
+          course: 'collocations',
+          onSelectTab: () => {},
+          onOpenClinicAtom: () => {},
+          onSelectFausaAct: () => {},
+          onGoDeck: () => {},
+          onNotify: () => {},
+        })
+      );
+    });
+    await flushUi();
+    expect(host!.querySelector('[data-vocab-topic-filter="true"]')).toBeTruthy();
   });
 
   it('V8.2.3 FsrsView: keeps E->C sentence unmasked with highlighted word + speak-sentence button, shows total due count when >15, and still masks spelling cards', async () => {
@@ -774,7 +763,6 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
       root!.render(
         React.createElement(FoundationHubView, {
           tab: 'clinic',
-          sub: 'overview',
           onSelectTab: () => {},
           onOpenClinicAtom: () => {},
           onSelectFausaAct: () => {},
@@ -784,25 +772,25 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     });
     await flushUi();
 
-    // Clean plain-Chinese peer tabs & zero jargon (V8.3a upgraded 4 peer capsules)
-    expect(host!.textContent).toContain('发音、拼写与语法');
-    expect(host!.textContent).toContain('拼写与改错');
-    expect(host!.textContent).toContain('辨音与语流');
-    expect(host!.textContent).toContain('句子骨架与长难句');
+    // V8.4a shelf lobby: clean plain-Chinese titles & zero jargon
+    expect(host!.querySelector('[data-foundation-shelf="true"]')).toBeTruthy();
+    expect(host!.textContent).toContain('语音与真实语流');
+    expect(host!.textContent).toContain('高频拼写规律');
+    expect(host!.textContent).toContain('语法骨架微课');
+    expect(host!.textContent).toContain('中式表达纠错');
     expect(host!.textContent).toContain('核心微造句');
     expect(host!.textContent).not.toContain('红线诊所总览');
     expect(host!.textContent).not.toContain('排雷急救箱');
     expect(host!.textContent).not.toContain('进入辨音与重音诊所');
 
-    // Switch to peer tab "辨音与语流" -> NO redundant "返回诊所总览" button
-    const phoneticsTab = Array.from(host!.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('辨音与语流')
-    );
-    expect(phoneticsTab).toBeTruthy();
+    // Open phonetics focused studio -> NO redundant "返回诊所总览" / "返回列表" button
+    const phoneticsCard = host!.querySelector('[data-shelf-course-card="phonetics"]') as HTMLButtonElement;
+    expect(phoneticsCard).toBeTruthy();
     await act(async () => {
-      phoneticsTab!.click();
+      phoneticsCard.click();
     });
     await flushUi();
+    expect(host!.textContent).toContain('返回英语基础');
     expect(host!.textContent).not.toContain('返回诊所总览');
     expect(host!.textContent).not.toContain('返回列表');
 

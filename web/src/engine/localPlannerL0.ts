@@ -13,9 +13,10 @@ import {
   type PlanConfigurableModuleId,
   type PlaylistStep,
   type StudyPlanRecord,
+  type UserProfileRecord,
 } from '../types/pack';
 import type { AssessmentDimension } from '../types/curriculum';
-import type { DailyMinutesV8, TargetLevelV8, V8Manifest } from '../types/v8';
+import type { AtomProgressRecord, DailyMinutesV8, TargetLevelV8, V8Manifest } from '../types/v8';
 import {
   ERROR_TAG_TO_LISTENING_TAGS,
   ERROR_TAG_TO_READING_TRAPS,
@@ -224,21 +225,153 @@ export function resolveThirtyMinRotationSlot(params: {
       };
 }
 
-function pickNextUnmasteredClinicAtom(
+export const IELTS_ONLY_SPELLING_ATOMS = new Set<string>([
+  'atom:clinic:spell_numbers_currency',
+  'atom:clinic:spell_dates_days',
+  'atom:clinic:spell_letters_postcodes',
+]);
+
+export interface NextFoundationClinicChoice {
+  atomId: string;
+  title: string;
+  group: 'phonetics_clinic' | 'syntax_tree' | 'output_redline' | 'spelling_redline';
+}
+
+/**
+ * V8.4a Interleaved Foundation Clinic Scheduler (§2.2):
+ * 1) Up to 2 foundational starters: L1.1 phonetics (if pureEnglish/rehab/listening < C1) + spine_l1_4;
+ * 2) Interleaved loop: alternates 1 syntax spine lecture <-> 1 practical clinic (5 redlines + 3 general spelling + minimal pairs);
+ * 3) IELTS Section 1 spelling formats ONLY when `!pureEnglishMode` and main queues are cleared;
+ * 4) Fallback: least-recently-practiced practical redline/general spelling atom.
+ */
+export function pickNextFoundationClinicStep(
   manifest: V8Manifest | null,
-  statusMap: Map<string, string>
-): { atomId: string; title: string } {
-  const atoms = (manifest?.clinicAtomRegistry || []).filter(
-    (a) => a.domain === 'clinic' && a.group !== 'syntax_tree' && a.group !== 'phonetics_clinic'
-  );
-  const next = atoms.find((a) => {
-    const st = statusMap.get(a.atomId);
+  atomProgressRows: readonly AtomProgressRecord[],
+  options: {
+    pureEnglishMode: boolean;
+    targetLevel: TargetLevelV8;
+    catProfile?: UserProfileRecord['catProfile'];
+  }
+): NextFoundationClinicChoice {
+  const statusMap = new Map(atomProgressRows.map((a) => [a.atomId, a.status]));
+  const lastPracticedMap = new Map(atomProgressRows.map((a) => [a.atomId, a.lastPracticedAt || 0]));
+  const isOpen = (atomId: string) => {
+    const st = statusMap.get(atomId);
     return st !== 'mastered' && st !== 'exempt_by_cat';
-  });
-  if (next) return { atomId: next.atomId, title: next.title };
+  };
+
+  const clinicAtoms = (manifest?.clinicAtomRegistry || []).filter((a) => a.domain === 'clinic');
+  const byId = new Map(clinicAtoms.map((a) => [a.atomId, a]));
+
+  // Tier 1: Foundation starters (phonetics L1.1 -> spine L1.4)
+  const needsPhoneticsStarter =
+    options.pureEnglishMode ||
+    options.targetLevel === 'rehab_55' ||
+    (options.catProfile?.dimLevels.listening ?? 0) < 4;
+  const phoneticsL1 = byId.get('atom:clinic:phonetics_l1_1');
+  if (needsPhoneticsStarter && phoneticsL1 && isOpen(phoneticsL1.atomId)) {
+    return {
+      atomId: phoneticsL1.atomId,
+      title: phoneticsL1.title,
+      group: 'phonetics_clinic',
+    };
+  }
+
+  const spineL1_4 = byId.get('atom:clinic:spine_l1_4');
+  const grammarBelowB2 = (options.catProfile?.dimLevels.grammar ?? 0) < 3;
+  if (grammarBelowB2 && spineL1_4 && isOpen(spineL1_4.atomId)) {
+    return {
+      atomId: spineL1_4.atomId,
+      title: spineL1_4.title,
+      group: 'syntax_tree',
+    };
+  }
+
+  // Tier 2: Interleaved main loop (syntax spine micro-courses <-> practical redline / general spelling / minimal pairs)
+  const allSpine = clinicAtoms.filter((a) => a.atomId.startsWith('atom:clinic:spine_'));
+  const openSpine = allSpine.filter((a) => isOpen(a.atomId));
+
+  const allOutputRedlines = clinicAtoms.filter((a) => a.group === 'output_redline');
+  const allGeneralSpelling = clinicAtoms.filter(
+    (a) => a.group === 'spelling_redline' && !IELTS_ONLY_SPELLING_ATOMS.has(a.atomId)
+  );
+  const minimalPairsAtom = byId.get('atom:clinic:phonetics_minimal_pairs');
+  const allPractical = [
+    ...allOutputRedlines,
+    ...allGeneralSpelling,
+    ...(minimalPairsAtom ? [minimalPairsAtom] : []),
+  ];
+  const openPractical = allPractical.filter((a) => isOpen(a.atomId));
+
+  if (openSpine.length > 0 || openPractical.length > 0) {
+    const masteredSpineCount = allSpine.filter((a) => statusMap.get(a.atomId) === 'mastered').length;
+    const masteredPracticalCount = allPractical.filter(
+      (a) => statusMap.get(a.atomId) === 'mastered'
+    ).length;
+
+    // Parity & self-balancing alternation: after spine_l1_4 (masteredSpine=1, masteredPractical=0), pick practical next
+    const preferPractical =
+      masteredSpineCount > masteredPracticalCount ||
+      (masteredSpineCount === masteredPracticalCount &&
+        (masteredSpineCount + masteredPracticalCount) % 2 === 1);
+
+    if (preferPractical && openPractical.length > 0) {
+      const picked = openPractical[0];
+      return {
+        atomId: picked.atomId,
+        title: picked.title,
+        group: picked.group as NextFoundationClinicChoice['group'],
+      };
+    }
+    if (openSpine.length > 0) {
+      const picked = openSpine[0];
+      return {
+        atomId: picked.atomId,
+        title: picked.title,
+        group: 'syntax_tree',
+      };
+    }
+    if (openPractical.length > 0) {
+      const picked = openPractical[0];
+      return {
+        atomId: picked.atomId,
+        title: picked.title,
+        group: picked.group as NextFoundationClinicChoice['group'],
+      };
+    }
+  }
+
+  // Tier 3: IELTS-only Section 1 spelling formats (blocked in pureEnglishMode)
+  if (!options.pureEnglishMode) {
+    const openIeltsSpelling = clinicAtoms.find(
+      (a) => IELTS_ONLY_SPELLING_ATOMS.has(a.atomId) && isOpen(a.atomId)
+    );
+    if (openIeltsSpelling) {
+      return {
+        atomId: openIeltsSpelling.atomId,
+        title: openIeltsSpelling.title,
+        group: 'spelling_redline',
+      };
+    }
+  }
+
+  // Tier 4: Fallback to least-recently-practiced practical redline or general spelling atom
+  const fallbackPool = [...allOutputRedlines, ...allGeneralSpelling];
+  if (fallbackPool.length > 0) {
+    const oldest = [...fallbackPool].sort(
+      (a, b) => (lastPracticedMap.get(a.atomId) || 0) - (lastPracticedMap.get(b.atomId) || 0)
+    )[0];
+    return {
+      atomId: oldest.atomId,
+      title: oldest.title,
+      group: oldest.group as NextFoundationClinicChoice['group'],
+    };
+  }
+
   return {
     atomId: 'atom:clinic:spell_double_consonant',
     title: '高频双写辅音：拉丁前缀同化 vs CVC 词尾双写',
+    group: 'spelling_redline',
   };
 }
 
@@ -274,8 +407,11 @@ export async function buildOrUpdateDailyPlan(
   const pureEnglishMode = Boolean(profile?.pureEnglishMode);
   const dailyMinutes: DailyMinutesV8 = profile?.dailyMinutes || 30;
 
-  const atomStatusMap = new Map(atomProgressRows.map((a) => [a.atomId, a.status]));
-  const nextClinic = pickNextUnmasteredClinicAtom(manifest, atomStatusMap);
+  const nextClinic = pickNextFoundationClinicStep(manifest, atomProgressRows, {
+    pureEnglishMode,
+    targetLevel,
+    catProfile: profile?.catProfile,
+  });
   const topRemediation = weakSignals.find((s) => s.eligibleForReflow);
   const topRemMeta = topRemediation
     ? manifest?.clinicAtomRegistry.find((a) => a.atomId === topRemediation.atomId)
@@ -455,17 +591,55 @@ export async function buildOrUpdateDailyPlan(
           targetCount: isHighVocabCat ? 30 : 40,
           estimatedMinutes: mins,
         };
-      case 'clinic':
+      case 'clinic': {
+        const isPhoneticsL1 = nextClinic.atomId === 'atom:clinic:phonetics_l1_1';
+        const isMinimalPairs = nextClinic.atomId === 'atom:clinic:phonetics_minimal_pairs';
+        const isSpine =
+          nextClinic.atomId.startsWith('atom:clinic:spine_') ||
+          nextClinic.group === 'syntax_tree';
+        const badgeLabel = isPhoneticsL1
+          ? '英语基础 · 真实语流微课'
+          : isMinimalPairs
+            ? '英语基础 · 易混音辨听'
+            : isSpine
+              ? '英语基础 · 语法骨架微课'
+              : nextClinic.group === 'output_redline'
+                ? '英语基础 · 中式表达纠错'
+                : '英语基础 · 高频拼写规律';
+        const stepTitle = isPhoneticsL1
+          ? `语流微课：${nextClinic.title}`
+          : isMinimalPairs
+            ? `辨音专练：${nextClinic.title}`
+            : isSpine
+              ? `骨架微课：${nextClinic.title}`
+              : `专项练习：${nextClinic.title}`;
+        const stepDesc = isPhoneticsL1
+          ? '精学 3 张真实语流微课卡片（连读失爆 · 重音移位 · 尾音辨析）并完成随堂自测，完课自动沉淀巩固卡。'
+          : isMinimalPairs
+            ? '完成 4 组高频易混音辨听练习，打通元音/辅音听觉区分。'
+            : isSpine
+              ? '精学本讲 3 张句子骨架微课卡片并完成随堂小测，完课自动沉淀 1 张规则巩固卡至复习本。'
+              : '先看要点速览 + 6~8 道针对性练习题，完课自动保存要点巩固卡到复习本。';
+        const targetCount = isPhoneticsL1
+          ? 3
+          : isMinimalPairs
+            ? 4
+            : isSpine
+              ? 3
+              : nextClinic.group === 'output_redline'
+                ? 7
+                : 8;
         return {
           stepId: `step_clinic_${dayKey}`,
           module: 'clinic',
-          badge: withPinnedBadge('英语基础 · 发音、拼写与语法'),
-          title: `专项练习：${nextClinic.title}`,
-          description: '先看要点速览 + 6~8 道练习题 + 自动保存 1~2 张要点巩固卡到复习本。',
-          targetCount: 8,
+          badge: withPinnedBadge(badgeLabel),
+          title: stepTitle,
+          description: stepDesc,
+          targetCount,
           atomId: nextClinic.atomId,
           estimatedMinutes: mins,
         };
+      }
       case 'sentences100':
         return {
           stepId: `step_sentences100_${dayKey}`,
@@ -480,11 +654,11 @@ export async function buildOrUpdateDailyPlan(
         return {
           stepId: `step_sentence_builder_${dayKey}`,
           module: 'sentence_builder',
-          badge: withPinnedBadge('英语基础 · 60 句核心微造句'),
+          badge: withPinnedBadge('英语基础 · 核心微造句'),
           title:
-            sbMasteredCount >= 60
-              ? '核心微造句复盘巩固（已完成 60 / 60 句，抽练 10 句主动输出）'
-              : `核心微造句第 ${sbNextGroupIdx} 组 · 10 句主动造句（已完成 ${sbMasteredCount} / 60 句）`,
+            sbMasteredCount > 0
+              ? `核心微造句第 ${sbNextGroupIdx} 组 · 10 句主动造句（已练成 ${sbMasteredCount} 句）`
+              : `核心微造句第 ${sbNextGroupIdx} 组 · 10 句主动造句`,
           description: '看中文语境自己写出完整英文句，对照核心动词与句型支架修正表达，强化主动输出。',
           targetCount: 10,
           estimatedMinutes: mins,

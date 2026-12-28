@@ -2,17 +2,18 @@
   "packId": "english_os_v8_manifest",
   "schemaVersion": 8,
   "contentVersions": {
-    "starter_public": "8.0.0-929aa3585e90199a",
+    "starter_public": "8.0.0-2132e3bd2bfdec03",
     "reading_vocab_core": "8.0.0-3208a5b6e854da83",
     "cat_placement": "8.0.0-fdba1cc2021b95be",
-    "ielts_guides": "8.0.0-ee476586870cb5d0",
+    "foundation_spine": "8.0.0-0aadfaa1bfc788be",
+    "ielts_guides": "8.0.0-94348a75f6764e31",
     "ielts_drills": "8.0.0-af1fced5086659b4",
     "paraphrase_bank": "8.0.0-8a55f7c260b4cbd5",
     "sentences_100": "8.0.0-502e831345641725",
     "clinic_spelling_units": "8.0.0-4686ce6a75602069",
     "root_lookup_index": "8.0.0-aaa47f2ddf3d24d9",
     "roots_drills": "8.0.0-e474c28454117642",
-    "clinic_output_cards": "8.0.0-448a3fffac022530",
+    "clinic_output_cards": "8.0.0-4d1bd6f471de5702",
     "clinic_phonetics": "8.0.0-de1ea792e3d8b995",
     "graded_reading": "8.1.0-a17d0fbf8cdff2d1",
     "academic_listening": "v8.2-53fcebac",
@@ -575,7 +576,7 @@
       "group": "phonetics_clinic",
       "title": "辨音与音节拼读规律",
       "catExemptDim": "listening",
-      "catExemptMinCefr": 3
+      "catExemptMinCefr": 4
     },
     {
       "atomId": "atom:clinic:phonetics_l1_1",
@@ -583,7 +584,7 @@
       "group": "phonetics_clinic",
       "title": "真实语流底盘：连读失爆、重音移位与 -s / -ed 尾音辨析",
       "catExemptDim": "listening",
-      "catExemptMinCefr": 3
+      "catExemptMinCefr": 4
     },
     {
       "atomId": "atom:clinic:spine_l1_4",
@@ -683,5 +684,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-aae76f893c5b55d5"
+  "version": "8.0.0-0fec12b115617324"
 }

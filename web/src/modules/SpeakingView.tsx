@@ -31,6 +31,7 @@ const Fluency432Modal = lazyWithRetry(() =>
 
 interface SpeakingViewProps {
   activeLessonId?: string;
+  initialSubMode?: 'studio' | 'mother_tree' | 'fluency_432' | 'archive';
   onNotify: (msg: string) => void;
   onCompleteFlow?: () => void;
 }
@@ -47,6 +48,7 @@ type SpeechRecInstance = {
 
 export const SpeakingView: React.FC<SpeakingViewProps> = ({
   activeLessonId,
+  initialSubMode,
   onNotify,
   onCompleteFlow,
 }) => {
@@ -61,7 +63,15 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
     []
   );
 
-  const [subMode, setSubMode] = useState<'studio' | 'mother_tree' | 'fluency_432' | 'archive'>('studio');
+  const [subMode, setSubMode] = useState<'studio' | 'mother_tree' | 'fluency_432' | 'archive'>(
+    initialSubMode ?? 'studio'
+  );
+
+  useEffect(() => {
+    if (initialSubMode) {
+      setSubMode(initialSubMode);
+    }
+  }, [initialSubMode]);
   const [partFilter, setPartFilter] = useState<'all' | 'part1' | 'part2_3'>('all');
   const [selectedTopicId, setSelectedTopicId] = useState<string>('');
   const [stage, setStage] = useState<'prep' | 'record'>('prep');
