@@ -944,8 +944,9 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                   )}
                 </div>
 
-                {/* Context sentence: hidden before flip for sentence_build (no "________." box); E->C shows highlighted sentence; C->E/spelling masks until flip */}
-                {currentCard.snapshot.contextSentence && !isSentenceBuildCard && (
+                {/* Context sentence: hidden before flip for sentence_build (no "________." box); E->C shows highlighted sentence; C->E/spelling prefers explicit frontClozeSentence or masks until flip */}
+                {(currentCard.snapshot.contextSentence || currentCard.snapshot.frontClozeSentence) &&
+                  !isSentenceBuildCard && (
                   <div
                     data-fsrs-context-sentence="true"
                     className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex items-start justify-between gap-3"
@@ -953,16 +954,21 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                     <div className="font-serif text-sm text-slate-700 dark:text-slate-200 leading-relaxed min-w-0">
                       {flipped || isEnglishPromptCard
                         ? renderHighlightedWordInSentence(
-                            currentCard.snapshot.contextSentence,
+                            currentCard.snapshot.contextSentence ||
+                              currentCard.snapshot.frontClozeSentence ||
+                              '',
                             currentCard.snapshot.word
                           )
-                        : maskAnswerInContextSentence(
-                            currentCard.snapshot.contextSentence,
-                            currentCard.snapshot.answers,
-                            currentCard.snapshot.word
-                          )}
+                        : currentCard.snapshot.frontClozeSentence
+                          ? currentCard.snapshot.frontClozeSentence
+                          : maskAnswerInContextSentence(
+                              currentCard.snapshot.contextSentence || '',
+                              currentCard.snapshot.answers,
+                              currentCard.snapshot.word
+                            )}
                     </div>
                     {(flipped || isEnglishPromptCard) &&
+                      currentCard.snapshot.contextSentence &&
                       !currentCard.snapshot.contextSentence.includes('________') && (
                         <button
                           type="button"

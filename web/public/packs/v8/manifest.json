@@ -5,7 +5,7 @@
     "starter_public": "8.0.0-2132e3bd2bfdec03",
     "reading_vocab_core": "8.0.0-3208a5b6e854da83",
     "cat_placement": "8.0.0-fdba1cc2021b95be",
-    "foundation_spine": "8.0.0-0aadfaa1bfc788be",
+    "foundation_spine": "8.0.0-7cfdcee47da02a48",
     "ielts_guides": "8.0.0-94348a75f6764e31",
     "ielts_drills": "8.0.0-af1fced5086659b4",
     "paraphrase_bank": "8.0.0-8a55f7c260b4cbd5",
@@ -13,12 +13,13 @@
     "clinic_spelling_units": "8.0.0-4686ce6a75602069",
     "root_lookup_index": "8.0.0-aaa47f2ddf3d24d9",
     "word_usage_index": "3a30ce28f2105eed",
+    "general_chunks": "f0208c97d1128b9e",
     "roots_drills": "8.0.0-e474c28454117642",
     "clinic_output_cards": "8.0.0-4d1bd6f471de5702",
     "clinic_phonetics": "8.0.0-de1ea792e3d8b995",
     "graded_reading": "8.1.0-a17d0fbf8cdff2d1",
     "academic_listening": "v8.2-53fcebac",
-    "sentence_builder": "8.3.0-bb3e27e1f22de339",
+    "sentence_builder": "8.0.0-a60f198b4083ae9e",
     "immersion_library": "8.3.0"
   },
   "topicTags": [
@@ -658,6 +659,30 @@
       "title": "句子骨架第 9 讲 · 多层复合句拆解综合课",
       "catExemptDim": "grammar",
       "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:spine_g10",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 10 讲 · 非谓语动词全景（单句单谓语与 to do / doing / done）",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:spine_g11",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 11 讲 · 动词配价与 to do vs doing 避坑",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:spine_g12",
+      "domain": "clinic",
+      "group": "syntax_tree",
+      "title": "句子骨架第 12 讲 · 情态委婉推测、虚拟假设与强调倒装",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
     }
   ],
   "stats": {
@@ -668,7 +693,7 @@
       "writing": 39,
       "speaking": 15
     },
-    "foundationGrammarGuides": 30,
+    "foundationGrammarGuides": 39,
     "ieltsDrills": {
       "listening": 39,
       "reading": 44,
@@ -677,6 +702,9 @@
     },
     "paraphrasePairs": 336,
     "sentences100": 100,
+    "sentenceBuilderItems": 80,
+    "sentenceBuilderGroups": 8,
+    "generalChunksItems": 144,
     "spellingClinicUnits": 6,
     "verifiedAudioSpriteCues": 319
   },
@@ -685,5 +713,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-30b7139aa02a1efe"
+  "version": "8.0.0-1d52debff2a840eb"
 }

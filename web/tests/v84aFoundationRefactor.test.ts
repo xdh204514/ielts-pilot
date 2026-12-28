@@ -88,7 +88,7 @@ describe('V8.4a — Foundation Shelf Refactor, Spine Split, Interleaved Clinic S
   it('1) Splits foundation_spine.json cleanly and GrammarSpinePanel never fetches ielts_guides.json', async () => {
     const spinePack = V8FoundationSpinePackSchema.parse(readV8('foundation_spine.json'));
     const ieltsGuides = V8IeltsGuidesPackSchema.parse(readV8('ielts_guides.json'));
-    expect(spinePack.cards).toHaveLength(30);
+    expect(spinePack.cards).toHaveLength(39);
     expect(ieltsGuides.foundationGrammarGuides).toHaveLength(0);
     expect(manifest.contentVersions.foundation_spine).toBeTruthy();
 
@@ -122,7 +122,7 @@ describe('V8.4a — Foundation Shelf Refactor, Spine Split, Interleaved Clinic S
 
     expect(fetchedUrls.some((u) => u.includes('v8/foundation_spine.json'))).toBe(true);
     expect(fetchedUrls.some((u) => u.includes('v8/ielts_guides.json'))).toBe(false);
-    expect(host.textContent).toContain('英语句子骨架 9 讲');
+    expect(host.textContent).toContain('英语句子骨架 12 讲');
   });
 
   it('2) Reconciles stale B2 CAT exemptions on startup without ever downgrading mastered atoms', async () => {
@@ -432,6 +432,7 @@ describe('V8.4a — Foundation Shelf Refactor, Spine Split, Interleaved Clinic S
     await act(async () => {
       root!.render(
         React.createElement(CollocationsPanel, {
+          initialMode: 'collocations',
           pureEnglishMode: true,
           onNotify: () => {},
         })

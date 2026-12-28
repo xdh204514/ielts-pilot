@@ -29,6 +29,7 @@ import {
   V8ClinicPhoneticsPackSchema,
   V8ClinicSpellingPackSchema,
   V8FoundationSpinePackSchema,
+  V8GeneralChunksPackSchema,
   V8GradedReadingPackSchema,
   V8IeltsDrillsPackSchema,
   V8IeltsGuidesPackSchema,
@@ -46,6 +47,7 @@ import {
   type V8ClinicPhoneticsPack,
   type V8ClinicSpellingPack,
   type V8FoundationSpinePack,
+  type V8GeneralChunksPack,
   type V8GradedReadingPack,
   type V8IeltsDrillsPack,
   type V8IeltsGuidesPack,
@@ -84,12 +86,20 @@ export function generateUuidV7(nowMs: number = Date.now()): string {
   return `${hexTs.slice(0, 8)}-${hexTs.slice(8, 12)}-7${rHex.slice(0, 3)}-${((parseInt(rHex.slice(3, 5), 16) & 0x3f) | 0x80).toString(16).padStart(2, '0')}${rHex.slice(5, 7)}-${rHex.slice(7, 19)}`;
 }
 
+const CLOZE_PLACEHOLDER_RE = /^(?:\.{2,}|…+|(?:sb|sth|oneself)\.?|sb\/sth)$/i;
+
 export function buildClozePattern(phrase: string): string {
-  const words = phrase.trim().split(/\s+/);
+  const words = phrase.trim().split(/\s+/).filter(Boolean);
+  const nonPlaceholderIndices = words
+    .map((w, idx) => (CLOZE_PLACEHOLDER_RE.test(w) ? -1 : idx))
+    .filter((idx) => idx >= 0);
+  const firstContentIdx = nonPlaceholderIndices[0] ?? 0;
+  const lastContentIdx = nonPlaceholderIndices[nonPlaceholderIndices.length - 1] ?? words.length - 1;
+
   return words
     .map((w, idx) => {
-      if (w.length <= 2) return w;
-      if (idx === 0 || idx === words.length - 1 || w.length >= 7) {
+      if (CLOZE_PLACEHOLDER_RE.test(w) || w.length <= 2) return w;
+      if (idx === firstContentIdx || idx === lastContentIdx || w.length >= 7) {
         return w[0] + '_'.repeat(Math.min(8, w.length - 1));
       }
       return w;
@@ -255,6 +265,7 @@ let cachedGradedReadingV8: V8GradedReadingPack | null = null;
 let cachedAcademicListeningV8: V8AcademicListeningPack | null = null;
 let cachedSentenceBuilderV8: V8SentenceBuilderPack | null = null;
 let cachedImmersionLibraryV8: V8ImmersionLibraryPack | null = null;
+let cachedGeneralChunksV8: V8GeneralChunksPack | null = null;
 
 export function clearV8MemoryCaches(): void {
   cachedManifestV8 = null;
@@ -272,6 +283,7 @@ export function clearV8MemoryCaches(): void {
   cachedAcademicListeningV8 = null;
   cachedSentenceBuilderV8 = null;
   cachedImmersionLibraryV8 = null;
+  cachedGeneralChunksV8 = null;
 }
 
 async function fetchJsonPack(relPath: string): Promise<unknown> {
@@ -410,6 +422,17 @@ export async function loadV8ImmersionLibrary(): Promise<V8ImmersionLibraryPack |
     const raw = await fetchJsonPack('v8/immersion_library.json');
     cachedImmersionLibraryV8 = V8ImmersionLibraryPackSchema.parse(raw);
     return cachedImmersionLibraryV8;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadV8GeneralChunks(): Promise<V8GeneralChunksPack | null> {
+  if (cachedGeneralChunksV8) return cachedGeneralChunksV8;
+  try {
+    const raw = await fetchJsonPack('v8/general_chunks.json');
+    cachedGeneralChunksV8 = V8GeneralChunksPackSchema.parse(raw);
+    return cachedGeneralChunksV8;
   } catch {
     return null;
   }

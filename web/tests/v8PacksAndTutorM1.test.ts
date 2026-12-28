@@ -88,8 +88,8 @@ describe('V8.0 M1 — Lossless Repackaging, Vocab Reorder & ContextualTutorDrawe
       guides.skillGuides.speaking.length +
       foundationSpine.cards.length;
     expect(guides.foundationGrammarGuides.length).toBe(0);
-    expect(foundationSpine.cards.length).toBe(30);
-    expect(totalGuides).toBe(174);
+    expect(foundationSpine.cards.length).toBe(39);
+    expect(totalGuides).toBe(183);
 
     // Real IELTS drills preserved & filler drills stripped
     const allDrills = [

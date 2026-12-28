@@ -16,25 +16,170 @@
 | Origin | Entries |
 |---|---:|
 | `ngsl_1.01` | 2160 |
-| `self_generated` | 1523 |
+| `self_generated` | 1614 |
 | `nawl_1.0` | 1012 |
 | `cefrj_1.5` | 137 |
 | `wiktionary` | 47 |
 | `kokoro_82m` | 17 |
+| `fraze_finder+ngsl+self_generated` | 11 |
 | `Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum (Kokoro-82M Apache-2.0 synthetic audio)` | 6 |
+| `ngsl+self_generated` | 5 |
+| `Simple English Wikipedia (adapted)` | 2 |
 | `unknown` | 1 |
 | `Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum + Kokoro-82M Apache-2.0 audio sprites` | 1 |
 | `Self-authored V8.2 phonetics curriculum verified against CMUdict (BSD-2-Clause) & ipa-dict UK (MIT)` | 1 |
+| `fraze_finder+verb_forms+ngsl+tatoeba+self_generated` | 1 |
+| `tatoeba:48836` | 1 |
+| `tatoeba:954466` | 1 |
+| `tatoeba:22477` | 1 |
+| `tatoeba:16603` | 1 |
+| `tatoeba:16672` | 1 |
+| `tatoeba:22925` | 1 |
+| `tatoeba:59993` | 1 |
+| `tatoeba:43614` | 1 |
+| `tatoeba:44273` | 1 |
+| `tatoeba:17402` | 1 |
+| `tatoeba:261475` | 1 |
+| `tatoeba:24094` | 1 |
+| `tatoeba:24194` | 1 |
+| `tatoeba:16727` | 1 |
+| `tatoeba:21000` | 1 |
+| `tatoeba:33611` | 1 |
+| `tatoeba:28980` | 1 |
+| `tatoeba:29165` | 1 |
+| `tatoeba:18387` | 1 |
+| `tatoeba:15920` | 1 |
+| `tatoeba:19954` | 1 |
+| `tatoeba:43662` | 1 |
+| `tatoeba:27944` | 1 |
+| `tatoeba:57284` | 1 |
+| `tatoeba:51773` | 1 |
+| `tatoeba:19582` | 1 |
+| `tatoeba:18773` | 1 |
+| `tatoeba:59218` | 1 |
+| `tatoeba:241743` | 1 |
+| `tatoeba:22532` | 1 |
+| `tatoeba:19762` | 1 |
+| `tatoeba:36373` | 1 |
+| `tatoeba:33059` | 1 |
+| `tatoeba:40249` | 1 |
+| `tatoeba:39947` | 1 |
+| `tatoeba:290155` | 1 |
+| `tatoeba:48497` | 1 |
+| `tatoeba:28134` | 1 |
+| `tatoeba:807437` | 1 |
+| `tatoeba:67588` | 1 |
+| `tatoeba:21368` | 1 |
+| `tatoeba:69733` | 1 |
+| `tatoeba:31797` | 1 |
+| `tatoeba:29167` | 1 |
+| `tatoeba:23079` | 1 |
+| `tatoeba:50871` | 1 |
+| `tatoeba:1790027` | 1 |
+| `tatoeba:1506466` | 1 |
+| `tatoeba:52230` | 1 |
+| `tatoeba:23336` | 1 |
+| `tatoeba:2044992` | 1 |
+| `tatoeba:58366` | 1 |
+| `tatoeba:32194` | 1 |
+| `tatoeba:40655` | 1 |
+| `tatoeba:241971` | 1 |
+| `tatoeba:259612` | 1 |
+| `tatoeba:40001` | 1 |
+| `tatoeba:34711` | 1 |
+| `tatoeba:3147962` | 1 |
+| `tatoeba:317608` | 1 |
+| `tatoeba:46978` | 1 |
+| `tatoeba:1972589` | 1 |
+| `tatoeba:8814427` | 1 |
+| `tatoeba:245621` | 1 |
+| `tatoeba:9736108` | 1 |
+| `tatoeba:22094` | 1 |
+| `tatoeba:22116` | 1 |
+| `tatoeba:250943` | 1 |
+| `tatoeba:19727` | 1 |
+| `tatoeba:24915` | 1 |
+| `tatoeba:27865` | 1 |
+| `tatoeba:56705` | 1 |
+| `tatoeba:68151` | 1 |
+| `tatoeba:19602` | 1 |
+| `tatoeba:252326` | 1 |
+| `tatoeba:26484` | 1 |
+| `tatoeba:22408` | 1 |
+| `tatoeba:26567` | 1 |
+| `tatoeba:46699` | 1 |
+| `tatoeba:22422` | 1 |
+| `tatoeba:26994` | 1 |
+| `tatoeba:18026` | 1 |
+| `tatoeba:319192` | 1 |
+| `tatoeba:21982` | 1 |
+| `tatoeba:323044` | 1 |
+| `tatoeba:46249` | 1 |
+| `tatoeba:49520` | 1 |
+| `tatoeba:45359` | 1 |
+| `tatoeba:257923` | 1 |
+| `tatoeba:260665` | 1 |
+| `tatoeba:29817` | 1 |
+| `tatoeba:2662771` | 1 |
+| `tatoeba:256338` | 1 |
+| `tatoeba:2953910` | 1 |
+| `tatoeba:52227` | 1 |
+| `tatoeba:21607` | 1 |
+| `tatoeba:250941` | 1 |
+| `tatoeba:47552` | 1 |
+| `tatoeba:21862` | 1 |
+| `tatoeba:242175` | 1 |
+| `tatoeba:2034058` | 1 |
+| `tatoeba:16961` | 1 |
+| `tatoeba:3209666` | 1 |
+| `tatoeba:45803` | 1 |
+| `tatoeba:9953936` | 1 |
+| `tatoeba:63126` | 1 |
+| `tatoeba:8271750` | 1 |
+| `tatoeba:1057303` | 1 |
+| `tatoeba:11449183` | 1 |
+| `tatoeba:265063` | 1 |
+| `tatoeba:7117377` | 1 |
+| `tatoeba:16660` | 1 |
+| `tatoeba:12771382` | 1 |
+| `tatoeba:35286` | 1 |
+| `tatoeba:2359296` | 1 |
+| `tatoeba:243737` | 1 |
+| `tatoeba:5592439` | 1 |
+| `tatoeba:250461` | 1 |
+| `tatoeba:56740` | 1 |
+| `tatoeba:252447` | 1 |
+| `tatoeba:46378` | 1 |
+| `tatoeba:44906` | 1 |
+| `tatoeba:27357` | 1 |
+| `tatoeba:29310` | 1 |
+| `tatoeba:21622` | 1 |
+| `tatoeba:22425` | 1 |
+| `tatoeba:72072` | 1 |
+| `tatoeba:3019189` | 1 |
+| `U.S. NIH NHLBI Health Topics (adapted)` | 1 |
+| `VOA Learning English (adapted)` | 1 |
+| `OpenStax Psychology 2e (adapted)` | 1 |
+| `John F. Kennedy Rice University Speech (1962)` | 1 |
+| `Theodore Roosevelt Sorbonne Speech (1910)` | 1 |
+| `Project Gutenberg (adapted_from Aesop's Fables)` | 1 |
+| `Project Gutenberg (adapted_from O. Henry, 1905)` | 1 |
+| `Project Gutenberg (Oscar Wilde, 1888)` | 1 |
+| `Project Gutenberg (Jack London, 1908)` | 1 |
+| `kaikki+verbforms+morphynet+tatoeba+cefrj` | 1 |
 
 ### By `source.license`
 
 | License | Entries |
 |---|---:|
-| `CC-BY-SA-4.0` | 4686 |
+| `CC-BY-SA-4.0` | 4691 |
+| `CC BY-SA 4.0` | 170 |
 | `CEFR-J-Citation` | 137 |
-| `CC BY-SA 4.0` | 64 |
+| `CC BY 2.0 FR` | 128 |
 | `Apache-2.0` | 17 |
+| `Public Domain` | 8 |
 | `unknown` | 1 |
+| `CC BY 4.0` | 1 |
 
 ### Phonetic (`ipaSource`) & CEFR (`cefrSource`) Breakdown
 
@@ -48,16 +193,22 @@
 |---|---|---|---|---|
 | **New General Service List (NGSL 1.01)** | Browne, C., Culligan, B., & Phillips, J. | `CC BY-SA 4.0` | [Homepage](https://www.newgeneralservicelist.com/new-general-service-list) · [License](https://creativecommons.org/licenses/by-sa/4.0/) | Core general reading & listening headword selection |
 | **New Academic Word List (NAWL 1.0)** | Browne, C., Culligan, B., & Phillips, J. | `CC BY-SA 4.0` | [Homepage](https://www.newgeneralservicelist.com/nawl-new-academic-word-list) · [License](https://creativecommons.org/licenses/by-sa/4.0/) | Academic vocabulary selection & `ieltsFocus` tagging |
-| **CEFR-J Vocabulary Profile (ver 1.5)** | Yukio Tono / Tono Laboratory, Tokyo University of Foreign Studies (TUFS) | `Free for research & commercial use with citation` | [Homepage](https://github.com/openlanguageprofiles/olp-en-cefrj) · [License](https://github.com/openlanguageprofiles/olp-en-cefrj#terms-of-use) | CEFR A1–B2 vocabulary grading & stage lexical difficulty linting (L-CEFR) |
+| **CEFR-J Vocabulary Profile (ver 1.5) & CEFR-J Grammar Profile** | Yukio Tono / Tono Laboratory, Tokyo University of Foreign Studies (TUFS) | `Free for research & commercial use with citation` | [Homepage](https://github.com/openlanguageprofiles/olp-en-cefrj) · [License](https://github.com/openlanguageprofiles/olp-en-cefrj#terms-of-use) | CEFR A1–B2 vocabulary grading, stage lexical linting (L-CEFR), V8.4b word usage tags & V8.4c G10–G12 grammar spine alignment |
 | **Octanove Vocabulary Profile C1/C2 (ver 1.0)** | Octanove Labs | `CC BY-SA 4.0` | [Homepage](https://github.com/openlanguageprofiles/olp-en-cefrj) · [License](https://creativecommons.org/licenses/by-sa/4.0/) | CEFR C1/C2 vocabulary grading extension |
 | **ipa-dict (en_UK)** | open-dict-data contributors | `MIT` | [Homepage](https://github.com/open-dict-data/ipa-dict) · [License](https://github.com/open-dict-data/ipa-dict/blob/master/LICENSE) | British English IPA phonetic transcriptions |
 | **ECDICT (metadata only: POS, BNC/FRQ frequency, exam tags, fallback IPA)** | skywind3000 / ECDICT contributors | `MIT` | [Homepage](https://github.com/skywind3000/ECDICT) · [License](https://github.com/skywind3000/ECDICT/blob/master/LICENSE) | Build-time POS cross-check, frequency/tag metadata, and fallback IPA (zero Chinese definitions copied) |
 | **CMU Pronouncing Dictionary (cmudict)** | Carnegie Mellon University | `BSD-2-Clause` | [Homepage](https://github.com/cmusphinx/cmudict) · [License](https://github.com/cmusphinx/cmudict/blob/master/LICENSE) | Build-time syllable count, primary stress verification & minimal-pair mining |
-| **Tatoeba Sentence Corpus** | Tatoeba contributors (per-sentence author credited in item `source`) | `CC BY 2.0 FR` | [Homepage](https://tatoeba.org/en/terms_of_use) · [License](https://creativecommons.org/licenses/by/2.0/fr/) | Sentence-builder & long-sentence source sentences (filtered by CEFR & length) |
+| **Tatoeba Sentence Corpus** | Tatoeba contributors (per-sentence author/ID credited in item `source`) | `CC BY 2.0 FR` | [Homepage](https://tatoeba.org/en/terms_of_use) · [License](https://creativecommons.org/licenses/by/2.0/fr/) | Sentence-builder, long-sentence, V8.4b word usage examples & V8.4c general chunks authentic sentences (filtered by CEFR, length & Harper) |
 | **VOA Learning English (excluding AP/Reuters wire content)** | Voice of America (U.S. Government Works) | `Public Domain` | [Homepage](https://learningenglish.voanews.com/) · [License](https://www.voanews.com/p/5338.html) | Source material adapted locally into IELTS academic reading passages |
 | **Simple English Wikipedia** | Wikipedia contributors (per-article URL credited in item `source`) | `CC BY-SA 4.0` | [Homepage](https://simple.wikipedia.org/) · [License](https://creativecommons.org/licenses/by-sa/4.0/) | Source material adapted locally into IELTS academic reading passages |
 | **Kokoro-82M TTS** | hexgrad / Kokoro contributors | `Apache-2.0` | [Homepage](https://huggingface.co/hexgrad/Kokoro-82M) · [License](https://www.apache.org/licenses/LICENSE-2.0) | Build-time pre-generated synthetic listening audio sprites (labelled as synthetic speech in UI) |
-| **English Wiktionary (via Kaikki.org Wiktionary Extract)** | Wiktionary contributors & Tatu Ylonen (Kaikki.org) | `CC BY-SA 4.0` | [Homepage](https://en.wiktionary.org/) · [License](https://creativecommons.org/licenses/by-sa/4.0/) | V8.0 45 high-transparency Latin/Greek root family etymology verification (`v8/root_lookup_index.json`, `v8/roots_drills.json`; strictly zero Etymonline) |
+| **English Wiktionary (via Kaikki.org / Wiktextract)** | Wiktionary contributors & Tatu Ylonen (Kaikki.org / tatuylonen/wiktextract) | `CC BY-SA 4.0` | [Homepage](https://kaikki.org/) · [License](https://creativecommons.org/licenses/by-sa/4.0/) | V8.0 45 Latin/Greek root family etymologies (`v8/root_lookup_index.json`, `v8/roots_drills.json`) & V8.4b sense-level grammar/transitivity/countability tags (`v8/word_usage_index.json`; strictly zero Etymonline) |
+| **verb.forms.dictionary** | monolithpl | `MIT` | [Homepage](https://github.com/monolithpl/verb.forms.dictionary) · [License](https://github.com/monolithpl/verb.forms.dictionary/blob/master/LICENSE) | V8.4b irregular & regular verb inflection tables (`v8/word_usage_index.json`) & V8.4c inflection-aware anti-spoiler cloze generation (`v8/general_chunks.json`) |
+| **MorphyNet (English Derivational Morphology)** | Khuyagbaatar Batsuren et al. (kbatsuren/MorphyNet) | `CC BY-SA 3.0` | [Homepage](https://github.com/kbatsuren/MorphyNet) · [License](https://github.com/kbatsuren/MorphyNet/blob/main/LICENSE) | V8.4b verified derivational word families intersected with `affix_whitelist.json` (`v8/word_usage_index.json`, distributed under CC BY-SA 4.0) |
+| **fraze-finder (English Phrase & Collocation Index)** | monolithpl | `MIT` | [Homepage](https://github.com/monolithpl/fraze-finder) · [License](https://github.com/monolithpl/fraze-finder/blob/master/LICENSE) | V8.4b collocation verification (`v8/word_usage_index.json`) & V8.4c general high-frequency chunks grounding (`v8/general_chunks.json`) |
+| **OpenStax Open Textbooks** | OpenStax / Rice University | `CC BY 4.0` | [Homepage](https://openstax.org/) · [License](https://creativecommons.org/licenses/by/4.0/) | V8.1 graded academic reading & V8.3b science/society immersion reading adaptations |
+| **Global Voices** | Global Voices contributors | `CC BY 3.0` | [Homepage](https://globalvoices.org/) · [License](https://creativecommons.org/licenses/by/3.0/) | V8.3b international commentary & society graded immersion passages |
+| **Project Gutenberg & U.S. NIH / Public Domain Speeches** | Public Domain authors & U.S. Government Works | `Public Domain` | [Homepage](https://www.gutenberg.org/) · [License](https://www.gutenberg.org/policy/license.html) | V8.3b graded stories, essays, speeches & health reading adaptations |
 | **Automattic Harper** | Automattic / Harper contributors | `Apache-2.0` | [Homepage](https://github.com/Automattic/harper) · [License](https://github.com/Automattic/harper/blob/master/LICENSE) | Build-time English grammar QC (§9.3) & local writing grammar hints (hints only, no scoring) |
 
 ## 4. Non-Copied Inspiration Disclosures (Zero Code or Data Copied)
@@ -67,6 +218,7 @@ The following projects are GPL/AGPL-licensed, unlicensed, or derived from commer
 - `cuixueshe/earthworm` (AGPL-3.0) — sentence-building length ladder UX concept only
 - `RealKai42/qwerty-learner` / `TypeWords` (GPL-3.0) — 3-tier spelling ramp-up UX concept only
 - `hefengxian/my-ielts` / `IELTS_100_Sentence` / `openIELTS` / `IELTS-practice` — zero data/code copied
+- `WithEnglishWeCan/generated-english-phrasal-verbs` (no LICENSE file on GitHub) — audited & excluded; replaced 100% by MIT `monolithpl/fraze-finder` + CC BY 2.0 FR `Tatoeba`
 
 ## 5. Build-Machine-Only Tools (Zero Runtime / Frontend Distribution)
 

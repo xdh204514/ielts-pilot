@@ -1,0 +1,16 @@
+{
+  "itemId": "sb_cond_compare_10",
+  "contentHash": "203685ff06c6e275149be72f434aab1101a773fbb52d7c47aec41d59d533099f",
+  "riskLevel": "medium",
+  "category": "sentence_builder_v84c",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": true,
+  "reviewMode": "cache",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

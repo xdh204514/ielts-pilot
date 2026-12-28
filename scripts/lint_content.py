@@ -54,7 +54,7 @@ PROPER_NOUN_WHITELIST = {
 
 ALLOWED_LICENSES = {
     "CC0", "CC0-1.0",
-    "CC BY", "CC-BY-3.0", "CC BY 3.0", "CC-BY-4.0", "CC BY 4.0",
+    "CC BY", "CC-BY-2.0-FR", "CC BY 2.0 FR", "CC-BY-3.0", "CC BY 3.0", "CC-BY-4.0", "CC BY 4.0",
     "CC BY-SA", "CC-BY-SA-4.0", "CC BY-SA 4.0",
     "OGL v3.0",
     "MIT", "Apache-2.0",
@@ -149,6 +149,7 @@ def load_v8_packs() -> Dict[str, Tuple[Path, Any]]:
         V8_DIR / "sentence_builder.json",
         V8_DIR / "immersion_library.json",
         V8_DIR / "word_usage_index.json",
+        V8_DIR / "general_chunks.json",
     ]
     packs: Dict[str, Tuple[Path, Any]] = {}
     for p in required:
@@ -753,6 +754,11 @@ def run_all_rules() -> List[RuleReport]:
     if "word_usage_index.json" in packs:
         wu_path, wu_data = packs["word_usage_index.json"]
         check_source_obj(rel_path(wu_path), "word_usage_index", wu_data)
+    if "general_chunks.json" in packs:
+        gc_path, gc_data = packs["general_chunks.json"]
+        check_source_obj(rel_path(gc_path), "general_chunks", gc_data)
+        for ch in gc_data.get("items", []):
+            check_source_obj(rel_path(gc_path), ch.get("chunkId", "?"), ch)
 
     r_src.total_count = src_checked
     r_src.hit_count = len(r_src.hits)
@@ -1116,12 +1122,12 @@ def run_all_rules() -> List[RuleReport]:
     reports.append(r_topic)
 
     # -------------------------------------------------------------------------
-    # 17. L-FOUNDATION-CLEAN: V8.4a foundation_spine.json 30-card cleanliness & cross-pack mutual exclusion
+    # 17. L-FOUNDATION-CLEAN: V8.4c foundation_spine.json 39-card cleanliness & cross-pack mutual exclusion
     # -------------------------------------------------------------------------
     r_fg = RuleReport(
         "L-FOUNDATION-CLEAN",
-        "V8.4a foundation_spine.json 保留 30 卡（L1.1 3 卡 + L1.4–L2.6 27 卡）、零应试腔且与 ielts_guides.json 互斥",
-        "30 卡全合规、零 L1.2/L1.3、ielts_guides.foundationGrammarGuides=[]、跨包 sourceLessonId/guideId 零冲突",
+        "V8.4c foundation_spine.json 保留 39 卡（L1.1 3 卡 + L1.4–L2.6 & G10–G12 共 36 卡）、零应试腔且与 ielts_guides.json 互斥",
+        "39 卡全合规、零 L1.2/L1.3/L2.7–L2.9、ielts_guides.foundationGrammarGuides=[]、跨包 sourceLessonId/guideId 零冲突",
     )
     fg_path, fg_data = packs["foundation_spine.json"]
     fg_rel = rel_path(fg_path)
@@ -1146,8 +1152,8 @@ def run_all_rules() -> List[RuleReport]:
     exam_jargon_re = re.compile(
         r"雅思|剑桥|考场|考官|大作文|小作文|口语\s*Part\s*\d|判零分|0\.5\s*分|7\s*分|6\.5|万能客观开场白|观点题密码|第二阶|扣分"
     )
-    if len(fg_cards) != 30:
-        r_fg.add_hit(fg_rel, "count", f"foundation_spine.json 应为 30 卡，当前为 {len(fg_cards)} 卡")
+    if len(fg_cards) != 39:
+        r_fg.add_hit(fg_rel, "count", f"foundation_spine.json 应为 39 卡，当前为 {len(fg_cards)} 卡")
     phonetics_cnt = 0
     spine_cnt = 0
     for c in fg_cards:
@@ -1157,8 +1163,8 @@ def run_all_rules() -> List[RuleReport]:
             r_fg.add_hit(fg_rel, gid, f"guideId 与 ielts_guides.json 发生跨包冲突: {gid}")
         if lid in ielts_lesson_ids:
             r_fg.add_hit(fg_rel, gid, f"sourceLessonId 与 ielts_guides.json 发生跨包冲突: {lid}")
-        if lid in {"L1.2", "L1.3"}:
-            r_fg.add_hit(fg_rel, gid, f"不应保留重复基础课 {lid}")
+        if lid in {"L1.2", "L1.3", "L2.7", "L2.8", "L2.9"}:
+            r_fg.add_hit(fg_rel, gid, f"严禁使用重复或已占用课号 {lid}")
         plc = c.get("placement")
         if lid == "L1.1":
             if plc != "phonetics":
@@ -1175,8 +1181,8 @@ def run_all_rules() -> List[RuleReport]:
         m_ex = exam_jargon_re.search(txt)
         if m_ex:
             r_fg.add_hit(fg_rel, gid, f"残留应试腔措辞 {m_ex.group(0)!r}")
-    if phonetics_cnt != 3 or spine_cnt != 27:
-        r_fg.add_hit(fg_rel, "placement_split", f"分布应为 phonetics=3 & syntax_spine=27，当前为 {phonetics_cnt} & {spine_cnt}")
+    if phonetics_cnt != 3 or spine_cnt != 36:
+        r_fg.add_hit(fg_rel, "placement_split", f"分布应为 phonetics=3 & syntax_spine=36，当前为 {phonetics_cnt} & {spine_cnt}")
     r_fg.total_count = len(fg_cards)
     r_fg.hit_count = len(r_fg.hits)
     r_fg.passed = r_fg.hit_count == 0
@@ -1184,12 +1190,12 @@ def run_all_rules() -> List[RuleReport]:
     reports.append(r_fg)
 
     # -------------------------------------------------------------------------
-    # 18. L-SENTENCE-BUILDER: V8.3a 60-sentence micro-builder schema, dedup & self-match
+    # 18. L-SENTENCE-BUILDER: V8.4c 80-sentence micro-builder schema, dedup & self-match
     # -------------------------------------------------------------------------
     r_sb = RuleReport(
         "L-SENTENCE-BUILDER",
-        "V8.3a 微造句题库（6 组 × 10 句 = 60 句）防重复、9 值 topicTag、双版参考与 requiredPatterns 双版自匹配校验",
-        "60 句零重复、双版参考非空、每条 requiredPatterns 正则合法且 naturalRef 与 formalRef 双版均须完整命中",
+        "V8.4c 微造句题库（8 组 × 10 句 = 80 句）防重复、9 值 topicTag、双版参考与 requiredPatterns 双版自匹配校验",
+        "80 句零重复、双版参考非空、每条 requiredPatterns 正则合法且 naturalRef 与 formalRef 双版均须完整命中",
     )
     valid_sb_groups = {
         "sb_core_verbs",
@@ -1198,9 +1204,14 @@ def run_all_rules() -> List[RuleReport]:
         "sb_contrast_logic",
         "sb_it_patterns",
         "sb_workplace_daily",
+        "sb_modals_valency",
+        "sb_cond_compare",
     }
     valid_sb_levels = {"A2", "B1", "B2"}
-    valid_spine_ids = {"L1.4", "L1.5", "L1.6", "L2.1", "L2.2", "L2.3", "L2.4", "L2.5", "L2.6"}
+    valid_spine_ids = {
+        "L1.4", "L1.5", "L1.6", "L2.1", "L2.2", "L2.3", "L2.4", "L2.5", "L2.6",
+        "G10", "G11", "G12",
+    }
     sb_checked = 0
     if "sentence_builder.json" in packs:
         sb_path, sb_data = packs["sentence_builder.json"]
@@ -1290,8 +1301,8 @@ def run_all_rules() -> List[RuleReport]:
                 if compiled and not (nat_all and frm_all):
                     r_sb.add_hit(sb_rel, iid, "naturalRef 与 formalRef 必须双版均完整命中全部 requiredPatterns")
 
-        if len(sb_items) != 60:
-            r_sb.add_hit(sb_rel, "total_count", f"微造句总数应为 60 句，当前为 {len(sb_items)} 句")
+        if len(sb_items) != 80:
+            r_sb.add_hit(sb_rel, "total_count", f"微造句总数应为 80 句，当前为 {len(sb_items)} 句")
         else:
             for g in sorted(valid_sb_groups):
                 if group_counts[g] != 10:
@@ -1558,6 +1569,117 @@ def run_all_rules() -> List[RuleReport]:
     )
     r_wu.summary_note = f"核查 {wu_checked} 条富查词索引（{wu_kb_str}）、lookup_dict 一致性与许可白名单，违规 {r_wu.hit_count} 处"
     reports.append(r_wu)
+
+    # -------------------------------------------------------------------------
+    # 21. L-CHUNKS: V8.4c general_chunks.json (120~150 chunks, anti-spoiler cloze, dedup & licenses)
+    # -------------------------------------------------------------------------
+    r_gc = RuleReport(
+        "L-CHUNKS",
+        "V8.4c 日常通用词块库（120~150 组、4 功能分组、显式防透题 clozeSentence 与许可白名单）",
+        "120~150 组零重复、合法 groupId/level、clozeSentence 必含 ________ 且不泄露 phrase 核心实词、许可合规零 NC/ND",
+    )
+    gc_checked = 0
+    valid_gc_groups = {
+        "gchunk_phrasal_verbs",
+        "gchunk_core_verbs",
+        "gchunk_verb_patterns",
+        "gchunk_workplace_daily",
+    }
+    valid_gc_levels = {"A2", "B1", "B2"}
+    gc_stopwords = {
+        "a", "an", "the", "to", "of", "in", "on", "at", "for", "from", "by", "up", "out",
+        "off", "down", "over", "into", "with", "as", "or", "and", "it", "be", "do", "doing",
+        "sb", "sth", "one's", "ones", "not", "no", "so", "too",
+    }
+
+    if "general_chunks.json" in packs:
+        gc_path, gc_data = packs["general_chunks.json"]
+        gc_rel = rel_path(gc_path)
+        gc_groups = gc_data.get("groups", [])
+        gc_items = gc_data.get("items", [])
+
+        if len(gc_groups) != 4 or {g.get("groupId") for g in gc_groups} != valid_gc_groups:
+            r_gc.add_hit(gc_rel, "groups", f"分组必须为 4 个固定功能分组，当前: {[g.get('groupId') for g in gc_groups]}")
+        if not (120 <= len(gc_items) <= 150):
+            r_gc.add_hit(gc_rel, "total_count", f"通用词块总数应为 120~150 组，当前为 {len(gc_items)} 组")
+        if gc_data.get("totalItems") != len(gc_items):
+            r_gc.add_hit(gc_rel, "totalItems", f"totalItems ({gc_data.get('totalItems')}) 与 items 长度 ({len(gc_items)}) 不一致")
+
+        p_src = gc_data.get("source")
+        if not isinstance(p_src, dict):
+            r_gc.add_hit(gc_rel, "pack.source", "缺少顶层 source 溯源字段")
+        else:
+            p_lic = str(p_src.get("license") or "").strip()
+            p_org = str(p_src.get("origin") or "").strip()
+            if not p_org or p_lic not in ALLOWED_LICENSES or nd_nc_re.search(p_lic):
+                r_gc.add_hit(gc_rel, "pack.source", f"非法顶层许可或来源: origin={p_org!r}, license={p_lic!r}")
+
+        seen_gc_ids: Set[str] = set()
+        seen_gc_phrases: Set[str] = set()
+        seen_gc_examples: Set[str] = set()
+        for ch in gc_items:
+            gc_checked += 1
+            cid = str(ch.get("chunkId") or "").strip()
+            gid = str(ch.get("groupId") or "").strip()
+            phrase = str(ch.get("phrase") or "").strip()
+            zh = str(ch.get("zh") or "").strip()
+            lvl = str(ch.get("level") or "").strip()
+            note = str(ch.get("patternNote") or "").strip()
+            ex_en = str(ch.get("exampleEn") or "").strip()
+            cloze = str(ch.get("clozeSentence") or "").strip()
+            ex_zh = str(ch.get("exampleZh") or "").strip()
+            csrc = ch.get("source")
+
+            if not cid or cid in seen_gc_ids:
+                r_gc.add_hit(gc_rel, cid or f"idx:{gc_checked}", f"缺失或重复 chunkId: {cid!r}")
+            seen_gc_ids.add(cid)
+
+            if gid not in valid_gc_groups:
+                r_gc.add_hit(gc_rel, cid, f"非法 groupId: {gid!r}")
+            if lvl not in valid_gc_levels:
+                r_gc.add_hit(gc_rel, cid, f"非法 level: {lvl!r}")
+
+            norm_p = re.sub(r"\s+", " ", phrase.lower())
+            if not norm_p or norm_p in seen_gc_phrases:
+                r_gc.add_hit(gc_rel, cid, f"缺失或重复 phrase: {phrase!r}")
+            seen_gc_phrases.add(norm_p)
+
+            norm_ex = re.sub(r"\s+", " ", ex_en.lower())
+            if norm_ex in seen_gc_examples:
+                r_gc.add_hit(gc_rel, cid, f"重复 exampleEn: {ex_en!r}")
+            seen_gc_examples.add(norm_ex)
+
+            if not (zh and note and ex_en and cloze and ex_zh):
+                r_gc.add_hit(gc_rel, cid, "存在空字段（zh / patternNote / exampleEn / clozeSentence / exampleZh）")
+
+            if "________" not in cloze:
+                r_gc.add_hit(gc_rel, cid, f"clozeSentence 缺少显式挖空 ________: {cloze!r}")
+            else:
+                core_words = {
+                    tok
+                    for tok in re.findall(r"[a-z']+", norm_p)
+                    if tok not in gc_stopwords and len(tok) >= 3
+                }
+                cloze_tokens = set(re.findall(r"[a-z']+", cloze.lower()))
+                leaked = sorted(core_words & cloze_tokens)
+                if leaked:
+                    r_gc.add_hit(gc_rel, cid, f"clozeSentence 泄露词块核心实词 {leaked}: {cloze!r}")
+
+            if not isinstance(csrc, dict):
+                r_gc.add_hit(gc_rel, cid, "缺少结构化 source 溯源")
+            else:
+                clic = str(csrc.get("license") or "").strip()
+                corg = str(csrc.get("origin") or "").strip()
+                if not corg or clic not in ALLOWED_LICENSES or nd_nc_re.search(clic):
+                    r_gc.add_hit(gc_rel, cid, f"非法词块许可或来源: origin={corg!r}, license={clic!r}")
+    else:
+        r_gc.add_hit("web/public/packs/v8/general_chunks.json", "missing", "缺少 V8.4c 通用词块数据包 general_chunks.json")
+
+    r_gc.total_count = gc_checked
+    r_gc.hit_count = len(r_gc.hits)
+    r_gc.passed = r_gc.hit_count == 0
+    r_gc.summary_note = f"核查 {gc_checked} 组日常通用词块、显式防透题挖空与许可白名单，违规 {r_gc.hit_count} 处"
+    reports.append(r_gc)
 
     return reports
 

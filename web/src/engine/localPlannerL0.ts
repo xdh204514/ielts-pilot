@@ -482,11 +482,19 @@ export async function buildOrUpdateDailyPlan(
     `${dayKey}:read`
   );
 
-  // V8.3 progress signals for sentence_builder & immersion_library
+  // V8.3 / V8.4c progress signals for sentence_builder & immersion_library (zero hardcoded 60 denominator)
   const sbMasteredCount = itemProgressRows.filter(
     (r) => r.module === 'sentence_builder' && r.status === 'mastered'
   ).length;
-  const sbNextGroupIdx = Math.min(6, Math.floor(sbMasteredCount / 10) + 1);
+  const rawSbItemsStat = manifest?.stats?.sentenceBuilderItems;
+  const sbTotalItems =
+    typeof rawSbItemsStat === 'number' && rawSbItemsStat > 0 ? rawSbItemsStat : 80;
+  const rawSbGroupsStat = manifest?.stats?.sentenceBuilderGroups;
+  const sbTotalGroups =
+    typeof rawSbGroupsStat === 'number' && rawSbGroupsStat > 0
+      ? rawSbGroupsStat
+      : Math.max(1, Math.ceil(sbTotalItems / 10));
+  const sbNextGroupIdx = Math.min(sbTotalGroups, Math.floor(sbMasteredCount / 10) + 1);
   const immersionMasteredCount = itemProgressRows.filter(
     (r) => r.module === 'immersion_library' && r.status === 'mastered'
   ).length;
@@ -657,7 +665,7 @@ export async function buildOrUpdateDailyPlan(
           badge: withPinnedBadge('英语基础 · 核心微造句'),
           title:
             sbMasteredCount > 0
-              ? `核心微造句第 ${sbNextGroupIdx} 组 · 10 句主动造句（已练成 ${sbMasteredCount} 句）`
+              ? `核心微造句第 ${sbNextGroupIdx} 组 · 10 句主动造句（已练成 ${sbMasteredCount} 句 / 共 ${sbTotalItems} 句）`
               : `核心微造句第 ${sbNextGroupIdx} 组 · 10 句主动造句`,
           description: '看中文语境自己写出完整英文句，对照核心动词与句型支架修正表达，强化主动输出。',
           targetCount: 10,

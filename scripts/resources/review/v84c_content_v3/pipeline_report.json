@@ -1,0 +1,108 @@
+{
+  "batch_name": "v84c_content_v3",
+  "budget": {
+    "total_items": 55,
+    "cache_hits": 50,
+    "uncached_items": 5,
+    "by_risk": {
+      "high:short": {
+        "count": 3,
+        "batchSize": 25,
+        "batches": 1,
+        "perspectives": [
+          "examiner",
+          "native_editor",
+          "learner"
+        ],
+        "model": "inherit",
+        "reviewCalls": 3,
+        "simulationCalls": 0,
+        "rewriteCalls": 0,
+        "auditCalls": 0
+      },
+      "medium:short": {
+        "count": 2,
+        "batchSize": 25,
+        "batches": 1,
+        "perspectives": [
+          "combined"
+        ],
+        "model": "flash",
+        "reviewCalls": 1,
+        "simulationCalls": 0,
+        "rewriteCalls": 0,
+        "auditCalls": 0
+      }
+    },
+    "estimated_review_calls": 4,
+    "estimated_simulation_calls": 0,
+    "estimated_rewrite_calls": 0,
+    "estimated_audit_calls": 0,
+    "total_estimated_calls": 4
+  },
+  "total_items": 55,
+  "passed_count": 53,
+  "rejected_count": 2,
+  "error_count": 0,
+  "cache_hits": 50,
+  "objective_rejected_first_round": 0,
+  "actual_calls": {
+    "review": 4
+  },
+  "calls_by_model": {
+    "inherit": 3,
+    "flash": 1
+  },
+  "estimated_tokens": 870,
+  "first_pass_rate_by_risk": {
+    "low": null,
+    "medium": 0.9783,
+    "high": 0.8889
+  },
+  "overall_first_pass_rate": 0.9636,
+  "spec_card_update_required": false,
+  "error_rate": 0.0,
+  "error_reasons": [],
+  "halted_high_error_rate": false,
+  "sampling_stats": {
+    "spine_g10_g12:high:short": {
+      "warmupEvaluated": 3,
+      "warmupPassRate": 0.6667,
+      "switchedToSampling": false,
+      "fallbackTriggered": false,
+      "sampledReviewedCount": 0,
+      "unsampledCount": 0
+    },
+    "sentence_builder_v84c:medium:short": {
+      "warmupEvaluated": 2,
+      "warmupPassRate": 0.5,
+      "switchedToSampling": false,
+      "fallbackTriggered": false,
+      "sampledReviewedCount": 0,
+      "unsampledCount": 0
+    }
+  },
+  "audit_verdict": null,
+  "top_rejection_reasons": [
+    {
+      "reason": "examiner: mcq spoiler / broken minimal pair in quickcheck: the question asks which sentenc",
+      "count": 1
+    },
+    {
+      "reason": "examiner: misleading oversimplification in tutorguide.plainanalogy: grouping allow / enabl",
+      "count": 1
+    },
+    {
+      "reason": "learner: spoiler / lexical giveaway in quickcheck: the question asks which sentence means",
+      "count": 1
+    },
+    {
+      "reason": "mcq spoiler / broken minimal pair in quickcheck: the question asks which sentenc",
+      "count": 1
+    },
+    {
+      "reason": "misleading oversimplification in tutorguide.plainanalogy: grouping allow / enabl",
+      "count": 1
+    }
+  ]
+}

@@ -783,3 +783,44 @@ export const V8WordUsageIndexPackSchema = z.object({
   source: SourceMetaSchema,
 });
 export type V8WordUsageIndexPack = z.infer<typeof V8WordUsageIndexPackSchema>;
+
+// ==================== V8.4c General High-Frequency Chunks Pack (120~150 items) ====================
+export const GeneralChunkGroupIdSchema = z.enum([
+  'gchunk_phrasal_verbs',
+  'gchunk_core_verbs',
+  'gchunk_verb_patterns',
+  'gchunk_workplace_daily',
+]);
+export type GeneralChunkGroupId = z.infer<typeof GeneralChunkGroupIdSchema>;
+
+export const GeneralChunkGroupSchema = z.object({
+  groupId: GeneralChunkGroupIdSchema,
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+});
+export type GeneralChunkGroup = z.infer<typeof GeneralChunkGroupSchema>;
+
+export const GeneralChunkItemSchema = z.object({
+  chunkId: z.string().min(1),
+  groupId: GeneralChunkGroupIdSchema,
+  phrase: z.string().min(1),
+  zh: z.string().min(1),
+  level: z.enum(['A2', 'B1', 'B2']),
+  patternNote: z.string().min(1),
+  exampleEn: z.string().min(1),
+  clozeSentence: z.string().min(1),
+  exampleZh: z.string().min(1),
+  source: SourceMetaSchema,
+});
+export type GeneralChunkItem = z.infer<typeof GeneralChunkItemSchema>;
+
+export const V8GeneralChunksPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalGroups: z.number().int().positive(),
+  totalItems: z.number().int().positive(),
+  groups: z.array(GeneralChunkGroupSchema).min(1),
+  items: z.array(GeneralChunkItemSchema).min(1),
+  source: SourceMetaSchema,
+});
+export type V8GeneralChunksPack = z.infer<typeof V8GeneralChunksPackSchema>;

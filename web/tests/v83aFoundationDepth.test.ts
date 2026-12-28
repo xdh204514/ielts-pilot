@@ -61,13 +61,13 @@ describe('V8.3a — Foundation Grammar Spine & 60-Sentence Micro Builder', () =>
     vi.restoreAllMocks();
   });
 
-  it('validates split foundation_spine.json (30 foundation cards: 3 phonetics + 27 syntax_spine, zero L1.2/L1.3) and empty ielts_guides.foundationGrammarGuides', () => {
+  it('validates split foundation_spine.json (39 foundation cards: 3 phonetics + 36 syntax_spine, zero L1.2/L1.3/L2.7-L2.9) and empty ielts_guides.foundationGrammarGuides', () => {
     const spinePack: V8FoundationSpinePack = V8FoundationSpinePackSchema.parse(readPack('foundation_spine.json'));
     const guidesPack: V8IeltsGuidesPack = V8IeltsGuidesPackSchema.parse(readPack('ielts_guides.json'));
     expect(guidesPack.foundationGrammarGuides).toHaveLength(0);
     const fg = spinePack.cards;
-    expect(fg).toHaveLength(30);
-    expect(fg.some((c) => c.sourceLessonId === 'L1.2' || c.sourceLessonId === 'L1.3')).toBe(false);
+    expect(fg).toHaveLength(39);
+    expect(fg.some((c) => ['L1.2', 'L1.3', 'L2.7', 'L2.8', 'L2.9'].includes(c.sourceLessonId))).toBe(false);
 
     const phoneticsLectures = groupFoundationGuidesByLesson(fg, 'phonetics');
     expect(phoneticsLectures).toHaveLength(1);
@@ -75,7 +75,7 @@ describe('V8.3a — Foundation Grammar Spine & 60-Sentence Micro Builder', () =>
     expect(phoneticsLectures[0].cards).toHaveLength(3);
 
     const spineLectures = groupFoundationGuidesByLesson(fg, 'syntax_spine');
-    expect(spineLectures).toHaveLength(9);
+    expect(spineLectures).toHaveLength(12);
     expect(spineLectures.map((l) => l.lessonId)).toEqual([
       'L1.4',
       'L1.5',
@@ -86,18 +86,21 @@ describe('V8.3a — Foundation Grammar Spine & 60-Sentence Micro Builder', () =>
       'L2.4',
       'L2.5',
       'L2.6',
+      'G10',
+      'G11',
+      'G12',
     ]);
     expect(spineLectures.every((l) => l.cards.length === 3)).toBe(true);
   });
 
-  it('validates sentence_builder.json (60 items, 6x10) and self-matches every item in local JS evaluator', () => {
+  it('validates sentence_builder.json (80 items, 8x10) and self-matches every item in local JS evaluator', () => {
     const pack: V8SentenceBuilderPack = V8SentenceBuilderPackSchema.parse(
       readPack('sentence_builder.json')
     );
-    expect(pack.totalGroups).toBe(6);
-    expect(pack.totalItems).toBe(60);
-    expect(pack.groups).toHaveLength(6);
-    expect(pack.items).toHaveLength(60);
+    expect(pack.totalGroups).toBe(8);
+    expect(pack.totalItems).toBe(80);
+    expect(pack.groups).toHaveLength(8);
+    expect(pack.items).toHaveLength(80);
 
     for (const item of pack.items) {
       const natRes = evaluateSentenceBuilderInput(item.naturalRef, item);

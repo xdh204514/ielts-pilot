@@ -233,6 +233,8 @@ export interface CardSnapshot {
   zhHint?: string;
   clozePattern?: string;
   contextSentence?: string;
+  /** V8.4c Explicit anti-spoiler front-face cloze sentence (replaces inflected/separated chunks with `________`) */
+  frontClozeSentence?: string;
   audioUrl?: string;
   detail?: string;
   syllables?: string[];

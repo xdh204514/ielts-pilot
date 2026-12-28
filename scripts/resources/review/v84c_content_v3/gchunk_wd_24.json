@@ -1,0 +1,16 @@
+{
+  "itemId": "gchunk:wd_24",
+  "contentHash": "af81c9032068ec36fced70b0f048ffd411f8fc965b2e1cabf2696690bb9c7ad9",
+  "riskLevel": "medium",
+  "category": "general_chunks_sample",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": true,
+  "reviewMode": "cache",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

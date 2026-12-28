@@ -12,6 +12,7 @@ import {
   loadV8ClinicOutputCards,
   loadV8ClinicSpellingUnits,
   loadV8FoundationSpine,
+  loadV8GeneralChunks,
   loadV8SentenceBuilder,
 } from '../../db/db';
 import { IELTS_ONLY_SPELLING_ATOMS } from '../../engine/localPlannerL0';
@@ -174,6 +175,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   const [outputCards, setOutputCards] = useState<ClinicOutputCard[]>([]);
   const [spineCards, setSpineCards] = useState<V8GuideCard[]>([]);
   const [sentenceBuilderTotal, setSentenceBuilderTotal] = useState(0);
+  const [generalChunksTotal, setGeneralChunksTotal] = useState(0);
 
   useEffect(() => {
     setLocalCourse(course);
@@ -225,6 +227,11 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
         if (alive && p) setSentenceBuilderTotal(p.items.length);
       })
       .catch(() => {});
+    void loadV8GeneralChunks()
+      .then((p) => {
+        if (alive && p) setGeneralChunksTotal(p.items.length);
+      })
+      .catch(() => {});
     return () => {
       alive = false;
     };
@@ -257,9 +264,10 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
 
   const shelfMetrics: Partial<Record<FoundationCourseId, FoundationCourseMetric>> = useMemo(() => {
     const screenedKnown = screeningRows.filter((r) => r.decision === 'known').length;
-    const visibleCollocItems = collocChapters
-      .filter((c) => !(pureEnglishMode && c.examScope === 'ielts'))
-      .reduce((sum, c) => sum + c.itemCount, 0);
+    const visibleCollocItems =
+      collocChapters
+        .filter((c) => !(pureEnglishMode && c.examScope === 'ielts'))
+        .reduce((sum, c) => sum + c.itemCount, 0) + generalChunksTotal;
 
     const masteredRoots = atomRows.filter(
       (a) => a.domain === 'vocab' && a.atomId.startsWith('atom:root:') && a.status === 'mastered'
@@ -368,6 +376,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     collocChapters,
     enrolledCollocCards.length,
     enrolledVocabCards.length,
+    generalChunksTotal,
     itemProgressRows,
     outputCards,
     pureEnglishMode,
@@ -441,8 +450,9 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
 
       {activeCourse === 'collocations' && (
         <CollocationsPanel
-          initialMode={effectiveSub === 'paraphrase' ? 'paraphrase' : 'collocations'}
+          initialMode={effectiveSub === 'paraphrase' ? 'paraphrase' : undefined}
           pureEnglishMode={pureEnglishMode}
+          targetLevel={profile?.targetLevel}
           onGoDeck={onGoDeck}
           onNotify={onNotify}
         />

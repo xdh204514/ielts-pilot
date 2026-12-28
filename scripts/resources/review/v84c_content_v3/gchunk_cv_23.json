@@ -1,0 +1,16 @@
+{
+  "itemId": "gchunk:cv_23",
+  "contentHash": "2b9a5c047fd6425a5673c6199f39c0de8e6dcaacf2ff0a0584890683103a4232",
+  "riskLevel": "medium",
+  "category": "general_chunks_sample",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": true,
+  "reviewMode": "cache",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

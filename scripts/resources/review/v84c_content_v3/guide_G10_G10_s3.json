@@ -1,0 +1,70 @@
+{
+  "itemId": "guide:G10:G10_s3",
+  "contentHash": "0ebf36b40ca9042b913e5c83bdc1791b1ab88920c57f3876e864e9beb4cebdd7",
+  "riskLevel": "high",
+  "category": "spine_g10_g12",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 121,
+          "raw": {
+            "fix": "",
+            "id": "guide:G10:G10_s3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 24,
+          "raw": {
+            "fix": "",
+            "id": "guide:G10:G10_s3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 74,
+          "raw": {
+            "fix": "",
+            "id": "guide:G10:G10_s3",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

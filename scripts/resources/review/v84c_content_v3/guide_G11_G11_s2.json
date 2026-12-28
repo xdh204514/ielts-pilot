@@ -1,0 +1,80 @@
+{
+  "itemId": "guide:G11:G11_s2",
+  "contentHash": "f7e7e3096ee092e796e89ee769290aced48a3dfbd982f2e667b837fcef667b4b",
+  "riskLevel": "high",
+  "category": "spine_g10_g12",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "MCQ spoiler / broken minimal pair in quickCheck: the question asks which sentence means 「停下手头的事，去接电话」, while Option A uses \"the phone\" and Option B uses \"unknown calls\". Learners can select Option A purely by matching \"电话\" to \"the phone\" without knowing stop to do vs stop doing, and Option C (\"两句意思相同……\") is also trivially eliminated by the mismatched nouns.",
+            "Misleading oversimplification in tutorGuide.plainAnalogy: grouping allow / enable / encourage / remind together and then saying 「缺了中间人物就得改成 allow doing」 can mislead learners into assuming enable and remind also take bare doing without an object (*enable doing / *remind doing are ungrammatical)."
+          ],
+          "fix": "1) In quickCheck, make B a true minimal pair: change Sentence B to \"She stopped answering the phone.\" (and Option B to \"句 B：She stopped answering the phone.\"), and update why to \"stop to do 表示停下当前动作「去开始做」to 后面的事；stop doing 表示「停止」正在做或习惯做的动作（停止接电话 / 不再接电话）。\" 2) In tutorGuide.plainAnalogy, clarify that only allow / permit / encourage can drop the person and take bare doing (e.g., allow smoking), whereas enable and remind still require an explicit object (enable sb/sth to do, remind sb to do).",
+          "model": "inherit",
+          "tokens": 121,
+          "raw": {
+            "fix": "1) In quickCheck, make B a true minimal pair: change Sentence B to \"She stopped answering the phone.\" (and Option B to \"句 B：She stopped answering the phone.\"), and update why to \"stop to do 表示停下当前动作「去开始做」to 后面的事；stop doing 表示「停止」正在做或习惯做的动作（停止接电话 / 不再接电话）。\" 2) In tutorGuide.plainAnalogy, clarify that only allow / permit / encourage can drop the person and take bare doing (e.g., allow smoking), whereas enable and remind still require an explicit object (enable sb/sth to do, remind sb to do).",
+            "id": "guide:G11:G11_s2",
+            "reasons": [
+              "MCQ spoiler / broken minimal pair in quickCheck: the question asks which sentence means 「停下手头的事，去接电话」, while Option A uses \"the phone\" and Option B uses \"unknown calls\". Learners can select Option A purely by matching \"电话\" to \"the phone\" without knowing stop to do vs stop doing, and Option C (\"两句意思相同……\") is also trivially eliminated by the mismatched nouns.",
+              "Misleading oversimplification in tutorGuide.plainAnalogy: grouping allow / enable / encourage / remind together and then saying 「缺了中间人物就得改成 allow doing」 can mislead learners into assuming enable and remind also take bare doing without an object (*enable doing / *remind doing are ungrammatical)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 24,
+          "raw": {
+            "fix": "",
+            "id": "guide:G11:G11_s2",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Spoiler / lexical giveaway in quickCheck: the question asks which sentence means 「停下手头的事，去接电话」, while option A uses \"answer the phone\" and option B uses \"answering unknown calls\". An A2-B1 learner can pick A purely by matching \"接电话\" to \"the phone\" without knowing the stop to do vs stop doing grammar distinction."
+          ],
+          "fix": "Change quickCheck sentence B to a true minimal pair with sentence A: \"She stopped answering the phone.\" (update question, option B to \"句 B：She stopped answering the phone.\", and why to \"stop to do 表示停下当前动作「去开始做」to 后面的事（停下手头的事去接电话）；stop doing 表示「彻底停止」正在做或习惯做的动作（不再接电话）。\").",
+          "model": "inherit",
+          "tokens": 74,
+          "raw": {
+            "fix": "Change quickCheck sentence B to a true minimal pair with sentence A: \"She stopped answering the phone.\" (update question, option B to \"句 B：She stopped answering the phone.\", and why to \"stop to do 表示停下当前动作「去开始做」to 后面的事（停下手头的事去接电话）；stop doing 表示「彻底停止」正在做或习惯做的动作（不再接电话）。\").",
+            "id": "guide:G11:G11_s2",
+            "reasons": [
+              "Spoiler / lexical giveaway in quickCheck: the question asks which sentence means 「停下手头的事，去接电话」, while option A uses \"answer the phone\" and option B uses \"answering unknown calls\". An A2-B1 learner can pick A purely by matching \"接电话\" to \"the phone\" without knowing the stop to do vs stop doing grammar distinction."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

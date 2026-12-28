@@ -1,0 +1,16 @@
+{
+  "itemId": "guide:G10:G10_s2",
+  "contentHash": "ca581ed80a465839a35fece9c1b0f2c16c48789eb17215850d39f26acb8b4d58",
+  "riskLevel": "high",
+  "category": "spine_g10_g12",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": true,
+  "reviewMode": "cache",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

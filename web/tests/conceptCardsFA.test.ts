@@ -232,11 +232,11 @@ describe('V8 Concept Cards (rule / root FSRS integration, auto-grading, mixed ba
     }
   });
 
-  it('verifies all 174 V8 guide slides (144 exam in ielts_guides.json + 30 cleaned foundation in foundation_spine.json) pass L-LEN and L-POS option balance checks', () => {
+  it('verifies all 183 V8 guide slides (144 exam in ielts_guides.json + 39 cleaned foundation in foundation_spine.json) pass L-LEN and L-POS option balance checks', () => {
     const guidesPack = readV8Json<V8IeltsGuidesPack>('ielts_guides.json');
     const spinePack = readV8Json<V8FoundationSpinePack>('foundation_spine.json');
     expect(guidesPack.foundationGrammarGuides).toHaveLength(0);
-    expect(spinePack.cards).toHaveLength(30);
+    expect(spinePack.cards).toHaveLength(39);
     const allSlides = [
       ...guidesPack.skillGuides.listening,
       ...guidesPack.skillGuides.reading,
@@ -244,7 +244,7 @@ describe('V8 Concept Cards (rule / root FSRS integration, auto-grading, mixed ba
       ...guidesPack.skillGuides.speaking,
       ...spinePack.cards,
     ];
-    expect(allSlides).toHaveLength(174);
+    expect(allSlides).toHaveLength(183);
 
     let longestIsAnswer = 0;
     const posCounts = [0, 0, 0];

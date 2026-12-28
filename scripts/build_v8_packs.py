@@ -715,7 +715,22 @@ def build_all_v8() -> None:
             else:
                 skill_guides[bucket].append(card)
 
-    assert len(foundation_slides) == 30, f"Expected 30 cleaned foundationGrammarGuides, got {len(foundation_slides)}"
+    # V8.4c extra grammar spine lectures (G10-G12, 9 cards; strictly never L2.7-L2.9)
+    extra_spine_meta: Dict[str, Dict[str, Any]] = {}
+    extra_spine_path = ROOT / "scripts" / "resources" / "build" / "v84_extra_spine_source.json"
+    if extra_spine_path.exists():
+        extra_spine = json.loads(extra_spine_path.read_text(encoding="utf-8"))
+        extra_spine_meta = extra_spine.get("lecturesMeta", {})
+        for raw_card in extra_spine.get("cards", []):
+            lid = raw_card.get("sourceLessonId", "")
+            assert lid not in {"L2.7", "L2.8", "L2.9"}, f"Forbidden lessonId reuse: {lid}"
+            cleaned_extra = de_examify_obj(dict(raw_card))
+            foundation_slides.append(cleaned_extra)
+
+    expected_spine_total = 30 + (9 if extra_spine_path.exists() else 0)
+    assert len(foundation_slides) == expected_spine_total, (
+        f"Expected {expected_spine_total} cleaned foundationGrammarGuides, got {len(foundation_slides)}"
+    )
     assert attached_tutors == 174, f"Expected 174 attached tutorGuides (180 minus L1.2/L1.3), got {attached_tutors}"
     versions["foundation_spine"] = write_pack(
         V8_DIR / "foundation_spine.json",
@@ -1004,9 +1019,41 @@ def build_all_v8() -> None:
 
         _build_wu_pack()
 
+    # V8.4c deterministic general_chunks.json rebuild from git-tracked source
+    gc_source_path = ROOT / "scripts" / "resources" / "build" / "v84_general_chunks_source.json"
+    general_chunks_count = 0
+    if gc_source_path.exists():
+        from build_v84_chunks import build_general_chunks_pack as _build_gc_pack
+
+        gc_stats = _build_gc_pack()
+        general_chunks_count = int(gc_stats.get("totalItems", 0))
+
+    # V8.4c deterministic sentence_builder.json rebuild from git-tracked single source (8 groups x 10 = 80 items)
+    sb_source_path = ROOT / "scripts" / "resources" / "build" / "v83_sentence_builder_source.json"
+    sb_total_items = 0
+    sb_total_groups = 0
+    if sb_source_path.exists():
+        sb_src = json.loads(sb_source_path.read_text(encoding="utf-8"))
+        sb_groups = sb_src.get("groups", [])
+        sb_items = sb_src.get("items", [])
+        sb_total_groups = len(sb_groups)
+        sb_total_items = len(sb_items)
+        write_pack(
+            V8_DIR / "sentence_builder.json",
+            {
+                "packId": sb_src.get("packId", "v8_sentence_builder"),
+                "totalGroups": sb_total_groups,
+                "totalItems": sb_total_items,
+                "groups": sb_groups,
+                "items": sb_items,
+                "source": sb_src.get("source") or dict(SELF_GEN_SOURCE),
+            },
+        )
+
     for opt_key, opt_file in (
         ("root_lookup_index", "root_lookup_index.json"),
         ("word_usage_index", "word_usage_index.json"),
+        ("general_chunks", "general_chunks.json"),
         ("roots_drills", "roots_drills.json"),
         ("clinic_output_cards", "clinic_output_cards.json"),
         ("clinic_phonetics", "clinic_phonetics.json"),
@@ -1056,7 +1103,7 @@ def build_all_v8() -> None:
                         }
                     )
 
-    # Register V8.3a foundation micro-course atoms (L1.1 phonetics + 9 syntax spine lectures)
+    # Register V8.3a + V8.4c foundation micro-course atoms (L1.1 phonetics + 12 syntax spine lectures)
     clinic_atoms.append(
         {
             "atomId": "atom:clinic:phonetics_l1_1",
@@ -1067,14 +1114,15 @@ def build_all_v8() -> None:
             "catExemptMinCefr": 4,
         }
     )
-    for meta in sorted(SPINE_LECTURE_META.values(), key=lambda m: m["spineOrder"]):
+    all_spine_meta = list(SPINE_LECTURE_META.values()) + list(extra_spine_meta.values())
+    for meta in sorted(all_spine_meta, key=lambda m: m["spineOrder"]):
         clinic_atoms.append(
             {
                 "atomId": meta["atomId"],
                 "domain": "clinic",
                 "group": "syntax_tree",
                 "title": meta["title"],
-                "catExemptDim": "grammar",
+                "catExemptDim": meta.get("catExemptDim", "grammar"),
                 "catExemptMinCefr": meta["catExemptMinCefr"],
             }
         )
@@ -1095,6 +1143,9 @@ def build_all_v8() -> None:
                 "ieltsDrills": {k: len(v) for k, v in drills_by_skill.items()},
                 "paraphrasePairs": total_pairs,
                 "sentences100": len(sentences_enriched),
+                "sentenceBuilderItems": sb_total_items,
+                "sentenceBuilderGroups": sb_total_groups,
+                "generalChunksItems": general_chunks_count,
                 "spellingClinicUnits": len(spelling_units),
                 "verifiedAudioSpriteCues": verified_sprite_cues,
             },

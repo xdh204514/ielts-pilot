@@ -1,6 +1,6 @@
 {
   "packId": "v8_foundation_spine",
-  "totalCards": 30,
+  "totalCards": 39,
   "cards": [
     {
       "guideId": "guide:L1.1:L1.1_s1",
@@ -2437,6 +2437,690 @@
       "spineAtomId": "atom:clinic:spine_l2_6",
       "linkedCategory": "倒装强调与多重嵌套",
       "linkedBuilderGroupId": "sb_workplace_daily"
+    },
+    {
+      "guideId": "guide:G10:G10_s1",
+      "sourceLessonId": "G10",
+      "sourceLessonTitle": "非谓语动词全景：单句单谓语原则与 to do / doing / done 分工",
+      "order": 201,
+      "badge": "核心概念 1/3",
+      "headline": "一句话只能有一个「当家谓语」，多出来的动作必须变身非谓语！",
+      "explanation": "中文习惯把一连串动词直接排在一起（如“我想买台电脑用来学编程”），但英文遵守严格的「单句单谓语」铁律：在没有连词或关系词（and / because / which 等）搭桥的情况下，一个简单句只能留一个真正的谓语动词，其余动作必须降级为非谓语形式（to do、doing 或 done），否则就是典型的中式连动病句。",
+      "visualExample": {
+        "sentence": "She left the office early to catch the evening train.",
+        "highlights": [
+          {
+            "text": "She",
+            "role": "subject",
+            "label": "主语"
+          },
+          {
+            "text": "left",
+            "role": "verb",
+            "label": "唯一谓语动词"
+          },
+          {
+            "text": "to catch the evening train",
+            "role": "modifier",
+            "label": "降级非谓语（表目的）"
+          }
+        ],
+        "zhTranslation": "她提前离开办公室去赶晚班火车。"
+      },
+      "quickCheck": {
+        "question": "下面哪一句遵守了英文「单句单谓语」原则，没有动词硬拼错误？",
+        "options": [
+          "There are many commuters take the subway every morning.",
+          "Many commuters take the subway to avoid traffic.",
+          "She opened her laptop started checking the weekly report."
+        ],
+        "correctIndex": 1,
+        "why": "选项 B 只有 take 一个谓语动词，后面的目的动作通过 to avoid 降级为非谓语；选项 A 的 are 和 take 撞车，选项 C 的 opened 和 started 之间缺少连词或降级形式。"
+      },
+      "tutorGuide": {
+        "plainAnalogy": "把英文简单句想象成一个项目组：只能有一位「项目经理（谓语动词）」拍板发号施令，其他来帮忙的成员（非谓语动词）都必须挂上工牌（to / -ing / -ed）标明分工，不能同时有两个经理抢话筒。",
+        "stepByStep": [
+          "第一步：先圈出句子的唯一主干动作（如 left），确认它已经承担了时态和单复数变化。",
+          "第二步：检查句中是否还冒出了第二个动词（如 catch），如果没有 and / but / that 等连词，就必须给第二个动词戴上非谓语帽子。",
+          "第三步：根据意思选帽子——表还没做的目的用 to do，表主动进行或伴随用 doing，表被动或已完成状态用 done。"
+        ],
+        "commonQuestions": [
+          {
+            "q": "如果一句话里确实想表达两个并列动作，一定要用非谓语吗？",
+            "a": "不一定！用连词 and 连接两个同级谓语完全合法（如 She opened her laptop and started reading.）。只有不想用连词、想把次要动作压缩成修饰成分时，才降级为非谓语。"
+          },
+          {
+            "q": "为什么 There are many people like coffee 是错的？",
+            "a": "因为 are 已经占掉了全句唯一的谓语席位，后面的 like 不能裸奔当第二个谓语，且 like 是状态动词不能改成分词，必须改成定语从句 who like coffee，或直接去掉 There are 写成 Many people like coffee（若是动态动词则可压缩成分词，如 There are many commuters waiting outside）。"
+          }
+        ],
+        "audioCompare": {
+          "labelLeft": "单句主干（只有唯一谓语）",
+          "labelRight": "挂上非谓语目的枝叶",
+          "sayLeft": "She left the office early.",
+          "sayRight": "She left the office early to catch the evening train.",
+          "speedLeft": 0.9,
+          "speedRight": 1.0
+        }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 10,
+      "spineAtomId": "atom:clinic:spine_g10",
+      "linkedCategory": "非谓语分词浓缩结构",
+      "linkedBuilderGroupId": "sb_modals_valency",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
+      }
+    },
+    {
+      "guideId": "guide:G10:G10_s2",
+      "sourceLessonId": "G10",
+      "sourceLessonTitle": "非谓语动词全景：单句单谓语原则与 to do / doing / done 分工",
+      "order": 202,
+      "badge": "核心结构 2/3",
+      "headline": "三张工牌一眼分清：to do 看未来目的，doing 看主动进行，done 看被动完成",
+      "explanation": "非谓语看起来术语唬人，实战中其实只有三个核心维度：① to do 指向「将要发生、目的或具体一次打算」；② doing 代表「主动发出、正在进行或当作一件事情（动名词）」；③ done 代表「被动承受或已经完成的结果」。做名词修饰语或句首状语时，先问逻辑主语是「主动做」还是「被动做」，十拿九稳。",
+      "visualExample": {
+        "sentence": "Written in plain language, the handbook helps new staff solve daily issues quickly.",
+        "highlights": [
+          {
+            "text": "Written in plain language",
+            "role": "modifier",
+            "label": "done 被动状语（手册是被写的）"
+          },
+          {
+            "text": "the handbook",
+            "role": "subject",
+            "label": "主语（逻辑承受者）"
+          },
+          {
+            "text": "helps",
+            "role": "verb",
+            "label": "核心谓语"
+          }
+        ],
+        "zhTranslation": "这本手册用通俗语言写成，帮助新员工快速解决日常问题。"
+      },
+      "quickCheck": {
+        "question": "补全句子：\"________ from the hill, the small harbour looks peaceful at sunset.\"（从山上看，小港口在日落时显得很宁静。）",
+        "options": [
+          "Seeing",
+          "To see",
+          "Seen"
+        ],
+        "correctIndex": 2,
+        "why": "逗号后面的主语是 the small harbour（小港口），港口是「被看到」而不是自己主动去看，所以必须用过去分词 Seen。"
+      },
+      "tutorGuide": {
+        "plainAnalogy": "你可以把三个非谓语当成时间与方向箭头：to do 是指向前方的「目标箭头」，doing 是自带马达的「主动滚轮」，done 是盖好章的「被动成品标签」。",
+        "stepByStep": [
+          "第一步：找到非谓语挂靠的名词或主句主语（如 the handbook / the small harbour）。",
+          "第二步：判断该名词和动词的关系——手册是被写（被动 → Written），员工是主动学（主动 → learning）。",
+          "第三步：如果要表示“为了达成某结果”或“接下来要做的事”，直接用 to do（如 a checklist to follow）。"
+        ],
+        "commonQuestions": [
+          {
+            "q": "动名词 doing 和现在分词 doing 长得一模一样，怎么区分？",
+            "a": "实战中无需死记名称：doing 放在主语或宾语位置当「一件事」用就是动名词（如 Reading daily helps.）；放在名词前后或逗号外作「修饰说明」就是分词（如 the team working upstairs）。"
+          },
+          {
+            "q": "为什么不能写 Writing in plain language, the handbook helps...？",
+            "a": "因为句首分词的逻辑主语必须与主句主语一致。如果用主动 Writing，字面意思就变成了“手册自己提笔写字”，造成悬垂修饰语错误。"
+          }
+        ],
+        "audioCompare": {
+          "labelLeft": "主干先稳住",
+          "labelRight": "句首加 done 被动背景",
+          "sayLeft": "The handbook helps new staff solve daily issues quickly.",
+          "sayRight": "Written in plain language, the handbook helps new staff solve daily issues quickly.",
+          "speedLeft": 0.9,
+          "speedRight": 1.0
+        }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 10,
+      "spineAtomId": "atom:clinic:spine_g10",
+      "linkedCategory": "非谓语分词浓缩结构",
+      "linkedBuilderGroupId": "sb_modals_valency",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
+      }
+    },
+    {
+      "guideId": "guide:G10:G10_s3",
+      "sourceLessonId": "G10",
+      "sourceLessonTitle": "非谓语动词全景：单句单谓语原则与 to do / doing / done 分工",
+      "order": 203,
+      "badge": "避坑实战 3/3",
+      "headline": "动名词当主语与「介词 + doing」：告别动词原形开头的硬伤",
+      "explanation": "中文常说“早睡对身体好”“谢谢你帮我”，很多同学会直接写 Go to bed early is good 或 Thank you for help me。记住两条零失误铁律：① 动词当主语表一件习惯或活动时，必须变成 doing（如 Going to bed early）或用 It is + adj. + to do；② 任何介词或以介词 to 结尾的固定短语（如 for / without / by / instead of / look forward to / be used to）后面接动作，一律只能跟 doing。",
+      "visualExample": {
+        "sentence": "Reviewing your notes for ten minutes daily improves long-term memory without adding stress.",
+        "highlights": [
+          {
+            "text": "Reviewing your notes for ten minutes daily",
+            "role": "subject",
+            "label": "动名词短语作主语（单数）"
+          },
+          {
+            "text": "improves",
+            "role": "verb",
+            "label": "三单核心谓语"
+          },
+          {
+            "text": "without adding stress",
+            "role": "modifier",
+            "label": "介词 + doing"
+          }
+        ],
+        "zhTranslation": "每天花十分钟复习笔记能在不增加压力的情况下提升长期记忆。"
+      },
+      "quickCheck": {
+        "question": "下面哪一句完全符合「动名词作主语 + 介词后接 doing」规范？",
+        "options": [
+          "Walk to work every day save money and keeps me active.",
+          "I look forward to hear from your design team next week.",
+          "Walking to work keeps me active without costing a penny."
+        ],
+        "correctIndex": 2,
+        "why": "选项 C 用 Walking to work 作主语配单数谓语 keeps，且介词 without 后正确接 costing；选项 A 用了原形 Walk 作主语，选项 B 的 look forward to 中 to 是介词，后面必须接 hearing。"
+      },
+      "tutorGuide": {
+        "plainAnalogy": "把介词（in / on / for / without / look forward to）看作「名词专属停车位」，动词原形开不进去，必须挂上 -ing 临时名词牌照才能合规停放。",
+        "stepByStep": [
+          "第一步：当句子以一个动作概念开头时，先给动词加上 -ing（如 Reviewing / Exercising），并把整个短语视为单数主语（配 improves / boosts）。",
+          "第二步：扫描句中所有介词及以介词 to 结尾的固定短语（尤其是 by / without / instead of / before / after / look forward to / be used to）。",
+          "第三步：只要介词后面紧跟动作，立刻检查是否已经变成 -ing，绝不放原形动词。"
+        ],
+        "commonQuestions": [
+          {
+            "q": "动名词短语作主语时，后面谓语用单数还是复数？",
+            "a": "单个动名词短语（即使里面包含复数名词，如 Reviewing your notes）代表「这一件事」，所以谓语永远用单数（improves / helps / is）。"
+          },
+          {
+            "q": "怎么快速分辨 to 是不定式符号还是介词？",
+            "a": "试着在 to 后面放一个普通名词（如 the trip / the weekend）：look forward to the weekend 说得通，说明这里的 to 是介词，接动词就必须用 doing（looking forward to meeting you）。"
+          }
+        ],
+        "audioCompare": {
+          "labelLeft": "动名词主语 + 单数谓语",
+          "labelRight": "补上 without + doing 修饰",
+          "sayLeft": "Reviewing your notes daily improves long-term memory.",
+          "sayRight": "Reviewing your notes for ten minutes daily improves long-term memory without adding stress.",
+          "speedLeft": 0.9,
+          "speedRight": 1.0
+        }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 10,
+      "spineAtomId": "atom:clinic:spine_g10",
+      "linkedCategory": "非谓语分词浓缩结构",
+      "linkedBuilderGroupId": "sb_modals_valency",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
+      }
+    },
+    {
+      "guideId": "guide:G11:G11_s1",
+      "sourceLessonId": "G11",
+      "sourceLessonTitle": "高频动词配价避坑：to do vs doing 与及物/不及物铁律",
+      "order": 211,
+      "badge": "核心概念 1/3",
+      "headline": "动词自带「接口规格」：只能接 doing 的高频动词阵营",
+      "explanation": "很多同学学动词只背中文意思，造句时凭感觉乱加 to do，写出了 avoid to make、suggest to go、finish to read 等高频中式错句。在英文里，每个动词都有固定的「配价接口」——像 avoid / enjoy / finish / consider / admit / mind / suggest / delay / risk / practise（美式 practice）这批核心动词，后面接动作时一律只认 doing，绝不能接 to do。",
+      "visualExample": {
+        "sentence": "She suggested booking the meeting room early to avoid clashing with another team.",
+        "highlights": [
+          {
+            "text": "suggested booking",
+            "role": "verb",
+            "label": "suggest + doing（绝不用 to book）"
+          },
+          {
+            "text": "to avoid clashing",
+            "role": "modifier",
+            "label": "avoid + doing"
+          },
+          {
+            "text": "the meeting room",
+            "role": "object",
+            "label": "动宾完整对象"
+          }
+        ],
+        "zhTranslation": "她建议提前预订会议室，以免和其他团队撞档。"
+      },
+      "quickCheck": {
+        "question": "想表达“我建议你先核对预算”，下面哪一句语法完全地道？",
+        "options": [
+          "I suggest you to check the budget first.",
+          "I suggest that you check the budget first.",
+          "I suggest to check the budget for you first."
+        ],
+        "correctIndex": 1,
+        "why": "suggest 绝不能用 suggest sb to do！地道用法只有两种：suggest doing（接动作）或 suggest (that) sb (should) do（接从句）。"
+      },
+      "tutorGuide": {
+        "plainAnalogy": "把高频动词想象成充电口：Type-C 接口插不进老式圆孔插头。avoid / suggest / consider / enjoy 天生就是「doing 专属接口」，硬塞 to do 就会当场报错。",
+        "stepByStep": [
+          "第一步：先记住最常踩坑的 10 个「纯 doing 动词」：avoid, suggest, consider, enjoy, finish, admit, mind, delay, risk, practise。",
+          "第二步：碰到“建议某人做某事”，立刻切换成 suggest that sb (should) do 或 recommend that sb (should) do，或者换用 advise sb to do。",
+          "第三步：每次查新动词时，顺手瞄一眼它后面跟 doing 还是 to do，把整个词块一起背下来。"
+        ],
+        "commonQuestions": [
+          {
+            "q": "advise 和 suggest 中文都叫“建议”，用法为什么不一样？",
+            "a": "这就是动词配价的差异：advise 支持 advise sb to do（如 advise him to wait），而 suggest 绝不能用 suggest sb to do，必须接 that 从句（suggest that he wait）或直接 suggest doing。（注：recommend 在英式英语中虽可见 recommend sb to do，但书面与英美通用最稳妥的写法仍是 recommend that sb (should) do 或 recommend doing。）"
+          },
+          {
+            "q": "consider 可以接 to do 吗？",
+            "a": "表示“考虑做某事”时只能用 consider doing（如 consider moving to a quieter neighborhood）。不要写成 consider to move。"
+          }
+        ],
+        "audioCompare": {
+          "labelLeft": "高频核心配价 suggest doing",
+          "labelRight": "叠加 avoid doing 组成完整句",
+          "sayLeft": "She suggested booking the meeting room early.",
+          "sayRight": "She suggested booking the meeting room early to avoid clashing with another team.",
+          "speedLeft": 0.9,
+          "speedRight": 1.0
+        }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 11,
+      "spineAtomId": "atom:clinic:spine_g11",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_modals_valency",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
+      }
+    },
+    {
+      "guideId": "guide:G11:G11_s2",
+      "sourceLessonId": "G11",
+      "sourceLessonTitle": "高频动词配价避坑：to do vs doing 与及物/不及物铁律",
+      "order": 212,
+      "badge": "核心结构 2/3",
+      "headline": "「动词 + 人 + to do」与「动词 + doing」：双面动词的意思切换",
+      "explanation": "另一批高频动词（allow / encourage / remind / persuade / expect / enable / force）需要带「人」做宾语时，构成「动词 + sb + to do」铁三角（如 allow users to customize），切忌漏掉宾语或漏掉 to（如 ❌ allow do / ❌ encourage do）。此外，remember / forget 接 to do 指「还没做的待办事项」，接 doing 指「已经做过的回忆」；stop to do 指「停下当前事去做另一件事」，stop doing 指「停止正在做或习惯做的动作」；regret doing 指「后悔做过某事」，而 regret to do 几乎只搭配 say / tell / inform / announce 表示「遗憾地告知某坏消息」；try to do 表示「尽力设法做到」，try doing 表示「换个办法试试看效果」。",
+      "visualExample": {
+        "sentence": "Flexible hours allow employees to balance family life and office work.",
+        "highlights": [
+          {
+            "text": "allow",
+            "role": "verb",
+            "label": "核心配价动词"
+          },
+          {
+            "text": "employees",
+            "role": "object",
+            "label": "受动对象(sb)"
+          },
+          {
+            "text": "to balance family life and office work",
+            "role": "modifier",
+            "label": "宾语补足语(to do)"
+          }
+        ],
+        "zhTranslation": "弹性工作时间让员工能够平衡家庭生活与办公室工作。"
+      },
+      "quickCheck": {
+        "question": "比较两句：A. \"She stopped to answer the phone.\" 和 B. \"She stopped answering the phone.\" 哪句表示「停下手头的事，去接电话」？",
+        "options": [
+          "句 A：She stopped to answer the phone.",
+          "句 B：She stopped answering the phone.",
+          "两句意思完全相同，只是口语表达与正式书面语的风格差别。"
+        ],
+        "correctIndex": 0,
+        "why": "stop to do 表示停下当前动作「去开始做」to 后面的事（停下手头的事去接电话）；stop doing 表示「停止」正在做或习惯做的动作（停止接电话 / 不再接电话）。"
+      },
+      "tutorGuide": {
+        "plainAnalogy": "记住「allow / enable / encourage / remind」接人时是一组三节高铁车厢：车头动词 + 中间的人物对象 + 车尾 to do 动作，绝不能裸接原形动词；不提具体人物时，只有 allow / permit / encourage 可直接接 doing（如 allow smoking），而 enable 和 remind 仍须保留宾语对象。",
+        "stepByStep": [
+          "第一步：用 allow / enable / encourage / persuade / remind 时，先放宾语（人），再跟 to do（如 remind me to send the file）。",
+          "第二步：如果句中不提具体是谁（如禁止吸烟/停车），allow / permit 直接接 doing（They do not allow smoking here / We do not permit parking here.）。",
+          "第三步：遇到 remember / forget 按时间轴判断——还没做用 to do（remember to lock the door），已经发生用 doing（remember locking the door）；遇到 stop 区分「停下来去做(to do)」与「彻底停止在做(doing)」；遇到 regret 记住 regret doing 表「后悔做过」，regret to say/inform 专表「遗憾地告知」。"
+        ],
+        "commonQuestions": [
+          {
+            "q": "make 和 let 后面也要加 to 吗？",
+            "a": "make / let / have 这三个使役动词在主动语态里是特例，后面直接跟动词原形（make him laugh / let her go），但在被动语态里 make 要还原 to（be made to wait）。"
+          },
+          {
+            "q": "try to do 和 try doing 有什么区别？",
+            "a": "try to do 是“尽力设法做成某事”（可能不容易成功，如 try to open the stuck window）；try doing 是“换个办法试试看效果”（如 try restarting the router）。"
+          }
+        ],
+        "audioCompare": {
+          "labelLeft": "基础三节结构 allow sb to do",
+          "labelRight": "自然展开宾语细节",
+          "sayLeft": "Flexible hours allow employees to balance work and life.",
+          "sayRight": "Flexible hours allow employees to balance family life and office work.",
+          "speedLeft": 0.9,
+          "speedRight": 1.0
+        }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 11,
+      "spineAtomId": "atom:clinic:spine_g11",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_modals_valency",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
+      }
+    },
+    {
+      "guideId": "guide:G11:G11_s3",
+      "sourceLessonId": "G11",
+      "sourceLessonTitle": "高频动词配价避坑：to do vs doing 与及物/不及物铁律",
+      "order": 213,
+      "badge": "避坑实战 3/3",
+      "headline": "及物动词别画蛇添足，不及物动词别漏介词：消灭 6 大高频介词坑",
+      "explanation": "中式英文最顽固的一类错觉是按汉字字面硬配介词：比如把“讨论关于”写成 discuss about、把“进入房间”写成 enter into the room、把“到达车站”写成 reach to the station；反过来，遇到“听音乐”“回复邮件”“依靠团队”这类英文不及物动词，又漏掉介词写成 listen music、reply your email、depend our team。记准「直连阵营」和「必带介词阵营」，地道度瞬间拉满。",
+      "visualExample": {
+        "sentence": "We discussed the proposal in detail and replied to every question before noon.",
+        "highlights": [
+          {
+            "text": "discussed the proposal",
+            "role": "verb",
+            "label": "及物直连（绝不加 about）"
+          },
+          {
+            "text": "replied to every question",
+            "role": "verb",
+            "label": "不及物 + to（绝不漏 to）"
+          },
+          {
+            "text": "before noon",
+            "role": "modifier",
+            "label": "时间界限"
+          }
+        ],
+        "zhTranslation": "我们详细讨论了这份方案，并在中午前回复了每一个问题。"
+      },
+      "quickCheck": {
+        "question": "下面哪一句的动词与介词搭配完全正确，没有多余或遗漏？",
+        "options": [
+          "Let's discuss about the travel budget before we enter into the meeting.",
+          "Please reply to my message as soon as you reach the station.",
+          "She listened the podcast while waiting the bus outside."
+        ],
+        "correctIndex": 1,
+        "why": "reply 是不及物动词，接对象必须加 to（reply to）；reach 是及物动词，直接接地点（reach the station）。选项 A 多了 about 和 into；选项 C 漏了 listen to 和 wait for。"
+      },
+      "tutorGuide": {
+        "plainAnalogy": "及物动词像自带磁铁的挂钩（discuss / reach / enter / marry / mention），直接吸住宾语，中间塞介词反而隔断磁力；不及物动词像需要挂绳的钥匙（listen to / wait for / reply to / depend on / focus on），少了介词就挂不上宾语。",
+        "stepByStep": [
+          "第一步：记牢「不加多余介词」高频组：discuss sth、reach sth、enter a room、marry sb、mention sth、approach a problem。",
+          "第二步：记牢「必带固定介词」高频组：reply to、listen to、wait for、depend on、focus on、apologize for、participate in、consist of。",
+          "第三步：遇到 explain / introduce / describe 说“向某人解释/介绍某事”时，固定用 explain sth to sb，绝不说 explain sb sth。"
+        ],
+        "commonQuestions": [
+          {
+            "q": "为什么有时会看到 enter into an agreement 这种说法？",
+            "a": "好问题！表示走进物理空间（enter the room / building）绝不加 into；只有在表示抽象的“缔结协议/开启谈判”（enter into a contract / discussion）时才固定用 enter into。"
+          },
+          {
+            "q": "explain 可以说 explain me the rule 吗？",
+            "a": "不行！explain 不能直接跟人做间接宾语，必须写成 explain the rule to me 或 explain to me how it works。"
+          }
+        ],
+        "audioCompare": {
+          "labelLeft": "及物直连 discuss the proposal",
+          "labelRight": "对比不及物 reply to every question",
+          "sayLeft": "We discussed the proposal in detail.",
+          "sayRight": "We discussed the proposal in detail and replied to every question before noon.",
+          "speedLeft": 0.9,
+          "speedRight": 1.0
+        }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 11,
+      "spineAtomId": "atom:clinic:spine_g11",
+      "linkedCategory": "简单句与介词修饰",
+      "linkedBuilderGroupId": "sb_modals_valency",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
+      }
+    },
+    {
+      "guideId": "guide:G12:G12_s1",
+      "sourceLessonId": "G12",
+      "sourceLessonTitle": "情态委婉推测、条件假设与倒装强调：自然表达语气与重点",
+      "order": 221,
+      "badge": "核心概念 1/3",
+      "headline": "情态动词不只是「过去式」：用 could / would 降噪语气，用 must/might have done 推测过去",
+      "explanation": "很多学习者误以为 could / would 只是 can / will 的过去式，结果在职场和日常沟通里通篇用 can / must / should，听起来生硬像下命令。其实 could / would 还是母语者最常用的「礼貌软化器」（Could we move the call? / I would recommend...）。而要对已经发生的事做把握度推测或遗憾复盘时，只需套用「情态动词 + have done」：must have done（八成已经）、might have done（可能已经）、should have done（本该做却没做）。",
+      "visualExample": {
+        "sentence": "She must have left her umbrella at the cafe, because she had it at lunch and it is not in her bag now.",
+        "highlights": [
+          {
+            "text": "must have left",
+            "role": "verb",
+            "label": "对过去的高度肯定推测"
+          },
+          {
+            "text": "at the cafe",
+            "role": "modifier",
+            "label": "地点信息"
+          },
+          {
+            "text": "because she had it at lunch and it is not in her bag now",
+            "role": "signal",
+            "label": "当前推理依据"
+          }
+        ],
+        "zhTranslation": "她准是把雨伞忘在咖啡馆了，因为吃午饭时她还拿着，现在包里却找不到了。"
+      },
+      "quickCheck": {
+        "question": "同事忘了备份文件导致数据丢失，你想委婉提醒“我们本该早点备份文件的”，该用哪一句？",
+        "options": [
+          "We must back up the files earlier.",
+          "We should have backed up the files earlier.",
+          "We might back up the files yesterday."
+        ],
+        "correctIndex": 1,
+        "why": "should have done 专门用于表达「过去本应该做某事，但实际没做」的复盘与遗憾；选项 A 和 C 都是面向现在或将来的情态结构。"
+      },
+      "tutorGuide": {
+        "plainAnalogy": "把情态动词当成音量旋钮：must / will 是 100% 满格强硬档，should / can 是日常标准档，could / would / might 则是职场最舒服的礼貌柔光档；加上 have done 就是往回倒带的「过去推理档」。",
+        "stepByStep": [
+          "第一步：提请求、提建议时，把 Can you / I want 换成 Could you / Would you mind / I would suggest，语气瞬间专业礼貌。",
+          "第二步：推测「过去发生了什么」时，不要用 must did，而要用 情态动词 + have + 过去分词（must have left / might have missed）。",
+          "第三步：表达“本来应该做却没做”用 should have done；表达“其实没必要买却买了”用 needn't have bought。"
+        ],
+        "commonQuestions": [
+          {
+            "q": "对过去的否定推测（“不可能是她拿的”）是用 mustn't have done 吗？",
+            "a": "千万别用 mustn't！表示“过去不可能做了某事”固定用 can't / couldn't have done（如 She can't have taken the keys.），mustn't 只用于表示“禁止做某事”。"
+          },
+          {
+            "q": "口语里 should have done 听起来为什么像 shoulda？",
+            "a": "因为母语者在自然语流里常把 have 弱读成 /əv/ 或 /ə/，连读成 should've（/ˈʃʊdəv/）。自己书写时仍保持标准拼写 should have done。"
+          }
+        ],
+        "audioCompare": {
+          "labelLeft": "现在委婉提议（could/would）",
+          "labelRight": "过去高把握推测（must have done）",
+          "sayLeft": "Could we review the schedule before noon?",
+          "sayRight": "She must have left her umbrella at the cafe.",
+          "speedLeft": 0.9,
+          "speedRight": 1.0
+        }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 12,
+      "spineAtomId": "atom:clinic:spine_g12",
+      "linkedCategory": "倒装强调与多重嵌套",
+      "linkedBuilderGroupId": "sb_cond_compare",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
+      }
+    },
+    {
+      "guideId": "guide:G12:G12_s2",
+      "sourceLessonId": "G12",
+      "sourceLessonTitle": "情态委婉推测、条件假设与倒装强调：自然表达语气与重点",
+      "order": 222,
+      "badge": "核心结构 2/3",
+      "headline": "三档条件句一线贯通：现实可能 vs 眼下反事实 vs 过去遗憾",
+      "explanation": "英文通过动词「往过去退一格」来提示听众：“我现在说的是假设，不是事实！”掌握最实用的三档就够用一辈子：① 现实条件（If it rains, we will stay inside. 主将从现）；② 与现在相反的假设（If I had more time, I would learn a third language. 从句用过去式/were，主句用 would/could + 原形）；③ 与过去相反的复盘（If we had booked earlier, we would have saved money. 从句 had done，主句 would have done）。",
+      "visualExample": {
+        "sentence": "If the train ran more frequently, more commuters would leave their cars at home.",
+        "highlights": [
+          {
+            "text": "If the train ran more frequently",
+            "role": "signal",
+            "label": "现在反事实条件（动词退一格用过去式）"
+          },
+          {
+            "text": "more commuters",
+            "role": "subject",
+            "label": "主句主语"
+          },
+          {
+            "text": "would leave",
+            "role": "verb",
+            "label": "主句 would + 动词原形"
+          }
+        ],
+        "zhTranslation": "如果火车班次更密一些，更多通勤者就会把车留在家里。"
+      },
+      "quickCheck": {
+        "question": "想表达“如果我处在你的位置，我会先测试这个小版本”（现在反事实假设），哪一句最地道？",
+        "options": [
+          "If I am in your position, I would test the small version first.",
+          "If I would be in your position, I will test the small version first.",
+          "If I were in your position, I would test the small version first."
+        ],
+        "correctIndex": 2,
+        "why": "与现在事实相反的虚拟条件句，if 从句用过去式（be 动词通用 were），主句用 would/could + 原形；if 条件从句内部一般不直接塞 will / would。"
+      },
+      "tutorGuide": {
+        "plainAnalogy": "把英文虚拟语气想成「时间滤镜」：往过去退一步（is → were，have → had）不是说这件事发生在昨天，而是给句子套上一层“平行宇宙滤镜”，提醒对方“这是假设情景”。",
+        "stepByStep": [
+          "第一步：先判断假设有没有现实可能——极可能发生用第 1 档（If + 现在时，will + 原形）。",
+          "第二步：明知现在并非如此（比如如果我住得离公司近一点），用第 2 档（If + 过去式/were，would/could + 原形）。",
+          "第三步：事后复盘过去已经改不了的事，用第 3 档（If + had done，would have done）。"
+        ],
+        "commonQuestions": [
+          {
+            "q": "口语里为什么有人说 If I was you 而不是 If I were you？",
+            "a": "日常非正式口语中 If I was you 很常见，但在职场书面表达和标准句型习惯里，If I were you 更规范稳妥，建议默认养成用 were 的习惯。"
+          },
+          {
+            "q": "除了 if，还有哪些高频词能引出条件？",
+            "a": "unless（除非 = if ... not）、as long as（只要）、provided that（在……前提下）都非常实用，且同样遵循“主将从现”原则。"
+          }
+        ],
+        "audioCompare": {
+          "labelLeft": "现实条件（真可能发生）",
+          "labelRight": "虚拟假设（平行宇宙滤镜）",
+          "sayLeft": "If the train arrives on time, we will make the meeting.",
+          "sayRight": "If the train ran more frequently, more commuters would leave their cars at home.",
+          "speedLeft": 0.9,
+          "speedRight": 1.0
+        }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 12,
+      "spineAtomId": "atom:clinic:spine_g12",
+      "linkedCategory": "倒装强调与多重嵌套",
+      "linkedBuilderGroupId": "sb_cond_compare",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
+      }
+    },
+    {
+      "guideId": "guide:G12:G12_s3",
+      "sourceLessonId": "G12",
+      "sourceLessonTitle": "情态委婉推测、条件假设与倒装强调：自然表达语气与重点",
+      "order": 223,
+      "badge": "避坑实战 3/3",
+      "headline": "把重点推到聚光灯下：强调句 It is ... that ... 与否定词开头半倒装",
+      "explanation": "想在书面汇报或演讲里把核心原因、转折亮点稳稳推到聚光灯下，最实用、零风险的两招是：① 强调句「It is/was + 被强调部分 + that/who + 其余部分」（把 It is 和 that 去掉后，剩下的词依然能拼成完整原句）；② 否定副词/短语或「Only + 状语」置于句首触发「半倒装」（Not only did ... / Rarely have ... / Only by doing ... can we ...；注意 Only 修饰主语时不倒装，如 Only two people knew），规则极简——就像变一般疑问句一样，把助动词提前到主语前面即可。",
+      "visualExample": {
+        "sentence": "Not only did the new workflow cut response times, but it also reduced repeat errors.",
+        "highlights": [
+          {
+            "text": "Not only did the new workflow cut",
+            "role": "signal",
+            "label": "否定词句首触发半倒装（did 提前）"
+          },
+          {
+            "text": "response times",
+            "role": "object",
+            "label": "前半句宾语"
+          },
+          {
+            "text": "but it also reduced repeat errors",
+            "role": "modifier",
+            "label": "后半句恢复正常语序"
+          }
+        ],
+        "zhTranslation": "新工作流不仅缩短了响应时间，还减少了重复性错误。"
+      },
+      "quickCheck": {
+        "question": "把 \"Only by listening carefully we can catch the real issue.\" 改为地道半倒装，应该怎么写？",
+        "options": [
+          "Only by listening carefully can we catch the real issue.",
+          "Only by listening carefully we could catch the real issue.",
+          "Only by listening carefully catch we the real issue."
+        ],
+        "correctIndex": 0,
+        "why": "Only + 状语（by listening carefully）置于句首时，主句触发半倒装，把情态助动词 can 提前到主语 we 前面（can we catch），实义动词 catch 保持原形在主语后面。"
+      },
+      "tutorGuide": {
+        "plainAnalogy": "半倒装一点都不神秘：你早就掌握了把 You can solve it 变成疑问句 Can you solve it? 当 Not only / Rarely / Only by ... 坐上句首主位时，只需顺手把后面的主句调成「疑问句助动词语序」就大功告成！",
+        "stepByStep": [
+          "第一步：写强调句时做「删框检验」——在 It was clear communication that solved the conflict 中去掉 It was 和 that，剩下 Clear communication solved the conflict 依然完整，说明用对了。",
+          "第二步：用 Not only 开头时，只在 Not only 所在的第一个分句里把助动词（do / does / did / can / have）提前，后半句 but also 保持正常陈述语序。",
+          "第三步：用 Only by doing / Only when ... 开头时，倒装发生在后面的主句（can we / did I），前面的方式/时间状语部分本身不倒装。"
+        ],
+        "commonQuestions": [
+          {
+            "q": "是不是每篇文章都要塞很多倒装句才显得高级？",
+            "a": "绝对不是！倒装和强调句就像文章里的聚光灯，整篇用 1~2 处点亮最核心的转折或结论最自然；满篇倒装反而显得做作拗口。"
+          },
+          {
+            "q": "Not only 放在句中（不放句首）时还需要倒装吗？",
+            "a": "不需要！比如 The new workflow not only cut response times but also reduced repeat errors. 此时完全按正常语序写即可，只有把 Not only 提到句首时才触发倒装。"
+          }
+        ],
+        "audioCompare": {
+          "labelLeft": "正常语序陈述",
+          "labelRight": "句首 Not only 半倒装强化重点",
+          "sayLeft": "The new workflow not only cut response times but also reduced repeat errors.",
+          "sayRight": "Not only did the new workflow cut response times, but it also reduced repeat errors.",
+          "speedLeft": 0.9,
+          "speedRight": 1.0
+        }
+      },
+      "placement": "syntax_spine",
+      "spineOrder": 12,
+      "spineAtomId": "atom:clinic:spine_g12",
+      "linkedCategory": "倒装强调与多重嵌套",
+      "linkedBuilderGroupId": "sb_cond_compare",
+      "source": {
+        "origin": "self_generated",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
+      }
     }
   ],
   "source": {
@@ -2444,5 +3128,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-0aadfaa1bfc788be"
+  "version": "8.0.0-7cfdcee47da02a48"
 }

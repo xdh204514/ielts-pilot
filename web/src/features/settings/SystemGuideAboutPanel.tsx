@@ -1656,7 +1656,10 @@ export const SystemGuideAboutPanel: React.FC<SystemGuideAboutPanelProps> = ({
                 <strong>NGSL 1.01 &amp; NAWL 1.0</strong> — Browne, C., Culligan, B., &amp; Phillips, J. (<code>CC BY-SA 4.0</code>)
               </li>
               <li>
-                <strong>CEFR-J Vocabulary Profile 1.5</strong> (TUFS) &amp; <strong>Octanove C1/C2 1.0</strong> (<code>CC BY-SA 4.0</code>)
+                <strong>CEFR-J Vocabulary Profile 1.5 &amp; Grammar Profile</strong> (TUFS) &amp; <strong>Octanove C1/C2 1.0</strong> (<code>CC BY-SA 4.0</code>)
+              </li>
+              <li>
+                <strong>English Wiktionary / Kaikki.org</strong> (<code>CC BY-SA 4.0</code>) · <strong>MorphyNet</strong> (<code>CC BY-SA 3.0</code>) · <strong>verb.forms.dictionary</strong>, <strong>fraze-finder</strong> &amp; <strong>generated-english-phrasal-verbs</strong> (<code>MIT</code>)
               </li>
               <li>
                 <strong>ipa-dict (en_UK)</strong> (<code>MIT</code>) &amp; <strong>CMU Pronouncing Dictionary</strong> (<code>BSD-2-Clause</code>) &amp; <strong>ECDICT</strong> (<code>MIT</code>，仅词性/变体元数据)

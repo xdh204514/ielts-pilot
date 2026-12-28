@@ -1,0 +1,16 @@
+{
+  "itemId": "gchunk:pv_09",
+  "contentHash": "f46a082fdbaa66da10babedd8a80bf4f311c92b25f11367436d06f1edfb48b28",
+  "riskLevel": "medium",
+  "category": "general_chunks_sample",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": true,
+  "reviewMode": "cache",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

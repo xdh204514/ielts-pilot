@@ -1,0 +1,46 @@
+{
+  "itemId": "sb_cond_compare_07",
+  "contentHash": "4e0efdc6e4c99f909a9e4a468699923a51e8e5f554e73e18d6d5c16a58b4f21f",
+  "riskLevel": "medium",
+  "category": "sentence_builder_v84c",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 0,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "reject",
+          "reasons": [
+            "Unnatural collocation in naturalRef: 'solved the delivery delay' is unidiomatic in English ('solve' collocates with problems/puzzles rather than delays; use 'resolved', 'fixed', or 'cleared up').",
+            "Minor translation drift in naturalRef: 'quick communication' means fast rather than '及时的' (timely/prompt)."
+          ],
+          "fix": "Update naturalRef to avoid the unnatural collocation 'solved the delivery delay' and better reflect '及时的' (e.g., \"It was prompt cross-team communication that resolved the delivery delay.\" or \"It was timely communication across teams that fixed the delivery delay.\", updating requiredPatterns if 'fixed'/'cleared up' is used).",
+          "model": "flash",
+          "tokens": 105,
+          "raw": {
+            "fix": "Update naturalRef to avoid the unnatural collocation 'solved the delivery delay' and better reflect '及时的' (e.g., \"It was prompt cross-team communication that resolved the delivery delay.\" or \"It was timely communication across teams that fixed the delivery delay.\", updating requiredPatterns if 'fixed'/'cleared up' is used).",
+            "id": "sb_cond_compare_07",
+            "reasons": [
+              "Unnatural collocation in naturalRef: 'solved the delivery delay' is unidiomatic in English ('solve' collocates with problems/puzzles rather than delays; use 'resolved', 'fixed', or 'cleared up').",
+              "Minor translation drift in naturalRef: 'quick communication' means fast rather than '及时的' (timely/prompt)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

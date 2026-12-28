@@ -1,0 +1,16 @@
+{
+  "itemId": "guide:G11:G11_s3",
+  "contentHash": "8c1c518ddd5ef7cd2f00f02e89baa3e6956c228fcf4a2d831e33bdc0306e8176",
+  "riskLevel": "high",
+  "category": "spine_g10_g12",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": true,
+  "reviewMode": "cache",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

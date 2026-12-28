@@ -1,0 +1,16 @@
+{
+  "itemId": "sb_modals_valency_10",
+  "contentHash": "bdfefab1ceb6c61e04bd828b5e74f7ef3dbea29b0b891d0382bf7f3d1eaeee90",
+  "riskLevel": "medium",
+  "category": "sentence_builder_v84c",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": true,
+  "reviewMode": "cache",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

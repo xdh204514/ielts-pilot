@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   BookOpen,
@@ -6,11 +6,13 @@ import {
   CheckCircle2,
   Eye,
   Lightbulb,
+  Mic,
   RotateCcw,
   Send,
   Sparkles,
   Volume2,
 } from 'lucide-react';
+import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
 import {
@@ -29,6 +31,8 @@ import {
   type SentenceBuilderEvalResult,
 } from '../../engine/sentenceBuilderEngine';
 import type { V8SentenceBuilderPack } from '../../types/v8';
+
+const InlineShadowRecorder = lazyWithRetry(() => import('../../components/InlineShadowRecorder'));
 
 export interface SentenceBuilderViewProps {
   /** Optional pre-injected pack (used by unit tests) */
@@ -54,12 +58,12 @@ const TIER_STYLES = {
 } as const;
 
 /**
- * V8.3a Core Micro Sentence Builder (6 groups × 10 sentences = 60 items):
+ * V8.4c Core Micro Sentence Builder (8 groups × 10 sentences = 80 items):
  * - Strict anti-spoiler: before submission ONLY `scene` + `zhPrompt` + input box are visible.
  *   `hintKeywords` / `keySkeleton` default hidden behind an opt-in toggle and reset on item switch.
  *   `naturalRef`, `formalRef`, `pitfallTip`, and `ContextualTutorDrawer` stay hidden until submitted.
  * - Pure local zero-LLM pattern validation (`evaluateSentenceBuilderInput`).
- * - Direct FSRS enrollment (`cardType: 'sentence'`) + `itemProgress` (`module: 'sentence_builder'`).
+ * - Direct FSRS enrollment (`cardType: 'sentence'`), highlighted when `evalResult.tier !== 'hit'`.
  */
 export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
   initialPack,
@@ -77,6 +81,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
   const [showHint, setShowHint] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [evalResult, setEvalResult] = useState<SentenceBuilderEvalResult | null>(null);
+  const [showShadowRecorder, setShowShadowRecorder] = useState(false);
   const sessionPracticedIdsRef = useRef<Set<string>>(new Set());
 
   const progressRows =
@@ -119,6 +124,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
       setShowHint(false);
       setSubmitted(false);
       setEvalResult(null);
+      setShowShadowRecorder(false);
     }
   }, [initialGroupId, pack]);
 
@@ -164,6 +170,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
     setShowHint(false);
     setSubmitted(false);
     setEvalResult(null);
+    setShowShadowRecorder(false);
   };
 
   const handleSubmit = async (giveUp = false) => {
@@ -208,6 +215,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
     setEvalResult(null);
     setShowHint(false);
     setUserInput('');
+    setShowShadowRecorder(false);
   };
 
   const handleEnrollFsrs = async () => {
@@ -270,7 +278,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
           <div>
             <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
               <span>
-                ✍️ 核心微造句（6 组 × 10 句 · 已掌握 {totalMasteredCount} / 已尝试 {totalAttemptedCount} / 共 {pack.items.length} 句）
+                ✍️ 核心微造句（{pack.groups.length} 组 · 已掌握 {totalMasteredCount} / 已尝试 {totalAttemptedCount} / 共 {pack.items.length} 句）
               </span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -467,19 +475,38 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                 <span>清空重造一次</span>
               </button>
               <div className="flex flex-wrap items-center gap-2">
+                {evalResult && evalResult.tier !== 'hit' && !isEnrolled && (
+                  <span
+                    data-sb-recommend-enroll="true"
+                    className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-200 text-[11px] font-extrabold"
+                  >
+                    推荐沉淀：本题未完全命中骨架
+                  </span>
+                )}
                 <button
                   type="button"
                   data-sb-enroll-fsrs="true"
+                  data-sb-enroll-highlighted={
+                    evalResult && evalResult.tier !== 'hit' && !isEnrolled ? 'true' : undefined
+                  }
                   disabled={isEnrolled}
                   onClick={() => void handleEnrollFsrs()}
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 transition ${
                     isEnrolled
                       ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                      : evalResult && evalResult.tier !== 'hit'
+                        ? 'bg-amber-600 hover:bg-amber-700 text-white ring-2 ring-amber-400/70 shadow-sm'
+                        : 'bg-emerald-600 hover:bg-emerald-700 text-white'
                   }`}
                 >
                   <BookmarkPlus className="w-3.5 h-3.5" />
-                  <span>{isEnrolled ? '✓ 已收录到复习本' : '+ 收录该句型到复习本'}</span>
+                  <span>
+                    {isEnrolled
+                      ? '✓ 已收录到复习本'
+                      : evalResult && evalResult.tier !== 'hit'
+                        ? '★ 推荐：+ 收录该句型到复习本'
+                        : '+ 收录该句型到复习本'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -551,6 +578,44 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                   <LookupText text={currentItem.formalRef} />
                 </div>
               </div>
+            </div>
+
+            {/* Collapsible Post-Submission Shadowing Loop (Strictly hidden before submission, collapsed by default) */}
+            <div data-sb-shadow-section="true" className="space-y-2">
+              {!showShadowRecorder ? (
+                <button
+                  type="button"
+                  data-sb-shadow-toggle="true"
+                  onClick={() => setShowShadowRecorder(true)}
+                  className="px-3.5 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50/60 dark:bg-indigo-950/30 hover:border-indigo-400 text-indigo-800 dark:text-indigo-200 text-xs font-bold inline-flex items-center gap-1.5 transition"
+                >
+                  <Mic className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                  <span>🎙️ 顺手跟读一遍</span>
+                </button>
+              ) : (
+                <div data-sb-shadow-panel="true">
+                  <Suspense
+                    fallback={
+                      <div className="px-3.5 py-2.5 rounded-xl border border-indigo-200/70 dark:border-indigo-800/60 text-xs text-slate-400">
+                        正在加载跟读录音器...
+                      </div>
+                    }
+                  >
+                    <InlineShadowRecorder
+                      itemKey={`sb:${currentItem.itemId}`}
+                      referenceText={currentItem.naturalRef}
+                      focusTip={`核心骨架：${currentItem.keySkeleton}`}
+                      onPlayReference={() =>
+                        playPronunciation({ text: currentItem.naturalRef, rate: 0.96, accent: 'en-GB' })
+                      }
+                      onRecorded={() => {
+                        void recordPracticeActivity({ field: 'outputCount', delta: 1 }).catch(() => {});
+                      }}
+                      onClose={() => setShowShadowRecorder(false)}
+                    />
+                  </Suspense>
+                </div>
+              )}
             </div>
 
             {/* Pitfall Tip */}
