@@ -1,11 +1,13 @@
-import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Eye, Mic, Volume2 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { navigateHash } from '../../app/Router';
 import { LookupText } from '../../components/LookupText';
 import { Tooltip } from '../../components/Tooltip';
 import { registerAudioStopHook, stopAllAudio } from '../../engine/audioEngine';
+import { loadMediaAsset, type LoadedMediaAsset } from '../../engine/mediaAssetLoader';
 import { FamilyAlbumTransportBar, formatFausaTime } from './FamilyAlbumTransportBar';
-import { buildFausaAudioCandidates } from './fausaStore';
+import { buildFausaAudioCandidates, setFausaActCompleted } from './fausaStore';
 import type { FausaAct, FausaEpisode, FausaSubtitleMode } from './types';
 
 const InlineShadowRecorder = lazyWithRetry(() => import('../../components/InlineShadowRecorder'));
@@ -24,6 +26,7 @@ interface FamilyAlbumStageProps {
   onSubtitleModeChange: (mode: FausaSubtitleMode) => void;
   onPlaybackRateChange: (rate: number) => void;
   onActiveLineChange?: (lineIdx: number) => void;
+  onFallbackToArticles?: () => void;
   onPrevAct: () => void;
   onNextAct: () => void;
 }
@@ -42,14 +45,19 @@ export const FamilyAlbumStage: React.FC<FamilyAlbumStageProps> = ({
   onSubtitleModeChange,
   onPlaybackRateChange,
   onActiveLineChange,
+  onFallbackToArticles,
   onPrevAct,
   onNextAct,
 }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const lineRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const singleSegmentEndRef = useRef<number | null>(null);
+  const loadedAssetRef = useRef<LoadedMediaAsset | null>(null);
 
   const [candidateIdx, setCandidateIdx] = useState(0);
+  const [resolvedBlobSrc, setResolvedBlobSrc] = useState<string | null>(null);
+  const [offlineUncached, setOfflineUncached] = useState(false);
+  const [networkRetryTick, setNetworkRetryTick] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -60,8 +68,83 @@ export const FamilyAlbumStage: React.FC<FamilyAlbumStageProps> = ({
   const [peekedLines, setPeekedLines] = useState<Record<number, boolean>>({});
   const [audioError, setAudioError] = useState<string | null>(null);
 
-  const candidates = buildFausaAudioCandidates(act.audioFile);
-  const audioSrc = candidates[Math.min(candidateIdx, candidates.length - 1)];
+  const candidates = useMemo(() => buildFausaAudioCandidates(act.audioFile), [act.audioFile]);
+  const fallbackDirectSrc = candidates[Math.min(candidateIdx, candidates.length - 1)] || '';
+  const audioSrc = offlineUncached ? undefined : resolvedBlobSrc ?? fallbackDirectSrc;
+
+  const handleFallbackToBuiltInArticles = useCallback(() => {
+    stopAllAudio();
+    navigateHash('#/foundation/immersion?sub=articles');
+    onFallbackToArticles?.();
+  }, [onFallbackToArticles]);
+
+  const handleStageToggleCompleted = useCallback(() => {
+    const nextCompleted = !isCompleted;
+    void setFausaActCompleted(act.actId, nextCompleted);
+    onToggleCompleted();
+  }, [act.actId, isCompleted, onToggleCompleted]);
+
+  useEffect(() => {
+    const onOnline = () => setNetworkRetryTick((n) => n + 1);
+    const onOffline = () => {
+      if (!loadedAssetRef.current?.isObjectUrl) {
+        setNetworkRetryTick((n) => n + 1);
+      }
+    };
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
+  // Safari-safe full-200 CacheStorage -> Blob -> ObjectURL media loading (eliminates iPad 206 Range failure)
+  useEffect(() => {
+    let alive = true;
+    const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const prevAsset = loadedAssetRef.current;
+    loadedAssetRef.current = null;
+    prevAsset?.release();
+    setResolvedBlobSrc(null);
+    setOfflineUncached(false);
+
+    void loadMediaAsset(candidates, { signal: ac?.signal })
+      .then((asset) => {
+        if (!alive) {
+          asset.release();
+          return;
+        }
+        loadedAssetRef.current = asset;
+        if (asset.offlineUncached) {
+          setOfflineUncached(true);
+          setResolvedBlobSrc('');
+          setPlaying(false);
+          return;
+        }
+        setOfflineUncached(false);
+        setResolvedBlobSrc(asset.src);
+      })
+      .catch(() => {
+        if (!alive) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          setOfflineUncached(true);
+          setResolvedBlobSrc('');
+        }
+      });
+
+    return () => {
+      alive = false;
+      try {
+        ac?.abort();
+      } catch {
+        // Ignore abort errors
+      }
+      const current = loadedAssetRef.current;
+      loadedAssetRef.current = null;
+      current?.release();
+    };
+  }, [act.actId, candidates, networkRetryTick]);
 
   useEffect(() => {
     return registerAudioStopHook(() => {
@@ -245,10 +328,16 @@ export const FamilyAlbumStage: React.FC<FamilyAlbumStageProps> = ({
             return;
           }
           setPlaying(false);
-          if (!isCompleted) onToggleCompleted();
+          if (!isCompleted) handleStageToggleCompleted();
         }}
         onError={() => {
-          if (candidateIdx + 1 < candidates.length) {
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            setPlaying(false);
+            setOfflineUncached(true);
+            setAudioError('当前处于离线状态且本幕音频未缓存');
+            return;
+          }
+          if (!resolvedBlobSrc && candidateIdx + 1 < candidates.length) {
             setCandidateIdx((c) => c + 1);
           } else {
             setPlaying(false);
@@ -270,7 +359,9 @@ export const FamilyAlbumStage: React.FC<FamilyAlbumStageProps> = ({
         subtitleMode={subtitleMode}
         playbackRate={playbackRate}
         audioError={audioError}
-        onToggleCompleted={onToggleCompleted}
+        offlineUncached={offlineUncached}
+        onFallbackToArticles={handleFallbackToBuiltInArticles}
+        onToggleCompleted={handleStageToggleCompleted}
         onTogglePlayPause={() => {
           const el = audioRef.current;
           if (!el) return;

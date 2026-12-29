@@ -448,6 +448,11 @@ def run_assertions(starter: dict, rvocab: dict, listen_data: dict) -> None:
     assert col_cnt >= 300, f"Collocations count {col_cnt} < 300"
     assert len(starter["reading"]) >= 30
     assert len(starter["writing"]) >= 12
+    task1_items = [w for w in starter["writing"] if w["taskType"] == "task1"]
+    assert len(task1_items) >= 7 and all(
+        w["visualKind"] == "svg" and w["visualData"].strip().startswith("<svg")
+        for w in task1_items
+    ), "All Task 1 writing prompts must use authentic anti-spoiler SVG diagrams"
     assert len(starter["speaking"]) >= 6
 
     print("==================================================================")

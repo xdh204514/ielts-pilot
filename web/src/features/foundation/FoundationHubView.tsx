@@ -29,6 +29,7 @@ import type {
   V8GuideCard,
 } from '../../types/v8';
 import { CourseStudioShell } from './CourseStudioShell';
+import { getCachedFausaTotalActs } from '../fausa/fausaStore';
 import {
   FoundationShelfView,
   type FoundationCourseMetric,
@@ -283,6 +284,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     const fausaSolved = itemProgressRows.filter(
       (r) => r.module === 'fausa' && r.status === 'mastered'
     ).length;
+    const fausaTotalActs = getCachedFausaTotalActs();
     const immersionMastered = itemProgressRows.filter(
       (r) => r.module === 'immersion_library' && r.status === 'mastered'
     ).length;
@@ -312,10 +314,13 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
         progressPct: Math.min(100, Math.round(((sbMastered + s100Solved) / sentencesTotal) * 100)),
       },
       immersion: {
-        metaText: `精读 ${immersionMastered}/${immersionArticlesTotal} 篇 · 剧场 ${fausaSolved}/78 幕${byocDocsCount > 0 ? ` · 自导 ${byocDocsCount} 篇` : ''}`,
+        metaText: `精读 ${immersionMastered} / ${immersionArticlesTotal} 篇 · 剧场 ${fausaSolved} / ${fausaTotalActs} 幕${byocDocsCount > 0 ? ` · 自导 ${byocDocsCount} 篇` : ''}`,
         progressPct: Math.min(
           100,
-          Math.round(((immersionMastered * 3 + fausaSolved) / (immersionArticlesTotal * 3 + 78)) * 100)
+          Math.round(
+            ((immersionMastered * 3 + fausaSolved) / (immersionArticlesTotal * 3 + fausaTotalActs)) *
+              100
+          )
         ),
       },
     };

@@ -32,6 +32,8 @@ interface FamilyAlbumTransportBarProps {
   subtitleMode: FausaSubtitleMode;
   playbackRate: number;
   audioError: string | null;
+  offlineUncached?: boolean;
+  onFallbackToArticles?: () => void;
   onToggleCompleted: () => void;
   onTogglePlayPause: () => void;
   onPrevLine: () => void;
@@ -56,6 +58,8 @@ export const FamilyAlbumTransportBar: React.FC<FamilyAlbumTransportBarProps> = (
   subtitleMode,
   playbackRate,
   audioError,
+  offlineUncached = false,
+  onFallbackToArticles,
   onToggleCompleted,
   onTogglePlayPause,
   onPrevLine,
@@ -203,9 +207,23 @@ export const FamilyAlbumTransportBar: React.FC<FamilyAlbumTransportBarProps> = (
         </div>
       </div>
 
-      {audioError && (
-        <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-700 dark:text-rose-300 font-semibold">
-          {audioError}
+      {(offlineUncached || audioError) && (
+        <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-700 dark:text-rose-300 font-semibold flex flex-wrap items-center justify-between gap-2">
+          <span>
+            {offlineUncached
+              ? '当前处于离线状态且本幕音频尚未缓存到本机。'
+              : audioError}
+          </span>
+          {offlineUncached && onFallbackToArticles && (
+            <button
+              type="button"
+              data-fausa-offline-fallback="true"
+              onClick={onFallbackToArticles}
+              className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition shrink-0"
+            >
+              离线未缓存？一键切换内置专栏精读完成今日输入
+            </button>
+          )}
         </div>
       )}
     </div>

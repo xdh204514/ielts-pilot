@@ -1034,10 +1034,21 @@ let cachedAcademicListeningV8: V8AcademicListeningPack | null = null;
 let cachedSentenceBuilderV8: V8SentenceBuilderPack | null = null;
 let cachedImmersionLibraryV8: V8ImmersionLibraryPack | null = null;
 let cachedGeneralChunksV8: V8GeneralChunksPack | null = null;
+let inflightReadingVocabStream: Promise<{ imported: number; errataUpdatedCards: number }> | null =
+  null;
+let inflightStarterBootstrap: Promise<{
+  importedStarter: boolean;
+  importedReadingVocab: boolean;
+  errataUpdatedCards: number;
+}> | null = null;
+
+const DATA_PACK_CACHE_NAME_V8 = 'ielts-data-packs-v8-2';
 
 export function clearV8MemoryCaches(): void {
   cachedManifestV8 = null;
   inflightManifestV8 = null;
+  inflightReadingVocabStream = null;
+  inflightStarterBootstrap = null;
   cachedCatV8 = null;
   cachedGuidesV8 = null;
   cachedFoundationSpineV8 = null;
@@ -1055,12 +1066,40 @@ export function clearV8MemoryCaches(): void {
   cachedGeneralChunksV8 = null;
 }
 
-async function fetchJsonPack(relPath: string): Promise<unknown> {
-  const resp = await fetch(resolvePackUrl(relPath));
-  if (!resp.ok) {
-    throw new Error(`无法加载数据包 ${relPath} (${resp.status})`);
+async function readCachedPackJson(url: string): Promise<unknown | undefined> {
+  try {
+    if (typeof caches !== 'undefined' && typeof caches?.open === 'function') {
+      const cache = await caches.open(DATA_PACK_CACHE_NAME_V8);
+      const hit = await cache.match(url);
+      if (hit && hit.ok) {
+        return await hit.clone().json();
+      }
+    }
+  } catch {
+    // Ignore CacheStorage unavailability in restricted test/sandbox environments
   }
-  return await resp.json();
+  return undefined;
+}
+
+async function fetchJsonPack(relPath: string): Promise<unknown> {
+  const url = resolvePackUrl(relPath);
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    const cachedOffline = await readCachedPackJson(url);
+    if (cachedOffline !== undefined) return cachedOffline;
+  }
+  try {
+    const resp = await fetch(url);
+    if (!resp.ok) {
+      const cachedFallback = await readCachedPackJson(url);
+      if (cachedFallback !== undefined) return cachedFallback;
+      throw new Error(`无法加载数据包 ${relPath} (${resp.status})`);
+    }
+    return await resp.json();
+  } catch (err) {
+    const cachedFallback = await readCachedPackJson(url);
+    if (cachedFallback !== undefined) return cachedFallback;
+    throw err;
+  }
 }
 
 export async function loadV8Manifest(forceReload = false): Promise<V8Manifest> {
@@ -1422,22 +1461,30 @@ export async function upsertReadingVocabPack(
 export async function streamReadingVocabIfNeeded(
   expectedVersion?: string
 ): Promise<{ imported: number; errataUpdatedCards: number }> {
-  const [existingCount, prof] = await Promise.all([
-    db.readingVocabItems.count(),
-    db.profile.get('singleton'),
-  ]);
-  const stored = prof?.importedPacks.find(
-    (p) => p.packId === 'reading_vocab_core' || p.packId === 'reading_vocab_core_v4_0'
-  );
-  if (
-    existingCount > 0 &&
-    Boolean(stored) &&
-    (!expectedVersion || stored?.version === expectedVersion)
-  ) {
-    return { imported: 0, errataUpdatedCards: 0 };
-  }
-  const raw = await fetchJsonPack('reading_vocab_core.json');
-  return await upsertReadingVocabPack(raw);
+  if (inflightReadingVocabStream) return inflightReadingVocabStream;
+
+  inflightReadingVocabStream = (async () => {
+    const [existingCount, prof] = await Promise.all([
+      db.readingVocabItems.count(),
+      db.profile.get('singleton'),
+    ]);
+    const stored = prof?.importedPacks.find(
+      (p) => p.packId === 'reading_vocab_core' || p.packId === 'reading_vocab_core_v4_0'
+    );
+    if (
+      existingCount > 0 &&
+      Boolean(stored) &&
+      (!expectedVersion || stored?.version === expectedVersion)
+    ) {
+      return { imported: 0, errataUpdatedCards: 0 };
+    }
+    const raw = await fetchJsonPack('reading_vocab_core.json');
+    return await upsertReadingVocabPack(raw);
+  })().finally(() => {
+    inflightReadingVocabStream = null;
+  });
+
+  return inflightReadingVocabStream;
 }
 
 export async function ensureDefaultProfileV8(): Promise<UserProfileRecord> {
@@ -1467,39 +1514,52 @@ export async function ensureDefaultProfileV8(): Promise<UserProfileRecord> {
 
 export async function bootstrapStarterPackIfNeeded(
   manifest?: V8Manifest | null
-): Promise<{ importedStarter: boolean; errataUpdatedCards: number }> {
-  await cleanupLegacyV7StorageOnce();
-  await ensureDefaultProfileV8();
+): Promise<{
+  importedStarter: boolean;
+  importedReadingVocab: boolean;
+  errataUpdatedCards: number;
+}> {
+  if (inflightStarterBootstrap) return inflightStarterBootstrap;
 
-  const expectedStarterVer = manifest?.contentVersions?.starter_public;
-  const expectedReadingVer = manifest?.contentVersions?.reading_vocab_core;
+  inflightStarterBootstrap = (async () => {
+    await cleanupLegacyV7StorageOnce();
+    await ensureDefaultProfileV8();
 
-  const [listeningCount, prof] = await Promise.all([
-    db.listeningItems.count(),
-    db.profile.get('singleton'),
-  ]);
-  const storedStarter = prof?.importedPacks.find(
-    (p) => p.packId === 'starter_public_v4_0' || p.packId === 'starter_public'
-  );
+    const expectedStarterVer = manifest?.contentVersions?.starter_public;
+    const expectedReadingVer = manifest?.contentVersions?.reading_vocab_core;
 
-  let importedStarter = false;
-  let errataUpdatedCards = 0;
+    const [listeningCount, prof] = await Promise.all([
+      db.listeningItems.count(),
+      db.profile.get('singleton'),
+    ]);
+    const storedStarter = prof?.importedPacks.find(
+      (p) => p.packId === 'starter_public_v4_0' || p.packId === 'starter_public'
+    );
 
-  if (
-    listeningCount < 600 ||
-    !storedStarter ||
-    (expectedStarterVer && storedStarter.version !== expectedStarterVer)
-  ) {
-    const rawStarter = await fetchJsonPack('starter_public.json');
-    const res = await upsertCorpusPack(rawStarter as CorpusPack);
-    importedStarter = true;
-    errataUpdatedCards += res.errataUpdatedCards;
-  }
+    let importedStarter = false;
+    let errataUpdatedCards = 0;
 
-  const rvRes = await streamReadingVocabIfNeeded(expectedReadingVer);
-  errataUpdatedCards += rvRes.errataUpdatedCards;
+    if (
+      listeningCount < 600 ||
+      !storedStarter ||
+      (expectedStarterVer && storedStarter.version !== expectedStarterVer)
+    ) {
+      const rawStarter = await fetchJsonPack('starter_public.json');
+      const res = await upsertCorpusPack(rawStarter as CorpusPack);
+      importedStarter = true;
+      errataUpdatedCards += res.errataUpdatedCards;
+    }
 
-  await repairBlankedFsrsCards();
+    const rvRes = await streamReadingVocabIfNeeded(expectedReadingVer);
+    const importedReadingVocab = rvRes.imported > 0;
+    errataUpdatedCards += rvRes.errataUpdatedCards;
 
-  return { importedStarter, errataUpdatedCards };
+    await repairBlankedFsrsCards();
+
+    return { importedStarter, importedReadingVocab, errataUpdatedCards };
+  })().finally(() => {
+    inflightStarterBootstrap = null;
+  });
+
+  return inflightStarterBootstrap;
 }

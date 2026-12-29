@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight } from 'lucide-react';
 import type { FoundationStudioId } from '../../app/Router';
+import { db } from '../../db/db';
+import { getCachedFausaTotalActs } from '../fausa/fausaStore';
 import {
   findFoundationCourseMeta,
   FOUNDATION_STUDIOS,
@@ -30,8 +33,29 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
   onGoDeck,
   totalDeckCardsCount = 0,
 }) => {
+  const fausaProgressRows =
+    useLiveQuery(() => db.itemProgress.where('module').equals('fausa').toArray(), []) ?? [];
+  const liveFausaDone = useMemo(
+    () => fausaProgressRows.filter((r) => r.status === 'mastered').length,
+    [fausaProgressRows]
+  );
+  const fausaTotalActs = getCachedFausaTotalActs();
+
+  const effectiveMetrics = useMemo<
+    Partial<Record<FoundationStudioId, FoundationCourseMetric>>
+  >(() => {
+    if (metrics.immersion) return metrics;
+    return {
+      ...metrics,
+      immersion: {
+        metaText: `剧场 ${liveFausaDone} / ${fausaTotalActs} 幕`,
+        progressPct: Math.min(100, Math.round((liveFausaDone / fausaTotalActs) * 100)),
+      },
+    };
+  }, [fausaTotalActs, liveFausaDone, metrics]);
+
   const resumeStudio = findFoundationCourseMeta(lastCourseId) || FOUNDATION_STUDIOS[2];
-  const resumeMetric = metrics[resumeStudio.id];
+  const resumeMetric = effectiveMetrics[resumeStudio.id];
 
   return (
     <div data-foundation-shelf="true" className="space-y-6 animate-fade-up">
@@ -96,7 +120,7 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {FOUNDATION_STUDIOS.map((studio) => {
-            const metric = metrics[studio.id];
+            const metric = effectiveMetrics[studio.id];
             const pct = Math.max(0, Math.min(100, metric?.progressPct ?? 0));
             return (
               <button

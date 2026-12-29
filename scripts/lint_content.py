@@ -2021,6 +2021,69 @@ def run_all_rules() -> List[RuleReport]:
     )
     reports.append(r_sp_pure)
 
+    # -------------------------------------------------------------------------
+    # L-TASK1-SVG: All Writing Task 1 items use clean, XML-valid, anti-spoiler SVG diagrams
+    # -------------------------------------------------------------------------
+    import xml.etree.ElementTree as ET
+
+    r_t1_svg = RuleReport(
+        "L-TASK1-SVG",
+        "写作 Task 1 全部采用合法无脚本无剧透高清 SVG 图表/地图",
+        "0 处纯文字表格残留、XML 解析失败、XSS 危险标签或答案词剧透",
+    )
+    allowed_svg_tags = {
+        "svg", "g", "path", "rect", "circle", "ellipse", "line",
+        "polyline", "polygon", "text", "tspan", "defs", "lineargradient",
+        "radialgradient", "stop", "clippath", "mask", "pattern", "marker",
+        "symbol", "use", "title", "desc",
+    }
+    spoiler_re = re.compile(
+        r"\b(overtake|threefold|surge|plummet|quadruple|rebound|supplant|lion's share|"
+        r"de-industrialisation|repurposed|demolished|stark generational divide)\b",
+        re.IGNORECASE,
+    )
+    t1_checked = 0
+    for w_row in st_data.get("writing", []):
+        if w_row.get("taskType") != "task1":
+            continue
+        t1_checked += 1
+        wid = str(w_row.get("itemId") or "writing_task1")
+        vkind = str(w_row.get("visualKind") or "")
+        vdata = str(w_row.get("visualData") or "").strip()
+        if vkind != "svg" or not vdata.startswith("<svg"):
+            r_t1_svg.add_hit(rel_path(st_path), wid, f"Task 1 必须为 visualKind='svg'，当前为 {vkind!r}")
+            continue
+        try:
+            root_el = ET.fromstring(vdata)
+        except ET.ParseError as exc:
+            r_t1_svg.add_hit(rel_path(st_path), wid, f"Task 1 SVG XML 解析失败: {exc}")
+            continue
+        all_svg_text: List[str] = []
+        for elem in root_el.iter():
+            local_tag = elem.tag.split("}")[-1].lower()
+            if local_tag not in allowed_svg_tags:
+                r_t1_svg.add_hit(rel_path(st_path), wid, f"SVG 含非白名单标签 <{local_tag}>")
+            for attr_k, attr_v in elem.attrib.items():
+                ak = attr_k.split("}")[-1].lower()
+                if ak.startswith("on") or "javascript:" in attr_v.lower():
+                    r_t1_svg.add_hit(rel_path(st_path), wid, f"SVG 含危险属性 {ak}={attr_v!r}")
+            if elem.text and elem.text.strip():
+                all_svg_text.append(elem.text.strip())
+        joined_svg_txt = " ".join(all_svg_text)
+        sp_m = spoiler_re.search(joined_svg_txt)
+        if sp_m:
+            r_t1_svg.add_hit(
+                rel_path(st_path),
+                wid,
+                f"Task 1 SVG 文本疑似泄露高分趋势解析词: {sp_m.group(0)!r}",
+            )
+
+    r_t1_svg.total_count = t1_checked
+    r_t1_svg.hit_count = len(r_t1_svg.hits)
+    r_t1_svg.passed = r_t1_svg.hit_count == 0
+    r_t1_svg.summary_note = f"核查 {t1_checked} 道 Task 1 SVG 图表/地图，违规 {r_t1_svg.hit_count} 处"
+    reports.append(r_t1_svg)
+
     return reports
 
 

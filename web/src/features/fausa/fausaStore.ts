@@ -1,11 +1,15 @@
 import {
+  buildFlowStepId,
   db,
   ensureDefaultProfileV8,
   migrateLocalStorageIslandsToDexie,
   nextMonotonicTimestamp,
+  recordPracticeActivity,
 } from '../../db/db';
 import type { ItemProgressRecord } from '../../types/pack';
 import type { FausaManifest, FausaProgressState, FausaSearchHit } from './types';
+
+export const FAUSA_TOTAL_ACTS = 78;
 
 const LEGACY_STORAGE_KEY = 'ielts_pilot_fausa_progress_v1';
 const DEFAULT_MEDIA_BASE = 'https://audio.204514.xyz/fausa';
@@ -16,6 +20,27 @@ const FALLBACK_AUDIO_BASE =
 
 let cachedManifest: FausaManifest | null = null;
 let inflightManifest: Promise<FausaManifest> | null = null;
+const inflightActCompletions = new Map<
+  string,
+  Promise<{ state: FausaProgressState; newlyCompleted: boolean }>
+>();
+
+export function getCachedFausaTotalActs(): number {
+  return cachedManifest?.actCount || FAUSA_TOTAL_ACTS;
+}
+
+export function resetFausaStoreForTests(): void {
+  cachedManifest = null;
+  inflightManifest = null;
+  inflightActCompletions.clear();
+  memoryProgressFallback = {
+    completedActIds: [],
+    lastActId: 'e01_a1',
+    lastLineIndex: 0,
+    subtitleMode: 'bilingual',
+    playbackRate: 1.0,
+  };
+}
 
 export function getFausaMediaBaseUrl(): string {
   const envUrl =
@@ -271,6 +296,84 @@ export function writeFausaProgress(patch: Partial<FausaProgressState>): FausaPro
   memoryProgressFallback = next;
   void persistFausaPatchToDb(next, patch);
   return next;
+}
+
+/**
+ * Idempotently marks or unmarks a FAUSA act in `db.itemProgress(module: 'fausa')` AND,
+ * whenever transitioning to `completed === true` from an unmastered state, automatically records
+ * `recordPracticeActivity({ field: 'listeningCount', delta: 1, completedStepId: buildFlowStepId('fausa') })`
+ * into `dailyActivityShards`.
+ */
+export async function setFausaActCompleted(
+  rawActId: string,
+  completed: boolean
+): Promise<{ state: FausaProgressState; newlyCompleted: boolean }> {
+  const cleanActId = rawActId.replace(/^fausa:/, '').trim();
+  if (!cleanActId) {
+    return { state: readFausaProgress(), newlyCompleted: false };
+  }
+
+  const inflightKey = `${cleanActId}:${completed ? '1' : '0'}`;
+  const existingInflight = inflightActCompletions.get(inflightKey);
+  if (existingInflight) return existingInflight;
+
+  const task = (async () => {
+    const itemId = `fausa:${cleanActId}`;
+    const currentMem = readFausaProgress();
+    const nextIds = completed
+      ? Array.from(new Set([...currentMem.completedActIds, cleanActId]))
+      : currentMem.completedActIds.filter((id) => id !== cleanActId);
+    const nextState = sanitizeFausaProgress({
+      ...currentMem,
+      completedActIds: nextIds,
+    });
+    memoryProgressFallback = nextState;
+
+    let newlyCompleted = false;
+    try {
+      const prof = await ensureDefaultProfileV8();
+      const nowTs = nextMonotonicTimestamp(prof.updatedAt);
+      const prevRow = await db.itemProgress.get(itemId);
+      const wasMastered = prevRow?.status === 'mastered';
+
+      if (completed) {
+        if (!wasMastered) {
+          newlyCompleted = true;
+          await db.itemProgress.put({
+            itemId,
+            module: 'fausa',
+            chapterId: cleanActId.split('_')[0] || 'fausa',
+            status: 'mastered',
+            attempts: Math.max(1, (prevRow?.attempts || 0) + 1),
+            correctCount: Math.max(1, (prevRow?.correctCount || 0) + 1),
+            updatedAt: nextMonotonicTimestamp(prevRow?.updatedAt, nowTs),
+          });
+          await recordPracticeActivity({
+            field: 'listeningCount',
+            delta: 1,
+            completedStepId: buildFlowStepId('fausa'),
+          });
+        }
+      } else if (prevRow) {
+        await db.itemProgress.delete(itemId);
+      }
+    } catch {
+      // Isolated storage resilience (Guardrails §2.4)
+    }
+
+    return { state: nextState, newlyCompleted };
+  })().finally(() => {
+    inflightActCompletions.delete(inflightKey);
+  });
+
+  inflightActCompletions.set(inflightKey, task);
+  return task;
+}
+
+export async function completeFausaAct(
+  actId: string
+): Promise<{ state: FausaProgressState; newlyCompleted: boolean }> {
+  return setFausaActCompleted(actId, true);
 }
 
 export function searchFausaLines(

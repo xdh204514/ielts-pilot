@@ -11,6 +11,7 @@ const IELTS_ERROR_TO_ATOMS: Readonly<Record<string, readonly string[]>> = {
   'ielts:section1_numbers_currency': ['atom:clinic:spell_numbers_currency'],
   'ielts:listening_signpost_distractor': ['atom:clinic:phonetics_l1_1'],
   'ielts:reading_tfng_overinference': ['atom:clinic:out_discourse_logic'],
+  'ielts:tfng_false_contradiction': ['atom:clinic:out_discourse_logic', 'atom:syntax:s100_l3'],
   'ielts:reading_heading_paraphrase': [PARAPHRASE_BANK_REFLOW_ATOM_ID, 'atom:syntax:s100_l2'],
   'ielts:writing_cohesion': ['atom:clinic:out_discourse_logic', 'atom:clinic:spine_l2_3'],
   'ielts:writing_task_response': ['atom:clinic:out_discourse_logic'],

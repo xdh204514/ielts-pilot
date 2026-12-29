@@ -34,6 +34,7 @@ import {
   bootstrapStarterPackIfNeeded,
   buildFlowStepId,
   db,
+  ensureDefaultProfileV8,
   getDueFsrsStats,
   getStudyDayKey,
   hydrateProfileV9Defaults,
@@ -44,6 +45,7 @@ import {
   PARAPHRASE_BANK_REFLOW_ATOM_ID,
   reconcileCatExemptionsWithRegistry,
   setAtomCooldown,
+  streamReadingVocabIfNeeded,
 } from './db/db';
 import {
   buildDualAxisProfilePatch,
@@ -57,11 +59,12 @@ import {
   POST_ONBOARDING_SESSION_KEY,
 } from './engine/firstDayFlow';
 import { buildOrUpdateDailyPlan } from './engine/localPlannerL0';
+import { scheduleIdlePackPrewarm } from './engine/packPrewarmer';
 import { playMilestoneChord, setSoundEnabled } from './engine/soundEffects';
 import { computeStreakDays } from './engine/streak';
 import { THEME_OPTIONS, useThemeMode, type ThemeMode } from './engine/theme';
 import { APP_BUILD_SUMMARY, APP_VERSION_TAG } from './engine/version';
-import type { PlaylistStep, StudyPlanRecord } from './types/pack';
+import type { PlaylistStep, StudyPlanRecord, UserProfileRecord } from './types/pack';
 import type { CatProfileV8, V8Manifest } from './types/v8';
 
 // All route/feature views strictly use lazyWithRetry() (Guardrails §3.1)
@@ -200,8 +203,10 @@ export const App: React.FC = () => {
   const isStandalone = useMemo(() => detectStandalonePwa(), []);
   const [useSoftKeyboard, setUseSoftKeyboard] = useState<boolean>(() => detectTouchTablet());
   const [externalKeyboardDetected, setExternalKeyboardDetected] = useState(false);
+  const [bootProfile, setBootProfile] = useState<UserProfileRecord | undefined>(undefined);
 
-  const profile = useLiveQuery(() => db.profile.get('singleton'), []);
+  const liveProfile = useLiveQuery(() => db.profile.get('singleton'), []);
+  const profile = liveProfile ?? bootProfile;
   const hydratedProfile = useMemo(() => hydrateProfileV9Defaults(profile), [profile]);
   const activeTrackId = hydratedProfile.activeTrackId || 'ielts';
   const activeTrack = useMemo(() => getTrackDescriptor(activeTrackId), [activeTrackId]);
@@ -278,35 +283,72 @@ export const App: React.FC = () => {
   useEffect(() => {
     let mounted = true;
     void (async () => {
+      let loadedManifest: V8Manifest | null = null;
       try {
-        const loadedManifest = await loadV8Manifest();
-        const bootRes = await bootstrapStarterPackIfNeeded(loadedManifest);
-        const currentProfile = await db.profile.get('singleton');
+        // V9 Instant Cold Start: ONLY await lightweight manifest (< 20 KB) + Dexie singleton profile!
+        const [fastManifest, currentProfile] = await Promise.all([
+          loadV8Manifest(),
+          ensureDefaultProfileV8(),
+        ]);
+        loadedManifest = fastManifest;
         if (currentProfile?.catProfile?.mode === 'cat_assessed') {
           await reconcileCatExemptionsWithRegistry(
             currentProfile.catProfile.dimLevels,
-            loadedManifest.clinicAtomRegistry
+            fastManifest.clinicAtomRegistry
           );
         }
-        if (mounted) {
-          setManifest(loadedManifest);
-          if (bootRes.errataUpdatedCards > 0) {
-            setToastMsg(`题库已更新 ${bootRes.errataUpdatedCards} 处修正`);
-          }
-        }
-        await refreshPlan(true, loadedManifest);
+        if (!mounted) return;
+        setBootProfile(currentProfile);
+        setManifest(fastManifest);
+        await refreshPlan(false, fastManifest);
       } catch (err) {
         if (mounted) {
           setBootError(err instanceof Error ? err.message : String(err));
         }
+        return;
       } finally {
         if (mounted) setBooting(false);
       }
+
+      // Non-blocking background sync of starter_public.json & reading_vocab_core.json after first paint
+      void (async () => {
+        try {
+          const bootRes = await bootstrapStarterPackIfNeeded(loadedManifest);
+          await streamReadingVocabIfNeeded(
+            loadedManifest?.contentVersions?.reading_vocab_core
+          );
+          if (!mounted) return;
+          if (bootRes.errataUpdatedCards > 0) {
+            setToastMsg(`题库已更新 ${bootRes.errataUpdatedCards} 处修正`);
+          }
+          if (
+            bootRes.importedStarter ||
+            bootRes.importedReadingVocab ||
+            bootRes.errataUpdatedCards > 0
+          ) {
+            await refreshPlan(true, loadedManifest, bootRes.importedStarter);
+          }
+        } catch {
+          // Non-blocking background pack hydration (Guardrails §2.4)
+        }
+      })();
     })();
     return () => {
       mounted = false;
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Idle background prewarm of active L3 track JSON pack(s) + core L2 JSON packs into CacheStorage
+  useEffect(() => {
+    if (booting || !manifest) return;
+    const prewarmer = scheduleIdlePackPrewarm({
+      activeTrackId,
+      manifest,
+    });
+    return () => {
+      prewarmer.cancel();
+    };
+  }, [booting, manifest, activeTrackId]);
 
   useEffect(() => {
     stopAllAudio();

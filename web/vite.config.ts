@@ -195,6 +195,7 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               cacheName: 'ielts-local-sprites-v7',
+              rangeRequests: true,
               expiration: {
                 maxEntries: 500,
                 maxAgeSeconds: 60 * 60 * 24 * 180,
@@ -240,6 +241,7 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               cacheName: 'ielts-r2-cors-audio-v7',
+              rangeRequests: true,
               expiration: {
                 maxEntries: 2000,
                 maxAgeSeconds: 60 * 60 * 24 * 90,

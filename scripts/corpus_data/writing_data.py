@@ -86,15 +86,52 @@ WRITING_PROMPTS = [
         "title": "五国家庭月均消费支出结构（静态多维对比表格）",
         "topic_tag": "household_spending",
         "prompt": "The table below gives information on the proportion of monthly household income spent on four categories in five countries in 2023. Summarise the main features and make comparisons where relevant.",
-        "visual_kind": "markdownTable",
+        "visual_kind": "svg",
         "visual_data": (
-            "| Country | Food & Groceries | Housing & Utilities | Transport | Leisure & Education |\n"
-            "| :--- | :---: | :---: | :---: | :---: |\n"
-            "| **Japan** | 16% | **34%** | 11% | 19% |\n"
-            "| **UK** | 14% | **37%** | 14% | 21% |\n"
-            "| **Turkey** | **32%** | 24% | 12% | 9% |\n"
-            "| **Vietnam** | **36%** | 21% | 13% | 11% |\n"
-            "| **Canada** | 13% | **35%** | 16% | 18% |"
+            '<svg viewBox="0 0 540 242" class="w-full rounded-xl border border-slate-300/60 p-2">'
+            '<text x="14" y="18" font-size="11" font-weight="700" fill="currentColor">Monthly Household Income Spent by Category (%, 2023)</text>'
+            '<rect x="14" y="28" width="10" height="10" rx="2" fill="#d97706"/><text x="28" y="37" font-size="9.5" fill="currentColor">Food &amp; Groceries</text>'
+            '<rect x="132" y="28" width="10" height="10" rx="2" fill="#2563eb"/><text x="146" y="37" font-size="9.5" fill="currentColor">Housing &amp; Utilities</text>'
+            '<rect x="262" y="28" width="10" height="10" rx="2" fill="#0d9488"/><text x="276" y="37" font-size="9.5" fill="currentColor">Transport</text>'
+            '<rect x="348" y="28" width="10" height="10" rx="2" fill="#7c3aed"/><text x="362" y="37" font-size="9.5" fill="currentColor">Leisure &amp; Education</text>'
+            '<line x1="12" y1="48" x2="528" y2="48" stroke="currentColor" stroke-opacity="0.28"/>'
+            '<text x="16" y="64" font-size="9.5" font-weight="700" fill="currentColor">Country</text>'
+            '<text x="96" y="64" font-size="9.5" font-weight="700" fill="currentColor">Food &amp; Groceries</text>'
+            '<text x="206" y="64" font-size="9.5" font-weight="700" fill="currentColor">Housing &amp; Utilities</text>'
+            '<text x="322" y="64" font-size="9.5" font-weight="700" fill="currentColor">Transport</text>'
+            '<text x="416" y="64" font-size="9.5" font-weight="700" fill="currentColor">Leisure &amp; Educ.</text>'
+            '<line x1="12" y1="72" x2="528" y2="72" stroke="currentColor" stroke-opacity="0.22"/>'
+            '<text x="16" y="92" font-size="10" font-weight="600" fill="currentColor">Japan</text>'
+            '<rect x="96" y="82" width="25.6" height="12" rx="2" fill="#d97706" fill-opacity="0.82"/><text x="162" y="92" font-size="10" fill="currentColor">16%</text>'
+            '<rect x="206" y="82" width="54.4" height="12" rx="2" fill="#2563eb" fill-opacity="0.82"/><text x="278" y="92" font-size="10" fill="currentColor">34%</text>'
+            '<rect x="322" y="82" width="17.6" height="12" rx="2" fill="#0d9488" fill-opacity="0.82"/><text x="374" y="92" font-size="10" fill="currentColor">11%</text>'
+            '<rect x="416" y="82" width="30.4" height="12" rx="2" fill="#7c3aed" fill-opacity="0.82"/><text x="484" y="92" font-size="10" fill="currentColor">19%</text>'
+            '<line x1="12" y1="104" x2="528" y2="104" stroke="currentColor" stroke-opacity="0.12"/>'
+            '<text x="16" y="124" font-size="10" font-weight="600" fill="currentColor">UK</text>'
+            '<rect x="96" y="114" width="22.4" height="12" rx="2" fill="#d97706" fill-opacity="0.82"/><text x="162" y="124" font-size="10" fill="currentColor">14%</text>'
+            '<rect x="206" y="114" width="59.2" height="12" rx="2" fill="#2563eb" fill-opacity="0.82"/><text x="278" y="124" font-size="10" fill="currentColor">37%</text>'
+            '<rect x="322" y="114" width="22.4" height="12" rx="2" fill="#0d9488" fill-opacity="0.82"/><text x="374" y="124" font-size="10" fill="currentColor">14%</text>'
+            '<rect x="416" y="114" width="33.6" height="12" rx="2" fill="#7c3aed" fill-opacity="0.82"/><text x="484" y="124" font-size="10" fill="currentColor">21%</text>'
+            '<line x1="12" y1="136" x2="528" y2="136" stroke="currentColor" stroke-opacity="0.12"/>'
+            '<text x="16" y="156" font-size="10" font-weight="600" fill="currentColor">Turkey</text>'
+            '<rect x="96" y="146" width="51.2" height="12" rx="2" fill="#d97706" fill-opacity="0.82"/><text x="162" y="156" font-size="10" fill="currentColor">32%</text>'
+            '<rect x="206" y="146" width="38.4" height="12" rx="2" fill="#2563eb" fill-opacity="0.82"/><text x="278" y="156" font-size="10" fill="currentColor">24%</text>'
+            '<rect x="322" y="146" width="19.2" height="12" rx="2" fill="#0d9488" fill-opacity="0.82"/><text x="374" y="156" font-size="10" fill="currentColor">12%</text>'
+            '<rect x="416" y="146" width="14.4" height="12" rx="2" fill="#7c3aed" fill-opacity="0.82"/><text x="484" y="156" font-size="10" fill="currentColor">9%</text>'
+            '<line x1="12" y1="168" x2="528" y2="168" stroke="currentColor" stroke-opacity="0.12"/>'
+            '<text x="16" y="188" font-size="10" font-weight="600" fill="currentColor">Vietnam</text>'
+            '<rect x="96" y="178" width="57.6" height="12" rx="2" fill="#d97706" fill-opacity="0.82"/><text x="162" y="188" font-size="10" fill="currentColor">36%</text>'
+            '<rect x="206" y="178" width="33.6" height="12" rx="2" fill="#2563eb" fill-opacity="0.82"/><text x="278" y="188" font-size="10" fill="currentColor">21%</text>'
+            '<rect x="322" y="178" width="20.8" height="12" rx="2" fill="#0d9488" fill-opacity="0.82"/><text x="374" y="188" font-size="10" fill="currentColor">13%</text>'
+            '<rect x="416" y="178" width="17.6" height="12" rx="2" fill="#7c3aed" fill-opacity="0.82"/><text x="484" y="188" font-size="10" fill="currentColor">11%</text>'
+            '<line x1="12" y1="200" x2="528" y2="200" stroke="currentColor" stroke-opacity="0.12"/>'
+            '<text x="16" y="220" font-size="10" font-weight="600" fill="currentColor">Canada</text>'
+            '<rect x="96" y="210" width="20.8" height="12" rx="2" fill="#d97706" fill-opacity="0.82"/><text x="162" y="220" font-size="10" fill="currentColor">13%</text>'
+            '<rect x="206" y="210" width="56.0" height="12" rx="2" fill="#2563eb" fill-opacity="0.82"/><text x="278" y="220" font-size="10" fill="currentColor">35%</text>'
+            '<rect x="322" y="210" width="25.6" height="12" rx="2" fill="#0d9488" fill-opacity="0.82"/><text x="374" y="220" font-size="10" fill="currentColor">16%</text>'
+            '<rect x="416" y="210" width="28.8" height="12" rx="2" fill="#7c3aed" fill-opacity="0.82"/><text x="484" y="220" font-size="10" fill="currentColor">18%</text>'
+            '<line x1="12" y1="232" x2="528" y2="232" stroke="currentColor" stroke-opacity="0.24"/>'
+            '</svg>'
         ),
         "tr_trap_alert": "静态表格切忌把 20 个数字流水账报一遍！必须按「高收入国住房占大头 vs 发展中国家食品占大头 + 交通支出普遍接近」分组聚类！",
         "scaffold": [
@@ -115,14 +152,39 @@ WRITING_PROMPTS = [
         "title": "大学图书馆纸质书与电子资源借阅量（交叉趋势柱线概念图）",
         "topic_tag": "education_digital",
         "prompt": "The chart below shows annual borrowing figures (in thousands) for print books, e-books, and audiobooks at a major university library from 2014 to 2024. Summarise the main features and make comparisons where relevant.",
-        "visual_kind": "markdownTable",
+        "visual_kind": "svg",
         "visual_data": (
-            "| Year | Print Books (k) | E-Books (k) | Audiobooks (k) |\n"
-            "| :---: | :---: | :---: | :---: |\n"
-            "| **2014** | **240** | 65 | 12 |\n"
-            "| **2017** | 195 | 120 | 20 |\n"
-            "| **2020** | 110 | **215** | 38 |\n"
-            "| **2024** | 125 | **260** | **54** |"
+            '<svg viewBox="0 0 520 245" class="w-full rounded-xl border border-slate-300/60 p-2">'
+            '<text x="16" y="18" font-size="11" font-weight="700" fill="currentColor">Annual University Library Borrowings (in thousands, 2014–2024)</text>'
+            '<rect x="16" y="27" width="11" height="10" rx="2" fill="#475569"/><text x="31" y="36" font-size="9.5" fill="currentColor">Print Books (k)</text>'
+            '<rect x="126" y="27" width="11" height="10" rx="2" fill="#2563eb"/><text x="141" y="36" font-size="9.5" fill="currentColor">E-Books (k)</text>'
+            '<rect x="224" y="27" width="11" height="10" rx="2" fill="#16a34a"/><text x="239" y="36" font-size="9.5" fill="currentColor">Audiobooks (k)</text>'
+            '<line x1="46" y1="55" x2="496" y2="55" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="3 3"/>'
+            '<line x1="46" y1="105" x2="496" y2="105" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="3 3"/>'
+            '<line x1="46" y1="155" x2="496" y2="155" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="3 3"/>'
+            '<line x1="46" y1="50" x2="46" y2="205" stroke="currentColor" stroke-opacity="0.35"/>'
+            '<line x1="46" y1="205" x2="496" y2="205" stroke="currentColor" stroke-opacity="0.35"/>'
+            '<text x="38" y="59" font-size="9.5" text-anchor="end" fill="currentColor">300</text>'
+            '<text x="38" y="109" font-size="9.5" text-anchor="end" fill="currentColor">200</text>'
+            '<text x="38" y="159" font-size="9.5" text-anchor="end" fill="currentColor">100</text>'
+            '<text x="38" y="208" font-size="9.5" text-anchor="end" fill="currentColor">0</text>'
+            '<rect x="70" y="85" width="22" height="120" rx="2" fill="#475569"/><text x="81" y="80" font-size="9" text-anchor="middle" fill="currentColor">240</text>'
+            '<rect x="95" y="172.5" width="22" height="32.5" rx="2" fill="#2563eb"/><text x="106" y="167" font-size="9" text-anchor="middle" fill="currentColor">65</text>'
+            '<rect x="120" y="199" width="22" height="6" rx="1" fill="#16a34a"/><text x="131" y="194" font-size="9" text-anchor="middle" fill="currentColor">12</text>'
+            '<text x="106" y="224" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">2014</text>'
+            '<rect x="178" y="107.5" width="22" height="97.5" rx="2" fill="#475569"/><text x="189" y="102" font-size="9" text-anchor="middle" fill="currentColor">195</text>'
+            '<rect x="203" y="145" width="22" height="60" rx="2" fill="#2563eb"/><text x="214" y="140" font-size="9" text-anchor="middle" fill="currentColor">120</text>'
+            '<rect x="228" y="195" width="22" height="10" rx="1" fill="#16a34a"/><text x="239" y="190" font-size="9" text-anchor="middle" fill="currentColor">20</text>'
+            '<text x="214" y="224" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">2017</text>'
+            '<rect x="286" y="150" width="22" height="55" rx="2" fill="#475569"/><text x="297" y="145" font-size="9" text-anchor="middle" fill="currentColor">110</text>'
+            '<rect x="311" y="97.5" width="22" height="107.5" rx="2" fill="#2563eb"/><text x="322" y="92" font-size="9" text-anchor="middle" fill="currentColor">215</text>'
+            '<rect x="336" y="186" width="22" height="19" rx="2" fill="#16a34a"/><text x="347" y="181" font-size="9" text-anchor="middle" fill="currentColor">38</text>'
+            '<text x="322" y="224" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">2020</text>'
+            '<rect x="394" y="142.5" width="22" height="62.5" rx="2" fill="#475569"/><text x="405" y="137" font-size="9" text-anchor="middle" fill="currentColor">125</text>'
+            '<rect x="419" y="75" width="22" height="130" rx="2" fill="#2563eb"/><text x="430" y="70" font-size="9" text-anchor="middle" fill="currentColor">260</text>'
+            '<rect x="444" y="178" width="22" height="27" rx="2" fill="#16a34a"/><text x="455" y="173" font-size="9" text-anchor="middle" fill="currentColor">54</text>'
+            '<text x="430" y="224" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">2024</text>'
+            '</svg>'
         ),
         "tr_trap_alert": "注意两个微妙细节：① 单位是 in thousands（写数字必须带 thousand，不能只写 240 books！）；② 纸质书在 2020 触底后到 2024 有小幅回升（110k→125k），点出这一转折直接拉高 TA 分数！",
         "scaffold": [
@@ -143,14 +205,40 @@ WRITING_PROMPTS = [
         "title": "不同年龄段居民每日屏幕休闲时长分布（年龄分层表）",
         "topic_tag": "media_demographics",
         "prompt": "The table below shows the average daily minutes spent by four age groups on broadcast TV, short-form mobile video, and digital reading in 2024. Summarise the main features and make comparisons where relevant.",
-        "visual_kind": "markdownTable",
+        "visual_kind": "svg",
         "visual_data": (
-            "| Age Group | Broadcast TV (min/day) | Short-Form Mobile Video (min/day) | Digital Reading (min/day) |\n"
-            "| :--- | :---: | :---: | :---: |\n"
-            "| **16–24** | 18 | **115** | 24 |\n"
-            "| **25–44** | 42 | **84** | **36** |\n"
-            "| **45–64** | **96** | 45 | 31 |\n"
-            "| **65+** | **168** | 22 | 28 |"
+            '<svg viewBox="0 0 540 220" class="w-full rounded-xl border border-slate-300/60 p-2">'
+            '<text x="14" y="18" font-size="11" font-weight="700" fill="currentColor">Average Daily Screen Time by Age Group (minutes/day, 2024)</text>'
+            '<rect x="14" y="27" width="10" height="10" rx="2" fill="#2563eb"/><text x="28" y="36" font-size="9.5" fill="currentColor">Broadcast TV</text>'
+            '<rect x="118" y="27" width="10" height="10" rx="2" fill="#db2777"/><text x="132" y="36" font-size="9.5" fill="currentColor">Short-Form Mobile Video</text>'
+            '<rect x="282" y="27" width="10" height="10" rx="2" fill="#16a34a"/><text x="296" y="36" font-size="9.5" fill="currentColor">Digital Reading</text>'
+            '<line x1="12" y1="46" x2="528" y2="46" stroke="currentColor" stroke-opacity="0.28"/>'
+            '<text x="16" y="62" font-size="9.5" font-weight="700" fill="currentColor">Age Group</text>'
+            '<text x="104" y="62" font-size="9.5" font-weight="700" fill="currentColor">Broadcast TV (min)</text>'
+            '<text x="248" y="62" font-size="9.5" font-weight="700" fill="currentColor">Short-Form Mobile Video (min)</text>'
+            '<text x="418" y="62" font-size="9.5" font-weight="700" fill="currentColor">Digital Reading (min)</text>'
+            '<line x1="12" y1="70" x2="528" y2="70" stroke="currentColor" stroke-opacity="0.22"/>'
+            '<text x="16" y="92" font-size="10" font-weight="600" fill="currentColor">16–24</text>'
+            '<rect x="104" y="82" width="9" height="12" rx="2" fill="#2563eb" fill-opacity="0.82"/><text x="200" y="92" font-size="10" fill="currentColor">18</text>'
+            '<rect x="248" y="82" width="57.5" height="12" rx="2" fill="#db2777" fill-opacity="0.82"/><text x="364" y="92" font-size="10" fill="currentColor">115</text>'
+            '<rect x="418" y="82" width="12" height="12" rx="2" fill="#16a34a" fill-opacity="0.82"/><text x="492" y="92" font-size="10" fill="currentColor">24</text>'
+            '<line x1="12" y1="104" x2="528" y2="104" stroke="currentColor" stroke-opacity="0.12"/>'
+            '<text x="16" y="126" font-size="10" font-weight="600" fill="currentColor">25–44</text>'
+            '<rect x="104" y="116" width="21" height="12" rx="2" fill="#2563eb" fill-opacity="0.82"/><text x="200" y="126" font-size="10" fill="currentColor">42</text>'
+            '<rect x="248" y="116" width="42" height="12" rx="2" fill="#db2777" fill-opacity="0.82"/><text x="364" y="126" font-size="10" fill="currentColor">84</text>'
+            '<rect x="418" y="116" width="18" height="12" rx="2" fill="#16a34a" fill-opacity="0.82"/><text x="492" y="126" font-size="10" fill="currentColor">36</text>'
+            '<line x1="12" y1="138" x2="528" y2="138" stroke="currentColor" stroke-opacity="0.12"/>'
+            '<text x="16" y="160" font-size="10" font-weight="600" fill="currentColor">45–64</text>'
+            '<rect x="104" y="150" width="48" height="12" rx="2" fill="#2563eb" fill-opacity="0.82"/><text x="200" y="160" font-size="10" fill="currentColor">96</text>'
+            '<rect x="248" y="150" width="22.5" height="12" rx="2" fill="#db2777" fill-opacity="0.82"/><text x="364" y="160" font-size="10" fill="currentColor">45</text>'
+            '<rect x="418" y="150" width="15.5" height="12" rx="2" fill="#16a34a" fill-opacity="0.82"/><text x="492" y="160" font-size="10" fill="currentColor">31</text>'
+            '<line x1="12" y1="172" x2="528" y2="172" stroke="currentColor" stroke-opacity="0.12"/>'
+            '<text x="16" y="194" font-size="10" font-weight="600" fill="currentColor">65+</text>'
+            '<rect x="104" y="184" width="84" height="12" rx="2" fill="#2563eb" fill-opacity="0.82"/><text x="200" y="194" font-size="10" fill="currentColor">168</text>'
+            '<rect x="248" y="184" width="11" height="12" rx="2" fill="#db2777" fill-opacity="0.82"/><text x="364" y="194" font-size="10" fill="currentColor">22</text>'
+            '<rect x="418" y="184" width="14" height="12" rx="2" fill="#16a34a" fill-opacity="0.82"/><text x="492" y="194" font-size="10" fill="currentColor">28</text>'
+            '<line x1="12" y1="208" x2="528" y2="208" stroke="currentColor" stroke-opacity="0.24"/>'
+            '</svg>'
         ),
         "tr_trap_alert": "抓两条清晰的年龄梯度主线：传统电视时长随年龄正相关递增（18→168），短视频随年龄负相关递减（115→22），数字阅读各年龄段最均衡（24~36）。",
         "scaffold": [
@@ -201,18 +289,73 @@ WRITING_PROMPTS = [
     },
     {
         "task_type": "task1",
-        "title": "海滨旧货运港区改造前后布局对比（地图题方位变迁表）",
+        "title": "海滨旧货运港区改造前后布局对比（地图题方位变迁图）",
         "topic_tag": "map_redevelopment",
         "prompt": "The plan below compares the layout of Portside Harbour in 1995 with its redeveloped layout today. Summarise the main features and make comparisons where relevant.",
-        "visual_kind": "markdownTable",
+        "visual_kind": "svg",
         "visual_data": (
-            "| Compass Zone | 1995 Layout (Industrial Port) | Present Layout (Leisure Waterfront) |\n"
-            "| :--- | :--- | :--- |\n"
-            "| **North-West** | Fish Processing Factory & Cranes | **Maritime Museum** & Public Plaza |\n"
-            "| **North-East** | Cargo Pier (Freight Ships) | **Yacht Marina** & Ferry Terminal |\n"
-            "| **South-West** | Timber Storage Warehouses | Waterfront **Apartments & Cafes** |\n"
-            "| **South-East** | Unpaved Lorry Car Park | **Pedestrian Park** & Cycle Track |\n"
-            "| **Central Access** | Freight Railway Line | **Tramway** (converted from old rail) |"
+            '<svg viewBox="0 0 580 282" class="w-full rounded-xl border border-slate-300/60 p-2">'
+            '<text x="14" y="20" font-size="11" font-weight="700" fill="currentColor">Portside Harbour Layout: 1995 vs Present Day</text>'
+            '<g transform="translate(290,22)">'
+            '<circle cx="0" cy="0" r="14" fill="none" stroke="currentColor" stroke-opacity="0.35"/>'
+            '<line x1="0" y1="-12" x2="0" y2="12" stroke="currentColor" stroke-width="1.2"/>'
+            '<line x1="-12" y1="0" x2="12" y2="0" stroke="currentColor" stroke-width="1.2"/>'
+            '<polygon points="0,-14 -3,-7 3,-7" fill="#2563eb"/>'
+            '<text x="0" y="-16" font-size="8.5" font-weight="700" text-anchor="middle" fill="#2563eb">N</text>'
+            '<text x="18" y="3" font-size="8" text-anchor="middle" fill="currentColor">E</text>'
+            '<text x="0" y="22" font-size="8" text-anchor="middle" fill="currentColor">S</text>'
+            '<text x="-18" y="3" font-size="8" text-anchor="middle" fill="currentColor">W</text>'
+            '</g>'
+            '<g transform="translate(12,48)">'
+            '<rect x="0" y="0" width="264" height="224" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>'
+            '<path d="M 142,0 L 264,0 L 264,104 L 166,104 L 142,68 Z" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>'
+            '<text x="208" y="22" font-size="9" font-weight="700" text-anchor="middle" fill="#1d4ed8">Harbour Basin (Sea)</text>'
+            '<rect x="10" y="8" width="84" height="18" rx="4" fill="#334155"/>'
+            '<text x="52" y="20" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">1995 Layout</text>'
+            '<rect x="12" y="36" width="118" height="58" rx="5" fill="#e2e8f0" stroke="#64748b"/>'
+            '<text x="71" y="58" font-size="9" font-weight="700" text-anchor="middle" fill="#0f172a">Fish Processing</text>'
+            '<text x="71" y="71" font-size="9" font-weight="700" text-anchor="middle" fill="#0f172a">Factory &amp; Cranes</text>'
+            '<text x="71" y="85" font-size="8" text-anchor="middle" fill="#475569">(North-West)</text>'
+            '<rect x="156" y="42" width="98" height="48" rx="4" fill="#cbd5e1" stroke="#475569"/>'
+            '<text x="205" y="61" font-size="9" font-weight="700" text-anchor="middle" fill="#0f172a">Cargo Pier</text>'
+            '<text x="205" y="74" font-size="8.5" text-anchor="middle" fill="#334155">(Freight Ships · NE)</text>'
+            '<line x1="8" y1="118" x2="246" y2="118" stroke="#475569" stroke-width="3" stroke-dasharray="6 4"/>'
+            '<text x="126" y="133" font-size="9" font-weight="700" text-anchor="middle" fill="#334155">Freight Railway Line (Central)</text>'
+            '<rect x="12" y="146" width="116" height="64" rx="5" fill="#fef3c7" stroke="#d97706"/>'
+            '<text x="70" y="172" font-size="9" font-weight="700" text-anchor="middle" fill="#78350f">Timber Storage</text>'
+            '<text x="70" y="185" font-size="9" font-weight="700" text-anchor="middle" fill="#78350f">Warehouses</text>'
+            '<text x="70" y="199" font-size="8" text-anchor="middle" fill="#92400e">(South-West)</text>'
+            '<rect x="140" y="146" width="112" height="64" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-dasharray="4 3"/>'
+            '<text x="196" y="174" font-size="9" font-weight="700" text-anchor="middle" fill="#1e293b">Unpaved Lorry</text>'
+            '<text x="196" y="187" font-size="9" font-weight="700" text-anchor="middle" fill="#1e293b">Car Park</text>'
+            '<text x="196" y="200" font-size="8" text-anchor="middle" fill="#475569">(South-East)</text>'
+            '</g>'
+            '<g transform="translate(304,48)">'
+            '<rect x="0" y="0" width="264" height="224" rx="8" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>'
+            '<path d="M 142,0 L 264,0 L 264,104 L 166,104 L 142,68 Z" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>'
+            '<text x="208" y="22" font-size="9" font-weight="700" text-anchor="middle" fill="#1d4ed8">Harbour Basin (Sea)</text>'
+            '<rect x="10" y="8" width="96" height="18" rx="4" fill="#2563eb"/>'
+            '<text x="58" y="20" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">Present Layout</text>'
+            '<rect x="12" y="36" width="118" height="58" rx="5" fill="#e0e7ff" stroke="#4f46e5"/>'
+            '<text x="71" y="58" font-size="9" font-weight="700" text-anchor="middle" fill="#1e1b4b">Maritime Museum</text>'
+            '<text x="71" y="71" font-size="9" font-weight="700" text-anchor="middle" fill="#1e1b4b">&amp; Public Plaza</text>'
+            '<text x="71" y="85" font-size="8" text-anchor="middle" fill="#4338ca">(North-West)</text>'
+            '<rect x="156" y="42" width="98" height="48" rx="4" fill="#e0f2fe" stroke="#0284c7"/>'
+            '<text x="205" y="61" font-size="9" font-weight="700" text-anchor="middle" fill="#0c4a6e">Yacht Marina &amp;</text>'
+            '<text x="205" y="74" font-size="8.5" font-weight="700" text-anchor="middle" fill="#0369a1">Ferry Terminal (NE)</text>'
+            '<line x1="8" y1="118" x2="246" y2="118" stroke="#2563eb" stroke-width="2.8"/>'
+            '<circle cx="64" cy="118" r="3.5" fill="#2563eb"/><circle cx="152" cy="118" r="3.5" fill="#2563eb"/><circle cx="228" cy="118" r="3.5" fill="#2563eb"/>'
+            '<text x="126" y="133" font-size="9" font-weight="700" text-anchor="middle" fill="#1d4ed8">Passenger Tramway (Central)</text>'
+            '<rect x="12" y="146" width="116" height="64" rx="5" fill="#fce7f3" stroke="#db2777"/>'
+            '<text x="70" y="172" font-size="9" font-weight="700" text-anchor="middle" fill="#831843">Waterfront</text>'
+            '<text x="70" y="185" font-size="9" font-weight="700" text-anchor="middle" fill="#831843">Apartments &amp; Cafes</text>'
+            '<text x="70" y="199" font-size="8" text-anchor="middle" fill="#9d174d">(South-West)</text>'
+            '<rect x="140" y="146" width="112" height="64" rx="5" fill="#dcfce7" stroke="#16a34a"/>'
+            '<text x="196" y="172" font-size="9" font-weight="700" text-anchor="middle" fill="#14532d">Pedestrian Park</text>'
+            '<text x="196" y="185" font-size="9" font-weight="700" text-anchor="middle" fill="#14532d">&amp; Cycle Track</text>'
+            '<text x="196" y="199" font-size="8" text-anchor="middle" fill="#15803d">(South-East)</text>'
+            '</g>'
+            '</svg>'
         ),
         "tr_trap_alert": "地图题必考四类方位与改造动词：拆除（demolished / cleared）、改建（converted / repurposed into）、新建（constructed）、保留升级（adapted）；Overall 必须点出“从重工业货运港彻底转型为商住休闲滨水区”。",
         "scaffold": [

@@ -2,7 +2,7 @@
   "packId": "english_os_v8_manifest",
   "schemaVersion": 8,
   "contentVersions": {
-    "starter_public": "8.0.0-50268d39e99cffea",
+    "starter_public": "8.0.0-c6196525f265d893",
     "reading_vocab_core": "8.0.0-5943767daa1bdeda",
     "lookup_dict": "8.0.0-283022f213a8aa11",
     "cat_placement": "8.0.0-5a1501be30d5fcb2",
@@ -614,5 +614,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-67d95875269728f7"
+  "version": "8.0.0-1cc67a996ad2a80e"
 }

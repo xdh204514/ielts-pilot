@@ -1,13 +1,17 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { Check, Headphones, RefreshCw, Search, Sparkles, X } from 'lucide-react';
+import { navigateHash } from '../../app/Router';
 import { LookupText } from '../../components/LookupText';
-import { getStudyDayKey, markFlowStepDone } from '../../db/db';
+import { db } from '../../db/db';
 import { FamilyAlbumStage } from './FamilyAlbumStage';
 import {
+  FAUSA_TOTAL_ACTS,
   loadFausaManifest,
   loadFausaProgressFromDb,
   readFausaProgress,
   searchFausaLines,
+  setFausaActCompleted,
   writeFausaProgress,
 } from './fausaStore';
 import type { FausaAct, FausaEpisode, FausaManifest, FausaProgressState } from './types';
@@ -16,6 +20,7 @@ interface FamilyAlbumViewProps {
   routeActId?: string;
   onSelectActRoute: (actId: string) => void;
   onCompletedCountChange?: (doneActs: number, totalActs: number) => void;
+  onFallbackToArticles?: () => void;
   onNotify: (msg: string) => void;
 }
 
@@ -23,6 +28,7 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
   routeActId,
   onSelectActRoute,
   onCompletedCountChange,
+  onFallbackToArticles,
   onNotify,
 }) => {
   const [manifest, setManifest] = useState<FausaManifest | null>(null);
@@ -33,6 +39,37 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [jumpLineIdx, setJumpLineIdx] = useState<number>(() => readFausaProgress().lastLineIndex);
   const [jumpNonce, setJumpNonce] = useState(0);
+
+  const liveFausaRows = useLiveQuery(
+    () => db.itemProgress.where('module').equals('fausa').toArray(),
+    []
+  );
+  const liveMasteredActIds = useMemo(
+    () =>
+      liveFausaRows !== undefined
+        ? Array.from(
+            new Set(
+              liveFausaRows
+                .filter((r) => r.status === 'mastered')
+                .map((r) => r.itemId.replace(/^fausa:/, '').trim())
+                .filter(Boolean)
+            )
+          )
+        : null,
+    [liveFausaRows]
+  );
+
+  const totalActsCount = manifest?.actCount || FAUSA_TOTAL_ACTS;
+  const effectiveCompletedIds = liveMasteredActIds ?? progress.completedActIds;
+
+  useEffect(() => {
+    onCompletedCountChange?.(effectiveCompletedIds.length, totalActsCount);
+  }, [effectiveCompletedIds.length, totalActsCount, onCompletedCountChange]);
+
+  const handleFallbackToArticles = () => {
+    navigateHash('#/foundation/immersion?sub=articles');
+    onFallbackToArticles?.();
+  };
 
   const fetchCatalog = () => {
     setLoading(true);
@@ -82,8 +119,8 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
 
   const currentPair = flatActs[activeFlatIdx];
   const completedSet = useMemo(
-    () => new Set(progress.completedActIds),
-    [progress.completedActIds]
+    () => new Set(effectiveCompletedIds),
+    [effectiveCompletedIds]
   );
 
   const searchHits = useMemo(() => {
@@ -101,15 +138,11 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
 
   const handleToggleActCompleted = (actId: string) => {
     const exists = completedSet.has(actId);
-    const nextIds = exists
-      ? progress.completedActIds.filter((id) => id !== actId)
-      : [...progress.completedActIds, actId];
-    const next = writeFausaProgress({ completedActIds: nextIds });
-    setProgress(next);
-    if (manifest) onCompletedCountChange?.(nextIds.length, manifest.actCount);
-    if (!exists) {
-      void markFlowStepDone(`step_fausa_${getStudyDayKey()}`).catch(() => {});
-    }
+    const nextCompleted = !exists;
+    void setFausaActCompleted(actId, nextCompleted).then(({ state }) => {
+      setProgress(state);
+      onCompletedCountChange?.(state.completedActIds.length, totalActsCount);
+    });
     onNotify(exists ? '已取消本幕精听标记' : '已标记本幕完成精听！');
   };
 
@@ -123,18 +156,34 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
 
   if (loadErr || !manifest || !currentPair) {
     return (
-      <div className="p-8 rounded-2xl border border-rose-500/30 bg-white dark:bg-slate-900 text-center space-y-3">
+      <div className="p-8 rounded-2xl border border-rose-500/30 bg-white dark:bg-slate-900 text-center space-y-3.5">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span data-fausa-live-progress="true">
+            已精听 {completedSet.size} / {totalActsCount} 幕
+          </span>
+        </div>
         <div className="text-sm font-bold text-rose-600">
           剧集资源加载失败：{loadErr || '未知错误'}
         </div>
-        <button
-          type="button"
-          onClick={fetchCatalog}
-          className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold inline-flex items-center gap-1.5"
-        >
-          <RefreshCw className="w-3.5 h-3.5" />
-          <span>重试加载</span>
-        </button>
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            type="button"
+            onClick={fetchCatalog}
+            className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold inline-flex items-center gap-1.5"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>重试加载</span>
+          </button>
+          <button
+            type="button"
+            data-fausa-offline-fallback="true"
+            onClick={handleFallbackToArticles}
+            className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition"
+          >
+            离线未缓存？一键切换内置专栏精读完成今日输入
+          </button>
+        </div>
       </div>
     );
   }
@@ -163,8 +212,8 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
 
         <div className="px-3.5 py-2 rounded-xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-bold inline-flex items-center gap-1.5">
           <Sparkles className="w-4 h-4" />
-          <span>
-            已精听 {completedSet.size} / {manifest.actCount} 幕
+          <span data-fausa-live-progress="true">
+            已精听 {completedSet.size} / {totalActsCount} 幕
           </span>
         </div>
       </div>
@@ -295,6 +344,7 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
             onActiveLineChange={(lastLineIndex) => {
               writeFausaProgress({ lastActId: currentPair.act.actId, lastLineIndex });
             }}
+            onFallbackToArticles={handleFallbackToArticles}
             onPrevAct={() => {
               if (activeFlatIdx > 0) {
                 handleSelectAct(flatActs[activeFlatIdx - 1].act.actId, 0, false);

@@ -193,7 +193,12 @@ function extractDrillTutorMeta(
         passageOrTranscript: drill.passageSnippet,
         target: drill.answer,
         officialExplanation: `标准判定：${drill.answer}（证据句：${drill.evidencePhrase}）。${drill.explanation}`,
-        errorTags: ['tfng_overinference'],
+        errorTags:
+          drill.answer === 'FALSE'
+            ? ['ielts:tfng_false_contradiction']
+            : drill.answer === 'TRUE'
+              ? ['synonym_paraphrase']
+              : ['tfng_overinference'],
       };
     case 'multi_question_passage':
       return {

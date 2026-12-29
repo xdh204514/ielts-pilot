@@ -1,6 +1,10 @@
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { navigateHash } from '../../app/Router';
+import { db } from '../../db/db';
 import type { ImmersionArticle } from '../../types/v8';
+import { FAUSA_TOTAL_ACTS, getCachedFausaTotalActs } from '../fausa/fausaStore';
 
 const ImmersionLibraryShelf = lazyWithRetry(() =>
   import('./ImmersionLibraryShelf').then((m) => ({
@@ -51,6 +55,14 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
     resolveImmersionTab(initialSub, activeActId)
   );
   const [activeArticle, setActiveArticle] = useState<ImmersionArticle | null>(null);
+  const [fausaTotalActs, setFausaTotalActs] = useState<number>(() => getCachedFausaTotalActs());
+
+  const fausaProgressRows =
+    useLiveQuery(() => db.itemProgress.where('module').equals('fausa').toArray(), []) ?? [];
+  const fausaDoneCount = useMemo(
+    () => fausaProgressRows.filter((r) => r.status === 'mastered').length,
+    [fausaProgressRows]
+  );
 
   useEffect(() => {
     setActiveTab(resolveImmersionTab(initialSub, activeActId));
@@ -58,7 +70,10 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
 
   const tabs: ReadonlyArray<{ id: ImmersionStudioTabId; label: string }> = [
     { id: 'articles', label: '📖 多体裁专栏精读' },
-    { id: 'fausa', label: '🎬 《走遍美国》离线剧场' },
+    {
+      id: 'fausa',
+      label: `🎬 《走遍美国》离线剧场 (${fausaDoneCount} / ${fausaTotalActs || FAUSA_TOTAL_ACTS} 幕)`,
+    },
     { id: 'byoc', label: '📝 自由导入工作台 (BYOC)' },
   ];
 
@@ -112,6 +127,14 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
           <FamilyAlbumView
             routeActId={activeActId}
             onSelectActRoute={(actId) => onSelectFausaAct(actId)}
+            onCompletedCountChange={(_done, total) => {
+              if (total > 0) setFausaTotalActs(total);
+            }}
+            onFallbackToArticles={() => {
+              setActiveArticle(null);
+              setActiveTab('articles');
+              navigateHash('#/foundation/immersion?sub=articles');
+            }}
             onNotify={onNotify}
           />
         </Suspense>

@@ -12,7 +12,10 @@ import { MinimalPairDrill } from './MinimalPairDrill';
 import { MultiQuestionDrill } from './MultiQuestionDrill';
 import { ParagraphWritingDrill } from './ParagraphWritingDrill';
 import { ParaphraseDrill } from './ParaphraseDrill';
-import { ReadingEnduranceDrill } from './ReadingEnduranceDrill';
+import {
+  convertSprintDrillToExamPassage,
+  PassageExamPlayer,
+} from '../reading/PassageExamPlayer';
 import { SentenceBuilderDrill } from './SentenceBuilderDrill';
 import { ShadowDrill } from './ShadowDrill';
 import { SvoSpotterDrill } from './SvoSpotterDrill';
@@ -85,7 +88,23 @@ export const ScaffoldedDrillRenderer: React.FC<RenderScaffoldedDrillProps> = (pr
     case 'gap_completion':
       return <GapCompletionDrill drill={drill} {...rest} />;
     case 'reading_endurance_sprint':
-      return <ReadingEnduranceDrill drill={drill} {...rest} />;
+      return (
+        <PassageExamPlayer
+          passage={convertSprintDrillToExamPassage({
+            drillId: `sprint:${rest.lessonId}:${rest.drillIndex}`,
+            sourceLessonId: rest.lessonId,
+            sourceDrillIndex: rest.drillIndex,
+            lessonTitle: drill.title,
+            kind: 'reading_endurance_sprint',
+            drill,
+          })}
+          useSoftKeyboard={false}
+          embeddedDrillMode
+          attemptNumber={rest.attemptNumber}
+          isActive={rest.isActive}
+          onDrillResult={rest.onResult}
+        />
+      );
     case 'paragraph_writing':
       return <ParagraphWritingDrill drill={drill} {...rest} />;
     case 'dictogloss':

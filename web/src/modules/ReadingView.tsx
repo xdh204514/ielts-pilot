@@ -5,8 +5,10 @@ import { LookupText } from '../components/LookupText';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
+  buildFlowStepId,
   db,
   loadV8GradedReading,
+  loadV8IeltsDrills,
   recordItemOutcome,
   recordMistakeEvent,
   recordPracticeActivity,
@@ -14,12 +16,17 @@ import {
 import { formatUnifiedTopicLabel } from '../engine/semanticTokens';
 import { playErrorThud, playSuccessDing } from '../engine/soundEffects';
 import { openGlobalWordLookup } from '../engine/wordLookup';
+import {
+  classifyTfngMistakeTags,
+  mergeUnifiedReadingPassages,
+  type PassageExamPassage,
+} from '../features/reading/PassageExamPlayer';
+import '../tracks/registry';
 import type { ErrorTag } from '../types/pack';
-import type { V8GradedReadingPack, V8GradedReadingPassage } from '../types/v8';
 
-const GradedReadingPlayer = lazyWithRetry(() =>
-  import('../features/reading/GradedReadingPlayer').then((m) => ({
-    default: m.GradedReadingPlayer,
+const PassageExamPlayer = lazyWithRetry(() =>
+  import('../features/reading/PassageExamPlayer').then((m) => ({
+    default: m.PassageExamPlayer,
   }))
 );
 
@@ -41,13 +48,31 @@ interface SettlementOutcome {
   locateComment: string;
 }
 
-const TRAP_LABELS: Record<string, string> = {
+/**
+ * Complete Chinese label map covering all 14 distinct `trapType` categories in `starter_public.json`
+ * (zero snake_case fallback!).
+ */
+export const TRAP_LABELS: Record<string, string> = {
   all: '全部篇目',
-  comparative_unmentioned: '比较关系未提及',
+  synonym_paraphrase: '高密度同义改写',
+  // FALSE — 6 contradiction / reversal / modifier trap categories
   polarity_contradiction: '反义与极性冲突',
   absolute_modifier: '绝对化限定词陷阱',
-  synonym_paraphrase: '高密度同义改写',
+  subject_reversal: '主客体方向颠倒',
+  comparative_contradiction: '比较级高低颠倒',
+  mechanism_contradiction: '因果与机制相悖',
+  trend_contradiction: '变化趋势方向相反',
+  // NOT GIVEN — 7 unmentioned / brain-fill over-inference trap categories
+  comparative_unmentioned: '比较关系未提及',
+  cause_unmentioned: '成因背景未提及',
+  purpose_unmentioned: '主观目的未提及',
+  consequence_unmentioned: '后续结果未提及',
+  scope_unmentioned: '延伸范围未提及',
+  detail_unmentioned: '具体细节未提及',
+  reaction_unmentioned: '外界反应未提及',
 };
+
+export { classifyTfngMistakeTags };
 
 export const ReadingView: React.FC<ReadingViewProps> = ({
   initialTrapFilter,
@@ -71,8 +96,9 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     initialTierTab ?? (defaultToMedium ? 'medium_450' : 'warmup_short')
   );
   const userPickedTierRef = useRef(false);
-  const [gradedPack, setGradedPack] = useState<V8GradedReadingPack | null>(null);
-  const [activeGradedPassage, setActiveGradedPassage] = useState<V8GradedReadingPassage | null>(null);
+  const [unifiedPassages, setUnifiedPassages] = useState<PassageExamPassage[]>([]);
+  const [passagesLoaded, setPassagesLoaded] = useState(false);
+  const [activeGradedPassage, setActiveGradedPassage] = useState<PassageExamPassage | null>(null);
   const [filterTrap, setFilterTrap] = useState<string>(initialTrapFilter || 'all');
   const [idx, setIdx] = useState(0);
 
@@ -92,8 +118,13 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
 
   useEffect(() => {
     let alive = true;
-    void loadV8GradedReading().then((p) => {
-      if (alive) setGradedPack(p);
+    void Promise.all([
+      loadV8GradedReading(),
+      loadV8IeltsDrills().catch(() => null),
+    ]).then(([graded, drills]) => {
+      if (!alive) return;
+      setUnifiedPassages(mergeUnifiedReadingPassages(graded, drills));
+      setPassagesLoaded(true);
     });
     return () => {
       alive = false;
@@ -209,20 +240,28 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     await recordPracticeActivity({
       field: 'readingCount',
       delta: 1,
-      completedStepId: nextDone >= 3 ? 'step_reading' : undefined,
+      completedStepId: nextDone >= 3 ? buildFlowStepId('reading') : undefined,
     });
 
     const tagsToRecord: ErrorTag[] = [];
     if (!logicOk) {
-      if (item.trapType === 'absolute_modifier') tagsToRecord.push('absolute_modifier');
-      else if (item.trapType === 'subject_reversal') tagsToRecord.push('subject_reversal');
-      else if (item.trapType === 'synonym_paraphrase') tagsToRecord.push('synonym_paraphrase');
-      else tagsToRecord.push('tfng_overinference');
+      for (const tag of classifyTfngMistakeTags({
+        expectedAnswer: item.answer,
+        userChoice: choice,
+        trapType: item.trapType,
+      })) {
+        if (!tagsToRecord.includes(tag)) {
+          tagsToRecord.push(tag);
+        }
+      }
     }
-    if (!locateOk) tagsToRecord.push('reading_anchor_miss');
+    if (!locateOk && !tagsToRecord.includes('reading_anchor_miss')) {
+      tagsToRecord.push('reading_anchor_miss');
+    }
 
     if (tagsToRecord.length > 0) {
       await recordMistakeEvent({
+        trackId: 'ielts',
         module: 'reading',
         itemId: item.itemId,
         target: item.answer,
@@ -274,11 +313,11 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     onNotify(`已将「${passagePhrase}」收入词库`);
   };
 
-  // ==================== VIEW 0: GRADED READING PLAYER (450w / 800w) ====================
+  // ==================== VIEW 0: UNIFIED PASSAGE EXAM PLAYER (21 LONG PASSAGES: 6×450w + 15×800w) ====================
   if (activeGradedPassage) {
     return (
-      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载分级限时阅读器...</div>}>
-        <GradedReadingPlayer
+      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载双栏限时阅读器...</div>}>
+        <PassageExamPlayer
           passage={activeGradedPassage}
           useSoftKeyboard={useSoftKeyboard}
           onBack={() => setActiveGradedPassage(null)}
@@ -292,8 +331,8 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   if (viewMode === 'catalog') {
     const masteredCnt = Array.from(progressMap.values()).filter((v) => v === 'mastered').length;
     const mistakeCnt = Array.from(progressMap.values()).filter((v) => v === 'mistake').length;
-    const mediumPassages = (gradedPack?.passages || []).filter((p) => p.tier === 'medium_450');
-    const fullPassages = (gradedPack?.passages || []).filter((p) => p.tier === 'full_800');
+    const mediumPassages = unifiedPassages.filter((p) => p.tier === 'medium_450');
+    const fullPassages = unifiedPassages.filter((p) => p.tier === 'full_800');
     const visibleGraded = tierTab === 'medium_450' ? mediumPassages : fullPassages;
 
     return (
@@ -382,7 +421,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
 
         {tierTab !== 'warmup_short' ? (
           <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
-            {visibleGraded.length === 0 ? (
+            {!passagesLoaded && visibleGraded.length === 0 ? (
               <div className="p-8 text-center text-xs text-slate-500">正在加载分级中长篇阅读包...</div>
             ) : (
               visibleGraded.map((gp, gIdx) => {

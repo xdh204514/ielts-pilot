@@ -21,7 +21,23 @@ export const ERROR_TAG_TO_LISTENING_TAGS: Record<LegacyErrorTag, string[]> &
 
 export const ERROR_TAG_TO_READING_TRAPS: Record<LegacyErrorTag, string[]> &
   Partial<Record<ErrorTag, string[]>> = {
-  tfng_overinference: ['comparative_unmentioned', 'polarity_contradiction', 'absolute_modifier'],
+  tfng_overinference: [
+    'comparative_unmentioned',
+    'cause_unmentioned',
+    'purpose_unmentioned',
+    'consequence_unmentioned',
+    'scope_unmentioned',
+    'detail_unmentioned',
+    'reaction_unmentioned',
+  ],
+  'ielts:tfng_false_contradiction': [
+    'polarity_contradiction',
+    'comparative_contradiction',
+    'mechanism_contradiction',
+    'trend_contradiction',
+    'absolute_modifier',
+    'subject_reversal',
+  ],
   reading_anchor_miss: ['synonym_paraphrase', 'polarity_contradiction'],
   plural_omission: ['synonym_paraphrase'],
   double_consonant: ['synonym_paraphrase'],
@@ -32,7 +48,7 @@ export const ERROR_TAG_TO_READING_TRAPS: Record<LegacyErrorTag, string[]> &
   synonym_paraphrase: ['synonym_paraphrase'],
   silent_letter: ['synonym_paraphrase'],
   absolute_modifier: ['absolute_modifier', 'polarity_contradiction'],
-  subject_reversal: ['polarity_contradiction', 'comparative_unmentioned'],
+  subject_reversal: ['subject_reversal', 'comparative_contradiction'],
 };
 
 /**
