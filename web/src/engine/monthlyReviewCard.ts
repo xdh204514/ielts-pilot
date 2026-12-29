@@ -4,12 +4,15 @@ import { FSRS_MASTERED_STABILITY_DAYS } from '../db/fsrsStore';
 
 export interface MonthlyTimeMachineComparison {
   snapshotCount: number;
+  comparedMode?: 'writing' | 'speaking';
   earliestLabel?: string;
   latestLabel?: string;
   latestB2C1Pct?: number;
   b2c1DeltaPct?: number;
   latestTtr?: number;
   ttrDelta?: number;
+  latestRootTtr?: number;
+  rootTtrDelta?: number;
   latestCollocHits?: number;
   collocDelta?: number;
 }
@@ -109,32 +112,55 @@ export function buildMonthlyReviewSummary(params: {
   }
 
   const sortedSnaps = [...params.timeMachineSnapshots].sort((a, b) => a.createdAt - b.createdAt);
+  const writingSnaps = sortedSnaps.filter((s) => s.mode === 'writing');
+  const speakingSnaps = sortedSnaps.filter((s) => s.mode === 'speaking');
+
+  // Strictly compare snapshots of the SAME mode (writing vs writing, speaking vs speaking)
+  const sameModePairPool =
+    writingSnaps.length >= 2 && speakingSnaps.length >= 2
+      ? writingSnaps[writingSnaps.length - 1].createdAt >=
+        speakingSnaps[speakingSnaps.length - 1].createdAt
+        ? writingSnaps
+        : speakingSnaps
+      : writingSnaps.length >= 2
+        ? writingSnaps
+        : speakingSnaps.length >= 2
+          ? speakingSnaps
+          : null;
+
   let timeMachine: MonthlyTimeMachineComparison = { snapshotCount: sortedSnaps.length };
-  if (sortedSnaps.length === 1) {
-    const first = sortedSnaps[0];
-    timeMachine = {
-      snapshotCount: 1,
-      earliestLabel: formatShortDate(first.createdAt),
-      latestLabel: formatShortDate(first.createdAt),
-      latestB2C1Pct: Math.round((first.metrics.b2c1Ratio || 0) * 100),
-      latestTtr: Number((first.metrics.ttr || 0).toFixed(2)),
-      latestCollocHits: first.metrics.targetCollocHits || 0,
-    };
-  } else if (sortedSnaps.length >= 2) {
-    const first = sortedSnaps[0];
-    const latest = sortedSnaps[sortedSnaps.length - 1];
+  if (sameModePairPool && sameModePairPool.length >= 2) {
+    const first = sameModePairPool[0];
+    const latest = sameModePairPool[sameModePairPool.length - 1];
     const firstB2 = Math.round((first.metrics.b2c1Ratio || 0) * 100);
     const latestB2 = Math.round((latest.metrics.b2c1Ratio || 0) * 100);
     timeMachine = {
       snapshotCount: sortedSnaps.length,
+      comparedMode: latest.mode,
       earliestLabel: formatShortDate(first.createdAt),
       latestLabel: formatShortDate(latest.createdAt),
       latestB2C1Pct: latestB2,
       b2c1DeltaPct: latestB2 - firstB2,
       latestTtr: Number((latest.metrics.ttr || 0).toFixed(2)),
       ttrDelta: Number(((latest.metrics.ttr || 0) - (first.metrics.ttr || 0)).toFixed(2)),
+      latestRootTtr: Number((latest.metrics.rootTtr || 0).toFixed(2)),
+      rootTtrDelta: Number(
+        ((latest.metrics.rootTtr || 0) - (first.metrics.rootTtr || 0)).toFixed(2)
+      ),
       latestCollocHits: latest.metrics.targetCollocHits || 0,
       collocDelta: (latest.metrics.targetCollocHits || 0) - (first.metrics.targetCollocHits || 0),
+    };
+  } else if (sortedSnaps.length >= 1) {
+    const latest = sortedSnaps[sortedSnaps.length - 1];
+    timeMachine = {
+      snapshotCount: sortedSnaps.length,
+      comparedMode: latest.mode,
+      earliestLabel: formatShortDate(latest.createdAt),
+      latestLabel: formatShortDate(latest.createdAt),
+      latestB2C1Pct: Math.round((latest.metrics.b2c1Ratio || 0) * 100),
+      latestTtr: Number((latest.metrics.ttr || 0).toFixed(2)),
+      latestRootTtr: Number((latest.metrics.rootTtr || 0).toFixed(2)),
+      latestCollocHits: latest.metrics.targetCollocHits || 0,
     };
   }
 
@@ -179,19 +205,21 @@ function fmtSigned(n: number, suffix = ''): string {
  * for instant preview and lossless local PNG/SVG export.
  */
 export function renderMonthlyReviewCardSvg(s: MonthlyReviewSummary): string {
-  const tmLine1 =
-    s.timeMachine.snapshotCount >= 2
-      ? `阶段对比：${s.timeMachine.earliestLabel} → ${s.timeMachine.latestLabel}（共 ${s.timeMachine.snapshotCount} 次自测）`
-      : s.timeMachine.snapshotCount === 1
-        ? `已建立基线快照：${s.timeMachine.earliestLabel}（再做 1 次即可对比成长曲线）`
-        : '尚未记录阶段对比自测（可在能力总览页花 10 分钟建档）';
+  const hasSameModeDelta = s.timeMachine.b2c1DeltaPct !== undefined;
+  const modeZh = s.timeMachine.comparedMode === 'speaking' ? '裸说' : '裸写';
+  const tmLine1 = hasSameModeDelta
+    ? `${modeZh}对比：${s.timeMachine.earliestLabel} → ${s.timeMachine.latestLabel}（共 ${s.timeMachine.snapshotCount} 次自测）`
+    : s.timeMachine.snapshotCount >= 1
+      ? `已建立${modeZh}基线快照：${s.timeMachine.latestLabel}（同模式再做 1 次即可对比曲线）`
+      : '尚未记录阶段对比自测（可在能力总览页花 10 分钟建档）';
 
-  const tmLine2 =
-    s.timeMachine.snapshotCount >= 2
-      ? `高阶词占比 ${s.timeMachine.latestB2C1Pct}% (${fmtSigned(s.timeMachine.b2c1DeltaPct || 0, '%')}) · 用词丰富度 ${s.timeMachine.latestTtr} (${fmtSigned(s.timeMachine.ttrDelta || 0)}) · 搭配命中 ${s.timeMachine.latestCollocHits} (${fmtSigned(s.timeMachine.collocDelta || 0)})`
-      : s.timeMachine.snapshotCount === 1
-        ? `基线指标：高阶词占比 ${s.timeMachine.latestB2C1Pct}% · 用词丰富度 ${s.timeMachine.latestTtr} · 搭配命中 ${s.timeMachine.latestCollocHits}`
-        : '纯本地确定性客观指标，零 AI 主观打分';
+  const rootTtrVal = s.timeMachine.latestRootTtr ?? s.timeMachine.latestTtr ?? 0;
+  const rootTtrDiff = s.timeMachine.rootTtrDelta ?? s.timeMachine.ttrDelta ?? 0;
+  const tmLine2 = hasSameModeDelta
+    ? `高阶词占比 ${s.timeMachine.latestB2C1Pct}% (${fmtSigned(s.timeMachine.b2c1DeltaPct || 0, '%')}) · Root-TTR ${rootTtrVal} (${fmtSigned(rootTtrDiff)}) · 搭配命中 ${s.timeMachine.latestCollocHits} (${fmtSigned(s.timeMachine.collocDelta || 0)})`
+    : s.timeMachine.snapshotCount >= 1
+      ? `基线指标：高阶词占比 ${s.timeMachine.latestB2C1Pct}% · Root-TTR ${rootTtrVal} · 搭配命中 ${s.timeMachine.latestCollocHits}`
+      : '纯本地确定性客观指标，零 AI 主观打分';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1120" viewBox="0 0 900 1120">
   <defs>

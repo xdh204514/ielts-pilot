@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle2, Clock, RotateCcw, XCircle } from 'lucide-react
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
 import {
+  buildFlowStepId,
   recordItemOutcome,
   recordMistakeEvent,
   recordPracticeActivity,
@@ -240,7 +241,11 @@ export const GradedReadingPlayer: React.FC<GradedReadingPlayerProps> = ({
         chapterId: passage.tier,
         isCorrect: result.accuracyPct >= 70,
       });
-      await recordPracticeActivity({ field: 'readingCount', delta: 1 });
+      await recordPracticeActivity({
+        field: 'readingCount',
+        delta: 1,
+        completedStepId: buildFlowStepId('reading'),
+      });
 
       for (const out of result.outcomes) {
         if (!out.isCorrect) {

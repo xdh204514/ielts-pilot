@@ -5,9 +5,11 @@ import { navigateHash } from '../app/Router';
 import { AntiCheatKeyboard } from '../components/AntiCheatKeyboard';
 import { LocalGrammarHintsPanel } from '../components/LocalGrammarHintsPanel';
 import {
+  buildFlowStepId,
   computeRealtimeAtomWeakWeights,
   db,
   loadV8Manifest,
+  markFlowStepDone,
   PARAPHRASE_BANK_REFLOW_ATOM_ID,
   recordMistakeEvent,
   recordPracticeActivity,
@@ -251,6 +253,20 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     setBatchQueueIds(null);
   }, [practiceAhead]);
 
+  useEffect(() => {
+    if (
+      isMistakesOnly ||
+      mode !== 'review' ||
+      allCards === undefined ||
+      dueCards.length > 0 ||
+      practiceAhead ||
+      showBatchSummary
+    ) {
+      return;
+    }
+    void markFlowStepDone(buildFlowStepId('fsrs')).catch(() => {});
+  }, [allCards, dueCards.length, isMistakesOnly, mode, practiceAhead, showBatchSummary]);
+
   // Generate frozen batch queue once per batch (Guardrails §2.3)
   useEffect(() => {
     if (!allCards || showBatchSummary) return;
@@ -449,7 +465,8 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       await recordPracticeActivity({
         field: 'reviewsCount',
         delta: 1,
-        completedStepId: nextBatchDone >= 10 || activeQueue.length <= 1 ? 'step_fsrs' : undefined,
+        completedStepId:
+          nextBatchDone >= 10 || activeQueue.length <= 1 ? buildFlowStepId('fsrs') : undefined,
       });
 
       setUndoStack((prev) => [...prev, token]);
@@ -515,7 +532,8 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       await recordPracticeActivity({
         field: 'reviewsCount',
         delta: 1,
-        completedStepId: nextBatchDone >= 10 || activeQueue.length <= 1 ? 'step_fsrs' : undefined,
+        completedStepId:
+          nextBatchDone >= 10 || activeQueue.length <= 1 ? buildFlowStepId('fsrs') : undefined,
       });
 
       // Concept cards never enter undoStack (Guardrails §2.3)

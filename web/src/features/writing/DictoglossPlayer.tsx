@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { LookupText } from '../../components/LookupText';
+import { buildFlowStepId, recordPracticeActivity } from '../../db/db';
 import {
   enrollMissedDictoglossCollocations,
   evaluateDictoglossSubmission,
@@ -114,6 +115,16 @@ export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
       playSuccessDing();
     } else {
       playErrorThud();
+    }
+
+    try {
+      await recordPracticeActivity({
+        field: 'outputCount',
+        delta: 1,
+        completedStepId: buildFlowStepId('writing'),
+      });
+    } catch {
+      // Non-blocking daily checkoff (Guardrails §2.4)
     }
 
     // Step 4 入库: Auto-enroll missed collocations with model sentence context

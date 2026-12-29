@@ -1,11 +1,15 @@
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowLeft, CheckCircle2, Headphones, Volume2 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import {
+  buildFlowStepId,
+  db,
   getStudyDayKey,
   loadV8ClinicPhonetics,
   markFlowStepDone,
   recordAtomProgress,
+  recordItemOutcome,
   recordPracticeActivity,
 } from '../../db/db';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
@@ -20,26 +24,29 @@ const GrammarSpinePanel = lazyWithRetry(() =>
 
 export interface PhoneticsClinicPanelProps {
   initialSubTab?: 'pairs' | 'stress' | 'connected';
+  initialPack?: V8ClinicPhoneticsPack;
   onBack?: () => void;
   onNotify: (msg: string) => void;
 }
 
-/**
- * V8.2 Phonetics Depth Panel (ADR-04 / §4.2):
- * - 14 Minimal Pair groups reusing `MinimalPairDrill` (with Kokoro audio sprite / TTS fallback).
- * - 4 Static Syllable & Stress Quick-Reference Cards with side-by-side pronunciation comparison
- *   (strictly NO redundant isolated `stress_tap` drills per §2.2).
- */
+const PHONETICS_MASTERY_MIN_GROUPS = 10;
+
 export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
   initialSubTab,
+  initialPack,
   onBack,
   onNotify,
 }) => {
-  const [pack, setPack] = useState<V8ClinicPhoneticsPack | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [pack, setPack] = useState<V8ClinicPhoneticsPack | null>(() => initialPack ?? null);
+  const [loading, setLoading] = useState(!initialPack);
   const [subTab, setSubTab] = useState<'pairs' | 'stress' | 'connected'>(initialSubTab || 'pairs');
   const [groupIdx, setGroupIdx] = useState(0);
   const [solvedGroups, setSolvedGroups] = useState<Record<string, boolean>>({});
+
+  const phoneticsProgressRows = useLiveQuery(
+    () => db.itemProgress.where('module').equals('phonetics').toArray(),
+    []
+  );
 
   useEffect(() => {
     if (initialSubTab) {
@@ -48,6 +55,11 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
   }, [initialSubTab]);
 
   useEffect(() => {
+    if (initialPack) {
+      setPack(initialPack);
+      setLoading(false);
+      return;
+    }
     let alive = true;
     void loadV8ClinicPhonetics()
       .then((p) => {
@@ -61,7 +73,20 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
       stopSpriteAudio();
       stopAllAudio();
     };
-  }, []);
+  }, [initialPack]);
+
+  const passedGroupIdSet = useMemo(() => {
+    const set = new Set<string>();
+    for (const row of phoneticsProgressRows || []) {
+      if (row.status === 'mastered') {
+        set.add(row.itemId.replace(/^phonetics:/, ''));
+      }
+    }
+    for (const [gid, ok] of Object.entries(solvedGroups)) {
+      if (ok) set.add(gid);
+    }
+    return set;
+  }, [phoneticsProgressRows, solvedGroups]);
 
   if (loading) {
     return (
@@ -80,33 +105,42 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
   }
 
   const activeGroup = pack.groups[groupIdx] || pack.groups[0];
-  const solvedCount = Object.values(solvedGroups).filter(Boolean).length;
+  const masteryTarget = Math.min(PHONETICS_MASTERY_MIN_GROUPS, pack.groups.length);
+  const solvedCount = pack.groups.filter((g) => passedGroupIdSet.has(g.groupId)).length;
 
   const handleDrillResult = async (res: DrillResult) => {
     if (!activeGroup) return;
+    await recordItemOutcome({
+      itemId: `phonetics:${activeGroup.groupId}`,
+      module: 'phonetics',
+      chapterId: pack.atomId,
+      isCorrect: res.correct,
+    });
     if (res.correct) {
-      const nextSolved = { ...solvedGroups, [activeGroup.groupId]: true };
-      setSolvedGroups(nextSolved);
-      const count = Object.values(nextSolved).filter(Boolean).length;
+      const nextSet = new Set(passedGroupIdSet);
+      nextSet.add(activeGroup.groupId);
+      setSolvedGroups((prev) => ({ ...prev, [activeGroup.groupId]: true }));
+      const count = pack.groups.filter((g) => nextSet.has(g.groupId)).length;
+      const isMastered = count >= masteryTarget;
       const pct = Math.round((count / pack.groups.length) * 100);
       await recordAtomProgress({
         atomId: pack.atomId,
         domain: 'clinic',
-        score: Math.max(pct, count >= 4 ? 80 : pct),
-        markMastered: count >= 4,
+        score: isMastered ? Math.max(pct, 80) : pct,
+        markMastered: isMastered,
       });
-      if (count >= 4) {
+      if (isMastered) {
         try {
-          await markFlowStepDone(`step_clinic_${getStudyDayKey()}`);
+          await markFlowStepDone(buildFlowStepId('clinic', getStudyDayKey(), pack.atomId));
         } catch {
           // Non-blocking daily step checkoff
         }
       }
       await recordPracticeActivity({ field: 'listeningCount', delta: activeGroup.items.length });
       onNotify(
-        count >= 4
+        isMastered
           ? `✅ 辨音练习「${activeGroup.contrastLabel}」已达标！（已完成 ${count}/${pack.groups.length} 组）`
-          : `✓ 辨音练习「${activeGroup.contrastLabel}」全部答对！`
+          : `✓ 辨音练习「${activeGroup.contrastLabel}」通过！（已通 ${count}/${masteryTarget} 达标组）`
       );
     }
   };
@@ -206,7 +240,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
             <div className="flex flex-wrap gap-1.5">
               {pack.groups.map((g, idx) => {
                 const active = idx === groupIdx;
-                const done = Boolean(solvedGroups[g.groupId]);
+                const done = passedGroupIdSet.has(g.groupId);
                 return (
                   <button
                     key={g.groupId}

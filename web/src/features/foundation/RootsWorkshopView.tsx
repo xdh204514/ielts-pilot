@@ -41,6 +41,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
   // Drill state (strictly reset on family/drill change)
   const [drillIdx, setDrillIdx] = useState(0);
   const [attemptSeed] = useState(() => `roots_${Date.now()}`);
+  const [retryRound, setRetryRound] = useState(0);
   const [showHint, setShowHint] = useState(false);
   const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
   const [drillScores, setDrillScores] = useState<Record<string, boolean>>({});
@@ -117,9 +118,9 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
     return shuffleOptions(
       currentDrill.options,
       currentDrill.correctIndex,
-      `${attemptSeed}:${activeFamily.rootId}:${currentDrill.questionId}`
+      `${attemptSeed}:r${retryRound}:${activeFamily.rootId}:${currentDrill.questionId}`
     );
-  }, [activeFamily, attemptSeed, currentDrill]);
+  }, [activeFamily, attemptSeed, currentDrill, retryRound]);
 
   if (loading) {
     return (
@@ -152,15 +153,16 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
     const nextScores = { ...drillScores, [currentDrill.questionId]: isOk };
     setDrillScores(nextScores);
 
-    // If all drills in this family answered, record atom progress!
+    // If all drills in this family answered, record atom progress (100% all-correct mastery gate!)
     if (Object.keys(nextScores).length === activeFamily.drills.length) {
       const okCnt = Object.values(nextScores).filter(Boolean).length;
       const pct = Math.round((okCnt / activeFamily.drills.length) * 100);
+      const allCorrect = okCnt === activeFamily.drills.length;
       await recordAtomProgress({
         atomId: activeFamily.atomId,
         domain: 'vocab',
         score: pct,
-        markMastered: pct >= 50,
+        markMastered: allCorrect,
       });
       await recordPracticeActivity({ field: 'reviewsCount', delta: 1 });
     }
@@ -431,7 +433,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                     {selectedOpt === shuffledDrill.correctIndex ? '✅ 拆解精准！' : '❌ 差一点，看拆解逻辑：'}
                   </div>
                   <div className="text-slate-600 dark:text-slate-300">{currentDrill.explanation}</div>
-                  {drillIdx + 1 < activeFamily.drills.length && (
+                  {drillIdx + 1 < activeFamily.drills.length ? (
                     <button
                       type="button"
                       onClick={() => setDrillIdx((v) => v + 1)}
@@ -439,6 +441,23 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                     >
                       下一题 →
                     </button>
+                  ) : (
+                    correctCount < activeFamily.drills.length && (
+                      <button
+                        type="button"
+                        data-roots-retry-family="true"
+                        onClick={() => {
+                          setRetryRound((r) => r + 1);
+                          setDrillIdx(0);
+                          setShowHint(false);
+                          setSelectedOpt(null);
+                          setDrillScores({});
+                        }}
+                        className="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold"
+                      >
+                        🔄 重新作答本词根小测（全部答对达标）
+                      </button>
+                    )
                   )}
                 </div>
               )}

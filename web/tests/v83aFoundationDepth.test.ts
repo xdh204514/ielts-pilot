@@ -293,17 +293,26 @@ describe('V8.3a — Foundation Grammar Spine & 60-Sentence Micro Builder', () =>
     // QuickCheck explanation strictly hidden before choosing
     expect(container.querySelector('[data-spine-quickcheck-why]')).toBeNull();
 
-    const answerCurrentCard = async () => {
+    const l14Cards = spinePack.cards
+      .filter((c) => c.sourceLessonId === 'L1.4')
+      .sort((a, b) => a.order - b.order);
+
+    const answerCurrentCardCorrectly = async (cardIndex: number) => {
+      const qc = l14Cards[cardIndex].quickCheck!;
+      const expectedText = qc.options[qc.correctIndex];
       const qcBox = container.querySelector('[data-spine-quickcheck]')!;
-      const firstOpt = qcBox.querySelector('button') as HTMLButtonElement;
+      const btns = Array.from(qcBox.querySelectorAll('button')) as HTMLButtonElement[];
+      const rightBtn =
+        btns.find((b) => (b.textContent || '').replace(/^[A-D]\.\s*/, '').trim() === expectedText) ||
+        btns[0];
       await act(async () => {
-        firstOpt.click();
+        rightBtn.click();
       });
       await flushUi(2);
     };
 
     // Card 1 -> answer -> explanation appears
-    await answerCurrentCard();
+    await answerCurrentCardCorrectly(0);
     expect(container.querySelector('[data-spine-quickcheck-why]')).not.toBeNull();
 
     // Switch to Card 2 -> explanation MUST reset to hidden
@@ -317,14 +326,14 @@ describe('V8.3a — Foundation Grammar Spine & 60-Sentence Micro Builder', () =>
     await flushUi(2);
     expect(container.querySelector('[data-spine-quickcheck-why]')).toBeNull();
 
-    // Answer Card 2 & Card 3 -> atom:clinic:spine_l1_4 marked mastered
-    await answerCurrentCard();
+    // Answer Card 2 & Card 3 accurately (>= 80%) -> atom:clinic:spine_l1_4 marked mastered
+    await answerCurrentCardCorrectly(1);
     await act(async () => {
       nextCardBtn().click();
     });
     await flushUi(2);
     expect(container.querySelector('[data-spine-quickcheck-why]')).toBeNull();
-    await answerCurrentCard();
+    await answerCurrentCardCorrectly(2);
     await flushUi(3);
 
     const atom = await db.atomProgress.get('atom:clinic:spine_l1_4');

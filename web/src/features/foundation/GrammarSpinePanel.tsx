@@ -13,18 +13,21 @@ import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
 import { Tooltip } from '../../components/Tooltip';
 import {
+  buildFlowStepId,
   db,
   enrollClinicRuleCards,
   getStudyDayKey,
   loadV8FoundationSpine,
   markFlowStepDone,
   recordAtomProgress,
+  recordPracticeActivity,
 } from '../../db/db';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
 import {
   groupFoundationGuidesByLesson,
   type FoundationLectureGroup,
 } from '../../engine/sentenceBuilderEngine';
+import { shuffleOptions } from '../../engine/shuffle';
 import type { V8GuideCard } from '../../types/v8';
 
 export interface GrammarSpinePanelProps {
@@ -33,9 +36,17 @@ export interface GrammarSpinePanelProps {
   initialCards?: V8GuideCard[];
   /** Optional lecture ID (e.g. 'L2.1') to auto-expand in syntax_spine mode */
   initialLessonId?: string;
+  /** Optional deterministic session seed for quickCheck option shuffling */
+  sessionSeed?: string;
   onJumpToCategory?: (category: string) => void;
   onJumpToBuilderGroup?: (groupId: string) => void;
   onNotify?: (msg: string) => void;
+}
+
+interface QuickCheckAttemptMeta {
+  firstAttemptOk: boolean;
+  passed: boolean;
+  attempts: number;
 }
 
 const HIGHLIGHT_ROLE_CLS: Record<string, string> = {
@@ -112,6 +123,7 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
   mode,
   initialCards,
   initialLessonId,
+  sessionSeed: externalSeed,
   onJumpToCategory,
   onJumpToBuilderGroup,
   onNotify = () => {},
@@ -123,8 +135,12 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
     initialLessonId || (mode === 'phonetics' ? 'L1.1' : 'L1.4')
   );
   const [cardIdx, setCardIdx] = useState(0);
-  const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
-  const [checkedCardsByLesson, setCheckedCardsByLesson] = useState<Record<string, Record<string, boolean>>>({});
+  const [sessionSeed] = useState(() => externalSeed || `spine_qc_${Date.now()}`);
+  const [selectedOptByCard, setSelectedOptByCard] = useState<Record<string, number | null>>({});
+  const [retryRoundByCard, setRetryRoundByCard] = useState<Record<string, number>>({});
+  const [outcomesByLesson, setOutcomesByLesson] = useState<
+    Record<string, Record<string, QuickCheckAttemptMeta>>
+  >({});
   const userToggledRef = useRef(false);
 
   const rawAtomRows = useLiveQuery(() => db.atomProgress.where('domain').equals('clinic').toArray(), []);
@@ -164,7 +180,6 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
     if (initialLessonId && lectures.some((l) => l.lessonId === initialLessonId)) {
       setActiveLessonId(initialLessonId);
       setCardIdx(0);
-      setSelectedOpt(null);
       setExpanded(true);
     }
   }, [initialLessonId, lectures]);
@@ -193,12 +208,24 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
   );
 
   const activeCard = activeLecture?.cards[cardIdx] || activeLecture?.cards[0] || null;
+  const activeCardKey =
+    activeLecture && activeCard ? `${activeLecture.lessonId}:${activeCard.guideId}` : '';
+  const selectedOpt = activeCardKey ? (selectedOptByCard[activeCardKey] ?? null) : null;
+  const activeRetryRound = activeCardKey ? (retryRoundByCard[activeCardKey] ?? 0) : 0;
+
+  const shuffledQuickCheck = useMemo(() => {
+    if (!activeCard?.quickCheck) return null;
+    return shuffleOptions(
+      activeCard.quickCheck.options,
+      activeCard.quickCheck.correctIndex,
+      `${sessionSeed}:${activeCard.guideId}:try${activeRetryRound}`
+    );
+  }, [activeCard, activeRetryRound, sessionSeed]);
 
   const selectLecture = (lessonId: string) => {
     stopAllAudio();
     setActiveLessonId(lessonId);
     setCardIdx(0);
-    setSelectedOpt(null);
     setExpanded(true);
   };
 
@@ -207,76 +234,136 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
     stopAllAudio();
     const clamped = Math.max(0, Math.min(activeLecture.cards.length - 1, nextIdx));
     setCardIdx(clamped);
-    setSelectedOpt(null);
+  };
+
+  const handleRetryCard = (targetGuideId?: string, targetCardIndex?: number) => {
+    if (!activeLecture) return;
+    const guideId = targetGuideId || activeCard?.guideId;
+    if (!guideId) return;
+    const key = `${activeLecture.lessonId}:${guideId}`;
+    stopAllAudio();
+    if (typeof targetCardIndex === 'number') {
+      setCardIdx(targetCardIndex);
+    }
+    setRetryRoundByCard((prev) => ({ ...prev, [key]: (prev[key] ?? 0) + 1 }));
+    setSelectedOptByCard((prev) => ({ ...prev, [key]: null }));
   };
 
   const handleSelectOption = async (optIndex: number) => {
-    if (!activeLecture || !activeCard || !activeCard.quickCheck || selectedOpt !== null) return;
-    setSelectedOpt(optIndex);
+    if (
+      !activeLecture ||
+      !activeCard ||
+      !activeCard.quickCheck ||
+      !shuffledQuickCheck ||
+      selectedOpt !== null
+    ) {
+      return;
+    }
+    const isCorrect = optIndex === shuffledQuickCheck.correctIndex;
+    setSelectedOptByCard((prev) => ({ ...prev, [activeCardKey]: optIndex }));
 
-    const prevMap = checkedCardsByLesson[activeLecture.lessonId] || {};
-    const nextMap = { ...prevMap, [activeCard.guideId]: true };
-    setCheckedCardsByLesson((all) => ({ ...all, [activeLecture.lessonId]: nextMap }));
+    const prevLessonMap = outcomesByLesson[activeLecture.lessonId] || {};
+    const prevCardMeta = prevLessonMap[activeCard.guideId];
+    const nextCardMeta: QuickCheckAttemptMeta = prevCardMeta
+      ? {
+          firstAttemptOk: prevCardMeta.firstAttemptOk,
+          passed: prevCardMeta.passed || isCorrect,
+          attempts: prevCardMeta.attempts + 1,
+        }
+      : {
+          firstAttemptOk: isCorrect,
+          passed: isCorrect,
+          attempts: 1,
+        };
+    const nextLessonMap = { ...prevLessonMap, [activeCard.guideId]: nextCardMeta };
+    setOutcomesByLesson((all) => ({ ...all, [activeLecture.lessonId]: nextLessonMap }));
 
-    const doneCount = Object.keys(nextMap).length;
-    if (doneCount >= activeLecture.cards.length) {
+    const qcCards = activeLecture.cards.filter((c) => Boolean(c.quickCheck));
+    const answeredCount = qcCards.filter((c) => Boolean(nextLessonMap[c.guideId])).length;
+    if (answeredCount < qcCards.length) return;
+
+    const firstAttemptOkCount = qcCards.filter((c) => nextLessonMap[c.guideId]?.firstAttemptOk).length;
+    const firstAttemptAccuracy =
+      qcCards.length > 0 ? Math.round((firstAttemptOkCount / qcCards.length) * 100) : 100;
+    const allCurrentlyPassed = qcCards.every((c) => nextLessonMap[c.guideId]?.passed);
+    const qualifiesForMastery = firstAttemptAccuracy >= 80 || allCurrentlyPassed;
+
+    if (!qualifiesForMastery) {
       try {
         await recordAtomProgress({
           atomId: activeLecture.atomId,
           domain: 'clinic',
-          score: 100,
-          markMastered: true,
+          score: firstAttemptAccuracy,
+          markMastered: false,
         });
-        const lastQcCard = [...activeLecture.cards].reverse().find((c) => Boolean(c.quickCheck));
-        if (lastQcCard?.quickCheck) {
-          try {
-            await enrollClinicRuleCards({
-              atomId: activeLecture.atomId,
-              badgeTitle:
-                mode === 'phonetics'
-                  ? '真实语流底盘 · 语流规律'
-                  : `语法骨架第 ${activeLecture.spineOrder} 讲 · ${activeLecture.lessonId}`,
-              cardType: 'rule',
-              rules: [
-                {
-                  ruleIdx: 1,
-                  headline: lastQcCard.headline,
-                  question: lastQcCard.quickCheck.question,
-                  options: lastQcCard.quickCheck.options,
-                  correctIndex: lastQcCard.quickCheck.correctIndex,
-                  why: lastQcCard.quickCheck.why,
-                },
-              ],
-            });
-          } catch {
-            // Non-blocking FSRS rule enrollment
-          }
-        }
-        try {
-          const todayKey = getStudyDayKey();
-          await markFlowStepDone(`step_clinic_${todayKey}`);
-          if (activeLecture.atomId === 'atom:clinic:phonetics_l1_1') {
-            const todayPlan = await db.studyPlans.get(todayKey);
-            const hasMatchingRemediation = todayPlan?.playlist?.some(
-              (s) =>
-                s.stepId === `step_remediation_${todayKey}` &&
-                s.atomId === 'atom:clinic:phonetics_l1_1'
-            );
-            if (hasMatchingRemediation) {
-              await markFlowStepDone(`step_remediation_${todayKey}`);
-            }
-          }
-        } catch {
-          // Non-blocking daily flow checkoff
-        }
-        onNotify(
-          mode === 'phonetics'
-            ? `✅ 已完成「真实语流底盘（${activeLecture.cards.length} 张卡）」并沉淀巩固卡至复习本！`
-            : `✅ 已完成第 ${activeLecture.spineOrder} 讲「${activeLecture.lessonId}」全部 ${activeLecture.cards.length} 张骨架卡，并沉淀 1 张巩固卡至复习本！`
-        );
       } catch {
         // Non-blocking progress write
       }
+      onNotify(
+        `本讲首答正确率 ${firstAttemptAccuracy}%（需 ≥ 80% 或重答错题全部通过后方可达标），请重答未通过卡片！`
+      );
+      return;
+    }
+
+    try {
+      const effectiveScore = allCurrentlyPassed ? Math.max(firstAttemptAccuracy, 85) : firstAttemptAccuracy;
+      await recordAtomProgress({
+        atomId: activeLecture.atomId,
+        domain: 'clinic',
+        score: effectiveScore,
+        markMastered: true,
+      });
+      await recordPracticeActivity({ field: 'reviewsCount', delta: 1 });
+      const lastQcCard = [...activeLecture.cards].reverse().find((c) => Boolean(c.quickCheck));
+      if (lastQcCard?.quickCheck) {
+        try {
+          await enrollClinicRuleCards({
+            atomId: activeLecture.atomId,
+            badgeTitle:
+              mode === 'phonetics'
+                ? '真实语流底盘 · 语流规律'
+                : `语法骨架第 ${activeLecture.spineOrder} 讲 · ${activeLecture.lessonId}`,
+            cardType: 'rule',
+            rules: [
+              {
+                ruleIdx: 1,
+                headline: lastQcCard.headline,
+                question: lastQcCard.quickCheck.question,
+                options: lastQcCard.quickCheck.options,
+                correctIndex: lastQcCard.quickCheck.correctIndex,
+                why: lastQcCard.quickCheck.why,
+              },
+            ],
+          });
+        } catch {
+          // Non-blocking FSRS rule enrollment
+        }
+      }
+      try {
+        const todayKey = getStudyDayKey();
+        await markFlowStepDone(buildFlowStepId('clinic', todayKey, activeLecture.atomId));
+        const todayPlan = await db.studyPlans.get(todayKey);
+        const hasMatchingRemediation = todayPlan?.playlist?.some(
+          (s) => s.isRemediation && s.atomId === activeLecture.atomId
+        );
+        if (hasMatchingRemediation) {
+          await markFlowStepDone(
+            buildFlowStepId('clinic', todayKey, {
+              atomId: activeLecture.atomId,
+              isRemediation: true,
+            })
+          );
+        }
+      } catch {
+        // Non-blocking daily flow checkoff
+      }
+      onNotify(
+        mode === 'phonetics'
+          ? `✅ 已完成「真实语流底盘（${activeLecture.cards.length} 张卡）」并沉淀巩固卡至复习本！`
+          : `✅ 已完成第 ${activeLecture.spineOrder} 讲「${activeLecture.lessonId}」全部 ${activeLecture.cards.length} 张骨架卡，并沉淀 1 张巩固卡至复习本！`
+      );
+    } catch {
+      // Non-blocking progress write
     }
   };
 
@@ -294,7 +381,14 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
 
   const completedLecturesCount = lectures.filter((l) => masteredAtomSet.has(l.atomId)).length;
   const totalSpineCards = lectures.reduce((sum, l) => sum + l.cards.length, 0);
-  const activeLectureCheckedCount = Object.keys(checkedCardsByLesson[activeLecture.lessonId] || {}).length;
+  const activeLessonOutcomes = outcomesByLesson[activeLecture.lessonId] || {};
+  const activeLectureCheckedCount = Object.keys(activeLessonOutcomes).length;
+  const activeQcCards = activeLecture.cards.filter((c) => Boolean(c.quickCheck));
+  const unpassedCardEntry = activeLecture.cards
+    .map((c, idx) => ({ card: c, idx }))
+    .find(({ card }) => card.quickCheck && activeLessonOutcomes[card.guideId] && !activeLessonOutcomes[card.guideId].passed);
+  const allQcAttempted =
+    activeQcCards.length > 0 && activeQcCards.every((c) => Boolean(activeLessonOutcomes[c.guideId]));
   const isLectureMastered = masteredAtomSet.has(activeLecture.atomId);
 
   const foundationLectures = lectures.filter((l) => l.spineOrder <= 3);
@@ -418,7 +512,9 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
 
             <div className="flex items-center gap-1.5">
               {activeLecture.cards.map((c, idx) => {
-                const checked = Boolean(checkedCardsByLesson[activeLecture.lessonId]?.[c.guideId]);
+                const outcome = activeLessonOutcomes[c.guideId];
+                const checked = Boolean(outcome?.passed);
+                const failed = Boolean(outcome && !outcome.passed);
                 return (
                   <button
                     key={c.guideId}
@@ -429,10 +525,12 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
                         ? 'bg-indigo-600 text-white'
                         : checked
                           ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                          : failed
+                            ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                     }`}
                   >
-                    {checked ? `✓ ${idx + 1}` : `卡 ${idx + 1}`}
+                    {checked ? `✓ ${idx + 1}` : failed ? `✗ ${idx + 1}` : `卡 ${idx + 1}`}
                   </button>
                 );
               })}
@@ -531,8 +629,8 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
             </div>
           )}
 
-          {/* Anti-Spoiler QuickCheck (Explanation strictly hidden until option clicked!) */}
-          {activeCard.quickCheck && (
+          {/* Anti-Spoiler QuickCheck (Shuffled with shared seed; explanation strictly hidden until option clicked!) */}
+          {activeCard.quickCheck && shuffledQuickCheck && (
             <div
               data-spine-quickcheck="true"
               className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-3 text-xs sm:text-sm"
@@ -541,9 +639,9 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
                 ⚡ 随堂小测：{activeCard.quickCheck.question}
               </div>
               <div className="space-y-2">
-                {activeCard.quickCheck.options.map((opt, idx) => {
+                {shuffledQuickCheck.options.map((opt, idx) => {
                   const answered = selectedOpt !== null;
-                  const isCorrect = idx === activeCard.quickCheck!.correctIndex;
+                  const isCorrect = idx === shuffledQuickCheck.correctIndex;
                   const isChosen = idx === selectedOpt;
                   let btnCls =
                     'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-500 text-slate-800 dark:text-slate-100';
@@ -563,6 +661,7 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
                     <button
                       key={idx}
                       type="button"
+                      data-spine-quickcheck-opt={idx}
                       disabled={answered}
                       onClick={() => void handleSelectOption(idx)}
                       className={`w-full px-3.5 py-2.5 rounded-xl border text-left transition ${btnCls}`}
@@ -579,16 +678,46 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
               {selectedOpt !== null && (
                 <div
                   data-spine-quickcheck-why="true"
-                  className={`p-3.5 rounded-xl text-xs leading-relaxed animate-fade-up ${
-                    selectedOpt === activeCard.quickCheck.correctIndex
+                  className={`p-3.5 rounded-xl text-xs leading-relaxed space-y-2 animate-fade-up ${
+                    selectedOpt === shuffledQuickCheck.correctIndex
                       ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-900 dark:text-emerald-200'
                       : 'bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200'
                   }`}
                 >
-                  <strong>
-                    {selectedOpt === activeCard.quickCheck.correctIndex ? '✓ 回答正确：' : '💡 解析：'}
-                  </strong>
-                  {activeCard.quickCheck.why}
+                  <div>
+                    <strong>
+                      {selectedOpt === shuffledQuickCheck.correctIndex ? '✓ 回答正确：' : '💡 解析：'}
+                    </strong>
+                    {activeCard.quickCheck.why}
+                  </div>
+                  {selectedOpt !== shuffledQuickCheck.correctIndex && (
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        data-quickcheck-retry="true"
+                        onClick={() => handleRetryCard()}
+                        className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-extrabold"
+                      >
+                        🔄 重答本题
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {allQcAttempted && !isLectureMastered && unpassedCardEntry && (
+                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-800 dark:text-rose-200">
+                  <span>本讲需首答 ≥ 80% 或错题全部重答通过后方可标记掌握。</span>
+                  <button
+                    type="button"
+                    data-lecture-retry-wrong="true"
+                    onClick={() =>
+                      handleRetryCard(unpassedCardEntry.card.guideId, unpassedCardEntry.idx)
+                    }
+                    className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold"
+                  >
+                    去重答错题（卡 {unpassedCardEntry.idx + 1}）→
+                  </button>
                 </div>
               )}
             </div>

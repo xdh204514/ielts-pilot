@@ -15,7 +15,7 @@ const REASON_OPTIONS: Array<{ value: ErrorTag; label: string; isSpellingCard: bo
   { value: 'listening_wordlimit', label: '听力：未留意字数上限多写了冠词', isSpellingCard: true },
   { value: 'listening_distractor', label: '听力：掉进转折或自我修正陷阱', isSpellingCard: true },
   { value: 'tfng_overinference', label: '阅读：把“未提及”过度脑补判成“错误”', isSpellingCard: false },
-  { value: 'reading_anchor_miss', label: '阅读：同义替换词组没认出来', isSpellingCard: false },
+  { value: 'synonym_paraphrase', label: '阅读：同义替换词组没认出来', isSpellingCard: false },
 ];
 
 export const CambridgeReflowModal: React.FC<CambridgeReflowModalProps> = ({ open, onClose, onSuccess }) => {
@@ -37,22 +37,29 @@ export const CambridgeReflowModal: React.FC<CambridgeReflowModalProps> = ({ open
     if (!cleanWord || !cleanZh) return;
 
     const selected = REASON_OPTIONS[reasonIdx];
-    const wordTokenCount = cleanWord.replace(/^\([^)]+\)\s*/, '').split(/\s+/).length;
+    const cleanHeadword = cleanWord.replace(/^\([^)]+\)\s*/, '').trim();
+    const wordTokenCount = cleanHeadword.split(/\s+/).filter(Boolean).length;
     const useSpellInput = selected.isSpellingCard && wordTokenCount <= 2;
+    const isCollocPhrase = !useSpellInput && wordTokenCount > 1;
+    const cleanNote = contextNote.trim();
     const itemId = `cambridge:${Date.now()}`;
 
     await addOrGetFsrsCard({
       itemId,
       source: `真题错题 · ${fullSource}`,
+      cardType: useSpellInput ? 'spell' : isCollocPhrase ? 'colloc' : 'vocab',
+      matchByWord: false,
       snapshot: {
-        word: cleanWord.replace(/^\([^)]+\)\s*/, ''),
-        cardKind: useSpellInput ? 'listening_spell' : 'reading_synonym',
+        word: cleanHeadword,
+        cardKind: useSpellInput
+          ? 'listening_spell'
+          : isCollocPhrase
+            ? 'writing_collocation'
+            : 'reading_synonym',
         prompt: cleanZh,
         answers: [cleanWord],
-        zhHint: contextNote.trim() || `来自 ${fullSource}`,
         clozePattern: useSpellInput ? undefined : buildClozePattern(cleanWord),
-        contextSentence: contextNote.trim() || undefined,
-        detail: `${fullSource} · ${selected.label}${contextNote ? ` · ${contextNote}` : ''}`,
+        detail: `${fullSource} · ${selected.label}${cleanNote ? ` · 备注：${cleanNote}` : ''}`,
       },
     });
 

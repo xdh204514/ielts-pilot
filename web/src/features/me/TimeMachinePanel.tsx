@@ -316,6 +316,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
   };
 
   const remSec = activePrompt ? Math.max(0, activePrompt.durationSec - elapsedSec) : 0;
+  const isTimeUp = Boolean(activePrompt && remSec <= 0);
   const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
   const ss = String(remSec % 60).padStart(2, '0');
 
@@ -367,6 +368,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
       {activePrompt && (
         <div
           data-time-machine-bare-session="true"
+          data-no-lookup="true"
           className="p-4 rounded-2xl border-2 border-indigo-500/40 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -434,7 +436,13 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
           <textarea
             rows={activePrompt.mode === 'writing' ? 7 : 4}
             value={draftText}
-            onChange={(e) => setDraftText(e.target.value)}
+            disabled={isTimeUp}
+            readOnly={isTimeUp}
+            data-time-up={isTimeUp ? 'true' : undefined}
+            onChange={(e) => {
+              if (isTimeUp) return;
+              setDraftText(e.target.value);
+            }}
             spellCheck={false}
             autoCorrect="off"
             autoCapitalize="off"
@@ -443,12 +451,12 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
                 ? '在此直接裸写英文正文（不查词、不看范文）...'
                 : '录音期间自动转写，或录后在此手动补全/听写你的口语原话以计算语速与停顿率...'
             }
-            className="w-full p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-xs sm:text-sm leading-6 focus:outline-none focus:border-indigo-500"
+            className="w-full p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-xs sm:text-sm leading-6 focus:outline-none focus:border-indigo-500 disabled:opacity-65 disabled:cursor-not-allowed"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-slate-500">
-              当前词数：{(draftText.trim().match(/[A-Za-z]+/g) || []).length} 词 · 已用 {elapsedSec}s
+              {isTimeUp ? '⏰ 倒计时已归零（输入已锁定） · ' : ''}当前词数：{(draftText.trim().match(/[A-Za-z]+/g) || []).length} 词 · 已用 {elapsedSec}s
             </span>
             <button
               type="button"
@@ -461,8 +469,9 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
         </div>
       )}
 
-      {/* Historical Comparison Bar */}
-      <div className="space-y-3">
+      {/* Historical Comparison Bar (Strictly hidden during active bare-test session!) */}
+      {!activePrompt && (
+      <div className="space-y-3" data-time-machine-history="true">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 font-bold">
             <button
@@ -498,7 +507,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
           {overallDelta && (
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold">
               <span className="px-2 py-0.5 rounded bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
-                TTR {overallDelta.ttrDelta >= 0 ? `+${overallDelta.ttrDelta}` : overallDelta.ttrDelta}
+                Root-TTR {overallDelta.rootTtrDelta >= 0 ? `+${overallDelta.rootTtrDelta}` : overallDelta.rootTtrDelta}
               </span>
               <span className="px-2 py-0.5 rounded bg-blue-500/12 text-blue-700 dark:text-blue-300">
                 均句长 {overallDelta.avgSentenceLengthDelta >= 0 ? `+${overallDelta.avgSentenceLengthDelta}` : overallDelta.avgSentenceLengthDelta} 词
@@ -580,9 +589,9 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
                       {/* Deterministic Local Metrics Grid */}
                       <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
                         <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                          <div className="text-slate-400 font-sans text-[10px]">词汇多样性 (TTR)</div>
+                          <div className="text-slate-400 font-sans text-[10px]">词汇多样性 (Root-TTR)</div>
                           <div className="font-extrabold text-slate-900 dark:text-white">
-                            {snap.metrics.ttr.toFixed(2)} <span className="text-[10px] font-normal text-slate-400">({snap.metrics.wordCount}词)</span>
+                            {(snap.metrics.rootTtr ?? 0).toFixed(2)} <span className="text-[10px] font-normal text-slate-400">({snap.metrics.wordCount}词)</span>
                           </div>
                         </div>
                         <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
@@ -634,6 +643,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
           </>
         )}
       </div>
+      )}
     </div>
   );
 };

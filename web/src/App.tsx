@@ -236,16 +236,19 @@ export const App: React.FC = () => {
   }, [toastMsg]);
 
   const refreshPlan = useCallback(
-    async (forceRecalc = false, explicitManifest?: V8Manifest | null) => {
+    async (forceRecalc = false, explicitManifest?: V8Manifest | null, forceRebuild = false) => {
       const m = explicitManifest ?? manifest;
-      if (!forceRecalc) {
+      if (!forceRecalc && !forceRebuild) {
         const existing = await db.studyPlans.get(getStudyDayKey());
         if (existing) {
           setPlan(existing);
           return;
         }
       }
-      const built = await buildOrUpdateDailyPlan(undefined, { manifest: m });
+      const built = await buildOrUpdateDailyPlan(undefined, {
+        manifest: m,
+        forceRebuild,
+      });
       setPlan(built);
     },
     [manifest]
@@ -307,7 +310,7 @@ export const App: React.FC = () => {
     await db.profile.update('singleton', {
       catProfile: { ...catProfile, exemptedAtomIds: exempted },
     });
-    await refreshPlan(true);
+    await refreshPlan(true, undefined, true);
     notify(
       catProfile.mode === 'cat_assessed'
         ? profile?.pureEnglishMode
@@ -475,7 +478,7 @@ export const App: React.FC = () => {
           profile={profile}
           manifest={manifest}
           onFinishedOnboarding={async () => {
-            await refreshPlan(true);
+            await refreshPlan(true, undefined, true);
             navigateHash('#/today');
           }}
           onNotify={notify}
@@ -673,7 +676,7 @@ export const App: React.FC = () => {
                 onGoFoundation={(tab) => navigateHash(tab ? `#/foundation/${tab}` : '#/foundation')}
                 onGoIelts={() => navigateHash('#/ielts/overview')}
                 onGoMe={(sec = 'overview') => navigateHash(`#/me/${sec}`)}
-                onRefreshL0Plan={() => void refreshPlan(true)}
+                onRefreshL0Plan={() => void refreshPlan(true, undefined, true)}
                 onOpenStageZero={(m) => setStageZeroModal({ open: true, mode: m })}
                 onNotify={notify}
               />
@@ -760,7 +763,7 @@ export const App: React.FC = () => {
                   void db.profile.update('singleton', { soundEnabled: !soundOn })
                 }
                 onToggleSoftKeyboard={() => setUseSoftKeyboard((v) => !v)}
-                onPlanUpdated={() => void refreshPlan(true)}
+                onPlanUpdated={() => void refreshPlan(true, undefined, true)}
                 onNotify={notify}
               />
             )}

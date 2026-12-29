@@ -1,4 +1,5 @@
 import {
+  buildFlowStepId,
   computeRealtimeAtomWeakWeights,
   db,
   getStudyDayKey,
@@ -377,24 +378,45 @@ export function pickNextFoundationClinicStep(
   };
 }
 
+export interface BuildDailyPlanOptions {
+  manifest?: V8Manifest | null;
+  dayKey?: string;
+  /** Defaults to true: locks main steps & L1 source for an already-generated dayKey snapshot */
+  preserveTodaySnapshot?: boolean;
+  /** Explicit user action ("重新生成今日清单") to rebuild today's snapshot from scratch */
+  forceRebuild?: boolean;
+}
+
 export async function buildOrUpdateDailyPlan(
   aiOverride?: {
     source: 'L1_API' | 'L1_CLIPBOARD';
     payload: AiCoachPlanResponse;
   },
-  options?: { manifest?: V8Manifest | null; dayKey?: string }
+  options?: BuildDailyPlanOptions
 ): Promise<StudyPlanRecord> {
   const dayKey = options?.dayKey || getStudyDayKey();
-  const [profile, dueCards, inventory, ledger, itemProgressRows, atomProgressRows, weakSignals] =
-    await Promise.all([
-      db.profile.get('singleton'),
-      db.fsrsCards.where('due').belowOrEqual(Date.now()).toArray(),
-      getAvailableTagInventory(),
-      summarizeMistakeLedger(),
-      db.itemProgress.toArray(),
-      db.atomProgress.toArray(),
-      computeRealtimeAtomWeakWeights(),
-    ]);
+  const shouldPreserveSnapshot =
+    (options?.preserveTodaySnapshot ?? true) && !options?.forceRebuild && !aiOverride;
+
+  const [
+    existingPlan,
+    profile,
+    dueCards,
+    inventory,
+    ledger,
+    itemProgressRows,
+    atomProgressRows,
+    weakSignals,
+  ] = await Promise.all([
+    db.studyPlans.get(dayKey),
+    db.profile.get('singleton'),
+    db.fsrsCards.where('due').belowOrEqual(Date.now()).toArray(),
+    getAvailableTagInventory(),
+    summarizeMistakeLedger(),
+    db.itemProgress.toArray(),
+    db.atomProgress.toArray(),
+    computeRealtimeAtomWeakWeights(),
+  ]);
 
   let manifest: V8Manifest | null = options?.manifest ?? null;
   if (!manifest) {
@@ -421,6 +443,71 @@ export async function buildOrUpdateDailyPlan(
 
   const dueCount = dueCards.length;
   const newCardsQuota = aiOverride?.payload.newCardsQuota ?? (targetLevel === 'rehab_55' ? 12 : 10);
+
+  const buildRemediationStep = (): PlaylistStep | null => {
+    if (!topRemediation) return null;
+    if (topRemediation.atomId === PARAPHRASE_BANK_REFLOW_ATOM_ID) {
+      return {
+        stepId: buildFlowStepId('paraphrase', dayKey, { isRemediation: true }),
+        module: 'paraphrase',
+        badge: '精准补漏 · 5 分钟',
+        title: '高频同义改写补漏：336 组英英同义替换网',
+        description: `近 14 天在 ${topRemediation.distinctItems} 处命中同义替换失分（衰减权 ${topRemediation.decayedWeight}），直奔同义替换网快反补漏（完成后 7 天冷却）。`,
+        targetCount: 5,
+        atomId: PARAPHRASE_BANK_REFLOW_ATOM_ID,
+        estimatedMinutes: 5,
+        isRemediation: true,
+      };
+    }
+    if (topRemMeta) {
+      const isSyntaxAtom = topRemediation.atomId.startsWith('atom:syntax:');
+      return {
+        stepId: buildFlowStepId(isSyntaxAtom ? 'sentences100' : 'clinic', dayKey, {
+          atomId: topRemediation.atomId,
+          isRemediation: true,
+        }),
+        module: isSyntaxAtom ? 'sentences100' : 'clinic',
+        badge: '精准补漏 · 5 分钟',
+        title: isSyntaxAtom
+          ? `长难句结构补漏：${topRemMeta.title}`
+          : `高频错因补漏：${topRemMeta.title}`,
+        description: `近 14 天在 ${topRemediation.distinctItems} 处命中（衰减权 ${topRemediation.decayedWeight}），花 5 分钟顺手扫雷（完成后 7 天冷却）。`,
+        targetCount: isSyntaxAtom ? 3 : 6,
+        filterTag: isSyntaxAtom ? topRemediation.atomId : undefined,
+        atomId: topRemediation.atomId,
+        estimatedMinutes: 5,
+        isRemediation: true,
+      };
+    }
+    return null;
+  };
+
+  // V9 Daily Snapshot Lock: preserve existing main steps (atomId / itemIds) & L1 source mid-day!
+  if (shouldPreserveSnapshot && existingPlan) {
+    const lockedMainSteps = existingPlan.playlist
+      .filter((s) => !s.isRemediation)
+      .map((s) =>
+        s.module === 'fsrs'
+          ? {
+              ...s,
+              title:
+                dueCount > 0
+                  ? `复习今日到期的 ${dueCount} 张卡片`
+                  : '复习本巩固（今日没有积压，可顺手加新词）',
+              targetCount: Math.max(dueCount, 10),
+            }
+          : s
+      );
+    const liveRemStep = buildRemediationStep();
+    const preservedRecord: StudyPlanRecord = {
+      ...existingPlan,
+      dueLockedCount: dueCount,
+      playlist: liveRemStep ? [...lockedMainSteps, liveRemStep] : lockedMainSteps,
+      updatedAt: Date.now(),
+    };
+    await db.studyPlans.put(preservedRecord);
+    return preservedRecord;
+  }
 
   const rawDayIdx = dayIndexFromKey(dayKey);
   const dayIdx = Math.abs(rawDayIdx);
@@ -585,7 +672,7 @@ export async function buildOrUpdateDailyPlan(
     switch (mod) {
       case 'vocab_screener':
         return {
-          stepId: `step_vocab_screen_${dayKey}`,
+          stepId: buildFlowStepId('vocab_screener', dayKey),
           module: 'vocab_screener',
           badge: withPinnedBadge(
             isHighVocabCat ? '英语基础 · 高阶搭配与同义替换' : '英语基础 · 分级词库'
@@ -626,21 +713,21 @@ export async function buildOrUpdateDailyPlan(
         const stepDesc = isPhoneticsL1
           ? '精学 3 张真实语流微课卡片（连读失爆 · 重音移位 · 尾音辨析）并完成随堂自测，完课自动沉淀巩固卡。'
           : isMinimalPairs
-            ? '完成 4 组高频易混音辨听练习，打通元音/辅音听觉区分。'
+            ? '完成 10 组高频易混音辨听练习（共 14 组达标），打通元音/辅音听觉区分。'
             : isSpine
               ? '精学本讲 3 张句子骨架微课卡片并完成随堂小测，完课自动沉淀 1 张规则巩固卡至复习本。'
               : '先看要点速览 + 6~8 道针对性练习题，完课自动保存要点巩固卡到复习本。';
         const targetCount = isPhoneticsL1
           ? 3
           : isMinimalPairs
-            ? 4
+            ? 10
             : isSpine
               ? 3
               : nextClinic.group === 'output_redline'
                 ? 7
                 : 8;
         return {
-          stepId: `step_clinic_${dayKey}`,
+          stepId: buildFlowStepId('clinic', dayKey, nextClinic.atomId),
           module: 'clinic',
           badge: withPinnedBadge(badgeLabel),
           title: stepTitle,
@@ -652,7 +739,7 @@ export async function buildOrUpdateDailyPlan(
       }
       case 'sentences100':
         return {
-          stepId: `step_sentences100_${dayKey}`,
+          stepId: buildFlowStepId('sentences100', dayKey),
           module: 'sentences100',
           badge: withPinnedBadge('英语基础 · 100 句长难句拆解'),
           title: '长难句拆解与遮原句回译（5 句精练）',
@@ -662,7 +749,7 @@ export async function buildOrUpdateDailyPlan(
         };
       case 'sentence_builder':
         return {
-          stepId: `step_sentence_builder_${dayKey}`,
+          stepId: buildFlowStepId('sentence_builder', dayKey),
           module: 'sentence_builder',
           badge: withPinnedBadge('英语基础 · 核心微造句'),
           title:
@@ -675,7 +762,7 @@ export async function buildOrUpdateDailyPlan(
         };
       case 'immersion_library':
         return {
-          stepId: `step_immersion_library_${dayKey}`,
+          stepId: buildFlowStepId('immersion_library', dayKey),
           module: 'immersion_library',
           badge: withPinnedBadge('英语基础 · 精选精读库'),
           title:
@@ -688,7 +775,7 @@ export async function buildOrUpdateDailyPlan(
         };
       case 'fausa':
         return {
-          stepId: `step_fausa_${dayKey}`,
+          stepId: buildFlowStepId('fausa', dayKey),
           module: 'fausa',
           badge: withPinnedBadge('英语基础 · 真实语境输入'),
           title: '《走遍美国》情景剧场精听与跟读（1 幕）',
@@ -698,7 +785,7 @@ export async function buildOrUpdateDailyPlan(
         };
       case 'listening':
         return {
-          stepId: `step_ielts_listen_${dayKey}`,
+          stepId: buildFlowStepId('listening', dayKey),
           module: 'listening',
           badge: withPinnedBadge('雅思实战 · 听力'),
           title: `语境听写练习（${LISTEN_TAG_LABELS[preferredListenTag] || '高频必拼词'}）`,
@@ -710,7 +797,7 @@ export async function buildOrUpdateDailyPlan(
         };
       case 'reading':
         return {
-          stepId: `step_ielts_read_${dayKey}`,
+          stepId: buildFlowStepId('reading', dayKey),
           module: 'reading',
           badge: withPinnedBadge('雅思实战 · 阅读'),
           title: `证据句定位与 TFNG 实战（${pickedRead.length || 3} 篇）`,
@@ -730,7 +817,7 @@ export async function buildOrUpdateDailyPlan(
                 ? 'task1'
                 : 'task2';
         return {
-          stepId: `step_ielts_write_${dayKey}`,
+          stepId: buildFlowStepId('writing', dayKey),
           module: 'writing',
           badge: withPinnedBadge('雅思实战 · 写作'),
           title: mode === 'task2' ? '大作文范文挖空复原 + 初稿修改对比' : '小作文 Overview 精练 + 本地检查',
@@ -742,7 +829,7 @@ export async function buildOrUpdateDailyPlan(
       }
       case 'speaking':
         return {
-          stepId: `step_ielts_speak_${dayKey}`,
+          stepId: buildFlowStepId('speaking', dayKey),
           module: 'speaking',
           badge: withPinnedBadge('雅思实战 · 口语'),
           title: 'Part 1~3 录音连贯表达与语速停顿检查',
@@ -758,7 +845,7 @@ export async function buildOrUpdateDailyPlan(
 
   // Step 1: Always FSRS memory review (locked due queue, never mutable)
   playlist.push({
-    stepId: `step_fsrs_${dayKey}`,
+    stepId: buildFlowStepId('fsrs', dayKey),
     module: 'fsrs',
     badge: '记忆复习',
     title:
@@ -941,36 +1028,9 @@ export async function buildOrUpdateDailyPlan(
   }
 
   // Optional non-intrusive <=5m remediation chip (max 1/day, never crowds out the 20m main block on 30m track)
-  if (topRemediation) {
-    if (topRemediation.atomId === PARAPHRASE_BANK_REFLOW_ATOM_ID) {
-      playlist.push({
-        stepId: `step_remediation_${dayKey}`,
-        module: 'paraphrase',
-        badge: '精准补漏 · 5 分钟',
-        title: '高频同义改写补漏：336 组英英同义替换网',
-        description: `近 14 天在 ${topRemediation.distinctItems} 处命中同义替换失分（衰减权 ${topRemediation.decayedWeight}），直奔同义替换网快反补漏（完成后 7 天冷却）。`,
-        targetCount: 5,
-        atomId: PARAPHRASE_BANK_REFLOW_ATOM_ID,
-        estimatedMinutes: 5,
-        isRemediation: true,
-      });
-    } else if (topRemMeta) {
-      const isSyntaxAtom = topRemediation.atomId.startsWith('atom:syntax:');
-      playlist.push({
-        stepId: `step_remediation_${dayKey}`,
-        module: isSyntaxAtom ? 'sentences100' : 'clinic',
-        badge: '精准补漏 · 5 分钟',
-        title: isSyntaxAtom
-          ? `长难句结构补漏：${topRemMeta.title}`
-          : `高频错因补漏：${topRemMeta.title}`,
-        description: `近 14 天在 ${topRemediation.distinctItems} 处命中（衰减权 ${topRemediation.decayedWeight}），花 5 分钟顺手扫雷（完成后 7 天冷却）。`,
-        targetCount: isSyntaxAtom ? 3 : 6,
-        filterTag: isSyntaxAtom ? topRemediation.atomId : undefined,
-        atomId: topRemediation.atomId,
-        estimatedMinutes: 5,
-        isRemediation: true,
-      });
-    }
+  const remediationStep = buildRemediationStep();
+  if (remediationStep) {
+    playlist.push(remediationStep);
   }
 
   const targetTitleMap: Record<TargetLevelV8, string> = {

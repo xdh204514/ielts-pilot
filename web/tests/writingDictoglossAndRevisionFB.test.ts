@@ -1,7 +1,10 @@
+// @vitest-environment happy-dom
 import fs from 'node:fs';
 import path from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
-import { db } from '../src/db/db';
+import React, { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { buildFlowStepId, db, getStudyDayKey } from '../src/db/db';
 import {
   enrollMissedDictoglossCollocations,
   evaluateDictoglossSubmission,
@@ -17,6 +20,8 @@ import {
   recheckRevisedSentence,
   settleWritingRevisionLoop,
 } from '../src/engine/writingRevisionLoop';
+import { DictoglossPlayer } from '../src/features/writing/DictoglossPlayer';
+import { WritingView } from '../src/modules/WritingView';
 import { V8IeltsDrillsPackSchema } from '../src/types/v8';
 import { CorpusPackSchema, type WritingModelParagraph } from '../src/types/pack';
 
@@ -27,9 +32,30 @@ const REVIEW_SUMMARY_PATH = path.resolve(
 );
 
 describe('F-B Writing Dictogloss Reconstruction (B1) & Revision Loop (B2)', () => {
+  let host: HTMLDivElement | null = null;
+  let root: Root | null = null;
+
   beforeEach(async () => {
+    (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT =
+      true;
     await db.delete();
     await db.open();
+    host = document.createElement('div');
+    document.body.appendChild(host);
+  });
+
+  afterEach(async () => {
+    vi.useRealTimers();
+    if (root) {
+      await act(async () => {
+        root!.unmount();
+      });
+      root = null;
+    }
+    if (host) {
+      host.remove();
+      host = null;
+    }
   });
 
   it('B1 #1: grades blanks leniently (case/whitespace insensitive, 1-letter typo accepted with yellow closeSpelling flag)', () => {
@@ -286,5 +312,193 @@ describe('F-B Writing Dictogloss Reconstruction (B1) & Revision Loop (B2)', () =
     const v8Drills = V8IeltsDrillsPackSchema.parse(rawDrills);
     const dictoDrills = v8Drills.drills.writing.filter((d) => d.kind === 'dictogloss');
     expect(dictoDrills).toHaveLength(12);
+  });
+
+  it('V9 PR-1.4: DictoglossPlayer completion and settleWritingRevisionLoop check off buildFlowStepId("writing") with zero legacy "step_output"', async () => {
+    const todayKey = getStudyDayKey();
+    const expectedWritingStepId = buildFlowStepId('writing', todayKey);
+
+    const text =
+      'Overall, rail patronage witnessed a threefold surge over two decades. However, private car travel declined steadily.';
+    const c1 = 'threefold surge';
+    const para: WritingModelParagraph = {
+      paraId: 'v9_dicto#p1',
+      role: 'overview',
+      zhSummary: '总体来看，铁路客流在二十年间经历了三倍激增。',
+      text,
+      blanks: [
+        {
+          start: text.indexOf(c1),
+          end: text.indexOf(c1) + c1.length,
+          answer: c1,
+          kind: 'collocation',
+          zh: '三倍激增',
+        },
+      ],
+    };
+
+    root = createRoot(host!);
+    await act(async () => {
+      root!.render(
+        React.createElement(DictoglossPlayer, {
+          paragraph: para,
+          sourceTitle: '铁路通勤趋势',
+          onNotify: () => {},
+        })
+      );
+    });
+
+    const startReconstructBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('开始挖空复原')
+    )!;
+    await act(async () => {
+      startReconstructBtn.click();
+    });
+
+    const submitBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('提交复原并对照原文')
+    )!;
+    await act(async () => {
+      submitBtn.click();
+    });
+    for (let i = 0; i < 4; i++) {
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 15));
+      });
+    }
+
+    const daily = await db.dailyActivity.get(todayKey);
+    expect(daily?.completedSteps).toContain(expectedWritingStepId);
+    expect(daily?.completedSteps).not.toContain('step_output');
+  });
+
+  it('V9 PR-1.4: WritingView cancels/flushes debounce timer cleanly on prompt switch & unmount without cross-prompt overwrite, and preserves revision/parentDraftId/revisions on autosave', async () => {
+    const rawStarter = JSON.parse(
+      fs.readFileSync(path.join(PACKS_DIR, 'starter_public.json'), 'utf-8')
+    );
+    const starter = CorpusPackSchema.parse(rawStarter);
+    const t1Prompts = starter.writing.filter((w) => w.taskType === 'task1').slice(0, 2);
+    await db.writingItems.bulkPut(t1Prompts);
+    const promptA = t1Prompts[0];
+    const promptB = t1Prompts[1];
+
+    // Pre-seed Prompt A as a settled V2 working draft (revision: 2, parentDraftId, revisions)
+    // and Prompt B with its own distinct saved draft
+    await db.writingDrafts.bulkPut([
+      {
+        draftId: promptA.itemId,
+        promptId: promptA.itemId,
+        taskType: 'task1',
+        promptTitle: promptA.title,
+        content: 'Initial V2 revised essay for prompt A.',
+        wordCount: 7,
+        revision: 2,
+        parentDraftId: `${promptA.itemId}:r1:v1`,
+        revisions: [
+          {
+            sentenceIndex: 0,
+            before: 'initial draft for prompt a.',
+            after: 'Initial V2 revised essay for prompt A.',
+            issueTags: ['grammar'],
+            resolved: true,
+          },
+        ],
+        updatedAt: 1000,
+      },
+      {
+        draftId: promptB.itemId,
+        promptId: promptB.itemId,
+        taskType: 'task1',
+        promptTitle: promptB.title,
+        content: 'Untouched essay belonging strictly to prompt B.',
+        wordCount: 7,
+        updatedAt: 1000,
+      },
+    ]);
+
+    const flushUi = async (ticks = 5) => {
+      for (let i = 0; i < ticks; i++) {
+        await act(async () => {
+          await new Promise((r) => setTimeout(r, 15));
+        });
+      }
+    };
+
+    root = createRoot(host!);
+    await act(async () => {
+      root!.render(
+        React.createElement(WritingView, {
+          initialTaskType: 'task1',
+          initialMode: 'desk',
+          onNotify: () => {},
+        })
+      );
+    });
+    await flushUi(6);
+
+    const setNativeTextareaValue = (el: HTMLTextAreaElement, val: string) => {
+      const setter = Object.getOwnPropertyDescriptor(
+        window.HTMLTextAreaElement.prototype,
+        'value'
+      )?.set;
+      setter?.call(el, val);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+
+    const textarea = host!.querySelector('textarea') as HTMLTextAreaElement;
+    expect(textarea.value).toBe('Initial V2 revised essay for prompt A.');
+
+    // Type new text on Prompt A (starts 1500ms debounce timer), then IMMEDIATELY switch to Prompt B (< 1500ms)!
+    await act(async () => {
+      setNativeTextareaValue(textarea, 'Updated V2 text on prompt A before rapid switch.');
+    });
+
+    const promptBBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('题 2 ·')
+    )!;
+    expect(promptBBtn).toBeTruthy();
+    await act(async () => {
+      promptBBtn.click();
+    });
+    await flushUi(6);
+
+    // Wait > 1600ms to ensure any leaked Prompt A debounce timer would have fired
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 1650));
+    });
+
+    // Prompt B MUST remain completely untouched (never overwritten by Prompt A's timer!)
+    const storedB = await db.writingDrafts.get(promptB.itemId);
+    expect(storedB?.content).toBe('Untouched essay belonging strictly to prompt B.');
+
+    // Prompt A MUST have flushed its updated text AND preserved revision: 2, parentDraftId, and revisions!
+    const storedA = await db.writingDrafts.get(promptA.itemId);
+    expect(storedA?.content).toBe('Updated V2 text on prompt A before rapid switch.');
+    expect(storedA?.revision).toBe(2);
+    expect(storedA?.parentDraftId).toBe(`${promptA.itemId}:r1:v1`);
+    expect(storedA?.revisions).toHaveLength(1);
+
+    // Switch back to Prompt A, type another edit, and wait for normal 1500ms debounce autosave -> V2 metadata STILL preserved!
+    const promptABtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('题 1 ·')
+    )!;
+    await act(async () => {
+      promptABtn.click();
+    });
+    await flushUi(6);
+
+    const textareaA2 = host!.querySelector('textarea') as HTMLTextAreaElement;
+    await act(async () => {
+      setNativeTextareaValue(textareaA2, 'Second normal debounced autosave on prompt A.');
+    });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 1650));
+    });
+
+    const storedAAfterDebounce = await db.writingDrafts.get(promptA.itemId);
+    expect(storedAAfterDebounce?.content).toBe('Second normal debounced autosave on prompt A.');
+    expect(storedAAfterDebounce?.revision).toBe(2);
+    expect(storedAAfterDebounce?.parentDraftId).toBe(`${promptA.itemId}:r1:v1`);
+    expect(storedAAfterDebounce?.revisions).toHaveLength(1);
   });
 });

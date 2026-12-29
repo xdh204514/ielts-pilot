@@ -30,6 +30,7 @@ export const ERROR_TAG_TO_ATOM_IDS: Partial<Record<ErrorTag, string[]>> = {
   plural_omission: ['atom:clinic:spell_plurals'],
   double_consonant: ['atom:clinic:spell_double_consonant'],
   silent_letter: ['atom:clinic:spell_silent_suffixes'],
+  vowel_order: ['atom:clinic:spell_silent_suffixes'],
   listening_wordlimit: ['atom:clinic:spell_numbers_currency'],
   listening_distractor: ['atom:clinic:phonetics_l1_1'],
   tfng_overinference: ['atom:clinic:out_discourse_logic'],
@@ -168,6 +169,51 @@ export async function reconcileCatExemptionsWithRegistry(
 }
 
 // ==================== 30s Quick Vocab Screening (ADR-05) ====================
+export async function maybeAutoCompleteZeroDueFsrsStep(nowMs: number = Date.now()): Promise<boolean> {
+  const todayKey = getStudyDayKey(new Date(nowMs));
+  const fsrsStepId = buildFlowStepId('fsrs', todayKey);
+  const existingDaily = await db.dailyActivity.get(todayKey);
+  if (
+    existingDaily &&
+    isFlowStepCompleted({ stepId: fsrsStepId, module: 'fsrs' }, existingDaily.completedSteps)
+  ) {
+    return false;
+  }
+
+  const dueCards = await db.fsrsCards.where('due').belowOrEqual(nowMs).toArray();
+  const hasPreExistingDue = dueCards.some(
+    (c) => c.reps > 0 || !c.updatedAt || getStudyDayKey(new Date(c.updatedAt)) !== todayKey
+  );
+  if (hasPreExistingDue) return false;
+
+  const [screenRows, allCards] = await Promise.all([
+    db.vocabScreening.toArray(),
+    db.fsrsCards.toArray(),
+  ]);
+  const distinctItems = new Set<string>();
+  for (const r of screenRows) {
+    if (getStudyDayKey(new Date(r.updatedAt)) === todayKey) {
+      distinctItems.add(r.itemId);
+    }
+  }
+  for (const c of allCards) {
+    if (
+      c.reps === 0 &&
+      (c.cardType === 'vocab' || c.cardType === 'spell' || c.cardType === 'colloc') &&
+      c.updatedAt &&
+      getStudyDayKey(new Date(c.updatedAt)) === todayKey
+    ) {
+      distinctItems.add(c.itemId);
+    }
+  }
+
+  if (distinctItems.size >= 10) {
+    await markFlowStepDone(fsrsStepId);
+    return true;
+  }
+  return false;
+}
+
 export async function recordVocabScreening(
   itemId: string,
   tier: 'rehab' | 'core' | 'mastery',
@@ -181,6 +227,11 @@ export async function recordVocabScreening(
     updatedAt: nextMonotonicTimestamp(prev?.updatedAt),
   };
   await db.vocabScreening.put(rec);
+  try {
+    await maybeAutoCompleteZeroDueFsrsStep();
+  } catch {
+    // Non-blocking daily checkoff
+  }
   return rec;
 }
 
@@ -224,9 +275,13 @@ export async function computeRealtimeAtomWeakWeights(
   ]);
 
   const cooldownMap = new Map<string, number>();
+  const masteredSinceMap = new Map<string, number>();
   for (const p of progressRows) {
     if (p.cooldownUntil && p.cooldownUntil > nowMs) {
       cooldownMap.set(p.atomId, p.cooldownUntil);
+    }
+    if (p.status === 'mastered' && p.lastPracticedAt > 0) {
+      masteredSinceMap.set(p.atomId, p.lastPracticedAt);
     }
   }
 
@@ -250,6 +305,10 @@ export async function computeRealtimeAtomWeakWeights(
     const dk = ev.dayKey || getStudyDayKey(new Date(ev.ts));
 
     for (const atomId of candidateAtoms) {
+      const masteredAt = masteredSinceMap.get(atomId);
+      if (masteredAt !== undefined && ev.ts <= masteredAt) {
+        continue;
+      }
       let bucket = acc.get(atomId);
       if (!bucket) {
         bucket = { weight: 0, days: new Set(), items: new Set(), dedup: new Set(), tags: new Set() };
@@ -364,17 +423,57 @@ const MODULE_FLOW_STEP_PREFIXES: Record<PlaylistStep['module'], readonly string[
 
 export function buildFlowStepId(
   module: PlaylistStep['module'],
-  dayKey: string = getStudyDayKey()
+  dayKey: string = getStudyDayKey(),
+  atomIdOrOptions?: string | { atomId?: string; isRemediation?: boolean }
 ): string {
+  const opts =
+    typeof atomIdOrOptions === 'string' ? { atomId: atomIdOrOptions } : atomIdOrOptions;
+  if (opts?.isRemediation) {
+    return `step_remediation_${dayKey}`;
+  }
+  if (module === 'clinic' && opts?.atomId) {
+    return `step_clinic_${opts.atomId}_${dayKey}`;
+  }
   return `step_${module}_${dayKey}`;
 }
 
+function extractClinicAtomIdFromStepId(stepId: string): string | undefined {
+  const m = /^step_clinic_(.+)_\d{4}-\d{2}-\d{2}$/.exec(stepId);
+  return m ? m[1] : undefined;
+}
+
 export function isFlowStepCompleted(
-  step: Pick<PlaylistStep, 'stepId' | 'module'>,
+  step: Pick<PlaylistStep, 'stepId' | 'module'> & { atomId?: string; isRemediation?: boolean },
   completedSteps: readonly string[]
 ): boolean {
   if (completedSteps.length === 0) return false;
   if (completedSteps.includes(step.stepId)) return true;
+
+  if (step.isRemediation || step.stepId.startsWith('step_remediation_')) {
+    if (step.atomId) {
+      return completedSteps.some(
+        (doneId) =>
+          doneId.startsWith(`step_clinic_${step.atomId}_`) ||
+          doneId === `step_clinic_${step.atomId}`
+      );
+    }
+    return false;
+  }
+
+  if (step.module === 'clinic') {
+    const targetAtomId = step.atomId || extractClinicAtomIdFromStepId(step.stepId);
+    if (targetAtomId) {
+      return completedSteps.some(
+        (doneId) =>
+          doneId === `step_clinic_${targetAtomId}` ||
+          doneId.startsWith(`step_clinic_${targetAtomId}_`)
+      );
+    }
+    return completedSteps.some(
+      (doneId) => doneId === 'step_clinic' || /^step_clinic_\d{4}-\d{2}-\d{2}$/.test(doneId)
+    );
+  }
+
   const prefixes = MODULE_FLOW_STEP_PREFIXES[step.module] || [`step_${step.module}`];
   return completedSteps.some((doneId) =>
     prefixes.some((prefix) => doneId === prefix || doneId.startsWith(`${prefix}_`))
@@ -430,7 +529,8 @@ export async function recordItemOutcome(params: {
 
   const nextStatus: ItemProgressRecord['status'] = params.isCorrect
     ? 'mastered'
-    : params.module === 'sentence_builder' && prev?.status === 'mastered'
+    : (params.module === 'sentence_builder' || params.module === 'phonetics') &&
+        prev?.status === 'mastered'
       ? 'mastered'
       : 'mistake';
 

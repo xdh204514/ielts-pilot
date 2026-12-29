@@ -89,13 +89,17 @@ const UserProfileBackupV8Schema = UserProfileRecordSchema.extend({
   lastActiveDayKey: z.string().default(''),
 });
 
+const ItemProgressBackupSchema = ItemProgressRecordSchema.extend({
+  module: z.union([ItemProgressRecordSchema.shape.module, z.literal('phonetics')]),
+});
+
 export const ProgressSnapshotV8Schema = z.object({
   schemaVersion: z.union([z.literal(8), z.literal(9)]),
   exportedAt: z.number(),
   profile: UserProfileBackupV8Schema.optional(),
   fsrsCards: z.array(FsrsCardRecordSchema),
   reviewLogs: z.array(ReviewLogRecordSchema).default([]),
-  itemProgress: z.array(ItemProgressRecordSchema).default([]),
+  itemProgress: z.array(ItemProgressBackupSchema).default([]),
   dailyActivity: z.array(DailyActivityRecordSchema).default([]),
   dailyActivityShards: z.array(DailyActivityShardRecordSchema).optional().default([]),
   mistakeLedger: z.array(MistakeEventRecordSchema).default([]),

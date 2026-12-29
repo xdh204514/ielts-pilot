@@ -14,6 +14,7 @@ import { LookupText } from '../../components/LookupText';
 import { Tooltip } from '../../components/Tooltip';
 import { db, recordItemOutcome } from '../../db/db';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
+import { shuffleOptions } from '../../engine/shuffle';
 import type { UserProfileRecord } from '../../types/pack';
 import type { V8GuideCard, V8IeltsDrillEntry } from '../../types/v8';
 
@@ -39,10 +40,18 @@ export interface IeltsStrategyCoursePanelProps {
   drills: V8IeltsDrillEntry[];
   profile?: UserProfileRecord;
   initialLessonId?: string;
+  /** Optional deterministic session seed for quickCheck option shuffling */
+  sessionSeed?: string;
   onJumpToLessonDrills: (lessonId: string) => void;
   onJumpToListeningDictation?: () => void;
   onJumpToSpeakingMotherTree?: () => void;
   onNotify: (msg: string) => void;
+}
+
+interface StrategyQuickCheckOutcome {
+  firstAttemptOk: boolean;
+  passed: boolean;
+  attempts: number;
 }
 
 const LISTENING_SURVIVAL_IDS = new Set([
@@ -276,6 +285,7 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
   drills,
   profile,
   initialLessonId,
+  sessionSeed: externalSeed,
   onJumpToLessonDrills,
   onJumpToListeningDictation,
   onJumpToSpeakingMotherTree,
@@ -293,9 +303,11 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
   const [cardIdx, setCardIdx] = useState(0);
   // Strict anti-spoiler states: ALWAYS default hidden/unanswered and reset on card/lesson/skill change
   const [showZhTranslation, setShowZhTranslation] = useState(false);
-  const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
-  const [checkedCardsByLesson, setCheckedCardsByLesson] = useState<
-    Record<string, Record<string, boolean>>
+  const [sessionSeed] = useState(() => externalSeed || `strategy_qc_${Date.now()}`);
+  const [selectedOptByCard, setSelectedOptByCard] = useState<Record<string, number | null>>({});
+  const [retryRoundByCard, setRetryRoundByCard] = useState<Record<string, number>>({});
+  const [outcomesByLesson, setOutcomesByLesson] = useState<
+    Record<string, Record<string, StrategyQuickCheckOutcome>>
   >({});
 
   const guideProgressRows = useLiveQuery(
@@ -318,7 +330,6 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
     setActiveLessonId(initialLessonId || '');
     setCardIdx(0);
     setShowZhTranslation(false);
-    setSelectedOpt(null);
   }, [skill, initialLessonId]);
 
   useEffect(() => {
@@ -343,8 +354,52 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
 
   const activeLecture = allLectures[activeLectureIdx] || null;
   const activeCard = activeLecture?.cards[cardIdx] || activeLecture?.cards[0] || null;
+  const activeCardKey =
+    activeLecture && activeCard ? `${activeLecture.lessonId}:${activeCard.guideId}` : '';
+  const selectedOpt = activeCardKey ? (selectedOptByCard[activeCardKey] ?? null) : null;
+  const activeRetryRound = activeCardKey ? (retryRoundByCard[activeCardKey] ?? 0) : 0;
 
-  const markLessonMastered = async (lessonId: string, silent = false) => {
+  const shuffledQuickCheck = useMemo(() => {
+    if (!activeCard?.quickCheck) return null;
+    return shuffleOptions(
+      activeCard.quickCheck.options,
+      activeCard.quickCheck.correctIndex,
+      `${sessionSeed}:${activeCard.guideId}:try${activeRetryRound}`
+    );
+  }, [activeCard, activeRetryRound, sessionSeed]);
+
+  const checkLectureQualifiesForMastery = (
+    lecture: IeltsCourseLecture,
+    lessonMap: Record<string, StrategyQuickCheckOutcome>
+  ): { qualifies: boolean; answeredAll: boolean; firstAttemptAccuracy: number } => {
+    const qcCards = lecture.cards.filter((c) => Boolean(c.quickCheck));
+    if (qcCards.length === 0) {
+      return { qualifies: true, answeredAll: true, firstAttemptAccuracy: 100 };
+    }
+    const answeredCount = qcCards.filter((c) => Boolean(lessonMap[c.guideId])).length;
+    const answeredAll = answeredCount >= qcCards.length;
+    const firstAttemptOkCount = qcCards.filter((c) => lessonMap[c.guideId]?.firstAttemptOk).length;
+    const firstAttemptAccuracy = Math.round((firstAttemptOkCount / qcCards.length) * 100);
+    const allCurrentlyPassed = answeredAll && qcCards.every((c) => lessonMap[c.guideId]?.passed);
+    return {
+      qualifies: answeredAll && (firstAttemptAccuracy >= 80 || allCurrentlyPassed),
+      answeredAll,
+      firstAttemptAccuracy,
+    };
+  };
+
+  const markLessonMastered = async (lessonId: string, silent = false): Promise<boolean> => {
+    const lec = allLectures.find((l) => l.lessonId === lessonId);
+    if (lec && !masteredGuideSet.has(lessonId)) {
+      const lessonMap = outcomesByLesson[lessonId] || {};
+      const gate = checkLectureQualifiesForMastery(lec, lessonMap);
+      if (!gate.qualifies) {
+        if (!silent) {
+          onNotify('请先完成本讲全部随堂小测并达到 80% 正确率（或重答错题通过）后再标记掌握！');
+        }
+        return false;
+      }
+    }
     try {
       await recordItemOutcome({
         itemId: lessonId,
@@ -355,8 +410,9 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
       if (!silent) {
         onNotify(`✅ 已将 ${lessonId} 标记为已掌握！`);
       }
+      return true;
     } catch {
-      // Non-blocking progress write
+      return false;
     }
   };
 
@@ -365,7 +421,6 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
     setActiveLessonId(lessonId);
     setCardIdx(0);
     setShowZhTranslation(false);
-    setSelectedOpt(null);
   };
 
   const switchCard = (nextIdx: number) => {
@@ -374,21 +429,68 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
     const clamped = Math.max(0, Math.min(activeLecture.cards.length - 1, nextIdx));
     setCardIdx(clamped);
     setShowZhTranslation(false);
-    setSelectedOpt(null);
+  };
+
+  const handleRetryCard = (targetGuideId?: string, targetCardIndex?: number) => {
+    if (!activeLecture) return;
+    const guideId = targetGuideId || activeCard?.guideId;
+    if (!guideId) return;
+    const key = `${activeLecture.lessonId}:${guideId}`;
+    stopAllAudio();
+    if (typeof targetCardIndex === 'number') {
+      setCardIdx(targetCardIndex);
+      setShowZhTranslation(false);
+    }
+    setRetryRoundByCard((prev) => ({ ...prev, [key]: (prev[key] ?? 0) + 1 }));
+    setSelectedOptByCard((prev) => ({ ...prev, [key]: null }));
   };
 
   const handleSelectOption = async (optIndex: number) => {
-    if (!activeLecture || !activeCard?.quickCheck || selectedOpt !== null) return;
-    setSelectedOpt(optIndex);
+    if (
+      !activeLecture ||
+      !activeCard?.quickCheck ||
+      !shuffledQuickCheck ||
+      selectedOpt !== null
+    ) {
+      return;
+    }
+    const isCorrect = optIndex === shuffledQuickCheck.correctIndex;
+    setSelectedOptByCard((prev) => ({ ...prev, [activeCardKey]: optIndex }));
 
-    const prevMap = checkedCardsByLesson[activeLecture.lessonId] || {};
-    const nextMap = { ...prevMap, [activeCard.guideId]: true };
-    setCheckedCardsByLesson((all) => ({ ...all, [activeLecture.lessonId]: nextMap }));
+    const prevMap = outcomesByLesson[activeLecture.lessonId] || {};
+    const prevMeta = prevMap[activeCard.guideId];
+    const nextMeta: StrategyQuickCheckOutcome = prevMeta
+      ? {
+          firstAttemptOk: prevMeta.firstAttemptOk,
+          passed: prevMeta.passed || isCorrect,
+          attempts: prevMeta.attempts + 1,
+        }
+      : {
+          firstAttemptOk: isCorrect,
+          passed: isCorrect,
+          attempts: 1,
+        };
+    const nextMap = { ...prevMap, [activeCard.guideId]: nextMeta };
+    setOutcomesByLesson((all) => ({ ...all, [activeLecture.lessonId]: nextMap }));
 
-    const isLastCard = cardIdx === activeLecture.cards.length - 1;
-    const allCardsChecked = Object.keys(nextMap).length >= activeLecture.cards.length;
-    if (isLastCard || allCardsChecked) {
-      await markLessonMastered(activeLecture.lessonId, true);
+    const gate = checkLectureQualifiesForMastery(activeLecture, nextMap);
+    if (!gate.answeredAll) return;
+
+    if (gate.qualifies) {
+      try {
+        await recordItemOutcome({
+          itemId: activeLecture.lessonId,
+          module: 'guide',
+          chapterId: skill,
+          isCorrect: true,
+        });
+      } catch {
+        // Non-blocking progress write
+      }
+    } else if (!masteredGuideSet.has(activeLecture.lessonId)) {
+      onNotify(
+        `本讲首答正确率 ${gate.firstAttemptAccuracy}%（需 ≥ 80% 或重答错题全部通过后方可达标），请重答错题！`
+      );
     }
   };
 
@@ -402,6 +504,16 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
 
   const completedCount = allLectures.filter((l) => masteredGuideSet.has(l.lessonId)).length;
   const isActiveLessonMastered = masteredGuideSet.has(activeLecture.lessonId);
+  const activeLessonOutcomes = outcomesByLesson[activeLecture.lessonId] || {};
+  const activeMasteryGate = checkLectureQualifiesForMastery(activeLecture, activeLessonOutcomes);
+  const unpassedCardEntry = activeLecture.cards
+    .map((c, idx) => ({ card: c, idx }))
+    .find(
+      ({ card }) =>
+        card.quickCheck &&
+        activeLessonOutcomes[card.guideId] &&
+        !activeLessonOutcomes[card.guideId].passed
+    );
   const matchingDrillCount = drillCountByLesson.get(activeLecture.lessonId) || 0;
   const isListeningSurvival =
     skill === 'listening' && LISTENING_SURVIVAL_IDS.has(activeLecture.lessonId);
@@ -518,7 +630,9 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
 
             <div className="flex items-center gap-1.5">
               {activeLecture.cards.map((c, idx) => {
-                const checked = Boolean(checkedCardsByLesson[activeLecture.lessonId]?.[c.guideId]);
+                const outcome = activeLessonOutcomes[c.guideId];
+                const checked = Boolean(outcome?.passed);
+                const failed = Boolean(outcome && !outcome.passed);
                 return (
                   <button
                     key={c.guideId}
@@ -530,10 +644,12 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                         ? 'bg-blue-600 text-white'
                         : checked
                           ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                          : failed
+                            ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                     }`}
                   >
-                    {checked ? `✓ ${idx + 1}` : `卡 ${idx + 1}`}
+                    {checked ? `✓ ${idx + 1}` : failed ? `✗ ${idx + 1}` : `卡 ${idx + 1}`}
                   </button>
                 );
               })}
@@ -669,8 +785,8 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
           </div>
         )}
 
-        {/* Strict Anti-Spoiler QuickCheck (why & correct highlight strictly hidden until clicked) */}
-        {activeCard.quickCheck && (
+        {/* Strict Anti-Spoiler QuickCheck (shuffled with shared seed; why & correct highlight strictly hidden until clicked) */}
+        {activeCard.quickCheck && shuffledQuickCheck && (
           <div
             data-strategy-quickcheck="true"
             className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-3 text-xs sm:text-sm"
@@ -679,9 +795,9 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
               ⚡ 随堂小测：{activeCard.quickCheck.question}
             </div>
             <div className="space-y-2">
-              {activeCard.quickCheck.options.map((opt, idx) => {
+              {shuffledQuickCheck.options.map((opt, idx) => {
                 const answered = selectedOpt !== null;
-                const isCorrect = idx === activeCard.quickCheck!.correctIndex;
+                const isCorrect = idx === shuffledQuickCheck.correctIndex;
                 const isChosen = idx === selectedOpt;
                 let btnCls =
                   'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 text-slate-800 dark:text-slate-100';
@@ -718,16 +834,46 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
             {selectedOpt !== null && (
               <div
                 data-strategy-quickcheck-why="true"
-                className={`p-3.5 rounded-xl text-xs leading-relaxed animate-fade-up ${
-                  selectedOpt === activeCard.quickCheck.correctIndex
+                className={`p-3.5 rounded-xl text-xs leading-relaxed space-y-2 animate-fade-up ${
+                  selectedOpt === shuffledQuickCheck.correctIndex
                     ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-900 dark:text-emerald-200'
                     : 'bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200'
                 }`}
               >
-                <strong>
-                  {selectedOpt === activeCard.quickCheck.correctIndex ? '✓ 回答正确：' : '💡 解析：'}
-                </strong>
-                {activeCard.quickCheck.why}
+                <div>
+                  <strong>
+                    {selectedOpt === shuffledQuickCheck.correctIndex ? '✓ 回答正确：' : '💡 解析：'}
+                  </strong>
+                  {activeCard.quickCheck.why}
+                </div>
+                {selectedOpt !== shuffledQuickCheck.correctIndex && (
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      data-quickcheck-retry="true"
+                      onClick={() => handleRetryCard()}
+                      className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-extrabold"
+                    >
+                      🔄 重答本题
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {activeMasteryGate.answeredAll && !isActiveLessonMastered && !activeMasteryGate.qualifies && unpassedCardEntry && (
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-800 dark:text-rose-200">
+                <span>本讲需首答 ≥ 80% 或错题全部重答通过后方可标记已掌握。</span>
+                <button
+                  type="button"
+                  data-lecture-retry-wrong="true"
+                  onClick={() =>
+                    handleRetryCard(unpassedCardEntry.card.guideId, unpassedCardEntry.idx)
+                  }
+                  className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold"
+                >
+                  去重答错题（卡 {unpassedCardEntry.idx + 1}）→
+                </button>
               </div>
             )}
           </div>

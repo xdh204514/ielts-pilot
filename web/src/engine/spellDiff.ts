@@ -49,6 +49,56 @@ export function stripLeadingOptionalBracket(s: string): string {
   return (s || '').replace(/^\([^)]+\)\s*/, '').trim();
 }
 
+function isSilentLetterAt(tl: string, idx: number): boolean {
+  const ch = tl[idx];
+  const prev = idx > 0 ? tl[idx - 1] : '';
+  const next = idx + 1 < tl.length ? tl[idx + 1] : '';
+  const next2 = idx + 2 < tl.length ? tl[idx + 2] : '';
+
+  if (ch === 'p' && (next === 't' || next === 's' || next === 'n' || next === 'b')) return true;
+  if (ch === 'b' && (prev === 'm' || next === 't')) return true;
+  if (ch === 'n' && (prev === 'm' || next === 'm')) return true;
+  if (ch === 'k' && idx === 0 && next === 'n') return true;
+  if (ch === 'w' && (next === 'r' || (prev === 's' && next === 'o'))) return true;
+  if (ch === 'g' && (next === 'n' || (next === 'h' && /[aeiou]/.test(prev)))) return true;
+  if (
+    ch === 'h' &&
+    (prev === 'r' ||
+      prev === 'g' ||
+      prev === 'w' ||
+      prev === 'x' ||
+      prev === 'c' ||
+      prev === 'k' ||
+      (prev === 'e' && next === 'i') ||
+      (idx === 0 && /^(?:heir|hour|honest|honour|honor)/.test(tl)))
+  ) {
+    return true;
+  }
+  if (
+    ch === 't' &&
+    ((prev === 's' && (next === 'l' || next === 'e')) ||
+      (prev === 'r' && next === 'g') ||
+      (prev === 'f' && next === 'e') ||
+      (prev === 's' && next === 'h' && next2 === 'm'))
+  ) {
+    return true;
+  }
+  if (ch === 'c' && prev === 's' && (next === 'e' || next === 'i' || next === 'y' || next === 'l')) {
+    return true;
+  }
+  if (ch === 'd' && (next === 'n' || next === 'g' || next === 'j')) return true;
+  if (ch === 'l' && /[aou]/.test(prev) && (next === 'm' || next === 'k' || next === 'f' || next === 'd')) {
+    return true;
+  }
+  if (ch === 's' && ((prev === 'i' && next === 'l') || (idx === tl.length - 1 && prev === 'i'))) {
+    return true;
+  }
+  if (ch === 'r' && prev === 'b' && next === 'u') return true;
+  if (ch === 'u' && prev === 'g' && /[aeioy]/.test(next)) return true;
+  if (ch === 'e' && idx === tl.length - 1 && tl.length >= 4 && prev !== 'e') return true;
+  return false;
+}
+
 // 100% Pure, Side-Effect-Free Dynamic Programming LCS Character Diff & IELTS Error Classifier
 export function computePureCharDiff(rawTarget: string, rawInput: string): PureSpellDiffResult {
   const a = stripLeadingOptionalBracket(rawTarget);
@@ -125,7 +175,30 @@ export function computePureCharDiff(rawTarget: string, rawInput: string): PureSp
     errorTags.push('listening_wordlimit');
   }
 
-  // 4. Fallback vowel / order confusion
+  // 4. Silent-letter omission check (only when user typed a real word attempt without double-letter hit)
+  if (ul.length >= 2 && !errorTags.includes('double_consonant') && !errorTags.includes('plural_omission')) {
+    const missedSilent: string[] = [];
+    for (let k = 0; k < ops.length; k++) {
+      const op = ops[k];
+      if (op.type !== 'missing' || typeof op.idxInTarget !== 'number') continue;
+      const adjExtra =
+        (k > 0 && ops[k - 1].type === 'extra') ||
+        (k + 1 < ops.length && ops[k + 1].type === 'extra');
+      if (adjExtra) continue;
+      const idx = op.idxInTarget;
+      const ch = tl[idx];
+      if ((idx > 0 && tl[idx - 1] === ch) || (idx + 1 < tl.length && tl[idx + 1] === ch)) continue;
+      if (isSilentLetterAt(tl, idx) && !missedSilent.includes(ch)) {
+        missedSilent.push(ch);
+      }
+    }
+    if (missedSilent.length > 0) {
+      reasons.push(`哑音字母漏写 (漏了 ${missedSilent.map((c) => `"${c}"`).join(' / ')})`);
+      errorTags.push('silent_letter');
+    }
+  }
+
+  // 5. Fallback vowel / order confusion
   if (errorTags.length === 0) {
     reasons.push('元音字母混淆或拼写顺序偏差');
     errorTags.push('vowel_order');

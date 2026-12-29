@@ -5,6 +5,7 @@ import { TopicPersonalLexiconPanel } from '../components/TopicPersonalLexiconPan
 import {
   addOrGetFsrsCard,
   buildClozePattern,
+  buildFlowStepId,
   db,
   recordPracticeActivity,
 } from '../db/db';
@@ -338,7 +339,11 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
           transcript: liveTranscriptRef.current,
         });
 
-        await recordPracticeActivity({ field: 'outputCount', delta: 1, completedStepId: 'step_output' });
+        await recordPracticeActivity({
+          field: 'outputCount',
+          delta: 1,
+          completedStepId: buildFlowStepId('speaking'),
+        });
         await checkStorageQuota();
 
         setActiveSlot(null);

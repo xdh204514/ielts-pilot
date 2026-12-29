@@ -17,6 +17,7 @@ import { AntiCheatKeyboard } from '../../components/AntiCheatKeyboard';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import {
   addOrGetFsrsCard,
+  buildFlowStepId,
   db,
   enrollClinicRuleCards,
   getStudyDayKey,
@@ -33,7 +34,7 @@ import { playPronunciation } from '../../engine/audioEngine';
 import { pickItems } from '../../engine/itemPicker';
 import { shuffleOptions } from '../../engine/shuffle';
 import { playErrorThud, playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
-import { isAnswerAccepted } from '../../engine/spellDiff';
+import { computePureCharDiff, isAnswerAccepted } from '../../engine/spellDiff';
 import { formatMaskedWordHint } from '../../engine/spellingRamp';
 import { lookupWordSyllables } from '../../engine/wordLookup';
 import type { ListeningItem } from '../../types/pack';
@@ -192,7 +193,14 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
     };
   }, [atomId, attemptSeed, initialOutputCard, initialSpellingUnit]);
 
-  // Reset per-item anti-spoiler states strictly whenever itemIdx or step changes!
+  // Reset full unit progress when atomId changes, and reset per-item anti-spoiler states whenever itemIdx or step changes!
+  useEffect(() => {
+    setStep(1);
+    setItemIdx(0);
+    setResults([]);
+    setSettledInfo(null);
+  }, [atomId]);
+
   useEffect(() => {
     setShowHint(false);
     setShowSpellZhHint(false);
@@ -329,7 +337,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
     });
 
     await recordPracticeActivity({ field: 'reviewsCount', delta: 1 });
-    await markFlowStepDone(`step_clinic_${getStudyDayKey()}`);
+    await markFlowStepDone(buildFlowStepId('clinic', getStudyDayKey(), atomId));
     playMilestoneChord();
     setSettledInfo({ accuracy, enrolledRules, enrolledMissedWords });
     setStep(3);
@@ -344,7 +352,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
     } else {
       playErrorThud();
       await recordMistakeEvent({
-        module: 'writing',
+        module: 'clinic',
         itemId: currentOutputQ.questionId,
         target: shuffledOutputQ.options[shuffledOutputQ.correctIndex],
         userInput: shuffledOutputQ.options[displayIdx],
@@ -373,12 +381,16 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
       playSuccessDing();
     } else {
       playErrorThud();
+      const diff = computePureCharDiff(
+        currentSpellItem.answers[0] || currentSpellItem.word,
+        typedSpell
+      );
       await recordMistakeEvent({
-        module: 'listening',
+        module: 'clinic',
         itemId: currentSpellItem.itemId,
         target: currentSpellItem.word,
         userInput: typedSpell,
-        errorTags: [],
+        errorTags: diff.errorTags,
         atomIds: [atomId],
         deviceType: useSoftKeyboard ? 'touch-pad' : 'desktop-kb',
       });

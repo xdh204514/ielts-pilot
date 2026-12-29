@@ -253,7 +253,9 @@ export type CardKind = z.infer<typeof CardKindSchema>;
 export type CardSnapshot = z.infer<typeof CardSnapshotV8Schema>;
 export type FsrsCardRecord = z.infer<typeof FsrsCardRecordSchema>;
 export type ReviewLogRecord = z.infer<typeof ReviewLogRecordSchema>;
-export type ItemProgressRecord = z.infer<typeof ItemProgressRecordSchema>;
+export type ItemProgressRecord = Omit<z.infer<typeof ItemProgressRecordSchema>, 'module'> & {
+  module: z.infer<typeof ItemProgressRecordSchema>['module'] | 'phonetics';
+};
 export type DailyActivityRecord = z.infer<typeof DailyActivityRecordSchema>;
 export type ErrorTag = ErrorTagV9;
 export type MistakeEventRecord = z.infer<typeof MistakeEventRecordSchema>;

@@ -1,4 +1,4 @@
-import { db, recordPracticeActivity } from '../db/db';
+import { buildFlowStepId, db, recordPracticeActivity } from '../db/db';
 import type { HarperGrammarHint } from './harperBrowser';
 import {
   ACADEMIC_CONNECTORS,
@@ -596,7 +596,7 @@ export async function settleWritingRevisionLoop(params: {
   await recordPracticeActivity({
     field: 'outputCount',
     delta: 1,
-    completedStepId: 'step_output',
+    completedStepId: buildFlowStepId('writing'),
   });
 
   const star3Lit = false;

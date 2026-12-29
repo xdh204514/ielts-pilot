@@ -238,6 +238,7 @@ export function formatTimeMachineDayLabel(
 
 export interface TimeMachineDeltaSummary {
   ttrDelta: number;
+  rootTtrDelta: number;
   avgSentenceLengthDelta: number;
   b2c1RatioDeltaPct: number;
   targetCollocHitsDelta: number;
@@ -251,6 +252,8 @@ export function computeTimeMachineDelta(
 ): TimeMachineDeltaSummary {
   return {
     ttrDelta: Math.round((later.metrics.ttr - earlier.metrics.ttr) * 1000) / 1000,
+    rootTtrDelta:
+      Math.round(((later.metrics.rootTtr ?? 0) - (earlier.metrics.rootTtr ?? 0)) * 100) / 100,
     avgSentenceLengthDelta:
       Math.round((later.metrics.avgSentenceLength - earlier.metrics.avgSentenceLength) * 10) / 10,
     b2c1RatioDeltaPct:

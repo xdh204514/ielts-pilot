@@ -180,11 +180,24 @@ describe('V8.4 — IELTS Strategy Course Revival, Drills Bank & Direct Jumps', (
     });
     expect(container.querySelector('[data-strategy-zh-content]')).not.toBeNull();
 
-    const opt0 = container.querySelector('[data-strategy-quickcheck-opt="0"]') as HTMLButtonElement;
-    expect(opt0).not.toBeNull();
-    await act(async () => {
-      opt0.click();
-    });
+    const l31Cards = guidesPack.skillGuides.reading
+      .filter((c) => c.sourceLessonId === 'L3.1')
+      .sort((a, b) => a.order - b.order);
+    const pickCorrectStrategyOpt = async (cardIndex: number) => {
+      const qc = l31Cards[cardIndex].quickCheck!;
+      const expected = qc.options[qc.correctIndex];
+      const btns = Array.from(
+        container.querySelectorAll('[data-strategy-quickcheck] button[data-strategy-quickcheck-opt]')
+      ) as HTMLButtonElement[];
+      const hit =
+        btns.find((b) => (b.textContent || '').replace(/^[A-D]\.\s*/, '').trim() === expected) ||
+        btns[0];
+      await act(async () => {
+        hit.click();
+      });
+    };
+
+    await pickCorrectStrategyOpt(0);
     expect(container.querySelector('[data-strategy-quickcheck-why]')).not.toBeNull();
 
     // Switch to card 2/3 -> BOTH zhTranslation and quickCheck.why MUST strictly reset!
@@ -196,13 +209,13 @@ describe('V8.4 — IELTS Strategy Course Revival, Drills Bank & Direct Jumps', (
     expect(container.querySelector('[data-strategy-zh-content]')).toBeNull();
     expect(container.querySelector('[data-strategy-quickcheck-why]')).toBeNull();
 
-    // Mark lesson mastered -> persists module:'guide' in db.itemProgress
-    const markBtn = container.querySelector(
-      '[data-strategy-mark-mastered="L3.1"]'
-    ) as HTMLButtonElement;
+    // Complete cards 2 & 3 accurately to clear the >=80% mastery gate -> persists module:'guide' in db.itemProgress
+    await pickCorrectStrategyOpt(1);
+    const card3Btn = container.querySelector('[data-strategy-card-tab="2"]') as HTMLButtonElement;
     await act(async () => {
-      markBtn.click();
+      card3Btn.click();
     });
+    await pickCorrectStrategyOpt(2);
     await flushUi();
 
     const rec = await db.itemProgress.get('L3.1');

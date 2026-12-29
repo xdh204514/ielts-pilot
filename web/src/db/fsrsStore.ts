@@ -17,6 +17,7 @@ import {
   normalizeFsrsHeadword,
   repairCardSnapshotCloze,
 } from './schema';
+import { maybeAutoCompleteZeroDueFsrsStep } from './atomStore';
 
 export const FSRS_MASTERED_STABILITY_DAYS = 21;
 const MAX_WORD_ENCOUNTERS = 5;
@@ -216,6 +217,13 @@ export async function addOrGetFsrsCard(params: {
     },
   });
   await db.fsrsCards.put(fresh);
+  if (cardType === 'vocab' || cardType === 'spell' || cardType === 'colloc') {
+    try {
+      await maybeAutoCompleteZeroDueFsrsStep();
+    } catch {
+      // Non-blocking daily checkoff
+    }
+  }
   return { card: fresh, created: true };
 }
 
@@ -373,6 +381,14 @@ export async function enrollUnitToFsrs(
     }
     if (toAdd.length > 0) await db.fsrsCards.bulkPut(toAdd);
     added = toAdd.length;
+  }
+
+  if (added > 0) {
+    try {
+      await maybeAutoCompleteZeroDueFsrsStep();
+    } catch {
+      // Non-blocking daily checkoff
+    }
   }
 
   return added;

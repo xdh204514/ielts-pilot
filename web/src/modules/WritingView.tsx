@@ -1,9 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
+  buildFlowStepId,
   db,
+  nextMonotonicTimestamp,
   recordPracticeActivity,
 } from '../db/db';
 import { LocalGrammarHintsPanel } from '../components/LocalGrammarHintsPanel';
@@ -21,7 +23,7 @@ import {
   parseDirtyEssayReviewText,
   runDirectApiEssayReview,
 } from '../providers/aiCoach';
-import type { AiEssayReview } from '../types/pack';
+import type { AiEssayReview, WritingDraftRecord, WritingItem } from '../types/pack';
 
 const WRITING_ARCHETYPE_LABELS: Record<string, string> = {
   transport_trends: '折线图',
@@ -123,6 +125,92 @@ export const WritingView: React.FC<WritingViewProps> = ({
   const [secondsLeft, setSecondsLeft] = useState(taskType === 'task1' ? 1200 : 2400);
   const [timerRunning, setTimerRunning] = useState(false);
   const saveTimerRef = useRef<number | null>(null);
+  const pendingDraftSaveRef = useRef<{
+    draftId: string;
+    prompt: WritingItem;
+    lessonId?: string;
+    content: string;
+    lastReview?: AiEssayReview | null;
+  } | null>(null);
+  const loadedDraftMetaRef = useRef<
+    Pick<
+      WritingDraftRecord,
+      'draftId' | 'revision' | 'parentDraftId' | 'revisions' | 'trackId' | 'paragraphSubtype'
+    > | null
+  >(null);
+
+  const upsertWorkingWritingDraft = useCallback(
+    async (params: {
+      draftId: string;
+      prompt: WritingItem;
+      lessonId?: string;
+      content: string;
+      explicitReview?: AiEssayReview | null;
+    }): Promise<WritingDraftRecord> => {
+      const existing = await db.writingDrafts.get(params.draftId);
+      const fallbackMeta =
+        loadedDraftMetaRef.current?.draftId === params.draftId
+          ? loadedDraftMetaRef.current
+          : undefined;
+      const wc = (params.content.trim().match(/\S+/g) || []).length;
+      const minReq = params.prompt.taskType === 'task1' ? 150 : 250;
+      const record: WritingDraftRecord = {
+        ...(existing || {}),
+        draftId: params.draftId,
+        trackId: existing?.trackId ?? fallbackMeta?.trackId,
+        paragraphSubtype: existing?.paragraphSubtype ?? fallbackMeta?.paragraphSubtype,
+        promptId: params.prompt.itemId,
+        taskType: params.prompt.taskType,
+        lessonId: params.lessonId,
+        promptTitle: params.prompt.title,
+        content: params.content,
+        wordCount: wc,
+        selfCheckPassed: wc >= minReq,
+        revision: existing?.revision ?? fallbackMeta?.revision,
+        parentDraftId: existing?.parentDraftId ?? fallbackMeta?.parentDraftId,
+        revisions: existing?.revisions ?? fallbackMeta?.revisions,
+        updatedAt: nextMonotonicTimestamp(existing?.updatedAt),
+        lastReview:
+          params.explicitReview !== undefined
+            ? (params.explicitReview ?? existing?.lastReview)
+            : existing?.lastReview,
+      };
+      await db.writingDrafts.put(record);
+      if (loadedDraftMetaRef.current?.draftId === params.draftId) {
+        loadedDraftMetaRef.current = {
+          draftId: record.draftId,
+          revision: record.revision,
+          parentDraftId: record.parentDraftId,
+          revisions: record.revisions,
+          trackId: record.trackId,
+          paragraphSubtype: record.paragraphSubtype,
+        };
+      }
+      return record;
+    },
+    []
+  );
+
+  const cancelOrFlushPendingAutosave = useCallback(
+    (flush = true) => {
+      if (saveTimerRef.current !== null) {
+        window.clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
+      }
+      const pending = pendingDraftSaveRef.current;
+      pendingDraftSaveRef.current = null;
+      if (flush && pending) {
+        void upsertWorkingWritingDraft({
+          draftId: pending.draftId,
+          prompt: pending.prompt,
+          lessonId: pending.lessonId,
+          content: pending.content,
+          explicitReview: pending.lastReview,
+        }).catch(() => {});
+      }
+    },
+    [upsertWorkingWritingDraft]
+  );
 
   const promptsByType = useMemo(
     () => (allPrompts || []).filter((p) => p.taskType === taskType),
@@ -153,6 +241,8 @@ export const WritingView: React.FC<WritingViewProps> = ({
 
   useEffect(() => {
     setSelectedParaIdx(0);
+    setShowScaffold(false);
+    setRevisionLoopOpen(false);
   }, [taskType, currentPrompt?.itemId]);
 
   useEffect(() => {
@@ -169,6 +259,13 @@ export const WritingView: React.FC<WritingViewProps> = ({
   }, [timerRunning]);
 
   useEffect(() => {
+    return () => {
+      cancelOrFlushPendingAutosave(true);
+    };
+  }, [cancelOrFlushPendingAutosave]);
+
+  useEffect(() => {
+    cancelOrFlushPendingAutosave(true);
     if (!currentPrompt) return;
     let active = true;
     const draftKey = activeLessonId
@@ -176,64 +273,92 @@ export const WritingView: React.FC<WritingViewProps> = ({
       : currentPrompt.itemId;
     void db.writingDrafts.get(draftKey).then((draft) => {
       if (!active) return;
+      loadedDraftMetaRef.current = draft
+        ? {
+            draftId: draft.draftId,
+            revision: draft.revision,
+            parentDraftId: draft.parentDraftId,
+            revisions: draft.revisions,
+            trackId: draft.trackId,
+            paragraphSubtype: draft.paragraphSubtype,
+          }
+        : { draftId: draftKey };
       setEssayText(draft?.content || '');
       setReview(draft?.lastReview || null);
       setSaveStatus(draft ? '已加载上次保存的草稿' : '实时自动保存已开启');
     });
     return () => {
       active = false;
+      cancelOrFlushPendingAutosave(true);
     };
-  }, [activeLessonId, currentPrompt?.itemId]);
+  }, [activeLessonId, cancelOrFlushPendingAutosave, currentPrompt?.itemId]);
 
   const handleEssayChange = (nextVal: string) => {
     setEssayText(nextVal);
     setSaveStatus('正在输入...');
     if (!currentPrompt) return;
-    if (saveTimerRef.current !== null) window.clearTimeout(saveTimerRef.current);
+    if (saveTimerRef.current !== null) {
+      window.clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
     const promptSnapshot = currentPrompt;
+    const lessonSnapshot = activeLessonId;
+    const draftKey = lessonSnapshot
+      ? `${promptSnapshot.itemId}:${lessonSnapshot}`
+      : promptSnapshot.itemId;
+    const reviewSnapshot = review;
+    pendingDraftSaveRef.current = {
+      draftId: draftKey,
+      prompt: promptSnapshot,
+      lessonId: lessonSnapshot,
+      content: nextVal,
+      lastReview: reviewSnapshot,
+    };
     saveTimerRef.current = window.setTimeout(() => {
-      const wc = (nextVal.trim().match(/\S+/g) || []).length;
-      const minReq = promptSnapshot.taskType === 'task1' ? 150 : 250;
-      void db.writingDrafts
-        .put({
-          draftId: activeLessonId ? `${promptSnapshot.itemId}:${activeLessonId}` : promptSnapshot.itemId,
-          promptId: promptSnapshot.itemId,
-          taskType: promptSnapshot.taskType,
-          lessonId: activeLessonId,
-          promptTitle: promptSnapshot.title,
-          content: nextVal,
-          wordCount: wc,
-          selfCheckPassed: wc >= minReq,
-          updatedAt: Date.now(),
-          lastReview: review ?? undefined,
-        })
-        .then(() => {
+      saveTimerRef.current = null;
+      const pending = pendingDraftSaveRef.current;
+      if (!pending || pending.draftId !== draftKey) return;
+      pendingDraftSaveRef.current = null;
+      void upsertWorkingWritingDraft({
+        draftId: draftKey,
+        prompt: promptSnapshot,
+        lessonId: lessonSnapshot,
+        content: nextVal,
+        explicitReview: reviewSnapshot,
+      }).then((saved) => {
+        if (loadedDraftMetaRef.current?.draftId === draftKey) {
           setSaveStatus('草稿已自动保存');
-          if (wc >= 80) {
-            void recordPracticeActivity({ field: 'outputCount', delta: 0, completedStepId: 'step_output' });
-          }
-        });
+        }
+        if (saved.wordCount >= 80) {
+          void recordPracticeActivity({
+            field: 'outputCount',
+            delta: 0,
+            completedStepId: buildFlowStepId('writing'),
+          });
+        }
+      });
     }, 1500);
   };
 
   const persistReview = async (nextReview: AiEssayReview) => {
     setReview(nextReview);
     if (!currentPrompt) return;
-    const wc = (essayText.trim().match(/\S+/g) || []).length;
-    const minReq = currentPrompt.taskType === 'task1' ? 150 : 250;
-    await db.writingDrafts.put({
-      draftId: activeLessonId ? `${currentPrompt.itemId}:${activeLessonId}` : currentPrompt.itemId,
-      promptId: currentPrompt.itemId,
-      taskType: currentPrompt.taskType,
+    cancelOrFlushPendingAutosave(false);
+    const draftKey = activeLessonId
+      ? `${currentPrompt.itemId}:${activeLessonId}`
+      : currentPrompt.itemId;
+    await upsertWorkingWritingDraft({
+      draftId: draftKey,
+      prompt: currentPrompt,
       lessonId: activeLessonId,
-      promptTitle: currentPrompt.title,
       content: essayText,
-      wordCount: wc,
-      selfCheckPassed: wc >= minReq,
-      updatedAt: Date.now(),
-      lastReview: nextReview,
+      explicitReview: nextReview,
     });
-    await recordPracticeActivity({ field: 'outputCount', delta: 1, completedStepId: 'step_output' });
+    await recordPracticeActivity({
+      field: 'outputCount',
+      delta: 1,
+      completedStepId: buildFlowStepId('writing'),
+    });
   };
 
   const handleApiReview = async () => {
@@ -824,6 +949,22 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   aiReview={review}
                   onOpenChange={setRevisionLoopOpen}
                   onSettled={(v2Content) => {
+                    cancelOrFlushPendingAutosave(false);
+                    const draftKey = activeLessonId
+                      ? `${currentPrompt.itemId}:${activeLessonId}`
+                      : currentPrompt.itemId;
+                    void db.writingDrafts.get(draftKey).then((latest) => {
+                      if (latest) {
+                        loadedDraftMetaRef.current = {
+                          draftId: latest.draftId,
+                          revision: latest.revision,
+                          parentDraftId: latest.parentDraftId,
+                          revisions: latest.revisions,
+                          trackId: latest.trackId,
+                          paragraphSubtype: latest.paragraphSubtype,
+                        };
+                      }
+                    });
                     setEssayText(v2Content);
                     setSaveStatus('一稿 (v1) 与二稿 (v2) 已存档');
                   }}

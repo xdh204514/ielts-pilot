@@ -290,9 +290,20 @@ describe('V8.4a — Foundation Shelf Refactor, Spine Split, Interleaved Clinic S
     });
     await flushUi(3);
 
-    // Answer all 3 cards of L1.1 phonetics
+    const l11Cards = spinePack.cards
+      .filter((c) => c.placement === 'phonetics')
+      .sort((a, b) => a.order - b.order);
+
+    // Answer all 3 cards of L1.1 phonetics accurately
     for (let i = 0; i < 3; i++) {
-      const qcBtn = host.querySelector('[data-spine-quickcheck] button') as HTMLButtonElement;
+      const qc = l11Cards[i].quickCheck!;
+      const expectedText = qc.options[qc.correctIndex];
+      const btns = Array.from(
+        host.querySelectorAll('[data-spine-quickcheck] button')
+      ) as HTMLButtonElement[];
+      const qcBtn =
+        btns.find((b) => (b.textContent || '').replace(/^[A-D]\.\s*/, '').trim() === expectedText) ||
+        btns[0];
       expect(qcBtn).toBeTruthy();
       await act(async () => {
         qcBtn.click();
@@ -316,9 +327,11 @@ describe('V8.4a — Foundation Shelf Refactor, Spine Split, Interleaved Clinic S
     expect(ruleCards).toHaveLength(1);
     expect(ruleCards[0].cardId).toBe('rule:atom:clinic:phonetics_l1_1:1');
 
-    // Daily clinic step + matching remediation step both checked off
+    // Daily clinic step (1:1 atom-scoped) + matching remediation step both checked off
     const daily = await db.dailyActivity.get(todayKey);
-    expect(daily?.completedSteps).toContain(`step_clinic_${todayKey}`);
+    expect(daily?.completedSteps).toContain(
+      `step_clinic_atom:clinic:phonetics_l1_1_${todayKey}`
+    );
     expect(daily?.completedSteps).toContain(`step_remediation_${todayKey}`);
   });
 

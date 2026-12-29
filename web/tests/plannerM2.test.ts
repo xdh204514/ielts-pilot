@@ -2,7 +2,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { buildClinicHash, parseHashRoute } from '../src/app/Router';
-import { db, isFlowStepCompleted, recordMistakeEvent, upsertCorpusPack } from '../src/db/db';
+import {
+  addOrGetFsrsCard,
+  buildFlowStepId,
+  db,
+  getStudyDayKey,
+  isFlowStepCompleted,
+  recordAtomProgress,
+  recordMistakeEvent,
+  recordVocabScreening,
+  upsertCorpusPack,
+} from '../src/db/db';
 import { pickItems } from '../src/engine/itemPicker';
 import {
   buildOrUpdateDailyPlan,
@@ -301,7 +311,11 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
       errorTags: ['absolute_modifier'],
       deviceType: 'desktop-kb',
     });
-    const absPlan = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-01' });
+    const absPlan = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-01',
+      forceRebuild: true,
+    });
     expect(absPlan.playlist.find((s) => s.module === 'reading')?.filterTag).toBe('absolute_modifier');
 
     // Add heavier synonym_paraphrase mistakes -> preferredReadTrap switches to synonym_paraphrase
@@ -321,15 +335,27 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
       errorTags: ['synonym_paraphrase'],
       deviceType: 'desktop-kb',
     });
-    const synPlan = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-01' });
+    const synPlan = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-01',
+      forceRebuild: true,
+    });
     expect(synPlan.playlist.find((s) => s.module === 'reading')?.filterTag).toBe('synonym_paraphrase');
 
     // Writing task1 / task2 alternates on consecutive days without aiOverride
     await seedProfile({
       mutedPlanModules: ['listening', 'reading', 'speaking'],
     });
-    const writeDayA = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-01' });
-    const writeDayB = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-02' });
+    const writeDayA = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-01',
+      forceRebuild: true,
+    });
+    const writeDayB = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-02',
+      forceRebuild: true,
+    });
     const modeA = writeDayA.playlist.find((s) => s.module === 'writing')?.filterTag;
     const modeB = writeDayB.playlist.find((s) => s.module === 'writing')?.filterTag;
     expect(new Set([modeA, modeB])).toEqual(new Set(['task1', 'task2']));
@@ -371,7 +397,11 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
         'fausa',
       ],
     });
-    const fallbackToIelts = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-01' });
+    const fallbackToIelts = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-01',
+      forceRebuild: true,
+    });
     expect(fallbackToIelts.playlist.length).toBeGreaterThanOrEqual(2);
     expect(['listening', 'reading', 'writing', 'speaking']).toContain(fallbackToIelts.playlist[1].module);
 
@@ -392,7 +422,11 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
         'speaking',
       ],
     });
-    const allMutedPure = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-01' });
+    const allMutedPure = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-01',
+      forceRebuild: true,
+    });
     expect(allMutedPure.playlist.length).toBeGreaterThanOrEqual(2);
     expect(['listening', 'reading', 'writing', 'speaking']).not.toContain(allMutedPure.playlist[1].module);
 
@@ -404,11 +438,19 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
       mutedPlanModules: [],
       pinnedPlanModule: 'sentence_builder',
     });
-    const evenDayPlan = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-01' });
+    const evenDayPlan = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-01',
+      forceRebuild: true,
+    });
     expect(evenDayPlan.playlist[1].module).toBe('sentence_builder');
     expect(evenDayPlan.playlist[1].badge).toContain('📌 本周主攻');
 
-    const oddDayPlan = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-02' });
+    const oddDayPlan = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-02',
+      forceRebuild: true,
+    });
     expect(oddDayPlan.playlist[1].module).not.toBe('sentence_builder');
 
     // 5) Pinned IELTS module is NEVER forced when pureEnglishMode === true
@@ -418,7 +460,11 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
       mutedPlanModules: [],
       pinnedPlanModule: 'writing',
     });
-    const purePinnedIelts = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-01' });
+    const purePinnedIelts = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-01',
+      forceRebuild: true,
+    });
     expect(purePinnedIelts.playlist.some((s) => s.module === 'writing')).toBe(false);
   });
 
@@ -479,7 +525,9 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
     // 3) 90m sprint track rotates all 6 foundation + all 4 IELTS skills without fixed pairing
     await seedProfile({ dailyMinutes: 90 });
     const plans90 = await Promise.all(
-      days14.map((dayKey) => buildOrUpdateDailyPlan(undefined, { manifest, dayKey }))
+      days14.map((dayKey) =>
+        buildOrUpdateDailyPlan(undefined, { manifest, dayKey, forceRebuild: true })
+      )
     );
     expect(new Set(plans90.map((p) => p.playlist[1]?.module)).size).toBe(6);
     const ielts90Seen = new Set(
@@ -494,7 +542,7 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
     });
     const listenTags = await Promise.all(
       days14.slice(0, 4).map(async (dayKey) => {
-        const p = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey });
+        const p = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey, forceRebuild: true });
         return p.playlist.find((s) => s.module === 'listening')?.filterTag;
       })
     );
@@ -506,7 +554,7 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
     });
     const readTraps = await Promise.all(
       days14.slice(0, 4).map(async (dayKey) => {
-        const p = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey });
+        const p = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey, forceRebuild: true });
         return p.playlist.find((s) => s.module === 'reading')?.filterTag;
       })
     );
@@ -583,11 +631,19 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
         exemptedAtomIds: [],
       },
     });
-    const boostD0 = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-10' });
+    const boostD0 = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-10',
+      forceRebuild: true,
+    });
     expect(boostD0.playlist[1].module).toBe('listening');
 
     await seedProfile({ dailyMinutes: 60 });
-    const highVocab60 = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-10' });
+    const highVocab60 = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-10',
+      forceRebuild: true,
+    });
     const vocabStep = highVocab60.playlist.find((s) => s.module === 'vocab_screener');
     expect(vocabStep?.title).toContain('搭配');
     expect(vocabStep?.title).toContain('同义替换');
@@ -648,5 +704,144 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
     const clinicStep = clinicFallbackPlan.playlist.find((s) => s.module === 'clinic');
     expect(clinicStep?.atomId).toBeTruthy();
     expect(clinicStep?.atomId?.startsWith('atom:clinic:phonetics_')).toBe(false);
+    expect(clinicStep?.stepId).toBe(
+      buildFlowStepId('clinic', '2026-12-27', clinicStep?.atomId)
+    );
+  });
+
+  it('V9 PR-1.4: locks daily plan snapshot mid-day (preserving atomId/itemIds & L1_API/L1_CLIPBOARD source), rebuilds only on forceRebuild, encodes 1:1 clinic step IDs, and auto-checks zero-due FSRS after >=10 screened/enrolled words', async () => {
+    const starter = CorpusPackSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(PACKS_DIR, 'starter_public.json'), 'utf-8'))
+    );
+    const manifest = V8ManifestSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(PACKS_DIR, 'v8/manifest.json'), 'utf-8'))
+    );
+    await upsertCorpusPack(starter);
+
+    // 1) Initial morning plan with clinic + listening main steps
+    await seedProfile({
+      targetLevel: 'ielts_65_70',
+      pureEnglishMode: false,
+      dailyMinutes: 60,
+      pinnedPlanModule: 'clinic',
+      pinnedAtDayKey: '2026-12-29',
+      mutedPlanModules: ['reading', 'writing', 'speaking'],
+    });
+    const morningPlan = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-29',
+    });
+    const morningClinic = morningPlan.playlist.find(
+      (s) => s.module === 'clinic' && !s.isRemediation
+    )!;
+    const morningListen = morningPlan.playlist.find((s) => s.module === 'listening')!;
+    expect(morningClinic.atomId).toBeTruthy();
+    expect(morningClinic.stepId).toBe(
+      `step_clinic_${morningClinic.atomId}_2026-12-29`
+    );
+    expect(morningListen.itemIds?.length).toBeGreaterThan(0);
+
+    // Mid-day: learner masters morningClinic.atomId AND makes new listening mistakes
+    await recordAtomProgress({
+      atomId: morningClinic.atomId!,
+      domain: 'clinic',
+      score: 100,
+      markMastered: true,
+    });
+    await recordMistakeEvent({
+      module: 'listening',
+      itemId: 'midday_lis_1',
+      target: 'accommodation',
+      userInput: 'acommodation',
+      errorTags: ['double_consonant'],
+      deviceType: 'desktop-kb',
+    });
+
+    // Mid-day refresh WITHOUT forceRebuild MUST preserve main steps' atomId & itemIds 100%!
+    const middayRefreshed = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-29',
+    });
+    const refreshedClinic = middayRefreshed.playlist.find(
+      (s) => s.module === 'clinic' && !s.isRemediation
+    )!;
+    const refreshedListen = middayRefreshed.playlist.find((s) => s.module === 'listening')!;
+    expect(refreshedClinic.atomId).toBe(morningClinic.atomId);
+    expect(refreshedClinic.stepId).toBe(morningClinic.stepId);
+    expect(refreshedListen.itemIds).toEqual(morningListen.itemIds);
+    expect(refreshedListen.filterTag).toBe(morningListen.filterTag);
+
+    // 1:1 Clinic step matching: completing an UNRELATED clinic atom does NOT mark morningClinic done!
+    expect(
+      isFlowStepCompleted(refreshedClinic, [
+        'step_clinic_atom:clinic:out_punctuation_splice_2026-12-29',
+      ])
+    ).toBe(false);
+    expect(
+      isFlowStepCompleted(refreshedClinic, [
+        `step_clinic_${morningClinic.atomId}_2026-12-29`,
+      ])
+    ).toBe(true);
+
+    // 2) Applying L1_API / L1_CLIPBOARD plan and then calling mid-day refresh MUST NOT overwrite source back to L0_LOCAL!
+    const aiPlan = await buildOrUpdateDailyPlan(
+      {
+        source: 'L1_CLIPBOARD',
+        payload: {
+          encouragementHeadline: 'AI 定制冲刺课表',
+          encouragementSummary: '优先扫清双写与同义改写盲区',
+          newCardsQuota: 8,
+          focusListeningTag: 'double_consonant',
+          focusReadingTrap: 'synonym_paraphrase',
+          recommendedOutputMode: 'writing_task2',
+        },
+      },
+      { manifest, dayKey: '2026-12-29' }
+    );
+    expect(aiPlan.source).toBe('L1_CLIPBOARD');
+    expect(aiPlan.headline).toBe('AI 定制冲刺课表');
+
+    const afterMiddayRefresh = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-29',
+    });
+    expect(afterMiddayRefresh.source).toBe('L1_CLIPBOARD');
+    expect(afterMiddayRefresh.headline).toBe('AI 定制冲刺课表');
+    expect(afterMiddayRefresh.newCardsQuota).toBe(8);
+
+    // 3) Explicit user click "重新生成今日清单" (forceRebuild: true) DOES rebuild from scratch
+    const rebuiltPlan = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-29',
+      forceRebuild: true,
+    });
+    expect(rebuiltPlan.source).toBe('L0_LOCAL');
+    const rebuiltClinic = rebuiltPlan.playlist.find(
+      (s) => s.module === 'clinic' && !s.isRemediation
+    )!;
+    expect(rebuiltClinic.atomId).not.toBe(morningClinic.atomId);
+
+    // 4) Zero due cards + screening/enrolling >= 10 words automatically checks off today's FSRS step
+    const todayKey = getStudyDayKey();
+    for (let i = 1; i <= 9; i++) {
+      await recordVocabScreening(`rv_auto_${i}`, 'rehab', 'known');
+    }
+    expect((await db.dailyActivity.get(todayKey))?.completedSteps || []).not.toContain(
+      buildFlowStepId('fsrs', todayKey)
+    );
+    await addOrGetFsrsCard({
+      itemId: 'rv_auto_10',
+      source: '分级词库',
+      cardType: 'vocab',
+      snapshot: {
+        word: 'resilient',
+        cardKind: 'reading_synonym',
+        prompt: 'resilient',
+        answers: ['有韧性的'],
+      },
+    });
+    expect((await db.dailyActivity.get(todayKey))?.completedSteps || []).toContain(
+      buildFlowStepId('fsrs', todayKey)
+    );
   });
 });

@@ -409,11 +409,15 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={onRefreshL0Plan}
+              data-force-rebuild-plan="true"
+              onClick={() => {
+                onRefreshL0Plan();
+                onNotify?.('已重新生成今日清单！');
+              }}
               className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-xs font-bold inline-flex items-center gap-1.5"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>重排清单</span>
+              <span>重新生成今日清单</span>
             </button>
           </div>
         </div>

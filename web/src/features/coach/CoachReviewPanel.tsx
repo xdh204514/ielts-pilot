@@ -90,14 +90,14 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
           <button
             type="button"
             onClick={async () => {
-              await buildOrUpdateDailyPlan();
+              await buildOrUpdateDailyPlan(undefined, { forceRebuild: true });
               onPlanUpdated();
               onNotify('已根据最新薄弱项与课程进度重新生成今日清单！');
             }}
             className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-xs font-bold inline-flex items-center gap-1.5 transition"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-            <span>重排今日清单</span>
+            <span>重新生成今日清单</span>
           </button>
         </div>
 

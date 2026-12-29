@@ -1,6 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Mic, RotateCcw, Square, Zap } from 'lucide-react';
-import { db, nextMonotonicTimestamp, recordPracticeActivity } from '../../db/db';
+import {
+  buildFlowStepId,
+  db,
+  markFlowStepDone,
+  nextMonotonicTimestamp,
+  recordPracticeActivity,
+} from '../../db/db';
 import { compareFluency432Rounds, type Fluency432RoundInput } from '../../engine/speakingMetrics';
 import { playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
 import { saveSpeakingTakeWithRetention, startRecordingCountdown } from './speakingTimer';
@@ -178,7 +184,11 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
           durationSec: durSec,
           transcript: liveTranscriptRef.current || roundTranscripts[roundNum] || undefined,
         });
-        await recordPracticeActivity({ field: 'outputCount', delta: 1 });
+        await recordPracticeActivity({
+          field: 'outputCount',
+          delta: 1,
+          completedStepId: roundNum === 3 ? buildFlowStepId('speaking') : undefined,
+        });
 
         setRoundDurations((prev) => ({ ...prev, [roundNum]: durSec }));
         setIsRecording(false);
@@ -220,6 +230,13 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
         transcript: text.trim() || undefined,
         updatedAt: nextMonotonicTimestamp(latest.updatedAt),
       });
+    }
+    if (roundNum === 3 && text.trim().length >= 20) {
+      try {
+        await markFlowStepDone(buildFlowStepId('speaking'));
+      } catch {
+        // Non-blocking daily checkoff
+      }
     }
   };
 
