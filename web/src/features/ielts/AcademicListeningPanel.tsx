@@ -20,6 +20,7 @@ import {
   recordPracticeActivity,
 } from '../../db/db';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
+import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
 import { formatUnifiedTopicLabel } from '../../engine/semanticTokens';
 import { shuffleOptions } from '../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
@@ -56,11 +57,16 @@ export function gradeAcademicListeningQuestion(
       expectedDisplay: expectedText,
     };
   }
-  // Strict single-word gap match (zero morphology/plural/digit leniency per Guardrails §4.2)
-  const normUser = clean.toLowerCase().replace(/\s+/g, ' ');
-  const normExpected = q.answer.trim().toLowerCase().replace(/\s+/g, ' ');
+  // Unified English slot grading (smart apostrophes, hyphens, optional brackets, UK/US pairs; strict Guardrails §4.2 on number/tense/digits)
+  const acceptedAnswers = (q as V8AcademicListeningQuestion & { acceptedAnswers?: string[] })
+    .acceptedAnswers;
+  const graded = gradeEnglishInput(clean, {
+    expected: q.answer,
+    acceptedAnswers,
+    mode: 'slot',
+  });
   return {
-    correct: normUser === normExpected,
+    correct: graded.isCorrect,
     expectedDisplay: q.answer.trim(),
   };
 }

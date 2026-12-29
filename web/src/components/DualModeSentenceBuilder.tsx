@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { playPronunciation } from '../engine/audioEngine';
+import {
+  gradeEnglishInput,
+  normalizeEnglishAnswerText,
+} from '../engine/gradeEnglishInput';
 import { shuffleArray } from '../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../engine/soundEffects';
 import { LocalGrammarHintsPanel } from './LocalGrammarHintsPanel';
-import {
-  formatDisplaySentence,
-  normalizeSentenceForComparison,
-} from '../features/drills/grading';
+import { formatDisplaySentence } from '../features/drills/grading';
 import type { DrillResult } from '../types/curriculum';
 import type { SourceMeta } from '../types/pack';
 
@@ -31,7 +32,11 @@ export interface DualModeSentenceBuilderProps {
 }
 
 function cleanWordForTyping(raw: string): string {
-  return raw.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '').toLowerCase();
+  return normalizeEnglishAnswerText(raw, {
+    mode: 'word_token',
+    allowUkUsVariants: false,
+    allowHyphenSpaceEquivalence: false,
+  });
 }
 
 export function detectDefaultSentenceInputMode(defaultTouchMode?: boolean): 'chunks' | 'keyboard' {
@@ -153,8 +158,10 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
     const nextAttempts = attemptsCount + 1;
     setAttemptsCount(nextAttempts);
 
-    const isMatch =
-      normalizeSentenceForComparison(assembledRaw) === normalizeSentenceForComparison(fullSentence);
+    const isMatch = gradeEnglishInput(assembledRaw, {
+      expected: fullSentence,
+      mode: 'sentence',
+    }).isCorrect;
 
     if (isMatch) {
       setCompletedOk(true);
@@ -223,10 +230,12 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
     if (completedOk || revealed) return;
     const targetRaw = sentenceWords[wordCursor];
     if (!targetRaw) return;
-    const expectedClean = cleanWordForTyping(targetRaw);
-    const userClean = cleanWordForTyping(rawVal);
+    const isWordOk = gradeEnglishInput(rawVal, {
+      expected: targetRaw,
+      mode: 'word_token',
+    }).isCorrect;
 
-    if (userClean === expectedClean) {
+    if (isWordOk) {
       playKeyClick();
       const nextIdx = wordCursor + 1;
       setCurrentTyped('');
@@ -266,16 +275,19 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
     if (inputMode === 'chunks') {
       const mismatchPos = pickedPoolIndices.findIndex(
         (pIdx, slot) =>
-          normalizeSentenceForComparison(poolBlocks[pIdx]?.text || '') !==
-          normalizeSentenceForComparison(chunks[slot] || '')
+          !gradeEnglishInput(poolBlocks[pIdx]?.text || '', {
+            expected: chunks[slot] || '',
+            mode: 'sentence',
+          }).isCorrect
       );
       const validPicked =
         mismatchPos === -1 ? pickedPoolIndices : pickedPoolIndices.slice(0, mismatchPos);
       if (validPicked.length >= chunks.length) return;
-      const neededNorm = normalizeSentenceForComparison(chunks[validPicked.length]);
+      const neededChunk = chunks[validPicked.length] || '';
       const nextPoolIdx = poolBlocks.findIndex(
         (b, idx) =>
-          !validPicked.includes(idx) && normalizeSentenceForComparison(b.text) === neededNorm
+          !validPicked.includes(idx) &&
+          gradeEnglishInput(b.text, { expected: neededChunk, mode: 'sentence' }).isCorrect
       );
       if (nextPoolIdx >= 0) {
         playKeyClick();
@@ -568,7 +580,10 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                         commitCurrentWord(v.trim());
                       } else {
                         setCurrentTyped(v);
-                        if (cleanWordForTyping(v) === cleanWordForTyping(w) && idx === sentenceWords.length - 1) {
+                        if (
+                          idx === sentenceWords.length - 1 &&
+                          gradeEnglishInput(v, { expected: w, mode: 'word_token' }).isCorrect
+                        ) {
                           commitCurrentWord(v);
                         }
                       }

@@ -211,6 +211,27 @@ def load_morphynet_families(
     ]
     mn_path = next((p for p in candidates if p.exists() and p.stat().st_size > 1000), None)
     mn_pos_map = {"N": "n.", "V": "v.", "J": "adj.", "R": "adv."}
+    false_pairs = {
+        ("afford", "forth"),
+        ("attend", "tend"),
+        ("ban", "banner"),
+        ("bear", "berth"),
+        ("belong", "long"),
+        ("bite", "bitter"),
+        ("catch", "catchment"),
+        ("important", "import"),
+        ("join", "junction"),
+        ("let", "letter"),
+        ("likely", "like"),
+        ("offer", "off"),
+        ("rate", "ratable"),
+        ("refuse", "fuse"),
+        ("rise", "riser"),
+        ("show", "shower"),
+        ("stand", "understand"),
+        ("stop", "top"),
+        ("understand", "stand"),
+    }
     graph: Dict[str, Dict[str, str]] = defaultdict(dict)
 
     if mn_path:
@@ -223,6 +244,8 @@ def load_morphynet_families(
                 base_pos_raw, deriv_pos_raw = parts[2].strip().upper(), parts[3].strip().upper()
                 morpheme = parts[4].strip().lower().strip("-")
                 if base == deriv or not base.isalpha() or not deriv.isalpha():
+                    continue
+                if (base, deriv) in false_pairs or (deriv, base) in false_pairs:
                     continue
                 if base not in target_words and deriv not in target_words:
                     continue

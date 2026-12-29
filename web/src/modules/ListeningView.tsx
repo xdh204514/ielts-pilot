@@ -13,11 +13,11 @@ import {
   isListeningZhSpoilerItem,
 } from '../db/schema';
 import { playPronunciation } from '../engine/audioEngine';
+import { gradeEnglishInput } from '../engine/gradeEnglishInput';
 import { lookupWordSyllables } from '../engine/wordLookup';
 import { playErrorThud, playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
 import {
   computePureCharDiff,
-  isAnswerAccepted,
   stripLeadingOptionalBracket,
   type PureSpellDiffResult,
 } from '../engine/spellDiff';
@@ -213,7 +213,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
     if (!currentItem) return;
     const cleanVal = typed.trim();
 
-    if (isAnswerAccepted(currentItem.answers, cleanVal)) {
+    if (gradeEnglishInput(cleanVal, { acceptedAnswers: currentItem.answers }).isCorrect) {
       playSuccessDing();
       const latency = firstKeyAtRef.current
         ? Math.max(180, firstKeyAtRef.current - promptShownAtRef.current)

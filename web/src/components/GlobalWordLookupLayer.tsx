@@ -8,6 +8,7 @@ import { playSuccessDing } from '../engine/soundEffects';
 import {
   extractSentenceContainingWord,
   inferLookupSourceLabelFromContext,
+  isMisspellingLookupEntry,
   lookupEnglishWord,
   sanitizeLookupToken,
   subscribeGlobalWordLookup,
@@ -163,7 +164,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
 
   // V8.2 Word Passport: auto-append real encounter context whenever lookup hits an existing FSRS card
   useEffect(() => {
-    if (!existingCard || !activeQuery?.contextSentence) {
+    if (!existingCard || !activeQuery?.contextSentence || isMisspellingLookupEntry(result)) {
       setPassportRecordedCount(null);
       return;
     }
@@ -344,7 +345,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   }, [activeQuery, result, loading]);
 
   const handleEnrollWord = async () => {
-    if (!result) return;
+    if (!result || isMisspellingLookupEntry(result)) return;
     const word = result.headword;
     const resolvedSource = activeQuery?.sourceLabel || inferLookupSourceLabelFromContext(null);
     const usage = result.usageInfo;
@@ -793,30 +794,39 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                       ? '离线源：Kaikki/MorphyNet (CC-BY-SA-4.0)'
                       : '离线核心词典'}
                 </span>
-                <button
-                  type="button"
-                  disabled={Boolean(existingCard)}
-                  onClick={() => void handleEnrollWord()}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition ${
-                    existingCard
-                      ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 cursor-default'
-                      : 'bg-blue-600 hover:bg-blue-700 text-white shadow-2xs'
-                  }`}
-                >
-                  {existingCard ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>已收入复习本</span>
-                    </>
-                  ) : (
-                    <>
-                      <BookPlus className="w-3.5 h-3.5" />
-                      <span>
-                        {activeQuery.contextSentence ? '+ 连同当前语境收入复习本' : '+ 收入复习本'}
-                      </span>
-                    </>
-                  )}
-                </button>
+                {isMisspellingLookupEntry(result) ? (
+                  <span
+                    data-lookup-misspelling-guard="true"
+                    className="px-3 py-1.5 rounded-xl bg-amber-500/12 text-amber-800 dark:text-amber-300 text-[11px] font-bold"
+                  >
+                    ⚠️ 错拼提示词条，不可加入复习本
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={Boolean(existingCard)}
+                    onClick={() => void handleEnrollWord()}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition ${
+                      existingCard
+                        ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 cursor-default'
+                        : 'bg-blue-600 hover:bg-blue-700 text-white shadow-2xs'
+                    }`}
+                  >
+                    {existingCard ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>已收入复习本</span>
+                      </>
+                    ) : (
+                      <>
+                        <BookPlus className="w-3.5 h-3.5" />
+                        <span>
+                          {activeQuery.contextSentence ? '+ 连同当前语境收入复习本' : '+ 收入复习本'}
+                        </span>
+                      </>
+                    )}
+                  </button>
+                )}
               </div>
             )}
           </div>

@@ -1,4 +1,10 @@
 import type { ErrorTag } from '../types/pack';
+import {
+  expandOptionalAnswerBrackets,
+  gradeEnglishInput,
+  normalizeEnglishAnswerText,
+  normalizeSmartQuotesAndDashes,
+} from './gradeEnglishInput';
 
 export interface DiffSegment {
   type: 'eq' | 'missing' | 'extra';
@@ -12,37 +18,17 @@ export interface PureSpellDiffResult {
 }
 
 export function normalizeAnswerToken(raw: string): string {
-  return (raw || '')
-    .toLowerCase()
-    .replace(/[-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return normalizeEnglishAnswerText(raw || '', { mode: 'slot' });
 }
 
 // Expands official Cambridge IELTS optional bracket notation, e.g.
 // "(a) youth hostel" -> ["youth hostel", "a youth hostel"]
 export function expandOptionalBrackets(pattern: string): string[] {
-  const match = pattern.match(/\(([^)]+)\)/);
-  if (!match) {
-    return [normalizeAnswerToken(pattern)];
-  }
-  const withoutOpt = pattern.replace(match[0], '');
-  const withOpt = pattern.replace(match[0], match[1]);
-  return Array.from(new Set([...expandOptionalBrackets(withoutOpt), ...expandOptionalBrackets(withOpt)])).filter(
-    Boolean
-  );
+  return expandOptionalAnswerBrackets(pattern || '', { mode: 'slot' });
 }
 
 export function isAnswerAccepted(acceptedAnswers: string[], userInput: string): boolean {
-  const normUser = normalizeAnswerToken(userInput);
-  if (!normUser) return false;
-  for (const candidate of acceptedAnswers) {
-    const variants = expandOptionalBrackets(candidate);
-    if (variants.includes(normUser)) {
-      return true;
-    }
-  }
-  return false;
+  return gradeEnglishInput(userInput, { acceptedAnswers }).isCorrect;
 }
 
 export function stripLeadingOptionalBracket(s: string): string {
@@ -101,8 +87,8 @@ function isSilentLetterAt(tl: string, idx: number): boolean {
 
 // 100% Pure, Side-Effect-Free Dynamic Programming LCS Character Diff & IELTS Error Classifier
 export function computePureCharDiff(rawTarget: string, rawInput: string): PureSpellDiffResult {
-  const a = stripLeadingOptionalBracket(rawTarget);
-  const b = (rawInput || '').trim();
+  const a = normalizeSmartQuotesAndDashes(stripLeadingOptionalBracket(rawTarget));
+  const b = normalizeSmartQuotesAndDashes((rawInput || '').trim());
   const m = a.length;
   const n = b.length;
 

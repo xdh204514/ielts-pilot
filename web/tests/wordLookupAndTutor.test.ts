@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { describe, expect, it, vi } from 'vitest';
 import { registerAudioStopHook, stopAllAudio } from '../src/engine/audioEngine';
 import { resolveDefaultEdgeApiOrigin } from '../src/engine/ttsProviders';
@@ -159,19 +160,47 @@ describe('Word Lookup Engine & Grounded Slide Tutor', () => {
     expect(goodPost.headers.get('Access-Control-Allow-Origin')).toBe('https://ielts.204514.xyz');
   });
 
-  it('validates production lookup_dict.json data hygiene, mirror API routing, and audio stop hooks', () => {
+  it('validates production 25k-30k lookup_dict.json (<950KB gzip), content-hash manifest sync, Safari lookbehind hygiene, and audio stop hooks', () => {
     const dictPath = path.resolve(__dirname, '../public/packs/lookup_dict.json');
-    const realPack = JSON.parse(fs.readFileSync(dictPath, 'utf-8')) as LookupDictPack;
+    const rawBuf = fs.readFileSync(dictPath);
+    const gzBytes = zlib.gzipSync(rawBuf, { level: 9 }).byteLength;
+    expect(gzBytes).toBeLessThan(950 * 1024);
+
+    const realPack = JSON.parse(rawBuf.toString('utf-8')) as LookupDictPack;
     const keys = Object.keys(realPack.entries);
-    expect(keys.length).toBeGreaterThan(8000);
+    expect(keys.length).toBeGreaterThanOrEqual(25000);
+    expect(keys.length).toBeLessThanOrEqual(30000);
+
+    const manifest = JSON.parse(
+      fs.readFileSync(path.resolve(__dirname, '../public/packs/v8/manifest.json'), 'utf-8')
+    ) as { contentVersions: Record<string, string> };
+    expect(manifest.contentVersions.lookup_dict).toBe(realPack.version);
 
     for (const [k, row] of Object.entries(realPack.entries)) {
       expect(/^[a-z]/.test(k)).toBe(true);
       expect(Boolean(row.pos && row.pos.trim())).toBe(true);
+      expect(Boolean(row.zh && row.zh.trim())).toBe(true);
       if (row.p) {
         expect(row.p.includes('ә')).toBe(false);
         expect(row.p.includes(':')).toBe(false);
       }
+    }
+
+    // Lossless seed preservation + newly merged ECDICT & CMUdict stress-aligned academic headwords
+    expect(realPack.entries.mitigate?.note).toContain('mitigate');
+    expect(realPack.entries.accomodation?.pos).toBe('错拼提示');
+    expect(realPack.entries.commemorate?.s).toBe('com·ME·mo·rate');
+    expect(realPack.entries.jurisdiction?.zh).toBeTruthy();
+
+    // Zero Safari-crashing regex lookbehinds in wordLookup.ts, byocEngine.ts, and gradeEnglishInput.ts
+    for (const relSrc of [
+      '../src/engine/wordLookup.ts',
+      '../src/engine/byocEngine.ts',
+      '../src/engine/gradeEnglishInput.ts',
+    ]) {
+      const code = fs.readFileSync(path.resolve(__dirname, relSrc), 'utf-8');
+      expect(code).not.toContain('(?<=');
+      expect(code).not.toContain('(?<!');
     }
 
     const rec = resolveWordSync('recorded', realPack);

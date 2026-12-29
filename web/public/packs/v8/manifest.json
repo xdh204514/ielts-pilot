@@ -4,15 +4,16 @@
   "contentVersions": {
     "starter_public": "8.0.0-2132e3bd2bfdec03",
     "reading_vocab_core": "8.0.0-3208a5b6e854da83",
+    "lookup_dict": "8.0.0-283022f213a8aa11",
     "cat_placement": "8.0.0-5a1501be30d5fcb2",
     "foundation_spine": "8.0.0-7cfdcee47da02a48",
     "ielts_guides": "8.0.0-94348a75f6764e31",
     "ielts_drills": "8.0.0-af1fced5086659b4",
     "paraphrase_bank": "8.0.0-8a55f7c260b4cbd5",
     "sentences_100": "8.0.0-502e831345641725",
-    "clinic_spelling_units": "8.0.0-4686ce6a75602069",
-    "root_lookup_index": "8.0.0-aaa47f2ddf3d24d9",
-    "word_usage_index": "3a30ce28f2105eed",
+    "clinic_spelling_units": "8.0.0-7745cb72fd715411",
+    "root_lookup_index": "8.0.0-9c4c782321d0a611",
+    "word_usage_index": "8cb535f15108cf52",
     "general_chunks": "f0208c97d1128b9e",
     "roots_drills": "8.0.0-e474c28454117642",
     "clinic_output_cards": "8.0.0-4d1bd6f471de5702",
@@ -613,5 +614,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-334ce2f75b16da8a"
+  "version": "8.0.0-937127da8a598961"
 }

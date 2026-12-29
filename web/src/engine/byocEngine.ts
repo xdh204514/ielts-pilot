@@ -8,6 +8,7 @@ import type {
   V8RootLookupIndex,
 } from '../types/v8';
 import {
+  isMisspellingLookupEntry,
   resolveRootInfoSync,
   resolveWordSync,
   sanitizeLookupToken,
@@ -15,6 +16,53 @@ import {
 } from './wordLookup';
 
 export const MAX_BYOC_CHUNK_CHARS = 24_000;
+export const BYOC_OOV_PLACEHOLDER_ZH = '（暂未命中离线词典，请先补充释义后再加入复习本）';
+
+const OOV_PLACEHOLDER_RE =
+  /暂未命中离线词典|未收录本地核心词典|未收录在?本地|暂无释义|^语境核心词$|^oov$/i;
+
+export function isByocPlaceholderDefinition(
+  zh?: string | null,
+  headword?: string | null
+): boolean {
+  const clean = (zh || '').trim();
+  if (!clean) return true;
+  if (OOV_PLACEHOLDER_RE.test(clean)) return true;
+  const stripped = clean.replace(/^[\s()（）[\]【】.,;:'"-]+|[\s()（）[\]【】.,;:'"-]+$/g, '');
+  if (!stripped) return true;
+  if (headword && stripped.toLowerCase() === headword.trim().toLowerCase()) {
+    return true;
+  }
+  return false;
+}
+
+export function canEnrollByocWordToFsrs(params: {
+  headword: string;
+  zh?: string | null;
+  customZh?: string | null;
+  pos?: string | null;
+}): { ok: boolean; effectiveZh: string; reason?: string } {
+  if (isMisspellingLookupEntry({ pos: params.pos })) {
+    return {
+      ok: false,
+      effectiveZh: '',
+      reason: '常见错拼提示词条不能加入复习本',
+    };
+  }
+  const customClean = (params.customZh || '').trim();
+  if (customClean && !isByocPlaceholderDefinition(customClean, params.headword)) {
+    return { ok: true, effectiveZh: customClean };
+  }
+  const baseClean = (params.zh || '').trim();
+  if (baseClean && !isByocPlaceholderDefinition(baseClean, params.headword)) {
+    return { ok: true, effectiveZh: baseClean };
+  }
+  return {
+    ok: false,
+    effectiveZh: '',
+    reason: '未收录词缺少真实释义，请先补充中文释义后再加入复习本',
+  };
+}
 
 const COMMON_STOPWORDS = new Set<string>([
   'the', 'be', 'to', 'of', 'and', 'a', 'in', 'that', 'have', 'i', 'it', 'for', 'not', 'on', 'with',
@@ -50,6 +98,7 @@ export interface ByocWordItem {
   pos: string;
   zh: string;
   phonetic: string;
+  isOov?: boolean;
   status: 'known' | 'enrolled' | 'unknown';
   rootInfo?: RootLookupEntry;
   sampleSentence: string;
@@ -163,7 +212,8 @@ function splitByocSentences(text: string): string[] {
   const out: string[] = [];
   for (const para of rawParas) {
     const segs = para
-      .split(/(?<=[.!?])\s+(?=[A-Z"“‘(0-9])/)
+      .replace(/([.!?])\s+(?=[A-Z"“‘(0-9])/g, '$1\n')
+      .split('\n')
       .map((s) => s.trim())
       .filter(Boolean);
     for (const seg of segs) {
@@ -288,6 +338,7 @@ export function analyzeByocCorpus(params: {
       }
 
       const existing = wordMap.get(headword);
+      const isOovWord = !resolved || isMisspellingLookupEntry(resolved);
       if (existing) {
         existing.count += 1;
       } else {
@@ -296,9 +347,13 @@ export function analyzeByocCorpus(params: {
           surface: clean,
           count: 1,
           cefr,
-          pos: resolved?.pos || '',
-          zh: resolved?.zh || '未收录本地核心词典（可点选查词或结合上下文理解）',
+          pos: isMisspellingLookupEntry(resolved) ? '' : resolved?.pos || '',
+          zh:
+            resolved && !isMisspellingLookupEntry(resolved) && resolved.zh?.trim()
+              ? resolved.zh
+              : BYOC_OOV_PLACEHOLDER_ZH,
           phonetic: resolved?.phonetic || '',
+          isOov: isOovWord,
           status,
           rootInfo,
           sampleSentence: sText.length > 220 ? `${sText.slice(0, 217).trim()}...` : sText,

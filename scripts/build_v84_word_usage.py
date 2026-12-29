@@ -22,6 +22,46 @@ OUTPUT_PATH = ROOT / "web" / "public" / "packs" / "v8" / "word_usage_index.json"
 
 MAX_RAW_BYTES = 60 * 1024  # Strictly <= 60 KB
 
+# Block false cognates, opaque archaic compounds, and spurious MorphyNet splits
+FALSE_DERIVATIVE_PAIRS = {
+    ("afford", "forth"),
+    ("attend", "tend"),
+    ("ban", "banner"),
+    ("bear", "berth"),
+    ("belong", "long"),
+    ("bite", "bitter"),
+    ("catch", "catchment"),
+    ("important", "import"),
+    ("join", "junction"),
+    ("let", "letter"),
+    ("likely", "like"),
+    ("offer", "off"),
+    ("rate", "ratable"),
+    ("refuse", "fuse"),
+    ("rise", "riser"),
+    ("show", "shower"),
+    ("stand", "understand"),
+    ("stop", "top"),
+    ("understand", "stand"),
+}
+
+CURATED_FAMILY_REPLACEMENTS: Dict[str, List[Dict[str, str]]] = {
+    "attend": [
+        {"word": "attendance", "pos": "n.", "zh": "出勤"},
+        {"word": "attention", "pos": "n.", "zh": "注意"},
+    ],
+    "important": [
+        {"word": "importance", "pos": "n.", "zh": "重要性"},
+    ],
+    "refuse": [
+        {"word": "refusal", "pos": "n.", "zh": "拒绝"},
+    ],
+}
+
+CURATED_FAMILY_GLOSS_FIXES: Dict[tuple[str, str], str] = {
+    ("allow", "allowance"): "津贴，限额",
+}
+
 
 def _sha256_short(payload: object) -> str:
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -72,16 +112,22 @@ def build_word_usage_pack() -> Dict[str, Any]:
                 "right": str(pf["right"]).strip(),
                 "noteZh": str(pf["noteZh"]).strip(),
             }
-        if item.get("family"):
-            entry["family"] = [
-                {
-                    "word": str(f["word"]).strip().lower(),
-                    "pos": str(f["pos"]).strip(),
-                    "zh": str(f["zh"]).strip(),
-                }
-                for f in item["family"][:4]
-                if f.get("word") and f.get("pos") and f.get("zh")
-            ]
+        raw_family = CURATED_FAMILY_REPLACEMENTS.get(word, item.get("family") or [])
+        if raw_family:
+            fam_cleaned: List[Dict[str, str]] = []
+            for f in raw_family[:4]:
+                fw = str(f.get("word") or "").strip().lower()
+                fp = str(f.get("pos") or "").strip()
+                fz = CURATED_FAMILY_GLOSS_FIXES.get((word, fw), str(f.get("zh") or "").strip())
+                if not (fw and fp and fz):
+                    continue
+                if (word, fw) in FALSE_DERIVATIVE_PAIRS or (fw, word) in FALSE_DERIVATIVE_PAIRS:
+                    continue
+                if lookup_entries and fw not in lookup_entries:
+                    continue
+                fam_cleaned.append({"word": fw, "pos": fp, "zh": fz})
+            if fam_cleaned:
+                entry["family"] = fam_cleaned
         if item.get("collocations"):
             entry["collocations"] = [
                 {"en": str(c["en"]).strip(), "zh": str(c["zh"]).strip()}

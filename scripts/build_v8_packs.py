@@ -25,9 +25,10 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Set, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -349,6 +350,155 @@ def sha256_short(payload: object) -> str:
     return hashlib.sha256(raw).hexdigest()[:16]
 
 
+SPELLING_DAY_MONTH_RE = re.compile(
+    r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
+    r"january|february|march|april|may|june|july|august|september|october|november|december)\b",
+    re.IGNORECASE,
+)
+SPELLING_POSTCODE_OR_CODE_RE = re.compile(
+    r"^(?:[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}|[A-Z]{1,4}-?\d{2,4})$",
+    re.IGNORECASE,
+)
+SPELLING_CONSONANT_IES_RE = re.compile(r"[bcdfghjklmnpqrstvwxz]ies$", re.IGNORECASE)
+
+
+def partition_clean_spelling_units(listening_items: List[Dict[str, Any]]) -> Dict[str, List[str]]:
+    """
+    Strictly partition listening spelling items across the 6 clinic units with ZERO cross-contamination:
+      1. spell_dates_days        : strictly dates, days of week, and months
+      2. spell_letters_postcodes : postcodes, alphanumeric codes, and spelled names/streets (zero days/months)
+      3. spell_numbers_currency  : pure numbers, currency amounts, and clock times (zero dates/days/months/postcodes)
+      4. spell_plurals           : plural nouns including ordinary consonant+ies$ plurals (zero proper names/digits)
+      5. spell_double_consonant  : general double-consonant words (zero proper names/digits)
+      6. spell_silent_suffixes   : silent-letter & ei/ie/ance/ence/able/ible words (zero digits & zero consonant+ies$)
+    """
+    buckets: Dict[str, List[str]] = {bp["atomId"]: [] for bp in SPELLING_CLINIC_BLUEPRINTS}
+    for it in listening_items:
+        iid = it["itemId"]
+        word = str(it.get("word") or "").strip()
+        rs: Set[str] = set(it.get("rules") or [])
+        has_digit = any(ch.isdigit() for ch in word)
+        has_day_month = bool(SPELLING_DAY_MONTH_RE.search(word)) or bool(rs & {"dates", "days_months"})
+        is_code_or_letter = ("letter_spelling" in rs and not has_day_month) or bool(
+            SPELLING_POSTCODE_OR_CODE_RE.match(word)
+        )
+
+        if has_day_month:
+            buckets["atom:clinic:spell_dates_days"].append(iid)
+        elif is_code_or_letter:
+            buckets["atom:clinic:spell_letters_postcodes"].append(iid)
+        elif (rs & {"numbers", "currency_time"}) or has_digit:
+            buckets["atom:clinic:spell_numbers_currency"].append(iid)
+        elif "plural" in rs or bool(SPELLING_CONSONANT_IES_RE.search(word)):
+            buckets["atom:clinic:spell_plurals"].append(iid)
+        elif "double_consonant" in rs:
+            buckets["atom:clinic:spell_double_consonant"].append(iid)
+        elif rs & {"silent_letter", "ei_ie", "ance_ence", "able_ible"}:
+            buckets["atom:clinic:spell_silent_suffixes"].append(iid)
+
+    return buckets
+
+
+ROOT_INDEX_DROP_FALSE_AFFIX_WORDS: Set[str] = {
+    "audio",
+    "audit",
+    "auditorium",
+    "chronicle",
+    "credit",
+    "creed",
+    "curriculum",
+    "format",
+    "formula",
+    "gender",
+    "gene",
+    "grade",
+    "manipulate",
+    "manipulation",
+    "pulse",
+    "script",
+    "sense",
+    "solve",
+    "spectacle",
+    "state",
+    "status",
+    "visit",
+}
+
+ROOT_INDEX_FORMULA_FIXES: Dict[str, str] = {
+    "absolute": "ab- + solv",
+    "accredit": "ad- + cred",
+    "appendix": "ad- + pend",
+    "aspect": "ad- + spect",
+    "capability": "cap + -able + -ity",
+    "credibility": "cred + -ible + -ity",
+    "deposit": "de- + pos",
+    "discredit": "dis- + cred",
+    "explicit": "ex- + plic",
+    "facilitate": "fac + -ile + -ate",
+    "financial": "fin + -ance + -ial",
+    "flexibility": "flex + -ible + -ity",
+    "implicit": "im- + plic",
+    "influential": "in- + flu + -ent + -ial",
+    "management": "man + -age + -ment",
+    "manager": "man + -age + -er",
+    "motivate": "mot + -ive + -ate",
+    "motivation": "mot + -ive + -ation",
+    "revenue": "re- + ven",
+    "sensitivity": "sens + -itive + -ity",
+    "statistic": "stat + -ist + -ic",
+}
+
+
+def sanitize_root_lookup_index(ri_path: Path) -> str:
+    """Deterministically strip false affixes from v8/root_lookup_index.json and refresh siblings & version."""
+    ri_data = json.loads(ri_path.read_text(encoding="utf-8"))
+    raw_entries: Dict[str, List[str]] = ri_data.get("entries", {})
+    cleaned_entries: Dict[str, List[str]] = {}
+    words_by_root: Dict[str, List[str]] = {}
+
+    for word, pair in sorted(raw_entries.items()):
+        w_low = word.strip().lower()
+        if w_low in ROOT_INDEX_DROP_FALSE_AFFIX_WORDS or not isinstance(pair, list) or len(pair) != 2:
+            continue
+        rid = str(pair[0]).strip()
+        formula = ROOT_INDEX_FORMULA_FIXES.get(w_low, str(pair[1]).strip())
+        cleaned_entries[w_low] = [rid, formula]
+        words_by_root.setdefault(rid, []).append(w_low)
+
+    cleaned_families: Dict[str, Dict[str, Any]] = {}
+    for rid, fmeta in ri_data.get("families", {}).items():
+        valid_words = words_by_root.get(rid, [])
+        kept_siblings = [
+            s for s in fmeta.get("siblings", []) if str(s).lower() in cleaned_entries
+        ]
+        for cand in sorted(valid_words, key=lambda x: (len(x), x)):
+            if len(kept_siblings) >= 5:
+                break
+            if cand not in kept_siblings:
+                kept_siblings.append(cand)
+        cleaned_families[rid] = {
+            "root": fmeta["root"],
+            "meaningZh": fmeta["meaningZh"],
+            "siblings": kept_siblings[:5],
+        }
+
+    base_payload = {
+        "packId": ri_data.get("packId", "v8_root_lookup_index"),
+        "families": cleaned_families,
+        "entries": cleaned_entries,
+        "source": ri_data["source"],
+    }
+    compact_hash = hashlib.sha256(
+        json.dumps(base_payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()[:16]
+    ver = f"8.0.0-{compact_hash}"
+    full_pack = {**base_payload, "version": ver}
+    raw_bytes = json.dumps(full_pack, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    assert len(raw_bytes) <= 30 * 1024, f"root_lookup_index.json exceeded 30 KB: {len(raw_bytes)} bytes"
+    ri_path.write_bytes(raw_bytes)
+    return ver
+
+
 def ensure_source(obj: dict) -> dict:
     if isinstance(obj.get("source"), dict):
         return obj
@@ -653,9 +803,23 @@ def build_all_v8() -> None:
     writing_by_id = {w["itemId"]: w for w in starter.get("writing", [])}
 
     V8_DIR.mkdir(parents=True, exist_ok=True)
+    lookup_dict_path = PACKS_DIR / "lookup_dict.json"
+    assert lookup_dict_path.exists(), f"Missing committed lookup_dict.json at {lookup_dict_path}"
+    lookup_dict_data = json.loads(lookup_dict_path.read_text(encoding="utf-8"))
+    lookup_dict_core = {k: v for k, v in lookup_dict_data.items() if k != "version"}
+    lookup_dict_ver = f"8.0.0-{sha256_short(lookup_dict_core)}"
+    if lookup_dict_data.get("version") != lookup_dict_ver:
+        # Keep lookup_dict.json embedded version synced with its deterministic content hash
+        synced_lookup = {"version": lookup_dict_ver, **lookup_dict_core}
+        lookup_dict_path.write_text(
+            json.dumps(synced_lookup, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+
     versions: Dict[str, str] = {
         "starter_public": starter["version"],
         "reading_vocab_core": rvocab["version"],
+        "lookup_dict": lookup_dict_ver,
     }
 
     # 1. cat_placement.json (48 4D CAT questions, with pre-generated multi-speaker listening sprite refs)
@@ -937,16 +1101,12 @@ def build_all_v8() -> None:
         },
     )
 
-    # 6. clinic_spelling_units.json (6 spelling redline units activating 672 words' 11 mechanical tags)
+    # 6. clinic_spelling_units.json (6 strictly pure, mutually exclusive spelling units)
     listening_items = starter.get("listening", [])
+    clean_unit_buckets = partition_clean_spelling_units(listening_items)
     spelling_units = []
     for bp in SPELLING_CLINIC_BLUEPRINTS:
-        rule_set = set(bp["rules"])
-        matched_ids = [
-            it["itemId"]
-            for it in listening_items
-            if rule_set.intersection(set(it.get("rules", [])))
-        ]
+        matched_ids = clean_unit_buckets[bp["atomId"]]
         assert len(matched_ids) >= 30, f"Spelling clinic unit {bp['atomId']} matched too few items: {len(matched_ids)}"
         spelling_units.append(
             {
@@ -1090,6 +1250,11 @@ def build_all_v8() -> None:
                 "source": sb_src.get("source") or dict(SELF_GEN_SOURCE),
             },
         )
+
+    # V9 PR-1.5a deterministic root_lookup_index.json false-affix cleanup
+    root_idx_path = V8_DIR / "root_lookup_index.json"
+    if root_idx_path.exists():
+        sanitize_root_lookup_index(root_idx_path)
 
     for opt_key, opt_file in (
         ("root_lookup_index", "root_lookup_index.json"),

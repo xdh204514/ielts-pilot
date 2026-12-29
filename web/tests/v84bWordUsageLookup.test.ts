@@ -6,7 +6,12 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GlobalWordLookupLayer } from '../src/components/GlobalWordLookupLayer';
 import { LookupText } from '../src/components/LookupText';
-import { db } from '../src/db/db';
+import { clearV8MemoryCaches, db, injectV8ManifestForTests } from '../src/db/db';
+import {
+  BYOC_OOV_PLACEHOLDER_ZH,
+  analyzeByocCorpus,
+  canEnrollByocWordToFsrs,
+} from '../src/engine/byocEngine';
 import {
   injectLookupDictForTests,
   injectRootLookupIndexForTests,
@@ -19,8 +24,10 @@ import {
   resolveWordUsageSync,
   type LookupDictPack,
 } from '../src/engine/wordLookup';
+import { ByocStudioView } from '../src/features/foundation/ByocStudioView';
 import {
   V8ManifestSchema,
+  V8RootLookupIndexSchema,
   V8WordUsageIndexPackSchema,
   type V8WordUsageIndexPack,
 } from '../src/types/v8';
@@ -52,6 +59,7 @@ describe('V8.4b Rich Word Usage Index & GlobalWordLookupLayer', () => {
       root = null;
     }
     container.remove();
+    clearV8MemoryCaches();
     injectLookupDictForTests(null);
     injectRootLookupIndexForTests(null);
     injectWordUsageIndexForTests(null);
@@ -103,11 +111,61 @@ describe('V8.4b Rich Word Usage Index & GlobalWordLookupLayer', () => {
     expect(byWord.get('news')?.family?.find((f) => f.word === 'new')?.pos).toBe('adj.');
     expect(byWord.get('hardly')?.family?.find((f) => f.word === 'hard')?.pos).toBe('adj.');
     expect(byWord.get('lead')?.grammarTags).not.toContain('v.');
+
+    // V9 PR-1.5a: zero false cognates/derivatives in word_usage_index.json & clean replacements
+    expect(byWord.get('important')?.family?.map((f) => f.word)).toContain('importance');
+    expect(byWord.get('important')?.family?.map((f) => f.word)).not.toContain('import');
+    expect(byWord.get('refuse')?.family?.map((f) => f.word)).toContain('refusal');
+    expect(byWord.get('refuse')?.family?.map((f) => f.word)).not.toContain('fuse');
+    expect(byWord.get('let')?.family || []).toHaveLength(0);
+    expect(byWord.get('offer')?.family || []).toHaveLength(0);
+    expect(byWord.get('show')?.family || []).toHaveLength(0);
+    expect(byWord.get('stop')?.family || []).toHaveLength(0);
+    expect(byWord.get('ban')?.family || []).toHaveLength(0);
+
+    // V9 PR-1.5a: zero false affixes in root_lookup_index.json
+    const rootIndex = V8RootLookupIndexSchema.parse(
+      readJson<unknown>(path.join(V8_DIR, 'root_lookup_index.json'))
+    );
+    for (const falseWord of [
+      'script',
+      'creed',
+      'credit',
+      'audit',
+      'visit',
+      'curriculum',
+      'chronicle',
+      'spectacle',
+      'auditorium',
+      'gene',
+      'grade',
+      'sense',
+      'solve',
+      'state',
+    ]) {
+      expect(rootIndex.entries[falseWord]).toBeUndefined();
+    }
+    expect(rootIndex.entries.capability?.[1]).toBe('cap + -able + -ity');
+    expect(rootIndex.entries.aspect?.[1]).toBe('ad- + spect');
+    expect(rootIndex.entries.accredit?.[1]).toBe('ad- + cred');
+
     // P1: pack-level source inherited at runtime by resolveWordUsageSync
     expect(resolveWordUsageSync('suggest', parsed, dict)?.source?.license).toBe('CC-BY-SA-4.0');
   });
 
-  it('appends ?v= version stamp to loadLookupDictionary, loadRootLookupIndex, and loadWordUsageIndex', async () => {
+  it('resolves ?v= content-hash stamps from manifest.contentVersions instead of __APP_VERSION__', async () => {
+    const realManifest = V8ManifestSchema.parse(
+      readJson<unknown>(path.join(V8_DIR, 'manifest.json'))
+    );
+    injectV8ManifestForTests({
+      ...realManifest,
+      contentVersions: {
+        ...realManifest.contentVersions,
+        lookup_dict: '8.0.0-abcdef0123456789',
+        root_lookup_index: '8.0.0-1111222233334444',
+        word_usage_index: '8.0.0-5555666677778888',
+      },
+    });
     const fetchedUrls: string[] = [];
     vi.stubGlobal(
       'fetch',
@@ -145,10 +203,16 @@ describe('V8.4b Rich Word Usage Index & GlobalWordLookupLayer', () => {
     );
 
     await Promise.all([loadLookupDictionary(), loadRootLookupIndex(), loadWordUsageIndex()]);
-    expect(fetchedUrls.length).toBe(3);
-    for (const u of fetchedUrls) {
-      expect(u).toMatch(/\?v=[^&]+/);
-    }
+    expect(fetchedUrls).toHaveLength(3);
+    expect(fetchedUrls.find((u) => u.includes('lookup_dict.json'))).toContain(
+      '?v=8.0.0-abcdef0123456789'
+    );
+    expect(fetchedUrls.find((u) => u.includes('root_lookup_index.json'))).toContain(
+      '?v=8.0.0-1111222233334444'
+    );
+    expect(fetchedUrls.find((u) => u.includes('word_usage_index.json'))).toContain(
+      '?v=8.0.0-5555666677778888'
+    );
   });
 
   it('resolves inflected word forms back to rich usage entries (suggested/occurred/equipped/laid/arose)', async () => {
@@ -288,5 +352,128 @@ describe('V8.4b Rich Word Usage Index & GlobalWordLookupLayer', () => {
     expect(fsrsSrc).toContain("data-no-lookup={!flipped ? 'true' : undefined}");
     expect(atomSrc).toContain("data-no-lookup={selectedOpt === null ? 'true' : undefined}");
     expect(atomSrc).toContain("data-no-lookup={submittedSpell === null ? 'true' : undefined}");
+  });
+
+  it('blocks FSRS enrollment for pos === "错拼提示" in GlobalWordLookupLayer and OOV placeholders in ByocStudioView', async () => {
+    const dict = readJson<LookupDictPack>(path.join(PACKS_DIR, 'lookup_dict.json'));
+    const usage = readJson<V8WordUsageIndexPack>(path.join(V8_DIR, 'word_usage_index.json'));
+    injectLookupDictForTests(dict);
+    injectRootLookupIndexForTests({ packId: 'test', version: '1', families: {}, entries: {} });
+    injectWordUsageIndexForTests(usage);
+
+    const onNotify = vi.fn();
+    root = createRoot(container);
+    await act(async () => {
+      root!.render(React.createElement(GlobalWordLookupLayer, { onNotify }));
+    });
+
+    // 1. Misspelling entry (`accomodation`, pos === '错拼提示') MUST NOT render enroll button
+    await act(async () => {
+      openGlobalWordLookup('accomodation', null, {
+        contextSentence: 'Student accomodation is limited.',
+      });
+      await new Promise((r) => setTimeout(r, 30));
+    });
+
+    const card = document.body.querySelector('[data-word-lookup-card="true"]');
+    expect(card).not.toBeNull();
+    expect(card?.querySelector('[data-lookup-misspelling-guard="true"]')).not.toBeNull();
+    const anyEnrollBtn = Array.from(card?.querySelectorAll('button') || []).find((b) =>
+      b.textContent?.includes('收入复习本')
+    );
+    expect(anyEnrollBtn).toBeUndefined();
+    expect(await db.fsrsCards.count()).toBe(0);
+
+    // 2. BYOC OOV placeholder guard (unit + DOM)
+    const corpusAnalysis = analyzeByocCorpus({
+      rawText: 'Researchers studied neuroplasticzenith mechanisms in modern laboratories.',
+      dict,
+      rootIndex: null,
+      knownWords: new Set(),
+      enrolledWords: new Set(),
+    });
+    const oovItem = corpusAnalysis.unknownWords.find((w) => w.headword === 'neuroplasticzenith');
+    expect(oovItem).toBeDefined();
+    expect(oovItem?.isOov).toBe(true);
+    expect(oovItem?.zh).toBe(BYOC_OOV_PLACEHOLDER_ZH);
+    expect(
+      canEnrollByocWordToFsrs({
+        headword: 'neuroplasticzenith',
+        zh: oovItem?.zh,
+      }).ok
+    ).toBe(false);
+    expect(
+      canEnrollByocWordToFsrs({
+        headword: 'accomodation',
+        zh: dict.entries.accomodation?.zh,
+        pos: '错拼提示',
+      }).ok
+    ).toBe(false);
+    expect(
+      canEnrollByocWordToFsrs({
+        headword: 'neuroplasticzenith',
+        zh: oovItem?.zh,
+        customZh: '神经可塑峰值',
+      })
+    ).toEqual({ ok: true, effectiveZh: '神经可塑峰值' });
+
+    // Mount ByocStudioView and verify OOV button is disabled until user enters a real meaning
+    await act(async () => {
+      root!.render(React.createElement(ByocStudioView, { onNotify }));
+      await new Promise((r) => setTimeout(r, 40));
+    });
+
+    const textarea = container.querySelector('textarea') as HTMLTextAreaElement;
+    expect(textarea).not.toBeNull();
+    const taSetter = Object.getOwnPropertyDescriptor(
+      window.HTMLTextAreaElement.prototype,
+      'value'
+    )?.set;
+    await act(async () => {
+      taSetter?.call(
+        textarea,
+        'Researchers studied neuroplasticzenith mechanisms in modern laboratories.'
+      );
+      textarea.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 30));
+    });
+
+    const oovBtnBefore = container.querySelector(
+      '[data-byoc-enroll-btn="neuroplasticzenith"]'
+    ) as HTMLButtonElement;
+    expect(oovBtnBefore).not.toBeNull();
+    expect(oovBtnBefore.disabled).toBe(true);
+    expect(await db.fsrsCards.count()).toBe(0);
+
+    // Fill custom meaning -> button unlocks and enrolls real Chinese meaning into FSRS!
+    const customInput = container.querySelector(
+      '[data-byoc-oov-meaning-input="neuroplasticzenith"]'
+    ) as HTMLInputElement;
+    expect(customInput).not.toBeNull();
+    const inSetter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      'value'
+    )?.set;
+    await act(async () => {
+      inSetter?.call(customInput, '神经可塑峰值');
+      customInput.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 20));
+    });
+
+    const oovBtnAfter = container.querySelector(
+      '[data-byoc-enroll-btn="neuroplasticzenith"]'
+    ) as HTMLButtonElement;
+    expect(oovBtnAfter.disabled).toBe(false);
+    await act(async () => {
+      oovBtnAfter.click();
+      await new Promise((r) => setTimeout(r, 30));
+    });
+
+    const enrolledOov = await db.fsrsCards
+      .where('[cardType+itemId]')
+      .equals(['vocab', 'byoc_vocab:neuroplasticzenith'])
+      .first();
+    expect(enrolledOov).toBeDefined();
+    expect(enrolledOov?.snapshot.zhHint).toBe('神经可塑峰值');
   });
 });

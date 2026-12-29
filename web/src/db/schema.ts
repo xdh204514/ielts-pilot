@@ -953,17 +953,44 @@ export async function requestStoragePersistence(): Promise<boolean> {
 }
 
 // ==================== Static Pack Loaders (v8/*.json) ====================
-function resolvePackUrl(relPath: string): string {
+function inferManifestContentKey(relPath: string): string | null {
+  const clean = relPath.replace(/^\/+/, '').replace(/^packs\//, '');
+  if (clean === 'v8/manifest.json') return null;
+  if (clean.startsWith('v8/') && clean.endsWith('.json')) {
+    return clean.slice(3, -5);
+  }
+  if (clean.endsWith('.json') && !clean.includes('/')) {
+    return clean.slice(0, -5);
+  }
+  return null;
+}
+
+export function resolvePackUrl(relPath: string, manifestOverride?: V8Manifest | null): string {
   const baseUrl =
     (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
   const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const cleanRel = relPath.replace(/^\/+/, '').replace(/^packs\//, '');
+  const manifest = manifestOverride ?? cachedManifestV8;
+  const contentKey = inferManifestContentKey(cleanRel);
+  const contentHash = contentKey ? manifest?.contentVersions?.[contentKey] : undefined;
   const appVer =
     typeof __APP_VERSION__ !== 'undefined' && __APP_VERSION__ ? __APP_VERSION__ : '';
-  const cacheBust = appVer ? `?v=${encodeURIComponent(appVer)}` : '';
-  return `${cleanBase}packs/${relPath.replace(/^\/+/, '')}${cacheBust}`;
+  const versionStamp = contentHash || appVer;
+  const cacheBust = versionStamp ? `?v=${encodeURIComponent(versionStamp)}` : '';
+  return `${cleanBase}packs/${cleanRel}${cacheBust}`;
 }
 
 let cachedManifestV8: V8Manifest | null = null;
+let inflightManifestV8: Promise<V8Manifest> | null = null;
+
+export function getCachedV8Manifest(): V8Manifest | null {
+  return cachedManifestV8;
+}
+
+export function injectV8ManifestForTests(manifest: V8Manifest | null): void {
+  cachedManifestV8 = manifest;
+  inflightManifestV8 = null;
+}
 let cachedCatV8: V8CatPlacementPack | null = null;
 let cachedGuidesV8: V8IeltsGuidesPack | null = null;
 let cachedFoundationSpineV8: V8FoundationSpinePack | null = null;
@@ -982,6 +1009,7 @@ let cachedGeneralChunksV8: V8GeneralChunksPack | null = null;
 
 export function clearV8MemoryCaches(): void {
   cachedManifestV8 = null;
+  inflightManifestV8 = null;
   cachedCatV8 = null;
   cachedGuidesV8 = null;
   cachedFoundationSpineV8 = null;
@@ -1009,9 +1037,16 @@ async function fetchJsonPack(relPath: string): Promise<unknown> {
 
 export async function loadV8Manifest(forceReload = false): Promise<V8Manifest> {
   if (cachedManifestV8 && !forceReload) return cachedManifestV8;
-  const raw = await fetchJsonPack('v8/manifest.json');
-  cachedManifestV8 = V8ManifestSchema.parse(raw);
-  return cachedManifestV8;
+  if (inflightManifestV8 && !forceReload) return inflightManifestV8;
+  inflightManifestV8 = fetchJsonPack('v8/manifest.json')
+    .then((raw) => {
+      cachedManifestV8 = V8ManifestSchema.parse(raw);
+      return cachedManifestV8;
+    })
+    .finally(() => {
+      inflightManifestV8 = null;
+    });
+  return inflightManifestV8;
 }
 
 export async function loadV8CatPlacement(): Promise<V8CatPlacementPack> {

@@ -16,7 +16,18 @@ import {
   recordPracticeActivity,
 } from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
+import { gradeEnglishInput } from '../engine/gradeEnglishInput';
 import type { HundredSentencesPackV6 } from '../types/curriculum';
+
+export function gradeHundredSentenceBackTranslation(
+  userSentence: string,
+  expectedSentence: string
+): boolean {
+  return gradeEnglishInput(userSentence, {
+    expected: expectedSentence,
+    mode: 'sentence',
+  }).isCorrect;
+}
 
 const CATEGORY_TO_SPINE_LINK: Record<string, { lessonId: string; order: number; label: string }> = {
   简单句与介词修饰: { lessonId: 'L1.4', order: 1, label: '五大基本句型与介词括号' },
@@ -478,6 +489,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
 
           {showBuilder && (
             <DualModeSentenceBuilder
+              questionId={currentSentence.sentenceId}
               badge={`回译检验 · ${currentSentence.sentenceId}`}
               zhPrompt={currentSentence.zhTranslation}
               grammarHint={currentSentence.analysisTip}

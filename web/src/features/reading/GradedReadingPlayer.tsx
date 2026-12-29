@@ -8,6 +8,7 @@ import {
   recordMistakeEvent,
   recordPracticeActivity,
 } from '../../db/db';
+import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
 import { formatUnifiedTopicLabel } from '../../engine/semanticTokens';
 import { shuffleOptions, type ShuffledOptionsResult } from '../../engine/shuffle';
 import { playErrorThud, playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
@@ -85,8 +86,13 @@ export function evaluateGradedReadingSubmission(params: {
     }
 
     if (q.qType === 'gap_completion') {
-      const norm = (s: string) => s.trim().replace(/\s+/g, ' ').toLowerCase();
-      const isCorrect = norm(rawUser) === norm(q.answer);
+      const acceptedAnswers = (q as V8GradedReadingQuestion & { acceptedAnswers?: string[] })
+        .acceptedAnswers;
+      const isCorrect = gradeEnglishInput(rawUser, {
+        expected: q.answer,
+        acceptedAnswers,
+        mode: 'slot',
+      }).isCorrect;
       return {
         questionId: q.questionId,
         qType: q.qType,

@@ -1,3 +1,4 @@
+import { getCachedV8Manifest, loadV8Manifest } from '../db/schema';
 import type {
   RootLookupEntry,
   V8RootLookupIndex,
@@ -80,7 +81,8 @@ export function extractSentenceContainingWord(
   const wordRe = new RegExp(`\\b${escaped}\\b`, 'i');
 
   const segments = normalized
-    .split(/(?<=[.!?。！？])\s+|\n+/)
+    .replace(/([.!?。！？])\s+/g, '$1\n')
+    .split(/\n+/)
     .map((s) => s.trim())
     .filter((s) => s.split(/\s+/).length >= 3);
 
@@ -168,14 +170,30 @@ let cachedUsageMaps: {
 let inflightUsageLoad: Promise<V8WordUsageIndexPack | null> | null = null;
 let usageIndexInjected = false;
 
-function buildPackUrl(relPath: string): string {
+export function isMisspellingLookupEntry(
+  entry?: { pos?: string | null; zh?: string | null } | null
+): boolean {
+  if (!entry) return false;
+  return (entry.pos || '').trim() === '错拼提示';
+}
+
+async function resolveContentHashedPackUrl(
+  relPath: string,
+  manifestKey: string
+): Promise<string> {
   const baseUrl =
     (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
   const prefix = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  let manifest = getCachedV8Manifest();
+  if (!manifest) {
+    manifest = await loadV8Manifest().catch(() => null);
+  }
+  const contentHash = manifest?.contentVersions?.[manifestKey];
   const ver =
-    typeof __APP_VERSION__ !== 'undefined' && __APP_VERSION__
+    contentHash ||
+    (typeof __APP_VERSION__ !== 'undefined' && __APP_VERSION__
       ? __APP_VERSION__
-      : APP_VERSION;
+      : APP_VERSION);
   return `${prefix}${relPath}?v=${encodeURIComponent(ver)}`;
 }
 
@@ -228,17 +246,20 @@ export async function loadRootLookupIndex(): Promise<V8RootLookupIndex | null> {
   if (cachedRootIndex) return cachedRootIndex;
   if (rootIndexInjected) return null;
   if (inflightRootLoad) return inflightRootLoad;
-  const packUrl = buildPackUrl('packs/v8/root_lookup_index.json');
-  inflightRootLoad = fetch(packUrl)
-    .then(async (res) => {
-      if (!res.ok) return null;
-      const data = (await res.json()) as V8RootLookupIndex;
-      if (data && data.families && data.entries) {
-        cachedRootIndex = data;
-        return data;
-      }
-      return null;
-    })
+  inflightRootLoad = (async () => {
+    const packUrl = await resolveContentHashedPackUrl(
+      'packs/v8/root_lookup_index.json',
+      'root_lookup_index'
+    );
+    const res = await fetch(packUrl);
+    if (!res.ok) return null;
+    const data = (await res.json()) as V8RootLookupIndex;
+    if (data && data.families && data.entries) {
+      cachedRootIndex = data;
+      return data;
+    }
+    return null;
+  })()
     .catch(() => null)
     .finally(() => {
       inflightRootLoad = null;
@@ -250,18 +271,21 @@ export async function loadWordUsageIndex(): Promise<V8WordUsageIndexPack | null>
   if (cachedUsageIndex) return cachedUsageIndex;
   if (usageIndexInjected) return null;
   if (inflightUsageLoad) return inflightUsageLoad;
-  const packUrl = buildPackUrl('packs/v8/word_usage_index.json');
-  inflightUsageLoad = fetch(packUrl)
-    .then(async (res) => {
-      if (!res.ok) return null;
-      const data = (await res.json()) as V8WordUsageIndexPack;
-      if (data && Array.isArray(data.entries)) {
-        cachedUsageIndex = data;
-        cachedUsageMaps = buildUsageMaps(data);
-        return data;
-      }
-      return null;
-    })
+  inflightUsageLoad = (async () => {
+    const packUrl = await resolveContentHashedPackUrl(
+      'packs/v8/word_usage_index.json',
+      'word_usage_index'
+    );
+    const res = await fetch(packUrl);
+    if (!res.ok) return null;
+    const data = (await res.json()) as V8WordUsageIndexPack;
+    if (data && Array.isArray(data.entries)) {
+      cachedUsageIndex = data;
+      cachedUsageMaps = buildUsageMaps(data);
+      return data;
+    }
+    return null;
+  })()
     .catch(() => null)
     .finally(() => {
       inflightUsageLoad = null;
@@ -355,17 +379,16 @@ export async function lookupRootInfo(word: string): Promise<RootLookupEntry | un
 export async function loadLookupDictionary(): Promise<LookupDictPack> {
   if (cachedDict) return cachedDict;
   if (inflightLoad) return inflightLoad;
-  const packUrl = buildPackUrl('packs/lookup_dict.json');
-  inflightLoad = fetch(packUrl)
-    .then(async (res) => {
-      if (!res.ok) throw new Error(`词典包加载失败 (${res.status})`);
-      const data = (await res.json()) as LookupDictPack;
-      cachedDict = data;
-      return data;
-    })
-    .finally(() => {
-      inflightLoad = null;
-    });
+  inflightLoad = (async () => {
+    const packUrl = await resolveContentHashedPackUrl('packs/lookup_dict.json', 'lookup_dict');
+    const res = await fetch(packUrl);
+    if (!res.ok) throw new Error(`词典包加载失败 (${res.status})`);
+    const data = (await res.json()) as LookupDictPack;
+    cachedDict = data;
+    return data;
+  })().finally(() => {
+    inflightLoad = null;
+  });
   return inflightLoad;
 }
 

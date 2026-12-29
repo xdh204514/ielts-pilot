@@ -34,7 +34,9 @@ import { playPronunciation, registerAudioStopHook, stopAllAudio } from '../../en
 import {
   analyzeByocCorpus,
   buildByocDictoglossParagraph,
+  canEnrollByocWordToFsrs,
   classifyCoverageBand,
+  isByocPlaceholderDefinition,
   parseSubtitleCues,
   vocabDimLevelToBaselineCefr,
   type ByocWordItem,
@@ -108,6 +110,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
   const [selectedSentenceIds, setSelectedSentenceIds] = useState<string[]>([]);
   const [activeSyntaxSentenceId, setActiveSyntaxSentenceId] = useState<string | null>(null);
   const [enrolledNow, setEnrolledNow] = useState<Record<string, boolean>>({});
+  const [customWordMeanings, setCustomWordMeanings] = useState<Record<string, string>>({});
 
   // Local media & synchronized cue player state (strictly memory ObjectURL, NEVER IndexedDB)
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -463,6 +466,18 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
   };
 
   const handleEnrollByocWord = async (w: ByocWordItem) => {
+    const guard = canEnrollByocWordToFsrs({
+      headword: w.headword,
+      zh: w.zh,
+      customZh: customWordMeanings[w.headword],
+      pos: w.pos,
+    });
+    if (!guard.ok) {
+      playErrorThud();
+      onNotify(guard.reason || '请先为该未收录词补充真实中文释义，避免将占位符加入复习本。');
+      return;
+    }
+    const effectiveZh = guard.effectiveZh;
     const res = await addOrGetFsrsCard({
       itemId: `byoc_vocab:${w.headword}`,
       source: activeSourceLabel,
@@ -471,16 +486,16 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
         word: w.headword,
         cardKind: 'reading_synonym',
         prompt: w.headword,
-        answers: [w.zh || w.headword],
+        answers: [effectiveZh],
         phonetic: w.phonetic || undefined,
         pos: w.pos || undefined,
-        zhHint: w.zh,
+        zhHint: effectiveZh,
         contextSentence: w.sampleSentence,
         rootFormula: w.rootInfo
           ? `${w.rootInfo.root}（${w.rootInfo.meaningZh}）· ${w.rootInfo.formula}`
           : undefined,
         rootSiblings: w.rootInfo?.siblings,
-        detail: `${w.pos ? `${w.pos} ` : ''}${w.zh}`,
+        detail: `${w.pos ? `${w.pos} ` : ''}${effectiveZh}`,
       },
       encounter: {
         sourceLabel: activeSourceLabel,
@@ -497,14 +512,37 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
   };
 
   const handleBatchEnrollTop = async () => {
-    const targets = filteredWords.filter((w) => w.status === 'unknown' && !enrolledNow[w.headword]).slice(0, 10);
-    if (targets.length === 0) {
+    const rawCandidates = filteredWords.filter(
+      (w) => w.status === 'unknown' && !enrolledNow[w.headword]
+    );
+    if (rawCandidates.length === 0) {
       onNotify('当前筛选下的生词均已在复习本中。');
+      return;
+    }
+    const validTargets: Array<{ word: ByocWordItem; effectiveZh: string }> = [];
+    let skippedOovCount = 0;
+    for (const w of rawCandidates) {
+      const guard = canEnrollByocWordToFsrs({
+        headword: w.headword,
+        zh: w.zh,
+        customZh: customWordMeanings[w.headword],
+        pos: w.pos,
+      });
+      if (!guard.ok) {
+        skippedOovCount++;
+        continue;
+      }
+      validTargets.push({ word: w, effectiveZh: guard.effectiveZh });
+      if (validTargets.length >= 10) break;
+    }
+    if (validTargets.length === 0) {
+      playErrorThud();
+      onNotify('当前生词均暂未命中离线词典，请先在词条下方补充真实中文释义后再加入复习本。');
       return;
     }
     let createdCount = 0;
     let updatedCount = 0;
-    for (const w of targets) {
+    for (const { word: w, effectiveZh } of validTargets) {
       const res = await addOrGetFsrsCard({
         itemId: `byoc_vocab:${w.headword}`,
         source: activeSourceLabel,
@@ -513,16 +551,16 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
           word: w.headword,
           cardKind: 'reading_synonym',
           prompt: w.headword,
-          answers: [w.zh || w.headword],
+          answers: [effectiveZh],
           phonetic: w.phonetic || undefined,
           pos: w.pos || undefined,
-          zhHint: w.zh,
+          zhHint: effectiveZh,
           contextSentence: w.sampleSentence,
           rootFormula: w.rootInfo
             ? `${w.rootInfo.root}（${w.rootInfo.meaningZh}）· ${w.rootInfo.formula}`
             : undefined,
           rootSiblings: w.rootInfo?.siblings,
-          detail: `${w.pos ? `${w.pos} ` : ''}${w.zh}`,
+          detail: `${w.pos ? `${w.pos} ` : ''}${effectiveZh}`,
         },
         encounter: {
           sourceLabel: activeSourceLabel,
@@ -534,7 +572,11 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
       setEnrolledNow((prev) => ({ ...prev, [w.headword]: true }));
     }
     playSuccessDing();
-    onNotify(`已批量导入 ${createdCount} 个新词，并为 ${updatedCount} 个已有词补充了原文例句！`);
+    const skippedSuffix =
+      skippedOovCount > 0 ? `（已自动跳过 ${skippedOovCount} 个无释义未收录词）` : '';
+    onNotify(
+      `已批量导入 ${createdCount} 个新词，并为 ${updatedCount} 个已有词补充了原文例句！${skippedSuffix}`
+    );
   };
 
   const handleGenerateDictogloss = () => {
@@ -1229,10 +1271,19 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
                   ) : (
                     filteredWords.slice(0, 60).map((w) => {
                       const isDone = w.status === 'enrolled' || Boolean(enrolledNow[w.headword]);
+                      const needsCustomMeaning = Boolean(w.isOov) || isByocPlaceholderDefinition(w.zh, w.headword);
+                      const customVal = customWordMeanings[w.headword] || '';
+                      const enrollGuard = canEnrollByocWordToFsrs({
+                        headword: w.headword,
+                        zh: w.zh,
+                        customZh: customVal,
+                        pos: w.pos,
+                      });
                       return (
                         <div
                           key={w.headword}
-                          className="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-1"
+                          data-byoc-word-row={w.headword}
+                          className="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-1.5"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-1.5 min-w-0">
@@ -1250,11 +1301,20 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
                             </div>
                             <button
                               type="button"
+                              data-byoc-enroll-btn={w.headword}
+                              disabled={!isDone && !enrollGuard.ok}
+                              title={
+                                !isDone && !enrollGuard.ok
+                                  ? '请先在下方补充真实中文释义后再加入复习本'
+                                  : undefined
+                              }
                               onClick={() => void handleEnrollByocWord(w)}
                               className={`px-2 py-1 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 shrink-0 ${
                                 isDone
                                   ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                                  : 'bg-blue-600 hover:bg-blue-700 text-white'
+                                  : enrollGuard.ok
+                                    ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                                    : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
                               }`}
                             >
                               {isDone ? <Check className="w-3 h-3" /> : <BookPlus className="w-3 h-3" />}
@@ -1263,8 +1323,24 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
                           </div>
                           <div className="text-slate-600 dark:text-slate-300">
                             {w.pos && <span className="font-mono font-bold mr-1">{w.pos}</span>}
-                            {w.zh}
+                            {enrollGuard.ok ? enrollGuard.effectiveZh : w.zh}
                           </div>
+                          {needsCustomMeaning && !isDone && (
+                            <input
+                              type="text"
+                              data-byoc-oov-meaning-input={w.headword}
+                              value={customVal}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setCustomWordMeanings((prev) => ({
+                                  ...prev,
+                                  [w.headword]: val,
+                                }));
+                              }}
+                              placeholder="补充真实中文释义后即可加入复习本..."
+                              className="w-full px-2.5 py-1 rounded-lg border border-amber-500/40 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                            />
+                          )}
                           {w.rootInfo && (
                             <div className="text-[11px] text-indigo-700 dark:text-indigo-300 bg-indigo-500/8 rounded-lg px-2 py-1">
                               🧬 {w.rootInfo.root}（{w.rootInfo.meaningZh}）· {w.rootInfo.formula}
@@ -1524,16 +1600,27 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
                               key={o.blankIndex}
                               type="button"
                               onClick={async () => {
+                                const lowerHw = o.blank.answer.toLowerCase();
+                                const dgGuard = canEnrollByocWordToFsrs({
+                                  headword: lowerHw,
+                                  zh: o.blank.zh,
+                                  customZh: customWordMeanings[lowerHw],
+                                });
+                                if (!dgGuard.ok) {
+                                  playErrorThud();
+                                  onNotify('该词暂未命中离线词典，请先在生词雷达中补充真实中文释义后再加入复习本。');
+                                  return;
+                                }
                                 await addOrGetFsrsCard({
-                                  itemId: `byoc_vocab:${o.blank.answer.toLowerCase()}`,
+                                  itemId: `byoc_vocab:${lowerHw}`,
                                   source: 'BYOC Dictogloss',
                                   cardType: 'vocab',
                                   snapshot: {
                                     word: o.blank.answer,
                                     cardKind: 'reading_synonym',
                                     prompt: o.blank.answer,
-                                    answers: [o.blank.zh || '语境核心词'],
-                                    zhHint: o.blank.zh || '语境核心词',
+                                    answers: [dgGuard.effectiveZh],
+                                    zhHint: dgGuard.effectiveZh,
                                     contextSentence: dgParagraph.text,
                                   },
                                   encounter: {

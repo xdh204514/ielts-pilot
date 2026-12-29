@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { LookupText } from '../../components/LookupText';
+import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
-import { isAnswerAccepted } from '../../engine/spellDiff';
 import { DrillAudioBar } from './DrillAudioBar';
 import type { DrillComponentProps } from './types';
 
@@ -39,7 +39,7 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
     const perSlot: Record<number, boolean> = {};
     let allOk = true;
     drill.expectedWords.forEach((exp, i) => {
-      const ok = isAnswerAccepted([exp], inputs[i] || '');
+      const ok = gradeEnglishInput(inputs[i] || '', exp).isCorrect;
       perSlot[i] = ok;
       if (!ok) allOk = false;
     });

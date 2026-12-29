@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { LookupText } from '../../components/LookupText';
+import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
 import {
   computePureCharDiff,
-  isAnswerAccepted,
   type PureSpellDiffResult,
 } from '../../engine/spellDiff';
 import { DrillAudioBar } from './DrillAudioBar';
@@ -38,7 +38,7 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
     setAttempts(nextAttempts);
 
     const userAnswer = input.trim() || '(未填)';
-    const ok = isAnswerAccepted(drill.answers, input);
+    const ok = gradeEnglishInput(input, { acceptedAnswers: drill.answers }).isCorrect;
     if (ok) {
       playSuccessDing();
       setStatus('solved');

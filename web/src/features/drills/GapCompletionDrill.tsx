@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
+import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
-import { isAnswerAccepted } from '../../engine/spellDiff';
 import { checkGapWordLimit } from './grading';
 import { DrillAudioBar } from './DrillAudioBar';
 import type { DrillComponentProps } from './types';
@@ -62,7 +62,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
         allOk = false;
         return;
       }
-      const ok = isAnswerAccepted(acceptedList, val);
+      const ok = gradeEnglishInput(val, { acceptedAnswers: acceptedList }).isCorrect;
       nextRight[idx] = ok;
       if (!ok) allOk = false;
     });

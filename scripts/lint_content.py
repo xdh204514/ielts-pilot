@@ -25,6 +25,7 @@ legacy 60-lesson rules (L-WC / L-STAGE / L-KIND / L-LEDGER), and adds 2 V8 rules
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import re
 import statistics
@@ -976,6 +977,19 @@ def run_all_rules() -> List[RuleReport]:
                     r_root.add_hit(ri_rel, w, f"索引条目指向未知 rootId: {fid!r}")
                 if "+" not in str(formula):
                     r_root.add_hit(ri_rel, w, f"索引公式缺少 '+': {formula!r}")
+                else:
+                    f_parts = [p.strip() for p in str(formula).split("+") if p.strip()]
+                    for fp in f_parts:
+                        fp_low = fp.lower()
+                        if fp_low.endswith("-") and fp_low.rstrip("-") not in wl_prefixes:
+                            r_root.add_hit(ri_rel, w, f"索引公式含非白名单伪前缀 {fp!r}: {formula!r}")
+                        elif fp_low.startswith("-") and fp_low.lstrip("-") not in wl_suffixes:
+                            r_root.add_hit(ri_rel, w, f"索引公式含非白名单伪后缀 {fp!r}: {formula!r}")
+                    last_pt = f_parts[-1].lower() if f_parts else ""
+                    if last_pt.startswith("-"):
+                        suf_str = last_pt.lstrip("-")
+                        if not w.lower().endswith(suf_str):
+                            r_root.add_hit(ri_rel, w, f"索引公式尾后缀 {last_pt!r} 与词尾拼写不符: {formula!r}")
             elif isinstance(info, dict):
                 variants = [x.strip().lower() for x in re.split(r"[/,\s]+", info.get("root", "")) if x.strip()]
                 if not any(v in wl_roots for v in variants):
@@ -1456,7 +1470,28 @@ def run_all_rules() -> List[RuleReport]:
         dict_path = public_dir / "packs" / "lookup_dict.json"
         dict_entries: Set[str] = set()
         if dict_path.exists():
-            dict_entries = set(json.loads(dict_path.read_text(encoding="utf-8")).get("entries", {}).keys())
+            raw_ld_bytes = dict_path.read_bytes()
+            ld_parsed = json.loads(raw_ld_bytes.decode("utf-8"))
+            dict_entries = set(ld_parsed.get("entries", {}).keys())
+            if not (25000 <= len(dict_entries) <= 30000):
+                r_wu.add_hit(
+                    "web/public/packs/lookup_dict.json",
+                    "headword_count",
+                    f"lookup_dict.json 词头规模须在 25,000~30,000 之间，当前为 {len(dict_entries)}",
+                )
+            ld_gz_kb = len(gzip.compress(raw_ld_bytes, compresslevel=9)) / 1024.0
+            if ld_gz_kb >= 950.0:
+                r_wu.add_hit(
+                    "web/public/packs/lookup_dict.json",
+                    "gzip_budget",
+                    f"lookup_dict.json Gzip 体积 {ld_gz_kb:.1f} KB 超过 950 KB 红线",
+                )
+            if m_data.get("contentVersions", {}).get("lookup_dict") != ld_parsed.get("version"):
+                r_wu.add_hit(
+                    m_rel,
+                    "contentVersions.lookup_dict",
+                    f"manifest.contentVersions.lookup_dict ({m_data.get('contentVersions', {}).get('lookup_dict')!r}) 与 lookup_dict.version ({ld_parsed.get('version')!r}) 不一致",
+                )
         else:
             r_wu.add_hit(wu_rel, "lookup_dict", "缺少 web/public/packs/lookup_dict.json 无法核对词头一致性")
 
@@ -1521,17 +1556,39 @@ def run_all_rules() -> List[RuleReport]:
                     r_wu.add_hit(wu_rel, word, "pitfall 必须包含非空 wrong / right / noteZh")
 
             fam = entry.get("family")
+            forbidden_wu_pairs = {
+                ("afford", "forth"),
+                ("attend", "tend"),
+                ("ban", "banner"),
+                ("bear", "berth"),
+                ("belong", "long"),
+                ("bite", "bitter"),
+                ("important", "import"),
+                ("let", "letter"),
+                ("likely", "like"),
+                ("offer", "off"),
+                ("refuse", "fuse"),
+                ("show", "shower"),
+                ("stand", "understand"),
+                ("stop", "top"),
+                ("understand", "stand"),
+            }
             if fam is not None:
                 if not isinstance(fam, list) or len(fam) > 4:
                     r_wu.add_hit(wu_rel, word, "family 最多 4 项")
                 else:
                     for fm in fam:
+                        fw = str(fm.get("word") or "").strip().lower()
                         if (
-                            not str(fm.get("word") or "").strip()
+                            not fw
                             or not str(fm.get("pos") or "").strip()
                             or not str(fm.get("zh") or "").strip()
                         ):
                             r_wu.add_hit(wu_rel, word, "family 条目缺少 word / pos / zh")
+                        elif (word, fw) in forbidden_wu_pairs or (fw, word) in forbidden_wu_pairs:
+                            r_wu.add_hit(wu_rel, word, f"family 含伪同根词对: {word} <-> {fw}")
+                        elif dict_entries and fw not in dict_entries:
+                            r_wu.add_hit(wu_rel, word, f"family 成员 {fw!r} 不存在于 lookup_dict.json")
 
             colls = entry.get("collocations")
             if colls is not None:
@@ -1818,6 +1875,101 @@ def run_all_rules() -> List[RuleReport]:
         f"核查 {cat_val_checked} 道 CAT 听力/逻辑题与免修边界（纯英文 Logic 题={pure_en_logic_count} 道），违规 {r_cat_val.hit_count} 处"
     )
     reports.append(r_cat_val)
+
+    # -------------------------------------------------------------------------
+    # 26. L-SPELLING-PURITY: V9 PR-1.5a 6 Spelling Clinic Units Mutual Exclusion & Zero Cross-Pollution
+    # -------------------------------------------------------------------------
+    r_sp_pure = RuleReport(
+        "L-SPELLING-PURITY",
+        "6 大拼写诊所单元 100% 互斥零串标（邮编禁星期月份、数字禁日期/邮编、哑音后缀禁数字与辅音+ies 复数）",
+        "6 单元两两 itemId 零交集、各单元 >= 30 词且 100% 符合分类纯净红线",
+    )
+    cs_rel = rel_path(cs_path)
+    lis_by_id = {it["itemId"]: it for it in st_data.get("listening", [])}
+    sp_units = cs_data.get("units", [])
+    expected_sp_atoms = {
+        "atom:clinic:spell_numbers_currency",
+        "atom:clinic:spell_dates_days",
+        "atom:clinic:spell_letters_postcodes",
+        "atom:clinic:spell_plurals",
+        "atom:clinic:spell_double_consonant",
+        "atom:clinic:spell_silent_suffixes",
+    }
+    day_month_re = re.compile(
+        r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
+        r"january|february|march|april|may|june|july|august|september|october|november|december)\b",
+        re.IGNORECASE,
+    )
+    postcode_code_re = re.compile(
+        r"^(?:[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}|[A-Z]{1,4}-?\d{2,4})$",
+        re.IGNORECASE,
+    )
+    consonant_ies_re = re.compile(r"[bcdfghjklmnpqrstvwxz]ies$", re.IGNORECASE)
+
+    seen_unit_atoms: Set[str] = set()
+    claimed_item_to_unit: Dict[str, str] = {}
+    sp_checked = 0
+
+    for u in sp_units:
+        aid = str(u.get("atomId") or "")
+        seen_unit_atoms.add(aid)
+        iids = u.get("itemIds") or []
+        if len(iids) < 30:
+            r_sp_pure.add_hit(cs_rel, aid, f"拼写单元词数不足 30 条: {len(iids)}")
+        if u.get("itemCount") != len(iids):
+            r_sp_pure.add_hit(cs_rel, aid, f"itemCount ({u.get('itemCount')}) != len(itemIds) ({len(iids)})")
+
+        for iid in iids:
+            sp_checked += 1
+            if iid in claimed_item_to_unit:
+                r_sp_pure.add_hit(
+                    cs_rel,
+                    f"{aid}::{iid}",
+                    f"跨拼写单元重复串标（已被 {claimed_item_to_unit[iid]} 收录）",
+                )
+            else:
+                claimed_item_to_unit[iid] = aid
+
+            it = lis_by_id.get(iid)
+            if not it:
+                r_sp_pure.add_hit(cs_rel, f"{aid}::{iid}", "引用了不存在于 starter_public.listening 的 itemId")
+                continue
+
+            word = str(it.get("word") or "").strip()
+            rs = set(it.get("rules") or [])
+            has_digit = any(ch.isdigit() for ch in word)
+            has_dm = bool(day_month_re.search(word)) or bool(rs & {"dates", "days_months"})
+            is_postcode_or_code = bool(postcode_code_re.match(word)) or ("letter_spelling" in rs and not has_dm)
+
+            if aid == "atom:clinic:spell_letters_postcodes":
+                if has_dm:
+                    r_sp_pure.add_hit(cs_rel, f"{aid}::{iid}", f"邮编/字母拼读单元严禁混入日期星期月份: {word!r}")
+            elif aid == "atom:clinic:spell_numbers_currency":
+                if has_dm or is_postcode_or_code:
+                    r_sp_pure.add_hit(cs_rel, f"{aid}::{iid}", f"数字金额时间单元严禁混入日期星期或邮编编号: {word!r}")
+            elif aid == "atom:clinic:spell_dates_days":
+                if not has_dm:
+                    r_sp_pure.add_hit(cs_rel, f"{aid}::{iid}", f"日期星期月份单元混入非日期星期月份词条: {word!r}")
+            elif aid == "atom:clinic:spell_silent_suffixes":
+                if has_digit or has_dm or is_postcode_or_code or (rs & {"numbers", "currency_time"}):
+                    r_sp_pure.add_hit(cs_rel, f"{aid}::{iid}", f"哑音后缀单元严禁混入数字/编号/日期星期: {word!r}")
+                if consonant_ies_re.search(word):
+                    r_sp_pure.add_hit(cs_rel, f"{aid}::{iid}", f"哑音后缀单元严禁混入普通辅音+ies 复数名词: {word!r}")
+            elif aid in {"atom:clinic:spell_plurals", "atom:clinic:spell_double_consonant"}:
+                if has_digit or has_dm or is_postcode_or_code or (rs & {"numbers", "currency_time"}):
+                    r_sp_pure.add_hit(cs_rel, f"{aid}::{iid}", f"通用词汇拼写单元严禁混入数字/专名邮编/日期: {word!r}")
+
+    missing_sp_atoms = sorted(expected_sp_atoms - seen_unit_atoms)
+    if missing_sp_atoms:
+        r_sp_pure.add_hit(cs_rel, "units", f"缺失拼写诊所单元: {missing_sp_atoms}")
+
+    r_sp_pure.total_count = sp_checked
+    r_sp_pure.hit_count = len(r_sp_pure.hits)
+    r_sp_pure.passed = r_sp_pure.hit_count == 0
+    r_sp_pure.summary_note = (
+        f"核查 {len(sp_units)} 个拼写单元共 {sp_checked} 条互斥词项，串标违规 {r_sp_pure.hit_count} 处"
+    )
+    reports.append(r_sp_pure)
 
     return reports
 
