@@ -340,58 +340,81 @@ describe('V8.4a — Foundation Shelf Refactor, Spine Split, Interleaved Clinic S
     expect(parseHashRoute('#/foundation')).toMatchObject({ top: 'foundation', course: undefined });
     expect(parseHashRoute('#/foundation/vocab?sub=screener')).toMatchObject({
       top: 'foundation',
-      course: 'vocab_ladder',
+      studio: 'vocab',
+      course: 'vocab',
       sub: 'screener',
     });
     expect(parseHashRoute('#/foundation/vocab?sub=roots')).toMatchObject({
       top: 'foundation',
-      course: 'roots_workshop',
+      studio: 'vocab',
+      course: 'vocab',
+      sub: 'roots',
     });
     expect(parseHashRoute('#/foundation/vocab?sub=collocations')).toMatchObject({
       top: 'foundation',
-      course: 'collocations',
+      studio: 'vocab',
+      course: 'vocab',
+      sub: 'chunks',
     });
     expect(parseHashRoute('#/foundation/clinic?sub=phonetics')).toMatchObject({
       top: 'foundation',
-      course: 'phonetics',
+      studio: 'sound_spelling',
+      course: 'sound_spelling',
+      sub: 'phonetics',
     });
     expect(parseHashRoute('#/foundation/clinic?sub=spelling')).toMatchObject({
       top: 'foundation',
-      course: 'spelling',
+      studio: 'sound_spelling',
+      course: 'sound_spelling',
+      sub: 'spelling',
     });
     expect(parseHashRoute('#/foundation/clinic?sub=spine&lesson=L2.1')).toMatchObject({
       top: 'foundation',
-      course: 'spine',
+      studio: 'grammar',
+      course: 'grammar',
+      sub: 'spine',
       lesson: 'L2.1',
     });
     expect(parseHashRoute('#/foundation/clinic?sub=redlines')).toMatchObject({
       top: 'foundation',
-      course: 'redlines',
+      studio: 'grammar',
+      course: 'grammar',
+      sub: 'checkpoints',
     });
     expect(parseHashRoute('#/foundation/clinic?sub=builder')).toMatchObject({
       top: 'foundation',
-      course: 'builder',
+      studio: 'sentences',
+      course: 'sentences',
+      sub: 'builder',
     });
     expect(parseHashRoute('#/foundation/clinic?sub=sentences100')).toMatchObject({
       top: 'foundation',
-      course: 's100',
+      studio: 'sentences',
+      course: 'sentences',
+      sub: 's100',
     });
     expect(parseHashRoute('#/foundation/immersion?sub=fausa')).toMatchObject({
       top: 'foundation',
-      course: 'fausa',
+      studio: 'immersion',
+      course: 'immersion',
+      sub: 'fausa',
     });
     expect(parseHashRoute('#/foundation/immersion?sub=byoc')).toMatchObject({
       top: 'foundation',
-      course: 'byoc',
+      studio: 'immersion',
+      course: 'immersion',
+      sub: 'byoc',
     });
     expect(parseHashRoute('#/foundation/immersion?sub=vault')).toMatchObject({
       top: 'foundation',
-      course: 'vault',
+      studio: 'immersion',
+      course: 'immersion',
+      sub: 'articles',
     });
 
     // Bidirectional symmetry for spine & phonetics clinic hashes
     const spineHash = buildClinicHash('atom:clinic:spine_l2_4', 'today');
-    expect(spineHash).toBe('#/foundation/spine?lesson=L2.4&from=today');
+    expect(spineHash).toBe('#/foundation/grammar?sub=spine&lesson=L2.4&from=today');
     expect(parseHashRoute(spineHash)).toEqual(
       parseHashRoute('#/clinic/atom%3Aclinic%3Aspine_l2_4?from=today')
     );
@@ -399,7 +422,7 @@ describe('V8.4a — Foundation Shelf Refactor, Spine Split, Interleaved Clinic S
       parseHashRoute('#/clinic/atom%3Aclinic%3Aphonetics_l1_1?from=today')
     );
 
-    // Shelf renders 4 groups & 12 cards
+    // Shelf renders 5 unified L2 studios + resume bar
     root = createRoot(host);
     await act(async () => {
       root!.render(
@@ -413,8 +436,7 @@ describe('V8.4a — Foundation Shelf Refactor, Spine Split, Interleaved Clinic S
       );
     });
     await flushUi(3);
-    expect(host.querySelectorAll('[data-shelf-group]')).toHaveLength(4);
-    expect(host.querySelectorAll('[data-shelf-course-card]')).toHaveLength(12);
+    expect(host.querySelectorAll('[data-shelf-course-card]')).toHaveLength(5);
     expect(host.querySelector('[data-foundation-resume-bar="true"]')).toBeTruthy();
 
     // Entering focused studio with from='today' shows "返回今天"
@@ -526,7 +548,7 @@ describe('V8.4a — Foundation Shelf Refactor, Spine Split, Interleaved Clinic S
 
     // Verify canonical buildFoundationCourseHash helper
     expect(buildFoundationCourseHash('spine', { lesson: 'L1.4', from: 'today' })).toBe(
-      '#/foundation/spine?lesson=L1.4&from=today'
+      '#/foundation/grammar?sub=spine&lesson=L1.4&from=today'
     );
   });
 });

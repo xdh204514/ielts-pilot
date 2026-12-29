@@ -1,18 +1,23 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
-import type {
-  FoundationCourseId,
-  FoundationTabId,
-  PhoneticsSubTabId,
-  PracticeOriginId,
+import {
+  isFoundationStudioId,
+  resolveFoundationStudioTarget,
+  type FoundationCourseId,
+  type FoundationStudioId,
+  type FoundationTabId,
+  type PhoneticsSubTabId,
+  type PracticeOriginId,
 } from '../../app/Router';
 import {
   db,
+  hydrateProfileV9Defaults,
   loadV8ClinicOutputCards,
   loadV8ClinicSpellingUnits,
   loadV8FoundationSpine,
   loadV8GeneralChunks,
+  loadV8ImmersionLibrary,
   loadV8SentenceBuilder,
   migrateLocalStorageIslandsToDexie,
 } from '../../db/db';
@@ -21,86 +26,51 @@ import { groupFoundationGuidesByLesson } from '../../engine/sentenceBuilderEngin
 import type {
   ClinicOutputCard,
   ClinicSpellingUnit,
-  ImmersionArticle,
   V8GuideCard,
 } from '../../types/v8';
-import { CollocationsPanel } from './CollocationsPanel';
 import { CourseStudioShell } from './CourseStudioShell';
 import {
   FoundationShelfView,
   type FoundationCourseMetric,
 } from './FoundationShelfView';
-import { RedlinesStudioPanel } from './RedlinesStudioPanel';
-import { SpellingStudioPanel } from './SpellingStudioPanel';
-import { VocabLadderPanel } from './VocabLadderPanel';
 
-const GrammarSpinePanel = lazyWithRetry(() =>
-  import('./GrammarSpinePanel').then((m) => ({ default: m.GrammarSpinePanel }))
+const VocabStudioView = lazyWithRetry(() =>
+  import('./VocabStudioView').then((m) => ({ default: m.VocabStudioView }))
 );
-const HundredSentencesView = lazyWithRetry(() =>
-  import('../../modules/HundredSentencesView').then((m) => ({
-    default: m.HundredSentencesView,
-  }))
+const SoundSpellingStudioView = lazyWithRetry(() =>
+  import('./SoundSpellingStudioView').then((m) => ({ default: m.SoundSpellingStudioView }))
 );
-const FamilyAlbumView = lazyWithRetry(() =>
-  import('../fausa/FamilyAlbumView').then((m) => ({ default: m.FamilyAlbumView }))
+const GrammarStudioView = lazyWithRetry(() =>
+  import('./GrammarStudioView').then((m) => ({ default: m.GrammarStudioView }))
 );
-const BookmarkVaultView = lazyWithRetry(() =>
-  import('../../modules/BookmarkVaultView').then((m) => ({
-    default: m.BookmarkVaultView,
-  }))
+const SentenceStudioView = lazyWithRetry(() =>
+  import('./SentenceStudioView').then((m) => ({ default: m.SentenceStudioView }))
 );
-const RootsWorkshopView = lazyWithRetry(() =>
-  import('./RootsWorkshopView').then((m) => ({ default: m.RootsWorkshopView }))
-);
-const ByocStudioView = lazyWithRetry(() =>
-  import('./ByocStudioView').then((m) => ({ default: m.ByocStudioView }))
-);
-const ImmersionLibraryShelf = lazyWithRetry(() =>
-  import('./ImmersionLibraryShelf').then((m) => ({
-    default: m.ImmersionLibraryShelf,
-  }))
-);
-const PhoneticsClinicPanel = lazyWithRetry(() =>
-  import('./PhoneticsClinicPanel').then((m) => ({
-    default: m.PhoneticsClinicPanel,
-  }))
-);
-const SentenceBuilderView = lazyWithRetry(() =>
-  import('./SentenceBuilderView').then((m) => ({
-    default: m.SentenceBuilderView,
-  }))
+const ImmersionStudioView = lazyWithRetry(() =>
+  import('./ImmersionStudioView').then((m) => ({ default: m.ImmersionStudioView }))
 );
 
-const LAST_COURSE_STORAGE_KEY = 'ielts_pilot_last_foundation_course_v84';
+const LAST_STUDIO_STORAGE_KEY = 'ielts_pilot_last_foundation_studio_v9';
+const LEGACY_COURSE_STORAGE_KEY = 'ielts_pilot_last_foundation_course_v84';
 
-const VALID_COURSES = new Set<FoundationCourseId>([
-  'vocab_ladder',
-  'roots_workshop',
-  'collocations',
-  'phonetics',
-  'spelling',
-  'spine',
-  'redlines',
-  'builder',
-  's100',
-  'fausa',
-  'byoc',
-  'vault',
-]);
-
-function readLastCourseId(): FoundationCourseId {
+function readLastStudioId(): FoundationStudioId {
   try {
-    const raw = localStorage.getItem(LAST_COURSE_STORAGE_KEY) as FoundationCourseId | null;
-    if (raw && VALID_COURSES.has(raw)) return raw;
+    const v9Raw = localStorage.getItem(LAST_STUDIO_STORAGE_KEY);
+    if (isFoundationStudioId(v9Raw)) return v9Raw;
+    const legacyRaw = localStorage.getItem(LEGACY_COURSE_STORAGE_KEY);
+    if (legacyRaw) {
+      const resolved = resolveFoundationStudioTarget({ segment: legacyRaw });
+      if (resolved) return resolved.studio;
+    }
   } catch {
     // Ignore storage access errors
   }
-  return 'spine';
+  return 'grammar';
 }
 
 export interface FoundationHubViewProps {
   tab: FoundationTabId;
+  studio?: FoundationStudioId;
   course?: FoundationCourseId;
   sub?: string;
   lesson?: string;
@@ -128,12 +98,13 @@ export interface FoundationHubViewProps {
 }
 
 /**
- * V8.4a L2 Foundation Hub:
- * - Default (`course === undefined`): 4-Group Course Shelf Lobby (12 cards + Resume Bar, zero nested tab stacks).
- * - Focused Studio (`course` defined): Full-width CourseStudioShell with 1-row back header + dedicated panel.
- * - 100% backward-compatible with legacy `#/foundation/vocab|clinic|immersion?sub=...` deep links.
+ * V9 L2 Foundation Hub (`12 → 5` Unified Studios):
+ * - Lobby (`studio === undefined`): 5 Unified Studios Shelf (`vocab`, `sound_spelling`, `grammar`, `sentences`, `immersion`).
+ * - Focused Studio: Full-width `CourseStudioShell` rendering the selected unified studio.
+ * - Seamlessly resolves any legacy 12-course `course` prop or `#/foundation/:tab?sub=...` deep link.
  */
 export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
+  studio: studioProp,
   course,
   sub,
   lesson,
@@ -149,51 +120,60 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   onGoDeck,
   onNotify,
 }) => {
-  const [localCourse, setLocalCourse] = useState<FoundationCourseId | undefined>(course);
-  const [localSub, setLocalSub] = useState<string | undefined>(sub);
-  const [localLesson, setLocalLesson] = useState<string | undefined>(lesson);
-  const [localPtab, setLocalPtab] = useState<PhoneticsSubTabId | undefined>(ptab);
-  const [lastCourseId, setLastCourseId] = useState<FoundationCourseId>(() => readLastCourseId());
+  const incomingResolved = useMemo(() => {
+    const seg = studioProp || course;
+    if (!seg) return null;
+    return resolveFoundationStudioTarget({
+      segment: seg,
+      sub,
+      lesson,
+      ptab,
+      actId: activeActId,
+    });
+  }, [activeActId, course, lesson, ptab, studioProp, sub]);
+
+  const [localStudio, setLocalStudio] = useState<FoundationStudioId | undefined>(
+    incomingResolved?.studio
+  );
+  const [localSub, setLocalSub] = useState<string | undefined>(incomingResolved?.sub ?? sub);
+  const [localLesson, setLocalLesson] = useState<string | undefined>(
+    incomingResolved?.lesson ?? lesson
+  );
+  const [localPtab, setLocalPtab] = useState<PhoneticsSubTabId | undefined>(
+    incomingResolved?.ptab ?? ptab
+  );
+  const [lastStudioId, setLastStudioId] = useState<FoundationStudioId>(() => readLastStudioId());
   const [activeBuilderGroupId, setActiveBuilderGroupId] = useState<string | undefined>(undefined);
   const [activeS100Category, setActiveS100Category] = useState<string | undefined>(undefined);
-  const [byocSubView, setByocSubView] = useState<'library' | 'free'>('library');
-  const [activeImmersionArticle, setActiveImmersionArticle] = useState<ImmersionArticle | null>(
-    null
-  );
 
   const [spellingUnits, setSpellingUnits] = useState<ClinicSpellingUnit[]>([]);
   const [outputCards, setOutputCards] = useState<ClinicOutputCard[]>([]);
   const [spineCards, setSpineCards] = useState<V8GuideCard[]>([]);
-  const [sentenceBuilderTotal, setSentenceBuilderTotal] = useState(0);
+  const [sentenceBuilderTotal, setSentenceBuilderTotal] = useState(80);
   const [generalChunksTotal, setGeneralChunksTotal] = useState(0);
+  const [immersionArticlesTotal, setImmersionArticlesTotal] = useState(18);
 
   useEffect(() => {
-    setLocalCourse(course);
-  }, [course]);
-  useEffect(() => {
-    setLocalSub(sub);
-  }, [sub]);
-  useEffect(() => {
-    setLocalLesson(lesson);
-  }, [lesson]);
-  useEffect(() => {
-    setLocalPtab(ptab);
-  }, [ptab]);
+    setLocalStudio(incomingResolved?.studio);
+    setLocalSub(incomingResolved?.sub ?? sub);
+    setLocalLesson(incomingResolved?.lesson ?? lesson);
+    setLocalPtab(incomingResolved?.ptab ?? ptab);
+  }, [incomingResolved, lesson, ptab, sub]);
 
-  const activeCourse = onSelectCourse ? course : localCourse;
-  const effectiveSub = onSelectCourse ? sub : localSub;
-  const effectiveLesson = onSelectCourse ? lesson : localLesson;
-  const effectivePtab = onSelectCourse ? ptab : localPtab;
+  const activeStudio = onSelectCourse ? incomingResolved?.studio : localStudio;
+  const effectiveSub = onSelectCourse ? (incomingResolved?.sub ?? sub) : localSub;
+  const effectiveLesson = onSelectCourse ? (incomingResolved?.lesson ?? lesson) : localLesson;
+  const effectivePtab = onSelectCourse ? (incomingResolved?.ptab ?? ptab) : localPtab;
 
   useEffect(() => {
-    if (!activeCourse) return;
-    setLastCourseId(activeCourse);
+    if (!activeStudio) return;
+    setLastStudioId(activeStudio);
     try {
-      localStorage.setItem(LAST_COURSE_STORAGE_KEY, activeCourse);
+      localStorage.setItem(LAST_STUDIO_STORAGE_KEY, activeStudio);
     } catch {
       // Ignore storage quota errors
     }
-  }, [activeCourse]);
+  }, [activeStudio]);
 
   useEffect(() => {
     let alive = true;
@@ -223,14 +203,22 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
         if (alive && p) setGeneralChunksTotal(p.items.length);
       })
       .catch(() => {});
+    void loadV8ImmersionLibrary()
+      .then((p) => {
+        if (alive && p) setImmersionArticlesTotal(p.articles.length);
+      })
+      .catch(() => {});
     return () => {
       alive = false;
     };
   }, []);
 
   const profile = useLiveQuery(() => db.profile.get('singleton'), []);
+  const hydratedProfile = useMemo(() => hydrateProfileV9Defaults(profile), [profile]);
   const pureEnglishMode =
-    pureEnglishModeProp !== undefined ? pureEnglishModeProp : Boolean(profile?.pureEnglishMode);
+    pureEnglishModeProp !== undefined
+      ? pureEnglishModeProp
+      : hydratedProfile.activeTrackId === 'general' || Boolean(profile?.pureEnglishMode);
 
   const atomRows = useLiveQuery(() => db.atomProgress.toArray(), []) ?? [];
   const screeningRows = useLiveQuery(() => db.vocabScreening.toArray(), []) ?? [];
@@ -242,6 +230,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   const collocChapters =
     useLiveQuery(() => db.chapterMeta.where('tier').equals('collocation').toArray(), []) ?? [];
   const itemProgressRows = useLiveQuery(() => db.itemProgress.toArray(), []) ?? [];
+  const byocDocsCount = useLiveQuery(() => db.byocDocuments.count(), []) ?? 0;
 
   const atomStatusMap = useMemo(
     () => new Map(atomRows.map((a) => [a.atomId, a])),
@@ -253,13 +242,12 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     [spineCards]
   );
 
-  const shelfMetrics: Partial<Record<FoundationCourseId, FoundationCourseMetric>> = useMemo(() => {
+  const shelfMetrics: Partial<Record<FoundationStudioId, FoundationCourseMetric>> = useMemo(() => {
     const screenedKnown = screeningRows.filter((r) => r.decision === 'known').length;
-    const visibleCollocItems =
+    const l2CollocTotal =
       collocChapters
-        .filter((c) => !(pureEnglishMode && c.examScope === 'ielts'))
+        .filter((c) => c.chapterId !== 'wcolloc_d01' && c.examScope !== 'ielts')
         .reduce((sum, c) => sum + c.itemCount, 0) + generalChunksTotal;
-
     const masteredRoots = atomRows.filter(
       (a) => a.domain === 'vocab' && a.atomId.startsWith('atom:root:') && a.status === 'mastered'
     ).length;
@@ -267,20 +255,20 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     const phoneticsDone = ['atom:clinic:phonetics_l1_1', 'atom:clinic:phonetics_minimal_pairs'].filter(
       (id) => atomStatusMap.get(id)?.status === 'mastered'
     ).length;
-
     const generalSpelling = spellingUnits.filter((u) => !IELTS_ONLY_SPELLING_ATOMS.has(u.atomId));
     const generalSpellingTotal = generalSpelling.length || 3;
     const generalSpellingDone = generalSpelling.filter(
       (u) => atomStatusMap.get(u.atomId)?.status === 'mastered'
     ).length;
+    const soundTotal = 2 + generalSpellingTotal;
+    const soundDone = phoneticsDone + generalSpellingDone;
 
-    const spineTotal = spineLectures.length;
+    const spineTotal = spineLectures.length || 12;
     const spineDone = spineLectures.filter(
       (l) => atomStatusMap.get(l.atomId)?.status === 'mastered'
     ).length;
-
-    const redlinesTotal = outputCards.length;
-    const redlinesDone = outputCards.filter(
+    const checkpointsTotal = outputCards.length || 5;
+    const checkpointsDone = outputCards.filter(
       (c) => atomStatusMap.get(c.atomId)?.status === 'mastered'
     ).length;
 
@@ -290,6 +278,8 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     const s100Solved = itemProgressRows.filter(
       (r) => r.module === 'sentences100' && r.status === 'mastered'
     ).length;
+    const sentencesTotal = (sentenceBuilderTotal || 80) + 100;
+
     const fausaSolved = itemProgressRows.filter(
       (r) => r.module === 'fausa' && r.status === 'mastered'
     ).length;
@@ -298,91 +288,55 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     ).length;
 
     return {
-      vocab_ladder: {
-        metaText:
-          screenedKnown > 0
-            ? `已收 ${enrolledVocabCards.length} 词 · 熟词 ${screenedKnown}`
-            : `已收 ${enrolledVocabCards.length} 词`,
-        progressPct: Math.min(100, Math.round((enrolledVocabCards.length / 500) * 100)),
+      vocab: {
+        metaText: `已收 ${enrolledVocabCards.length} 词 · 词块 ${enrolledCollocCards.length}/${l2CollocTotal || 500} · 词根 ${masteredRoots}/45${screenedKnown > 0 ? ` · 熟词 ${screenedKnown}` : ''}`,
+        progressPct: Math.min(
+          100,
+          Math.round(
+            ((enrolledVocabCards.length + enrolledCollocCards.length + masteredRoots * 5) / 600) * 100
+          )
+        ),
       },
-      roots_workshop: {
-        metaText: masteredRoots > 0 ? `已练 ${masteredRoots} 组词族` : '45 组核心词族',
-        progressPct: Math.min(100, Math.round((masteredRoots / 45) * 100)),
+      sound_spelling: {
+        metaText: `语音 ${phoneticsDone}/2 · 通用拼写 ${generalSpellingDone}/${generalSpellingTotal}`,
+        progressPct: Math.round((soundDone / soundTotal) * 100),
       },
-      collocations: {
-        metaText:
-          visibleCollocItems > 0
-            ? `${visibleCollocItems} 组搭配 · 已收 ${enrolledCollocCards.length}`
-            : `已收 ${enrolledCollocCards.length} 组`,
-        progressPct:
-          visibleCollocItems > 0
-            ? Math.min(100, Math.round((enrolledCollocCards.length / visibleCollocItems) * 100))
-            : 0,
+      grammar: {
+        metaText: `骨架 ${spineDone}/${spineTotal} 讲 · 实战检 ${checkpointsDone}/${checkpointsTotal} 组`,
+        progressPct: Math.round(
+          ((spineDone + checkpointsDone) / (spineTotal + checkpointsTotal)) * 100
+        ),
       },
-      phonetics: {
-        metaText: `已完成 ${phoneticsDone} / 2 项`,
-        progressPct: Math.round((phoneticsDone / 2) * 100),
+      sentences: {
+        metaText: `造句 ${sbMastered}/${sentenceBuilderTotal || 80} · 长难句 ${s100Solved}/100`,
+        progressPct: Math.min(100, Math.round(((sbMastered + s100Solved) / sentencesTotal) * 100)),
       },
-      spelling: {
-        metaText: `已通关 ${generalSpellingDone} / ${generalSpellingTotal} 组规律`,
-        progressPct: Math.round((generalSpellingDone / generalSpellingTotal) * 100),
-      },
-      spine: {
-        metaText:
-          spineTotal > 0 ? `已学 ${spineDone} / ${spineTotal} 讲` : '循序渐进体系课',
-        progressPct: spineTotal > 0 ? Math.round((spineDone / spineTotal) * 100) : 0,
-      },
-      redlines: {
-        metaText:
-          redlinesTotal > 0 ? `已通关 ${redlinesDone} / ${redlinesTotal} 组` : '5 组中式红线',
-        progressPct: redlinesTotal > 0 ? Math.round((redlinesDone / redlinesTotal) * 100) : 0,
-      },
-      builder: {
-        metaText:
-          sentenceBuilderTotal > 0
-            ? `已练成 ${sbMastered} / ${sentenceBuilderTotal} 句`
-            : sbMastered > 0
-              ? `已练成 ${sbMastered} 句`
-              : '分组主动造句',
-        progressPct:
-          sentenceBuilderTotal > 0
-            ? Math.min(100, Math.round((sbMastered / sentenceBuilderTotal) * 100))
-            : 0,
-      },
-      s100: {
-        metaText: `已拆 ${s100Solved} / 100 句`,
-        progressPct: Math.min(100, s100Solved),
-      },
-      fausa: {
-        metaText: fausaSolved > 0 ? `已精听 ${fausaSolved} / 78 幕` : '全 26 集 · 78 幕',
-        progressPct: fausaSolved > 0 ? Math.min(100, Math.round((fausaSolved / 78) * 100)) : 0,
-      },
-      byoc: {
-        metaText: `已精读 ${immersionMastered} / 16 篇`,
-        progressPct: Math.min(100, Math.round((immersionMastered / 16) * 100)),
-      },
-      vault: {
-        metaText: '个人常驻英文网址',
-        progressPct: 0,
+      immersion: {
+        metaText: `精读 ${immersionMastered}/${immersionArticlesTotal} 篇 · 剧场 ${fausaSolved}/78 幕${byocDocsCount > 0 ? ` · 自导 ${byocDocsCount} 篇` : ''}`,
+        progressPct: Math.min(
+          100,
+          Math.round(((immersionMastered * 3 + fausaSolved) / (immersionArticlesTotal * 3 + 78)) * 100)
+        ),
       },
     };
   }, [
     atomRows,
     atomStatusMap,
+    byocDocsCount,
     collocChapters,
     enrolledCollocCards.length,
     enrolledVocabCards.length,
     generalChunksTotal,
+    immersionArticlesTotal,
     itemProgressRows,
     outputCards,
-    pureEnglishMode,
     screeningRows,
     sentenceBuilderTotal,
     spellingUnits,
     spineLectures,
   ]);
 
-  const openCourse = (
+  const openStudio = (
     nextCourse: FoundationCourseId,
     opts?: {
       sub?: string;
@@ -392,13 +346,28 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
       from?: PracticeOriginId;
     }
   ) => {
+    const resolved = resolveFoundationStudioTarget({
+      segment: nextCourse,
+      sub: opts?.sub,
+      lesson: opts?.lesson,
+      ptab: opts?.ptab,
+      actId: opts?.actId,
+    });
+    const targetStudio = resolved?.studio || 'vocab';
+    const nextOpts = {
+      sub: resolved?.sub ?? opts?.sub,
+      lesson: resolved?.lesson ?? opts?.lesson,
+      ptab: resolved?.ptab ?? opts?.ptab,
+      actId: resolved?.actId ?? opts?.actId,
+      from: opts?.from,
+    };
     if (onSelectCourse) {
-      onSelectCourse(nextCourse, opts);
+      onSelectCourse(targetStudio, nextOpts);
     } else {
-      setLocalCourse(nextCourse);
-      setLocalSub(opts?.sub);
-      setLocalLesson(opts?.lesson);
-      setLocalPtab(opts?.ptab);
+      setLocalStudio(targetStudio);
+      setLocalSub(nextOpts.sub);
+      setLocalLesson(nextOpts.lesson);
+      setLocalPtab(nextOpts.ptab);
     }
   };
 
@@ -411,163 +380,86 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
       onBackToShelf();
       return;
     }
-    setLocalCourse(undefined);
+    setLocalStudio(undefined);
   };
 
-  // Default Lobby: 4-Group Course Shelf (12 cards)
-  if (!activeCourse) {
+  if (!activeStudio) {
     return (
       <FoundationShelfView
-        lastCourseId={lastCourseId}
+        lastCourseId={lastStudioId}
         metrics={shelfMetrics}
-        onOpenCourse={(cid) => openCourse(cid)}
+        onOpenCourse={(sid) => openStudio(sid)}
         onGoDeck={onGoDeck}
         totalDeckCardsCount={allFsrsCardsCount}
       />
     );
   }
 
-  // Focused Course Studio Page
   return (
-    <CourseStudioShell courseId={activeCourse} from={from} onBack={handleBack}>
-      {activeCourse === 'vocab_ladder' && (
-        <VocabLadderPanel
-          initialMode={effectiveSub === 'screener' ? 'screener' : 'ladder'}
-          onGoDeck={onGoDeck}
-          onNotify={onNotify}
-        />
-      )}
+    <CourseStudioShell courseId={activeStudio} from={from} onBack={handleBack}>
+      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">正在加载工坊内容...</div>}>
+        {activeStudio === 'vocab' && (
+          <VocabStudioView
+            initialSub={effectiveSub}
+            pureEnglishMode={pureEnglishMode}
+            targetLevel={profile?.targetLevel}
+            onGoDeck={onGoDeck}
+            onNotify={onNotify}
+          />
+        )}
 
-      {activeCourse === 'roots_workshop' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载词根词缀工坊...</div>}>
-          <RootsWorkshopView onNotify={onNotify} />
-        </Suspense>
-      )}
+        {activeStudio === 'sound_spelling' && (
+          <SoundSpellingStudioView
+            initialSub={effectiveSub}
+            initialPtab={effectivePtab}
+            spellingUnits={spellingUnits}
+            spineCards={spineCards}
+            atomStatusMap={atomStatusMap}
+            pureEnglishMode={pureEnglishMode}
+            onOpenClinicAtom={onOpenClinicAtom}
+            onNotify={onNotify}
+          />
+        )}
 
-      {activeCourse === 'collocations' && (
-        <CollocationsPanel
-          initialMode={effectiveSub === 'paraphrase' ? 'paraphrase' : undefined}
-          pureEnglishMode={pureEnglishMode}
-          targetLevel={profile?.targetLevel}
-          onGoDeck={onGoDeck}
-          onNotify={onNotify}
-        />
-      )}
-
-      {activeCourse === 'phonetics' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载语音与真实语流...</div>}>
-          <PhoneticsClinicPanel initialSubTab={effectivePtab} onNotify={onNotify} />
-        </Suspense>
-      )}
-
-      {activeCourse === 'spelling' && (
-        <SpellingStudioPanel
-          units={spellingUnits}
-          atomStatusMap={atomStatusMap}
-          pureEnglishMode={pureEnglishMode}
-          onOpenClinicAtom={onOpenClinicAtom}
-        />
-      )}
-
-      {activeCourse === 'spine' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载语法骨架微课...</div>}>
-          <GrammarSpinePanel
-            mode="syntax_spine"
-            initialCards={spineCards.length > 0 ? spineCards : undefined}
+        {activeStudio === 'grammar' && (
+          <GrammarStudioView
+            initialSub={effectiveSub}
             initialLessonId={effectiveLesson}
-            onJumpToCategory={(cat) => {
+            spineCards={spineCards}
+            outputCards={outputCards}
+            atomStatusMap={atomStatusMap}
+            onJumpToSentencesCategory={(cat) => {
               setActiveS100Category(cat);
-              openCourse('s100');
+              openStudio('sentences', { sub: 's100' });
             }}
-            onJumpToBuilderGroup={(groupId) => {
-              setActiveBuilderGroupId(groupId);
-              openCourse('builder');
+            onJumpToSentenceBuilder={(gid) => {
+              setActiveBuilderGroupId(gid);
+              openStudio('sentences', { sub: 'builder' });
             }}
             onNotify={onNotify}
           />
-        </Suspense>
-      )}
+        )}
 
-      {activeCourse === 'redlines' && (
-        <RedlinesStudioPanel
-          cards={outputCards}
-          atomStatusMap={atomStatusMap}
-          onOpenClinicAtom={onOpenClinicAtom}
-          onJumpToBuilder={() => openCourse('builder')}
-        />
-      )}
-
-      {activeCourse === 'builder' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载核心微造句...</div>}>
-          <SentenceBuilderView
-            initialGroupId={activeBuilderGroupId}
-            onJumpToSpine={(lessonId) => openCourse('spine', { lesson: lessonId })}
+        {activeStudio === 'sentences' && (
+          <SentenceStudioView
+            initialSub={effectiveSub}
+            initialBuilderGroupId={activeBuilderGroupId}
+            initialS100Category={activeS100Category}
+            initialLessonId={effectiveLesson}
+            onJumpToGrammarLesson={(lid) => openStudio('grammar', { sub: 'spine', lesson: lid })}
             onNotify={onNotify}
           />
-        </Suspense>
-      )}
+        )}
 
-      {activeCourse === 's100' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 100 句长难句拆解...</div>}>
-          <HundredSentencesView
-            initialCategory={activeS100Category}
-            initialSpineLessonId={effectiveLesson}
-            onOpenSpineLesson={(lessonId) => openCourse('spine', { lesson: lessonId })}
+        {activeStudio === 'immersion' && (
+          <ImmersionStudioView
+            initialSub={effectiveSub}
+            activeActId={activeActId}
+            onSelectFausaAct={onSelectFausaAct}
             onNotify={onNotify}
           />
-        </Suspense>
-      )}
-
-      {activeCourse === 'fausa' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载《走遍美国》情景对话...</div>}>
-          <FamilyAlbumView
-            routeActId={activeActId}
-            onSelectActRoute={(actId) => onSelectFausaAct(actId)}
-            onNotify={onNotify}
-          />
-        </Suspense>
-      )}
-
-      {activeCourse === 'byoc' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载精读库与自由导入...</div>}>
-          <div className="space-y-4">
-            {byocSubView === 'library' && !activeImmersionArticle ? (
-              <ImmersionLibraryShelf
-                onSelectArticle={(article) => setActiveImmersionArticle(article)}
-                onSwitchToFreeImport={() => {
-                  setActiveImmersionArticle(null);
-                  setByocSubView('free');
-                }}
-              />
-            ) : (
-              <div className="space-y-3">
-                {!activeImmersionArticle && (
-                  <button
-                    type="button"
-                    onClick={() => setByocSubView('library')}
-                    className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 text-xs font-bold text-slate-700 dark:text-slate-200 transition"
-                  >
-                    ← 返回精选分级精读库（16 篇）
-                  </button>
-                )}
-                <ByocStudioView
-                  initialArticle={activeImmersionArticle}
-                  onBackToLibrary={
-                    activeImmersionArticle ? () => setActiveImmersionArticle(null) : undefined
-                  }
-                  onNotify={onNotify}
-                />
-              </div>
-            )}
-          </div>
-        </Suspense>
-      )}
-
-      {activeCourse === 'vault' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载个人英文书签...</div>}>
-          <BookmarkVaultView onNotify={onNotify} />
-        </Suspense>
-      )}
+        )}
+      </Suspense>
     </CourseStudioShell>
   );
 };

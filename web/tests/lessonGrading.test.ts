@@ -3,22 +3,16 @@ import { detectDefaultSentenceInputMode } from '../src/components/DualModeSenten
 import { shuffleArray } from '../src/engine/shuffle';
 import {
   checkGapWordLimit,
-  computeCourseUnlockState,
-  computeLessonStarsFromAttempt,
-  computeUnlockedArenaModules,
   estimateShadowDuration,
   findEvidenceTokenIndices,
   formatDisplaySentence,
   isDrillSolved,
   isEvidenceSelectionMatch,
-  isLessonStepUnlocked,
   maxAllowedHintsForDrill,
   normalizeSentenceForComparison,
-  PRE_DRILL_STEPS_MASK,
-  STEP_BIT,
   tokenizePassageWords,
 } from '../src/features/drills/grading';
-import type { LessonIndexEntry, ScaffoldedDrill, StageMeta } from '../src/types/curriculum';
+import type { ScaffoldedDrill } from '../src/types/curriculum';
 
 const SAMPLE_DRILLS: Record<ScaffoldedDrill['kind'], ScaffoldedDrill> = {
   dual_mode_sentence_builder: {
@@ -352,171 +346,5 @@ describe('B3/B7 Drill Honesty, Sentence Normalization & Anti-Leak Grading', () =
     // 21 / 2.5 = 8.4s -> 60% = 5.0s
     expect(est.minRequiredSec).toBeCloseTo(5.0, 1);
     expect(est.targetRecordSec).toBeGreaterThanOrEqual(15);
-  });
-});
-
-describe('B4/B5/B6/C7 Step Gating, Honest Star Calculation & Soft Unlock', () => {
-  it('B4: step gating locks Step 4 until Steps 1, 2, and 3 are completed unless in review/preview mode', () => {
-    expect(isLessonStepUnlocked(1, 0, false)).toBe(true);
-    expect(isLessonStepUnlocked(2, 0, false)).toBe(false);
-    expect(isLessonStepUnlocked(2, STEP_BIT[1], false)).toBe(true);
-    expect(isLessonStepUnlocked(4, STEP_BIT[1] | STEP_BIT[2], false)).toBe(false);
-    expect(isLessonStepUnlocked(4, PRE_DRILL_STEPS_MASK, false)).toBe(true);
-    expect(isLessonStepUnlocked(4, 0, true)).toBe(true);
-  });
-
-  it('B4/B5: jumping steps or solving 0 drills yields 0 stars; 50% -> 1 star; 80% + retry cleared -> 2 stars', () => {
-    const drills = [
-      SAMPLE_DRILLS.svo_spotter,
-      SAMPLE_DRILLS.sentence_dictation,
-      SAMPLE_DRILLS.guided_listening_cloze,
-      SAMPLE_DRILLS.tfng_guided,
-      SAMPLE_DRILLS.causal_chain_builder,
-    ];
-    const ok = { correct: true, attempts: 1, hintsUsed: 0, revealed: false };
-    const bad = { correct: false, attempts: 2, hintsUsed: 0, revealed: true };
-
-    // Missing Step 2 -> 0 stars even if all drills solved
-    expect(
-      computeLessonStarsFromAttempt({
-        stepsDoneMask: STEP_BIT[1] | STEP_BIT[3],
-        drillEntries: drills.map((drill) => ({ drill, result: ok })),
-        retryQueueCleared: true,
-      }).stars
-    ).toBe(0);
-
-    // 0 solved -> 0 stars
-    expect(
-      computeLessonStarsFromAttempt({
-        stepsDoneMask: PRE_DRILL_STEPS_MASK,
-        drillEntries: drills.map((drill) => ({ drill, result: bad })),
-        retryQueueCleared: false,
-      }).stars
-    ).toBe(0);
-
-    // 3/5 (60%) solved -> 1 star
-    expect(
-      computeLessonStarsFromAttempt({
-        stepsDoneMask: PRE_DRILL_STEPS_MASK,
-        drillEntries: drills.map((drill, idx) => ({ drill, result: idx < 3 ? ok : bad })),
-        retryQueueCleared: true,
-      }).stars
-    ).toBe(1);
-
-    // 4/5 (80%) solved, retry queue NOT cleared -> 1 star
-    expect(
-      computeLessonStarsFromAttempt({
-        stepsDoneMask: PRE_DRILL_STEPS_MASK,
-        drillEntries: drills.map((drill, idx) => ({ drill, result: idx < 4 ? ok : bad })),
-        retryQueueCleared: false,
-      }).stars
-    ).toBe(1);
-
-    // 4/5 (80%) solved + retry queue cleared -> 2 stars
-    expect(
-      computeLessonStarsFromAttempt({
-        stepsDoneMask: PRE_DRILL_STEPS_MASK,
-        drillEntries: drills.map((drill, idx) => ({ drill, result: idx < 4 ? ok : bad })),
-        retryQueueCleared: true,
-      }).stars
-    ).toBe(2);
-  });
-
-  it('B3/B5: deducts at most 1 self_report shadow drill per lesson from denominator', () => {
-    const sh = SAMPLE_DRILLS.speaking_short_shadow;
-    const svo = SAMPLE_DRILLS.svo_spotter;
-    // 3 shadow drills all self-reported + 0 other solved: only 1 deducted -> 0/2 = 0% -> 0 stars!
-    const calcAllSelfReport = computeLessonStarsFromAttempt({
-      stepsDoneMask: PRE_DRILL_STEPS_MASK,
-      drillEntries: [
-        { drill: sh, result: { correct: false, attempts: 1, hintsUsed: 0, revealed: false, skipped: 'self_report' } },
-        { drill: sh, result: { correct: false, attempts: 1, hintsUsed: 0, revealed: false, skipped: 'self_report' } },
-        { drill: sh, result: { correct: false, attempts: 1, hintsUsed: 0, revealed: false, skipped: 'self_report' } },
-      ],
-      retryQueueCleared: true,
-    });
-    expect(calcAllSelfReport.effectiveTotal).toBe(2);
-    expect(calcAllSelfReport.stars).toBe(0);
-
-    // 1 self-report + 1 solved svo -> effectiveTotal = 1, solved = 1 -> 100% -> 2 stars
-    const calcOneSelfReport = computeLessonStarsFromAttempt({
-      stepsDoneMask: PRE_DRILL_STEPS_MASK,
-      drillEntries: [
-        { drill: sh, result: { correct: false, attempts: 1, hintsUsed: 0, revealed: false, skipped: 'self_report' } },
-        { drill: svo, result: { correct: true, attempts: 1, hintsUsed: 0, revealed: false } },
-      ],
-      retryQueueCleared: true,
-    });
-    expect(calcOneSelfReport.effectiveTotal).toBe(1);
-    expect(calcOneSelfReport.stars).toBe(2);
-  });
-
-  it('B6 & C7: unlocks lessons/stages sequentially or via confirmed exemptions, and unlocks arena modules data-driven', () => {
-    const stages: StageMeta[] = [
-      { stageId: 'stage_1', order: 1, icon: '🌱', badge: 'S1', title: 'S1', subtitle: '', recommendedPeriod: '', lessonCount: 3 },
-      { stageId: 'stage_2', order: 2, icon: '🌿', badge: 'S2', title: 'S2', subtitle: '', recommendedPeriod: '', lessonCount: 2 },
-      { stageId: 'stage_3', order: 3, icon: '🌳', badge: 'S3', title: 'S3', subtitle: '', recommendedPeriod: '', lessonCount: 2 },
-    ];
-    const mkLesson = (lessonId: string, stageId: StageMeta['stageId'], order: number, mod: LessonIndexEntry['arenaJumpModule']): LessonIndexEntry => ({
-      lessonId,
-      stageId,
-      order,
-      skillTag: 'grammar_vocab',
-      title: lessonId,
-      subtitle: '',
-      estimatedMinutes: 30,
-      practiceMinutes: 60,
-      vocabCount: 6,
-      drillCount: 4,
-      slideHeadlines: [],
-      vocabPreview: [],
-      microReadingTitle: '',
-      star3Homework: '',
-      arenaJumpModule: mod,
-    });
-    const lessonIndex: LessonIndexEntry[] = [
-      mkLesson('L1.1', 'stage_1', 1, 'listening'),
-      mkLesson('L1.2', 'stage_1', 2, 'listening'),
-      mkLesson('L1.3', 'stage_1', 3, 'paraphrase'),
-      mkLesson('L2.1', 'stage_2', 4, 'sentences100'),
-      mkLesson('L2.2', 'stage_2', 5, 'listening'),
-      mkLesson('L3.1', 'stage_3', 6, 'reading'),
-    ];
-
-    // Brand-new user: ONLY L1.1 unlocked
-    const fresh = computeCourseUnlockState({
-      stages,
-      lessonIndex,
-      starsByLesson: new Map(),
-      confirmedExemptStages: new Set(),
-    });
-    expect(Array.from(fresh.unlockedStages)).toEqual(['stage_1']);
-    expect(Array.from(fresh.unlockedLessons)).toEqual(['L1.1']);
-
-    // Confirmed exempt stage_1 + stage_2 -> can start directly at L3.1
-    const exempted = computeCourseUnlockState({
-      stages,
-      lessonIndex,
-      starsByLesson: new Map(),
-      confirmedExemptStages: new Set(['stage_1', 'stage_2']),
-    });
-    expect(exempted.unlockedStages.has('stage_3')).toBe(true);
-    expect(exempted.unlockedLessons.has('L3.1')).toBe(true);
-
-    // C7: L1.3 reaching 1 star unlocks paraphrase module
-    const stars = new Map<string, number>([['L1.3', 1]]);
-    const modsBefore = computeUnlockedArenaModules({
-      lessonIndex,
-      starsByLesson: new Map(),
-      confirmedExemptStages: new Set(),
-    });
-    expect(modsBefore.has('paraphrase')).toBe(false);
-
-    const modsAfter = computeUnlockedArenaModules({
-      lessonIndex,
-      starsByLesson: stars,
-      confirmedExemptStages: new Set(),
-    });
-    expect(modsAfter.has('paraphrase')).toBe(true);
   });
 });

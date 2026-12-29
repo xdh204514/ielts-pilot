@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../src/db/db';
 import {
+  computeConceptAutoRating,
   getAllowedFsrsRatings,
   gradeFsrsCard,
   previewCardGrades,
@@ -161,5 +162,126 @@ describe('fsrsScheduler engine & B8 self-grading constraints', () => {
     expect(upgraded?.due).toBeGreaterThan(reviewNow);
     expect(Number.isFinite(upgraded?.stability)).toBe(true);
     expect(Number.isFinite(upgraded?.difficulty)).toBe(true);
+  });
+
+  it('V9 enable_fuzz: disperses mature review intervals across sibling cards to prevent same-day due avalanches while keeping log replay deterministic', async () => {
+    const baseNow = 1_710_000_000_000;
+    const scheduledDaysSet = new Set<number>();
+
+    for (let i = 0; i < 16; i++) {
+      const card: FsrsCardRecord = {
+        ...makeFreshCard(`spell:fuzz_${i}`, baseNow),
+        itemId: `item:fuzz_${i}`,
+        stability: 24.5,
+        difficulty: 4.8,
+        elapsed_days: 24,
+        scheduled_days: 24,
+        reps: 5,
+        lapses: 0,
+        state: 2,
+        last_review: baseNow - 24 * 86_400_000,
+      };
+      await db.fsrsCards.put(card);
+      await gradeFsrsCard(card, 3, undefined, {
+        now: new Date(baseNow + i * 7919),
+      });
+      const after = await db.fsrsCards.get(card.cardId);
+      if (after) scheduledDaysSet.add(after.scheduled_days);
+    }
+
+    // With enable_fuzz: true on S=24.5d mature cards, intervals disperse across >= 2 distinct days
+    expect(scheduledDaysSet.size).toBeGreaterThanOrEqual(2);
+
+    // Deterministic replay guarantee despite enable_fuzz: true
+    const base = makeFreshCard('spell:fuzz_replay', baseNow);
+    const logs = [
+      { eventId: 'r1', cardId: base.cardId, rating: 3 as const, clientTs: baseNow, synced: 0 as const },
+      {
+        eventId: 'r2',
+        cardId: base.cardId,
+        rating: 3 as const,
+        clientTs: baseNow + 4 * 86_400_000,
+        synced: 0 as const,
+      },
+      {
+        eventId: 'r3',
+        cardId: base.cardId,
+        rating: 3 as const,
+        clientTs: baseNow + 16 * 86_400_000,
+        synced: 0 as const,
+      },
+    ];
+    expect(replayCardFromLogs(base, logs)).toEqual(replayCardFromLogs(base, logs));
+  });
+
+  it('V9 concept card rating cap: caps concept cards at Good (3) and rejects Easy (4) in both auto-rating and gradeFsrsCard', async () => {
+    expect(computeConceptAutoRating(true, 900)).toBe(3);
+    expect(computeConceptAutoRating(true, 4_999)).toBe(3);
+    expect(computeConceptAutoRating(false, 900)).toBe(1);
+    expect(getAllowedFsrsRatings({ spellOk: true, isConceptCard: true })).toEqual([1, 2, 3]);
+
+    const conceptCard: FsrsCardRecord = {
+      ...makeFreshCard('rule:test_cap_1', 1_710_000_000_000),
+      cardType: 'rule',
+      snapshot: {
+        cardKind: 'rule',
+        word: '一句一谓语',
+        headline: '一句一谓语',
+        prompt: '请选择正确句子',
+        question: '请选择正确句子',
+        options: ['A', 'B', 'C'],
+        correctIndex: 1,
+        answers: ['B'],
+      },
+    };
+    await db.fsrsCards.put(conceptCard);
+
+    await expect(
+      gradeFsrsCard(conceptCard, 4, undefined, { now: new Date(conceptCard.due + 1000) })
+    ).rejects.toThrow();
+
+    const token = await gradeFsrsCard(conceptCard, 3, undefined, {
+      now: new Date(conceptCard.due + 1000),
+      countedAsCorrect: true,
+    });
+    expect(token.countedAsCorrect).toBe(true);
+  });
+
+  it('V9 typedPractice on colloc cards advances and demotes spellingTier across L1 -> L2 -> L3 and records countedAsCorrect in undo token', async () => {
+    const t0 = 1_710_000_000_000;
+    const collocCard: FsrsCardRecord = {
+      ...makeFreshCard('colloc:typed_1', t0),
+      cardType: 'colloc',
+      spellingTier: 1,
+      spellingStreak: 1,
+      snapshot: {
+        cardKind: 'writing_collocation',
+        word: 'curb emissions',
+        prompt: '遏制排放',
+        answers: ['curb emissions'],
+      },
+    };
+    await db.fsrsCards.put(collocCard);
+
+    // 2nd consecutive typed Good (3) promotes L1 -> L2
+    const tok1 = await gradeFsrsCard(collocCard, 3, undefined, {
+      spellOk: true,
+      typedPractice: true,
+      now: new Date(t0 + 1000),
+    });
+    expect(tok1.countedAsCorrect).toBe(true);
+    const promoted = (await db.fsrsCards.get(collocCard.cardId))!;
+    expect(promoted.spellingTier).toBe(2);
+    expect(promoted.spellingStreak).toBe(0);
+
+    // Wrong typed spelling demotes L2 -> L1 and sets countedAsCorrect = false
+    const tok2 = await gradeFsrsCard(promoted, 1, undefined, {
+      spellOk: false,
+      typedPractice: true,
+      now: new Date(t0 + 86_400_000),
+    });
+    expect(tok2.countedAsCorrect).toBe(false);
+    const demoted = (await db.fsrsCards.get(collocCard.cardId))!;
+    expect(demoted.spellingTier).toBe(1);
   });
 });

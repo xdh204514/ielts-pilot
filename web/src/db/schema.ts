@@ -1292,9 +1292,13 @@ export async function upsertCorpusPack(pack: CorpusPack): Promise<{
         }
         const freshColloc = incomingCollocMap.get(card.itemId);
         if (freshColloc) {
+          const needsContext = !card.snapshot.contextSentence && Boolean(freshColloc.exampleEn);
+          const needsCloze = !card.snapshot.frontClozeSentence && Boolean(freshColloc.clozeSentence);
           const changed =
             card.snapshot.prompt !== freshColloc.zh ||
-            card.snapshot.word !== freshColloc.phrase;
+            card.snapshot.word !== freshColloc.phrase ||
+            needsContext ||
+            needsCloze;
           if (changed) {
             errataUpdatedCards++;
             updatedCards.push({
@@ -1306,6 +1310,12 @@ export async function upsertCorpusPack(pack: CorpusPack): Promise<{
                 prompt: freshColloc.zh,
                 answers: [freshColloc.phrase],
                 topicTag: freshColloc.topicTag || card.snapshot.topicTag,
+                contextSentence: card.snapshot.contextSentence || freshColloc.exampleEn,
+                frontClozeSentence: card.snapshot.frontClozeSentence || freshColloc.clozeSentence,
+                detail:
+                  freshColloc.exampleZh && (!card.snapshot.detail || !card.snapshot.detail.includes('｜'))
+                    ? `${freshColloc.chapterTitle || '高频词伙'}｜${freshColloc.exampleZh}`
+                    : card.snapshot.detail,
               },
             });
           }

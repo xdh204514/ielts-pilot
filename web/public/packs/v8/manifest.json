@@ -2,8 +2,8 @@
   "packId": "english_os_v8_manifest",
   "schemaVersion": 8,
   "contentVersions": {
-    "starter_public": "8.0.0-2132e3bd2bfdec03",
-    "reading_vocab_core": "8.0.0-3208a5b6e854da83",
+    "starter_public": "8.0.0-50268d39e99cffea",
+    "reading_vocab_core": "8.0.0-5943767daa1bdeda",
     "lookup_dict": "8.0.0-283022f213a8aa11",
     "cat_placement": "8.0.0-5a1501be30d5fcb2",
     "foundation_spine": "8.0.0-7cfdcee47da02a48",
@@ -21,7 +21,7 @@
     "graded_reading": "8.1.0-a17d0fbf8cdff2d1",
     "academic_listening": "v8.2-53fcebac",
     "sentence_builder": "8.0.0-a60f198b4083ae9e",
-    "immersion_library": "8.3.0"
+    "immersion_library": "9.0.0"
   },
   "topicTags": [
     {
@@ -614,5 +614,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-937127da8a598961"
+  "version": "8.0.0-67d95875269728f7"
 }

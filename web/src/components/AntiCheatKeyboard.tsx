@@ -18,7 +18,7 @@ const ALPHA_ROWS = [
 
 const NUM_ROWS = [
   ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
-  ['-', "'", '/', '£', '$', '.', ',', '?'],
+  ['-', "'", '/', ':', '%', '£', '$', '.', ',', '?'],
 ];
 
 export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
@@ -196,6 +196,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                   <button
                     key={ch}
                     type="button"
+                    data-anticheat-key={ch}
                     onPointerDown={(e) => {
                       e.preventDefault();
                       playKeyClick();

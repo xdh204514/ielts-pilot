@@ -73,6 +73,9 @@ export const ChapterMetaSchema = z.object({
   title: z.string().min(1),
   subtitle: z.string().default(''),
   itemCount: z.number().int().nonnegative().default(0),
+  ieltsCoreCount: z.number().int().nonnegative().optional(),
+  cet4CoreCount: z.number().int().nonnegative().optional(),
+  cet6CoreCount: z.number().int().nonnegative().optional(),
 });
 
 export type ChapterMeta = z.infer<typeof ChapterMetaSchema>;
@@ -113,6 +116,9 @@ export const ReadingVocabItemSchema = z.object({
   exampleEn: z.string().optional(),
   exampleZh: z.string().optional(),
   ieltsFocus: z.boolean().default(false),
+  ieltsCore: z.boolean().optional(),
+  cet4Core: z.boolean().optional(),
+  cet6Core: z.boolean().optional(),
   source: SourceMetaSchema.optional(),
 });
 
@@ -131,8 +137,12 @@ export const ThemeCollocationItemSchema = z.object({
   chapterId: z.string().min(1),
   chapterTitle: z.string().default(''),
   topicTag: z.string().optional(),
+  examScope: z.enum(['general', 'ielts', 'cet']).optional(),
   phrase: z.string().min(1),
   zh: z.string().min(1),
+  exampleEn: z.string().optional(),
+  exampleZh: z.string().optional(),
+  clozeSentence: z.string().optional(),
   source: SourceMetaSchema.optional(),
 });
 

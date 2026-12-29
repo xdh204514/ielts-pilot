@@ -212,7 +212,7 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
             type="text"
             value={pasteVal}
             onChange={(e) => setPasteVal(e.target.value)}
-            placeholder="粘贴 V7 进度同步码..."
+            placeholder="粘贴跨设备轻量同步码..."
             className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono text-base"
           />
           <button

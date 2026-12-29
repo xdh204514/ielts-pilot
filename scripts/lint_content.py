@@ -336,6 +336,23 @@ def collect_v8_mcqs(packs: Dict[str, Tuple[Path, Any]]) -> List[Dict[str, Any]]:
                         "isCat": False,
                     })
 
+    # 8. V9 Immersion Library Comprehension Check MCQs
+    if "immersion_library.json" in packs:
+        im_path, im_data = packs["immersion_library.json"]
+        im_rel = rel_path(im_path)
+        for art in im_data.get("articles", []):
+            for q in art.get("comprehensionQuestions", []):
+                if isinstance(q.get("options"), list):
+                    items.append({
+                        "category": "immersion_comprehension_mcq",
+                        "file": im_rel,
+                        "itemId": f"{art['articleId']}:{q.get('questionId', 'q')}",
+                        "prompt": q.get("prompt", ""),
+                        "rawOptions": q["options"],
+                        "rawCorrectIndex": int(q.get("correctIndex", 0)),
+                        "isCat": False,
+                    })
+
     return items
 
 
@@ -718,6 +735,16 @@ def run_all_rules() -> List[RuleReport]:
     for bucket in ("listening", "collocations", "reading", "writing", "speaking"):
         for row in st_data.get(bucket, []):
             check_source_obj(rel_path(st_path), row.get("itemId", bucket), row)
+            if bucket == "collocations":
+                ex_en = str(row.get("exampleEn") or "").strip()
+                ex_zh = str(row.get("exampleZh") or "").strip()
+                clz = str(row.get("clozeSentence") or "").strip()
+                if not ex_en or not ex_zh or "________" not in clz:
+                    r_src.add_hit(
+                        rel_path(st_path),
+                        row.get("itemId", "collocations"),
+                        "学术词伙缺少双语真句例句 (exampleEn / exampleZh) 或防剧透 clozeSentence",
+                    )
     rv_path, rv_data = packs["reading_vocab_core.json"]
     for row in rv_data.get("items", []):
         check_source_obj(rel_path(rv_path), row.get("itemId", row.get("word", "?")), row)
@@ -1331,12 +1358,12 @@ def run_all_rules() -> List[RuleReport]:
     reports.append(r_sb)
 
     # -------------------------------------------------------------------------
-    # 19. L-IMMERSION-LIBRARY: V8.3b 16-article 4x4 graded immersion library & MP3 checks
+    # 19. L-IMMERSION-LIBRARY: V9 16+ graded immersion library, comprehension checks & MP3 checks
     # -------------------------------------------------------------------------
     r_imm = RuleReport(
         "L-IMMERSION-LIBRARY",
-        "V8.3b 精选精读库（4 体裁 × 4 难度 = 16 篇）词数、版权白名单、禁 ND/NC、9 值 topicTag、cues 与音频校验",
-        "16 篇完整矩阵、单篇 150–480 词、合法开源协议零 ND/NC、句级 cues 递增且 MP3 ≤ 2 MB",
+        "V9 精选精读库（4 体裁 × 4 难度 · 16+ 篇含职场实用沟通）词数、理解核验题、版权白名单、cues 与音频校验",
+        "≥ 16 篇覆盖全 4×4 矩阵、每篇 2~3 道理解核验题、单篇 150–480 词、零 ND/NC、句级 cues 递增且 MP3 ≤ 2 MB",
     )
     valid_imm_genres = {"workplace_life", "science_society", "speeches_opinion", "stories_essays"}
     valid_imm_cefrs = {"A2", "B1", "B2", "C1"}
@@ -1422,6 +1449,29 @@ def run_all_rules() -> List[RuleReport]:
                         r_imm.add_hit(im_rel, f"{aid}#cue{c_idx}", f"cue 时间戳重叠: {st_s} < {prev_end}")
                     prev_end = en_s
 
+            comp_qs = art.get("comprehensionQuestions")
+            if not isinstance(comp_qs, list) or not (2 <= len(comp_qs) <= 3):
+                r_imm.add_hit(
+                    im_rel,
+                    aid,
+                    f"每篇精读须配备 2~3 道理解核验题，当前为 {len(comp_qs) if isinstance(comp_qs, list) else 0} 道",
+                )
+            else:
+                for q_i, cq in enumerate(comp_qs):
+                    opts = cq.get("options")
+                    cidx = cq.get("correctIndex")
+                    expl = str(cq.get("explanation") or "").strip()
+                    q_prompt = str(cq.get("prompt") or "").strip()
+                    if (
+                        not q_prompt
+                        or not isinstance(opts, list)
+                        or not (3 <= len(opts) <= 4)
+                        or not isinstance(cidx, int)
+                        or not (0 <= cidx < len(opts))
+                        or not expl
+                    ):
+                        r_imm.add_hit(im_rel, f"{aid}#q{q_i}", "理解核验题缺少有效题干、选项、correctIndex 或解析")
+
             if not audio_url.startswith("audio/v8/immersion/") or not audio_url.endswith(".mp3"):
                 r_imm.add_hit(im_rel, aid, f"非法 audioUrl 路径: {audio_url!r}")
             else:
@@ -1433,12 +1483,12 @@ def run_all_rules() -> List[RuleReport]:
                     if sz <= 1024 or sz > max_imm_audio_bytes:
                         r_imm.add_hit(im_rel, aid, f"MP3 体积越界 ({sz} bytes，要求 1 KB ~ 2 MB)")
 
-        if len(arts) != 16:
-            r_imm.add_hit(im_rel, "total_count", f"精读库应为 16 篇，当前为 {len(arts)} 篇")
+        if len(arts) < 16:
+            r_imm.add_hit(im_rel, "total_count", f"精读库至少应有 16 篇，当前为 {len(arts)} 篇")
         for g in sorted(valid_imm_genres):
             for c in ("A2", "B1", "B2", "C1"):
-                if matrix_cells[(g, c)] != 1:
-                    r_imm.add_hit(im_rel, f"matrix:{g}:{c}", f"矩阵单元 ({g}, {c}) 应为 1 篇，当前 {matrix_cells[(g, c)]} 篇")
+                if matrix_cells[(g, c)] < 1:
+                    r_imm.add_hit(im_rel, f"matrix:{g}:{c}", f"矩阵单元 ({g}, {c}) 至少应为 1 篇，当前 {matrix_cells[(g, c)]} 篇")
     else:
         r_imm.add_hit("web/public/packs/v8/immersion_library.json", "missing", "缺少 V8.3b 精读库数据包 immersion_library.json")
 

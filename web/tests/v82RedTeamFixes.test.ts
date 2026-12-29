@@ -796,19 +796,21 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     });
     await flushUi();
 
-    // V8.4a shelf lobby: clean plain-Chinese titles & zero jargon
+    // V9 5-studio shelf lobby: clean plain-Chinese titles & zero jargon
     expect(host!.querySelector('[data-foundation-shelf="true"]')).toBeTruthy();
-    expect(host!.textContent).toContain('语音与真实语流');
-    expect(host!.textContent).toContain('高频拼写规律');
-    expect(host!.textContent).toContain('语法骨架微课');
-    expect(host!.textContent).toContain('中式表达纠错');
-    expect(host!.textContent).toContain('核心微造句');
+    expect(host!.textContent).toContain('词汇与词块工坊');
+    expect(host!.textContent).toContain('语音与拼写工坊');
+    expect(host!.textContent).toContain('语法骨架与纠错工坊');
+    expect(host!.textContent).toContain('句子工坊');
+    expect(host!.textContent).toContain('分级精读与视听馆');
     expect(host!.textContent).not.toContain('红线诊所总览');
     expect(host!.textContent).not.toContain('排雷急救箱');
     expect(host!.textContent).not.toContain('进入辨音与重音诊所');
 
-    // Open phonetics focused studio -> NO redundant "返回诊所总览" / "返回列表" button
-    const phoneticsCard = host!.querySelector('[data-shelf-course-card="phonetics"]') as HTMLButtonElement;
+    // Open sound & spelling studio -> NO redundant "返回诊所总览" / "返回列表" button
+    const phoneticsCard = host!.querySelector(
+      '[data-shelf-course-card="sound_spelling"]'
+    ) as HTMLButtonElement;
     expect(phoneticsCard).toBeTruthy();
     await act(async () => {
       phoneticsCard.click();

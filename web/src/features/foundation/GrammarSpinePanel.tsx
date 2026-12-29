@@ -38,6 +38,7 @@ export interface GrammarSpinePanelProps {
   initialLessonId?: string;
   /** Optional deterministic session seed for quickCheck option shuffling */
   sessionSeed?: string;
+  onActiveLectureChange?: (lessonId: string) => void;
   onJumpToCategory?: (category: string) => void;
   onJumpToBuilderGroup?: (groupId: string) => void;
   onNotify?: (msg: string) => void;
@@ -124,6 +125,7 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
   initialCards,
   initialLessonId,
   sessionSeed: externalSeed,
+  onActiveLectureChange,
   onJumpToCategory,
   onJumpToBuilderGroup,
   onNotify = () => {},
@@ -206,6 +208,12 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
     () => lectures.find((l) => l.lessonId === activeLessonId) || lectures[0] || null,
     [lectures, activeLessonId]
   );
+
+  useEffect(() => {
+    if (activeLecture?.lessonId) {
+      onActiveLectureChange?.(activeLecture.lessonId);
+    }
+  }, [activeLecture?.lessonId, onActiveLectureChange]);
 
   const activeCard = activeLecture?.cards[cardIdx] || activeLecture?.cards[0] || null;
   const activeCardKey =

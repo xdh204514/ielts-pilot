@@ -19,6 +19,9 @@ import type { UserProfileRecord } from '../types/pack';
 const FsrsView = lazyWithRetry(() =>
   import('./FsrsView').then((m) => ({ default: m.FsrsView }))
 );
+const MistakeReflowPanel = lazyWithRetry(() =>
+  import('../features/fsrs/MistakeReflowPanel').then((m) => ({ default: m.MistakeReflowPanel }))
+);
 const TimeMachinePanel = lazyWithRetry(() =>
   import('../features/me/TimeMachinePanel').then((m) => ({ default: m.TimeMachinePanel }))
 );
@@ -337,10 +340,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
             <WritingRevisionDiffGroup />
           </Suspense>
           <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载错题本...</div>}>
-            <FsrsView
-              profile={profile}
-              initialSubView="mistakes"
-              useSoftKeyboard={useSoftKeyboard}
+            <MistakeReflowPanel
               onNotify={onNotify}
               onOpenClinicAtom={onOpenClinicAtom}
               onOpenParaphraseBank={onOpenParaphraseBank}

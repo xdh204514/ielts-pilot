@@ -26,9 +26,12 @@ import {
   TRACK_TARGET_SCORE_OPTIONS,
 } from '../../tracks/registry';
 import type { BaseCefrLevel, BenchmarkTrackId, UserProfileRecord } from '../../types/pack';
-import { AiKeyVaultPanel } from './AiKeyVaultPanel';
-import { SystemGuideAboutPanel } from './SystemGuideAboutPanel';
-
+const AiKeyVaultPanel = lazyWithRetry(() =>
+  import('./AiKeyVaultPanel').then((m) => ({ default: m.AiKeyVaultPanel }))
+);
+const SystemGuideAboutPanel = lazyWithRetry(() =>
+  import('./SystemGuideAboutPanel').then((m) => ({ default: m.SystemGuideAboutPanel }))
+);
 const DataBackupPanel = lazyWithRetry(() =>
   import('./DataBackupPanel').then((m) => ({ default: m.DataBackupPanel }))
 );
@@ -522,10 +525,18 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
       )}
 
       {/* 3. AI MODEL KEYS */}
-      {tab === 'ai_keys' && <AiKeyVaultPanel onNotify={onNotify} />}
+      {tab === 'ai_keys' && (
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载模型密钥面板...</div>}>
+          <AiKeyVaultPanel onNotify={onNotify} />
+        </Suspense>
+      )}
 
       {/* 4. GUIDE, FSRS & OPEN LICENSES */}
-      {tab === 'about' && <SystemGuideAboutPanel section={section} onNotify={onNotify} />}
+      {tab === 'about' && (
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载使用指南与关于面板...</div>}>
+          <SystemGuideAboutPanel section={section} onNotify={onNotify} />
+        </Suspense>
+      )}
     </div>
   );
 };

@@ -1,4 +1,12 @@
-import { createEmptyCard, fsrs, Rating, type Card, type Grade, type State } from 'ts-fsrs';
+import {
+  createEmptyCard,
+  fsrs,
+  generatorParameters,
+  Rating,
+  type Card,
+  type Grade,
+  type State,
+} from 'ts-fsrs';
 import {
   aggregateDailyActivityForDay,
   db,
@@ -23,12 +31,12 @@ export function isConceptFsrsCard(rec: Pick<FsrsCardRecord, 'cardType' | 'snapsh
   );
 }
 
-export function computeConceptAutoRating(isCorrect: boolean, elapsedMs: number): 1 | 3 | 4 {
-  if (!isCorrect) return 1;
-  if (Number.isFinite(elapsedMs) && elapsedMs >= 0 && elapsedMs < 5000) {
-    return 4;
-  }
-  return 3;
+/**
+ * V9 Concept Card Rating Cap: MCQ concept cards (`root` / `rule` / `concept`)
+ * answered right strictly cap at `Good (3)` (never `Easy (4)`), and wrong answers map to `Again (1)`.
+ */
+export function computeConceptAutoRating(isCorrect: boolean, _elapsedMs?: number): 1 | 3 {
+  return isCorrect ? 3 : 1;
 }
 
 /**
@@ -111,9 +119,13 @@ export function requiresMandatoryTyping(cardKind: CardKind): boolean {
 export function getAllowedFsrsRatings(params: {
   spellOk: boolean;
   firstKeyLatencyMs?: number | null;
+  isConceptCard?: boolean;
 }): Array<1 | 2 | 3 | 4> {
   if (!params.spellOk) {
     return [1, 2];
+  }
+  if (params.isConceptCard) {
+    return [1, 2, 3];
   }
   if (
     typeof params.firstKeyLatencyMs === 'number' &&
@@ -125,10 +137,12 @@ export function getAllowedFsrsRatings(params: {
   return [1, 2, 3, 4];
 }
 
-const scheduler = fsrs({
-  enable_fuzz: false,
+export const FSRS_PARAMETERS = generatorParameters({
+  enable_fuzz: true,
   enable_short_term: true,
 });
+
+const scheduler = fsrs(FSRS_PARAMETERS);
 
 const MS_PER_DAY = 86_400_000;
 
@@ -212,10 +226,13 @@ export interface FsrsUndoToken {
   reviewEventId: string;
   mistakeEventId?: string;
   practiceOnly?: boolean;
+  countedAsCorrect?: boolean;
 }
 
 export interface GradeFsrsOptions {
   spellOk?: boolean;
+  typedPractice?: boolean;
+  countedAsCorrect?: boolean;
   firstKeyLatencyMs?: number | null;
   isPracticeAhead?: boolean;
   lastOptionOrder?: string[];
@@ -231,6 +248,7 @@ export async function gradeFsrsCard(
   const allowed = getAllowedFsrsRatings({
     spellOk: options?.spellOk ?? true,
     firstKeyLatencyMs: options?.firstKeyLatencyMs,
+    isConceptCard: isConceptFsrsCard(rec),
   });
   if (!allowed.includes(ratingNum)) {
     throw new Error(
@@ -242,6 +260,8 @@ export async function gradeFsrsCard(
   const nowMs = now.getTime();
   const reviewEventId = generateUuidV7(nowMs);
   const isPracticeOnly = Boolean(options?.isPracticeAhead && rec.due > nowMs);
+  const countedAsCorrect =
+    options?.countedAsCorrect ?? Boolean((options?.spellOk ?? true) && ratingNum >= 3);
 
   if (isPracticeOnly) {
     // B8: Unexpired practice-ahead cards MUST NOT mutate FSRS scheduling fields!
@@ -258,6 +278,7 @@ export async function gradeFsrsCard(
       reviewEventId,
       mistakeEventId,
       practiceOnly: true,
+      countedAsCorrect,
     };
   }
 
@@ -268,13 +289,15 @@ export async function gradeFsrsCard(
     4: Rating.Easy,
   };
   const next = scheduler.next(toTsFsrsCard(rec), now, gradeMap[ratingNum]).card;
-  const nextRamp =
-    rec.snapshot.cardKind === 'listening_spell'
-      ? advanceSpellingRamp(
-          { tier: rec.spellingTier, consecutiveCorrect: rec.spellingStreak },
-          Boolean((options?.spellOk ?? true) && ratingNum >= 3)
-        )
-      : null;
+  const shouldAdvanceRamp =
+    rec.snapshot.cardKind === 'listening_spell' ||
+    (rec.cardType === 'colloc' && Boolean(options?.typedPractice));
+  const nextRamp = shouldAdvanceRamp
+    ? advanceSpellingRamp(
+        { tier: rec.spellingTier, consecutiveCorrect: rec.spellingStreak },
+        Boolean((options?.spellOk ?? true) && ratingNum >= 3)
+      )
+    : null;
 
   const updatedRecord: FsrsCardRecord = {
     ...rec,
@@ -312,6 +335,7 @@ export async function gradeFsrsCard(
     reviewEventId,
     mistakeEventId,
     practiceOnly: false,
+    countedAsCorrect,
   };
 }
 

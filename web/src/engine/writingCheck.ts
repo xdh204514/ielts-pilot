@@ -109,31 +109,77 @@ const STOP_WORDS = new Set([
 ]);
 
 // Words starting with a vowel letter that take "a" because they start with /juː/ or /w/
-const CONSONANT_SOUND_VOWEL_PREFIXES = [
-  'univers',
-  'univer',
-  'unique',
-  'uniform',
-  'unif',
-  'union',
-  'unit',
-  'united',
-  'use',
-  'user',
-  'useful',
-  'usual',
-  'utilit',
-  'utensil',
-  'europ',
-  'euro',
-  'euphem',
-  'one-',
-  'one ',
-  'once',
-];
+const CONSONANT_SOUND_VOWEL_RE =
+  /^(?:univers|univer|unique|uniform|unif|union|unit(?:$|[^n])|united|use(?:$|ful|less|r|s|d)|usual|utilit|utensil|ubiquit|europ|euro|euphem|eulog|ewe|one(?:$|-[a-z]+)|once\b)/i;
+
+// Silent-h words starting with a vowel sound (take "an", not "a")
+const SILENT_H_VOWEL_SOUND_RE =
+  /^(?:hour(?:$|s|ly|glass)|honest(?:$|y|ly)|honou?r(?:$|s|ed|ing|able|ably|ary)|heir(?:$|s|ess|loom))\b/i;
+
+// Pronounceable acronyms spoken as consonant-initial words rather than letter-by-letter
+const SPOKEN_WORD_ACRONYMS = new Set([
+  'NASA',
+  'NATO',
+  'FIFA',
+  'LASER',
+  'RADAR',
+  'SONAR',
+  'SARS',
+  'STEM',
+  'SIM',
+  'PIN',
+  'RAM',
+  'ROM',
+  'LAN',
+  'WAN',
+  'UNESCO',
+  'UNICEF',
+]);
+
+function startsWithVowelSound(rawWord: string): boolean {
+  const clean = rawWord.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9-]+$/g, '');
+  if (!clean) return false;
+
+  // Initialisms starting with U/V (/juː/, /viː/) take "a" (e.g. "a UK", "a UN", "a US", "a USB")
+  if (/^(?:UK|US|USA|UN|USB|URL|UFO|VIP)s?$/.test(clean)) {
+    return false;
+  }
+
+  // Letter-by-letter initialisms starting with F, H, L, M, N, R, S, X take "an" (e.g. "an MBA", "an MSc", "an NGO", "an HR")
+  if (/^(?:MSc|[FHLMNRSX][A-Z0-9]{1,4}s?|X-rays?)$/i.test(clean) && /^[A-Z]/.test(clean) && (clean === 'MSc' || /^[A-Z0-9-]+s?$/.test(clean))) {
+    const baseUpper = clean.replace(/s$/, '').toUpperCase();
+    if (!SPOKEN_WORD_ACRONYMS.has(baseUpper)) {
+      return true;
+    }
+  }
+
+  if (SILENT_H_VOWEL_SOUND_RE.test(clean)) {
+    return true;
+  }
+
+  if (/^[aeiouAEIOU]/.test(clean)) {
+    return !CONSONANT_SOUND_VOWEL_RE.test(clean);
+  }
+
+  return false;
+}
+
+function maskNonTerminalDots(text: string): string {
+  return text
+    .replace(/\b(e\.g|i\.e|etc|vs|mr|mrs|ms|dr|prof|fig|no|st|jr|sr)\./gi, (m) =>
+      m.replace(/\./g, '\u00B7')
+    )
+    .replace(/\b(?:[A-Za-z]\.){2,}/g, (m) => m.replace(/\./g, '\u00B7'))
+    .replace(/(\d)\.(\d)/g, '$1\u00B7$2');
+}
 
 export interface MechanicsIssue {
-  code: 'lowercase_sentence_start' | 'lowercase_i' | 'a_before_vowel' | 'repeated_adjacent_word';
+  code:
+    | 'lowercase_sentence_start'
+    | 'lowercase_i'
+    | 'a_before_vowel'
+    | 'an_before_consonant'
+    | 'repeated_adjacent_word';
   snippet: string;
   message: string;
 }
@@ -176,6 +222,17 @@ export interface WritingCheckReport {
 function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
+
+// Precompile all 62 academic connector regexes once at module load (Safari-safe: zero regex lookbehinds!)
+const PRECOMPILED_CONNECTORS: ReadonlyArray<{
+  phrase: string;
+  category: ConnectorCategory;
+  regex: RegExp;
+}> = ACADEMIC_CONNECTORS.map((conn) => ({
+  phrase: conn.phrase,
+  category: conn.category,
+  regex: new RegExp(`(?:^|[^a-z])${escapeRegExp(conn.phrase)}(?![a-z])`, 'i'),
+}));
 
 function matchesMustUsePhrase(textLower: string, phrase: string): boolean {
   const cleanPhrase = phrase.trim().toLowerCase();
@@ -235,12 +292,11 @@ export function runLocalWritingCheck(input: WritingCheckInput): WritingCheckRepo
   }
   const mustUseOk = missingMustUse.length === 0;
 
-  // 3. Connectors check
+  // 3. Connectors check (precompiled, zero lookbehind)
   const foundConnectors: string[] = [];
   const catSet = new Set<ConnectorCategory>();
-  for (const conn of ACADEMIC_CONNECTORS) {
-    const re = new RegExp(`(?<![a-z])${escapeRegExp(conn.phrase)}(?![a-z])`, 'i');
-    if (re.test(textLower)) {
+  for (const conn of PRECOMPILED_CONNECTORS) {
+    if (conn.regex.test(textLower)) {
       foundConnectors.push(conn.phrase);
       catSet.add(conn.category);
     }
@@ -261,8 +317,9 @@ export function runLocalWritingCheck(input: WritingCheckInput): WritingCheckRepo
     .map(([word, count]) => ({ word, count }));
   const repetitionOk = repeatedWords.length === 0;
 
-  // 5. Sentence length variance
-  const rawSentences = raw
+  // 5. Sentence length variance (protects "e.g.", "i.e.", "etc.", "Dr.", decimals from false splits)
+  const dotMaskedRaw = maskNonTerminalDots(raw);
+  const rawSentences = dotMaskedRaw
     .split(/[.?!]+/)
     .map((s) => s.trim())
     .filter((s) => countWritingWords(s) > 0);
@@ -293,7 +350,7 @@ export function runLocalWritingCheck(input: WritingCheckInput): WritingCheckRepo
   }
   const afterPunctRegex = /[.?!]\s+([a-z][a-z']*)/g;
   let mPunct: RegExpExecArray | null;
-  while ((mPunct = afterPunctRegex.exec(raw)) !== null) {
+  while ((mPunct = afterPunctRegex.exec(dotMaskedRaw)) !== null) {
     mechanicsIssues.push({
       code: 'lowercase_sentence_start',
       snippet: mPunct[1],
@@ -312,20 +369,31 @@ export function runLocalWritingCheck(input: WritingCheckInput): WritingCheckRepo
     });
   }
 
-  // 6c. "a" + vowel-initial word (excluding phonetic /juː/ & /w/ exceptions)
-  const aVowelRegex = /\b([aA])\s+([aeiouAEIOU][a-zA-Z-]*)\b/g;
-  let mAV: RegExpExecArray | null;
-  while ((mAV = aVowelRegex.exec(raw)) !== null) {
-    const nextWordLower = `${mAV[2].toLowerCase()} `;
-    const isConsonantSound = CONSONANT_SOUND_VOWEL_PREFIXES.some((pref) =>
-      nextWordLower.startsWith(pref)
-    );
-    if (!isConsonantSound) {
-      const pair = `${mAV[1]} ${mAV[2]}`;
+  // 6c. Phonetic "a" vs "an" check (handles "a hour", "an honest", "an university", "a MBA", "a European")
+  const articlePairRegex = /\b([aA]|[aA][nN])\s+([A-Za-z][A-Za-z0-9'-]*)\b/g;
+  let mArt: RegExpExecArray | null;
+  while ((mArt = articlePairRegex.exec(raw)) !== null) {
+    const art = mArt[1];
+    const nextWord = mArt[2];
+    const artLower = art.toLowerCase();
+    const isVowelSound = startsWithVowelSound(nextWord);
+    const isCapitalized = art[0] === 'A';
+
+    if (artLower === 'a' && isVowelSound) {
+      const pair = `${art} ${nextWord}`;
+      const fixedArt = isCapitalized ? 'An' : 'an';
       mechanicsIssues.push({
         code: 'a_before_vowel',
         snippet: pair,
-        message: `元音开头词前冠词有误："${pair}" 应改为 "${mAV[1] === 'A' ? 'An' : 'an'} ${mAV[2]}"`,
+        message: `元音音素开头词前冠词有误："${pair}" 应改为 "${fixedArt} ${nextWord}"`,
+      });
+    } else if (artLower === 'an' && !isVowelSound) {
+      const pair = `${art} ${nextWord}`;
+      const fixedArt = isCapitalized ? 'A' : 'a';
+      mechanicsIssues.push({
+        code: 'an_before_consonant',
+        snippet: pair,
+        message: `辅音音素开头词前冠词有误："${pair}" 应改为 "${fixedArt} ${nextWord}"`,
       });
     }
   }

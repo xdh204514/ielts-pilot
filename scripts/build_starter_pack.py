@@ -28,7 +28,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from corpus_data.collocations_data import COLLOCATIONS_SOURCE_META, WRITING_COLLOCATION_DOMAINS
+from corpus_data.collocations_data import (
+    COLLOCATIONS_SOURCE_META,
+    WRITING_COLLOCATION_DOMAINS,
+    build_collocation_bilingual_example,
+)
 from corpus_data.reading_data import READING_PASSAGES
 from corpus_data.speaking_data import SPEAKING_FRAMEWORKS
 from corpus_data.writing_data import WRITING_PROMPTS
@@ -203,15 +207,15 @@ def build_all() -> tuple[dict, dict, dict]:
     # followed by Core tier NGSL B2 (400) + NAWL Focus (522) = 922 words (Unit 16..24),
     # and Mastery tier NAWL Extended (435) (Unit 25..28). Zero-token lossless reorder.
     buckets = [
-        ("ngsl_a2", "rehab", "复健基石词（NGSL · A2）", "NGSL 通用高频 A2 词表，支持 30 秒快筛唤醒沉睡词汇",
+        ("ngsl_a2", "rehab", "基础核心词（NGSL · A2）", "NGSL 通用高频 A2 词表，支持 30 秒快筛唤醒沉睡词汇",
          [x for x in reading_approved if x["wordlist"] != "nawl_1.0" and x["cefr"] == "A2"]),
-        ("ngsl_b1", "rehab", "复健进阶词（NGSL · B1）", "NGSL 通用高频 B1 词表，打通 1,500→3,000 词日常与学术底座",
+        ("ngsl_b1", "rehab", "日常进阶词（NGSL · B1）", "NGSL 通用高频 B1 词表，打通 1,500→3,000 词日常与职场阅读底座",
          [x for x in reading_approved if x["wordlist"] != "nawl_1.0" and x["cefr"] == "B1"]),
-        ("ngsl_b2", "core", "核心桥梁词（NGSL · B2+）", "NGSL 通用 B2+ 进阶阅读词，衔接通用英语与雅思学术语篇",
+        ("ngsl_b2", "core", "通用高阶桥梁词（NGSL · B2+）", "NGSL 通用 B2+ 进阶阅读词，衔接通用英语与高阶学术语篇",
          [x for x in reading_approved if x["wordlist"] != "nawl_1.0" and x["cefr"] not in ("A1", "A2", "B1")]),
-        ("nawl_focus", "core", "核心学术聚焦词（NAWL × 课内阅读）", "NAWL 学术词表中在本项目阅读文本高频复现的核心认知词",
+        ("nawl_focus", "core", "学术阅读核心词（NAWL · 高频复现）", "NAWL 学术词表中在课内阅读文本高频复现的核心认知词",
          [x for x in reading_approved if x["ieltsFocus"]]),
-        ("nawl_ext", "mastery", "高阶学术扩展词（NAWL）", "NAWL 学术词表扩展高频词，冲击 7.5+ 与原版长文自由阅读",
+        ("nawl_ext", "mastery", "高阶学术拓展词（NAWL · 原版进阶）", "NAWL 学术词表扩展高频词，支撑高阶学术与原版长文自由阅读",
          [x for x in reading_approved if not x["ieltsFocus"] and x["wordlist"] == "nawl_1.0"]),
     ]
 
@@ -228,15 +232,20 @@ def build_all() -> tuple[dict, dict, dict]:
             chunk = rows[c_i * unit_size : (c_i + 1) * unit_size]
             uid = f"rv_{b_key}_{c_i + 1:02d}"
             u_title = f"Unit {unit_seq:02d} · {b_title}" + (f" ({c_i + 1}/{n_chunks})" if n_chunks > 1 else "")
-            reading_units_meta.append({
-                "chapterId": uid,
-                "tier": "reading_vocab",
-                "ladderTier": ladder_tier,
-                "title": u_title,
-                "subtitle": b_sub,
-                "itemCount": len(chunk),
-            })
+            unit_ielts_cnt = 0
+            unit_cet4_cnt = 0
+            unit_cet6_cnt = 0
             for row in chunk:
+                exam_tags = set(row.get("examTags") or [])
+                is_ielts_core = bool("ielts" in exam_tags or row.get("ieltsFocus"))
+                is_cet4_core = bool("cet4" in exam_tags)
+                is_cet6_core = bool("cet6" in exam_tags)
+                if is_ielts_core:
+                    unit_ielts_cnt += 1
+                if is_cet4_core:
+                    unit_cet4_cnt += 1
+                if is_cet6_core:
+                    unit_cet6_cnt += 1
                 v_entry = {
                     "itemId": f"lex:read:{slug_word(row['word'])}",
                     "tier": "reading_vocab",
@@ -251,9 +260,23 @@ def build_all() -> tuple[dict, dict, dict]:
                     "exampleEn": row.get("exampleEn", ""),
                     "exampleZh": row.get("exampleZh", ""),
                     "ieltsFocus": bool(row.get("ieltsFocus")),
+                    "ieltsCore": is_ielts_core,
+                    "cet4Core": is_cet4_core,
+                    "cet6Core": is_cet6_core,
                     "source": row["source"],
                 }
                 reading_vocab_items.append(v_entry)
+            reading_units_meta.append({
+                "chapterId": uid,
+                "tier": "reading_vocab",
+                "ladderTier": ladder_tier,
+                "title": u_title,
+                "subtitle": b_sub,
+                "itemCount": len(chunk),
+                "ieltsCoreCount": unit_ielts_cnt,
+                "cet4CoreCount": unit_cet4_cnt,
+                "cet6CoreCount": unit_cet6_cnt,
+            })
             unit_seq += 1
 
     # ==================== 3. Tier 3: Writing & Speaking Collocations ====================
@@ -262,6 +285,7 @@ def build_all() -> tuple[dict, dict, dict]:
     col_idx = 1
     for theme_id, theme_title, pairs in WRITING_COLLOCATION_DOMAINS:
         col_topic = COLLOC_DOMAIN_TO_TOPIC[theme_id]
+        exam_scope = "ielts" if theme_id == "wcolloc_d01" else "general"
         collocation_themes_meta.append({
             "chapterId": theme_id,
             "tier": "collocation",
@@ -270,18 +294,23 @@ def build_all() -> tuple[dict, dict, dict]:
             if theme_id == "wcolloc_d01"
             else "书面与正式口语高频地道搭配",
             "topicTag": col_topic,
-            "examScope": "ielts" if theme_id == "wcolloc_d01" else "general",
+            "examScope": exam_scope,
             "itemCount": len(pairs),
         })
-        for phrase, zh in pairs:
+        for p_idx, (phrase, zh) in enumerate(pairs):
+            ex = build_collocation_bilingual_example(theme_id, p_idx, phrase, zh)
             c_entry = {
                 "itemId": f"lex:colloc:{col_idx:04d}",
                 "tier": "collocation",
                 "chapterId": theme_id,
                 "chapterTitle": theme_title,
                 "topicTag": col_topic,
+                "examScope": exam_scope,
                 "phrase": phrase.strip(),
                 "zh": zh.strip(),
+                "exampleEn": ex["exampleEn"],
+                "exampleZh": ex["exampleZh"],
+                "clozeSentence": ex["clozeSentence"],
                 "source": dict(COLLOCATIONS_SOURCE_META),
             }
             collocation_items.append(c_entry)

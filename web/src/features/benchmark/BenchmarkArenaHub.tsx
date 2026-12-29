@@ -4,12 +4,15 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Compass,
   Headphones,
   Languages,
   Mic,
   PenTool,
   Target,
+  Volume2,
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import {
@@ -20,14 +23,19 @@ import {
   type IeltsSkillTabId,
 } from '../../app/Router';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
+import { LookupText } from '../../components/LookupText';
 import {
+  addOrGetFsrsCard,
+  buildClozePattern,
   db,
+  enrollUnitToFsrs,
   hydrateProfileV9Defaults,
   loadV8IeltsDrills,
   loadV8IeltsGuides,
   recordItemOutcome,
   recordMistakeEvent,
 } from '../../db/db';
+import { playPronunciation } from '../../engine/audioEngine';
 import { getCatProfileCefrLabel } from '../../engine/catPlacementEngine';
 import {
   ALL_TRACK_DESCRIPTORS,
@@ -310,28 +318,28 @@ const SKILL_FOUNDATION_BRIDGE: Record<
   { course: FoundationCourseId; ctaLabel: string; summaryZh: string }
 > = {
   listening: {
-    course: 'phonetics',
-    ctaLabel: '前往语音与真实语流底座',
+    course: 'sound_spelling',
+    ctaLabel: '前往语音与拼写工坊',
     summaryZh: '先打通连读弱读、易混音与情景语流精听，与本标尺听力专项无缝衔接。',
   },
   reading: {
-    course: 'byoc',
-    ctaLabel: '前往分级精读与长难句底座',
+    course: 'immersion',
+    ctaLabel: '前往分级精读与视听馆',
     summaryZh: '在真实分级专栏与 100 句长难句中训练主干提取与证据句快定位。',
   },
   writing: {
-    course: 'spine',
-    ctaLabel: '前往句子骨架与纠错底座',
+    course: 'grammar',
+    ctaLabel: '前往语法骨架与纠错工坊',
     summaryZh: '彻底消灭双谓语与逗号拼接红线，建立稳固从句与逻辑衔接骨架。',
   },
   translation: {
-    course: 'builder',
-    ctaLabel: '前往 80 句汉译英微造句底座',
+    course: 'sentences',
+    ctaLabel: '前往句子工坊（80 句主动微造句）',
     summaryZh: '先在 8 组汉译英微造句中跑通双层句法红线预检与词伙表达，直通四六级段落汉译英。',
   },
   speaking: {
-    course: 'fausa',
-    ctaLabel: '前往真实对话精听跟读底座',
+    course: 'immersion',
+    ctaLabel: '前往真实对话精听跟读馆',
     summaryZh: '吸收地道高频生活与沟通表达，配合本地声学 VAD 跟读打磨开口流利度。',
   },
 };
@@ -652,6 +660,42 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
     setTerminalDrillUserAnswer('');
   }, [activeDrill?.drillId]);
 
+  // Sunk L3-IELTS assets: Section 1 format atoms (Listening) + `wcolloc_d01` Task 1 collocations (Writing)
+  const [showTask1Collocs, setShowTask1Collocs] = useState(false);
+  useEffect(() => {
+    setShowTask1Collocs(false);
+  }, [skill, track.trackId]);
+
+  const atomRows = useLiveQuery(() => db.atomProgress.toArray(), []) ?? [];
+  const atomStatusMap = useMemo(
+    () => new Map(atomRows.map((a) => [a.atomId, a])),
+    [atomRows]
+  );
+  const task1CollocItems =
+    useLiveQuery(
+      () =>
+        track.trackId === 'ielts' && skill === 'writing'
+          ? db.collocationItems.where('chapterId').equals('wcolloc_d01').toArray()
+          : [],
+      [skill, track.trackId]
+    ) ?? [];
+  const enrolledCollocCards =
+    useLiveQuery(
+      () =>
+        track.trackId === 'ielts' && skill === 'writing'
+          ? db.fsrsCards.where('cardType').equals('colloc').toArray()
+          : [],
+      [skill, track.trackId]
+    ) ?? [];
+  const enrolledTask1Set = useMemo(
+    () => new Set(enrolledCollocCards.map((c) => c.itemId)),
+    [enrolledCollocCards]
+  );
+  const enrolledTask1Count = useMemo(
+    () => task1CollocItems.filter((it) => enrolledTask1Set.has(it.itemId)).length,
+    [enrolledTask1Set, task1CollocItems]
+  );
+
   const overviewSkillStats = useMemo(() => {
     const skills: RealIeltsSkillId[] = ['listening', 'reading', 'writing', 'speaking'];
     const result = {} as Record<
@@ -837,17 +881,17 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
-                      onClick={() => handleOpenFoundationBridge('vocab_ladder')}
+                      onClick={() => handleOpenFoundationBridge('vocab')}
                       className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-blue-500 text-xs font-bold"
                     >
-                      打开分级词库
+                      打开词汇与词块工坊
                     </button>
                     <button
                       type="button"
-                      onClick={() => handleOpenFoundationBridge('builder')}
+                      onClick={() => handleOpenFoundationBridge('sentences')}
                       className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-xs font-bold"
                     >
-                      打开 80 句主动微造句
+                      打开句子工坊（80 句微造句）
                     </button>
                   </div>
                 </div>
@@ -1281,10 +1325,10 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
             >
               <div className="space-y-0.5 min-w-0">
                 <div className="font-extrabold text-slate-900 dark:text-white">
-                  Section 1 填表格式红线（数字金额 / 日期星期 / 英式邮编）
+                  听力基本功 · Section 1 填表格式专项（数字金额 / 日期星期 / 英式邮编）
                 </div>
                 <div className="text-[11px] text-slate-600 dark:text-slate-300">
-                  雅思听力 Part 1 高频失分点专项，练完直接返回当前听力面板。
+                  雅思听力 Part 1 专属格式与拼写陷阱（已从通用拼写下沉至此），练完自动沉淀规则卡并返回当前面板。
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-1.5 shrink-0">
@@ -1292,18 +1336,149 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                   { atomId: 'atom:clinic:spell_numbers_currency', label: '数字金额' },
                   { atomId: 'atom:clinic:spell_dates_days', label: '日期星期' },
                   { atomId: 'atom:clinic:spell_letters_postcodes', label: '英式邮编' },
-                ].map((item) => (
-                  <button
-                    key={item.atomId}
-                    type="button"
-                    data-ielts-section1-btn={item.atomId}
-                    onClick={() => onOpenClinicAtom(item.atomId, 'listening')}
-                    className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-400/50 hover:border-amber-500 text-amber-800 dark:text-amber-300 font-bold transition"
-                  >
-                    {item.label} →
-                  </button>
-                ))}
+                ].map((item) => {
+                  const st = atomStatusMap.get(item.atomId)?.status;
+                  return (
+                    <button
+                      key={item.atomId}
+                      type="button"
+                      data-ielts-section1-btn={item.atomId}
+                      onClick={() => onOpenClinicAtom(item.atomId, 'listening')}
+                      className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-400/50 hover:border-amber-500 text-amber-800 dark:text-amber-300 font-bold inline-flex items-center gap-1 transition"
+                    >
+                      {st === 'mastered' && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />}
+                      <span>{item.label} →</span>
+                    </button>
+                  );
+                })}
               </div>
+            </div>
+          )}
+
+          {skill === 'writing' && (
+            <div
+              data-ielts-writing-task1-collocs="true"
+              className="rounded-2xl border border-indigo-500/30 bg-indigo-50/50 dark:bg-indigo-950/20 p-3.5 sm:p-4 space-y-3 text-xs"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="space-y-0.5 min-w-0">
+                  <div className="font-extrabold text-slate-900 dark:text-white">
+                    📊 Task 1 图表趋势、地图与流程专属词伙（{task1CollocItems.length || 38} 组 · 已入库 {enrolledTask1Count}）
+                  </div>
+                  <div className="text-[11px] text-slate-600 dark:text-slate-300">
+                    雅思写作 Task 1 专属数据趋势、峰值对比与工序衔接词伙（默认收起防写前剧透，支持双语真句预览与一键入 FSRS）。
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    data-task1-colloc-batch-enroll="true"
+                    onClick={async () => {
+                      const added = await enrollUnitToFsrs('collocation', 'wcolloc_d01', 20);
+                      onNotify(
+                        added > 0
+                          ? `已将 ${added} 组 Task 1 图表核心词伙加入 FSRS 复习本！`
+                          : 'Task 1 图表首批词伙已全部在复习本中。'
+                      );
+                    }}
+                    className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition"
+                  >
+                    +20 加入复习
+                  </button>
+                  <button
+                    type="button"
+                    data-task1-colloc-toggle="true"
+                    onClick={() => setShowTask1Collocs((v) => !v)}
+                    className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-400/40 hover:border-indigo-500 text-indigo-800 dark:text-indigo-200 font-bold inline-flex items-center gap-1 transition"
+                  >
+                    <span>{showTask1Collocs ? '收起词伙表' : '按需展开词伙与例句'}</span>
+                    {showTask1Collocs ? (
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {showTask1Collocs && task1CollocItems.length > 0 && (
+                <div
+                  data-task1-colloc-list="true"
+                  className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto pt-2 border-t border-indigo-200/70 dark:border-indigo-900/60"
+                >
+                  {task1CollocItems.map((it) => {
+                    const already = enrolledTask1Set.has(it.itemId);
+                    return (
+                      <div
+                        key={it.itemId}
+                        data-task1-colloc-item={it.itemId}
+                        className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-1.5"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="font-mono font-bold text-slate-900 dark:text-white">
+                              {it.phrase}
+                            </div>
+                            <div className="text-[11px] text-slate-500">{it.zh}</div>
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              aria-label={`朗读 ${it.phrase}`}
+                              onClick={() => playPronunciation({ text: it.phrase, rate: 0.96 })}
+                              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-indigo-600"
+                            >
+                              <Volume2 className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={already}
+                              onClick={async () => {
+                                await addOrGetFsrsCard({
+                                  itemId: it.itemId,
+                                  source: 'Task 1 图表趋势与地图流程',
+                                  cardType: 'colloc',
+                                  snapshot: {
+                                    word: it.phrase,
+                                    cardKind: 'writing_collocation',
+                                    prompt: it.zh,
+                                    answers: [it.phrase],
+                                    clozePattern: buildClozePattern(it.phrase),
+                                    contextSentence: it.exampleEn,
+                                    frontClozeSentence: it.clozeSentence,
+                                    topicTag: it.topicTag,
+                                    detail: it.exampleZh
+                                      ? `Task 1 图表词伙｜${it.exampleZh}`
+                                      : 'Task 1 图表趋势与地图流程',
+                                  },
+                                });
+                                onNotify(`已收录 Task 1 词伙「${it.phrase}」到复习本！`);
+                              }}
+                              className={`px-2 py-1 rounded-lg text-[11px] font-bold ${
+                                already
+                                  ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                                  : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                              }`}
+                            >
+                              {already ? '✓ 已收' : '+ 收录'}
+                            </button>
+                          </div>
+                        </div>
+                        {it.exampleEn && (
+                          <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 space-y-0.5">
+                            <div className="font-serif text-xs text-slate-800 dark:text-slate-100 leading-relaxed">
+                              <LookupText text={it.exampleEn} />
+                            </div>
+                            {it.exampleZh && (
+                              <div className="text-[11px] text-slate-500">{it.exampleZh}</div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
 

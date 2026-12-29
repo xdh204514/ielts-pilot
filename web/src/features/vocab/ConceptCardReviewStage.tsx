@@ -76,7 +76,7 @@ interface ConceptCardReviewStageProps {
   accent?: 'en-GB' | 'en-US' | 'en-AU';
   isPracticeAhead?: boolean;
   onCommitGrade: (params: {
-    ratingNum: 1 | 3 | 4;
+    ratingNum: 1 | 3;
     isCorrect: boolean;
     elapsedMs: number;
     shownOptions: string[];
@@ -187,9 +187,7 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
               {isPracticeAhead
                 ? '提前练习（不改期）'
                 : isCorrect
-                  ? autoRating === 4
-                    ? '系统自动评分：秒答轻松 (Easy · <5s)'
-                    : '系统自动评分：记得良好 (Good)'
+                  ? '系统自动评分：记得良好 (Good)'
                   : '系统自动评分：答错重来 (Again)'}
             </span>
           )}

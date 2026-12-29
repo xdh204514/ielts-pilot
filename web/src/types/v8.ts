@@ -1092,8 +1092,18 @@ export const ImmersionCueSchema = z.object({
   startSec: z.number().nonnegative(),
   endSec: z.number().nonnegative(),
   text: z.string().min(1),
+  sentenceIndices: z.array(z.number().int().nonnegative()).optional(),
 });
 export type ImmersionCue = z.infer<typeof ImmersionCueSchema>;
+
+export const ImmersionComprehensionQuestionSchema = z.object({
+  questionId: z.string().min(1),
+  prompt: z.string().min(1),
+  options: z.array(z.string().min(1)).min(3).max(4),
+  correctIndex: z.number().int().nonnegative(),
+  explanation: z.string().min(1),
+});
+export type ImmersionComprehensionQuestion = z.infer<typeof ImmersionComprehensionQuestionSchema>;
 
 export const ImmersionGenreMetaSchema = z.object({
   genreId: ImmersionGenreIdSchema,
@@ -1118,6 +1128,7 @@ export const ImmersionArticleSchema = z.object({
   voice: z.string().optional(),
   durationSec: z.number().nonnegative().optional(),
   cues: z.array(ImmersionCueSchema).optional(),
+  comprehensionQuestions: z.array(ImmersionComprehensionQuestionSchema).optional(),
   source: SourceMetaSchema,
 });
 export type ImmersionArticle = z.infer<typeof ImmersionArticleSchema>;

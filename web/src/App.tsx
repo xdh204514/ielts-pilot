@@ -28,7 +28,6 @@ import {
   type SettingsTabId,
 } from './app/Router';
 import { GlobalWordLookupLayer } from './components/GlobalWordLookupLayer';
-import { IpadInstallBanner } from './components/IpadInstallBanner';
 import { Tooltip } from './components/Tooltip';
 import {
   applyCatExemptionsToAtoms,
@@ -119,6 +118,11 @@ const CambridgeReflowModal = lazyWithRetry(() =>
 const FirstDayExperience = lazyWithRetry(() =>
   import('./features/onboarding/FirstDayExperience').then((m) => ({
     default: m.FirstDayExperience,
+  }))
+);
+const IpadInstallBanner = lazyWithRetry(() =>
+  import('./components/IpadInstallBanner').then((m) => ({
+    default: m.IpadInstallBanner,
   }))
 );
 
@@ -354,7 +358,7 @@ export const App: React.FC = () => {
       return;
     }
     if (step.module === 'vocab_screener') {
-      navigateHash(buildFoundationCourseHash('vocab_ladder', { sub: 'screener', from: 'today' }));
+      navigateHash(buildFoundationCourseHash('vocab', { sub: 'screener', from: 'today' }));
       return;
     }
     if (step.module === 'clinic') {
@@ -366,19 +370,19 @@ export const App: React.FC = () => {
       return;
     }
     if (step.module === 'sentence_builder') {
-      navigateHash(buildFoundationCourseHash('builder', { from: 'today' }));
+      navigateHash(buildFoundationCourseHash('sentences', { sub: 'builder', from: 'today' }));
       return;
     }
     if (step.module === 'paraphrase' && step.isRemediation) {
-      navigateHash(buildFoundationCourseHash('collocations', { sub: 'paraphrase', from: 'today' }));
+      navigateHash(buildFoundationCourseHash('vocab', { sub: 'paraphrase', from: 'today' }));
       return;
     }
     if (step.module === 'immersion_library') {
-      navigateHash(buildFoundationCourseHash('byoc', { from: 'today' }));
+      navigateHash(buildFoundationCourseHash('immersion', { sub: 'articles', from: 'today' }));
       return;
     }
     if (step.module === 'fausa') {
-      navigateHash(buildFoundationCourseHash('fausa', { from: 'today' }));
+      navigateHash(buildFoundationCourseHash('immersion', { sub: 'fausa', from: 'today' }));
       return;
     }
     navigateHash(
@@ -418,9 +422,9 @@ export const App: React.FC = () => {
       route.top === 'practice' && (route.from === 'ielts' || route.from === 'benchmark')
         ? buildBenchmarkHash(activeTrackId, 'overview')
         : route.top === 'practice' && route.from === 'foundation'
-          ? '#/foundation/clinic'
+          ? '#/foundation/sentences'
           : route.top === 'clinic' && route.from === 'foundation'
-            ? '#/foundation/clinic'
+            ? '#/foundation/grammar'
             : '#/today';
     navigateHash(backHash);
     notify('✅ 本项训练已完成！');
@@ -465,9 +469,9 @@ export const App: React.FC = () => {
         <div className="text-center space-y-2.5">
           <div className="inline-flex items-center gap-2 text-xl font-extrabold">
             <Compass className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-            <span>IELTS Pilot V8</span>
+            <span>IELTS Pilot {APP_VERSION_TAG}</span>
           </div>
-          <div className="text-sm text-slate-400">正在加载英语基础与雅思练习本地数据包...</div>
+          <div className="text-sm text-slate-400">正在加载英语底座与多标尺实战本地数据包...</div>
         </div>
       </div>
     );
@@ -561,12 +565,14 @@ export const App: React.FC = () => {
       )}
 
       {!isImmersiveShell && firstDaySuppression.allowInstallBanner && (
-        <IpadInstallBanner
-          isTouchTablet={isTouchDevice}
-          isStandalone={isStandalone}
-          onNotify={notify}
-          onDataRestored={() => void refreshPlan(true)}
-        />
+        <Suspense fallback={null}>
+          <IpadInstallBanner
+            isTouchTablet={isTouchDevice}
+            isStandalone={isStandalone}
+            onNotify={notify}
+            onDataRestored={() => void refreshPlan(true)}
+          />
+        </Suspense>
       )}
 
       {/* Top Desktop Header / Immersive Bar */}
@@ -584,9 +590,9 @@ export const App: React.FC = () => {
                       : route.from === 'me'
                         ? '#/me/mistakes'
                         : route.atomId.startsWith('atom:clinic:spell_')
-                          ? '#/foundation/spelling'
+                          ? '#/foundation/sound_spelling?sub=spelling'
                           : route.atomId.startsWith('atom:clinic:out_')
-                            ? '#/foundation/redlines'
+                            ? '#/foundation/grammar?sub=checkpoints'
                             : '#/foundation'
                   : route.from === 'ielts' || route.from === 'benchmark'
                     ? buildBenchmarkHash(activeTrackId, 'overview')
@@ -714,13 +720,14 @@ export const App: React.FC = () => {
             {route.top === 'foundation' && (
               <FoundationHubView
                 tab={route.tab}
+                studio={route.studio}
                 course={route.course}
                 sub={route.sub}
                 lesson={route.lesson}
                 ptab={route.ptab}
                 from={route.from}
                 activeActId={route.actId}
-                pureEnglishMode={Boolean(profile?.pureEnglishMode)}
+                pureEnglishMode={activeTrackId === 'general' || Boolean(profile?.pureEnglishMode)}
                 onSelectTab={(t: FoundationTabId) => navigateHash(`#/foundation/${t}`)}
                 onSelectCourse={(c: FoundationCourseId, opts) =>
                   navigateHash(buildFoundationCourseHash(c, opts))
@@ -731,8 +738,8 @@ export const App: React.FC = () => {
                 onSelectFausaAct={(actId) =>
                   navigateHash(
                     actId
-                      ? buildFoundationCourseHash('fausa', { actId })
-                      : buildFoundationCourseHash('fausa')
+                      ? buildFoundationCourseHash('immersion', { sub: 'fausa', actId })
+                      : buildFoundationCourseHash('immersion', { sub: 'fausa' })
                   )
                 }
                 onGoDeck={() => navigateHash('#/me/deck')}
@@ -840,9 +847,9 @@ export const App: React.FC = () => {
                         : route.from === 'me'
                           ? '#/me/mistakes'
                           : route.atomId.startsWith('atom:clinic:spell_')
-                            ? '#/foundation/spelling'
+                            ? '#/foundation/sound_spelling?sub=spelling'
                             : route.atomId.startsWith('atom:clinic:out_')
-                              ? '#/foundation/redlines'
+                              ? '#/foundation/grammar?sub=checkpoints'
                               : '#/foundation'
                   );
                 }}
@@ -894,7 +901,7 @@ export const App: React.FC = () => {
               <HundredSentencesView
                 initialAtomId={route.filterTag}
                 onOpenSpineLesson={(lessonId) =>
-                  navigateHash(buildFoundationCourseHash('spine', { lesson: lessonId, from: route.from }))
+                  navigateHash(buildFoundationCourseHash('grammar', { sub: 'spine', lesson: lessonId, from: route.from }))
                 }
                 onNotify={notify}
                 onPlanUpdated={() => void refreshPlan(true)}

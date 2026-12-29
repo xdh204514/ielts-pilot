@@ -231,6 +231,8 @@ export function resolveThirtyMinRotationSlot(params: {
       };
 }
 
+export const FSRS_BACKLOG_OVERLOAD_THRESHOLD = 80;
+
 export const IELTS_ONLY_SPELLING_ATOMS = new Set<string>([
   'atom:clinic:spell_numbers_currency',
   'atom:clinic:spell_dates_days',
@@ -452,7 +454,18 @@ export async function buildOrUpdateDailyPlan(
     : undefined;
 
   const dueCount = dueCards.length;
-  const newCardsQuota = aiOverride?.payload.newCardsQuota ?? (targetLevel === 'rehab_55' ? 12 : 10);
+  const isBacklogOverloaded = dueCount > FSRS_BACKLOG_OVERLOAD_THRESHOLD;
+  const baseNewCardsQuota =
+    aiOverride?.payload.newCardsQuota ?? (targetLevel === 'rehab_55' ? 12 : 10);
+  const newCardsQuota = isBacklogOverloaded ? 0 : baseNewCardsQuota;
+  const normalFsrsMinutes = dailyMinutes <= 30 ? 8 : 15;
+  const fsrsMinutes = isBacklogOverloaded
+    ? dailyMinutes === 15
+      ? 12
+      : dailyMinutes === 30
+        ? 15
+        : 25
+    : normalFsrsMinutes;
 
   const buildRemediationStep = (): PlaylistStep | null => {
     if (!topRemediation) return null;
@@ -494,17 +507,23 @@ export async function buildOrUpdateDailyPlan(
 
   // V9 Daily Snapshot Lock: preserve existing main steps (atomId / itemIds) & L1 source mid-day!
   if (shouldPreserveSnapshot && existingPlan) {
+    const effectiveLockedQuota = isBacklogOverloaded ? 0 : existingPlan.newCardsQuota;
     const lockedMainSteps = existingPlan.playlist
       .filter((s) => !s.isRemediation)
       .map((s) =>
         s.module === 'fsrs'
           ? {
               ...s,
-              title:
-                dueCount > 0
+              title: isBacklogOverloaded
+                ? `优先消化积压复习卡（共 ${dueCount} 张到期 · 暂停新卡建议）`
+                : dueCount > 0
                   ? `复习今日到期的 ${dueCount} 张卡片`
-                  : '复习本巩固（今日没有积压，可顺手加新词）',
+                  : `复习本巩固（今日没有积压，建议新卡配额 ${effectiveLockedQuota} 张）`,
+              description: isBacklogOverloaded
+                ? `当前待复习积压 ${dueCount} 张（超过 ${FSRS_BACKLOG_OVERLOAD_THRESHOLD} 张保护线），已自动扩容复习时长至 ${fsrsMinutes} 分钟并暂停今日新词入库建议。`
+                : s.description,
               targetCount: Math.max(dueCount, 10),
+              estimatedMinutes: fsrsMinutes,
             }
           : s
       );
@@ -512,6 +531,7 @@ export async function buildOrUpdateDailyPlan(
     const preservedRecord: StudyPlanRecord = {
       ...existingPlan,
       dueLockedCount: dueCount,
+      newCardsQuota: effectiveLockedQuota,
       playlist: liveRemStep ? [...lockedMainSteps, liveRemStep] : lockedMainSteps,
       updatedAt: Date.now(),
     };
@@ -692,9 +712,11 @@ export async function buildOrUpdateDailyPlan(
             : targetLevel === 'rehab_55'
               ? '快速筛词（40 词快速跳过熟词、留下不熟词）'
               : '分级词库核心推进（快速筛词 + 短语搭配）',
-          description: isHighVocabCat
-            ? '词汇摸底已达 B2+，跳过基础词，优先推进高阶词表、核心短语搭配与同义替换辨析。'
-            : '认识的词直接跳过不占复习配额，不熟的词自动加入复习本按遗忘曲线安排复习。',
+          description: isBacklogOverloaded
+            ? `当前待复习积压 ${dueCount} 张（> ${FSRS_BACKLOG_OVERLOAD_THRESHOLD} 张），今日已暂停新卡入库建议，仅建议快筛标记熟词不新增卡片。`
+            : isHighVocabCat
+              ? `词汇摸底已达 B2+，跳过基础词，优先推进高阶词表、核心短语搭配与同义替换辨析（今日新卡建议配额 ${newCardsQuota} 张）。`
+              : `认识的词直接跳过不占复习配额，不熟的词加入复习本按遗忘曲线排期（今日新卡建议配额 ${newCardsQuota} 张）。`,
           targetCount: isHighVocabCat ? 30 : 40,
           estimatedMinutes: mins,
         };
@@ -892,18 +914,20 @@ export async function buildOrUpdateDailyPlan(
   };
 
   const playlist: PlaylistStep[] = [];
-  const fsrsMinutes = dailyMinutes <= 30 ? 8 : 15;
 
-  // Step 1: Always FSRS memory review (locked due queue, never mutable)
+  // Step 1: Always FSRS memory review (locked due queue, auto-expands when dueCount > 80)
   playlist.push({
     stepId: buildFlowStepId('fsrs', dayKey),
     module: 'fsrs',
-    badge: '记忆复习',
-    title:
-      dueCount > 0
+    badge: isBacklogOverloaded ? '记忆复习 · 积压扩容' : '记忆复习',
+    title: isBacklogOverloaded
+      ? `优先消化积压复习卡（共 ${dueCount} 张到期 · 暂停新卡建议）`
+      : dueCount > 0
         ? `复习今日到期的 ${dueCount} 张卡片`
-        : '复习本巩固（今日没有积压，可顺手加新词）',
-    description: '按遗忘曲线优先复习今日到期的单词、短语搭配与语法要点卡。',
+        : `复习本巩固（今日没有积压，建议新卡配额 ${newCardsQuota} 张）`,
+    description: isBacklogOverloaded
+      ? `当前待复习积压 ${dueCount} 张（超过 ${FSRS_BACKLOG_OVERLOAD_THRESHOLD} 张保护线），系统已自动扩容复习时长至 ${fsrsMinutes} 分钟并暂停今日新卡入库建议。`
+      : `按遗忘曲线优先复习今日到期的单词、短语搭配与语法要点卡（今日新卡建议配额 ${newCardsQuota} 张）。`,
     targetCount: Math.max(dueCount, 10),
     estimatedMinutes: fsrsMinutes,
   });
@@ -967,7 +991,14 @@ export async function buildOrUpdateDailyPlan(
   const ielts90Idx = effectiveDayIdx * 2 + ieltsStaggerShift;
 
   const priorityModule = usePinnedToday ? activePinnedModule : weakBoostModule;
-  const safeFoundationPool = guardDay0Pool(effectiveFoundationPool);
+  const rawSafeFoundation = guardDay0Pool(effectiveFoundationPool);
+  const nonVocabFoundation = rawSafeFoundation.filter((m) => m !== 'vocab_screener');
+  const safeFoundationPool =
+    isBacklogOverloaded &&
+    activePinnedModule !== 'vocab_screener' &&
+    nonVocabFoundation.length > 0
+      ? nonVocabFoundation
+      : rawSafeFoundation;
   const safeIeltsPool = guardDay0Pool(effectiveIeltsPool);
 
   if (dailyMinutes === 15) {

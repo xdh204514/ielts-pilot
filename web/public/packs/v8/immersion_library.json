@@ -1,7 +1,7 @@
 {
   "packId": "v8_immersion_library",
-  "version": "8.3.0",
-  "totalArticles": 16,
+  "version": "9.0.0",
+  "totalArticles": 18,
   "genres": [
     {
       "genreId": "workplace_life",
@@ -45,79 +45,142 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 5.775,
-          "text": "Many office workers spend over two hours every day reading and writing emails."
+          "text": "Many office workers spend over two hours every day reading and writing emails.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 6.125,
           "endSec": 13.025,
-          "text": "When an email is long and messy, busy teammates often miss the main point or delay their reply."
+          "text": "When an email is long and messy, busy teammates often miss the main point or delay their reply.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 13.375,
           "endSec": 19.5,
-          "text": "Writing a clear message is a simple habit that saves time for everyone on your team."
+          "text": "Writing a clear message is a simple habit that saves time for everyone on your team.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 20.1,
           "endSec": 23.875,
-          "text": "First, always start with a specific subject line."
+          "text": "First, always start with a specific subject line.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 24.225,
           "endSec": 39.425,
-          "text": "Instead of writing \"Quick question\" or \"Update,\" tell the reader what the email is about, such as \"Design review moved to Thursday at 3 PM.\" A clear title helps people find your message later when they search their inbox."
+          "text": "Instead of writing \"Quick question\" or \"Update,\" tell the reader what the email is about, such as \"Design review moved to Thursday at 3 PM.\" A clear title helps people find your message later when they search their inbox.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 40.025,
           "endSec": 44.025,
-          "text": "Second, put your main request in the first two sentences."
+          "text": "Second, put your main request in the first two sentences.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 44.375,
           "endSec": 49.2,
-          "text": "Do not hide an important deadline at the bottom of a long paragraph."
+          "text": "Do not hide an important deadline at the bottom of a long paragraph.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 49.55,
           "endSec": 57.175,
-          "text": "If you need a colleague to check a file, write the file name, what you want them to review, and when you need their feedback."
+          "text": "If you need a colleague to check a file, write the file name, what you want them to review, and when you need their feedback.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 57.775,
           "endSec": 63.25,
-          "text": "Third, keep paragraphs short and use bullet points when you list dates or tasks."
+          "text": "Third, keep paragraphs short and use bullet points when you list dates or tasks.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 63.6,
           "endSec": 68.275,
-          "text": "White space makes an email much easier to scan on a phone screen."
+          "text": "White space makes an email much easier to scan on a phone screen.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 68.625,
           "endSec": 72.35,
-          "text": "Finally, read your message once before you press send."
+          "text": "Finally, read your message once before you press send.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 72.7,
           "endSec": 77.8,
-          "text": "Check that you attached the right document and used a polite closing line."
+          "text": "Check that you attached the right document and used a polite closing line.",
+          "sentenceIndices": [
+            11
+          ]
         },
         {
           "idx": 12,
           "startSec": 78.15,
           "endSec": 84.65,
-          "text": "Clear writing shows respect for other people's time and helps projects move forward smoothly."
+          "text": "Clear writing shows respect for other people's time and helps projects move forward smoothly.",
+          "sentenceIndices": [
+            12
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_work_a2_q1",
+          "prompt": "根据文章，为什么工作邮件应该把核心请求放在最前面两句？",
+          "options": [
+            "避免同事漏看截止期或推迟回复",
+            "方便邮件系统自动把整封正文翻译成多种语言",
+            "可以让收件人在不打开附件的情况下直接归档"
+          ],
+          "correctIndex": 0,
+          "explanation": "原文第二、三段指出，长邮件容易让忙碌同事漏掉重点，因此应在前两句直接写明核心请求与截止时间。"
+        },
+        {
+          "questionId": "imm_work_a2_q2",
+          "prompt": "点击发送邮件之前，作者建议做哪项最后检查？",
+          "options": [
+            "把所有短段落合并成一段完整的长文字以显正式",
+            "确认挂对附件并写好礼貌结尾句",
+            "将邮件标题改成简短模糊的提问词来吸引点击"
+          ],
+          "correctIndex": 1,
+          "explanation": "最后一段明确建议发送前通读一遍，确认附件无误并带有礼貌结尾。"
         }
       ],
       "source": {
@@ -146,73 +209,133 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 6.55,
-          "text": "Many adults treat sleep as optional time that can be trimmed whenever work deadlines pile up."
+          "text": "Many adults treat sleep as optional time that can be trimmed whenever work deadlines pile up.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 6.9,
           "endSec": 15.475,
-          "text": "Yet health researchers emphasize that regular, high-quality sleep is an active biological process rather than passive rest."
+          "text": "Yet health researchers emphasize that regular, high-quality sleep is an active biological process rather than passive rest.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 15.825,
           "endSec": 25.0,
-          "text": "While you sleep, your brain sorts new information from the day and strengthens the pathways that support learning, problem solving, and emotional balance."
+          "text": "While you sleep, your brain sorts new information from the day and strengthens the pathways that support learning, problem solving, and emotional balance.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 25.6,
           "endSec": 32.2,
-          "text": "When people lose even one or two hours of sleep for several nights in a row, the effects build up quietly."
+          "text": "When people lose even one or two hours of sleep for several nights in a row, the effects build up quietly.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 32.55,
           "endSec": 39.45,
-          "text": "Reaction times become slower, small mistakes increase, and complex tasks feel far harder than usual."
+          "text": "Reaction times become slower, small mistakes increase, and complex tasks feel far harder than usual.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 39.8,
           "endSec": 49.45,
-          "text": "Because tired people often underestimate how much their focus has dropped, they may continue working late while achieving less than they would after a full night of rest."
+          "text": "Because tired people often underestimate how much their focus has dropped, they may continue working late while achieving less than they would after a full night of rest.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 50.05,
           "endSec": 56.825,
-          "text": "According to public health guidance, most adults perform best with seven to nine hours of sleep each night."
+          "text": "According to public health guidance, most adults perform best with seven to nine hours of sleep each night.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 57.175,
           "endSec": 63.2,
-          "text": "Keeping a steady wake-up time, even on weekends, helps anchor the body's internal clock."
+          "text": "Keeping a steady wake-up time, even on weekends, helps anchor the body's internal clock.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 63.55,
           "endSec": 72.3,
-          "text": "Getting natural daylight in the morning and dimming bright screens an hour before bed also send clear signals that prepare the brain for rest."
+          "text": "Getting natural daylight in the morning and dimming bright screens an hour before bed also send clear signals that prepare the brain for rest.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 72.9,
           "endSec": 76.4,
-          "text": "Small adjustments during the day matter as well."
+          "text": "Small adjustments during the day matter as well.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 76.75,
           "endSec": 86.35,
-          "text": "Avoiding caffeine in the late afternoon, keeping the bedroom cool and quiet, and writing down tomorrow's tasks before lying down can reduce racing thoughts."
+          "text": "Avoiding caffeine in the late afternoon, keeping the bedroom cool and quiet, and writing down tomorrow's tasks before lying down can reduce racing thoughts.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 86.7,
           "endSec": 93.675,
-          "text": "Treating sleep as part of your daily schedule is one of the simplest ways to protect long-term energy and health."
+          "text": "Treating sleep as part of your daily schedule is one of the simplest ways to protect long-term energy and health.",
+          "sentenceIndices": [
+            11
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_work_b1_q1",
+          "prompt": "连续几晚少睡一两个小时后，人们为什么仍常常继续熬夜工作？",
+          "options": [
+            "夜间安静的环境能够显著加快大脑处理复杂信息的速度",
+            "短期缺睡会刺激身体分泌更多能量，从而彻底消除小失误",
+            "疲惫者常低估自身专注力下滑程度"
+          ],
+          "correctIndex": 2,
+          "explanation": "第二段指出，睡眠不足的人常低估自己注意力下滑的幅度，结果熬夜工作产出反而低于睡饱后的表现。"
+        },
+        {
+          "questionId": "imm_work_b1_q2",
+          "prompt": "下列哪项做法有助于稳住人体内在生物钟并改善入睡？",
+          "options": [
+            "周末固定时间起床并早晒自然光",
+            "工作日下午晚些时候喝浓咖啡来维持傍晚清醒度",
+            "睡前一小时调亮电子屏幕，提前阅读次日复杂报告"
+          ],
+          "correctIndex": 0,
+          "explanation": "第三、四段说明固定起床时间、早晨晒自然光、睡前调暗屏幕及午后避免咖啡因都有助于规律睡眠。"
         }
       ],
       "source": {
@@ -242,73 +365,133 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 6.7,
-          "text": "Across modern organizations, few workplace complaints are as universal as calendar fatigue."
+          "text": "Across modern organizations, few workplace complaints are as universal as calendar fatigue.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 7.05,
           "endSec": 17.075,
-          "text": "Professionals frequently move from one video call to the next without enough uninterrupted time to complete the projects those meetings were meant to coordinate."
+          "text": "Professionals frequently move from one video call to the next without enough uninterrupted time to complete the projects those meetings were meant to coordinate.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 17.425,
           "endSec": 28.275,
-          "text": "The root cause is rarely a lack of goodwill; rather, many teams treat meetings as the default channel for sharing routine status updates that could have been read in three minutes."
+          "text": "The root cause is rarely a lack of goodwill; rather, many teams treat meetings as the default channel for sharing routine status updates that could have been read in three minutes.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 28.875,
           "endSec": 35.375,
-          "text": "Effective teams draw a sharp boundary between broadcasting information and making a live decision."
+          "text": "Effective teams draw a sharp boundary between broadcasting information and making a live decision.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 35.725,
           "endSec": 47.25,
-          "text": "Before scheduling a discussion, the organizer should circulate a short written brief outlining the problem, two or three realistic options, and the specific question that needs resolution."
+          "text": "Before scheduling a discussion, the organizer should circulate a short written brief outlining the problem, two or three realistic options, and the specific question that needs resolution.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 47.6,
           "endSec": 55.275,
-          "text": "When participants read the context beforehand, the opening ten minutes are no longer wasted on background storytelling."
+          "text": "When participants read the context beforehand, the opening ten minutes are no longer wasted on background storytelling.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 55.875,
           "endSec": 60.5,
-          "text": "During the meeting itself, clarity about roles prevents circular debate."
+          "text": "During the meeting itself, clarity about roles prevents circular debate.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 60.85,
           "endSec": 71.6,
-          "text": "Every agenda item should name a single decision owner who listens carefully to dissenting evidence but remains accountable for choosing a direction before time runs out."
+          "text": "Every agenda item should name a single decision owner who listens carefully to dissenting evidence but remains accountable for choosing a direction before time runs out.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 71.95,
           "endSec": 80.075,
-          "text": "Inviting only the colleagues who contribute expertise or carry out the result keeps conversations candid and concise."
+          "text": "Inviting only the colleagues who contribute expertise or carry out the result keeps conversations candid and concise.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 80.675,
           "endSec": 86.425,
-          "text": "Finally, a meeting is unfinished until its outcomes are written down in plain language."
+          "text": "Finally, a meeting is unfinished until its outcomes are written down in plain language.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 86.775,
           "endSec": 96.15,
-          "text": "A brief recap listing what was decided, who owns each next step, and when progress will be checked eliminates confusion after people disconnect."
+          "text": "A brief recap listing what was decided, who owns each next step, and when progress will be checked eliminates confusion after people disconnect.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 96.5,
           "endSec": 104.525,
-          "text": "When meetings are reserved for genuine trade-offs, teams gain both faster alignment and quieter afternoons for deep work."
+          "text": "When meetings are reserved for genuine trade-offs, teams gain both faster alignment and quieter afternoons for deep work.",
+          "sentenceIndices": [
+            11
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_work_b2_q1",
+          "prompt": "高效团队在召集实时会议前会先做什么准备工作？",
+          "options": [
+            "邀请公司所有相关部门全员旁听，确保信息同步无遗漏",
+            "提前传阅列明问题与选项的简报",
+            "把例行进度汇报全部留到会议开头十分钟逐人口头宣读"
+          ],
+          "correctIndex": 1,
+          "explanation": "第二段指出，组织者应在会前分发简短书面简报，交代问题、可行方案与核心待决事项，省去开头铺垫背景的浪费。"
+        },
+        {
+          "questionId": "imm_work_b2_q2",
+          "prompt": "文章认为怎样才算真正完成了一场团队决策会议？",
+          "options": [
+            "每位参会者都在会上发表了完全一致且毫无分歧的意见",
+            "会议时长严格控制在十五分钟以内并立即开启下一场通话",
+            "书面记清决议、责任人与跟进时间"
+          ],
+          "correctIndex": 2,
+          "explanation": "第四段强调，唯有把决议内容、下一步负责人及检查节点用清晰文字写下来，会议才算真正收尾。"
         }
       ],
       "source": {
@@ -337,79 +520,440 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 7.6,
-          "text": "Experienced leaders often assume that flawed strategic choices stem from insufficient data."
+          "text": "Experienced leaders often assume that flawed strategic choices stem from insufficient data.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 7.95,
           "endSec": 23.475,
-          "text": "In practice, high-stakes errors just as frequently arise from noisy judgment: two equally capable teams examining identical figures can reach contradictory conclusions depending on which anecdote was mentioned first."
+          "text": "In practice, high-stakes errors just as frequently arise from noisy judgment: two equally capable teams examining identical figures can reach contradictory conclusions depending on which anecdote was mentioned first.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 23.825,
           "endSec": 37.7,
-          "text": "To counter these subtle distortions, disciplined organizations cultivate decision hygiene, a set of repeatable habits designed to inspect reasoning before commitments become irreversible."
+          "text": "To counter these subtle distortions, disciplined organizations cultivate decision hygiene, a set of repeatable habits designed to inspect reasoning before commitments become irreversible.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 38.3,
           "endSec": 46.8,
-          "text": "The first habit is maintaining an explicit decision log that distinguishes verified metrics from working assumptions."
+          "text": "The first habit is maintaining an explicit decision log that distinguishes verified metrics from working assumptions.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 47.15,
           "endSec": 62.075,
-          "text": "When a team records not only what it chose, but also what evidence would prove the forecast wrong, future reviewers can evaluate the quality of the reasoning rather than judging solely by lucky or unlucky outcomes."
+          "text": "When a team records not only what it chose, but also what evidence would prove the forecast wrong, future reviewers can evaluate the quality of the reasoning rather than judging solely by lucky or unlucky outcomes.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 62.425,
           "endSec": 68.475,
-          "text": "Without such records, hindsight bias quietly rewrites institutional memory."
+          "text": "Without such records, hindsight bias quietly rewrites institutional memory.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 69.075,
           "endSec": 75.0,
-          "text": "A second safeguard is collecting independent assessments prior to group debate."
+          "text": "A second safeguard is collecting independent assessments prior to group debate.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 75.35,
           "endSec": 86.05,
-          "text": "When senior voices speak first, junior analysts naturally anchor their estimates to the prevailing view, depriving the group of valuable skepticism."
+          "text": "When senior voices speak first, junior analysts naturally anchor their estimates to the prevailing view, depriving the group of valuable skepticism.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 86.4,
           "endSec": 97.45,
-          "text": "Asking each contributor to submit a brief written estimate independently preserves diverse perspectives and surfaces hidden disagreements early."
+          "text": "Asking each contributor to submit a brief written estimate independently preserves diverse perspectives and surfaces hidden disagreements early.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 98.05,
           "endSec": 110.35,
-          "text": "Equally valuable is the pre-mortem exercise, in which participants imagine that a proposed initiative has failed twelve months later and work backward to explain why."
+          "text": "Equally valuable is the pre-mortem exercise, in which participants imagine that a proposed initiative has failed twelve months later and work backward to explain why.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 110.7,
           "endSec": 120.175,
-          "text": "By legitimizing constructive doubt before launch, teams uncover operational bottlenecks while adjustments remain inexpensive."
+          "text": "By legitimizing constructive doubt before launch, teams uncover operational bottlenecks while adjustments remain inexpensive.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 120.525,
           "endSec": 129.3,
-          "text": "Ultimately, sound judgment is less a private gift than an engineered process that protects clarity under uncertainty."
+          "text": "Ultimately, sound judgment is less a private gift than an engineered process that protects clarity under uncertainty.",
+          "sentenceIndices": [
+            11
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_work_c1_q1",
+          "prompt": "团队维护“决策日志”并记录证伪条件，主要目的是什么？",
+          "options": [
+            "防事后偏误篡改记忆并客观复盘推理",
+            "在项目失败时快速追查最早发言的初级分析师并追究责任",
+            "替代耗时的独立书面评估流程，让资深主管直接拍板定案"
+          ],
+          "correctIndex": 0,
+          "explanation": "第二段说明，区分已核实指标与假设并记录证伪条件，可避免事后偏误改写组织记忆，让复盘聚焦推理质量而非运气。"
+        },
+        {
+          "questionId": "imm_work_c1_q2",
+          "prompt": "文中提到的“事前验尸”练习是如何帮助团队降低风险的？",
+          "options": [
+            "要求全体成员在正式讨论前先服从资深主管给出的基准估算",
+            "先假定方案失败并倒推原因以暴露瓶颈",
+            "在项目上线满十二个月后聘请外部审计团队全面复核财务报表"
+          ],
+          "correctIndex": 1,
+          "explanation": "第四段解释 pre-mortem 是假定方案一年后失败并逆向推导原因，使合理质疑合法化，提前发现运营瓶颈。"
         }
       ],
       "source": {
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Original Workplace Essay (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "articleId": "imm_work_email_b1",
+      "title": "Following Up Politely on Delayed Project Deliverables",
+      "zhTitle": "如何得体跟进延期的跨部门工作交付物",
+      "genre": "workplace_life",
+      "cefr": "B1",
+      "topicTag": "work_economy",
+      "wordCount": 193,
+      "estimatedMinutes": 13,
+      "summaryZh": "解析跨团队协作中催推进度而不伤和气的实用邮件结构：重申背景节点、询问具体卡点并提供可执行的替代日期。",
+      "text": "Waiting on an overdue file from another department is one of the most awkward situations in office communication. If you send a blunt message asking why the work is late, colleagues often become defensive. On the other hand, staying silent puts your own project schedule at serious risk.\n\nA well-structured follow-up email solves both problems by focusing on shared progress rather than blame. Begin by replying in the original email thread so the recipient immediately sees the agreed context and attachment history. In your opening sentence, state the exact deliverable you are waiting for and explain how it connects to the next milestone, such as preparing Thursday's client demonstration.\n\nNext, make it easy for your teammate to respond honestly if priorities have shifted. Instead of asking an open question like \"Any update?\" offer a concrete check-in: ask whether Friday noon is realistic or whether a partial draft is ready for early review today. Giving two clear options lowers the mental effort required to reply.\n\nFinally, close by asking if any missing information from your side is blocking their progress. Assuming good intentions keeps working relationships warm while signalling that the timeline still matters.",
+      "audioUrl": "audio/v8/immersion/imm_work_email_b1.mp3",
+      "synthesisLabel": "合成语音（Kokoro）",
+      "voice": "bf_isabella",
+      "durationSec": 83.87,
+      "cues": [
+        {
+          "idx": 0,
+          "startSec": 0.15,
+          "endSec": 7.375,
+          "text": "Waiting on an overdue file from another department is one of the most awkward situations in office communication.",
+          "sentenceIndices": [
+            0
+          ]
+        },
+        {
+          "idx": 1,
+          "startSec": 7.725,
+          "endSec": 13.625,
+          "text": "If you send a blunt message asking why the work is late, colleagues often become defensive.",
+          "sentenceIndices": [
+            1
+          ]
+        },
+        {
+          "idx": 2,
+          "startSec": 13.975,
+          "endSec": 19.575,
+          "text": "On the other hand, staying silent puts your own project schedule at serious risk.",
+          "sentenceIndices": [
+            2
+          ]
+        },
+        {
+          "idx": 3,
+          "startSec": 20.175,
+          "endSec": 27.3,
+          "text": "A well-structured follow-up email solves both problems by focusing on shared progress rather than blame.",
+          "sentenceIndices": [
+            3
+          ]
+        },
+        {
+          "idx": 4,
+          "startSec": 27.65,
+          "endSec": 35.725,
+          "text": "Begin by replying in the original email thread so the recipient immediately sees the agreed context and attachment history.",
+          "sentenceIndices": [
+            4
+          ]
+        },
+        {
+          "idx": 5,
+          "startSec": 36.075,
+          "endSec": 46.875,
+          "text": "In your opening sentence, state the exact deliverable you are waiting for and explain how it connects to the next milestone, such as preparing Thursday's client demonstration.",
+          "sentenceIndices": [
+            5
+          ]
+        },
+        {
+          "idx": 6,
+          "startSec": 47.475,
+          "endSec": 52.9,
+          "text": "Next, make it easy for your teammate to respond honestly if priorities have shifted.",
+          "sentenceIndices": [
+            6
+          ]
+        },
+        {
+          "idx": 7,
+          "startSec": 53.25,
+          "endSec": 64.325,
+          "text": "Instead of asking an open question like \"Any update?\" offer a concrete check-in: ask whether Friday noon is realistic or whether a partial draft is ready for early review today.",
+          "sentenceIndices": [
+            7
+          ]
+        },
+        {
+          "idx": 8,
+          "startSec": 64.675,
+          "endSec": 69.475,
+          "text": "Giving two clear options lowers the mental effort required to reply.",
+          "sentenceIndices": [
+            8
+          ]
+        },
+        {
+          "idx": 9,
+          "startSec": 70.075,
+          "endSec": 76.05,
+          "text": "Finally, close by asking if any missing information from your side is blocking their progress.",
+          "sentenceIndices": [
+            9
+          ]
+        },
+        {
+          "idx": 10,
+          "startSec": 76.4,
+          "endSec": 83.275,
+          "text": "Assuming good intentions keeps working relationships warm while signalling that the timeline still matters.",
+          "sentenceIndices": [
+            10
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_work_email_b1_q1",
+          "prompt": "跟进跨部门延期文件时，为什么建议直接在原邮件串中回复？",
+          "options": [
+            "这样能向管理层公开施压，迫使对方部门为延误承担全部责任",
+            "可以触发邮箱系统的自动置顶提醒，每小时向对方发送弹窗通知",
+            "便于对方直看约定背景与下游节点"
+          ],
+          "correctIndex": 2,
+          "explanation": "第二段指出，在原邮件串中回复能直接呈现既有上下文与附件记录，并交代该交付物与下一里程碑的关联。"
+        },
+        {
+          "questionId": "imm_work_email_b1_q2",
+          "prompt": "相比笼统询问有无进展，作者推荐怎样提问更易获得及时回复？",
+          "options": [
+            "提供两个具体时间或初稿选项供勾选",
+            "附上长达数页的项目甘特图，要求对方逐项重新填写全部排期表",
+            "保持沉默直到截止日过后再一次性发送正式的跨部门延期投诉信"
+          ],
+          "correctIndex": 0,
+          "explanation": "第三段说明，提供如“周五中午是否可行或今日能否先看部分初稿”两个清晰选项能降低对方回复的心理负担。"
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Original Workplace Communication Reading (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "articleId": "imm_work_comm_b2",
+      "title": "Giving Constructive Feedback in Document and Project Reviews",
+      "zhTitle": "如何在文档与方案评审中给出建设性反馈",
+      "genre": "workplace_life",
+      "cefr": "B2",
+      "topicTag": "work_economy",
+      "wordCount": 192,
+      "estimatedMinutes": 15,
+      "summaryZh": "介绍跨职能方案与文档评审中的三条沟通准则：评价文档而非作者、区分阻塞性缺陷与风格偏好、附带可落地的改写建议。",
+      "text": "Written peer reviews are essential for catching blind spots before a proposal reaches external stakeholders. However, poorly phrased comments can turn a routine quality check into unnecessary friction. Because written remarks lack vocal warmth and facial cues, brief criticisms often sound harsher on screen than the reviewer intended.\n\nSkilled collaborators follow three practical habits when leaving asynchronous feedback. First, comment on the document's effect on the reader rather than judging the author's ability. Writing \"First-time readers may miss the budget limit in paragraph three\" invites problem solving, whereas \"You explained the budget poorly\" triggers defensiveness.\n\nSecond, label the weight of each suggestion clearly. When minor wording preferences are mixed together with critical factual errors, authors struggle to see what truly requires revision before launch. Marking whether a note is a blocking issue, an optional polish, or a clarifying question helps teammates allocate their editing time wisely.\n\nThird, pair every major critique with a concrete direction forward. Pointing out a vague conclusion is helpful, yet proposing a short example sentence or outlining the missing metric moves the draft toward completion. Thoughtful feedback strengthens both the final deliverable and mutual trust across the team.",
+      "audioUrl": "audio/v8/immersion/imm_work_comm_b2.mp3",
+      "synthesisLabel": "合成语音（Kokoro）",
+      "voice": "am_puck",
+      "durationSec": 92.22,
+      "cues": [
+        {
+          "idx": 0,
+          "startSec": 0.15,
+          "endSec": 7.4,
+          "text": "Written peer reviews are essential for catching blind spots before a proposal reaches external stakeholders.",
+          "sentenceIndices": [
+            0
+          ]
+        },
+        {
+          "idx": 1,
+          "startSec": 7.75,
+          "endSec": 13.925,
+          "text": "However, poorly phrased comments can turn a routine quality check into unnecessary friction.",
+          "sentenceIndices": [
+            1
+          ]
+        },
+        {
+          "idx": 2,
+          "startSec": 14.275,
+          "endSec": 23.225,
+          "text": "Because written remarks lack vocal warmth and facial cues, brief criticisms often sound harsher on screen than the reviewer intended.",
+          "sentenceIndices": [
+            2
+          ]
+        },
+        {
+          "idx": 3,
+          "startSec": 23.825,
+          "endSec": 29.425,
+          "text": "Skilled collaborators follow three practical habits when leaving asynchronous feedback.",
+          "sentenceIndices": [
+            3
+          ]
+        },
+        {
+          "idx": 4,
+          "startSec": 29.775,
+          "endSec": 35.675,
+          "text": "First, comment on the document's effect on the reader rather than judging the author's ability.",
+          "sentenceIndices": [
+            4
+          ]
+        },
+        {
+          "idx": 5,
+          "startSec": 36.025,
+          "endSec": 46.475,
+          "text": "Writing \"First-time readers may miss the budget limit in paragraph three\" invites problem solving, whereas \"You explained the budget poorly\" triggers defensiveness.",
+          "sentenceIndices": [
+            5
+          ]
+        },
+        {
+          "idx": 6,
+          "startSec": 47.075,
+          "endSec": 50.475,
+          "text": "Second, label the weight of each suggestion clearly.",
+          "sentenceIndices": [
+            6
+          ]
+        },
+        {
+          "idx": 7,
+          "startSec": 50.825,
+          "endSec": 60.4,
+          "text": "When minor wording preferences are mixed together with critical factual errors, authors struggle to see what truly requires revision before launch.",
+          "sentenceIndices": [
+            7
+          ]
+        },
+        {
+          "idx": 8,
+          "startSec": 60.75,
+          "endSec": 70.05,
+          "text": "Marking whether a note is a blocking issue, an optional polish, or a clarifying question helps teammates allocate their editing time wisely.",
+          "sentenceIndices": [
+            8
+          ]
+        },
+        {
+          "idx": 9,
+          "startSec": 70.65,
+          "endSec": 75.125,
+          "text": "Third, pair every major critique with a concrete direction forward.",
+          "sentenceIndices": [
+            9
+          ]
+        },
+        {
+          "idx": 10,
+          "startSec": 75.475,
+          "endSec": 85.025,
+          "text": "Pointing out a vague conclusion is helpful, yet proposing a short example sentence or outlining the missing metric moves the draft toward completion.",
+          "sentenceIndices": [
+            10
+          ]
+        },
+        {
+          "idx": 11,
+          "startSec": 85.375,
+          "endSec": 91.625,
+          "text": "Thoughtful feedback strengthens both the final deliverable and mutual trust across the team.",
+          "sentenceIndices": [
+            11
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_work_comm_b2_q1",
+          "prompt": "为什么在异步文档评审中建议聚焦“读者感受”而非直接评判作者？",
+          "options": [
+            "文字缺语调温度，评判个人易引抵触",
+            "因为外部客户通常会直接查看内部文档上的每一条原始批注记录",
+            "因为大多数审阅者并不了解项目的真实预算上限与核心业务指标"
+          ],
+          "correctIndex": 0,
+          "explanation": "第一、二段指出书面评论缺乏语调温度，聚焦文档对读者的影响能够引导共同解决问题，而非触发抵触情绪。"
+        },
+        {
+          "questionId": "imm_work_comm_b2_q2",
+          "prompt": "审阅者在留言时区分“阻塞性问题”与“可选润色”有什么实际作用？",
+          "options": [
+            "可以让文档协作软件自动删除所有非阻塞性的措辞润色批注",
+            "帮作者分清主次，优先修改关键硬伤",
+            "免去审阅者提供具体改写示例的麻烦，只需指出结论含糊即可"
+          ],
+          "correctIndex": 1,
+          "explanation": "第三段指出，若将细微措辞偏好与严重事实错误混为一谈，作者难以判断上线前真正必须修改的重点。"
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "attribution": "IELTS Pilot Original Workplace Communication Reading (CC BY-SA 4.0)"
       }
     },
     {
@@ -432,79 +976,142 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 7.125,
-          "text": "A green roof, sometimes called a living roof, is the top of a building covered partly or fully with living plants."
+          "text": "A green roof, sometimes called a living roof, is the top of a building covered partly or fully with living plants.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 7.475,
           "endSec": 16.175,
-          "text": "Under the plants, builders place thin layers of soil, a drainage mat, and a waterproof sheet that keeps rain from leaking into the rooms below."
+          "text": "Under the plants, builders place thin layers of soil, a drainage mat, and a waterproof sheet that keeps rain from leaking into the rooms below.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 16.525,
           "endSec": 23.05,
-          "text": "Green roofs can be added to small garages, family apartments, schools, and large office buildings."
+          "text": "Green roofs can be added to small garages, family apartments, schools, and large office buildings.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 23.65,
           "endSec": 28.825,
-          "text": "Modern cities often become much hotter than nearby countryside areas."
+          "text": "Modern cities often become much hotter than nearby countryside areas.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 29.175,
           "endSec": 36.375,
-          "text": "Dark roads and flat concrete roofs absorb strong sunlight all day and release heat back into the evening air."
+          "text": "Dark roads and flat concrete roofs absorb strong sunlight all day and release heat back into the evening air.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 36.725,
           "endSec": 40.975,
-          "text": "Scientists call this problem the urban heat island effect."
+          "text": "Scientists call this problem the urban heat island effect.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 41.325,
           "endSec": 47.175,
-          "text": "When plants grow on rooftops, their leaves create shade and cool the air around the building."
+          "text": "When plants grow on rooftops, their leaves create shade and cool the air around the building.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 47.775,
           "endSec": 52.0,
-          "text": "Green roofs also help cities handle heavy rainstorms."
+          "text": "Green roofs also help cities handle heavy rainstorms.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 52.35,
           "endSec": 61.3,
-          "text": "Instead of letting rainwater rush straight into crowded street drains, the soil and roots absorb a large part of the water and release it slowly."
+          "text": "Instead of letting rainwater rush straight into crowded street drains, the soil and roots absorb a large part of the water and release it slowly.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 61.65,
           "endSec": 68.875,
-          "text": "In addition, rooftop plants provide safe resting spots for birds, bees, and butterflies in busy neighborhoods."
+          "text": "In addition, rooftop plants provide safe resting spots for birds, bees, and butterflies in busy neighborhoods.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 69.475,
           "endSec": 72.5,
-          "text": "There are two main types of green roofs."
+          "text": "There are two main types of green roofs.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 72.85,
           "endSec": 79.375,
-          "text": "Extensive roofs are light and shallow, so they need very little care and work well on older buildings."
+          "text": "Extensive roofs are light and shallow, so they need very little care and work well on older buildings.",
+          "sentenceIndices": [
+            11
+          ]
         },
         {
           "idx": 12,
           "startSec": 79.725,
           "endSec": 88.3,
-          "text": "Intensive roofs have deeper soil that can support small trees and walking paths, turning unused rooftops into peaceful city gardens."
+          "text": "Intensive roofs have deeper soil that can support small trees and walking paths, turning unused rooftops into peaceful city gardens.",
+          "sentenceIndices": [
+            12
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_sci_a2_q1",
+          "prompt": "在暴雨天气里，屋顶绿化对城市排水系统有什么帮助？",
+          "options": [
+            "利用屋顶内置加热垫迅速蒸发积水，让雨水完全不进入土壤层",
+            "把雨水直接快速导向街道下水道，加快路面积水的冲刷排放速度",
+            "土层与根系先吸水再缓释减压"
+          ],
+          "correctIndex": 2,
+          "explanation": "第三段说明，屋顶土壤和植物根系能吸收大量雨水并缓慢释放，避免雨水瞬间涌入拥挤的街道排水沟。"
+        },
+        {
+          "questionId": "imm_sci_a2_q2",
+          "prompt": "关于文中提到的“轻型浅层屋顶绿化”，下列描述哪项正确？",
+          "options": [
+            "质轻土浅且免常护，适合老旧建筑",
+            "土层深厚稳固，能够支撑小型乔木生长并铺设供市民散步的步道",
+            "必须每天人工浇水施肥，因此只适合新建的大型商业办公综合体"
+          ],
+          "correctIndex": 0,
+          "explanation": "第四段对比了两种类型：Extensive roofs 轻且土浅、维护少，适合老建筑；Intensive roofs 土深可种小树设步道。"
         }
       ],
       "source": {
@@ -534,67 +1141,124 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 7.475,
-          "text": "Mangroves are hardy trees and shrubs that grow along warm coastlines where rivers meet the salty ocean."
+          "text": "Mangroves are hardy trees and shrubs that grow along warm coastlines where rivers meet the salty ocean.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 7.825,
           "endSec": 18.05,
-          "text": "Most land plants quickly die when seawater covers their roots, yet mangroves have evolved remarkable ways to survive harsh coastal conditions."
+          "text": "Most land plants quickly die when seawater covers their roots, yet mangroves have evolved remarkable ways to survive harsh coastal conditions.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 18.4,
           "endSec": 29.25,
-          "text": "Some species filter out most of the salt before water even enters their roots, while others push extra salt out through tiny pores on the surface of their leaves."
+          "text": "Some species filter out most of the salt before water even enters their roots, while others push extra salt out through tiny pores on the surface of their leaves.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 29.85,
           "endSec": 38.2,
-          "text": "Because muddy tidal flats contain very little oxygen, many mangroves grow tall arching roots above the waterline."
+          "text": "Because muddy tidal flats contain very little oxygen, many mangroves grow tall arching roots above the waterline.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 38.55,
           "endSec": 46.075,
-          "text": "These tangled roots look like natural stilts and allow the trees to breathe even when high tides flood the shore."
+          "text": "These tangled roots look like natural stilts and allow the trees to breathe even when high tides flood the shore.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 46.425,
           "endSec": 55.675,
-          "text": "Underwater, that dense web of roots creates a sheltered nursery where young fish, crabs, and shrimp can hide from larger ocean predators."
+          "text": "Underwater, that dense web of roots creates a sheltered nursery where young fish, crabs, and shrimp can hide from larger ocean predators.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 56.275,
           "endSec": 62.65,
-          "text": "For human communities living near the sea, healthy mangrove forests provide vital protection."
+          "text": "For human communities living near the sea, healthy mangrove forests provide vital protection.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 63.0,
           "endSec": 71.55,
-          "text": "During severe storms and high waves, the thick trunks and roots absorb wave energy and reduce flooding and coastal erosion."
+          "text": "During severe storms and high waves, the thick trunks and roots absorb wave energy and reduce flooding and coastal erosion.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 71.9,
           "endSec": 81.6,
-          "text": "Scientists have also found that mangrove soils trap large amounts of carbon for centuries, helping slow down global climate change."
+          "text": "Scientists have also found that mangrove soils trap large amounts of carbon for centuries, helping slow down global climate change.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 82.2,
           "endSec": 89.075,
-          "text": "Despite these benefits, many mangrove areas have been cleared for coastal construction and fish farming."
+          "text": "Despite these benefits, many mangrove areas have been cleared for coastal construction and fish farming.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 89.425,
           "endSec": 99.85,
-          "text": "Today, conservation groups and local governments are working together to replant native trees and restore these living shields along vulnerable shorelines."
+          "text": "Today, conservation groups and local governments are working together to replant native trees and restore these living shields along vulnerable shorelines.",
+          "sentenceIndices": [
+            10
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_sci_b1_q1",
+          "prompt": "面对泥泞缺氧的潮间带滩涂，许多红树林演化出了怎样的生存结构？",
+          "options": [
+            "在海底深处长出完全密封的球状根，彻底隔绝海水与空气接触",
+            "长出高于水面的拱形气生根助呼吸",
+            "在每次大潮来临前迅速脱落全部叶片，靠树干储存的淡水度过旱季"
+          ],
+          "correctIndex": 1,
+          "explanation": "第二段解释潮滩淤泥缺氧，红树长出高于水面的高拱形气生根，即使涨潮也能正常呼吸。"
+        },
+        {
+          "questionId": "imm_sci_b1_q2",
+          "prompt": "健康的红树林能为沿海人类社区带来什么重要保护？",
+          "options": [
+            "将近海高盐度海水彻底淡化为可供居民直接饮用的天然地下淡水",
+            "阻挡热带阳光直射海面，使近岸浅海区域常年保持低温冰凉状态",
+            "风暴时消浪防洪防侵蚀并长期固碳"
+          ],
+          "correctIndex": 2,
+          "explanation": "第三段指出红树林粗壮树干和根系能消浪防洪防侵蚀，且土壤能封存大量碳达数百年。"
         }
       ],
       "source": {
@@ -624,67 +1288,124 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 8.575,
-          "text": "Scientists may have identified the exact mineral responsible for giving Mars its unmistakable reddish color."
+          "text": "Scientists may have identified the exact mineral responsible for giving Mars its unmistakable reddish color.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 8.925,
           "endSec": 20.15,
-          "text": "For decades, planetary researchers suspected that hematite, an iron oxide that typically forms in dry conditions, coated the surface of the Red Planet."
+          "text": "For decades, planetary researchers suspected that hematite, an iron oxide that typically forms in dry conditions, coated the surface of the Red Planet.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 20.5,
           "endSec": 29.2,
-          "text": "However, new laboratory experiments combined with spacecraft observations point to a different mineral called ferrihydrite."
+          "text": "However, new laboratory experiments combined with spacecraft observations point to a different mineral called ferrihydrite.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 29.8,
           "endSec": 35.925,
-          "text": "Unlike hematite, ferrihydrite forms rapidly in cool, water-rich environments."
+          "text": "Unlike hematite, ferrihydrite forms rapidly in cool, water-rich environments.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 36.275,
           "endSec": 49.7,
-          "text": "Its widespread presence across Martian dust and rock layers strengthens the case that Mars once held abundant liquid water before shifting into the cold, arid world we observe today."
+          "text": "Its widespread presence across Martian dust and rock layers strengthens the case that Mars once held abundant liquid water before shifting into the cold, arid world we observe today.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 50.05,
           "endSec": 64.3,
-          "text": "An international research group led by scientists at Brown University and the University of Bern published these findings after comparing synthetic Martian dust with data from multiple missions."
+          "text": "An international research group led by scientists at Brown University and the University of Bern published these findings after comparing synthetic Martian dust with data from multiple missions.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 64.9,
           "endSec": 74.575,
-          "text": "To test their hypothesis, the researchers recreated fine dust mixtures in the laboratory and measured how light bounced off each sample."
+          "text": "To test their hypothesis, the researchers recreated fine dust mixtures in the laboratory and measured how light bounced off each sample.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 74.925,
           "endSec": 88.25,
-          "text": "They then matched those light patterns against readings captured by NASA's Mars Reconnaissance Orbiter, European Space Agency orbiters, and robotic rovers exploring the Martian surface."
+          "text": "They then matched those light patterns against readings captured by NASA's Mars Reconnaissance Orbiter, European Space Agency orbiters, and robotic rovers exploring the Martian surface.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 88.6,
           "endSec": 99.075,
-          "text": "The spectral signature of ferrihydrite mixed with volcanic basalt matched the spacecraft measurements far more closely than dry hematite alone."
+          "text": "The spectral signature of ferrihydrite mixed with volcanic basalt matched the spacecraft measurements far more closely than dry hematite alone.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 99.675,
           "endSec": 111.175,
-          "text": "Because ferrihydrite preserves its chemical structure even after billions of years of extreme dryness, it acts like a durable archive of ancient Martian weather."
+          "text": "Because ferrihydrite preserves its chemical structure even after billions of years of extreme dryness, it acts like a durable archive of ancient Martian weather.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 111.525,
           "endSec": 121.075,
-          "text": "Future sample-return missions could finally test real dust grains on Earth and settle how long Mars remained potentially habitable."
+          "text": "Future sample-return missions could finally test real dust grains on Earth and settle how long Mars remained potentially habitable.",
+          "sentenceIndices": [
+            10
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_sci_b2_q1",
+          "prompt": "火星表面广泛存在“水铁矿”，这一发现为何具有重要科学意义？",
+          "options": [
+            "它形成于凉爽富水环境，佐证远古有水",
+            "水铁矿只能在极度干燥高温的火山口生成，推翻了火星曾有海洋的猜想",
+            "水铁矿会在短短数百万年内彻底分解，说明火星如今仍在频繁降雨"
+          ],
+          "correctIndex": 0,
+          "explanation": "第二段说明，与干热环境形成的赤铁矿不同，水铁矿在凉爽富水环境中快速形成，强化了火星远古富含液态水的证据。"
+        },
+        {
+          "questionId": "imm_sci_b2_q2",
+          "prompt": "科研团队是如何在地球上验证这一火星矿物假说的？",
+          "options": [
+            "直接化验了最新一艘火星采样返回飞船带回地球的真实火星岩石颗粒",
+            "配制模拟尘埃测光谱并与探测器比对",
+            "利用地面大型射电望远镜穿透火星极地冰盖，探测深层地下液态水湖泊"
+          ],
+          "correctIndex": 1,
+          "explanation": "第三段指出研究团队在实验室人工混合微细尘埃并测量反射光谱，与轨道器及火星车观测数据高度吻合；真实采样返回尚待未来任务。"
         }
       ],
       "source": {
@@ -714,73 +1435,133 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 9.75,
-          "text": "In an era of constant notifications, many learners pride themselves on answering messages while listening to lectures or drafting analytical reports."
+          "text": "In an era of constant notifications, many learners pride themselves on answering messages while listening to lectures or drafting analytical reports.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 10.1,
           "endSec": 18.275,
-          "text": "Cognitive psychology, however, reveals that the human brain rarely processes two demanding verbal tasks simultaneously."
+          "text": "Cognitive psychology, however, reveals that the human brain rarely processes two demanding verbal tasks simultaneously.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 18.625,
           "endSec": 26.775,
-          "text": "What feels like smooth multitasking is usually rapid task switching, in which attention shifts back and forth between competing goals."
+          "text": "What feels like smooth multitasking is usually rapid task switching, in which attention shifts back and forth between competing goals.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 27.375,
           "endSec": 30.7,
-          "text": "Each shift carries a measurable switch cost."
+          "text": "Each shift carries a measurable switch cost.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 31.05,
           "endSec": 38.925,
-          "text": "Working memory, the mental workspace that temporarily holds and manipulates ideas, has a strictly bounded capacity."
+          "text": "Working memory, the mental workspace that temporarily holds and manipulates ideas, has a strictly bounded capacity.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 39.275,
           "endSec": 50.175,
-          "text": "Whenever an incoming alert interrupts a complex chain of reasoning, the brain must suspend one rule set, load another, and later reconstruct the original context from scratch."
+          "text": "Whenever an incoming alert interrupts a complex chain of reasoning, the brain must suspend one rule set, load another, and later reconstruct the original context from scratch.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 50.525,
           "endSec": 62.0,
-          "text": "Laboratory studies consistently show that people who switch tasks frequently take longer to finish and commit more subtle comprehension errors than peers who work in uninterrupted blocks."
+          "text": "Laboratory studies consistently show that people who switch tasks frequently take longer to finish and commit more subtle comprehension errors than peers who work in uninterrupted blocks.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 62.6,
           "endSec": 67.75,
-          "text": "The penalty is especially steep during language acquisition and deep reading."
+          "text": "The penalty is especially steep during language acquisition and deep reading.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 68.1,
           "endSec": 80.425,
-          "text": "Converting unfamiliar vocabulary into durable long-term memory requires sustained elaborative rehearsal: connecting new words to prior knowledge, grammar patterns, and meaningful context."
+          "text": "Converting unfamiliar vocabulary into durable long-term memory requires sustained elaborative rehearsal: connecting new words to prior knowledge, grammar patterns, and meaningful context.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 80.775,
           "endSec": 90.275,
-          "text": "Fragmented attention leaves information trapped at a shallow level of processing, creating the illusion of familiarity without reliable recall."
+          "text": "Fragmented attention leaves information trapped at a shallow level of processing, creating the illusion of familiarity without reliable recall.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 90.875,
           "endSec": 96.35,
-          "text": "Reducing extraneous cognitive load does not require heroic willpower."
+          "text": "Reducing extraneous cognitive load does not require heroic willpower.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 96.7,
           "endSec": 109.9,
-          "text": "Simple environmental boundaries, such as silencing non-urgent alerts for twenty-five minutes and keeping a single tab open during study sessions, preserve limited working memory for genuine understanding."
+          "text": "Simple environmental boundaries, such as silencing non-urgent alerts for twenty-five minutes and keeping a single tab open during study sessions, preserve limited working memory for genuine understanding.",
+          "sentenceIndices": [
+            11
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_sci_c1_q1",
+          "prompt": "认知心理学认为，边听讲座边回消息时大脑实际上在发生什么？",
+          "options": [
+            "左右脑分别独立并行处理两项复杂语言任务，整体认知耗能完全不变",
+            "工作记忆容量在外部压力下自动翻倍，从而彻底抵消弹窗通知的干扰",
+            "注意力来回快速切换并产生重建损耗"
+          ],
+          "correctIndex": 2,
+          "explanation": "第一、二段指出大脑极少同时并行处理两项高要求语言任务，所谓多任务其实是高损耗的快速任务切换。"
+        },
+        {
+          "questionId": "imm_sci_c1_q2",
+          "prompt": "为什么碎片化的注意力对语言习得与深度阅读的伤害尤为显著？",
+          "options": [
+            "信息困于浅层加工，难转入长时记忆",
+            "频繁静音通知会导致学习者逐渐丧失在嘈杂环境中提取核心词汇的能力",
+            "一次只打开一个浏览器标签页会严重限制学习者查阅多语种同义词的广度"
+          ],
+          "correctIndex": 0,
+          "explanation": "第三段阐明词汇转入持久长时记忆需要持续的精细复述，注意力碎片化会让信息困在浅层加工，只觉眼熟却无法可靠提取。"
         }
       ],
       "source": {
@@ -810,85 +1591,151 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 4.25,
-          "text": "Think about the last time you felt excited to learn a new skill."
+          "text": "Think about the last time you felt excited to learn a new skill.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 4.6,
           "endSec": 12.825,
-          "text": "Maybe you bought a thick textbook, watched three hours of videos on Sunday, and promised yourself you would study every single night."
+          "text": "Maybe you bought a thick textbook, watched three hours of videos on Sunday, and promised yourself you would study every single night.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 13.175,
           "endSec": 18.975,
-          "text": "Then Monday arrived, work got busy, and by Friday the book stayed closed on your desk."
+          "text": "Then Monday arrived, work got busy, and by Friday the book stayed closed on your desk.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 19.575,
           "endSec": 24.125,
-          "text": "Most of us think we fail because we do not have enough motivation."
+          "text": "Most of us think we fail because we do not have enough motivation.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 24.475,
           "endSec": 30.625,
-          "text": "I used to believe that too, until I noticed something simple: motivation is like the weather."
+          "text": "I used to believe that too, until I noticed something simple: motivation is like the weather.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 30.975,
           "endSec": 36.55,
-          "text": "It feels bright on some mornings and disappears without warning on tired evenings."
+          "text": "It feels bright on some mornings and disappears without warning on tired evenings.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 36.9,
           "endSec": 43.075,
-          "text": "If your study plan depends on feeling inspired, it will break every time life gets stressful."
+          "text": "If your study plan depends on feeling inspired, it will break every time life gets stressful.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 43.675,
           "endSec": 49.375,
-          "text": "A much stronger approach is to shrink your daily goal until it feels almost too easy."
+          "text": "A much stronger approach is to shrink your daily goal until it feels almost too easy.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 49.725,
           "endSec": 57.95,
-          "text": "Instead of aiming for two hours of English, aim for fifteen focused minutes after breakfast or during your train ride home."
+          "text": "Instead of aiming for two hours of English, aim for fifteen focused minutes after breakfast or during your train ride home.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 58.3,
           "endSec": 63.875,
-          "text": "Read one short page, review ten words, or listen carefully to five sentences."
+          "text": "Read one short page, review ten words, or listen carefully to five sentences.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 64.475,
           "endSec": 67.95,
-          "text": "Fifteen minutes may look tiny on a single Tuesday."
+          "text": "Fifteen minutes may look tiny on a single Tuesday.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 68.3,
           "endSec": 74.575,
-          "text": "Yet over one full year, those quiet minutes add up to more than ninety hours of steady practice."
+          "text": "Yet over one full year, those quiet minutes add up to more than ninety hours of steady practice.",
+          "sentenceIndices": [
+            11
+          ]
         },
         {
           "idx": 12,
           "startSec": 74.925,
           "endSec": 77.95,
-          "text": "Do not wait for a burst of energy to begin."
+          "text": "Do not wait for a burst of energy to begin.",
+          "sentenceIndices": [
+            12
+          ]
         },
         {
           "idx": 13,
           "startSec": 78.3,
           "endSec": 84.5,
-          "text": "Build a small habit you can repeat even on your busiest days, and watch how far it carries you."
+          "text": "Build a small habit you can repeat even on your busiest days, and watch how far it carries you.",
+          "sentenceIndices": [
+            13
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_spch_a2_q1",
+          "prompt": "作者为什么把学习动力比作“天气”？",
+          "options": [
+            "因为只要提前查看计划表，每个人都能精准预测下一周的学习热情",
+            "动力忽高忽低，疲惫时便会突然消失",
+            "因为早晨在户外阳光下朗读英语的效果永远优于夜晚在书桌前默读"
+          ],
+          "correctIndex": 1,
+          "explanation": "第二段比喻动力像天气，有些早晨明媚，疲惫傍晚却毫无预警地消失，依赖一时热情的计划遇忙必断。"
+        },
+        {
+          "questionId": "imm_spch_a2_q2",
+          "prompt": "为了让英语学习在最忙碌的日子里也能坚持下来，作者给出了什么建议？",
+          "options": [
+            "每逢周日集中看三小时教学视频，把整周的学习任务一次性提前学完",
+            "买一本足够厚重的权威教材放在书桌显眼处，用来时刻督促自己发奋",
+            "缩小到每天专注十五分钟并稳步重复"
+          ],
+          "correctIndex": 2,
+          "explanation": "第三、四段建议把每日目标缩小到早饭后或通勤途中专注 15 分钟，一年累计可达 90 小时以上。"
         }
       ],
       "source": {
@@ -917,79 +1764,142 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 8.0,
-          "text": "Walk down almost any busy avenue in a modern city and ask yourself a simple question: who was this street really built for?"
+          "text": "Walk down almost any busy avenue in a modern city and ask yourself a simple question: who was this street really built for?",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 8.35,
           "endSec": 17.75,
-          "text": "In many places, four wide lanes belong to speeding cars, while people on foot are squeezed onto narrow sidewalks next to noisy traffic and parked vans."
+          "text": "In many places, four wide lanes belong to speeding cars, while people on foot are squeezed onto narrow sidewalks next to noisy traffic and parked vans.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 18.1,
           "endSec": 26.425,
-          "text": "For decades, planners assumed that wider roads would solve traffic jams, yet wider roads almost always invite even more cars."
+          "text": "For decades, planners assumed that wider roads would solve traffic jams, yet wider roads almost always invite even more cars.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 27.025,
           "endSec": 30.0,
-          "text": "Now imagine a different kind of neighborhood."
+          "text": "Now imagine a different kind of neighborhood.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 30.35,
           "endSec": 37.0,
-          "text": "Shops, schools, clinics, and parks sit within a fifteen-minute walk or a short bicycle ride from home."
+          "text": "Shops, schools, clinics, and parks sit within a fifteen-minute walk or a short bicycle ride from home.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 37.35,
           "endSec": 44.225,
-          "text": "Protected bike lanes allow children and older adults to ride safely without fear of heavy trucks."
+          "text": "Protected bike lanes allow children and older adults to ride safely without fear of heavy trucks.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 44.575,
           "endSec": 52.475,
-          "text": "Reliable buses and trains arrive every few minutes, making public transit the easiest choice rather than a last resort."
+          "text": "Reliable buses and trains arrive every few minutes, making public transit the easiest choice rather than a last resort.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 53.075,
           "endSec": 59.2,
-          "text": "Whenever cities test calmer streets, skeptics worry that local businesses will lose customers."
+          "text": "Whenever cities test calmer streets, skeptics worry that local businesses will lose customers.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 59.55,
           "endSec": 64.7,
-          "text": "Surprisingly, evidence from towns around the world often shows the opposite."
+          "text": "Surprisingly, evidence from towns around the world often shows the opposite.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 65.05,
           "endSec": 74.875,
-          "text": "Drivers pass shop windows at fifty kilometers an hour, whereas pedestrians slow down, notice neighborhood cafes, and meet friends on shaded benches."
+          "text": "Drivers pass shop windows at fifty kilometers an hour, whereas pedestrians slow down, notice neighborhood cafes, and meet friends on shaded benches.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 75.475,
           "endSec": 82.075,
-          "text": "Of course, cars still have an important role for emergency services, deliveries, and rural travel."
+          "text": "Of course, cars still have an important role for emergency services, deliveries, and rural travel.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 82.425,
           "endSec": 86.6,
-          "text": "The goal is not to punish drivers, but to restore balance."
+          "text": "The goal is not to punish drivers, but to restore balance.",
+          "sentenceIndices": [
+            11
+          ]
         },
         {
           "idx": 12,
           "startSec": 86.95,
           "endSec": 95.35,
-          "text": "When we design streets around human comfort and safety, our cities become quieter, healthier, and far more connected places to live."
+          "text": "When we design streets around human comfort and safety, our cities become quieter, healthier, and far more connected places to live.",
+          "sentenceIndices": [
+            12
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_spch_b1_q1",
+          "prompt": "当城市让街道放慢车速、增加步行空间时，街边商铺往往会发生什么？",
+          "options": [
+            "行人放慢脚步驻足留意，商铺更活跃",
+            "由于过境机动车车速大幅下降，沿街店铺很快失去绝大部分日常客流",
+            "货运车辆与急救车被彻底禁止进入街区，导致日常物资配送完全中断"
+          ],
+          "correctIndex": 0,
+          "explanation": "第三段指出实证结果常与怀疑者相反：司机以时速五十公里掠过橱窗，而慢下来的行人会留意店铺并驻足消费。"
+        },
+        {
+          "questionId": "imm_spch_b1_q2",
+          "prompt": "作者倡导“围绕人而非仅围绕汽车设计城市”的最终目标是什么？",
+          "options": [
+            "通过高额交通罚款惩罚所有私家车主，在城乡范围内全面取消机动车通行",
+            "兼顾必要行车功能，恢复人本街道平衡",
+            "持续拓宽城市中心主干道车道数量，彻底消除早晚高峰期的机动车拥堵"
+          ],
+          "correctIndex": 1,
+          "explanation": "第四段明确指出汽车在急救、配送和乡村出行中仍不可或缺，目标不是惩罚司机，而是恢复以人为本的平衡。"
         }
       ],
       "source": {
@@ -1018,67 +1928,124 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 16.175,
-          "text": "Those who came before us made certain that this country rode the first waves of the industrial revolutions, the first waves of modern invention, and the first wave of nuclear power, and this generation does not intend to founder in the backwash of the coming age of space."
+          "text": "Those who came before us made certain that this country rode the first waves of the industrial revolutions, the first waves of modern invention, and the first wave of nuclear power, and this generation does not intend to founder in the backwash of the coming age of space.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 16.525,
           "endSec": 19.525,
-          "text": "We mean to be a part of it, and we mean to lead it."
+          "text": "We mean to be a part of it, and we mean to lead it.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 20.125,
           "endSec": 32.375,
-          "text": "For the eyes of the world now look into space, to the moon and to the planets beyond, and we have vowed that we shall not see it governed by a hostile flag of conquest, but by a banner of freedom and peace."
+          "text": "For the eyes of the world now look into space, to the moon and to the planets beyond, and we have vowed that we shall not see it governed by a hostile flag of conquest, but by a banner of freedom and peace.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 32.725,
           "endSec": 40.9,
-          "text": "We have vowed that we shall not see space filled with weapons of mass destruction, but with instruments of knowledge and understanding."
+          "text": "We have vowed that we shall not see space filled with weapons of mass destruction, but with instruments of knowledge and understanding.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 41.5,
           "endSec": 47.1,
-          "text": "There is no strife, no prejudice, no national conflict in outer space as yet."
+          "text": "There is no strife, no prejudice, no national conflict in outer space as yet.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 47.45,
           "endSec": 49.9,
-          "text": "Its hazards are hostile to us all."
+          "text": "Its hazards are hostile to us all.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 50.25,
           "endSec": 58.25,
-          "text": "Its conquest deserves the best of all mankind, and its opportunity for peaceful cooperation may never come again."
+          "text": "Its conquest deserves the best of all mankind, and its opportunity for peaceful cooperation may never come again.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 58.6,
           "endSec": 60.55,
-          "text": "But why, some say, the moon?"
+          "text": "But why, some say, the moon?",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 60.9,
           "endSec": 62.9,
-          "text": "Why choose this as our goal?"
+          "text": "Why choose this as our goal?",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 63.5,
           "endSec": 65.625,
-          "text": "We choose to go to the moon."
+          "text": "We choose to go to the moon.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 65.975,
           "endSec": 83.5,
-          "text": "We choose to go to the moon in this decade and do the other things, not because they are easy, but because they are hard, because that goal will serve to organize and measure the best of our energies and skills, because that challenge is one that we are willing to accept, one we are unwilling to postpone, and one which we intend to win."
+          "text": "We choose to go to the moon in this decade and do the other things, not because they are easy, but because they are hard, because that goal will serve to organize and measure the best of our energies and skills, because that challenge is one that we are willing to accept, one we are unwilling to postpone, and one which we intend to win.",
+          "sentenceIndices": [
+            10
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_spch_b2_q1",
+          "prompt": "肯尼迪在演讲中表示，人类探索太空应当秉持怎样的愿景？",
+          "options": [
+            "赶在其他国家之前在月球表面建立军事防御基地，以掌控太空主导权",
+            "等所有太空探索风险彻底消除、技术变得轻而易举之后再启动登月工程",
+            "让太空承载求知仪器与和平科学合作"
+          ],
+          "correctIndex": 2,
+          "explanation": "第二、三段强调太空不应被敌对征服旗帜或大规模杀伤性武器占据，而应承载自由和平与求知合作。"
+        },
+        {
+          "questionId": "imm_spch_b2_q2",
+          "prompt": "选择在十年内登月正是因为这项挑战“艰难”，其深层意义在于什么？",
+          "options": [
+            "能凝聚并检验人类最顶尖的精力与技艺",
+            "只有耗资巨大的艰难工程才能淘汰传统制造业并替代核能技术的地位",
+            "艰难的长期目标可以让公众不必关注十年之内的短期科研进展与得失"
+          ],
+          "correctIndex": 0,
+          "explanation": "第四段名句指出：正因为艰难，这一目标才能组织并衡量人类最优秀的精力与技艺。"
         }
       ],
       "source": {
@@ -1108,43 +2075,88 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 15.8,
-          "text": "Let the man of learning, the man of lettered leisure, beware of that queer and cheap temptation to pose to himself and to others as a cynic, as the man who has outgrown emotions and beliefs, the man to whom good and evil are as one."
+          "text": "Let the man of learning, the man of lettered leisure, beware of that queer and cheap temptation to pose to himself and to others as a cynic, as the man who has outgrown emotions and beliefs, the man to whom good and evil are as one.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 16.15,
           "endSec": 20.625,
-          "text": "The poorest way to face life is to face it with a sneer."
+          "text": "The poorest way to face life is to face it with a sneer.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 20.975,
           "endSec": 33.1,
-          "text": "There are many men who feel a kind of twisted pride in cynicism; there are many who confine themselves to criticism of the way others do what they themselves dare not even attempt."
+          "text": "There are many men who feel a kind of twisted pride in cynicism; there are many who confine themselves to criticism of the way others do what they themselves dare not even attempt.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 33.7,
           "endSec": 53.025,
-          "text": "There is no more unhealthy being, no man less worthy of respect, than he who either really holds, or feigns to hold, an attitude of sneering disbelief toward all that is great and lofty, whether in achievement or in that noble effort which, even if it fails, comes second to achievement."
+          "text": "There is no more unhealthy being, no man less worthy of respect, than he who either really holds, or feigns to hold, an attitude of sneering disbelief toward all that is great and lofty, whether in achievement or in that noble effort which, even if it fails, comes second to achievement.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 53.375,
           "endSec": 65.075,
-          "text": "A cynical habit of thought and speech, a readiness to criticize work which the critic himself never tries to perform, are among the surest marks of a narrow mind."
+          "text": "A cynical habit of thought and speech, a readiness to criticize work which the critic himself never tries to perform, are among the surest marks of a narrow mind.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 65.675,
           "endSec": 74.825,
-          "text": "It is not the critic who counts; not the man who points out how the strong man stumbles, or where the doer of deeds could have done them better."
+          "text": "It is not the critic who counts; not the man who points out how the strong man stumbles, or where the doer of deeds could have done them better.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 75.175,
           "endSec": 100.775,
-          "text": "The credit belongs to the man who is actually in the arena, whose face is marred by dust and sweat and blood; who strives valiantly; who errs, who comes short again and again, because there is no effort without error and shortcoming; but who does actually strive to do the deeds; who knows great enthusiasms, the great devotions; who spends himself in a worthy cause; who at the best knows in the end the triumph of high achievement, and who at the worst, if he fails, at least fails while daring greatly."
+          "text": "The credit belongs to the man who is actually in the arena, whose face is marred by dust and sweat and blood; who strives valiantly; who errs, who comes short again and again, because there is no effort without error and shortcoming; but who does actually strive to do the deeds; who knows great enthusiasms, the great devotions; who spends himself in a worthy cause; who at the best knows in the end the triumph of high achievement, and who at the worst, if he fails, at least fails while daring greatly.",
+          "sentenceIndices": [
+            6
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_spch_c1_q1",
+          "prompt": "罗斯福在演说中对“冷嘲热讽的旁观批评者”持什么态度？",
+          "options": [
+            "认为学识渊博的旁观者保持冷峻挑剔，能有效防止实干家犯下低级错误",
+            "自己不尝试却嘲讽他人是狭隘不健康的",
+            "主张只要结果未能取得最终胜利，高尚的尝试与冷漠的旁观本质上并无二致"
+          ],
+          "correctIndex": 1,
+          "explanation": "第一、二段严厉批判以犬儒冷笑面对生活的人，指出自己从不敢尝试却挑剔实干者是狭隘心智的明证。"
+        },
+        {
+          "questionId": "imm_spch_c1_q2",
+          "prompt": "根据第三段，真正的荣誉应当归属于怎样的人？",
+          "options": [
+            "站在场外精准指出强者在哪里绊倒、事后总结如何能做得更完美的人",
+            "确保万无一失、从未出现任何失误与短板才肯谨慎出手的完美主义者",
+            "置身赛场虽有跌倒仍热忱奋战的实干者"
+          ],
+          "correctIndex": 2,
+          "explanation": "第三段核心名段指出荣誉属于真正在竞技场中满脸尘土汗血、虽有失误却勇毅实干的人，即便失败也是在勇敢进取中落败。"
         }
       ],
       "source": {
@@ -1174,85 +2186,151 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 5.375,
-          "text": "An old carpenter lived in a quiet mountain village with his three grown sons."
+          "text": "An old carpenter lived in a quiet mountain village with his three grown sons.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 5.725,
           "endSec": 11.7,
-          "text": "Each son was clever and strong, yet they argued almost every evening over small matters."
+          "text": "Each son was clever and strong, yet they argued almost every evening over small matters.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 12.05,
           "endSec": 20.35,
-          "text": "One wanted to repair the roof first, another wanted to paint the wooden fence, and the youngest insisted on building a new table."
+          "text": "One wanted to repair the roof first, another wanted to paint the wooden fence, and the youngest insisted on building a new table.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 20.7,
           "endSec": 25.45,
-          "text": "Because they never agreed, half their jobs remained unfinished."
+          "text": "Because they never agreed, half their jobs remained unfinished.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 26.05,
           "endSec": 31.725,
-          "text": "One cool autumn afternoon, the father called all three sons into the courtyard."
+          "text": "One cool autumn afternoon, the father called all three sons into the courtyard.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 32.075,
           "endSec": 37.375,
-          "text": "On the bench lay a tight bundle of twelve thin willow sticks tied together with a rope."
+          "text": "On the bench lay a tight bundle of twelve thin willow sticks tied together with a rope.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 37.725,
           "endSec": 43.025,
-          "text": "He handed the bundle to his eldest son and said, \"Please break this in half for me.\""
+          "text": "He handed the bundle to his eldest son and said, \"Please break this in half for me.\"",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 43.625,
           "endSec": 50.45,
-          "text": "The eldest son pressed the bundle against his knee and pulled with all his strength, but the sticks did not even bend."
+          "text": "The eldest son pressed the bundle against his knee and pulled with all his strength, but the sticks did not even bend.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 50.8,
           "endSec": 55.275,
-          "text": "The second son tried next, and then the youngest tried as well."
+          "text": "The second son tried next, and then the youngest tried as well.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 55.625,
           "endSec": 58.425,
-          "text": "None of them could snap the bundle."
+          "text": "None of them could snap the bundle.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 59.025,
           "endSec": 64.25,
-          "text": "Then the old carpenter untied the rope and gave each son a single stick."
+          "text": "Then the old carpenter untied the rope and gave each son a single stick.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 64.6,
           "endSec": 68.7,
-          "text": "Within seconds, every stick snapped easily in their hands."
+          "text": "Within seconds, every stick snapped easily in their hands.",
+          "sentenceIndices": [
+            11
+          ]
         },
         {
           "idx": 12,
           "startSec": 69.05,
           "endSec": 76.975,
-          "text": "\"You see,\" the father smiled gently, \"when you stand apart and fight each other, the smallest difficulty can break your plans."
+          "text": "\"You see,\" the father smiled gently, \"when you stand apart and fight each other, the smallest difficulty can break your plans.",
+          "sentenceIndices": [
+            12
+          ]
         },
         {
           "idx": 13,
           "startSec": 77.325,
           "endSec": 83.8,
-          "text": "When you work together with patience and respect, you become much stronger than any single person alone.\""
+          "text": "When you work together with patience and respect, you become much stronger than any single person alone.\"",
+          "sentenceIndices": [
+            13
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_stor_a2_q1",
+          "prompt": "故事开头，三个儿子都很聪明强壮，为什么家里的活总是半途而废？",
+          "options": [
+            "他们总为琐事争吵，无法达成一致",
+            "村里长期缺少修补屋顶和粉刷木栅栏所需的柳木材料与结实麻绳",
+            "老木匠年事已高，坚持要求三个儿子必须各自独立完成不同的重活"
+          ],
+          "correctIndex": 0,
+          "explanation": "第一段交代三兄弟聪明强壮却总为琐事争执，互不妥协，导致一半工作半途而废。"
+        },
+        {
+          "questionId": "imm_stor_a2_q2",
+          "prompt": "老木匠先让儿子折整捆柳枝、再解绳每人折一根，想传达什么道理？",
+          "options": [
+            "做精细木工活时应该挑选粗壮的硬木，而不能使用容易折断的细柳枝",
+            "孤立内斗易受挫，耐心尊重合作才强大",
+            "家中遇到意见分歧时应当通过比拼力气来决定由长子还是幼子发号施令"
+          ],
+          "correctIndex": 1,
+          "explanation": "第四段父亲点明寓意：各自争斗时微小的困难也能击垮计划，怀着耐心与尊重携手合作则远比单打独斗强大。"
         }
       ],
       "source": {
@@ -1282,85 +2360,151 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 10.575,
-          "text": "Della counted her savings three times on the afternoon before Christmas, hoping the coins might somehow multiply, yet she still had less than two dollars."
+          "text": "Della counted her savings three times on the afternoon before Christmas, hoping the coins might somehow multiply, yet she still had less than two dollars.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 10.925,
           "endSec": 17.2,
-          "text": "She and her husband Jim lived in a modest furnished apartment and worked hard for every penny."
+          "text": "She and her husband Jim lived in a modest furnished apartment and worked hard for every penny.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 17.55,
           "endSec": 23.1,
-          "text": "More than anything, Della wanted to buy Jim a gift worthy of his quiet kindness."
+          "text": "More than anything, Della wanted to buy Jim a gift worthy of his quiet kindness.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 23.7,
           "endSec": 28.775,
-          "text": "In their small home, the couple owned only two treasures they truly prized."
+          "text": "In their small home, the couple owned only two treasures they truly prized.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 29.125,
           "endSec": 36.4,
-          "text": "One was Jim's gold pocket watch, handed down from his grandfather, though it hung on a worn leather strap."
+          "text": "One was Jim's gold pocket watch, handed down from his grandfather, though it hung on a worn leather strap.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 36.75,
           "endSec": 43.325,
-          "text": "The other was Della's long, shining brown hair, which fell past her waist like a cascade of silk."
+          "text": "The other was Della's long, shining brown hair, which fell past her waist like a cascade of silk.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 43.675,
           "endSec": 47.925,
-          "text": "Looking in the narrow mirror, Della made a sudden, brave decision."
+          "text": "Looking in the narrow mirror, Della made a sudden, brave decision.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 48.525,
           "endSec": 54.075,
-          "text": "She hurried down the wintry street to a wig shop and sold her hair for twenty dollars."
+          "text": "She hurried down the wintry street to a wig shop and sold her hair for twenty dollars.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 54.425,
           "endSec": 63.625,
-          "text": "With that money, she searched the shops until she found a simple platinum watch chain that looked calm, sturdy, and dignified, just like Jim."
+          "text": "With that money, she searched the shops until she found a simple platinum watch chain that looked calm, sturdy, and dignified, just like Jim.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 63.975,
           "endSec": 69.425,
-          "text": "That evening, she waited nervously by the door with short curls framing her face."
+          "text": "That evening, she waited nervously by the door with short curls framing her face.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 70.025,
           "endSec": 77.225,
-          "text": "When Jim stepped inside, he stared at her in stunned silence before placing a small package on the table."
+          "text": "When Jim stepped inside, he stared at her in stunned silence before placing a small package on the table.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 77.575,
           "endSec": 82.975,
-          "text": "Inside lay a set of beautiful combs Della had long admired for her hair."
+          "text": "Inside lay a set of beautiful combs Della had long admired for her hair.",
+          "sentenceIndices": [
+            11
+          ]
         },
         {
           "idx": 12,
           "startSec": 83.325,
           "endSec": 87.95,
-          "text": "Smiling softly, Jim confessed he had sold his watch to buy them."
+          "text": "Smiling softly, Jim confessed he had sold his watch to buy them.",
+          "sentenceIndices": [
+            12
+          ]
         },
         {
           "idx": 13,
           "startSec": 88.3,
           "endSec": 96.25,
-          "text": "Neither gift could be used right away, yet both realized their sacrifice had proved something far richer than gold."
+          "text": "Neither gift could be used right away, yet both realized their sacrifice had proved something far richer than gold.",
+          "sentenceIndices": [
+            13
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_stor_b1_q1",
+          "prompt": "圣诞节前夜，德拉和吉姆各自做出了怎样的牺牲来准备礼物？",
+          "options": [
+            "德拉辞去了公寓里的日常工作，吉姆则向祖父借钱买了一块全新金怀表",
+            "两人事先商量好各自卖掉一件旧家具，共同出资买下发梳和白金怀表链",
+            "德拉卖长发买表链，吉姆卖金表买发梳"
+          ],
+          "correctIndex": 2,
+          "explanation": "第三、四段揭示反转：德拉剪掉秀发换得二十美元买了白金表链，而吉姆卖掉金怀表买了德拉心仪已久的发梳。"
+        },
+        {
+          "questionId": "imm_stor_b1_q2",
+          "prompt": "虽然礼物暂时都用不上，结尾为什么说两人证明了“比黄金更珍贵的东西”？",
+          "options": [
+            "甘愿舍弃挚爱宝物，印证了深沉的爱",
+            "白金表链与精美发梳在节日过后的二手市场上依然能够卖出高昂价格",
+            "他们意识到今后不再需要购买任何节日礼物，可以省下全部日常开支"
+          ],
+          "correctIndex": 0,
+          "explanation": "最后一句指出，尽管两件礼物眼下都无法使用，但双方的牺牲印证了远比黄金富足的真挚情感。"
         }
       ],
       "source": {
@@ -1390,73 +2534,133 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 5.875,
-          "text": "High above the city, on a tall column, stood the statue of the Happy Prince."
+          "text": "High above the city, on a tall column, stood the statue of the Happy Prince.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 6.225,
           "endSec": 16.35,
-          "text": "He was gilded all over with thin leaves of fine gold, for eyes he had two bright sapphires, and a large red ruby glowed on his sword-hilt."
+          "text": "He was gilded all over with thin leaves of fine gold, for eyes he had two bright sapphires, and a large red ruby glowed on his sword-hilt.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 16.7,
           "endSec": 19.85,
-          "text": "He was very much admired indeed."
+          "text": "He was very much admired indeed.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 20.2,
           "endSec": 36.3,
-          "text": "\"He is as beautiful as a weathercock,\" remarked one of the Town Councillors who wished to gain a reputation for having artistic tastes; \"only not quite so useful,\" he added, fearing lest people should think him unpractical, which he really was not."
+          "text": "\"He is as beautiful as a weathercock,\" remarked one of the Town Councillors who wished to gain a reputation for having artistic tastes; \"only not quite so useful,\" he added, fearing lest people should think him unpractical, which he really was not.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 36.9,
           "endSec": 44.175,
-          "text": "\"Why can't you be like the Happy Prince?\" asked a sensible mother of her little boy who was crying for the moon."
+          "text": "\"Why can't you be like the Happy Prince?\" asked a sensible mother of her little boy who was crying for the moon.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 44.525,
           "endSec": 56.5,
-          "text": "\"The Happy Prince never dreams of crying for anything.\" \"I am glad there is someone in the world who is quite happy,\" muttered a disappointed man as he gazed at the wonderful statue."
+          "text": "\"The Happy Prince never dreams of crying for anything.\" \"I am glad there is someone in the world who is quite happy,\" muttered a disappointed man as he gazed at the wonderful statue.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 56.85,
           "endSec": 66.8,
-          "text": "\"He looks just like an angel,\" said the Charity Children as they came out of the cathedral in their bright scarlet cloaks and their clean white pinafores."
+          "text": "\"He looks just like an angel,\" said the Charity Children as they came out of the cathedral in their bright scarlet cloaks and their clean white pinafores.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 67.4,
           "endSec": 71.25,
-          "text": "One night there flew over the city a little Swallow."
+          "text": "One night there flew over the city a little Swallow.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 71.6,
           "endSec": 77.25,
-          "text": "His friends had gone away to Egypt six weeks before, but he had stayed behind."
+          "text": "His friends had gone away to Egypt six weeks before, but he had stayed behind.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 77.6,
           "endSec": 82.425,
-          "text": "All day long he flew, and at night-time he arrived at the city."
+          "text": "All day long he flew, and at night-time he arrived at the city.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 82.775,
           "endSec": 90.65,
-          "text": "\"Where shall I put up?\" he said; \"I hope the town has made preparations.\" Then he saw the statue on the tall column."
+          "text": "\"Where shall I put up?\" he said; \"I hope the town has made preparations.\" Then he saw the statue on the tall column.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 91.0,
           "endSec": 100.5,
-          "text": "\"I will put up there,\" he cried; \"it is a fine position with plenty of fresh air.\" So he alighted just between the feet of the Happy Prince."
+          "text": "\"I will put up there,\" he cried; \"it is a fine position with plenty of fresh air.\" So he alighted just between the feet of the Happy Prince.",
+          "sentenceIndices": [
+            11
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_stor_b2_q1",
+          "prompt": "市政议员夸雕像美如风向标，却紧接着补一句“只是没那么实用”，为什么？",
+          "options": [
+            "他发现雕像剑柄上的红宝石和眼睛上的蓝宝石其实只是廉价的染色玻璃",
+            "既想博取艺术名声，又怕被看作不务实",
+            "他希望市政厅尽快把高柱上的雕像拆掉，改建成一座能测风向的气象塔"
+          ],
+          "correctIndex": 1,
+          "explanation": "第一段王尔德用反讽笔法写道：议员想赢得有艺术品位的名声，却又生怕被人认为不讲实际，于是赶紧补上一句功利评价。"
+        },
+        {
+          "questionId": "imm_stor_b2_q2",
+          "prompt": "小燕子夜晚飞抵城市后，为什么决定落脚在快乐王子雕像双脚之间？",
+          "options": [
+            "因为它的同伴六周前就约定好在这座雕像下汇合，再一同飞往埃及过冬",
+            "因为大教堂门口的慈善学校孩子们热情邀请它留在城中心躲避夜间寒风",
+            "看中雕像位置高敞且空气清新宜歇宿"
+          ],
+          "correctIndex": 2,
+          "explanation": "第三段描写小燕子看到高柱上的雕像，赞叹那里位置极佳、新鲜空气充足，便落在王子双脚之间准备歇宿。"
         }
       ],
       "source": {
@@ -1486,109 +2690,187 @@
           "idx": 0,
           "startSec": 0.15,
           "endSec": 14.05,
-          "text": "Day had broken cold and gray, exceedingly cold and gray, when the man turned aside from the main Yukon trail and climbed the high earth-bank, where a dim and little-travelled trail led eastward through the fat spruce timberland."
+          "text": "Day had broken cold and gray, exceedingly cold and gray, when the man turned aside from the main Yukon trail and climbed the high earth-bank, where a dim and little-travelled trail led eastward through the fat spruce timberland.",
+          "sentenceIndices": [
+            0
+          ]
         },
         {
           "idx": 1,
           "startSec": 14.4,
           "endSec": 21.275,
-          "text": "It was a steep bank, and he paused for breath at the top, excusing the act to himself by looking at his watch."
+          "text": "It was a steep bank, and he paused for breath at the top, excusing the act to himself by looking at his watch.",
+          "sentenceIndices": [
+            1
+          ]
         },
         {
           "idx": 2,
           "startSec": 21.625,
           "endSec": 23.225,
-          "text": "It was nine o'clock."
+          "text": "It was nine o'clock.",
+          "sentenceIndices": [
+            2
+          ]
         },
         {
           "idx": 3,
           "startSec": 23.575,
           "endSec": 28.0,
-          "text": "There was no sun nor hint of sun, though there was not a cloud in the sky."
+          "text": "There was no sun nor hint of sun, though there was not a cloud in the sky.",
+          "sentenceIndices": [
+            3
+          ]
         },
         {
           "idx": 4,
           "startSec": 28.35,
           "endSec": 38.375,
-          "text": "It was a clear day, and yet there seemed an intangible pall over the face of things, a subtle gloom that made the day dark, and that was due to the absence of sun."
+          "text": "It was a clear day, and yet there seemed an intangible pall over the face of things, a subtle gloom that made the day dark, and that was due to the absence of sun.",
+          "sentenceIndices": [
+            4
+          ]
         },
         {
           "idx": 5,
           "startSec": 38.975,
           "endSec": 41.175,
-          "text": "This fact did not worry the man."
+          "text": "This fact did not worry the man.",
+          "sentenceIndices": [
+            5
+          ]
         },
         {
           "idx": 6,
           "startSec": 41.525,
           "endSec": 43.625,
-          "text": "He was used to the lack of sun."
+          "text": "He was used to the lack of sun.",
+          "sentenceIndices": [
+            6
+          ]
         },
         {
           "idx": 7,
           "startSec": 43.975,
           "endSec": 55.025,
-          "text": "It had been days since he had seen the sun, and he knew that a few more days must pass before that cheerful orb, due south, would just peep above the sky-line and dip immediately from view."
+          "text": "It had been days since he had seen the sun, and he knew that a few more days must pass before that cheerful orb, due south, would just peep above the sky-line and dip immediately from view.",
+          "sentenceIndices": [
+            7
+          ]
         },
         {
           "idx": 8,
           "startSec": 55.375,
           "endSec": 58.6,
-          "text": "The man flung a look back along the way he had come."
+          "text": "The man flung a look back along the way he had come.",
+          "sentenceIndices": [
+            8
+          ]
         },
         {
           "idx": 9,
           "startSec": 58.95,
           "endSec": 63.0,
-          "text": "The Yukon lay a mile wide and hidden under three feet of ice."
+          "text": "The Yukon lay a mile wide and hidden under three feet of ice.",
+          "sentenceIndices": [
+            9
+          ]
         },
         {
           "idx": 10,
           "startSec": 63.35,
           "endSec": 66.525,
-          "text": "On top of this ice were as many feet of snow."
+          "text": "On top of this ice were as many feet of snow.",
+          "sentenceIndices": [
+            10
+          ]
         },
         {
           "idx": 11,
           "startSec": 66.875,
           "endSec": 73.4,
-          "text": "It was all pure white, rolling in gentle undulations where the ice-jams of the freeze-up had formed."
+          "text": "It was all pure white, rolling in gentle undulations where the ice-jams of the freeze-up had formed.",
+          "sentenceIndices": [
+            11
+          ]
         },
         {
           "idx": 12,
           "startSec": 74.0,
           "endSec": 85.525,
-          "text": "But all this, the mysterious, far-reaching hairline trail, the absence of sun from the sky, the tremendous cold, and the strangeness and weirdness of it all, made no impression on the man."
+          "text": "But all this, the mysterious, far-reaching hairline trail, the absence of sun from the sky, the tremendous cold, and the strangeness and weirdness of it all, made no impression on the man.",
+          "sentenceIndices": [
+            12
+          ]
         },
         {
           "idx": 13,
           "startSec": 85.875,
           "endSec": 90.8,
-          "text": "He was a newcomer in the land, a chechaquo, and this was his first winter."
+          "text": "He was a newcomer in the land, a chechaquo, and this was his first winter.",
+          "sentenceIndices": [
+            13
+          ]
         },
         {
           "idx": 14,
           "startSec": 91.15,
           "endSec": 94.975,
-          "text": "The trouble with him was that he was without imagination."
+          "text": "The trouble with him was that he was without imagination.",
+          "sentenceIndices": [
+            14
+          ]
         },
         {
           "idx": 15,
           "startSec": 95.325,
           "endSec": 101.375,
-          "text": "He was quick and alert in the things of life, but only in the things, and not in the significances."
+          "text": "He was quick and alert in the things of life, but only in the things, and not in the significances.",
+          "sentenceIndices": [
+            15
+          ]
         },
         {
           "idx": 16,
           "startSec": 101.725,
           "endSec": 106.0,
-          "text": "Fifty degrees below zero meant eighty-odd degrees of frost."
+          "text": "Fifty degrees below zero meant eighty-odd degrees of frost.",
+          "sentenceIndices": [
+            16
+          ]
         },
         {
           "idx": 17,
           "startSec": 106.35,
           "endSec": 111.325,
-          "text": "Such fact impressed him as being cold and uncomfortable, and that was all."
+          "text": "Such fact impressed him as being cold and uncomfortable, and that was all.",
+          "sentenceIndices": [
+            17
+          ]
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "questionId": "imm_stor_c1_q1",
+          "prompt": "天空明明万里无云，育空小径上的白天为什么依然笼罩着阴郁与昏暗？",
+          "options": [
+            "极地隆冬多日无日出，晴昼亦显灰暗",
+            "冰封河面上升起的浓厚水雾遮蔽了密林，预示着午后即将爆发猛烈暴风雪",
+            "旅人佩戴的怀表早已在严寒中停摆，使他误把清晨黎明当成了正午时分"
+          ],
+          "correctIndex": 0,
+          "explanation": "第一、二段交代天空虽无云，但太阳已连续多日未露面，还要再过几天才会在南方天际线短暂一现。"
+        },
+        {
+          "questionId": "imm_stor_c1_q2",
+          "prompt": "杰克·伦敦在第三段指出这位旅人“缺乏想象力”，具体指的是什么？",
+          "options": [
+            "他动作迟缓笨拙，在陡峭河岸上完全辨认不出通往东侧林地的模糊小径",
+            "只觉严寒难受，未能洞察背后的致命危机",
+            "他从未听说过育空河冰层下暗流的传说，也欣赏不了白雪起伏的自然美景"
+          ],
+          "correctIndex": 1,
+          "explanation": "第三段点明题眼：他对生活表象反应敏捷，却看不透事物深层意味——零下五十度对他而言只是“冷和不舒服”，仅此而已。"
         }
       ],
       "source": {

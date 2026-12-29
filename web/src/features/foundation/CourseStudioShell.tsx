@@ -1,11 +1,16 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
-import type { FoundationCourseId, PracticeOriginId } from '../../app/Router';
+import {
+  resolveFoundationStudioTarget,
+  type FoundationCourseId,
+  type FoundationStudioId,
+  type PracticeOriginId,
+} from '../../app/Router';
 
 export interface FoundationCourseMeta {
-  id: FoundationCourseId;
+  id: FoundationStudioId;
   groupId: 'vocab_group' | 'sound_group' | 'grammar_group' | 'immersion_group';
-  groupIndex: '01' | '02' | '03' | '04';
+  groupIndex: '01' | '02' | '03' | '04' | '05';
   groupTitle: string;
   icon: string;
   title: string;
@@ -22,171 +27,102 @@ export interface FoundationCourseGroupMeta {
   courses: FoundationCourseMeta[];
 }
 
+export const FOUNDATION_STUDIOS: readonly FoundationCourseMeta[] = [
+  {
+    id: 'vocab',
+    groupId: 'vocab_group',
+    groupIndex: '01',
+    groupTitle: '词汇与词块',
+    icon: '📚',
+    title: '词汇与词块工坊',
+    desc: '分级词梯快筛、单元词表抽屉勾选、语境词块、45 词根族与英英同义替换',
+    tag: '4 合 1 词库',
+    highlight: true,
+  },
+  {
+    id: 'sound_spelling',
+    groupId: 'sound_group',
+    groupIndex: '02',
+    groupTitle: '语音与拼写',
+    icon: '🎧',
+    title: '语音与拼写工坊',
+    desc: '14 组易混音与音节重音规律、L1.1 真实语流连读弱读微课与 3 组通用拼写规律',
+    tag: '听说拼写底座',
+    highlight: true,
+  },
+  {
+    id: 'grammar',
+    groupId: 'grammar_group',
+    groupIndex: '03',
+    groupTitle: '句法与输出',
+    icon: '🧱',
+    title: '语法骨架与纠错工坊',
+    desc: '12 讲句法骨架体系微课深度融合 5 组 35 道中式病句课后通关实战检',
+    tag: '骨架 + 实战检',
+    highlight: true,
+  },
+  {
+    id: 'sentences',
+    groupId: 'grammar_group',
+    groupIndex: '04',
+    groupTitle: '句法与输出',
+    icon: '✍️',
+    title: '句子工坊',
+    desc: '80 句汉译英主动微造句（输出与四六级翻译底座）+ 100 句长难句剥洋葱回译',
+    tag: '输入转输出',
+  },
+  {
+    id: 'immersion',
+    groupId: 'immersion_group',
+    groupIndex: '05',
+    groupTitle: '真实语境输入',
+    icon: '📖',
+    title: '分级精读与视听馆',
+    desc: '多体裁分级专栏精读（含职场沟通与理解核验）、《走遍美国》剧场与 BYOC 语料工作台',
+    tag: 'i+1 精读视听',
+    highlight: true,
+  },
+] as const;
+
 export const FOUNDATION_COURSE_GROUPS: readonly FoundationCourseGroupMeta[] = [
   {
     id: 'vocab_group',
     index: '01',
     title: '词汇与词块',
-    subtitle: '先认词、串词根，再把高频短语搭配与同义替换用顺手',
-    courses: [
-      {
-        id: 'vocab_ladder',
-        groupId: 'vocab_group',
-        groupIndex: '01',
-        groupTitle: '词汇与词块',
-        icon: '📚',
-        title: '分级词表与筛词',
-        desc: '三档阶梯词表，先快筛熟词再把生词加入复习本',
-        tag: '日常基础',
-      },
-      {
-        id: 'roots_workshop',
-        groupId: 'vocab_group',
-        groupIndex: '01',
-        groupTitle: '词汇与词块',
-        icon: '🌱',
-        title: '词根词缀工坊',
-        desc: '按词根与前后缀成族理解与记忆高频衍生词',
-        tag: '构词法',
-      },
-      {
-        id: 'collocations',
-        groupId: 'vocab_group',
-        groupIndex: '01',
-        groupTitle: '词汇与词块',
-        icon: '🧩',
-        title: '短语搭配与同义替换',
-        desc: '高频主题动宾搭配与英英同义替换辨析，按主题筛选收录',
-        tag: '地道表达',
-        highlight: true,
-      },
-    ],
+    subtitle: '通用英语分级词梯、语境词块、词根族与同义替换跨标尺 100% 共享',
+    courses: [FOUNDATION_STUDIOS[0]],
   },
   {
     id: 'sound_group',
     index: '02',
     title: '语音与拼写',
-    subtitle: '先打通听得清与读得准，再掌握通用英文拼写规律',
-    courses: [
-      {
-        id: 'phonetics',
-        groupId: 'sound_group',
-        groupIndex: '02',
-        groupTitle: '语音与拼写',
-        icon: '🎧',
-        title: '语音与真实语流',
-        desc: '易混音辨听、音节重音规律与真实语流连读弱读微课',
-        tag: '听说地基',
-        highlight: true,
-      },
-      {
-        id: 'spelling',
-        groupId: 'sound_group',
-        groupIndex: '02',
-        groupTitle: '语音与拼写',
-        icon: '✏️',
-        title: '高频拼写规律',
-        desc: '名词复数变形、双写辅音规则与不发音字母/后缀规律',
-        tag: '通用拼写',
-      },
-    ],
+    subtitle: '先打通真实语流辨音与重音，再掌握通用英文高频拼写规律',
+    courses: [FOUNDATION_STUDIOS[1]],
   },
   {
     id: 'grammar_group',
     index: '03',
-    title: '语法与表达输出',
-    subtitle: '每门课独立专注——学懂骨架、改掉中式坑、主动造句与拆长句',
-    courses: [
-      {
-        id: 'spine',
-        groupId: 'grammar_group',
-        groupIndex: '03',
-        groupTitle: '语法与表达输出',
-        icon: '🧱',
-        title: '语法骨架微课',
-        desc: '从五大基本句型到介词括号、三大时态、从句与分词浓缩体系课',
-        tag: '核心主课',
-        highlight: true,
-      },
-      {
-        id: 'redlines',
-        groupId: 'grammar_group',
-        groupIndex: '03',
-        groupTitle: '语法与表达输出',
-        icon: '🩺',
-        title: '中式表达纠错',
-        desc: '高频母语负迁移语法诊所（时态主被动 / 双动词 / 冠词 / 句界 / 逻辑）',
-        tag: '5 分钟诊所',
-      },
-      {
-        id: 'builder',
-        groupId: 'grammar_group',
-        groupIndex: '03',
-        groupTitle: '语法与表达输出',
-        icon: '✍️',
-        title: '核心微造句',
-        desc: '看中文语境主动写出完整英文句，对照骨架与双版参考打磨输出',
-        tag: '主动输出',
-      },
-      {
-        id: 's100',
-        groupId: 'grammar_group',
-        groupIndex: '03',
-        groupTitle: '语法与表达输出',
-        icon: '🦴',
-        title: '100 句长难句拆解',
-        desc: '一键高亮主干剥离修饰挂件 + 遮住原句汉译英回译训练',
-        tag: '联动骨架课',
-      },
-    ],
+    title: '句法与句子输出',
+    subtitle: '学透 12 讲句法骨架与课后病句实战检，衔接 80 句主动造句与 100 句长难句拆解',
+    courses: [FOUNDATION_STUDIOS[2], FOUNDATION_STUDIOS[3]],
   },
   {
     id: 'immersion_group',
     index: '04',
-    title: '真实语境输入',
-    subtitle: '把学过的词块和句型放进真实对话与文章里听懂、读顺',
-    courses: [
-      {
-        id: 'fausa',
-        groupId: 'immersion_group',
-        groupIndex: '04',
-        groupTitle: '真实语境输入',
-        icon: '🎬',
-        title: '《走遍美国》情景对话',
-        desc: '全 26 集经典生活美剧对话，点词即查即收并留存真实台词出处',
-        tag: '情景精听',
-      },
-      {
-        id: 'byoc',
-        groupId: 'immersion_group',
-        groupIndex: '04',
-        groupTitle: '真实语境输入',
-        icon: '📖',
-        title: '精读库与自由导入',
-        desc: '16 篇分级精听精读短文，支持粘贴文章或挂载本地音视频与字幕',
-        tag: 'i+1 精读',
-        highlight: true,
-      },
-      {
-        id: 'vault',
-        groupId: 'immersion_group',
-        groupIndex: '04',
-        groupTitle: '真实语境输入',
-        icon: '🔖',
-        title: '个人英文书签',
-        desc: '管理你的播客、新闻与英文精读常驻网址，一键跳转不迷路',
-        tag: '拓展书签',
-      },
-    ],
+    title: '真实语境与视听',
+    subtitle: '在多体裁分级专栏、《走遍美国》情景对话与个人导入文档中完成可理解输入闭环',
+    courses: [FOUNDATION_STUDIOS[4]],
   },
 ];
 
-export function findFoundationCourseMeta(courseId: FoundationCourseId): FoundationCourseMeta | undefined {
-  for (const g of FOUNDATION_COURSE_GROUPS) {
-    const found = g.courses.find((c) => c.id === courseId);
-    if (found) return found;
-  }
-  return undefined;
+export function findFoundationCourseMeta(
+  courseId: FoundationCourseId
+): FoundationCourseMeta | undefined {
+  const direct = FOUNDATION_STUDIOS.find((s) => s.id === courseId);
+  if (direct) return direct;
+  const resolved = resolveFoundationStudioTarget({ segment: courseId });
+  if (!resolved) return undefined;
+  return FOUNDATION_STUDIOS.find((s) => s.id === resolved.studio);
 }
 
 export interface CourseStudioShellProps {
@@ -198,9 +134,8 @@ export interface CourseStudioShellProps {
 }
 
 /**
- * V8.4a Focused Course Studio Wrapper:
- * Strictly 1 clean header row (`← 返回英语基础` or `← 返回今天` + breadcrumb + title)
- * above a full-width distraction-free study area. Zero nested tab stacks.
+ * V9 Unified Studio Shell:
+ * Clean 1-row back header (`← 返回英语基础` or `← 返回今天`) above a distraction-free study area.
  */
 export const CourseStudioShell: React.FC<CourseStudioShellProps> = ({
   courseId,
@@ -210,12 +145,13 @@ export const CourseStudioShell: React.FC<CourseStudioShellProps> = ({
   children,
 }) => {
   const meta = findFoundationCourseMeta(courseId);
+  const resolvedId = meta?.id || courseId;
   const backLabel = from === 'today' ? '返回今天' : '返回英语基础';
   const groupTitle = meta?.groupTitle || '英语基础';
   const fullTitle = meta ? `${meta.icon} ${meta.title}` : '专注学习';
 
   return (
-    <div data-course-studio-shell={courseId} className="space-y-5 animate-fade-up">
+    <div data-course-studio-shell={resolvedId} className="space-y-5 animate-fade-up">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-2.5 min-w-0">
           <button

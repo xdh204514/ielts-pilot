@@ -1,5 +1,4 @@
-import type { CefrLevelNum, AssessmentDimension, ExternalResourceBookmark, ExternalResourcePack } from '../types/curriculum';
-import { ExternalResourcePackSchema } from '../types/curriculum';
+import type { CefrLevelNum, AssessmentDimension, ExternalResourcePack } from '../types/curriculum';
 import type {
   BenchmarkTrackId,
   ErrorTag,
@@ -14,7 +13,6 @@ import type {
   V8ClinicAtomRegistryEntry,
   VocabScreeningRecord,
 } from '../types/v8';
-import { extractAndRepairJson } from '../engine/parseDirtyAiJson';
 import { advanceSpellingRamp } from '../engine/spellingRamp';
 import { computeStreakDays, getStudyDayKey } from '../engine/streak';
 import {
@@ -609,24 +607,9 @@ export async function recordMistakeEvent(params: {
   return rec.eventId;
 }
 
-// ==================== Personal Bookmark Vault ====================
-export async function addOrUpdateResourceBookmark(
-  bookmark: Omit<ExternalResourceBookmark, 'bookmarkId' | 'createdAt'> & {
-    bookmarkId?: string;
-    createdAt?: string;
-  }
-): Promise<ExternalResourceBookmark> {
-  const full: ExternalResourceBookmark = {
-    ...bookmark,
-    bookmarkId: bookmark.bookmarkId || `bm_${generateUuidV7()}`,
-    createdAt: bookmark.createdAt || new Date().toISOString(),
-  };
-  await db.resourceBookmarks.put(full);
-  return full;
-}
-
+// ==================== Legacy Personal Bookmark One-Click Export ====================
 export async function exportExternalResourcePack(
-  packTitle = '我的 IELTS Pilot 精选资料单'
+  packTitle = '我的 IELTS Pilot 旧版书签备份'
 ): Promise<ExternalResourcePack> {
   const rows = await db.resourceBookmarks.toArray();
   return {
@@ -635,35 +618,4 @@ export async function exportExternalResourcePack(
     exportedAt: new Date().toISOString(),
     bookmarks: rows,
   };
-}
-
-export async function importExternalResourcePackFromRawText(
-  rawText: string
-): Promise<{ addedCount: number; updatedCount: number }> {
-  const parsed = ExternalResourcePackSchema.parse(extractAndRepairJson(rawText));
-  let addedCount = 0;
-  let updatedCount = 0;
-
-  await db.transaction('rw', [db.resourceBookmarks], async () => {
-    const existing = await db.resourceBookmarks.toArray();
-    const byUrl = new Map(existing.map((b) => [b.cleanUrl, b]));
-
-    for (const incoming of parsed.bookmarks) {
-      const hit = byUrl.get(incoming.cleanUrl);
-      if (hit) {
-        updatedCount++;
-        await db.resourceBookmarks.put({
-          ...hit,
-          title: incoming.title || hit.title,
-          takeawayNote: incoming.takeawayNote || hit.takeawayNote,
-          consumed: hit.consumed || incoming.consumed,
-        });
-      } else {
-        addedCount++;
-        await db.resourceBookmarks.put(incoming);
-      }
-    }
-  });
-
-  return { addedCount, updatedCount };
 }

@@ -5,6 +5,7 @@ import {
   db,
   estimateFullBackupSize,
   exportCompactMigrationCode,
+  exportExternalResourcePack,
   exportFullBackupFileBlob,
   importCorpusPackFromRawText,
   parseAndValidateBackupV8,
@@ -22,6 +23,7 @@ interface DataBackupPanelProps {
 
 export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated, onNotify }) => {
   const profile = useLiveQuery(() => db.profile.get('singleton'), []);
+  const legacyBookmarkCount = useLiveQuery(() => db.resourceBookmarks.count(), []) ?? 0;
   const [migrationInput, setMigrationInput] = useState('');
   const [pendingRestorePreview, setPendingRestorePreview] = useState<BackupPreviewInfo | null>(null);
   const [restoreMode, setRestoreMode] = useState<BackupRestoreMode>('merge');
@@ -101,7 +103,25 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
   const handleCopyMigrationCode = async () => {
     const code = await exportCompactMigrationCode();
     await navigator.clipboard.writeText(code);
-    onNotify('已复制 V8 跨设备进度同步码（轻量剪贴板版，不含录音音频）！');
+    onNotify('已复制跨设备进度同步码（轻量剪贴板版，不含录音音频）！');
+  };
+
+  const handleExportLegacyBookmarksJson = async () => {
+    try {
+      const pack = await exportExternalResourcePack();
+      const blob = new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json' });
+      const dateTag = new Date().toISOString().slice(0, 10);
+      const filename = `ielts-pilot-legacy-bookmarks-${dateTag}.json`;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      onNotify(`已导出旧版书签 JSON（共 ${pack.bookmarks.length} 条记录）`);
+    } catch (err) {
+      onNotify('导出旧版书签失败：' + (err instanceof Error ? err.message : String(err)));
+    }
   };
 
   const handlePreviewBackupInput = (rawText: string) => {
@@ -225,6 +245,14 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
               className="hidden"
             />
           </label>
+          <button
+            type="button"
+            data-export-legacy-bookmarks="true"
+            onClick={() => void handleExportLegacyBookmarksJson()}
+            className="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold"
+          >
+            🔖 导出旧版书签 JSON{legacyBookmarkCount > 0 ? ` (${legacyBookmarkCount})` : ''}
+          </button>
         </div>
 
         <div className="flex gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">

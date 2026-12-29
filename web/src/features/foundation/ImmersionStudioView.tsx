@@ -1,0 +1,127 @@
+import React, { Suspense, useEffect, useState } from 'react';
+import { lazyWithRetry } from '../../app/lazyWithRetry';
+import type { ImmersionArticle } from '../../types/v8';
+
+const ImmersionLibraryShelf = lazyWithRetry(() =>
+  import('./ImmersionLibraryShelf').then((m) => ({
+    default: m.ImmersionLibraryShelf,
+  }))
+);
+const ImmersionArticleReader = lazyWithRetry(() =>
+  import('./ImmersionArticleReader').then((m) => ({
+    default: m.ImmersionArticleReader,
+  }))
+);
+const FamilyAlbumView = lazyWithRetry(() =>
+  import('../fausa/FamilyAlbumView').then((m) => ({ default: m.FamilyAlbumView }))
+);
+const ByocWorkbenchView = lazyWithRetry(() =>
+  import('./ByocWorkbenchView').then((m) => ({ default: m.ByocWorkbenchView }))
+);
+
+export type ImmersionStudioTabId = 'articles' | 'fausa' | 'byoc';
+
+export interface ImmersionStudioViewProps {
+  initialSub?: string;
+  activeActId?: string;
+  onSelectFausaAct: (actId?: string) => void;
+  onNotify: (msg: string) => void;
+}
+
+function resolveImmersionTab(sub?: string, activeActId?: string): ImmersionStudioTabId {
+  if (sub === 'fausa' || activeActId) return 'fausa';
+  if (sub === 'byoc') return 'byoc';
+  return 'articles';
+}
+
+/**
+ * V9 L2 Unified Studio #5 (`#/foundation/immersion`): 分级精读与视听馆
+ * Consolidates:
+ *   1. `ImmersionArticleReader` + `ImmersionLibraryShelf` (18 graded articles incl. practical workplace emails + comprehension gate)
+ *   2. `FamilyAlbumView` (`《走遍美国》离线剧场`, 26 episodes · 78 acts)
+ *   3. `ByocWorkbenchView` (free-import text workbench persisted into `db.byocDocuments`)
+ */
+export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
+  initialSub,
+  activeActId,
+  onSelectFausaAct,
+  onNotify,
+}) => {
+  const [activeTab, setActiveTab] = useState<ImmersionStudioTabId>(() =>
+    resolveImmersionTab(initialSub, activeActId)
+  );
+  const [activeArticle, setActiveArticle] = useState<ImmersionArticle | null>(null);
+
+  useEffect(() => {
+    setActiveTab(resolveImmersionTab(initialSub, activeActId));
+  }, [activeActId, initialSub]);
+
+  const tabs: ReadonlyArray<{ id: ImmersionStudioTabId; label: string }> = [
+    { id: 'articles', label: '📖 多体裁专栏精读' },
+    { id: 'fausa', label: '🎬 《走遍美国》离线剧场' },
+    { id: 'byoc', label: '📝 自由导入工作台 (BYOC)' },
+  ];
+
+  return (
+    <div data-foundation-studio="immersion" className="space-y-4">
+      <div className="border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <div className="flex items-center gap-1 min-w-max">
+          {tabs.map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                data-immersion-studio-tab={tab.id}
+                onClick={() => {
+                  if (tab.id !== 'articles') setActiveArticle(null);
+                  setActiveTab(tab.id);
+                }}
+                className={`px-3.5 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 -mb-px transition whitespace-nowrap ${
+                  active
+                    ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                    : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {activeTab === 'articles' && (
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载多体裁专栏精读...</div>}>
+          {activeArticle ? (
+            <ImmersionArticleReader
+              article={activeArticle}
+              onBackToLibrary={() => setActiveArticle(null)}
+              onNotify={onNotify}
+            />
+          ) : (
+            <ImmersionLibraryShelf
+              onSelectArticle={(article) => setActiveArticle(article)}
+              onSwitchToFreeImport={() => setActiveTab('byoc')}
+            />
+          )}
+        </Suspense>
+      )}
+
+      {activeTab === 'fausa' && (
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载《走遍美国》离线剧场...</div>}>
+          <FamilyAlbumView
+            routeActId={activeActId}
+            onSelectActRoute={(actId) => onSelectFausaAct(actId)}
+            onNotify={onNotify}
+          />
+        </Suspense>
+      )}
+
+      {activeTab === 'byoc' && (
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载自由导入工作台...</div>}>
+          <ByocWorkbenchView onNotify={onNotify} />
+        </Suspense>
+      )}
+    </div>
+  );
+};

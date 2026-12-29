@@ -41,7 +41,7 @@ import {
 } from '../../tracks/registry';
 import type { BenchmarkTrackId, ReadingVocabItem, UserProfileRecord } from '../../types/pack';
 import type { CatProfileV8, DailyMinutesV8, V8Manifest } from '../../types/v8';
-import { FsrsCurveSvg } from '../settings/SystemGuideAboutPanel';
+import { FsrsCurveSvg } from '../settings/FsrsCurveSvg';
 import { FirstDayPlacementCard } from './FirstDayPlacementCard';
 
 interface FirstDayExperienceProps {

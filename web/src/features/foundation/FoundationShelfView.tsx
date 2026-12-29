@@ -1,9 +1,9 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import type { FoundationCourseId } from '../../app/Router';
+import type { FoundationStudioId } from '../../app/Router';
 import {
   findFoundationCourseMeta,
-  FOUNDATION_COURSE_GROUPS,
+  FOUNDATION_STUDIOS,
 } from './CourseStudioShell';
 
 export interface FoundationCourseMetric {
@@ -12,16 +12,16 @@ export interface FoundationCourseMetric {
 }
 
 export interface FoundationShelfViewProps {
-  lastCourseId: FoundationCourseId;
-  metrics: Partial<Record<FoundationCourseId, FoundationCourseMetric>>;
-  onOpenCourse: (courseId: FoundationCourseId) => void;
+  lastCourseId: FoundationStudioId;
+  metrics: Partial<Record<FoundationStudioId, FoundationCourseMetric>>;
+  onOpenCourse: (studioId: FoundationStudioId) => void;
   onGoDeck?: () => void;
   totalDeckCardsCount?: number;
 }
 
 /**
- * V8.4a Foundation Course Shelf Lobby (`#/foundation`):
- * Clean 1-line Resume Strip + 4 Course Groups (12 focused course cards, zero nested tab stacks).
+ * V9 L2 Foundation 5 Unified Studios Lobby (`#/foundation`):
+ * Clean 1-line Resume Strip + 5 Unified Studios Grid (`12 → 5` consolidation).
  */
 export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
   lastCourseId,
@@ -30,11 +30,11 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
   onGoDeck,
   totalDeckCardsCount = 0,
 }) => {
-  const resumeCourse = findFoundationCourseMeta(lastCourseId) || FOUNDATION_COURSE_GROUPS[2].courses[0];
-  const resumeMetric = metrics[resumeCourse.id];
+  const resumeStudio = findFoundationCourseMeta(lastCourseId) || FOUNDATION_STUDIOS[2];
+  const resumeMetric = metrics[resumeStudio.id];
 
   return (
-    <div data-foundation-shelf="true" className="space-y-7 animate-fade-up">
+    <div data-foundation-shelf="true" className="space-y-6 animate-fade-up">
       {/* Top Resume Banner */}
       <section
         data-foundation-resume-bar="true"
@@ -42,11 +42,11 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
       >
         <div className="space-y-1 min-w-0">
           <div className="text-xs font-bold text-blue-600 dark:text-blue-400">
-            上次学到 · 点击任意课程卡进入独立专注学习页
+            上次学到 · 五大通用英语底座工坊（跨雅思 / 四六级 / 综合实战 100% 共享记忆库）
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
-              {resumeCourse.icon} {resumeCourse.title}
+              {resumeStudio.icon} {resumeStudio.title}
             </h1>
             {resumeMetric?.metaText && (
               <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300">
@@ -68,8 +68,8 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
           )}
           <button
             type="button"
-            data-foundation-resume-btn={resumeCourse.id}
-            onClick={() => onOpenCourse(resumeCourse.id)}
+            data-foundation-resume-btn={resumeStudio.id}
+            onClick={() => onOpenCourse(resumeStudio.id)}
             className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition"
           >
             <span>继续学习</span>
@@ -78,101 +78,91 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
         </div>
       </section>
 
-      {/* 4 Clean Course Shelf Groups (12 cards total) */}
-      <div className="space-y-6">
-        {FOUNDATION_COURSE_GROUPS.map((group) => {
-          const gridCols =
-            group.courses.length === 4
-              ? 'lg:grid-cols-4'
-              : group.courses.length === 2
-                ? 'lg:grid-cols-2'
-                : 'lg:grid-cols-3';
+      {/* 5 Unified L2 Studios Grid */}
+      <section className="space-y-3">
+        <div className="flex items-baseline justify-between gap-3">
+          <div className="flex items-baseline gap-2.5 min-w-0">
+            <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+              五大通用英语工坊
+            </h2>
+            <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline truncate">
+              去考试专属噪音 · 从词块、语音、句法骨架到句子输出与分级精读一气呵成
+            </span>
+          </div>
+          <span className="text-xs text-slate-400 font-mono shrink-0">
+            {FOUNDATION_STUDIOS.length} 大工坊
+          </span>
+        </div>
 
-          return (
-            <section key={group.id} data-shelf-group={group.id} className="space-y-3">
-              <div className="flex items-baseline justify-between gap-3">
-                <div className="flex items-baseline gap-2.5 min-w-0">
-                  <span className="text-xs font-mono font-extrabold text-blue-600 dark:text-blue-400 shrink-0">
-                    {group.index}
-                  </span>
-                  <h2 className="text-sm font-extrabold text-slate-900 dark:text-white shrink-0">
-                    {group.title}
-                  </h2>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline truncate">
-                    {group.subtitle}
-                  </span>
-                </div>
-                <span className="text-xs text-slate-400 font-mono shrink-0">
-                  {group.courses.length} 门课
-                </span>
-              </div>
-
-              <div className={`grid grid-cols-1 sm:grid-cols-2 ${gridCols} gap-3.5`}>
-                {group.courses.map((course) => {
-                  const metric = metrics[course.id];
-                  const pct = Math.max(0, Math.min(100, metric?.progressPct ?? 0));
-                  return (
-                    <button
-                      key={course.id}
-                      type="button"
-                      data-shelf-course-card={course.id}
-                      onClick={() => onOpenCourse(course.id)}
-                      className="text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 hover:shadow-sm p-4 flex flex-col justify-between gap-4 transition group"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {FOUNDATION_STUDIOS.map((studio) => {
+            const metric = metrics[studio.id];
+            const pct = Math.max(0, Math.min(100, metric?.progressPct ?? 0));
+            return (
+              <button
+                key={studio.id}
+                type="button"
+                data-shelf-course-card={studio.id}
+                data-shelf-studio-card={studio.id}
+                onClick={() => onOpenCourse(studio.id)}
+                className="text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 hover:shadow-sm p-5 flex flex-col justify-between gap-4 transition group"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-lg shrink-0">
+                        {studio.icon}
+                      </span>
+                      <span className="text-xs font-mono font-extrabold text-blue-600 dark:text-blue-400">
+                        {studio.groupIndex}
+                      </span>
+                    </div>
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                        studio.highlight
+                          ? 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      }`}
                     >
-                      <div className="space-y-2.5">
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="w-9 h-9 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-base shrink-0">
-                            {course.icon}
-                          </span>
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                              course.highlight
-                                ? 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
-                                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-                            }`}
-                          >
-                            {course.tag}
-                          </span>
-                        </div>
-                        <div className="space-y-1">
-                          <div
-                            className="text-sm font-extrabold text-slate-900 dark:text-white leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition"
-                            title={course.title}
-                          >
-                            {course.title}
-                          </div>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">
-                            {course.desc}
-                          </p>
-                        </div>
-                      </div>
+                      {studio.tag}
+                    </span>
+                  </div>
+                  <div className="space-y-1">
+                    <div
+                      className="text-base font-extrabold text-slate-900 dark:text-white leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition"
+                      title={studio.title}
+                    >
+                      {studio.title}
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                      {studio.desc}
+                    </p>
+                  </div>
+                </div>
 
-                      <div className="space-y-1.5 pt-2.5 border-t border-slate-100 dark:border-slate-800">
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="text-slate-500 dark:text-slate-400 font-mono truncate">
-                            {metric?.metaText || '随时开始'}
-                          </span>
-                          <span className="font-extrabold text-blue-600 dark:text-blue-400 shrink-0">
-                            进入 →
-                          </span>
-                        </div>
-                        {pct > 0 && (
-                          <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-blue-600 dark:bg-blue-400 transition-all"
-                              style={{ width: `${pct}%` }}
-                            />
-                          </div>
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
-      </div>
+                <div className="space-y-1.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="text-slate-500 dark:text-slate-400 font-mono truncate">
+                      {metric?.metaText || '随时开始'}
+                    </span>
+                    <span className="font-extrabold text-blue-600 dark:text-blue-400 shrink-0">
+                      进入工坊 →
+                    </span>
+                  </div>
+                  {pct > 0 && (
+                    <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-blue-600 dark:bg-blue-400 transition-all"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  )}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 };

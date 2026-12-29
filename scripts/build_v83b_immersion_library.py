@@ -214,6 +214,68 @@ ARTICLES: List[Dict[str, Any]] = [
             "attribution": "IELTS Pilot Original Workplace Essay (CC BY-SA 4.0)",
         },
     },
+    {
+        "articleId": "imm_work_email_b1",
+        "title": "Following Up Politely on Delayed Project Deliverables",
+        "zhTitle": "如何得体跟进延期的跨部门工作交付物",
+        "genre": "workplace_life",
+        "cefr": "B1",
+        "topicTag": "work_economy",
+        "estimatedMinutes": 13,
+        "voiceSlot": "uk_female",
+        "summaryZh": "解析跨团队协作中催推进度而不伤和气的实用邮件结构：重申背景节点、询问具体卡点并提供可执行的替代日期。",
+        "text": (
+            "Waiting on an overdue file from another department is one of the most awkward situations in office communication. "
+            "If you send a blunt message asking why the work is late, colleagues often become defensive. "
+            "On the other hand, staying silent puts your own project schedule at serious risk.\n\n"
+            "A well-structured follow-up email solves both problems by focusing on shared progress rather than blame. "
+            "Begin by replying in the original email thread so the recipient immediately sees the agreed context and attachment history. "
+            "In your opening sentence, state the exact deliverable you are waiting for and explain how it connects to the next milestone, "
+            "such as preparing Thursday's client demonstration.\n\n"
+            "Next, make it easy for your teammate to respond honestly if priorities have shifted. "
+            "Instead of asking an open question like \"Any update?\" offer a concrete check-in: "
+            "ask whether Friday noon is realistic or whether a partial draft is ready for early review today. "
+            "Giving two clear options lowers the mental effort required to reply.\n\n"
+            "Finally, close by asking if any missing information from your side is blocking their progress. "
+            "Assuming good intentions keeps working relationships warm while signalling that the timeline still matters."
+        ),
+        "source": {
+            "origin": "self_generated",
+            "license": "CC BY-SA 4.0",
+            "attribution": "IELTS Pilot Original Workplace Communication Reading (CC BY-SA 4.0)",
+        },
+    },
+    {
+        "articleId": "imm_work_comm_b2",
+        "title": "Giving Constructive Feedback in Document and Project Reviews",
+        "zhTitle": "如何在文档与方案评审中给出建设性反馈",
+        "genre": "workplace_life",
+        "cefr": "B2",
+        "topicTag": "work_economy",
+        "estimatedMinutes": 15,
+        "voiceSlot": "us_male",
+        "summaryZh": "介绍跨职能方案与文档评审中的三条沟通准则：评价文档而非作者、区分阻塞性缺陷与风格偏好、附带可落地的改写建议。",
+        "text": (
+            "Written peer reviews are essential for catching blind spots before a proposal reaches external stakeholders. "
+            "However, poorly phrased comments can turn a routine quality check into unnecessary friction. "
+            "Because written remarks lack vocal warmth and facial cues, brief criticisms often sound harsher on screen than the reviewer intended.\n\n"
+            "Skilled collaborators follow three practical habits when leaving asynchronous feedback. "
+            "First, comment on the document's effect on the reader rather than judging the author's ability. "
+            "Writing \"First-time readers may miss the budget limit in paragraph three\" invites problem solving, "
+            "whereas \"You explained the budget poorly\" triggers defensiveness.\n\n"
+            "Second, label the weight of each suggestion clearly. "
+            "When minor wording preferences are mixed together with critical factual errors, authors struggle to see what truly requires revision before launch. "
+            "Marking whether a note is a blocking issue, an optional polish, or a clarifying question helps teammates allocate their editing time wisely.\n\n"
+            "Third, pair every major critique with a concrete direction forward. "
+            "Pointing out a vague conclusion is helpful, yet proposing a short example sentence or outlining the missing metric moves the draft toward completion. "
+            "Thoughtful feedback strengthens both the final deliverable and mutual trust across the team."
+        ),
+        "source": {
+            "origin": "self_generated",
+            "license": "CC BY-SA 4.0",
+            "attribution": "IELTS Pilot Original Workplace Communication Reading (CC BY-SA 4.0)",
+        },
+    },
 
     # ==================== 2. science_society (A2 / B1 / B2 / C1) ====================
     {
@@ -656,6 +718,442 @@ ARTICLES: List[Dict[str, Any]] = [
     },
 ]
 
+# 2-question anti-spoiler comprehension checks for every article (strictly balanced option lengths: len(correct) <= max(distractors) & 0/1/2 correctIndex)
+COMPREHENSION_CHECKS: Dict[str, List[Dict[str, Any]]] = {
+    "imm_work_a2": [
+        {
+            "questionId": "imm_work_a2_q1",
+            "prompt": "根据文章，为什么工作邮件应该把核心请求放在最前面两句？",
+            "options": [
+                "避免同事漏看截止期或推迟回复",
+                "方便邮件系统自动把整封正文翻译成多种语言",
+                "可以让收件人在不打开附件的情况下直接归档",
+            ],
+            "correctIndex": 0,
+            "explanation": "原文第二、三段指出，长邮件容易让忙碌同事漏掉重点，因此应在前两句直接写明核心请求与截止时间。",
+        },
+        {
+            "questionId": "imm_work_a2_q2",
+            "prompt": "点击发送邮件之前，作者建议做哪项最后检查？",
+            "options": [
+                "把所有短段落合并成一段完整的长文字以显正式",
+                "确认挂对附件并写好礼貌结尾句",
+                "将邮件标题改成简短模糊的提问词来吸引点击",
+            ],
+            "correctIndex": 1,
+            "explanation": "最后一段明确建议发送前通读一遍，确认附件无误并带有礼貌结尾。",
+        },
+    ],
+    "imm_work_b1": [
+        {
+            "questionId": "imm_work_b1_q1",
+            "prompt": "连续几晚少睡一两个小时后，人们为什么仍常常继续熬夜工作？",
+            "options": [
+                "夜间安静的环境能够显著加快大脑处理复杂信息的速度",
+                "短期缺睡会刺激身体分泌更多能量，从而彻底消除小失误",
+                "疲惫者常低估自身专注力下滑程度",
+            ],
+            "correctIndex": 2,
+            "explanation": "第二段指出，睡眠不足的人常低估自己注意力下滑的幅度，结果熬夜工作产出反而低于睡饱后的表现。",
+        },
+        {
+            "questionId": "imm_work_b1_q2",
+            "prompt": "下列哪项做法有助于稳住人体内在生物钟并改善入睡？",
+            "options": [
+                "周末固定时间起床并早晒自然光",
+                "工作日下午晚些时候喝浓咖啡来维持傍晚清醒度",
+                "睡前一小时调亮电子屏幕，提前阅读次日复杂报告",
+            ],
+            "correctIndex": 0,
+            "explanation": "第三、四段说明固定起床时间、早晨晒自然光、睡前调暗屏幕及午后避免咖啡因都有助于规律睡眠。",
+        },
+    ],
+    "imm_work_b2": [
+        {
+            "questionId": "imm_work_b2_q1",
+            "prompt": "高效团队在召集实时会议前会先做什么准备工作？",
+            "options": [
+                "邀请公司所有相关部门全员旁听，确保信息同步无遗漏",
+                "提前传阅列明问题与选项的简报",
+                "把例行进度汇报全部留到会议开头十分钟逐人口头宣读",
+            ],
+            "correctIndex": 1,
+            "explanation": "第二段指出，组织者应在会前分发简短书面简报，交代问题、可行方案与核心待决事项，省去开头铺垫背景的浪费。",
+        },
+        {
+            "questionId": "imm_work_b2_q2",
+            "prompt": "文章认为怎样才算真正完成了一场团队决策会议？",
+            "options": [
+                "每位参会者都在会上发表了完全一致且毫无分歧的意见",
+                "会议时长严格控制在十五分钟以内并立即开启下一场通话",
+                "书面记清决议、责任人与跟进时间",
+            ],
+            "correctIndex": 2,
+            "explanation": "第四段强调，唯有把决议内容、下一步负责人及检查节点用清晰文字写下来，会议才算真正收尾。",
+        },
+    ],
+    "imm_work_c1": [
+        {
+            "questionId": "imm_work_c1_q1",
+            "prompt": "团队维护“决策日志”并记录证伪条件，主要目的是什么？",
+            "options": [
+                "防事后偏误篡改记忆并客观复盘推理",
+                "在项目失败时快速追查最早发言的初级分析师并追究责任",
+                "替代耗时的独立书面评估流程，让资深主管直接拍板定案",
+            ],
+            "correctIndex": 0,
+            "explanation": "第二段说明，区分已核实指标与假设并记录证伪条件，可避免事后偏误改写组织记忆，让复盘聚焦推理质量而非运气。",
+        },
+        {
+            "questionId": "imm_work_c1_q2",
+            "prompt": "文中提到的“事前验尸”练习是如何帮助团队降低风险的？",
+            "options": [
+                "要求全体成员在正式讨论前先服从资深主管给出的基准估算",
+                "先假定方案失败并倒推原因以暴露瓶颈",
+                "在项目上线满十二个月后聘请外部审计团队全面复核财务报表",
+            ],
+            "correctIndex": 1,
+            "explanation": "第四段解释 pre-mortem 是假定方案一年后失败并逆向推导原因，使合理质疑合法化，提前发现运营瓶颈。",
+        },
+    ],
+    "imm_work_email_b1": [
+        {
+            "questionId": "imm_work_email_b1_q1",
+            "prompt": "跟进跨部门延期文件时，为什么建议直接在原邮件串中回复？",
+            "options": [
+                "这样能向管理层公开施压，迫使对方部门为延误承担全部责任",
+                "可以触发邮箱系统的自动置顶提醒，每小时向对方发送弹窗通知",
+                "便于对方直看约定背景与下游节点",
+            ],
+            "correctIndex": 2,
+            "explanation": "第二段指出，在原邮件串中回复能直接呈现既有上下文与附件记录，并交代该交付物与下一里程碑的关联。",
+        },
+        {
+            "questionId": "imm_work_email_b1_q2",
+            "prompt": "相比笼统询问有无进展，作者推荐怎样提问更易获得及时回复？",
+            "options": [
+                "提供两个具体时间或初稿选项供勾选",
+                "附上长达数页的项目甘特图，要求对方逐项重新填写全部排期表",
+                "保持沉默直到截止日过后再一次性发送正式的跨部门延期投诉信",
+            ],
+            "correctIndex": 0,
+            "explanation": "第三段说明，提供如“周五中午是否可行或今日能否先看部分初稿”两个清晰选项能降低对方回复的心理负担。",
+        },
+    ],
+    "imm_work_comm_b2": [
+        {
+            "questionId": "imm_work_comm_b2_q1",
+            "prompt": "为什么在异步文档评审中建议聚焦“读者感受”而非直接评判作者？",
+            "options": [
+                "文字缺语调温度，评判个人易引抵触",
+                "因为外部客户通常会直接查看内部文档上的每一条原始批注记录",
+                "因为大多数审阅者并不了解项目的真实预算上限与核心业务指标",
+            ],
+            "correctIndex": 0,
+            "explanation": "第一、二段指出书面评论缺乏语调温度，聚焦文档对读者的影响能够引导共同解决问题，而非触发抵触情绪。",
+        },
+        {
+            "questionId": "imm_work_comm_b2_q2",
+            "prompt": "审阅者在留言时区分“阻塞性问题”与“可选润色”有什么实际作用？",
+            "options": [
+                "可以让文档协作软件自动删除所有非阻塞性的措辞润色批注",
+                "帮作者分清主次，优先修改关键硬伤",
+                "免去审阅者提供具体改写示例的麻烦，只需指出结论含糊即可",
+            ],
+            "correctIndex": 1,
+            "explanation": "第三段指出，若将细微措辞偏好与严重事实错误混为一谈，作者难以判断上线前真正必须修改的重点。",
+        },
+    ],
+    "imm_sci_a2": [
+        {
+            "questionId": "imm_sci_a2_q1",
+            "prompt": "在暴雨天气里，屋顶绿化对城市排水系统有什么帮助？",
+            "options": [
+                "利用屋顶内置加热垫迅速蒸发积水，让雨水完全不进入土壤层",
+                "把雨水直接快速导向街道下水道，加快路面积水的冲刷排放速度",
+                "土层与根系先吸水再缓释减压",
+            ],
+            "correctIndex": 2,
+            "explanation": "第三段说明，屋顶土壤和植物根系能吸收大量雨水并缓慢释放，避免雨水瞬间涌入拥挤的街道排水沟。",
+        },
+        {
+            "questionId": "imm_sci_a2_q2",
+            "prompt": "关于文中提到的“轻型浅层屋顶绿化”，下列描述哪项正确？",
+            "options": [
+                "质轻土浅且免常护，适合老旧建筑",
+                "土层深厚稳固，能够支撑小型乔木生长并铺设供市民散步的步道",
+                "必须每天人工浇水施肥，因此只适合新建的大型商业办公综合体",
+            ],
+            "correctIndex": 0,
+            "explanation": "第四段对比了两种类型：Extensive roofs 轻且土浅、维护少，适合老建筑；Intensive roofs 土深可种小树设步道。",
+        },
+    ],
+    "imm_sci_b1": [
+        {
+            "questionId": "imm_sci_b1_q1",
+            "prompt": "面对泥泞缺氧的潮间带滩涂，许多红树林演化出了怎样的生存结构？",
+            "options": [
+                "在海底深处长出完全密封的球状根，彻底隔绝海水与空气接触",
+                "长出高于水面的拱形气生根助呼吸",
+                "在每次大潮来临前迅速脱落全部叶片，靠树干储存的淡水度过旱季",
+            ],
+            "correctIndex": 1,
+            "explanation": "第二段解释潮滩淤泥缺氧，红树长出高于水面的高拱形气生根，即使涨潮也能正常呼吸。",
+        },
+        {
+            "questionId": "imm_sci_b1_q2",
+            "prompt": "健康的红树林能为沿海人类社区带来什么重要保护？",
+            "options": [
+                "将近海高盐度海水彻底淡化为可供居民直接饮用的天然地下淡水",
+                "阻挡热带阳光直射海面，使近岸浅海区域常年保持低温冰凉状态",
+                "风暴时消浪防洪防侵蚀并长期固碳",
+            ],
+            "correctIndex": 2,
+            "explanation": "第三段指出红树林粗壮树干和根系能消浪防洪防侵蚀，且土壤能封存大量碳达数百年。",
+        },
+    ],
+    "imm_sci_b2": [
+        {
+            "questionId": "imm_sci_b2_q1",
+            "prompt": "火星表面广泛存在“水铁矿”，这一发现为何具有重要科学意义？",
+            "options": [
+                "它形成于凉爽富水环境，佐证远古有水",
+                "水铁矿只能在极度干燥高温的火山口生成，推翻了火星曾有海洋的猜想",
+                "水铁矿会在短短数百万年内彻底分解，说明火星如今仍在频繁降雨",
+            ],
+            "correctIndex": 0,
+            "explanation": "第二段说明，与干热环境形成的赤铁矿不同，水铁矿在凉爽富水环境中快速形成，强化了火星远古富含液态水的证据。",
+        },
+        {
+            "questionId": "imm_sci_b2_q2",
+            "prompt": "科研团队是如何在地球上验证这一火星矿物假说的？",
+            "options": [
+                "直接化验了最新一艘火星采样返回飞船带回地球的真实火星岩石颗粒",
+                "配制模拟尘埃测光谱并与探测器比对",
+                "利用地面大型射电望远镜穿透火星极地冰盖，探测深层地下液态水湖泊",
+            ],
+            "correctIndex": 1,
+            "explanation": "第三段指出研究团队在实验室人工混合微细尘埃并测量反射光谱，与轨道器及火星车观测数据高度吻合；真实采样返回尚待未来任务。",
+        },
+    ],
+    "imm_sci_c1": [
+        {
+            "questionId": "imm_sci_c1_q1",
+            "prompt": "认知心理学认为，边听讲座边回消息时大脑实际上在发生什么？",
+            "options": [
+                "左右脑分别独立并行处理两项复杂语言任务，整体认知耗能完全不变",
+                "工作记忆容量在外部压力下自动翻倍，从而彻底抵消弹窗通知的干扰",
+                "注意力来回快速切换并产生重建损耗",
+            ],
+            "correctIndex": 2,
+            "explanation": "第一、二段指出大脑极少同时并行处理两项高要求语言任务，所谓多任务其实是高损耗的快速任务切换。",
+        },
+        {
+            "questionId": "imm_sci_c1_q2",
+            "prompt": "为什么碎片化的注意力对语言习得与深度阅读的伤害尤为显著？",
+            "options": [
+                "信息困于浅层加工，难转入长时记忆",
+                "频繁静音通知会导致学习者逐渐丧失在嘈杂环境中提取核心词汇的能力",
+                "一次只打开一个浏览器标签页会严重限制学习者查阅多语种同义词的广度",
+            ],
+            "correctIndex": 0,
+            "explanation": "第三段阐明词汇转入持久长时记忆需要持续的精细复述，注意力碎片化会让信息困在浅层加工，只觉眼熟却无法可靠提取。",
+        },
+    ],
+    "imm_spch_a2": [
+        {
+            "questionId": "imm_spch_a2_q1",
+            "prompt": "作者为什么把学习动力比作“天气”？",
+            "options": [
+                "因为只要提前查看计划表，每个人都能精准预测下一周的学习热情",
+                "动力忽高忽低，疲惫时便会突然消失",
+                "因为早晨在户外阳光下朗读英语的效果永远优于夜晚在书桌前默读",
+            ],
+            "correctIndex": 1,
+            "explanation": "第二段比喻动力像天气，有些早晨明媚，疲惫傍晚却毫无预警地消失，依赖一时热情的计划遇忙必断。",
+        },
+        {
+            "questionId": "imm_spch_a2_q2",
+            "prompt": "为了让英语学习在最忙碌的日子里也能坚持下来，作者给出了什么建议？",
+            "options": [
+                "每逢周日集中看三小时教学视频，把整周的学习任务一次性提前学完",
+                "买一本足够厚重的权威教材放在书桌显眼处，用来时刻督促自己发奋",
+                "缩小到每天专注十五分钟并稳步重复",
+            ],
+            "correctIndex": 2,
+            "explanation": "第三、四段建议把每日目标缩小到早饭后或通勤途中专注 15 分钟，一年累计可达 90 小时以上。",
+        },
+    ],
+    "imm_spch_b1": [
+        {
+            "questionId": "imm_spch_b1_q1",
+            "prompt": "当城市让街道放慢车速、增加步行空间时，街边商铺往往会发生什么？",
+            "options": [
+                "行人放慢脚步驻足留意，商铺更活跃",
+                "由于过境机动车车速大幅下降，沿街店铺很快失去绝大部分日常客流",
+                "货运车辆与急救车被彻底禁止进入街区，导致日常物资配送完全中断",
+            ],
+            "correctIndex": 0,
+            "explanation": "第三段指出实证结果常与怀疑者相反：司机以时速五十公里掠过橱窗，而慢下来的行人会留意店铺并驻足消费。",
+        },
+        {
+            "questionId": "imm_spch_b1_q2",
+            "prompt": "作者倡导“围绕人而非仅围绕汽车设计城市”的最终目标是什么？",
+            "options": [
+                "通过高额交通罚款惩罚所有私家车主，在城乡范围内全面取消机动车通行",
+                "兼顾必要行车功能，恢复人本街道平衡",
+                "持续拓宽城市中心主干道车道数量，彻底消除早晚高峰期的机动车拥堵",
+            ],
+            "correctIndex": 1,
+            "explanation": "第四段明确指出汽车在急救、配送和乡村出行中仍不可或缺，目标不是惩罚司机，而是恢复以人为本的平衡。",
+        },
+    ],
+    "imm_spch_b2": [
+        {
+            "questionId": "imm_spch_b2_q1",
+            "prompt": "肯尼迪在演讲中表示，人类探索太空应当秉持怎样的愿景？",
+            "options": [
+                "赶在其他国家之前在月球表面建立军事防御基地，以掌控太空主导权",
+                "等所有太空探索风险彻底消除、技术变得轻而易举之后再启动登月工程",
+                "让太空承载求知仪器与和平科学合作",
+            ],
+            "correctIndex": 2,
+            "explanation": "第二、三段强调太空不应被敌对征服旗帜或大规模杀伤性武器占据，而应承载自由和平与求知合作。",
+        },
+        {
+            "questionId": "imm_spch_b2_q2",
+            "prompt": "选择在十年内登月正是因为这项挑战“艰难”，其深层意义在于什么？",
+            "options": [
+                "能凝聚并检验人类最顶尖的精力与技艺",
+                "只有耗资巨大的艰难工程才能淘汰传统制造业并替代核能技术的地位",
+                "艰难的长期目标可以让公众不必关注十年之内的短期科研进展与得失",
+            ],
+            "correctIndex": 0,
+            "explanation": "第四段名句指出：正因为艰难，这一目标才能组织并衡量人类最优秀的精力与技艺。",
+        },
+    ],
+    "imm_spch_c1": [
+        {
+            "questionId": "imm_spch_c1_q1",
+            "prompt": "罗斯福在演说中对“冷嘲热讽的旁观批评者”持什么态度？",
+            "options": [
+                "认为学识渊博的旁观者保持冷峻挑剔，能有效防止实干家犯下低级错误",
+                "自己不尝试却嘲讽他人是狭隘不健康的",
+                "主张只要结果未能取得最终胜利，高尚的尝试与冷漠的旁观本质上并无二致",
+            ],
+            "correctIndex": 1,
+            "explanation": "第一、二段严厉批判以犬儒冷笑面对生活的人，指出自己从不敢尝试却挑剔实干者是狭隘心智的明证。",
+        },
+        {
+            "questionId": "imm_spch_c1_q2",
+            "prompt": "根据第三段，真正的荣誉应当归属于怎样的人？",
+            "options": [
+                "站在场外精准指出强者在哪里绊倒、事后总结如何能做得更完美的人",
+                "确保万无一失、从未出现任何失误与短板才肯谨慎出手的完美主义者",
+                "置身赛场虽有跌倒仍热忱奋战的实干者",
+            ],
+            "correctIndex": 2,
+            "explanation": "第三段核心名段指出荣誉属于真正在竞技场中满脸尘土汗血、虽有失误却勇毅实干的人，即便失败也是在勇敢进取中落败。",
+        },
+    ],
+    "imm_stor_a2": [
+        {
+            "questionId": "imm_stor_a2_q1",
+            "prompt": "故事开头，三个儿子都很聪明强壮，为什么家里的活总是半途而废？",
+            "options": [
+                "他们总为琐事争吵，无法达成一致",
+                "村里长期缺少修补屋顶和粉刷木栅栏所需的柳木材料与结实麻绳",
+                "老木匠年事已高，坚持要求三个儿子必须各自独立完成不同的重活",
+            ],
+            "correctIndex": 0,
+            "explanation": "第一段交代三兄弟聪明强壮却总为琐事争执，互不妥协，导致一半工作半途而废。",
+        },
+        {
+            "questionId": "imm_stor_a2_q2",
+            "prompt": "老木匠先让儿子折整捆柳枝、再解绳每人折一根，想传达什么道理？",
+            "options": [
+                "做精细木工活时应该挑选粗壮的硬木，而不能使用容易折断的细柳枝",
+                "孤立内斗易受挫，耐心尊重合作才强大",
+                "家中遇到意见分歧时应当通过比拼力气来决定由长子还是幼子发号施令",
+            ],
+            "correctIndex": 1,
+            "explanation": "第四段父亲点明寓意：各自争斗时微小的困难也能击垮计划，怀着耐心与尊重携手合作则远比单打独斗强大。",
+        },
+    ],
+    "imm_stor_b1": [
+        {
+            "questionId": "imm_stor_b1_q1",
+            "prompt": "圣诞节前夜，德拉和吉姆各自做出了怎样的牺牲来准备礼物？",
+            "options": [
+                "德拉辞去了公寓里的日常工作，吉姆则向祖父借钱买了一块全新金怀表",
+                "两人事先商量好各自卖掉一件旧家具，共同出资买下发梳和白金怀表链",
+                "德拉卖长发买表链，吉姆卖金表买发梳",
+            ],
+            "correctIndex": 2,
+            "explanation": "第三、四段揭示反转：德拉剪掉秀发换得二十美元买了白金表链，而吉姆卖掉金怀表买了德拉心仪已久的发梳。",
+        },
+        {
+            "questionId": "imm_stor_b1_q2",
+            "prompt": "虽然礼物暂时都用不上，结尾为什么说两人证明了“比黄金更珍贵的东西”？",
+            "options": [
+                "甘愿舍弃挚爱宝物，印证了深沉的爱",
+                "白金表链与精美发梳在节日过后的二手市场上依然能够卖出高昂价格",
+                "他们意识到今后不再需要购买任何节日礼物，可以省下全部日常开支",
+            ],
+            "correctIndex": 0,
+            "explanation": "最后一句指出，尽管两件礼物眼下都无法使用，但双方的牺牲印证了远比黄金富足的真挚情感。",
+        },
+    ],
+    "imm_stor_b2": [
+        {
+            "questionId": "imm_stor_b2_q1",
+            "prompt": "市政议员夸雕像美如风向标，却紧接着补一句“只是没那么实用”，为什么？",
+            "options": [
+                "他发现雕像剑柄上的红宝石和眼睛上的蓝宝石其实只是廉价的染色玻璃",
+                "既想博取艺术名声，又怕被看作不务实",
+                "他希望市政厅尽快把高柱上的雕像拆掉，改建成一座能测风向的气象塔",
+            ],
+            "correctIndex": 1,
+            "explanation": "第一段王尔德用反讽笔法写道：议员想赢得有艺术品位的名声，却又生怕被人认为不讲实际，于是赶紧补上一句功利评价。",
+        },
+        {
+            "questionId": "imm_stor_b2_q2",
+            "prompt": "小燕子夜晚飞抵城市后，为什么决定落脚在快乐王子雕像双脚之间？",
+            "options": [
+                "因为它的同伴六周前就约定好在这座雕像下汇合，再一同飞往埃及过冬",
+                "因为大教堂门口的慈善学校孩子们热情邀请它留在城中心躲避夜间寒风",
+                "看中雕像位置高敞且空气清新宜歇宿",
+            ],
+            "correctIndex": 2,
+            "explanation": "第三段描写小燕子看到高柱上的雕像，赞叹那里位置极佳、新鲜空气充足，便落在王子双脚之间准备歇宿。",
+        },
+    ],
+    "imm_stor_c1": [
+        {
+            "questionId": "imm_stor_c1_q1",
+            "prompt": "天空明明万里无云，育空小径上的白天为什么依然笼罩着阴郁与昏暗？",
+            "options": [
+                "极地隆冬多日无日出，晴昼亦显灰暗",
+                "冰封河面上升起的浓厚水雾遮蔽了密林，预示着午后即将爆发猛烈暴风雪",
+                "旅人佩戴的怀表早已在严寒中停摆，使他误把清晨黎明当成了正午时分",
+            ],
+            "correctIndex": 0,
+            "explanation": "第一、二段交代天空虽无云，但太阳已连续多日未露面，还要再过几天才会在南方天际线短暂一现。",
+        },
+        {
+            "questionId": "imm_stor_c1_q2",
+            "prompt": "杰克·伦敦在第三段指出这位旅人“缺乏想象力”，具体指的是什么？",
+            "options": [
+                "他动作迟缓笨拙，在陡峭河岸上完全辨认不出通往东侧林地的模糊小径",
+                "只觉严寒难受，未能洞察背后的致命危机",
+                "他从未听说过育空河冰层下暗流的传说，也欣赏不了白雪起伏的自然美景",
+            ],
+            "correctIndex": 1,
+            "explanation": "第三段点明题眼：他对生活表象反应敏捷，却看不透事物深层意味——零下五十度对他而言只是“冷和不舒服”，仅此而已。",
+        },
+    ],
+}
+
 
 def count_en_words(text: str) -> int:
     return len(re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*", text or ""))
@@ -805,6 +1303,7 @@ def build_articles(articles: List[Dict[str, Any]], force_audio: bool = False) ->
                 "startSec": start_sec,
                 "endSec": end_sec,
                 "text": s_text,
+                "sentenceIndices": [idx],
             })
             concat_entries.append(pcm_wav)
             cursor += dur
@@ -845,6 +1344,9 @@ def build_articles(articles: List[Dict[str, Any]], force_audio: bool = False) ->
         if mp3_out.stat().st_size > 2 * 1024 * 1024:
             raise RuntimeError(f"MP3 exceeds 2 MB limit: {mp3_out} ({size_kb} KB)")
 
+        comp_qs = COMPREHENSION_CHECKS.get(aid, [])
+        assert len(comp_qs) >= 2, f"Missing comprehensionQuestions for {aid}"
+
         built_articles.append({
             "articleId": aid,
             "title": art["title"],
@@ -861,12 +1363,13 @@ def build_articles(articles: List[Dict[str, Any]], force_audio: bool = False) ->
             "voice": voice,
             "durationSec": total_dur,
             "cues": cues,
+            "comprehensionQuestions": comp_qs,
             "source": art["source"],
         })
 
     pack = {
         "packId": "v8_immersion_library",
-        "version": "8.3.0",
+        "version": "9.0.0",
         "totalArticles": len(built_articles),
         "genres": GENRE_META,
         "articles": built_articles,

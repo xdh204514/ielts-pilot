@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen, BookPlus, Check } from 'lucide-react';
 import { ContextualTutorDrawer } from '../components/ContextualTutorDrawer';
 import { DualModeSentenceBuilder } from '../components/DualModeSentenceBuilder';
 import { LookupText } from '../components/LookupText';
 import { Tooltip } from '../components/Tooltip';
 import {
+  addOrGetFsrsCard,
   db,
   getStudyDayKey,
   loadV8Sentences100,
@@ -76,6 +77,18 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
   const [optimisticSolved, setOptimisticSolved] = useState<Record<string, boolean>>({});
   const s100ProgressRows =
     useLiveQuery(() => db.itemProgress.where('module').equals('sentences100').toArray(), []) ?? [];
+  const allFsrsCards = useLiveQuery(() => db.fsrsCards.toArray(), []) ?? [];
+
+  const enrolledLookup = useMemo(() => {
+    const itemIds = new Set(allFsrsCards.map((c) => c.itemId));
+    const vocabWords = new Set(
+      allFsrsCards
+        .filter((c) => c.cardType === 'vocab')
+        .map((c) => (c.snapshot.word || '').trim().toLowerCase())
+        .filter(Boolean)
+    );
+    return { itemIds, vocabWords };
+  }, [allFsrsCards]);
 
   const solvedSet = useMemo(() => {
     const merged: Record<string, boolean> = { ...optimisticSolved };
@@ -327,7 +340,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                 )}
               </div>
 
-              <div className="flex items-center gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
                 <button
                   type="button"
                   onClick={() => setBackboneOn((v) => !v)}
@@ -348,6 +361,48 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                 >
                   🔊 朗读
                 </button>
+                {(() => {
+                  const sentenceItemId = `s100:${currentSentence.sentenceId}`;
+                  const isSentenceEnrolled = enrolledLookup.itemIds.has(sentenceItemId);
+                  return (
+                    <button
+                      type="button"
+                      data-s100-enroll-sentence={currentSentence.sentenceId}
+                      disabled={isSentenceEnrolled}
+                      onClick={async () => {
+                        const res = await addOrGetFsrsCard({
+                          itemId: sentenceItemId,
+                          source: `100句长难句 · ${currentSentence.category}`,
+                          cardType: 'sentence',
+                          snapshot: {
+                            word: currentSentence.sentenceId,
+                            cardKind: 'sentence_build',
+                            prompt: currentSentence.zhTranslation,
+                            answers: [currentSentence.fullSentence],
+                            detail: `${currentSentence.category}｜${currentSentence.analysisTip}`,
+                          },
+                        });
+                        onNotify(
+                          res.created
+                            ? `已将长难句 ${currentSentence.sentenceId} 加入 FSRS 复习本！`
+                            : `长难句 ${currentSentence.sentenceId} 已在复习本中。`
+                        );
+                      }}
+                      className={`px-3 py-1.5 rounded-xl font-extrabold inline-flex items-center gap-1 transition ${
+                        isSentenceEnrolled
+                          ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
+                          : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                      }`}
+                    >
+                      {isSentenceEnrolled ? (
+                        <Check className="w-3.5 h-3.5" />
+                      ) : (
+                        <BookPlus className="w-3.5 h-3.5" />
+                      )}
+                      <span>{isSentenceEnrolled ? '长难句已入库' : '+ 长难句入复习本'}</span>
+                    </button>
+                  );
+                })()}
               </div>
             </div>
 
@@ -429,31 +484,89 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
 
             {currentSentence.keyVocab.length > 0 && (
               <div className="flex flex-wrap gap-2 text-xs">
-                {currentSentence.keyVocab.map((kv) => (
-                  <button
-                    key={kv.word}
-                    type="button"
-                    onClick={() => playPronunciation({ text: kv.word, wordOnly: kv.word })}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-600/10 font-medium"
-                  >
-                    <strong className="font-mono">{kv.word}</strong> {kv.zh} 🔊
-                  </button>
-                ))}
+                {currentSentence.keyVocab.map((kv) => {
+                  const lower = kv.word.trim().toLowerCase();
+                  const vocabItemId = `s100_vocab:${lower}`;
+                  const alreadyEnrolled =
+                    enrolledLookup.itemIds.has(vocabItemId) || enrolledLookup.vocabWords.has(lower);
+                  return (
+                    <div
+                      key={kv.word}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => playPronunciation({ text: kv.word, wordOnly: kv.word })}
+                        className="hover:text-blue-600 font-medium"
+                      >
+                        <strong className="font-mono">{kv.word}</strong> {kv.zh} 🔊
+                      </button>
+                      <button
+                        type="button"
+                        data-s100-enroll-vocab={kv.word}
+                        onClick={async () => {
+                          const res = await addOrGetFsrsCard({
+                            itemId: vocabItemId,
+                            source: `100句长难句 · ${currentSentence.sentenceId}`,
+                            cardType: 'vocab',
+                            snapshot: {
+                              word: kv.word,
+                              cardKind: 'reading_synonym',
+                              prompt: kv.word,
+                              answers: [kv.zh],
+                              zhHint: kv.zh,
+                              contextSentence: currentSentence.fullSentence,
+                              detail: `长难句 ${currentSentence.sentenceId}｜${kv.zh}`,
+                            },
+                            encounter: {
+                              sourceLabel: `长难句拆解 · ${currentSentence.sentenceId}`,
+                              sentence: currentSentence.fullSentence,
+                            },
+                          });
+                          onNotify(
+                            res.created
+                              ? `已将核心词「${kv.word}」连同长难句语境加入 FSRS 复习本！`
+                              : `已将本句语境补充到「${kv.word}」的词卡例句记录！`
+                          );
+                        }}
+                        className={`ml-1 px-1.5 py-0.5 rounded font-bold text-[11px] transition ${
+                          alreadyEnrolled
+                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                            : 'bg-blue-600 hover:bg-blue-700 text-white'
+                        }`}
+                      >
+                        {alreadyEnrolled ? '✓ 已收' : '+ 收词'}
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             )}
 
             <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => setShowBuilder((v) => !v)}
-                className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold shadow-2xs"
-              >
-                {showBuilder ? '收起回译组装台' : '✍️ 遮住原句 · 亲手用双模连词成句回译一遍（检验真懂）'}
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-s100-toggle-builder="true"
+                  onClick={() => setShowBuilder((v) => !v)}
+                  className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold shadow-2xs"
+                >
+                  {showBuilder ? '收起回译组装台' : '✍️ 遮住原句 · 完成双模回译方可点亮已掌握'}
+                </button>
+                {solvedSet[currentSentence.sentenceId] && (
+                  <span
+                    data-s100-mastered-badge={currentSentence.sentenceId}
+                    className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold"
+                  >
+                    ✓ 已通过回译掌握
+                  </span>
+                )}
+              </div>
 
               <div className="flex items-center gap-2 text-xs">
                 <button
                   type="button"
+                  data-s100-prev-btn="true"
                   onClick={() => {
                     const curIdx = filteredSentences.findIndex(
                       (x) => x.sentenceId === currentSentence.sentenceId
@@ -469,8 +582,8 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                 </button>
                 <button
                   type="button"
+                  data-s100-next-btn="true"
                   onClick={() => {
-                    markCurrentSolved();
                     const curIdx = filteredSentences.findIndex(
                       (x) => x.sentenceId === currentSentence.sentenceId
                     );
@@ -479,9 +592,9 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                       setShowBuilder(false);
                     }
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-blue-500 font-extrabold"
                 >
-                  已吃透 · 下一句 →
+                  下一句 →
                 </button>
               </div>
             </div>

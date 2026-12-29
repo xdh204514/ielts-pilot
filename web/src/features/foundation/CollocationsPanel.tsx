@@ -32,6 +32,7 @@ export type CollocationsStudioMode = 'general' | 'collocations' | 'paraphrase';
 export interface CollocationsPanelProps {
   initialMode?: CollocationsStudioMode;
   pureEnglishMode?: boolean;
+  hideParaphraseTab?: boolean;
   targetLevel?: TargetLevelV8;
   /** Optional pre-injected pack (used by unit tests) */
   initialGeneralChunksPack?: V8GeneralChunksPack;
@@ -52,6 +53,7 @@ type GeneralLevelFilter = (typeof GENERAL_LEVELS)[number];
 export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
   initialMode,
   pureEnglishMode = false,
+  hideParaphraseTab = false,
   targetLevel,
   initialGeneralChunksPack,
   onGoDeck,
@@ -113,12 +115,11 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
   const enrolledCollocCards =
     useLiveQuery(() => db.fsrsCards.where('cardType').equals('colloc').toArray(), []) ?? [];
 
+  // V9 L2 Isolation: pure IELTS Task 1 chart collocations (`wcolloc_d01` / `examScope === 'ielts'`)
+  // are permanently sunk into L3-IELTS Writing (`BenchmarkArenaHub`), never shown in L2 Foundation!
   const visibleChapters = useMemo(() => {
-    return rawCollocChapters.filter((c) => {
-      if (pureEnglishMode && c.examScope === 'ielts') return false;
-      return true;
-    });
-  }, [rawCollocChapters, pureEnglishMode]);
+    return rawCollocChapters.filter((c) => c.chapterId !== 'wcolloc_d01' && c.examScope !== 'ielts');
+  }, [rawCollocChapters]);
 
   const totalVisibleCollocCount = useMemo(
     () => visibleChapters.reduce((sum, c) => sum + c.itemCount, 0),
@@ -126,11 +127,8 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
   );
 
   const visibleTopicChips = useMemo(
-    () =>
-      pureEnglishMode
-        ? UNIFIED_TOPIC_LIST.filter((t) => t !== 'data_process')
-        : UNIFIED_TOPIC_LIST,
-    [pureEnglishMode]
+    () => UNIFIED_TOPIC_LIST.filter((t) => t !== 'data_process'),
+    []
   );
 
   const filteredChapters = useMemo(() => {
@@ -255,18 +253,20 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
           >
             学术与写作搭配（{totalVisibleCollocCount} 组）
           </button>
-          <button
-            type="button"
-            data-colloc-mode="paraphrase"
-            onClick={() => setMode('paraphrase')}
-            className={`px-3 py-1.5 rounded-lg transition ${
-              mode === 'paraphrase'
-                ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                : 'text-slate-500'
-            }`}
-          >
-            英英同义替换
-          </button>
+          {!hideParaphraseTab && (
+            <button
+              type="button"
+              data-colloc-mode="paraphrase"
+              onClick={() => setMode('paraphrase')}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                mode === 'paraphrase'
+                  ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
+                  : 'text-slate-500'
+              }`}
+            >
+              英英同义替换
+            </button>
+          )}
         </div>
 
         {onGoDeck && (
@@ -610,58 +610,86 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
                     </div>
 
                     {isExpanded && chapterPhrases.length > 0 && (
-                      <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-1.5 max-h-64 overflow-y-auto">
+                      <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-2 max-h-80 overflow-y-auto">
                         {chapterPhrases.map((it) => {
                           const already = enrolledCollocItemIds.has(it.itemId);
                           return (
                             <div
                               key={it.itemId}
-                              className="p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2"
+                              data-academic-colloc-item={it.itemId}
+                              className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 space-y-1.5"
                             >
-                              <div className="min-w-0 space-y-0.5">
-                                <div className="font-mono font-bold text-slate-900 dark:text-white leading-snug">
-                                  {it.phrase}
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="min-w-0 space-y-0.5">
+                                  <div className="font-mono font-bold text-slate-900 dark:text-white leading-snug">
+                                    {it.phrase}
+                                  </div>
+                                  <div className="text-[11px] text-slate-500">{it.zh}</div>
                                 </div>
-                                <div className="text-[11px] text-slate-500">{it.zh}</div>
+                                <div className="flex items-center gap-1 shrink-0">
+                                  <button
+                                    type="button"
+                                    title="朗读短语"
+                                    onClick={() => playPronunciation({ text: it.phrase, rate: 0.96 })}
+                                    className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 hover:text-blue-600"
+                                  >
+                                    <Volume2 className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={already}
+                                    onClick={async () => {
+                                      await addOrGetFsrsCard({
+                                        itemId: it.itemId,
+                                        source: c.title,
+                                        cardType: 'colloc',
+                                        snapshot: {
+                                          word: it.phrase,
+                                          cardKind: 'writing_collocation',
+                                          prompt: it.zh,
+                                          answers: [it.phrase],
+                                          clozePattern: buildClozePattern(it.phrase),
+                                          contextSentence: it.exampleEn,
+                                          frontClozeSentence: it.clozeSentence,
+                                          topicTag: it.topicTag,
+                                          detail: it.exampleZh ? `${c.title}｜${it.exampleZh}` : c.title,
+                                        },
+                                      });
+                                      onNotify(`已收录短语「${it.phrase}」连同双语例句到复习本！`);
+                                    }}
+                                    className={`px-2 py-1 rounded-lg text-[11px] font-bold ${
+                                      already
+                                        ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                                        : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                                    }`}
+                                  >
+                                    {already ? '✓ 已收' : '+ 收录'}
+                                  </button>
+                                </div>
                               </div>
-                              <div className="flex items-center gap-1 shrink-0">
-                                <button
-                                  type="button"
-                                  title="朗读短语"
-                                  onClick={() => playPronunciation({ text: it.phrase, rate: 0.96 })}
-                                  className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 hover:text-blue-600"
+                              {it.exampleEn && (
+                                <div
+                                  data-academic-colloc-example={it.itemId}
+                                  className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 space-y-0.5"
                                 >
-                                  <Volume2 className="w-3.5 h-3.5" />
-                                </button>
-                                <button
-                                  type="button"
-                                  disabled={already}
-                                  onClick={async () => {
-                                    await addOrGetFsrsCard({
-                                      itemId: it.itemId,
-                                      source: c.title,
-                                      cardType: 'colloc',
-                                      snapshot: {
-                                        word: it.phrase,
-                                        cardKind: 'writing_collocation',
-                                        prompt: it.zh,
-                                        answers: [it.phrase],
-                                        clozePattern: buildClozePattern(it.phrase),
-                                        topicTag: it.topicTag,
-                                        detail: c.title,
-                                      },
-                                    });
-                                    onNotify(`已收录短语「${it.phrase}」到复习本！`);
-                                  }}
-                                  className={`px-2 py-1 rounded-lg text-[11px] font-bold ${
-                                    already
-                                      ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                                  }`}
-                                >
-                                  {already ? '✓ 已收' : '+ 收录'}
-                                </button>
-                              </div>
+                                  <div className="flex items-start justify-between gap-2">
+                                    <div className="font-serif text-xs text-slate-800 dark:text-slate-100 leading-relaxed min-w-0">
+                                      <LookupText text={it.exampleEn} />
+                                    </div>
+                                    <button
+                                      type="button"
+                                      title="朗读例句"
+                                      onClick={() => playPronunciation({ text: it.exampleEn!, rate: 0.96 })}
+                                      className="p-1 rounded text-slate-400 hover:text-blue-600 shrink-0"
+                                    >
+                                      <Volume2 className="w-3 h-3" />
+                                    </button>
+                                  </div>
+                                  {it.exampleZh && (
+                                    <div className="text-[11px] text-slate-500">{it.exampleZh}</div>
+                                  )}
+                                </div>
+                              )}
                             </div>
                           );
                         })}

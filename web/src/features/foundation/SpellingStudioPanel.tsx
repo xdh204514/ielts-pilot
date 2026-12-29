@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import React, { useMemo } from 'react';
+import { navigateHash } from '../../app/Router';
 import { IELTS_ONLY_SPELLING_ATOMS } from '../../engine/localPlannerL0';
 import type { AtomProgressRecord, ClinicSpellingUnit } from '../../types/v8';
 
@@ -11,10 +11,10 @@ export interface SpellingStudioPanelProps {
 }
 
 /**
- * V8.4a Independent Focused Studio: General High-Frequency Spelling Rules (`spelling`).
- * - Primary grid shows the 3 universal English spelling rule units.
- * - When `!pureEnglishMode`, provides a lightweight collapsed bottom shortcut to the 3 Section 1 format units.
- * - When `pureEnglishMode === true`, Section 1 exam units are completely hidden.
+ * V9 L2 General English Spelling Patterns Panel (`SoundSpellingStudioView` Tab 3):
+ * - Renders ONLY the 3 universal English spelling pattern units (`spell_plurals`, `spell_double_consonant`, `spell_silent_suffixes`).
+ * - The 3 IELTS Section 1 format units (`spell_letters_postcodes`, `spell_dates_days`, `spell_numbers_currency`)
+ *   are permanently sunk into `L3-IELTS` Listening (`BenchmarkArenaHub`).
  */
 export const SpellingStudioPanel: React.FC<SpellingStudioPanelProps> = ({
   units,
@@ -22,17 +22,10 @@ export const SpellingStudioPanel: React.FC<SpellingStudioPanelProps> = ({
   pureEnglishMode = false,
   onOpenClinicAtom,
 }) => {
-  const [showSection1, setShowSection1] = useState(false);
-
-  const { generalUnits, ieltsSection1Units } = useMemo(() => {
-    const general: ClinicSpellingUnit[] = [];
-    const examOnly: ClinicSpellingUnit[] = [];
-    for (const u of units) {
-      if (IELTS_ONLY_SPELLING_ATOMS.has(u.atomId)) examOnly.push(u);
-      else general.push(u);
-    }
-    return { generalUnits: general, ieltsSection1Units: examOnly };
-  }, [units]);
+  const generalUnits = useMemo(
+    () => units.filter((u) => !IELTS_ONLY_SPELLING_ATOMS.has(u.atomId)),
+    [units]
+  );
 
   const renderUnitCard = (u: ClinicSpellingUnit) => {
     const prog = atomStatusMap.get(u.atomId);
@@ -75,41 +68,28 @@ export const SpellingStudioPanel: React.FC<SpellingStudioPanelProps> = ({
   };
 
   return (
-    <div data-spelling-studio="true" className="space-y-5">
+    <div data-spelling-studio="true" className="space-y-4">
       <div className="space-y-3">
-        <div className="text-xs text-slate-500">
-          聚焦日常英文高频拼写规律（{generalUnits.length} 组通用拼写诊所）：每组包含要点速览、听写演练与规则巩固卡沉淀。
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span>
+            聚焦通用英文高频拼写规律（{generalUnits.length} 组：名词复数变形、双写辅音规则、不发音字母与后缀规律），每组含规则图解、听写演练与 FSRS 要点卡沉淀。
+          </span>
+          {!pureEnglishMode && (
+            <button
+              type="button"
+              data-spelling-go-ielts-s1="true"
+              onClick={() => navigateHash('#/benchmark/ielts/listening')}
+              className="text-amber-700 dark:text-amber-300 font-bold hover:underline shrink-0"
+            >
+              雅思听力 S1 填表格式专项（邮编 / 日期 / 金额）已归入雅思实战 →
+            </button>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           {generalUnits.map(renderUnitCard)}
         </div>
       </div>
-
-      {/* Lightweight collapsed shortcut for IELTS Section 1 format units (hidden in pureEnglishMode) */}
-      {!pureEnglishMode && ieltsSection1Units.length > 0 && (
-        <div
-          data-spelling-section1-fold="true"
-          className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 overflow-hidden text-xs"
-        >
-          <button
-            type="button"
-            data-spelling-section1-toggle="true"
-            onClick={() => setShowSection1((v) => !v)}
-            className="w-full px-4 py-3 flex items-center justify-between gap-2 font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 transition"
-          >
-            <span>
-              雅思听力 Section 1 专练捷径（{ieltsSection1Units.length} 组：数字金额 / 日期星期 / 英式邮编）
-            </span>
-            {showSection1 ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
-          </button>
-          {showSection1 && (
-            <div className="p-4 pt-1 grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-slate-200/70 dark:border-slate-800">
-              {ieltsSection1Units.map(renderUnitCard)}
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 };

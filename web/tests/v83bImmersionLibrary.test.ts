@@ -340,7 +340,8 @@ describe('V8.3b: Pack Schema, ImmersionLibraryShelf & BYOC Local Audio Lifecycle
     const raw = JSON.parse(fs.readFileSync(packPath, 'utf-8'));
     const parsed = V8ImmersionLibraryPackSchema.parse(raw);
 
-    expect(parsed.articles.length).toBe(16);
+    expect(parsed.articles.length).toBeGreaterThanOrEqual(16);
+    expect(parsed.articles.length).toBe(18);
     expect(parsed.genres.length).toBe(4);
     for (const art of parsed.articles) {
       expect(art.wordCount).toBeGreaterThanOrEqual(150);

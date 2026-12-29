@@ -145,10 +145,10 @@ describe('V8 Concept Cards (rule / root FSRS integration, auto-grading, mixed ba
     expect(overview.dueConceptToday).toBe(12);
   });
 
-  it('auto-grades wrong answers strictly as Again (1), fast correct (<5s) as Easy (4), normal correct as Good (3), with zero self-rating buttons', () => {
+  it('auto-grades wrong answers strictly as Again (1) and caps all correct concept answers at Good (3) (never Easy 4), with zero self-rating buttons', () => {
     expect(computeConceptAutoRating(false, 800)).toBe(1);
     expect(computeConceptAutoRating(false, 12_000)).toBe(1);
-    expect(computeConceptAutoRating(true, 3_200)).toBe(4);
+    expect(computeConceptAutoRating(true, 3_200)).toBe(3);
     expect(computeConceptAutoRating(true, 5_000)).toBe(3);
     expect(computeConceptAutoRating(true, 9_400)).toBe(3);
 

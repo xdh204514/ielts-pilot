@@ -373,7 +373,11 @@ export async function enrollUnitToFsrs(
             answers: [row.phrase],
             clozePattern: buildClozePattern(row.phrase),
             topicTag: row.topicTag,
-            detail: row.chapterTitle,
+            contextSentence: row.exampleEn || undefined,
+            frontClozeSentence: row.clozeSentence || undefined,
+            detail: row.exampleZh
+              ? `${row.chapterTitle || '高频词伙'}｜${row.exampleZh}`
+              : row.chapterTitle,
           },
         })
       );

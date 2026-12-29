@@ -668,15 +668,16 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
       )
     ).toBe(false);
 
-    // 5) Phonetics & spine clinic atoms route symmetrically to Foundation focused studio pages
+    // 5) Phonetics & spine clinic atoms route symmetrically to Foundation V9 unified studios
     expect(buildClinicHash('atom:clinic:phonetics_l1_1', 'today')).toBe(
-      '#/foundation/phonetics?ptab=connected&from=today'
+      '#/foundation/sound_spelling?sub=connected&ptab=connected&from=today'
     );
     expect(parseHashRoute('#/clinic/atom%3Aclinic%3Aphonetics_minimal_pairs')).toEqual({
       top: 'foundation',
       tab: 'clinic',
-      course: 'phonetics',
-      sub: undefined,
+      studio: 'sound_spelling',
+      course: 'sound_spelling',
+      sub: 'phonetics',
       ptab: 'pairs',
       actId: undefined,
     });

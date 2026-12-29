@@ -49,15 +49,17 @@ describe('Family Album USA Course Tab & Store', () => {
     expect(parseHashRoute('#/foundation/immersion')).toEqual({
       top: 'foundation',
       tab: 'immersion',
-      course: 'fausa',
+      studio: 'immersion',
+      course: 'immersion',
       sub: undefined,
       actId: undefined,
     });
     expect(parseHashRoute('#/foundation/immersion/e02_a3')).toEqual({
       top: 'foundation',
       tab: 'immersion',
-      course: 'fausa',
-      sub: undefined,
+      studio: 'immersion',
+      course: 'immersion',
+      sub: 'fausa',
       actId: 'e02_a3',
     });
   });

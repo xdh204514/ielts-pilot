@@ -24,6 +24,7 @@ const GrammarSpinePanel = lazyWithRetry(() =>
 
 export interface PhoneticsClinicPanelProps {
   initialSubTab?: 'pairs' | 'stress' | 'connected';
+  hideConnectedTab?: boolean;
   initialPack?: V8ClinicPhoneticsPack;
   onBack?: () => void;
   onNotify: (msg: string) => void;
@@ -33,6 +34,7 @@ const PHONETICS_MASTERY_MIN_GROUPS = 10;
 
 export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
   initialSubTab,
+  hideConnectedTab = false,
   initialPack,
   onBack,
   onNotify,
@@ -191,16 +193,18 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
           >
             音节拼读与重音规律（{pack.stressCards.length} 条）
           </button>
-          <button
-            type="button"
-            data-phonetics-connected-tab="true"
-            onClick={() => setSubTab('connected')}
-            className={`px-3 py-1.5 rounded-lg ${
-              subTab === 'connected' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
-            }`}
-          >
-            连读与语流微课（3 卡）
-          </button>
+          {!hideConnectedTab && (
+            <button
+              type="button"
+              data-phonetics-connected-tab="true"
+              onClick={() => setSubTab('connected')}
+              className={`px-3 py-1.5 rounded-lg ${
+                subTab === 'connected' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+              }`}
+            >
+              连读与语流微课（3 卡）
+            </button>
+          )}
         </div>
       </div>
 
