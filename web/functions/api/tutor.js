@@ -33,6 +33,44 @@ const RATE_WINDOW_MS = 60_000;
 const MAX_REQ_PER_IP_PER_MINUTE = 15;
 const ipBuckets = new Map();
 
+export function buildTutorSystemPrompt({
+  slideContext,
+  baseCefr = 'B1',
+  trackId = 'ielts',
+}) {
+  const normalizedCefr =
+    baseCefr === 'Pre-A2' || baseCefr === 'A2' || baseCefr === 'B1' || baseCefr === 'B2' || baseCefr === 'C1'
+      ? baseCefr
+      : 'B1';
+  const roleLine =
+    trackId === 'cet4'
+      ? '你是一位严谨清晰的大学英语四级（CET-4）辅导助教。'
+      : trackId === 'cet6'
+        ? '你是一位严谨清晰的大学英语六级（CET-6）辅导助教。'
+        : trackId === 'general'
+          ? '你是一位严谨清晰的日常与职场实用英语辅导助教。'
+          : '你是一位严谨清晰的英语与雅思实战辅导助教。';
+
+  const cefrDepthInstruction =
+    normalizedCefr === 'Pre-A2' || normalizedCefr === 'A2'
+      ? `2. 当前学员底座为 ${normalizedCefr}：请按「意群分块」（用 " / " 划出核心主谓宾主干与完整高频短语块）做直观拆解，按整块意群给出自然中文含义，避免把英文拆碎成孤立单字机械对译；`
+      : normalizedCefr === 'B1'
+        ? '2. 当前学员底座为 B1：请按「主句骨架 + 从句/介词意群分块」点明结构边界，聚焦核心词伙搭配（collocation）与近义易混差异，跳过基础简单词释义，避免孤立单字机械对译；'
+        : `2. 当前学员底座为 ${normalizedCefr}：请直接切入语篇逻辑衔接、同义替换精度与正式/自然语域（register）微妙差异进行高密度点拨，跳过基础语法与普通词义解释；`;
+
+  return [
+    roleLine,
+    '请严格只依据下方提供的【当前学习上下文】回答学员追问，绝对禁止编造上下文之外的语音、词源或语法规则！',
+    '回答铁律：',
+    '1. 禁用生硬语言学术语，结合具体语境与生活化锚点直击卡点；',
+    cefrDepthInstruction,
+    '3. 控制在 180 字以内，分 2~3 行清爽作答，直接切入问题，不要客套寒暄。',
+    '',
+    '【当前学习上下文】',
+    slideContext,
+  ].join('\n');
+}
+
 export function isAllowedOrigin(origin) {
   if (!origin || typeof origin !== 'string') return false;
   const clean = origin.trim().replace(/\/+$/, '');
@@ -143,6 +181,8 @@ export async function onRequestPost(context) {
 
   const question = String(body?.question || '').trim().slice(0, 260);
   const slideContext = String(body?.slideContext || '').trim().slice(0, 2400);
+  const baseCefr = String(body?.baseCefr || 'B1').trim();
+  const trackId = String(body?.trackId || 'ielts').trim();
   if (!question || !slideContext) {
     return new Response(JSON.stringify({ error: '缺少问题或教案上下文' }), {
       status: 400,
@@ -150,17 +190,11 @@ export async function onRequestPost(context) {
     });
   }
 
-  const systemPrompt = [
-    '你是一位极度耐心、擅长给英语零基础小白讲课的雅思辅导助教。',
-    '请严格只依据下方提供的【本卡标准讲义】回答学员的追问，绝对禁止编造讲义之外的语音或语法规则！',
-    '回答铁律：',
-    '1. 禁用生硬语言学术语，必须用大白话和生活比喻解释；',
-    '2. 举英文小例子只能用初一难度基础词，且每个英文词旁边必须括注中文意思；',
-    '3. 控制在 180 字以内，分 2~3 行清爽作答，直接切入问题，不要客套寒暄。',
-    '',
-    '【本卡标准讲义】',
+  const systemPrompt = buildTutorSystemPrompt({
     slideContext,
-  ].join('\n');
+    baseCefr,
+    trackId,
+  });
 
   const env = context.env || {};
   const zhipuKey = typeof env.ZHIPU_API_KEY === 'string' ? env.ZHIPU_API_KEY.trim() : '';

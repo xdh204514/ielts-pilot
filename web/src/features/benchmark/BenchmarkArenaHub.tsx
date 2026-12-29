@@ -1,0 +1,1664 @@
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Compass,
+  Headphones,
+  Languages,
+  Mic,
+  PenTool,
+  Target,
+} from 'lucide-react';
+import { lazyWithRetry } from '../../app/lazyWithRetry';
+import {
+  buildFoundationCourseHash,
+  navigateHash,
+  type BenchmarkSkillTabId,
+  type FoundationCourseId,
+  type IeltsSkillTabId,
+} from '../../app/Router';
+import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
+import {
+  db,
+  hydrateProfileV9Defaults,
+  loadV8IeltsDrills,
+  loadV8IeltsGuides,
+  recordItemOutcome,
+  recordMistakeEvent,
+} from '../../db/db';
+import { getCatProfileCefrLabel } from '../../engine/catPlacementEngine';
+import {
+  ALL_TRACK_DESCRIPTORS,
+  getTrackDescriptor,
+  type SkillSlotId,
+} from '../../tracks/registry';
+import { DRILL_KIND_LABELS, ScaffoldedDrillRenderer } from '../drills/registry';
+import type { ScaffoldedDrill } from '../../types/curriculum';
+import type { BenchmarkTrackId, ErrorTag, UserProfileRecord } from '../../types/pack';
+import type {
+  V8GuideCard,
+  V8IeltsDrillEntry,
+  V8IeltsDrillsPack,
+  V8IeltsGuidesPack,
+} from '../../types/v8';
+
+const ListeningView = lazyWithRetry(() =>
+  import('../../modules/ListeningView').then((m) => ({ default: m.ListeningView }))
+);
+const ReadingView = lazyWithRetry(() =>
+  import('../../modules/ReadingView').then((m) => ({ default: m.ReadingView }))
+);
+const WritingView = lazyWithRetry(() =>
+  import('../../modules/WritingView').then((m) => ({ default: m.WritingView }))
+);
+const SpeakingView = lazyWithRetry(() =>
+  import('../../modules/SpeakingView').then((m) => ({ default: m.SpeakingView }))
+);
+const AcademicListeningPanel = lazyWithRetry(() =>
+  import('../ielts/AcademicListeningPanel').then((m) => ({ default: m.AcademicListeningPanel }))
+);
+const IeltsStrategyCoursePanel = lazyWithRetry(() =>
+  import('../ielts/IeltsStrategyCoursePanel').then((m) => ({
+    default: m.IeltsStrategyCoursePanel,
+  }))
+);
+
+type RealIeltsSkillId = Exclude<IeltsSkillTabId, 'overview'>;
+
+interface ExtractedDrillTutorMeta {
+  stem: string;
+  passageOrTranscript: string;
+  target: string;
+  officialExplanation: string;
+  errorTags: ErrorTag[];
+}
+
+function extractDrillTutorMeta(
+  drill: ScaffoldedDrill,
+  skill: RealIeltsSkillId
+): ExtractedDrillTutorMeta {
+  switch (drill.kind) {
+    case 'sentence_dictation':
+      return {
+        stem: drill.template,
+        passageOrTranscript: drill.speakText,
+        target: drill.expectedWords.join(' / '),
+        officialExplanation: [
+          `标准填词：${drill.expectedWords.join(' / ')}`,
+          drill.phoneticTip ? `听辨要点：${drill.phoneticTip}` : '',
+        ]
+          .filter(Boolean)
+          .join('；'),
+        errorTags: ['listening_distractor'],
+      };
+    case 'guided_listening_cloze':
+      return {
+        stem: `${drill.contextBefore} ______ ${drill.contextAfter}`.trim(),
+        passageOrTranscript: drill.speakText,
+        target: drill.answers[0] || '',
+        officialExplanation: `标准拼写：${drill.answers.join(' / ')}。审题预判：${drill.grammarTip}`,
+        errorTags: ['plural_omission'],
+      };
+    case 'gap_completion': {
+      const scriptTxt = drill.audioScript
+        ? drill.audioScript.map((l) => `${l.speaker}: ${l.text}`).join('\n')
+        : '';
+      const targetAns = drill.answers.map((alts) => alts[0] || '').join(' / ');
+      return {
+        stem: `[字数限制 ${drill.wordLimit}] ${drill.template}`,
+        passageOrTranscript: drill.passage || scriptTxt,
+        target: targetAns,
+        officialExplanation: [`标准答案：${targetAns}`, drill.explanation || '']
+          .filter(Boolean)
+          .join('。'),
+        errorTags: [
+          drill.source === 'listening' ? 'listening_wordlimit' : 'reading_anchor_miss',
+        ],
+      };
+    }
+    case 'mcq_single': {
+      const scriptTxt = drill.audioScript
+        ? drill.audioScript.map((l) => `${l.speaker}: ${l.text}`).join('\n')
+        : '';
+      return {
+        stem: drill.questions
+          .map((q, i) => `Q${i + 1}. ${q.prompt} (${q.options.join(' / ')})`)
+          .join('\n'),
+        passageOrTranscript: drill.passage || scriptTxt,
+        target: drill.questions.map((q) => q.options[q.correctIndex] || '').join(' | '),
+        officialExplanation: drill.questions
+          .map((q, i) => `Q${i + 1} 正解：${q.options[q.correctIndex] || ''} — ${q.explanation}`)
+          .join('\n'),
+        errorTags: [skill === 'listening' ? 'listening_distractor' : 'synonym_paraphrase'],
+      };
+    }
+    case 'mcq_multi': {
+      const scriptTxt = drill.audioScript
+        ? drill.audioScript.map((l) => `${l.speaker}: ${l.text}`).join('\n')
+        : '';
+      const corr = drill.correctIndices.map((ci) => drill.options[ci] || '').join(' + ');
+      return {
+        stem: `${drill.prompt} (${drill.options.join(' / ')})`,
+        passageOrTranscript: drill.passage || scriptTxt,
+        target: corr,
+        officialExplanation: `正解组合：${corr}。${drill.explanation}`,
+        errorTags: [skill === 'listening' ? 'listening_distractor' : 'synonym_paraphrase'],
+      };
+    }
+    case 'map_labelling':
+      return {
+        stem: drill.questions.map((q, i) => `Q${i + 1}. ${q.place}`).join(' / '),
+        passageOrTranscript: drill.audioScript
+          .map((l) => `${l.speaker}: ${l.text}`)
+          .join('\n'),
+        target: drill.questions.map((q) => `${q.place}: [${q.answerLetter}]`).join(' | '),
+        officialExplanation: drill.questions
+          .map((q) => `${q.place} -> [${q.answerLetter}] ${q.explanation}`)
+          .join('；'),
+        errorTags: ['listening_distractor'],
+      };
+    case 'matching':
+    case 'matching_headings': {
+      const scriptTxt =
+        drill.kind === 'matching' && drill.audioScript
+          ? drill.audioScript.map((l) => `${l.speaker}: ${l.text}`).join('\n')
+          : '';
+      const paraTxt = drill.paragraphs
+        ? drill.paragraphs.map((p) => `[${p.label}] ${p.text}`).join('\n')
+        : '';
+      const targetStr = drill.items
+        .map((it, idx) => `${it} -> ${drill.options[drill.answer[idx]] || ''}`)
+        .join(' | ');
+      return {
+        stem: `${drill.title}：${drill.items.join(' / ')}`,
+        passageOrTranscript: paraTxt || scriptTxt,
+        target: targetStr,
+        officialExplanation: `标准配对：${targetStr}。${drill.explanation}`,
+        errorTags: [skill === 'listening' ? 'listening_distractor' : 'synonym_paraphrase'],
+      };
+    }
+    case 'tfng_guided':
+      return {
+        stem: drill.statement,
+        passageOrTranscript: drill.passageSnippet,
+        target: drill.answer,
+        officialExplanation: `标准判定：${drill.answer}（证据句：${drill.evidencePhrase}）。${drill.explanation}`,
+        errorTags: ['tfng_overinference'],
+      };
+    case 'multi_question_passage':
+      return {
+        stem: drill.questions.map((q, i) => `Q${i + 1}. ${q.prompt}`).join('\n'),
+        passageOrTranscript: drill.paragraphs.map((p) => `[${p.label}] ${p.text}`).join('\n'),
+        target: drill.questions
+          .map((q, i) => `Q${i + 1}: ${q.options[q.correctIndex] || ''}`)
+          .join(' | '),
+        officialExplanation: drill.questions
+          .map((q, i) => `Q${i + 1} (${q.options[q.correctIndex] || ''})：${q.explanation}`)
+          .join('\n'),
+        errorTags: ['synonym_paraphrase'],
+      };
+    case 'reading_endurance_sprint':
+      return {
+        stem: `${drill.title}（共 ${drill.questions.length} 题）`,
+        passageOrTranscript: drill.paragraphs.map((p) => `[${p.label}] ${p.text}`).join('\n'),
+        target: `${drill.questions.length} 题综合长篇冲刺`,
+        officialExplanation: '请结合各题证据句复盘同义改写与绝对词陷阱。',
+        errorTags: ['reading_anchor_miss'],
+      };
+    case 'causal_chain_builder':
+      return {
+        stem: `${drill.theme}：${drill.zhChain.join(' -> ')}`,
+        passageOrTranscript: drill.sentenceTemplate,
+        target: drill.fullModelSentence,
+        officialExplanation: `标准论证范句：${drill.fullModelSentence}`,
+        errorTags: ['ielts:writing_cohesion'],
+      };
+    case 'paragraph_writing':
+      return {
+        stem: drill.prompt,
+        passageOrTranscript: drill.modelParagraph,
+        target: drill.mustUse.join(', '),
+        officialExplanation: `高分参考段落：${drill.modelParagraph}`,
+        errorTags: ['ielts:writing_task_response'],
+      };
+    case 'dictogloss':
+      return {
+        stem: `${drill.title}（${drill.paragraph.zhSummary}）`,
+        passageOrTranscript: drill.paragraph.text,
+        target: drill.paragraph.blanks.map((b) => b.answer).join(' / '),
+        officialExplanation: `范文原段：${drill.paragraph.text}`,
+        errorTags: ['synonym_paraphrase'],
+      };
+    case 'speaking_short_shadow':
+      return {
+        stem: drill.zhIdea,
+        passageOrTranscript: drill.shortSentences.map((s) => s.en).join(' '),
+        target: drill.shortSentences.map((s) => s.en).join(' '),
+        officialExplanation: drill.shortSentences.map((s) => `${s.en} (${s.zh})`).join(' | '),
+        errorTags: ['ielts:speaking_fluency'],
+      };
+    default:
+      return {
+        stem: DRILL_KIND_LABELS[drill.kind] || drill.kind,
+        passageOrTranscript: '',
+        target: DRILL_KIND_LABELS[drill.kind] || drill.kind,
+        officialExplanation: '请核对标准答案与题干同义替换。',
+        errorTags: ['synonym_paraphrase'],
+      };
+  }
+}
+
+function captureDomUserAnswer(host: HTMLElement | null): string {
+  if (!host) return '';
+  const inputs = Array.from(
+    host.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[type="text"], textarea')
+  )
+    .map((el) => el.value.trim())
+    .filter(Boolean);
+  if (inputs.length > 0) return inputs.join(' / ');
+  return '';
+}
+
+type SkillMode = 'course' | 'arena' | 'part34' | 'drills';
+type ReadingTierTab = 'warmup_short' | 'medium_450' | 'full_800';
+type SpeakingSubMode = 'studio' | 'mother_tree' | 'fluency_432' | 'archive';
+
+interface PendingIeltsJump {
+  targetSkill: RealIeltsSkillId;
+  skillMode: SkillMode;
+  courseLessonId?: string;
+  drillLessonId?: string;
+  readingTierTab?: ReadingTierTab;
+  speakingSubMode?: SpeakingSubMode;
+}
+
+export interface BenchmarkArenaHubProps {
+  /** Active L3 track; defaults to `'ielts'` when invoked via legacy `<IeltsHubView />` */
+  trackId?: BenchmarkTrackId;
+  skill: BenchmarkSkillTabId;
+  /** Genuinely consumed from `#/benchmark/:trackId/:skill?drillId=...` */
+  drillId?: string;
+  profile?: UserProfileRecord;
+  useSoftKeyboard: boolean;
+  externalKeyboardDetected?: boolean;
+  onSelectTrack?: (trackId: BenchmarkTrackId) => void;
+  onSelectSkill:
+    | ((skill: BenchmarkSkillTabId) => void)
+    | ((skill: IeltsSkillTabId) => void);
+  onOpenStageZero: (mode: 'guide' | 'cat_quiz') => void;
+  onOpenCambridgeModal: () => void;
+  onOpenClinicAtom?: (atomId: string, ieltsSkill?: IeltsSkillTabId) => void;
+  onOpenFoundationCourse?: (course: FoundationCourseId) => void;
+  onNotify: (msg: string) => void;
+  /** Optional preloaded packs (used by unit tests to avoid network fetch) */
+  initialGuidesPack?: V8IeltsGuidesPack;
+  initialDrillsPack?: V8IeltsDrillsPack;
+}
+
+const SKILL_ICON_MAP: Record<SkillSlotId, React.ComponentType<{ className?: string }>> = {
+  listening: Headphones,
+  reading: BookOpen,
+  writing: PenTool,
+  translation: Languages,
+  speaking: Mic,
+};
+
+const SKILL_FOUNDATION_BRIDGE: Record<
+  SkillSlotId,
+  { course: FoundationCourseId; ctaLabel: string; summaryZh: string }
+> = {
+  listening: {
+    course: 'phonetics',
+    ctaLabel: '前往语音与真实语流底座',
+    summaryZh: '先打通连读弱读、易混音与情景语流精听，与本标尺听力专项无缝衔接。',
+  },
+  reading: {
+    course: 'byoc',
+    ctaLabel: '前往分级精读与长难句底座',
+    summaryZh: '在真实分级专栏与 100 句长难句中训练主干提取与证据句快定位。',
+  },
+  writing: {
+    course: 'spine',
+    ctaLabel: '前往句子骨架与纠错底座',
+    summaryZh: '彻底消灭双谓语与逗号拼接红线，建立稳固从句与逻辑衔接骨架。',
+  },
+  translation: {
+    course: 'builder',
+    ctaLabel: '前往 80 句汉译英微造句底座',
+    summaryZh: '先在 8 组汉译英微造句中跑通双层句法红线预检与词伙表达，直通四六级段落汉译英。',
+  },
+  speaking: {
+    course: 'fausa',
+    ctaLabel: '前往真实对话精听跟读底座',
+    summaryZh: '吸收地道高频生活与沟通表达，配合本地声学 VAD 跟读打磨开口流利度。',
+  },
+};
+
+const FALLBACK_LECTURE_COUNTS: Record<RealIeltsSkillId, number> = {
+  listening: 17,
+  reading: 13,
+  writing: 13,
+  speaking: 5,
+};
+
+const FALLBACK_DRILL_COUNTS: Record<RealIeltsSkillId, number> = {
+  listening: 39,
+  reading: 44,
+  writing: 39,
+  speaking: 8,
+};
+
+function stripLegacyExamSuffix(title: string): string {
+  return title
+    .replace(/\s*&\s*第\s*[一二三四五六七八九十\d]+\s*阶通关考/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function uniqueLessonIds(cards: V8GuideCard[]): string[] {
+  const seen = new Set<string>();
+  const ordered: string[] = [];
+  for (const c of cards) {
+    if (!seen.has(c.sourceLessonId)) {
+      seen.add(c.sourceLessonId);
+      ordered.push(c.sourceLessonId);
+    }
+  }
+  return ordered;
+}
+
+function isIeltsRealSkill(s: BenchmarkSkillTabId): s is RealIeltsSkillId {
+  return s === 'listening' || s === 'reading' || s === 'writing' || s === 'speaking';
+}
+
+function findDrillAcrossPack(
+  pack: V8IeltsDrillsPack | null,
+  drillId: string
+): { ownerSkill: RealIeltsSkillId; index: number } | null {
+  if (!pack || !drillId) return null;
+  const skills: RealIeltsSkillId[] = ['listening', 'reading', 'writing', 'speaking'];
+  for (const sk of skills) {
+    const list = pack.drills[sk] || [];
+    const idx = list.findIndex((d) => d.drillId === drillId);
+    if (idx >= 0) return { ownerSkill: sk, index: idx };
+  }
+  return null;
+}
+
+/**
+ * V9 Polymorphic L3 Benchmark Arena Hub (`#/benchmark/:trackId/:skill?drillId=...`):
+ * - Driven by `TrackDescriptor` plugin registry (`general` | `ielts` | `cet4` | `cet6`).
+ * - Preserves 100% of the IELTS 4-skill Course + Drills + Long-form Arena closed loop.
+ * - Genuinely consumes `drillId` query parameter to open the exact target drill in `drills` mode.
+ * - Provides clean multi-track overview, switcher, and L2-shared foundation bridges for `cet4 / cet6 / general`
+ *   with zero IELTS wording leakage when `trackId === 'general'`.
+ */
+export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
+  trackId = 'ielts',
+  skill,
+  drillId,
+  profile,
+  useSoftKeyboard,
+  externalKeyboardDetected = false,
+  onSelectTrack,
+  onSelectSkill,
+  onOpenStageZero,
+  onOpenCambridgeModal,
+  onOpenClinicAtom,
+  onOpenFoundationCourse,
+  onNotify,
+  initialGuidesPack,
+  initialDrillsPack,
+}) => {
+  const track = getTrackDescriptor(trackId);
+  const hydratedProfile = useMemo(() => hydrateProfileV9Defaults(profile), [profile]);
+  const enrolledTarget =
+    hydratedProfile.enrolledTracks?.[track.trackId]?.targetScoreLabel ||
+    (track.trackId === 'general' ? hydratedProfile.baseCefr || 'B2' : undefined);
+
+  const [guidesPack, setGuidesPack] = useState<V8IeltsGuidesPack | null>(
+    initialGuidesPack ?? null
+  );
+  const [drillsPack, setDrillsPack] = useState<V8IeltsDrillsPack | null>(
+    initialDrillsPack ?? null
+  );
+
+  const [skillMode, setSkillMode] = useState<SkillMode>(() => (drillId ? 'drills' : 'course'));
+  const [courseLessonId, setCourseLessonId] = useState<string | undefined>(undefined);
+  const [drillKindFilter, setDrillKindFilter] = useState<string>('all');
+  const [drillLessonFilter, setDrillLessonFilter] = useState<string>('all');
+  const [activeDrillIdx, setActiveDrillIdx] = useState(0);
+  const [drillSolved, setDrillSolved] = useState(false);
+  const [terminalDrillUserAnswer, setTerminalDrillUserAnswer] = useState<string>('');
+  const drillHostRef = useRef<HTMLDivElement | null>(null);
+  const [readingTierTab, setReadingTierTab] = useState<ReadingTierTab | undefined>(undefined);
+  const [speakingSubMode, setSpeakingSubMode] = useState<SpeakingSubMode | undefined>(undefined);
+
+  const pendingJumpRef = useRef<PendingIeltsJump | null>(null);
+  const consumedDrillRef = useRef<string | null>(null);
+
+  const selectSkillTab = (nextSkill: BenchmarkSkillTabId) => {
+    (onSelectSkill as (skill: BenchmarkSkillTabId) => void)(nextSkill);
+  };
+
+  const guideProgressRows = useLiveQuery(
+    () => db.itemProgress.where('module').equals('guide').toArray(),
+    []
+  );
+  const drillProgressRows = useLiveQuery(
+    () => db.itemProgress.where('module').equals('drill').toArray(),
+    []
+  );
+
+  const masteredGuideSet = useMemo(
+    () =>
+      new Set(
+        (guideProgressRows || [])
+          .filter((r) => r.status === 'mastered')
+          .map((r) => r.itemId)
+      ),
+    [guideProgressRows]
+  );
+
+  const masteredDrillSet = useMemo(
+    () =>
+      new Set(
+        (drillProgressRows || [])
+          .filter((r) => r.status === 'mastered')
+          .map((r) => r.itemId)
+      ),
+    [drillProgressRows]
+  );
+
+  useEffect(() => {
+    if (track.trackId !== 'ielts') return;
+    if (initialGuidesPack) {
+      setGuidesPack(initialGuidesPack);
+    }
+    if (initialDrillsPack) {
+      setDrillsPack(initialDrillsPack);
+    }
+    if (initialGuidesPack && initialDrillsPack) return;
+
+    let alive = true;
+    if (!initialGuidesPack) {
+      void loadV8IeltsGuides().then((g) => {
+        if (alive) setGuidesPack(g);
+      });
+    }
+    if (!initialDrillsPack) {
+      void loadV8IeltsDrills().then((d) => {
+        if (alive) setDrillsPack(d);
+      });
+    }
+    return () => {
+      alive = false;
+    };
+  }, [initialGuidesPack, initialDrillsPack, track.trackId]);
+
+  const applyJumpState = (jump: PendingIeltsJump) => {
+    setSkillMode(jump.skillMode);
+    setCourseLessonId(jump.courseLessonId);
+    setDrillKindFilter('all');
+    setDrillLessonFilter(jump.drillLessonId || 'all');
+    setActiveDrillIdx(0);
+    setDrillSolved(false);
+    setReadingTierTab(jump.readingTierTab);
+    setSpeakingSubMode(jump.speakingSubMode);
+  };
+
+  const triggerJump = (jump: PendingIeltsJump) => {
+    if (skill === jump.targetSkill) {
+      pendingJumpRef.current = null;
+      applyJumpState(jump);
+    } else {
+      pendingJumpRef.current = jump;
+      selectSkillTab(jump.targetSkill);
+    }
+  };
+
+  useEffect(() => {
+    const pending = pendingJumpRef.current;
+    if (pending && pending.targetSkill === skill) {
+      pendingJumpRef.current = null;
+      applyJumpState(pending);
+      return;
+    }
+    pendingJumpRef.current = null;
+    if (drillId && track.trackId === 'ielts') {
+      // Keep drills mode primed when deep-linking via ?drillId=...
+      setSkillMode('drills');
+      setDrillKindFilter('all');
+      setDrillLessonFilter('all');
+      setDrillSolved(false);
+      return;
+    }
+    setSkillMode('course');
+    setCourseLessonId(undefined);
+    setDrillKindFilter('all');
+    setDrillLessonFilter('all');
+    setActiveDrillIdx(0);
+    setDrillSolved(false);
+    setReadingTierTab(undefined);
+    setSpeakingSubMode(undefined);
+  }, [skill, track.trackId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Genuine consumption of `route.drillId`: auto-switch to drills mode & focus the exact drill!
+  useEffect(() => {
+    if (!drillId) {
+      consumedDrillRef.current = null;
+      return;
+    }
+    if (track.trackId !== 'ielts' || !drillsPack) return;
+
+    const hit = findDrillAcrossPack(drillsPack, drillId);
+    if (!hit) return;
+
+    if (skill !== hit.ownerSkill) {
+      selectSkillTab(hit.ownerSkill);
+      return;
+    }
+
+    const consumeKey = `${track.trackId}:${hit.ownerSkill}:${drillId}`;
+    if (consumedDrillRef.current === consumeKey) return;
+    consumedDrillRef.current = consumeKey;
+
+    setSkillMode('drills');
+    setDrillKindFilter('all');
+    setDrillLessonFilter('all');
+    setActiveDrillIdx(hit.index);
+    setDrillSolved(false);
+    setTerminalDrillUserAnswer('');
+  }, [drillId, drillsPack, skill, track.trackId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const currentGuides: V8GuideCard[] = useMemo(
+    () =>
+      track.trackId === 'ielts' && isIeltsRealSkill(skill) && guidesPack
+        ? guidesPack.skillGuides[skill] || []
+        : [],
+    [track.trackId, skill, guidesPack]
+  );
+
+  const currentDrills: V8IeltsDrillEntry[] = useMemo(
+    () =>
+      track.trackId === 'ielts' && isIeltsRealSkill(skill) && drillsPack
+        ? drillsPack.drills[skill] || []
+        : [],
+    [track.trackId, skill, drillsPack]
+  );
+
+  const currentLectureCount = useMemo(() => {
+    if (!isIeltsRealSkill(skill)) return 0;
+    const ids = uniqueLessonIds(currentGuides);
+    return ids.length > 0 ? ids.length : FALLBACK_LECTURE_COUNTS[skill];
+  }, [skill, currentGuides]);
+
+  const currentDrillCount = !isIeltsRealSkill(skill)
+    ? 0
+    : currentDrills.length > 0
+      ? currentDrills.length
+      : FALLBACK_DRILL_COUNTS[skill];
+
+  const drillKindOptions = useMemo(() => {
+    const counts = new Map<V8IeltsDrillEntry['drill']['kind'], number>();
+    for (const d of currentDrills) {
+      const k = d.drill.kind;
+      counts.set(k, (counts.get(k) || 0) + 1);
+    }
+    return Array.from(counts.entries()).map(([kind, count]) => ({
+      kind,
+      label: DRILL_KIND_LABELS[kind] || kind,
+      count,
+    }));
+  }, [currentDrills]);
+
+  const drillLessonOptions = useMemo(() => {
+    const map = new Map<string, { lessonId: string; title: string; count: number }>();
+    for (const d of currentDrills) {
+      const existing = map.get(d.sourceLessonId);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        map.set(d.sourceLessonId, {
+          lessonId: d.sourceLessonId,
+          title: stripLegacyExamSuffix(d.lessonTitle),
+          count: 1,
+        });
+      }
+    }
+    return Array.from(map.values());
+  }, [currentDrills]);
+
+  const filteredDrills = useMemo(() => {
+    return currentDrills.filter((d) => {
+      if (drillLessonFilter !== 'all' && d.sourceLessonId !== drillLessonFilter) {
+        return false;
+      }
+      if (drillKindFilter !== 'all' && (d.drill.kind || d.kind) !== drillKindFilter) {
+        return false;
+      }
+      return true;
+    });
+  }, [currentDrills, drillKindFilter, drillLessonFilter]);
+
+  const safeDrillIdx =
+    filteredDrills.length > 0 ? Math.min(activeDrillIdx, filteredDrills.length - 1) : 0;
+  const activeDrill = filteredDrills[safeDrillIdx] || null;
+
+  useEffect(() => {
+    setDrillSolved(false);
+    setTerminalDrillUserAnswer('');
+  }, [activeDrill?.drillId]);
+
+  const overviewSkillStats = useMemo(() => {
+    const skills: RealIeltsSkillId[] = ['listening', 'reading', 'writing', 'speaking'];
+    const result = {} as Record<
+      RealIeltsSkillId,
+      { guidesDone: number; guidesTotal: number; drillsDone: number; drillsTotal: number }
+    >;
+    for (const s of skills) {
+      const gCards = guidesPack?.skillGuides[s] || [];
+      const lessonIds = uniqueLessonIds(gCards);
+      const guidesTotal = lessonIds.length > 0 ? lessonIds.length : FALLBACK_LECTURE_COUNTS[s];
+      const guidesDone = lessonIds.filter((id) => masteredGuideSet.has(id)).length;
+
+      const dList = drillsPack?.drills[s] || [];
+      const drillsTotal = dList.length > 0 ? dList.length : FALLBACK_DRILL_COUNTS[s];
+      const drillsDone = dList.filter((d) => masteredDrillSet.has(d.drillId)).length;
+
+      result[s] = { guidesDone, guidesTotal, drillsDone, drillsTotal };
+    }
+    return result;
+  }, [guidesPack, drillsPack, masteredGuideSet, masteredDrillSet]);
+
+  const defaultReadingToMedium =
+    (profile?.catProfile?.dimLevels.vocab ?? 0) >= 2 &&
+    (profile?.catProfile?.dimLevels.grammar ?? 0) >= 2;
+
+  const skillTabs: Array<{
+    id: BenchmarkSkillTabId;
+    Icon: React.ComponentType<{ className?: string }>;
+    label: string;
+  }> = useMemo(
+    () => [
+      { id: 'overview', Icon: Compass, label: '测试与概览' },
+      ...track.skills.map((sp) => ({
+        id: sp.skillId as BenchmarkSkillTabId,
+        Icon: SKILL_ICON_MAP[sp.skillId] || Target,
+        label: sp.labelZh,
+      })),
+    ],
+    [track]
+  );
+
+  const subModeTabs: Array<{ id: SkillMode; label: string }> =
+    skill === 'listening'
+      ? [
+          { id: 'course', label: `📘 系统方法课 (${currentLectureCount} 讲)` },
+          { id: 'part34', label: '🎧 Part 3/4 学术精听 (6 篇)' },
+          { id: 'drills', label: `🎯 真题型互动 (${currentDrillCount} 题)` },
+          { id: 'arena', label: '✍️ 语境拼写听写' },
+        ]
+      : skill === 'reading'
+        ? [
+            { id: 'course', label: `📘 系统方法课 (${currentLectureCount} 讲)` },
+            { id: 'arena', label: '📖 精定位与 450/800 词长文' },
+            { id: 'drills', label: `🎯 真题型互动 (${currentDrillCount} 题)` },
+          ]
+        : skill === 'writing'
+          ? [
+              { id: 'course', label: `📘 系统方法课 (${currentLectureCount} 讲)` },
+              { id: 'arena', label: '✍️ 写作与修改工作台' },
+              { id: 'drills', label: `🎯 真题型互动 (${currentDrillCount} 题)` },
+            ]
+          : skill === 'speaking'
+            ? [
+                { id: 'course', label: `📘 系统方法课 (${currentLectureCount} 讲)` },
+                { id: 'arena', label: '🎙️ 录音室 · 母题树 · 4-3-2' },
+                { id: 'drills', label: `🎯 真题型互动 (${currentDrillCount} 题)` },
+              ]
+            : [];
+
+  const handleOpenFoundationBridge = (course: FoundationCourseId) => {
+    if (onOpenFoundationCourse) {
+      onOpenFoundationCourse(course);
+    } else {
+      navigateHash(buildFoundationCourseHash(course));
+    }
+  };
+
+  return (
+    <div data-benchmark-arena-hub={track.trackId} className="space-y-6">
+      {/* Polymorphic Track Header & Switcher (only shown when multi-track navigation callback is wired) */}
+      {onSelectTrack && (
+        <div
+          data-benchmark-track-switcher="true"
+          className="p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3 text-xs"
+        >
+          <div className="space-y-0.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                {track.titleZh}
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono font-bold">
+                目标：{track.formatTargetScore(enrolledTarget || '')}
+              </span>
+              <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono">
+                底座 {hydratedProfile.baseCefr}
+              </span>
+            </div>
+            <p className="text-slate-500">
+              词汇与记忆卡片跨标尺 100% 共享，随时切换实战标尺零重复背词。
+            </p>
+          </div>
+          <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
+            {ALL_TRACK_DESCRIPTORS.map((td) => {
+              const active = td.trackId === track.trackId;
+              return (
+                <button
+                  key={td.trackId}
+                  type="button"
+                  data-benchmark-track-btn={td.trackId}
+                  onClick={() => onSelectTrack(td.trackId)}
+                  className={`px-3 py-1.5 rounded-lg font-bold transition ${
+                    active
+                      ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                      : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {td.navLabelZh}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Dynamic Skill Tabs per TrackDescriptor */}
+      <div className="border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <div className="flex items-center gap-1 min-w-max">
+          {skillTabs.map((t) => {
+            const active = skill === t.id;
+            const TabIcon = t.Icon;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                {...(track.trackId === 'ielts' ? { 'data-ielts-skill-tab': t.id } : {})}
+                data-benchmark-skill-tab={t.id}
+                onClick={() => selectSkillTab(t.id)}
+                className={`px-3.5 py-3 text-sm font-bold flex items-center gap-2 border-b-2 -mb-px transition whitespace-nowrap ${
+                  active
+                    ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                <TabIcon className="w-4 h-4" />
+                <span>{t.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* NON-IELTS TRACKS (general / cet4 / cet6): Clean Multi-Track Overview & Skill Bridge Scaffold */}
+      {track.trackId !== 'ielts' && (
+        <div data-benchmark-track-scaffold={track.trackId} className="space-y-5">
+          {skill === 'overview' ? (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+                  <div className="text-base font-extrabold">🧭 3 分钟自适应能力摸底</div>
+                  <p className="text-slate-500 text-xs leading-relaxed">
+                    自适应评估词汇、句法与听辨水平，已达标的基础训练项会自动豁免跳过，把时间集中在真正薄弱环节。
+                  </p>
+                  <div className="text-xs font-mono text-blue-600 dark:text-blue-400">
+                    当前能力底座：
+                    {profile?.catProfile?.mode === 'cat_assessed'
+                      ? `CEFR ${getCatProfileCefrLabel(profile.catProfile, track.trackId === 'general')}`
+                      : `${hydratedProfile.baseCefr}（尚未测评）`}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenStageZero('cat_quiz')}
+                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
+                  >
+                    {profile?.catProfile ? '重新做水平测试' : '开始 3 分钟水平测试'}
+                  </button>
+                </div>
+
+                <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+                  <div className="text-base font-extrabold">🔗 共享英语底座 · 零重复建卡</div>
+                  <p className="text-slate-500 text-xs leading-relaxed">
+                    在「英语基础」掌握的每一个单词、短语词伙、句法骨架与主动微造句，都会直接同步服务于【{track.navLabelZh}】，错因自动跨标尺回流补洞。
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenFoundationBridge('vocab_ladder')}
+                      className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-blue-500 text-xs font-bold"
+                    >
+                      打开分级词库
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenFoundationBridge('builder')}
+                      className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-xs font-bold"
+                    >
+                      打开 80 句主动微造句
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                {track.skills.map((sp) => {
+                  const Icon = SKILL_ICON_MAP[sp.skillId] || Target;
+                  const bridge = SKILL_FOUNDATION_BRIDGE[sp.skillId];
+                  return (
+                    <div
+                      key={sp.skillId}
+                      data-overview-skill-card={sp.skillId}
+                      className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                            <Icon className="w-4 h-4" />
+                          </span>
+                          <div>
+                            <div className="text-sm sm:text-base font-extrabold">{sp.labelZh}</div>
+                            <div className="text-[11px] text-slate-500 font-mono">
+                              评分标尺：{sp.rubricId}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {bridge.summaryZh}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => selectSkillTab(sp.skillId)}
+                          className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                        >
+                          查看专项说明
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenFoundationBridge(bridge.course)}
+                          className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1 transition"
+                        >
+                          <span>{bridge.ctaLabel}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            (() => {
+              const activeSpec =
+                track.skills.find((s) => s.skillId === skill) || track.skills[0];
+              const bridge = SKILL_FOUNDATION_BRIDGE[activeSpec.skillId];
+              return (
+                <div
+                  data-benchmark-skill-scaffold={activeSpec.skillId}
+                  className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 text-xs sm:text-sm"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="space-y-0.5">
+                      <div className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                        {track.navLabelZh} · {activeSpec.labelZh}
+                      </div>
+                      <div className="text-xs text-slate-500 font-mono">
+                        标尺规则：{activeSpec.rubricId} ｜ 打卡联动：{activeSpec.flowStepPrefix} ｜ 题包路径：{track.packUrl}
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {bridge.summaryZh}
+                  </p>
+                  <div className="flex flex-wrap gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenFoundationBridge(bridge.course)}
+                      className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5"
+                    >
+                      <span>{bridge.ctaLabel}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => selectSkillTab('overview')}
+                      className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold"
+                    >
+                      返回{track.navLabelZh}总览
+                    </button>
+                  </div>
+                </div>
+              );
+            })()
+          )}
+        </div>
+      )}
+
+      {/* IELTS TRACK: Full 4-Skill Combat Map, Strategy Course, Drills Bank & Long-Form Arenas */}
+      {track.trackId === 'ielts' && skill === 'overview' && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+              <div className="text-base font-extrabold">🧭 3 分钟四项水平测试</div>
+              <p className="text-slate-500 text-xs leading-relaxed">
+                四项自适应测试（词汇 / 语法 / 听辨 / 逻辑），测完后已达标的基础练习会自动标为已达标，省去重复刷基础。
+              </p>
+              <div className="text-xs font-mono text-blue-600 dark:text-blue-400">
+                当前估分：{profile?.catProfile?.estimatedBand || '尚未测评'}
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenStageZero('cat_quiz')}
+                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
+              >
+                {profile?.catProfile ? '重新做水平测试' : '开始 3 分钟水平测试'}
+              </button>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+              <div className="text-base font-extrabold">📖 雅思算分与田忌赛马指南</div>
+              <p className="text-slate-500 text-xs leading-relaxed">
+                1 分钟看懂总分 0.25 进位规律、目标 6.5/7.0/7.5 四科容错配分与常见丢分点。
+              </p>
+              <button
+                type="button"
+                onClick={() => onOpenStageZero('guide')}
+                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-blue-500 text-xs font-bold"
+              >
+                打开算分与配分指南
+              </button>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+              <div className="text-base font-extrabold">📓 线下模考错题录入</div>
+              <p className="text-slate-500 text-xs leading-relaxed">
+                线下做完纸笔或机考套题后，30 秒记下错词、短语与错因，自动加入复习本并更新薄弱项提醒。系统内方法课、学术精听与分级阅读用于打通考法与定向补洞；全真 40 题模考冲刺建议配合正版剑桥雅思真题，做完在此录入错因即可自动联动每日补漏。
+              </p>
+              <button
+                type="button"
+                onClick={onOpenCambridgeModal}
+                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-xs font-bold"
+              >
+                + 登记模考错题
+              </button>
+            </div>
+          </div>
+
+          <div data-ielts-overview-map="true" className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                  🗺️ 雅思四科实战地图
+                </h2>
+                <p className="text-xs text-slate-500">
+                  看懂全貌 → 按阶段学方法（图解+随堂测）→ 趁热做本讲配套真题 → 长篇/口语实战
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              {/* Listening Card */}
+              <div
+                data-overview-skill-card="listening"
+                className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                      <Headphones className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <div className="text-sm sm:text-base font-extrabold">听力 · Listening</div>
+                      <div className="text-[11px] text-slate-500">
+                        生存排雷 → Part 2–4 全题型 → 学术精听
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-right font-mono text-[11px] space-y-0.5 shrink-0">
+                    <div className="text-emerald-700 dark:text-emerald-300 font-bold">
+                      方法课 {overviewSkillStats.listening.guidesDone} / {overviewSkillStats.listening.guidesTotal} 讲
+                    </div>
+                    <div className="text-slate-500">
+                      题库 {overviewSkillStats.listening.drillsDone} / {overviewSkillStats.listening.drillsTotal} 题
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    data-overview-jump="listening:course"
+                    onClick={() => triggerJump({ targetSkill: 'listening', skillMode: 'course' })}
+                    className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                  >
+                    📘 系统方法课
+                  </button>
+                  <button
+                    type="button"
+                    data-overview-jump="listening:part34"
+                    onClick={() => triggerJump({ targetSkill: 'listening', skillMode: 'part34' })}
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold transition"
+                  >
+                    🎧 Part 3/4 学术精听
+                  </button>
+                  <button
+                    type="button"
+                    data-overview-jump="listening:drills"
+                    onClick={() => triggerJump({ targetSkill: 'listening', skillMode: 'drills' })}
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-bold transition"
+                  >
+                    🎯 多题型题库
+                  </button>
+                </div>
+              </div>
+
+              {/* Reading Card */}
+              <div
+                data-overview-skill-card="reading"
+                className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                      <BookOpen className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <div className="text-sm sm:text-base font-extrabold">阅读 · Reading</div>
+                      <div className="text-[11px] text-slate-500">
+                        同义密码 → 八大题型 → 450/800 词长文
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-right font-mono text-[11px] space-y-0.5 shrink-0">
+                    <div className="text-emerald-700 dark:text-emerald-300 font-bold">
+                      方法课 {overviewSkillStats.reading.guidesDone} / {overviewSkillStats.reading.guidesTotal} 讲
+                    </div>
+                    <div className="text-slate-500">
+                      题库 {overviewSkillStats.reading.drillsDone} / {overviewSkillStats.reading.drillsTotal} 题
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    data-overview-jump="reading:course"
+                    onClick={() => triggerJump({ targetSkill: 'reading', skillMode: 'course' })}
+                    className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                  >
+                    📘 系统方法课
+                  </button>
+                  <button
+                    type="button"
+                    data-overview-jump="reading:medium_450"
+                    onClick={() =>
+                      triggerJump({
+                        targetSkill: 'reading',
+                        skillMode: 'arena',
+                        readingTierTab: 'medium_450',
+                      })
+                    }
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 font-bold transition"
+                  >
+                    📖 450/800 词分级长文
+                  </button>
+                  <button
+                    type="button"
+                    data-overview-jump="reading:drills"
+                    onClick={() => triggerJump({ targetSkill: 'reading', skillMode: 'drills' })}
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-bold transition"
+                  >
+                    🎯 真题型题库
+                  </button>
+                </div>
+              </div>
+
+              {/* Writing Card */}
+              <div
+                data-overview-skill-card="writing"
+                className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="p-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                      <PenTool className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <div className="text-sm sm:text-base font-extrabold">写作 · Writing</div>
+                      <div className="text-[11px] text-slate-500">
+                        Task 1 五大图表 → Task 2 因果链 → 写作修改
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-right font-mono text-[11px] space-y-0.5 shrink-0">
+                    <div className="text-emerald-700 dark:text-emerald-300 font-bold">
+                      方法课 {overviewSkillStats.writing.guidesDone} / {overviewSkillStats.writing.guidesTotal} 讲
+                    </div>
+                    <div className="text-slate-500">
+                      题库 {overviewSkillStats.writing.drillsDone} / {overviewSkillStats.writing.drillsTotal} 题
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    data-overview-jump="writing:course"
+                    onClick={() => triggerJump({ targetSkill: 'writing', skillMode: 'course' })}
+                    className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                  >
+                    📘 系统方法课
+                  </button>
+                  <button
+                    type="button"
+                    data-overview-jump="writing:arena"
+                    onClick={() => triggerJump({ targetSkill: 'writing', skillMode: 'arena' })}
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold transition"
+                  >
+                    ✍️ 写作修改工作台
+                  </button>
+                  <button
+                    type="button"
+                    data-overview-jump="writing:drills"
+                    onClick={() => triggerJump({ targetSkill: 'writing', skillMode: 'drills' })}
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-bold transition"
+                  >
+                    🎯 段落与因果链
+                  </button>
+                </div>
+              </div>
+
+              {/* Speaking Card */}
+              <div
+                data-overview-skill-card="speaking"
+                className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="p-2 rounded-xl bg-amber-500/12 text-amber-600 dark:text-amber-400">
+                      <Mic className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <div className="text-sm sm:text-base font-extrabold">口语 · Speaking</div>
+                      <div className="text-[11px] text-slate-500">
+                        5 讲方法路径 → Part 2 母题串题树 → 4-3-2 提速
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-right font-mono text-[11px] space-y-0.5 shrink-0">
+                    <div className="text-emerald-700 dark:text-emerald-300 font-bold">
+                      方法课 {overviewSkillStats.speaking.guidesDone} / {overviewSkillStats.speaking.guidesTotal} 讲
+                    </div>
+                    <div className="text-slate-500">
+                      题库 {overviewSkillStats.speaking.drillsDone} / {overviewSkillStats.speaking.drillsTotal} 题
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    data-overview-jump="speaking:course"
+                    onClick={() => triggerJump({ targetSkill: 'speaking', skillMode: 'course' })}
+                    className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                  >
+                    📘 系统方法课
+                  </button>
+                  <button
+                    type="button"
+                    data-overview-jump="speaking:mother_tree"
+                    onClick={() =>
+                      triggerJump({
+                        targetSkill: 'speaking',
+                        skillMode: 'arena',
+                        speakingSubMode: 'mother_tree',
+                      })
+                    }
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 font-bold transition"
+                  >
+                    🌳 Part 2 母题串题树
+                  </button>
+                  <button
+                    type="button"
+                    data-overview-jump="speaking:fluency_432"
+                    onClick={() =>
+                      triggerJump({
+                        targetSkill: 'speaking',
+                        skillMode: 'arena',
+                        speakingSubMode: 'fluency_432',
+                      })
+                    }
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-amber-500 font-bold transition"
+                  >
+                    ⚡ 4-3-2 提速练
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {track.trackId === 'ielts' && isIeltsRealSkill(skill) && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div
+              data-ielts-submode-bar={skill}
+              className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold gap-0.5"
+            >
+              {subModeTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  data-ielts-submode-btn={tab.id}
+                  onClick={() => setSkillMode(tab.id)}
+                  className={`px-3.5 py-1.5 rounded-lg transition ${
+                    skillMode === tab.id
+                      ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
+                      : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {skill === 'listening' && onOpenClinicAtom && (
+            <div
+              data-ielts-listening-section1-entry="true"
+              className="p-3.5 rounded-2xl border border-amber-500/30 bg-amber-50/70 dark:bg-amber-950/20 flex flex-wrap items-center justify-between gap-2.5 text-xs"
+            >
+              <div className="space-y-0.5 min-w-0">
+                <div className="font-extrabold text-slate-900 dark:text-white">
+                  Section 1 填表格式红线（数字金额 / 日期星期 / 英式邮编）
+                </div>
+                <div className="text-[11px] text-slate-600 dark:text-slate-300">
+                  雅思听力 Part 1 高频失分点专项，练完直接返回当前听力面板。
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                {[
+                  { atomId: 'atom:clinic:spell_numbers_currency', label: '数字金额' },
+                  { atomId: 'atom:clinic:spell_dates_days', label: '日期星期' },
+                  { atomId: 'atom:clinic:spell_letters_postcodes', label: '英式邮编' },
+                ].map((item) => (
+                  <button
+                    key={item.atomId}
+                    type="button"
+                    data-ielts-section1-btn={item.atomId}
+                    onClick={() => onOpenClinicAtom(item.atomId, 'listening')}
+                    className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-400/50 hover:border-amber-500 text-amber-800 dark:text-amber-300 font-bold transition"
+                  >
+                    {item.label} →
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {skillMode === 'course' && (
+            <Suspense
+              fallback={
+                <div className="p-8 text-center text-xs text-slate-500">
+                  正在加载系统方法课...
+                </div>
+              }
+            >
+              <IeltsStrategyCoursePanel
+                skill={skill}
+                guides={currentGuides}
+                drills={currentDrills}
+                profile={profile}
+                initialLessonId={courseLessonId}
+                onJumpToLessonDrills={(lessonId) =>
+                  triggerJump({
+                    targetSkill: skill,
+                    skillMode: 'drills',
+                    drillLessonId: lessonId,
+                  })
+                }
+                onJumpToListeningDictation={
+                  skill === 'listening'
+                    ? () => triggerJump({ targetSkill: 'listening', skillMode: 'arena' })
+                    : undefined
+                }
+                onJumpToSpeakingMotherTree={
+                  skill === 'speaking'
+                    ? () =>
+                        triggerJump({
+                          targetSkill: 'speaking',
+                          skillMode: 'arena',
+                          speakingSubMode: 'mother_tree',
+                        })
+                    : undefined
+                }
+                onNotify={onNotify}
+              />
+            </Suspense>
+          )}
+
+          {skillMode === 'arena' && (
+            <Suspense
+              fallback={
+                <div className="p-8 text-center text-xs text-slate-500">加载专项练习...</div>
+              }
+            >
+              {skill === 'listening' && (
+                <ListeningView
+                  profile={profile}
+                  useSoftKeyboard={useSoftKeyboard}
+                  onNotify={onNotify}
+                />
+              )}
+              {skill === 'reading' && (
+                <ReadingView
+                  initialTierTab={readingTierTab}
+                  defaultToMedium={defaultReadingToMedium}
+                  useSoftKeyboard={useSoftKeyboard}
+                  onNotify={onNotify}
+                />
+              )}
+              {skill === 'writing' && <WritingView onNotify={onNotify} />}
+              {skill === 'speaking' && (
+                <SpeakingView initialSubMode={speakingSubMode} onNotify={onNotify} />
+              )}
+            </Suspense>
+          )}
+
+          {skill === 'listening' && skillMode === 'part34' && (
+            <Suspense
+              fallback={
+                <div className="p-8 text-center text-xs text-slate-500">
+                  加载 Part 3/4 学术精听练习...
+                </div>
+              }
+            >
+              <AcademicListeningPanel
+                useSoftKeyboard={useSoftKeyboard}
+                onNotify={onNotify}
+              />
+            </Suspense>
+          )}
+
+          {skillMode === 'drills' && (
+            <div data-ielts-drills-bank={skill} className="space-y-4">
+              <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-drill-kind-pill="all"
+                      onClick={() => {
+                        setDrillKindFilter('all');
+                        setDrillLessonFilter('all');
+                        setActiveDrillIdx(0);
+                        setDrillSolved(false);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg font-bold transition ${
+                        drillKindFilter === 'all' && drillLessonFilter === 'all'
+                          ? 'bg-indigo-600 text-white'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700'
+                      }`}
+                    >
+                      全部 ({currentDrills.length})
+                    </button>
+                    {drillKindOptions.map((opt) => (
+                      <button
+                        key={opt.kind}
+                        type="button"
+                        data-drill-kind-pill={opt.kind}
+                        onClick={() => {
+                          setDrillKindFilter(opt.kind);
+                          setDrillLessonFilter('all');
+                          setActiveDrillIdx(0);
+                          setDrillSolved(false);
+                        }}
+                        className={`px-2.5 py-1 rounded-lg font-bold transition ${
+                          drillKindFilter === opt.kind
+                            ? 'bg-indigo-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700'
+                        }`}
+                      >
+                        {opt.label} ({opt.count})
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <label
+                      htmlFor="ielts-drill-lesson-select"
+                      className="text-slate-500 font-semibold shrink-0"
+                    >
+                      按来源讲：
+                    </label>
+                    <select
+                      id="ielts-drill-lesson-select"
+                      data-drill-lesson-select="true"
+                      value={drillLessonFilter}
+                      onChange={(e) => {
+                        setDrillLessonFilter(e.target.value);
+                        setDrillKindFilter('all');
+                        setActiveDrillIdx(0);
+                        setDrillSolved(false);
+                      }}
+                      className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-semibold max-w-[220px]"
+                    >
+                      <option value="all">全部来源讲 ({currentDrills.length} 题)</option>
+                      {drillLessonOptions.map((opt) => (
+                        <option key={opt.lessonId} value={opt.lessonId}>
+                          {opt.lessonId} · {opt.title.slice(0, 18)} ({opt.count} 题)
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {drillLessonFilter !== 'all' && (
+                  <div
+                    data-drill-lesson-banner={drillLessonFilter}
+                    className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-500/25"
+                  >
+                    <span className="font-bold text-indigo-800 dark:text-indigo-200">
+                      🎯 正在练习 {drillLessonFilter} 配套真题（共 {filteredDrills.length} 题）
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDrillLessonFilter('all');
+                        setActiveDrillIdx(0);
+                        setDrillSolved(false);
+                      }}
+                      className="px-2.5 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 font-bold hover:border-indigo-500"
+                    >
+                      查看本科全部 ({currentDrills.length} 题)
+                    </button>
+                  </div>
+                )}
+
+                {filteredDrills.length > 0 && (
+                  <div
+                    data-drill-directory="true"
+                    className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800"
+                  >
+                    {filteredDrills.map((d, idx) => {
+                      const isCurrent = idx === safeDrillIdx;
+                      const done = masteredDrillSet.has(d.drillId);
+                      const cleanTitle = stripLegacyExamSuffix(d.lessonTitle);
+                      return (
+                        <button
+                          key={d.drillId}
+                          type="button"
+                          data-drill-dir-item={d.drillId}
+                          data-drill-dir-active={isCurrent ? 'true' : undefined}
+                          title={`${d.sourceLessonId} · ${cleanTitle}`}
+                          onClick={() => {
+                            setActiveDrillIdx(idx);
+                            setDrillSolved(false);
+                          }}
+                          className={`px-2 py-1 rounded-lg font-mono font-bold inline-flex items-center gap-1 transition ${
+                            isCurrent
+                              ? 'bg-indigo-600 text-white shadow-2xs'
+                              : done
+                                ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                          }`}
+                        >
+                          {done && <CheckCircle2 className="w-3 h-3 shrink-0" />}
+                          <span>{idx + 1}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {activeDrill ? (
+                <>
+                  <div
+                    data-active-drill-id={activeDrill.drillId}
+                    className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-2.5 py-1 rounded-full bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 font-bold">
+                        {DRILL_KIND_LABELS[activeDrill.drill.kind] || activeDrill.kind}
+                      </span>
+                      <span className="font-mono font-bold text-slate-600 dark:text-slate-300">
+                        第 {safeDrillIdx + 1} / {filteredDrills.length} 题
+                      </span>
+                      <span
+                        data-active-drill-lesson={activeDrill.sourceLessonId}
+                        className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono font-bold text-slate-600 dark:text-slate-300"
+                      >
+                        {activeDrill.sourceLessonId}
+                      </span>
+                      <span
+                        className="text-slate-500 dark:text-slate-400 truncate max-w-md"
+                        title={stripLegacyExamSuffix(activeDrill.lessonTitle)}
+                      >
+                        {stripLegacyExamSuffix(activeDrill.lessonTitle)}
+                      </span>
+                      {masteredDrillSet.has(activeDrill.drillId) && (
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
+                          ✓ 已通过
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={safeDrillIdx <= 0}
+                        onClick={() => {
+                          setActiveDrillIdx((i) => Math.max(0, i - 1));
+                          setDrillSolved(false);
+                        }}
+                        className="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 font-bold"
+                      >
+                        上一题
+                      </button>
+                      <button
+                        type="button"
+                        disabled={safeDrillIdx >= filteredDrills.length - 1}
+                        onClick={() => {
+                          setActiveDrillIdx((i) => Math.min(filteredDrills.length - 1, i + 1));
+                          setDrillSolved(false);
+                        }}
+                        className="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 font-bold"
+                      >
+                        下一题
+                      </button>
+                    </div>
+                  </div>
+
+                  <div ref={drillHostRef}>
+                    <ScaffoldedDrillRenderer
+                      key={activeDrill.drillId}
+                      drill={activeDrill.drill}
+                      drillIndex={activeDrill.sourceDrillIndex}
+                      lessonId={activeDrill.sourceLessonId}
+                      isActive
+                      externalKeyboardDetected={externalKeyboardDetected}
+                      onResult={(res) => {
+                        const isTerminal = Boolean(res.correct || res.revealed);
+                        if (!isTerminal) {
+                          return;
+                        }
+                        const meta = extractDrillTutorMeta(activeDrill.drill, skill);
+                        const userAns = (
+                          res.userAnswer ||
+                          captureDomUserAnswer(drillHostRef.current) ||
+                          (res.correct ? meta.target : '(作答未通过 / 已揭晓)')
+                        ).trim();
+                        setTerminalDrillUserAnswer(userAns);
+                        setDrillSolved(true);
+
+                        if (res.correct) {
+                          void recordItemOutcome({
+                            itemId: activeDrill.drillId,
+                            module: 'drill',
+                            chapterId: skill,
+                            isCorrect: true,
+                          });
+                          onNotify('✅ 真题型互动题作答通过！');
+                        } else if (res.revealed) {
+                          void recordItemOutcome({
+                            itemId: activeDrill.drillId,
+                            module: 'drill',
+                            chapterId: skill,
+                            isCorrect: false,
+                          });
+                          void recordMistakeEvent({
+                            trackId: 'ielts',
+                            module: skill,
+                            itemId: activeDrill.drillId,
+                            target: meta.target,
+                            userInput: userAns,
+                            errorTags: meta.errorTags,
+                            deviceType: externalKeyboardDetected ? 'desktop-kb' : 'touch-pad',
+                          }).catch(() => {});
+                        }
+                      }}
+                    />
+                  </div>
+
+                  {drillSolved &&
+                    (() => {
+                      const meta = extractDrillTutorMeta(activeDrill.drill, skill);
+                      return (
+                        <ContextualTutorDrawer
+                          scene="ielts_review"
+                          trackId="ielts"
+                          baseCefr={hydratedProfile.baseCefr}
+                          contextId={activeDrill.drillId}
+                          title={`${DRILL_KIND_LABELS[activeDrill.drill.kind] || activeDrill.kind} · ${stripLegacyExamSuffix(activeDrill.lessonTitle)}`}
+                          content={`【题干】\n${meta.stem}${meta.passageOrTranscript ? `\n\n【原文 / 录音文本】\n${meta.passageOrTranscript}` : ''}`}
+                          exampleSentence={meta.passageOrTranscript || undefined}
+                          userAnswer={terminalDrillUserAnswer || undefined}
+                          officialExplanation={meta.officialExplanation}
+                          onNotify={onNotify}
+                        />
+                      );
+                    })()}
+                </>
+              ) : (
+                <div className="p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">
+                  当前筛选条件下暂无题目，点击「全部」查看本科全部真题。
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};

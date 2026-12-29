@@ -64,7 +64,8 @@ describe('V8 Fixed 4+1 Routes, Unified Vocab Deck Reservoir & Naming Hygiene', (
       actId: 'ep01_act1',
     });
     expect(parseHashRoute('#/ielts/listening')).toEqual({
-      top: 'ielts',
+      top: 'benchmark',
+      trackId: 'ielts',
       skill: 'listening',
       drillId: undefined,
     });

@@ -3,13 +3,16 @@ import {
   computeRealtimeAtomWeakWeights,
   db,
   getStudyDayKey,
+  hydrateProfileV9Defaults,
   loadV8Manifest,
   PARAPHRASE_BANK_REFLOW_ATOM_ID,
 } from '../db/db';
+import { getTrackDescriptor } from '../tracks/registry';
 import {
   PLAN_FOUNDATION_MODULE_IDS,
   PLAN_IELTS_MODULE_IDS,
   type AiCoachPlanResponse,
+  type BenchmarkTrackId,
   type ErrorTag,
   type LegacyErrorTag,
   type PlanConfigurableModuleId,
@@ -252,6 +255,7 @@ export function pickNextFoundationClinicStep(
   atomProgressRows: readonly AtomProgressRecord[],
   options: {
     pureEnglishMode: boolean;
+    activeTrackId?: BenchmarkTrackId;
     targetLevel: TargetLevelV8;
     catProfile?: UserProfileRecord['catProfile'];
   }
@@ -344,8 +348,9 @@ export function pickNextFoundationClinicStep(
     }
   }
 
-  // Tier 3: IELTS-only Section 1 spelling formats (blocked in pureEnglishMode)
-  if (!options.pureEnglishMode) {
+  // Tier 3: IELTS-only Section 1 spelling formats (blocked on non-IELTS tracks and in pureEnglishMode)
+  const isIeltsTrack = (options.activeTrackId || (options.pureEnglishMode ? 'general' : 'ielts')) === 'ielts';
+  if (!options.pureEnglishMode && isIeltsTrack) {
     const openIeltsSpelling = clinicAtoms.find(
       (a) => IELTS_ONLY_SPELLING_ATOMS.has(a.atomId) && isOpen(a.atomId)
     );
@@ -427,12 +432,17 @@ export async function buildOrUpdateDailyPlan(
     }
   }
 
-  const targetLevel: TargetLevelV8 = profile?.targetLevel || 'ielts_65_70';
-  const pureEnglishMode = Boolean(profile?.pureEnglishMode);
-  const dailyMinutes: DailyMinutesV8 = profile?.dailyMinutes || 30;
+  const hydratedProfile = hydrateProfileV9Defaults(profile);
+  const activeTrackId: BenchmarkTrackId =
+    hydratedProfile.activeTrackId || (profile?.pureEnglishMode ? 'general' : 'ielts');
+  const activeTrack = getTrackDescriptor(activeTrackId);
+  const targetLevel: TargetLevelV8 = hydratedProfile.targetLevel || 'ielts_65_70';
+  const pureEnglishMode = activeTrackId === 'general' || Boolean(profile?.pureEnglishMode);
+  const dailyMinutes: DailyMinutesV8 = hydratedProfile.dailyMinutes || 30;
 
   const nextClinic = pickNextFoundationClinicStep(manifest, atomProgressRows, {
     pureEnglishMode,
+    activeTrackId,
     targetLevel,
     catProfile: profile?.catProfile,
   });
@@ -783,31 +793,55 @@ export async function buildOrUpdateDailyPlan(
           targetCount: 1,
           estimatedMinutes: mins,
         };
-      case 'listening':
+      case 'listening': {
+        const skillLabel =
+          activeTrack.skills.find((s) => s.skillId === 'listening')?.labelZh || '听力';
         return {
           stepId: buildFlowStepId('listening', dayKey),
           module: 'listening',
-          badge: withPinnedBadge('雅思实战 · 听力'),
-          title: `语境听写练习（${LISTEN_TAG_LABELS[preferredListenTag] || '高频必拼词'}）`,
-          description: '三档进阶听写 + 真题型练习，稳稳拿住单复数与双写等易错分。',
+          badge: withPinnedBadge(`${activeTrack.navLabelZh} · ${skillLabel}`),
+          title:
+            activeTrackId === 'general'
+              ? '多场景生活与会议精听抓取'
+              : `语境听写练习（${LISTEN_TAG_LABELS[preferredListenTag] || '高频必拼词'}）`,
+          description:
+            activeTrackId === 'general'
+              ? '在真实对话与汇报语流中训练核心信息捕捉与弱读辨听。'
+              : activeTrackId === 'cet4' || activeTrackId === 'cet6'
+                ? '结合语境精听与核心高频词辨析，稳拿新闻/长对话/篇章关键事实分。'
+                : '三档进阶听写 + 真题型练习，稳稳拿住单复数与双写等易错分。',
           targetCount: pickedListen.length || 14,
           filterTag: preferredListenTag,
           itemIds: pickedListen.map((i) => i.itemId),
           estimatedMinutes: mins,
         };
-      case 'reading':
+      }
+      case 'reading': {
+        const skillLabel =
+          activeTrack.skills.find((s) => s.skillId === 'reading')?.labelZh || '阅读';
         return {
           stepId: buildFlowStepId('reading', dayKey),
           module: 'reading',
-          badge: withPinnedBadge('雅思实战 · 阅读'),
-          title: `证据句定位与 TFNG 实战（${pickedRead.length || 3} 篇）`,
-          description: '先点原文证据句再判 TRUE/FALSE/NOT GIVEN，杜绝脑补丢分。',
+          badge: withPinnedBadge(`${activeTrack.navLabelZh} · ${skillLabel}`),
+          title:
+            activeTrackId === 'cet4' || activeTrackId === 'cet6'
+              ? `长篇定位与仔细阅读证据句实战（${pickedRead.length || 3} 篇）`
+              : activeTrackId === 'general'
+                ? `纪实短文证据定位与深度理解（${pickedRead.length || 3} 篇）`
+                : `证据句定位与 TFNG 实战（${pickedRead.length || 3} 篇）`,
+          description:
+            activeTrackId === 'ielts'
+              ? '先点原文证据句再判 TRUE/FALSE/NOT GIVEN，杜绝脑补丢分。'
+              : '先定位原文关键证据句与同义改写锚点，再核对题目逻辑边界。',
           targetCount: pickedRead.length || 3,
           filterTag: preferredReadTrap,
           itemIds: pickedRead.map((i) => i.itemId),
           estimatedMinutes: mins,
         };
+      }
       case 'writing': {
+        const skillLabel =
+          activeTrack.skills.find((s) => s.skillId === 'writing')?.labelZh || '写作';
         const mode: 'task1' | 'task2' =
           aiOverride?.payload.recommendedOutputMode === 'writing_task2'
             ? 'task2'
@@ -819,24 +853,41 @@ export async function buildOrUpdateDailyPlan(
         return {
           stepId: buildFlowStepId('writing', dayKey),
           module: 'writing',
-          badge: withPinnedBadge('雅思实战 · 写作'),
-          title: mode === 'task2' ? '大作文范文挖空复原 + 初稿修改对比' : '小作文 Overview 精练 + 本地检查',
+          badge: withPinnedBadge(`${activeTrack.navLabelZh} · ${skillLabel}`),
+          title:
+            activeTrackId === 'general'
+              ? '职场沟通与结构化表达写作 + 逐句修改'
+              : activeTrackId === 'cet4'
+                ? '四级应用文/提纲作文精练 + 逐句改写闭环'
+                : activeTrackId === 'cet6'
+                  ? '六级议论/哲理评论写作 + 逐句改写闭环'
+                  : mode === 'task2'
+                    ? '大作文范文挖空复原 + 初稿修改对比'
+                    : '小作文 Overview 精练 + 本地检查',
           description: '本地语法检查 + 逐句修改对比，写了就改才提分。',
           targetCount: 1,
           filterTag: mode,
           estimatedMinutes: mins,
         };
       }
-      case 'speaking':
+      case 'speaking': {
+        const skillLabel =
+          activeTrack.skills.find((s) => s.skillId === 'speaking')?.labelZh || '口语';
         return {
           stepId: buildFlowStepId('speaking', dayKey),
           module: 'speaking',
-          badge: withPinnedBadge('雅思实战 · 口语'),
-          title: 'Part 1~3 录音连贯表达与语速停顿检查',
-          description: '完成 1 组母题录音并回听检查过去时态与语速停顿指标。',
+          badge: withPinnedBadge(`${activeTrack.navLabelZh} · ${skillLabel}`),
+          title:
+            activeTrackId === 'general'
+              ? '2 分钟观点汇报与情景沟通录音自检'
+              : activeTrackId === 'cet4' || activeTrackId === 'cet6'
+                ? '主题陈述与问答录音连贯度检查'
+                : 'Part 1~3 录音连贯表达与语速停顿检查',
+          description: '完成 1 组主题录音并回听检查时态准确度与真实发声停顿指标。',
           targetCount: 1,
           estimatedMinutes: mins,
         };
+      }
     }
   };
 
@@ -1039,19 +1090,27 @@ export async function buildOrUpdateDailyPlan(
     mastery_75_plus: '7.5+ 高分与原版精通档',
   };
 
+  const enrolledScore = hydratedProfile.enrolledTracks?.[activeTrackId]?.targetScoreLabel;
+  const trackHeaderLabel =
+    activeTrackId === 'ielts'
+      ? targetTitleMap[targetLevel]
+      : `${activeTrack.navLabelZh}（${activeTrack.formatTargetScore(
+          enrolledScore || (activeTrackId === 'general' ? hydratedProfile.baseCefr || 'B2' : '425')
+        )}）`;
+
   const primaryMainStep = playlist.find((s) => s.module !== 'fsrs' && !s.isRemediation);
   const actualThirtyMinSlotLabel =
     primaryMainStep && IELTS_MODULE_SET.has(primaryMainStep.module as PlanConfigurableModuleId)
-      ? '雅思实战'
+      ? activeTrack.navLabelZh
       : '英语基础';
 
   const headline =
     aiOverride?.payload.encouragementHeadline ||
-    (pureEnglishMode
-      ? `纯英语模式 · 今日 ${dailyMinutes} 分钟专注基础提升与真实输入`
+    (activeTrackId === 'general' || pureEnglishMode
+      ? `${trackHeaderLabel} · 今日 ${dailyMinutes} 分钟专注基础提升与真实输入`
       : dailyMinutes === 30
-        ? `${targetTitleMap[targetLevel]} · 30 分钟整块推进（今日轮换：${actualThirtyMinSlotLabel}）`
-        : `${targetTitleMap[targetLevel]} · 今日 ${dailyMinutes} 分钟基础 × 实战双推进`);
+        ? `${trackHeaderLabel} · 30 分钟整块推进（今日轮换：${actualThirtyMinSlotLabel}）`
+        : `${trackHeaderLabel} · 今日 ${dailyMinutes} 分钟基础 × ${activeTrack.navLabelZh}双推进`);
 
   const summary =
     aiOverride?.payload.encouragementSummary ||

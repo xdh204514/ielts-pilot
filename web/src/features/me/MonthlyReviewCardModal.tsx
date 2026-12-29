@@ -68,7 +68,7 @@ export const MonthlyReviewCardModal: React.FC<MonthlyReviewCardModalProps> = ({
   };
 
   const handleSaveSvg = () => {
-    const filename = `ielts-pilot-monthly-${summary.yearMonth}.svg`;
+    const filename = `${summary.footerSlug || 'english-pilot'}-monthly-${summary.yearMonth}.svg`;
     const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
     triggerDelayedBlobDownload(blob, filename);
     onNotify(`已保存无损 SVG 复盘卡：${filename}`);

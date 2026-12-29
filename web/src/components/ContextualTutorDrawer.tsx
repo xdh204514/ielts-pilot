@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ChevronDown,
   ChevronUp,
@@ -9,16 +10,25 @@ import {
   Sparkles,
   Volume2,
 } from 'lucide-react';
+import { db, hydrateProfileV9Defaults } from '../db/db';
 import { LookupText } from './LookupText';
 import { playPronunciation } from '../engine/audioEngine';
 import {
-  askContextualTutor,
-  buildContextualTutorClipboardPrompt,
-  isByokConfigured,
-  isVaultEncrypted,
-  isVaultSessionUnlocked,
-  type ContextualTutorScene,
-} from '../providers/aiCoach';
+  aiGateway,
+  buildTutorClipboardPromptForGateway,
+  getAiGatewayVaultStatus,
+  TutorFallbackRequiredError,
+  type AiContextualTutorRequest,
+} from '../services/aiGateway';
+import type { BaseCefrLevel, BenchmarkTrackId } from '../types/pack';
+
+export type ContextualTutorScene =
+  | 'clinic_diagram'
+  | 'clinic_wrong'
+  | 'sentences_revealed'
+  | 'ielts_review'
+  | 'guide_card'
+  | 'byoc_syntax';
 
 export interface StaticTutorGuide {
   plainAnalogy?: string;
@@ -46,6 +56,9 @@ export interface ContextualTutorDrawerProps {
   officialExplanation?: string;
   staticGuide?: StaticTutorGuide;
   triggerLabel?: string;
+  /** Optional explicit dual-axis overrides (defaults to live hydrated user profile) */
+  baseCefr?: BaseCefrLevel;
+  trackId?: BenchmarkTrackId;
   /** Bounded follow-up limit (V8 ADR-11: strictly 1~2 turns, ephemeral, zero chat persistence) */
   maxTurns?: number;
   onNotify: (msg: string) => void;
@@ -108,9 +121,17 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
   officialExplanation,
   staticGuide,
   triggerLabel,
+  baseCefr: explicitBaseCefr,
+  trackId: explicitTrackId,
   maxTurns = 2,
   onNotify,
 }) => {
+  const rawProfile = useLiveQuery(() => db.profile.get('singleton'), []);
+  const hydratedProfile = hydrateProfileV9Defaults(rawProfile);
+  const effectiveBaseCefr: BaseCefrLevel = explicitBaseCefr || hydratedProfile.baseCefr || 'B1';
+  const effectiveTrackId: BenchmarkTrackId =
+    explicitTrackId || hydratedProfile.activeTrackId || 'ielts';
+
   const safeMaxTurns = Math.max(1, Math.min(2, maxTurns));
   const [open, setOpen] = useState(false);
   const [questionInput, setQuestionInput] = useState('');
@@ -130,17 +151,21 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
   const turnsRemaining = Math.max(0, safeMaxTurns - turns.length);
   const quickPresets = SCENE_QUICK_FOLLOWUPS[scene] || SCENE_QUICK_FOLLOWUPS.clinic_diagram;
 
-  const buildParams = (question: string) => ({
+  const buildGatewayRequest = (question: string): AiContextualTutorRequest => ({
     scene,
-    title,
-    content,
-    exampleSentence,
-    userAnswer,
-    officialExplanation,
+    baseCefr: effectiveBaseCefr,
+    trackId: effectiveTrackId,
+    questionStem: title,
+    passageOrTranscript: exampleSentence ? `${content}\n示例原句：${exampleSentence}` : content,
+    userWrongAnswer: userAnswer,
+    officialExplanation: officialExplanation || content,
     plainAnalogy: staticGuide?.plainAnalogy,
     stepByStep: staticGuide?.stepByStep,
-    priorTurn: turns.length > 0 ? { q: turns[turns.length - 1].question, a: turns[turns.length - 1].answer } : undefined,
-    question,
+    priorTurn:
+      turns.length > 0
+        ? { q: turns[turns.length - 1].question, a: turns[turns.length - 1].answer }
+        : undefined,
+    userFollowupQuestion: question,
   });
 
   const handleAsk = async (qText: string) => {
@@ -150,23 +175,37 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
     setAsking(true);
     setFallbackState(null);
     try {
-      const res = await askContextualTutor(buildParams(cleanQ));
+      const res = await aiGateway.askContextualTutor(buildGatewayRequest(cleanQ));
       setTurns((prev) => [
         ...prev.slice(0, safeMaxTurns - 1),
         { question: cleanQ, answer: res.answer, source: res.sourceLabel },
       ]);
       setQuestionInput('');
     } catch (err) {
-      const errMsg = err instanceof Error ? err.message : String(err);
-      if (isByokConfigured() && isVaultSessionUnlocked() && errMsg !== 'TUTOR_FALLBACK_COPY') {
-        setFallbackState({
-          kind: 'api_error',
-          message: errMsg || '直连模型请求异常，请检查网络或配置后重试',
-        });
-      } else if (isVaultEncrypted() && !isVaultSessionUnlocked()) {
-        setFallbackState({ kind: 'vault_locked' });
+      if (err instanceof TutorFallbackRequiredError) {
+        if (err.kind === 'api_error') {
+          setFallbackState({
+            kind: 'api_error',
+            message: err.message || '直连模型请求异常，请检查网络或配置后重试',
+          });
+        } else if (err.kind === 'vault_locked') {
+          setFallbackState({ kind: 'vault_locked' });
+        } else {
+          setFallbackState({ kind: 'unconfigured' });
+        }
       } else {
-        setFallbackState({ kind: 'unconfigured' });
+        const errMsg = err instanceof Error ? err.message : String(err);
+        const vault = getAiGatewayVaultStatus();
+        if (vault.byokConfigured && vault.sessionUnlocked && errMsg !== 'TUTOR_FALLBACK_COPY') {
+          setFallbackState({
+            kind: 'api_error',
+            message: errMsg || '直连模型请求异常，请检查网络或配置后重试',
+          });
+        } else if (vault.vaultEncrypted && !vault.sessionUnlocked) {
+          setFallbackState({ kind: 'vault_locked' });
+        } else {
+          setFallbackState({ kind: 'unconfigured' });
+        }
       }
     } finally {
       setAsking(false);
@@ -174,8 +213,8 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
   };
 
   const handleCopyForExternalAi = async () => {
-    const q = questionInput.trim() || '请用通俗易懂的话和简单例子帮我讲清楚当前要点与错因';
-    const prompt = buildContextualTutorClipboardPrompt(buildParams(q));
+    const q = questionInput.trim() || '请结合当前要点与错因按意群分块帮我讲清楚';
+    const prompt = buildTutorClipboardPromptForGateway(buildGatewayRequest(q));
     await navigator.clipboard.writeText(prompt);
     onNotify('已复制当前上下文与疑问！可直接粘贴给豆包 / Kimi / DeepSeek / 通义千问获取解答');
   };

@@ -29,7 +29,13 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { db, getStudyDayKey, isFlowStepCompleted } from '../db/db';
+import {
+  db,
+  getStudyDayKey,
+  hydrateProfileV9Defaults,
+  isFlowStepCompleted,
+} from '../db/db';
+import { getTrackDescriptor } from '../tracks/registry';
 import { isWithinFirstDayTomorrowPreviewWindow } from '../engine/firstDayFlow';
 import { humanizePlannerText } from '../engine/localPlannerL0';
 import type {
@@ -188,11 +194,19 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
     return todayRow?.completedSteps || [];
   }, [activityRows, todayKey]);
 
+  const hydratedProfile = useMemo(() => hydrateProfileV9Defaults(profile), [profile]);
+  const activeTrack = useMemo(
+    () => getTrackDescriptor(hydratedProfile.activeTrackId || 'ielts'),
+    [hydratedProfile.activeTrackId]
+  );
+
   const daysUntilExam = useMemo(() => {
-    if (profile?.pureEnglishMode || !profile?.examDate) return null;
-    const target = new Date(profile.examDate + 'T09:00:00');
+    const rawExamDate =
+      hydratedProfile.enrolledTracks?.[activeTrack.trackId]?.examDate || profile?.examDate;
+    if (!activeTrack.hasExamCountdown || !rawExamDate) return null;
+    const target = new Date(rawExamDate + 'T09:00:00');
     return Math.ceil((target.getTime() - Date.now()) / (24 * 3600 * 1000));
-  }, [profile?.examDate, profile?.pureEnglishMode]);
+  }, [activeTrack.hasExamCountdown, activeTrack.trackId, hydratedProfile.enrolledTracks, profile?.examDate]);
 
   const mutedList = useMemo(
     () => profile?.mutedPlanModules || [],
@@ -200,7 +214,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   );
   const mutedSet = useMemo(() => new Set<PlanConfigurableModuleId>(mutedList), [mutedList]);
   const pinnedModule = profile?.pinnedPlanModule;
-  const isPureEnglish = Boolean(profile?.pureEnglishMode);
+  const isPureEnglish = activeTrack.trackId === 'general' || Boolean(profile?.pureEnglishMode);
 
   const missingActiveOutput = isPureEnglish
     ? mutedSet.has('sentence_builder')
@@ -497,7 +511,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
-                    雅思实战（4 项）
+                    {activeTrack.navLabelZh}（4 项）
                   </span>
                   {isPureEnglish && (
                     <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">
@@ -665,8 +679,8 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
           className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 text-left space-y-1 transition"
         >
           <Target className="w-4 h-4 text-indigo-600" />
-          <div className="font-extrabold">雅思实战</div>
-          <div className="text-slate-500">听说读写四科练习</div>
+          <div className="font-extrabold">{activeTrack.navLabelZh}</div>
+          <div className="text-slate-500">{activeTrack.titleZh}</div>
         </button>
         <button
           type="button"

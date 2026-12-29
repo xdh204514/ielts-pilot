@@ -7,6 +7,8 @@ import {
   AiSpeakingReviewSchema,
   type AiEssayReview,
   type AiSpeakingReview,
+  type BaseCefrLevel,
+  type BenchmarkTrackId,
   type StudyPlanRecord,
 } from '../types/pack';
 
@@ -734,6 +736,8 @@ export type ContextualTutorScene =
 
 export interface ContextualTutorAskParams {
   scene: ContextualTutorScene;
+  baseCefr?: BaseCefrLevel;
+  trackId?: BenchmarkTrackId;
   title: string;
   content: string;
   exampleSentence?: string;
@@ -749,10 +753,46 @@ const SCENE_LABELS: Record<ContextualTutorScene, string> = {
   clinic_diagram: '英语基础诊所 · 图解理解',
   clinic_wrong: '英语基础诊所 · 错题复盘',
   sentences_revealed: '百句长难句 · 拆解复盘',
-  ielts_review: '雅思实战 · 交卷错题解析',
-  guide_card: '雅思极简考法卡',
+  ielts_review: '实战演练 · 交卷错题解析',
+  guide_card: '核心方法卡',
   byoc_syntax: '个人语料 · 长难句拆解',
 };
+
+export function buildCefrAdaptiveTutorSystemPrompt(params: {
+  slideContext: string;
+  baseCefr?: BaseCefrLevel;
+  trackId?: BenchmarkTrackId;
+}): string {
+  const level: BaseCefrLevel = params.baseCefr || 'B1';
+  const trackId: BenchmarkTrackId = params.trackId || 'ielts';
+  const roleLine =
+    trackId === 'cet4'
+      ? '你是一位严谨清晰的大学英语四级（CET-4）辅导助教。'
+      : trackId === 'cet6'
+        ? '你是一位严谨清晰的大学英语六级（CET-6）辅导助教。'
+        : trackId === 'general'
+          ? '你是一位严谨清晰的日常与职场实用英语辅导助教。'
+          : '你是一位严谨清晰的英语与雅思实战辅导助教。';
+
+  const depthRule =
+    level === 'Pre-A2' || level === 'A2'
+      ? `2. 当前学员底座为 ${level}：请按「意群分块」（用 " / " 划出核心主谓宾主干与完整高频短语块）做直观拆解，按整块意群给出自然中文含义，避免把英文拆碎成孤立单字机械对译；`
+      : level === 'B1'
+        ? '2. 当前学员底座为 B1：请按「主句骨架 + 从句/介词意群分块」点明结构边界，聚焦核心词伙搭配（collocation）与近义易混差异，跳过基础简单词释义，避免孤立单字机械对译；'
+        : `2. 当前学员底座为 ${level}：请直接切入语篇逻辑衔接、同义替换精度与正式/自然语域（register）微妙差异进行高密度点拨，跳过基础语法与普通词义解释；`;
+
+  return [
+    roleLine,
+    '请严格只依据下方提供的【当前学习上下文】回答学员追问，绝对禁止编造上下文之外的语音、词源或语法规则！',
+    '回答铁律：',
+    '1. 禁用生硬语言学术语，结合具体语境与生活化锚点直击卡点；',
+    depthRule,
+    '3. 严格控制在 180 字以内，分 2~3 行清爽作答，直接切入问题，不要客套寒暄。',
+    '',
+    '【当前学习上下文】',
+    params.slideContext,
+  ].join('\n');
+}
 
 export function buildContextualTutorContext(
   params: Omit<ContextualTutorAskParams, 'question'>
@@ -784,12 +824,13 @@ export function buildContextualTutorContext(
 }
 
 export function buildContextualTutorClipboardPrompt(params: ContextualTutorAskParams): string {
+  const slideContext = buildContextualTutorContext(params);
   return [
-    '你是一位极度耐心、擅长给英语在职复健与雅思备考学员讲课的辅导助教。',
-    '请严格基于下方【当前学习上下文】，禁用生硬语言学术语，用大白话生活比喻和简单小例子（每个英文词旁附中文意思），控制在 180 字以内帮我解答最下方的问题：',
-    '',
-    '【当前学习上下文】',
-    buildContextualTutorContext(params),
+    buildCefrAdaptiveTutorSystemPrompt({
+      slideContext,
+      baseCefr: params.baseCefr,
+      trackId: params.trackId,
+    }),
     '',
     `【我的疑问】：${params.question}`,
   ].join('\n');
@@ -799,20 +840,16 @@ export async function askContextualTutor(
   params: ContextualTutorAskParams
 ): Promise<{ answer: string; sourceLabel: string }> {
   const slideContext = buildContextualTutorContext(params);
+  const baseCefr: BaseCefrLevel = params.baseCefr || 'B1';
+  const trackId: BenchmarkTrackId = params.trackId || 'ielts';
 
   // 1. Layer 1: User's own configured & unlocked BYOK key (DashScope / DeepSeek / SiliconFlow / etc.)
   if (isByokConfigured() && isVaultSessionUnlocked()) {
-    const systemPrompt = [
-      '你是一位极度耐心、擅长给成年复健与雅思备考学员讲课的辅导助教。',
-      '请严格只依据下方提供的【当前学习上下文】回答学员的追问，绝对禁止编造上下文之外的语音、词源或语法规则！',
-      '回答铁律：',
-      '1. 禁用生硬语言学术语，必须用大白话和生活比喻解释；',
-      '2. 举英文小例子只能用基础高频词，且每个英文词旁边必须括注中文意思；',
-      '3. 严格控制在 180 字以内，分 2~3 行清爽作答，直接切入问题，不要客套寒暄。',
-      '',
-      '【当前学习上下文】',
+    const systemPrompt = buildCefrAdaptiveTutorSystemPrompt({
       slideContext,
-    ].join('\n');
+      baseCefr,
+      trackId,
+    });
     const answer = await callOpenAiCompatible(systemPrompt, params.question);
     return { answer: answer.trim(), sourceLabel: '个人直连模型' };
   }
@@ -833,6 +870,8 @@ export async function askContextualTutor(
       body: JSON.stringify({
         question: params.question,
         slideContext,
+        baseCefr,
+        trackId,
       }),
     });
     if (resp.ok) {

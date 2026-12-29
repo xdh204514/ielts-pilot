@@ -1,9 +1,11 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  AlertTriangle,
   BookOpen,
   BookmarkPlus,
   CheckCircle2,
+  Copy,
   Eye,
   Lightbulb,
   Mic,
@@ -19,9 +21,11 @@ import {
   addOrGetFsrsCard,
   db,
   getStudyDayKey,
+  hydrateProfileV9Defaults,
   loadV8SentenceBuilder,
   markFlowStepDone,
   recordItemOutcome,
+  recordMistakeEvent,
   recordPracticeActivity,
 } from '../../db/db';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
@@ -30,6 +34,7 @@ import {
   evaluateSentenceBuilderInput,
   type SentenceBuilderEvalResult,
 } from '../../engine/sentenceBuilderEngine';
+import { aiGateway, type AiSentenceEvalResult } from '../../services/aiGateway';
 import type { V8SentenceBuilderPack } from '../../types/v8';
 
 const InlineShadowRecorder = lazyWithRetry(() => import('../../components/InlineShadowRecorder'));
@@ -81,8 +86,14 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
   const [showHint, setShowHint] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [evalResult, setEvalResult] = useState<SentenceBuilderEvalResult | null>(null);
+  const [aiEvalResult, setAiEvalResult] = useState<AiSentenceEvalResult | null>(null);
+  const [aiEvalLoading, setAiEvalLoading] = useState(false);
   const [showShadowRecorder, setShowShadowRecorder] = useState(false);
   const sessionPracticedIdsRef = useRef<Set<string>>(new Set());
+  const evalReqSeqRef = useRef(0);
+
+  const rawProfile = useLiveQuery(() => db.profile.get('singleton'), []);
+  const activeTrackId = hydrateProfileV9Defaults(rawProfile).activeTrackId || 'ielts';
 
   const progressRows =
     useLiveQuery(
@@ -124,7 +135,10 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
       setShowHint(false);
       setSubmitted(false);
       setEvalResult(null);
+      setAiEvalResult(null);
+      setAiEvalLoading(false);
       setShowShadowRecorder(false);
+      evalReqSeqRef.current += 1;
     }
   }, [initialGroupId, pack]);
 
@@ -162,6 +176,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
 
   const resetForNext = (nextIdx: number, nextGroupId?: string) => {
     stopAllAudio();
+    evalReqSeqRef.current += 1;
     if (nextGroupId && nextGroupId !== activeGroupId) {
       setActiveGroupId(nextGroupId);
     }
@@ -170,6 +185,8 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
     setShowHint(false);
     setSubmitted(false);
     setEvalResult(null);
+    setAiEvalResult(null);
+    setAiEvalLoading(false);
     setShowShadowRecorder(false);
   };
 
@@ -180,9 +197,41 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
       onNotify('请先输入你的英文造句，或点击「直接看参考句」对照学习');
       return;
     }
+    const reqSeq = ++evalReqSeqRef.current;
+    // Layer 1: Instant (<1ms) deterministic grammar redline + skeleton evaluation
     const res = evaluateSentenceBuilderInput(textToEval, currentItem);
     setEvalResult(res);
+    setAiEvalResult(null);
     setSubmitted(true);
+
+    // Layer 2: Unified AiGateway sentence evaluation (verdict + minimalDiff + clinicAtomIds)
+    if (!giveUp && textToEval) {
+      setAiEvalLoading(true);
+      void aiGateway
+        .evaluateSentenceOrTranslation({
+          trackId: activeTrackId,
+          mode: 'micro_sentence',
+          sourceZh: currentItem.zhPrompt,
+          userEn: textToEval,
+          referenceEn: currentItem.naturalRef,
+          targetPatterns: currentItem.requiredPatterns,
+        })
+        .then((aiRes) => {
+          if (evalReqSeqRef.current === reqSeq) {
+            setAiEvalResult(aiRes);
+          }
+        })
+        .catch(() => {
+          // Non-blocking Layer 2 failure
+        })
+        .finally(() => {
+          if (evalReqSeqRef.current === reqSeq) {
+            setAiEvalLoading(false);
+          }
+        });
+    } else {
+      setAiEvalLoading(false);
+    }
 
     try {
       await recordItemOutcome({
@@ -191,6 +240,18 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
         chapterId: currentItem.groupId,
         isCorrect: res.tier === 'hit',
       });
+      if (!giveUp && res.redlineIssues && res.redlineIssues.length > 0) {
+        await recordMistakeEvent({
+          trackId: activeTrackId,
+          module: 'clinic',
+          itemId: `sb:${currentItem.itemId}`,
+          target: currentItem.naturalRef,
+          userInput: textToEval,
+          errorTags: Array.from(new Set(res.redlineIssues.map((iss) => iss.errorTag))),
+          atomIds: res.clinicAtomIds,
+          deviceType: 'desktop-kb',
+        }).catch(() => {});
+      }
       await recordPracticeActivity({ field: 'outputCount', delta: 1 });
       if (!giveUp && (res.tier === 'hit' || res.tier === 'partial')) {
         sessionPracticedIdsRef.current.add(currentItem.itemId);
@@ -211,8 +272,11 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
 
   const handleRetry = () => {
     stopAllAudio();
+    evalReqSeqRef.current += 1;
     setSubmitted(false);
     setEvalResult(null);
+    setAiEvalResult(null);
+    setAiEvalLoading(false);
     setShowHint(false);
     setUserInput('');
     setShowShadowRecorder(false);
@@ -528,6 +592,148 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
               </div>
               <p className="text-xs leading-relaxed opacity-95">{evalResult.summary}</p>
             </div>
+
+            {/* Layer 1: Deterministic Grammar Redline Alert (Double Predicate / SVA) */}
+            {evalResult.redlineIssues && evalResult.redlineIssues.length > 0 && (
+              <div
+                data-sb-redline-alert="true"
+                className="p-4 rounded-2xl border border-rose-500/40 bg-rose-50/80 dark:bg-rose-950/25 text-rose-950 dark:text-rose-100 space-y-2.5 text-xs"
+              >
+                <div className="font-extrabold flex items-center gap-1.5 text-rose-700 dark:text-rose-300">
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  <span>第 1 层句法红线拦截（已定位 {evalResult.redlineIssues.length} 处硬伤）</span>
+                </div>
+                <div className="space-y-2">
+                  {evalResult.redlineIssues.map((iss, idx) => (
+                    <div
+                      key={`${iss.code}_${idx}`}
+                      className="p-2.5 rounded-xl bg-white/85 dark:bg-slate-900/85 border border-rose-400/30 space-y-1"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-bold">{iss.titleZh}</span>
+                        <code className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-800 dark:text-rose-200 font-mono">
+                          {iss.matchedSpan}
+                        </code>
+                      </div>
+                      <p className="leading-relaxed text-slate-700 dark:text-slate-200">
+                        {iss.messageZh}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                {evalResult.clinicAtomIds && evalResult.clinicAtomIds.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                    <span className="font-bold text-rose-800 dark:text-rose-200">关联修复单元：</span>
+                    {evalResult.clinicAtomIds.map((atomId) => (
+                      <span
+                        key={atomId}
+                        data-sb-clinic-atom={atomId}
+                        className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-rose-400/40 font-mono text-[11px] font-bold"
+                      >
+                        {atomId}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Layer 2: AiGateway Hybrid Sentence Evaluation (verdict + minimalDiff + clinicAtomIds) */}
+            {(aiEvalLoading || aiEvalResult) && (
+              <div
+                data-sb-ai-eval="true"
+                className="p-4 rounded-2xl border border-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-950/20 space-y-2.5 text-xs"
+              >
+                {aiEvalLoading && !aiEvalResult ? (
+                  <div className="text-slate-500 font-semibold">
+                    正在运行第 2 层句级最小差异精批...
+                  </div>
+                ) : aiEvalResult ? (
+                  <>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          data-sb-ai-verdict={aiEvalResult.verdict}
+                          className={`px-2.5 py-0.5 rounded-full font-extrabold ${
+                            aiEvalResult.verdict === 'pass'
+                              ? 'bg-emerald-600 text-white'
+                              : aiEvalResult.verdict === 'polish'
+                                ? 'bg-indigo-600 text-white'
+                                : 'bg-rose-600 text-white'
+                          }`}
+                        >
+                          {aiEvalResult.verdict === 'pass'
+                            ? '句法通过 (pass)'
+                            : aiEvalResult.verdict === 'polish'
+                              ? '建议润色 (polish)'
+                              : '需修句法 (needs_fix)'}
+                        </span>
+                        <span className="text-[11px] font-bold text-slate-500">
+                          来源：{aiEvalResult.sourceLabel}
+                        </span>
+                      </div>
+                      {aiEvalResult.clipboardPrompt && (
+                        <button
+                          type="button"
+                          data-sb-copy-ai-prompt="true"
+                          onClick={async () => {
+                            if (!aiEvalResult.clipboardPrompt) return;
+                            await navigator.clipboard.writeText(aiEvalResult.clipboardPrompt);
+                            onNotify('已复制造句精批提示词！可粘贴至外部大模型获取深度润色');
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-indigo-400/40 hover:border-indigo-500 text-indigo-700 dark:text-indigo-300 font-bold inline-flex items-center gap-1"
+                        >
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>复制精批指令去外部 AI</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <p className="leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">
+                      {aiEvalResult.feedbackZh}
+                    </p>
+
+                    {aiEvalResult.minimalDiff.length > 0 && (
+                      <div
+                        data-sb-minimal-diff="true"
+                        className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-serif text-sm leading-relaxed flex flex-wrap gap-1.5"
+                      >
+                        {aiEvalResult.minimalDiff.map((seg, idx) => (
+                          <span
+                            key={`${seg.op}_${idx}`}
+                            data-diff-op={seg.op}
+                            className={
+                              seg.op === 'delete'
+                                ? 'px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through'
+                                : seg.op === 'insert'
+                                  ? 'px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-semibold underline decoration-emerald-500'
+                                  : 'text-slate-800 dark:text-slate-100'
+                            }
+                          >
+                            {seg.text}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {aiEvalResult.clinicAtomIds.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[11px] font-bold text-slate-500">诊断建议复习：</span>
+                        {aiEvalResult.clinicAtomIds.map((id) => (
+                          <span
+                            key={id}
+                            data-sb-ai-atom={id}
+                            className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-indigo-400/35 font-mono text-[11px]"
+                          >
+                            {id}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : null}
+              </div>
+            )}
 
             {/* Dual Reference Sentences (Natural + Formal) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

@@ -1,6 +1,12 @@
 import type { CefrLevelNum, AssessmentDimension, ExternalResourceBookmark, ExternalResourcePack } from '../types/curriculum';
 import { ExternalResourcePackSchema } from '../types/curriculum';
-import type { ErrorTag, ItemProgressRecord, MistakeEventRecord, PlaylistStep } from '../types/pack';
+import type {
+  BenchmarkTrackId,
+  ErrorTag,
+  ItemProgressRecord,
+  MistakeEventRecord,
+  PlaylistStep,
+} from '../types/pack';
 import type {
   AtomDomain,
   AtomProgressRecord,
@@ -555,7 +561,15 @@ export async function recordItemOutcome(params: {
   return next;
 }
 
+type ErrorTagAtomMapper = (errorTag: string, trackId?: BenchmarkTrackId) => string[];
+let customErrorTagMapper: ErrorTagAtomMapper | null = null;
+
+export function registerErrorTagAtomMapper(fn: ErrorTagAtomMapper): void {
+  customErrorTagMapper = fn;
+}
+
 export async function recordMistakeEvent(params: {
+  trackId?: BenchmarkTrackId;
   module: MistakeEventRecord['module'];
   itemId: string;
   target: string;
@@ -570,12 +584,18 @@ export async function recordMistakeEvent(params: {
     if (targets) {
       for (const a of targets) mappedAtoms.add(a);
     }
+    if (customErrorTagMapper) {
+      for (const a of customErrorTagMapper(tag, params.trackId)) {
+        mappedAtoms.add(a);
+      }
+    }
   }
 
   const rec: MistakeEventRecord = {
     eventId: generateUuidV7(),
     dayKey: getStudyDayKey(),
     ts: Date.now(),
+    ...(params.trackId ? { trackId: params.trackId } : {}),
     module: params.module,
     itemId: params.itemId,
     target: params.target,

@@ -16,6 +16,9 @@ import {
   addOrGetFsrsCard,
   applyCatExemptionsToAtoms,
   db,
+  hydrateProfileV9Defaults,
+  inferBaseCefrFromLegacyProfile,
+  nextMonotonicTimestamp,
   recordPracticeActivity,
   recordVocabScreening,
   undoVocabScreeningKnown,
@@ -29,8 +32,15 @@ import {
 } from '../../engine/firstDayFlow';
 import { buildDailyReminderIcs, shareOrDownloadIcs } from '../../engine/icsReminder';
 import { playKeyClick, playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
-import type { ReadingVocabItem, UserProfileRecord } from '../../types/pack';
-import type { CatProfileV8, DailyMinutesV8, TargetLevelV8, V8Manifest } from '../../types/v8';
+import {
+  ALL_TRACK_DESCRIPTORS,
+  buildDualAxisProfilePatch,
+  DEFAULT_TRACK_TARGET_SCORES,
+  getTrackDescriptor,
+  TRACK_TARGET_SCORE_OPTIONS,
+} from '../../tracks/registry';
+import type { BenchmarkTrackId, ReadingVocabItem, UserProfileRecord } from '../../types/pack';
+import type { CatProfileV8, DailyMinutesV8, V8Manifest } from '../../types/v8';
 import { FsrsCurveSvg } from '../settings/SystemGuideAboutPanel';
 import { FirstDayPlacementCard } from './FirstDayPlacementCard';
 
@@ -55,15 +65,32 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
   onNotify,
 }) => {
   const stage = resolveEffectiveOnboardingStage(profile);
+  const hydrated = hydrateProfileV9Defaults(profile);
 
-  const [targetLevel, setTargetLevel] = useState<TargetLevelV8>(
-    profile.targetLevel || 'ielts_65_70'
+  const [activeTrackId, setActiveTrackId] = useState<BenchmarkTrackId>(
+    hydrated.activeTrackId || (profile.pureEnglishMode ? 'general' : 'ielts')
   );
-  const [pureEnglishMode, setPureEnglishMode] = useState<boolean>(Boolean(profile.pureEnglishMode));
+  const [targetScoreLabel, setTargetScoreLabel] = useState<string>(
+    hydrated.enrolledTracks?.[hydrated.activeTrackId || 'ielts']?.targetScoreLabel ||
+      DEFAULT_TRACK_TARGET_SCORES[hydrated.activeTrackId || 'ielts']
+  );
   const [dailyMinutes, setDailyMinutes] = useState<DailyMinutesV8>(profile.dailyMinutes || 30);
-  const [examDate, setExamDate] = useState(profile.examDate || '');
+  const [examDate, setExamDate] = useState(
+    hydrated.enrolledTracks?.[hydrated.activeTrackId || 'ielts']?.examDate ||
+      profile.examDate ||
+      ''
+  );
   const [reminderTime, setReminderTime] = useState(profile.reminderTime || '20:00');
   const [showGuideModal, setShowGuideModal] = useState(false);
+
+  const activeTrack = getTrackDescriptor(activeTrackId);
+  const pureEnglishMode = activeTrackId === 'general';
+
+  const handleSelectTrack = (nextTrack: BenchmarkTrackId) => {
+    setActiveTrackId(nextTrack);
+    const existingScore = hydrated.enrolledTracks?.[nextTrack]?.targetScoreLabel;
+    setTargetScoreLabel(existingScore || DEFAULT_TRACK_TARGET_SCORES[nextTrack]);
+  };
 
   useEffect(() => {
     if (!showGuideModal) return;
@@ -146,10 +173,16 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
   const handleSkipAll = async () => {
     markCurrentSessionCounted();
+    const dualPatch = buildDualAxisProfilePatch({
+      current: profile,
+      activeTrackId,
+      targetScoreLabel,
+      examDate,
+    });
     await db.profile.update('singleton', {
-      targetLevel,
-      pureEnglishMode,
+      ...dualPatch,
       dailyMinutes,
+      reminderTime,
       onboardingStage: 'done',
       onboardingDone: true,
       postOnboardingOpens: 0,
@@ -159,11 +192,15 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
   const handleConfirmWelcome = async () => {
     playKeyClick();
+    const dualPatch = buildDualAxisProfilePatch({
+      current: profile,
+      activeTrackId,
+      targetScoreLabel,
+      examDate,
+    });
     await db.profile.update('singleton', {
-      targetLevel,
-      pureEnglishMode,
+      ...dualPatch,
       dailyMinutes,
-      examDate: pureEnglishMode ? undefined : examDate || undefined,
       reminderTime,
       onboardingStage: 'placement',
     });
@@ -174,9 +211,19 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
       catProfile.dimLevels,
       manifest.clinicAtomRegistry
     );
+    const nextCat = { ...catProfile, exemptedAtomIds: exempted };
+    const nextBaseCefr = inferBaseCefrFromLegacyProfile({
+      ...profile,
+      baseCefr: undefined,
+      activeTrackId,
+      pureEnglishMode,
+      catProfile: nextCat,
+    });
     await db.profile.update('singleton', {
-      catProfile: { ...catProfile, exemptedAtomIds: exempted },
+      catProfile: nextCat,
+      baseCefr: nextBaseCefr,
       onboardingStage: 'first_try',
+      updatedAt: nextMonotonicTimestamp(profile.updatedAt),
     });
   };
 
@@ -258,17 +305,18 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
   };
 
   const handleAddCalendar = async () => {
-    const siteUrl =
+    const rawOrigin =
       typeof window !== 'undefined' && window.location.origin.startsWith('http')
         ? `${window.location.origin}${window.location.pathname}`
-        : 'https://ielts.204514.xyz/';
+        : undefined;
     const ics = buildDailyReminderIcs({
       reminderTime,
       dailyMinutes: dailyMinutes === 90 ? 60 : dailyMinutes,
-      siteUrl,
+      trackId: activeTrackId,
+      siteUrl: rawOrigin,
       nextLessonId: '今日整块计划',
     });
-    const mode = await shareOrDownloadIcs(ics);
+    const mode = await shareOrDownloadIcs(ics, undefined, activeTrackId);
     onNotify(mode === 'shared' ? `已分享每日 ${reminderTime} 学习日历提醒` : `已下载 .ics 日历提醒文件`);
   };
 
@@ -320,25 +368,51 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
               </div>
             </div>
 
+            {/* Track Selector (4 Tracks) */}
+            <div className="space-y-2">
+              <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                1. 选择你的实战标尺（词汇与复习本跨标尺 100% 共享）
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                {ALL_TRACK_DESCRIPTORS.map((td) => {
+                  const selected = activeTrackId === td.trackId;
+                  return (
+                    <button
+                      key={td.trackId}
+                      type="button"
+                      data-onboarding-track-btn={td.trackId}
+                      onClick={() => handleSelectTrack(td.trackId)}
+                      className={`p-3 rounded-2xl border text-left transition ${
+                        selected
+                          ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
+                          : 'border-slate-200 dark:border-slate-800 hover:border-blue-400'
+                      }`}
+                    >
+                      <div className="font-extrabold">{td.navLabelZh}</div>
+                      <div className="text-[11px] text-slate-500 mt-0.5 line-clamp-1" title={td.titleZh}>
+                        {td.trackId === 'general' ? '日常与职场实用英语' : td.titleZh}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Target Score Options for Selected Track */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-              {(
-                [
-                  { id: 'rehab_55', title: '基础恢复 (~5.5)', desc: '高频词复习 + 易错点纠错 + 情景对话' },
-                  { id: 'ielts_65_70', title: '雅思目标 (6.5~7.0)', desc: '核心 5,000 词 + 听说读写四科实战（推荐）' },
-                  { id: 'mastery_75_plus', title: '高分精通 (7.5+)', desc: '全三阶词表 + 长篇限时与高阶输出' },
-                ] as const
-              ).map((opt) => (
+              {TRACK_TARGET_SCORE_OPTIONS[activeTrackId].map((opt) => (
                 <button
-                  key={opt.id}
+                  key={opt.value}
                   type="button"
-                  onClick={() => setTargetLevel(opt.id)}
+                  data-onboarding-target-btn={opt.value}
+                  onClick={() => setTargetScoreLabel(opt.value)}
                   className={`p-3.5 rounded-2xl border text-left transition ${
-                    targetLevel === opt.id
+                    targetScoreLabel === opt.value
                       ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
                       : 'border-slate-200 dark:border-slate-800'
                   }`}
                 >
-                  <div className="font-extrabold">{opt.title}</div>
+                  <div className="font-extrabold">{opt.label}</div>
                   <div className="text-[11px] text-slate-500 mt-1">{opt.desc}</div>
                 </button>
               ))}
@@ -351,9 +425,12 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => setPureEnglishMode((v) => !v)}
+                data-onboarding-pure-english-toggle="true"
+                onClick={() => handleSelectTrack(pureEnglishMode ? 'ielts' : 'general')}
                 className={`px-3.5 py-1.5 rounded-xl font-bold ${
-                  pureEnglishMode ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  pureEnglishMode
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                 }`}
               >
                 {pureEnglishMode ? '已开启' : '关闭'}
@@ -383,9 +460,14 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
               </div>
             </div>
 
-            {!pureEnglishMode && (
-              <div className="grid sm:grid-cols-2 gap-3 text-xs">
-                <label className="space-y-1">
+            {/* Strictly Decoupled: examDate ONLY when track.hasExamCountdown; reminderTime ALWAYS visible! */}
+            <div
+              className={`grid gap-3 text-xs ${
+                activeTrack.hasExamCountdown ? 'sm:grid-cols-2' : 'grid-cols-1'
+              }`}
+            >
+              {activeTrack.hasExamCountdown && (
+                <label data-onboarding-exam-date="true" className="space-y-1">
                   <span className="font-bold">目标考试日期（可选）</span>
                   <input
                     type="date"
@@ -394,17 +476,17 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
                   />
                 </label>
-                <label className="space-y-1">
-                  <span className="font-bold">每日提醒时间</span>
-                  <input
-                    type="time"
-                    value={reminderTime}
-                    onChange={(e) => setReminderTime(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
-                  />
-                </label>
-              </div>
-            )}
+              )}
+              <label data-onboarding-reminder-time="true" className="space-y-1">
+                <span className="font-bold">每日提醒时间（全标尺通用）</span>
+                <input
+                  type="time"
+                  value={reminderTime}
+                  onChange={(e) => setReminderTime(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                />
+              </label>
+            </div>
 
             <button
               type="button"

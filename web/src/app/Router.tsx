@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { isValidBenchmarkTrackId, type SkillSlotId } from '../tracks/registry';
+import type { BenchmarkTrackId } from '../types/pack';
 
 export type FoundationTabId = 'vocab' | 'clinic' | 'immersion';
 export type FoundationCourseId =
@@ -16,6 +18,7 @@ export type FoundationCourseId =
   | 'vault';
 export type PhoneticsSubTabId = 'pairs' | 'stress' | 'connected';
 export type IeltsSkillTabId = 'overview' | 'listening' | 'reading' | 'writing' | 'speaking';
+export type BenchmarkSkillTabId = 'overview' | SkillSlotId;
 export type MeSectionId = 'overview' | 'deck' | 'mistakes';
 export type SettingsTabId = 'preferences' | 'backup' | 'ai_keys' | 'about';
 
@@ -28,18 +31,17 @@ export type PracticeModuleId =
   | 'paraphrase'
   | 'sentences100';
 
-export type PracticeOriginId = 'today' | 'foundation' | 'ielts' | 'me';
+export type PracticeOriginId = 'today' | 'foundation' | 'ielts' | 'benchmark' | 'me';
 
 /**
- * V8.0 Clean Break Routes (ADR-01 / ADR-03 / §3.1):
+ * V9 Polymorphic 4+1 Routes (§2.1):
  *   - `#/today`
- *   - `#/foundation/:tab`    (vocab | clinic | immersion)
- *   - `#/ielts/:skill`       (overview | listening | reading | writing | speaking)
+ *   - `#/foundation/:course` (or legacy `#/foundation/:tab`)
+ *   - `#/benchmark/:trackId/:skill?drillId=...` (legacy `#/ielts/:skill` seamlessly redirects here)
  *   - `#/me/:section`        (overview | deck | mistakes)
  *   - `#/settings/:tab`      (preferences | backup | ai_keys | about)
  *   - `#/practice/:module`   (full-screen practice runner)
  *   - `#/clinic/:atomId`     (full-screen AtomUnitPlayer)
- * Zero V6/V7 legacy hash compatibility baggage.
  */
 export type DeckCardTypeParam = 'all' | 'vocab' | 'spell' | 'colloc' | 'root' | 'rule' | 'sentence';
 
@@ -55,7 +57,12 @@ export type AppRoute =
       actId?: string;
       from?: PracticeOriginId;
     }
-  | { top: 'ielts'; skill: IeltsSkillTabId; drillId?: string }
+  | {
+      top: 'benchmark';
+      trackId: BenchmarkTrackId;
+      skill: BenchmarkSkillTabId;
+      drillId?: string;
+    }
   | {
       top: 'me';
       section: MeSectionId;
@@ -69,6 +76,7 @@ export type AppRoute =
       atomId: string;
       from?: PracticeOriginId;
       ieltsSkill?: IeltsSkillTabId;
+      trackId?: BenchmarkTrackId;
     }
   | {
       top: 'practice';
@@ -116,6 +124,14 @@ const VALID_IELTS_SKILLS = new Set<IeltsSkillTabId>([
   'writing',
   'speaking',
 ]);
+const VALID_BENCHMARK_SKILLS = new Set<BenchmarkSkillTabId>([
+  'overview',
+  'listening',
+  'reading',
+  'writing',
+  'translation',
+  'speaking',
+]);
 const VALID_ME_SECTIONS = new Set<MeSectionId>(['overview', 'deck', 'mistakes']);
 const VALID_SETTINGS_TABS = new Set<SettingsTabId>(['preferences', 'backup', 'ai_keys', 'about']);
 const VALID_PRACTICE_MODULES = new Set<PracticeModuleId>([
@@ -129,8 +145,27 @@ const VALID_PRACTICE_MODULES = new Set<PracticeModuleId>([
 ]);
 
 function parseOrigin(raw: string | null): PracticeOriginId | undefined {
-  if (raw === 'today' || raw === 'foundation' || raw === 'ielts' || raw === 'me') return raw;
+  if (
+    raw === 'today' ||
+    raw === 'foundation' ||
+    raw === 'ielts' ||
+    raw === 'benchmark' ||
+    raw === 'me'
+  ) {
+    return raw;
+  }
   return undefined;
+}
+
+export function buildBenchmarkHash(
+  trackId: BenchmarkTrackId,
+  skill: BenchmarkSkillTabId = 'overview',
+  params?: { drillId?: string }
+): string {
+  const qs = new URLSearchParams();
+  if (params?.drillId) qs.set('drillId', params.drillId);
+  const qStr = qs.toString();
+  return `#/benchmark/${trackId}/${skill}${qStr ? `?${qStr}` : ''}`;
 }
 
 const VALID_DECK_CARD_TYPES = new Set<DeckCardTypeParam>([
@@ -325,13 +360,24 @@ export function parseHashRoute(rawHash: string): AppRoute {
     };
   }
 
+  if (head === 'benchmark') {
+    const trackId: BenchmarkTrackId = isValidBenchmarkTrackId(segs[1]) ? segs[1] : 'ielts';
+    const skill: BenchmarkSkillTabId =
+      segs[2] && VALID_BENCHMARK_SKILLS.has(segs[2] as BenchmarkSkillTabId)
+        ? (segs[2] as BenchmarkSkillTabId)
+        : 'overview';
+    const drillId = params.get('drillId') || undefined;
+    return { top: 'benchmark', trackId, skill, drillId };
+  }
+
+  // Seamless V8 -> V9 legacy `#/ielts/:skill` mapping to canonical `#/benchmark/ielts/:skill`
   if (head === 'ielts') {
-    const skill: IeltsSkillTabId =
+    const skill: BenchmarkSkillTabId =
       segs[1] && VALID_IELTS_SKILLS.has(segs[1] as IeltsSkillTabId)
         ? (segs[1] as IeltsSkillTabId)
         : 'overview';
     const drillId = params.get('drillId') || undefined;
-    return { top: 'ielts', skill, drillId };
+    return { top: 'benchmark', trackId: 'ielts', skill, drillId };
   }
 
   if (head === 'me') {
@@ -440,9 +486,21 @@ export function parseHashRoute(rawHash: string): AppRoute {
   return { top: 'today' };
 }
 
+function isLegacyIeltsHash(rawHash: string): boolean {
+  return /^#\/?ielts(?:\/|\?|$)/i.test((rawHash || '').trim());
+}
+
 export function navigateHash(nextHash: string): void {
   if (typeof window === 'undefined') return;
-  const normalized = nextHash.startsWith('#') ? nextHash : `#/${nextHash.replace(/^\/+/, '')}`;
+  const rawNormalized = nextHash.startsWith('#') ? nextHash : `#/${nextHash.replace(/^\/+/, '')}`;
+  const normalized = isLegacyIeltsHash(rawNormalized)
+    ? (() => {
+        const parsed = parseHashRoute(rawNormalized);
+        return parsed.top === 'benchmark'
+          ? buildBenchmarkHash(parsed.trackId, parsed.skill, { drillId: parsed.drillId })
+          : rawNormalized;
+      })()
+    : rawNormalized;
   if (window.location.hash !== normalized) {
     window.location.hash = normalized;
   }
@@ -455,14 +513,24 @@ export function useHashRoute(): AppRoute {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (!window.location.hash) {
-      window.history.replaceState(null, '', '#/today');
-    }
-    const onHashChange = () => {
+    const syncAndNormalizeHash = () => {
+      if (!window.location.hash) {
+        window.history.replaceState(null, '', '#/today');
+      } else if (isLegacyIeltsHash(window.location.hash)) {
+        const parsed = parseHashRoute(window.location.hash);
+        if (parsed.top === 'benchmark') {
+          window.history.replaceState(
+            null,
+            '',
+            buildBenchmarkHash(parsed.trackId, parsed.skill, { drillId: parsed.drillId })
+          );
+        }
+      }
       setRoute(parseHashRoute(window.location.hash));
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    syncAndNormalizeHash();
+    window.addEventListener('hashchange', syncAndNormalizeHash);
+    return () => window.removeEventListener('hashchange', syncAndNormalizeHash);
   }, []);
 
   return route;

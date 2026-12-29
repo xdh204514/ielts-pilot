@@ -1,0 +1,875 @@
+import { z } from 'zod';
+import { parseDirtyJsonWithSchema } from '../engine/parseDirtyAiJson';
+import {
+  checkSentenceGrammarRedlines,
+  computeWordMinimalDiff,
+  type MinimalDiffSegment,
+} from '../engine/sentenceBuilderEngine';
+import { lookupEnglishWord } from '../engine/wordLookup';
+import {
+  askContextualTutor as askLegacyContextualTutor,
+  buildCefrAdaptiveTutorSystemPrompt,
+  buildContextualTutorClipboardPrompt,
+  buildEssayReviewPromptForClipboard,
+  buildSpeakingReviewPromptForClipboard,
+  callOpenAiCompatible,
+  isByokConfigured,
+  isVaultEncrypted,
+  isVaultSessionUnlocked,
+  parseDirtyEssayReviewText,
+  parseDirtySpeakingReviewText,
+  type ContextualTutorScene,
+} from '../providers/aiCoach';
+import { mapTrackErrorToFoundationAtoms, type TrackSkillSpec } from '../tracks/registry';
+import type {
+  AiEssayReview,
+  AiSpeakingReview,
+  BaseCefrLevel,
+  BenchmarkTrackId,
+  ErrorTag,
+  LocalAcousticVadMetrics,
+} from '../types/pack';
+
+export type { LocalAcousticVadMetrics, MinimalDiffSegment };
+
+export interface AiSentenceEvalRequest {
+  trackId: BenchmarkTrackId;
+  mode: 'micro_sentence' | 'cet_paragraph_translation';
+  sourceZh: string;
+  userEn: string;
+  referenceEn: string;
+  targetPatterns?: string[];
+}
+
+export interface AiSentenceEvalResult {
+  verdict: 'pass' | 'polish' | 'needs_fix';
+  score?: number;
+  feedbackZh: string;
+  correctedEn: string;
+  minimalDiff: MinimalDiffSegment[];
+  clinicAtomIds: string[];
+  errorTags?: ErrorTag[];
+  sourceLabel: string;
+  clipboardPrompt?: string;
+}
+
+export interface AiWritingDeltaReview {
+  improvedSummaryZh: string;
+  resolvedIssues: string[];
+  remainingIssues: string[];
+  scoreDeltaLabel?: string;
+}
+
+export interface AiWritingEvalRequest {
+  trackId: BenchmarkTrackId;
+  rubricId: TrackSkillSpec['rubricId'];
+  taskType: string;
+  promptText: string;
+  visualSummary?: string;
+  draftText: string;
+  priorDraftText?: string;
+}
+
+export interface AiWritingEvalResult {
+  trackId: BenchmarkTrackId;
+  rubricId: TrackSkillSpec['rubricId'];
+  overallScoreLabel: string;
+  essayReview?: AiEssayReview;
+  dimensions: Array<{
+    id: string;
+    labelZh: string;
+    scoreLabel: string;
+    comment: string;
+    evidence: string;
+  }>;
+  recommendedCollocations: Array<{ phrase: string; zh: string }>;
+  deltaReview?: AiWritingDeltaReview;
+  clinicAtomIds: string[];
+  sourceLabel: string;
+  clipboardPrompt?: string;
+}
+
+export interface AiSpeakingEvalRequest {
+  trackId: BenchmarkTrackId;
+  partLabel: string;
+  promptText: string;
+  vadMetrics: LocalAcousticVadMetrics;
+  audioBlob?: Blob;
+  transcript?: string;
+}
+
+export interface AiSpeakingEvalResult {
+  trackId: BenchmarkTrackId;
+  overallScoreLabel?: string;
+  vadMetrics: LocalAcousticVadMetrics;
+  silenceBlocked: boolean;
+  speakingReview?: AiSpeakingReview;
+  feedbackZh: string;
+  upgradedExpressions: Array<{ phrase: string; zh: string }>;
+  clinicAtomIds: string[];
+  sourceLabel: string;
+  clipboardPrompt?: string;
+}
+
+export interface AiContextualTutorRequest {
+  scene: string;
+  baseCefr: BaseCefrLevel;
+  trackId: BenchmarkTrackId;
+  questionStem: string;
+  passageOrTranscript?: string;
+  userWrongAnswer?: string;
+  officialExplanation: string;
+  userFollowupQuestion: string;
+  priorTurn?: { q: string; a: string };
+  plainAnalogy?: string;
+  stepByStep?: string[];
+}
+
+export interface AiWordInContextRequest {
+  word: string;
+  sentence: string;
+  baseCefr: BaseCefrLevel;
+}
+
+export interface AiWordInContextResult {
+  pos: string;
+  contextualZh: string;
+  note: string;
+}
+
+export interface AiGateway {
+  evaluateSentenceOrTranslation(req: AiSentenceEvalRequest): Promise<AiSentenceEvalResult>;
+  evaluateWriting(req: AiWritingEvalRequest): Promise<AiWritingEvalResult>;
+  evaluateSpeaking(req: AiSpeakingEvalRequest): Promise<AiSpeakingEvalResult>;
+  askContextualTutor(req: AiContextualTutorRequest): Promise<{ answer: string; sourceLabel: string }>;
+  explainWordInContext(req: AiWordInContextRequest): Promise<AiWordInContextResult>;
+}
+
+export interface AiTransport {
+  readonly transportId: string;
+  evaluateSentenceOrTranslation?(req: AiSentenceEvalRequest): Promise<AiSentenceEvalResult>;
+  evaluateWriting?(req: AiWritingEvalRequest): Promise<AiWritingEvalResult>;
+  evaluateSpeaking?(req: AiSpeakingEvalRequest): Promise<AiSpeakingEvalResult>;
+  askContextualTutor?(req: AiContextualTutorRequest): Promise<{ answer: string; sourceLabel: string }>;
+  explainWordInContext?(req: AiWordInContextRequest): Promise<AiWordInContextResult>;
+}
+
+export class TutorFallbackRequiredError extends Error {
+  readonly kind: 'api_error' | 'vault_locked' | 'unconfigured';
+  readonly clipboardPrompt: string;
+
+  constructor(
+    kind: 'api_error' | 'vault_locked' | 'unconfigured',
+    message: string,
+    clipboardPrompt: string
+  ) {
+    super(message);
+    this.name = 'TutorFallbackRequiredError';
+    this.kind = kind;
+    this.clipboardPrompt = clipboardPrompt;
+  }
+}
+
+export function getAiGatewayVaultStatus(): {
+  byokConfigured: boolean;
+  vaultEncrypted: boolean;
+  sessionUnlocked: boolean;
+} {
+  return {
+    byokConfigured: isByokConfigured(),
+    vaultEncrypted: isVaultEncrypted(),
+    sessionUnlocked: isVaultSessionUnlocked(),
+  };
+}
+
+const SentenceEvalLlmJsonSchema = z.object({
+  verdict: z.enum(['pass', 'polish', 'needs_fix']),
+  score: z.number().min(0).max(100).optional(),
+  feedbackZh: z.string().min(1),
+  correctedEn: z.string().min(1),
+  errorTags: z.array(z.string()).default([]),
+  clinicAtomIds: z.array(z.string()).default([]),
+});
+
+const GenericWritingLlmJsonSchema = z.object({
+  overallScoreLabel: z.string().min(1),
+  dimensions: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        labelZh: z.string().min(1),
+        scoreLabel: z.string().min(1),
+        comment: z.string().min(1),
+        evidence: z.string().default(''),
+      })
+    )
+    .min(1),
+  recommendedCollocations: z
+    .array(z.object({ phrase: z.string().min(1), zh: z.string().min(1) }))
+    .default([]),
+  deltaReview: z
+    .object({
+      improvedSummaryZh: z.string().min(1),
+      resolvedIssues: z.array(z.string()).default([]),
+      remainingIssues: z.array(z.string()).default([]),
+      scoreDeltaLabel: z.string().optional(),
+    })
+    .optional(),
+  errorTags: z.array(z.string()).default([]),
+});
+
+const WordInContextLlmJsonSchema = z.object({
+  pos: z.string().min(1),
+  contextualZh: z.string().min(1),
+  note: z.string().default(''),
+});
+
+export function buildSentenceEvalClipboardPrompt(req: AiSentenceEvalRequest): string {
+  const modeZh =
+    req.mode === 'cet_paragraph_translation'
+      ? '大学英语四六级段落汉译英（15 分制五档评分）'
+      : '核心微造句（汉译英单句精批）';
+  return [
+    `请作为严谨的英语写作与翻译教练，批改以下【${modeZh}】作答，并只输出合法 JSON 对象：`,
+    `中文原意：${req.sourceZh}`,
+    `参考译文：${req.referenceEn}`,
+    `学员英文作答：${req.userEn}`,
+    '',
+    '请严格按以下 JSON 结构返回：',
+    JSON.stringify(
+      {
+        verdict: '<pass | polish | needs_fix>',
+        ...(req.mode === 'cet_paragraph_translation' ? { score: 12 } : {}),
+        feedbackZh: '<直指双谓语/主谓一致/时态/词伙搭配问题的精炼中文点评，不超过 120 字>',
+        correctedEn: '<在保留学员合理表达前提下的最小改动地道英文句>',
+        errorTags: ['<可选错因标签，如 core:double_predicate / core:sva_error / core:tense_passive>'],
+      },
+      null,
+      2
+    ),
+  ].join('\n');
+}
+
+export function buildTutorClipboardPromptForGateway(req: AiContextualTutorRequest): string {
+  const validScenes = new Set<ContextualTutorScene>([
+    'clinic_diagram',
+    'clinic_wrong',
+    'sentences_revealed',
+    'ielts_review',
+    'guide_card',
+    'byoc_syntax',
+  ]);
+  const scene: ContextualTutorScene = validScenes.has(req.scene as ContextualTutorScene)
+    ? (req.scene as ContextualTutorScene)
+    : 'guide_card';
+  return buildContextualTutorClipboardPrompt({
+    scene,
+    baseCefr: req.baseCefr,
+    trackId: req.trackId,
+    title: req.questionStem,
+    content: req.passageOrTranscript || req.questionStem,
+    userAnswer: req.userWrongAnswer,
+    officialExplanation: req.officialExplanation,
+    plainAnalogy: req.plainAnalogy,
+    stepByStep: req.stepByStep,
+    priorTurn: req.priorTurn,
+    question: req.userFollowupQuestion,
+  });
+}
+
+function buildLocalDeterministicSentenceEval(req: AiSentenceEvalRequest): AiSentenceEvalResult {
+  const trimmed = req.userEn.trim();
+  const clipboardPrompt = buildSentenceEvalClipboardPrompt(req);
+  if (!trimmed) {
+    return {
+      verdict: 'needs_fix',
+      feedbackZh: '尚未输入英文译句，请先独立写出英文后再对照最小差异修订。',
+      correctedEn: req.referenceEn,
+      minimalDiff: computeWordMinimalDiff('', req.referenceEn),
+      clinicAtomIds: [],
+      sourceLabel: '本地句法与骨架诊断',
+      clipboardPrompt,
+    };
+  }
+
+  const redlines = checkSentenceGrammarRedlines(trimmed);
+  const patternList = req.targetPatterns || [];
+  let matchedPatterns = 0;
+  let coreHit = patternList.length === 0;
+  for (let i = 0; i < patternList.length; i++) {
+    try {
+      if (new RegExp(patternList[i], 'i').test(trimmed)) {
+        matchedPatterns++;
+        if (i === 0) coreHit = true;
+      }
+    } catch {
+      // Ignore malformed pattern
+    }
+  }
+
+  const clinicAtoms = new Set<string>();
+  const errorTags: ErrorTag[] = [];
+  for (const rl of redlines) {
+    for (const a of rl.clinicAtomIds) clinicAtoms.add(a);
+    errorTags.push(rl.errorTag);
+  }
+
+  if (redlines.length > 0) {
+    return {
+      verdict: 'needs_fix',
+      feedbackZh: redlines.map((r) => `${r.titleZh}：${r.messageZh}`).join(' '),
+      correctedEn: req.referenceEn,
+      minimalDiff: computeWordMinimalDiff(trimmed, req.referenceEn),
+      clinicAtomIds: Array.from(clinicAtoms),
+      errorTags,
+      sourceLabel: '本地句法红线诊断',
+      clipboardPrompt,
+    };
+  }
+
+  const ratio = patternList.length > 0 ? matchedPatterns / patternList.length : 1;
+  const norm = (s: string) => s.replace(/[^a-z0-9'\s]+/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  const exactMatch = norm(trimmed) === norm(req.referenceEn);
+
+  if (exactMatch || (coreHit && ratio >= 0.66)) {
+    return {
+      verdict: exactMatch ? 'pass' : 'polish',
+      feedbackZh: exactMatch
+        ? '句法主干与参考句完全一致，表达自然准确。'
+        : '核心句法骨架准确且未触发双谓语/主谓不一致红线；可对照下方词级差异微调冠词与地道搭配。',
+      correctedEn: req.referenceEn,
+      minimalDiff: computeWordMinimalDiff(trimmed, req.referenceEn),
+      clinicAtomIds: [],
+      sourceLabel: '本地句法与骨架诊断',
+      clipboardPrompt,
+    };
+  }
+
+  clinicAtoms.add('atom:clinic:spine_l1_4');
+  return {
+    verdict: coreHit || matchedPatterns >= 1 ? 'polish' : 'needs_fix',
+    feedbackZh:
+      coreHit || matchedPatterns >= 1
+        ? '已触达部分目标结构，但关键搭配或修饰成分尚不完整，请对照最小差异补全。'
+        : '尚未用出目标核心句式，建议核对参考译文的动词骨架后重写一遍。',
+    correctedEn: req.referenceEn,
+    minimalDiff: computeWordMinimalDiff(trimmed, req.referenceEn),
+    clinicAtomIds: Array.from(clinicAtoms),
+    sourceLabel: '本地句法与骨架诊断',
+    clipboardPrompt,
+  };
+}
+
+export function createLocalThreeTierTransport(): AiTransport {
+  return {
+    transportId: 'local_three_tier',
+
+    async evaluateSentenceOrTranslation(req: AiSentenceEvalRequest): Promise<AiSentenceEvalResult> {
+      const localBaseline = buildLocalDeterministicSentenceEval(req);
+      if (!req.userEn.trim()) return localBaseline;
+
+      if (isByokConfigured() && isVaultSessionUnlocked()) {
+        try {
+          const prompt = buildSentenceEvalClipboardPrompt(req);
+          const raw = await callOpenAiCompatible(
+            'You are a rigorous English grammar and translation examiner. Output strictly valid JSON matching the requested schema.',
+            prompt
+          );
+          const parsed = parseDirtyJsonWithSchema(raw, SentenceEvalLlmJsonSchema);
+          const atomSet = new Set<string>([
+            ...localBaseline.clinicAtomIds,
+            ...parsed.clinicAtomIds,
+          ]);
+          for (const tag of parsed.errorTags) {
+            for (const a of mapTrackErrorToFoundationAtoms(tag, req.trackId)) {
+              atomSet.add(a);
+            }
+          }
+          // Layer 1 redlines never get silently whitewashed by an overly lenient LLM verdict
+          const finalVerdict: AiSentenceEvalResult['verdict'] =
+            localBaseline.errorTags && localBaseline.errorTags.length > 0 && parsed.verdict === 'pass'
+              ? 'needs_fix'
+              : parsed.verdict;
+
+          return {
+            verdict: finalVerdict,
+            score: parsed.score,
+            feedbackZh:
+              localBaseline.errorTags && localBaseline.errorTags.length > 0
+                ? `${localBaseline.feedbackZh}\nAI 补充点评：${parsed.feedbackZh}`
+                : parsed.feedbackZh,
+            correctedEn: parsed.correctedEn,
+            minimalDiff: computeWordMinimalDiff(req.userEn, parsed.correctedEn),
+            clinicAtomIds: Array.from(atomSet),
+            errorTags: localBaseline.errorTags,
+            sourceLabel: '个人直连模型',
+            clipboardPrompt: localBaseline.clipboardPrompt,
+          };
+        } catch {
+          return localBaseline;
+        }
+      }
+
+      return localBaseline;
+    },
+
+    async evaluateWriting(req: AiWritingEvalRequest): Promise<AiWritingEvalResult> {
+      const isIelts = req.rubricId === 'ielts_band9_v1';
+      if (isIelts && !req.priorDraftText) {
+        const taskType: 'task1' | 'task2' = req.taskType === 'task1' ? 'task1' : 'task2';
+        const clipboardPrompt = buildEssayReviewPromptForClipboard({
+          taskType,
+          promptText: req.promptText,
+          trTrapAlert: req.visualSummary,
+          essayText: req.draftText,
+        });
+        if (!isByokConfigured() || !isVaultSessionUnlocked()) {
+          throw new TutorFallbackRequiredError(
+            isVaultEncrypted() && !isVaultSessionUnlocked() ? 'vault_locked' : 'unconfigured',
+            '未启用直连 API Key，可使用免 Key 剪贴板批改指令',
+            clipboardPrompt
+          );
+        }
+        const rawReply = await callOpenAiCompatible(
+          'You are an objective IELTS Writing examiner. Output strictly valid JSON matching the requested schema without score inflation.',
+          clipboardPrompt
+        );
+        const essayReview = parseDirtyEssayReviewText(rawReply);
+        return {
+          trackId: req.trackId,
+          rubricId: req.rubricId,
+          overallScoreLabel: `Band ${essayReview.overallBand}`,
+          essayReview,
+          dimensions: [
+            {
+              id: 'trOrTa',
+              labelZh: taskType === 'task1' ? 'TA 任务完成度' : 'TR 任务回应度',
+              scoreLabel: essayReview.trOrTa.band,
+              comment: essayReview.trOrTa.comment,
+              evidence: essayReview.trOrTa.evidence,
+            },
+            {
+              id: 'cc',
+              labelZh: 'CC 连贯与衔接',
+              scoreLabel: essayReview.cc.band,
+              comment: essayReview.cc.comment,
+              evidence: essayReview.cc.evidence,
+            },
+            {
+              id: 'lr',
+              labelZh: 'LR 词汇资源',
+              scoreLabel: essayReview.lr.band,
+              comment: essayReview.lr.comment,
+              evidence: essayReview.lr.evidence,
+            },
+            {
+              id: 'gra',
+              labelZh: 'GRA 语法广度与准确度',
+              scoreLabel: essayReview.gra.band,
+              comment: essayReview.gra.comment,
+              evidence: essayReview.gra.evidence,
+            },
+          ],
+          recommendedCollocations: essayReview.recommendedCollocations,
+          clinicAtomIds: [],
+          sourceLabel: '个人直连模型',
+          clipboardPrompt,
+        };
+      }
+
+      const rubricDesc =
+        req.rubricId === 'cet4_15pt_v1'
+          ? '大学英语四级（CET-4）15 分制五档评分标准（14 / 11 / 8 / 5 / 2 分档：切题度、条理衔接、句式词汇准确度）'
+          : req.rubricId === 'cet6_15pt_v1'
+            ? '大学英语六级（CET-6）15 分制五档评分标准（14 / 11 / 8 / 5 / 2 分档：论证深度、语篇连贯、高阶词汇与句法准确度）'
+            : req.rubricId === 'cefr_practical_v1'
+              ? 'CEFR 职场与日常实用沟通评估标准（沟通目标达成、语域得体度、结构清晰度、语法准确度）'
+              : 'IELTS Writing 0-9 Band (0.5 步长) 四维评分标准';
+
+      const clipboardPrompt = [
+        `请按【${rubricDesc}】批改以下英文写作，并严格只输出 JSON：`,
+        `任务类型：${req.taskType}`,
+        `题目要求：${req.promptText}`,
+        req.visualSummary ? `附加背景/图表摘要：${req.visualSummary}` : '',
+        req.priorDraftText ? `一稿原文（用于 V1->V2 提分对比）：\n${req.priorDraftText}` : '',
+        `当前提交稿：\n${req.draftText}`,
+        '',
+        JSON.stringify(
+          {
+            overallScoreLabel: '<总分标签，如 Band 6.5 / 12/15 / CEFR B2>',
+            dimensions: [
+              {
+                id: 'content',
+                labelZh: '内容与任务达成',
+                scoreLabel: '<单项分档>',
+                comment: '<具体中文诊断>',
+                evidence: '<引用原文 1 句>',
+              },
+              {
+                id: 'cohesion',
+                labelZh: '结构与逻辑衔接',
+                scoreLabel: '<单项分档>',
+                comment: '<具体中文诊断>',
+                evidence: '<引用原文 1 句>',
+              },
+              {
+                id: 'language',
+                labelZh: '词汇与句法准确度',
+                scoreLabel: '<单项分档>',
+                comment: '<具体中文诊断>',
+                evidence: '<引用原文 1 句>',
+              },
+            ],
+            recommendedCollocations: [{ phrase: '<地道升级词伙>', zh: '<中文释义>' }],
+            ...(req.priorDraftText
+              ? {
+                  deltaReview: {
+                    improvedSummaryZh: '<二稿相比一稿已消除了哪些问题>',
+                    resolvedIssues: ['<已修复问题>'],
+                    remainingIssues: ['<仍待打磨点>'],
+                    scoreDeltaLabel: '<如 +0.5 Band 或 +2 分>',
+                  },
+                }
+              : {}),
+            errorTags: ['<可选错因标签，如 core:double_predicate / core:discourse_logic>'],
+          },
+          null,
+          2
+        ),
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      if (!isByokConfigured() || !isVaultSessionUnlocked()) {
+        throw new TutorFallbackRequiredError(
+          isVaultEncrypted() && !isVaultSessionUnlocked() ? 'vault_locked' : 'unconfigured',
+          '未启用直连 API Key，可使用免 Key 剪贴板批改指令',
+          clipboardPrompt
+        );
+      }
+
+      const raw = await callOpenAiCompatible(
+        'You are an objective English writing examiner. Output strictly valid JSON matching the requested schema.',
+        clipboardPrompt
+      );
+      const parsed = parseDirtyJsonWithSchema(raw, GenericWritingLlmJsonSchema);
+      const atoms = new Set<string>();
+      for (const tag of parsed.errorTags) {
+        for (const a of mapTrackErrorToFoundationAtoms(tag, req.trackId)) atoms.add(a);
+      }
+      return {
+        trackId: req.trackId,
+        rubricId: req.rubricId,
+        overallScoreLabel: parsed.overallScoreLabel,
+        dimensions: parsed.dimensions,
+        recommendedCollocations: parsed.recommendedCollocations,
+        deltaReview: parsed.deltaReview,
+        clinicAtomIds: Array.from(atoms),
+        sourceLabel: '个人直连模型',
+        clipboardPrompt,
+      };
+    },
+
+    async evaluateSpeaking(req: AiSpeakingEvalRequest): Promise<AiSpeakingEvalResult> {
+      const { vadMetrics } = req;
+      // Deterministic acoustic silence guard (e.g. 90s pure silence where voicedRatio ≈ 0)
+      if (
+        (vadMetrics.totalDurationSec >= 3 && vadMetrics.voicedRatio < 0.08) ||
+        vadMetrics.voicedDurationSec < 1.0
+      ) {
+        return {
+          trackId: req.trackId,
+          vadMetrics,
+          silenceBlocked: true,
+          feedbackZh: `本地声学 VAD 检测到有效发声时长仅 ${vadMetrics.voicedDurationSec.toFixed(1)}s（发声占比 ${Math.round(vadMetrics.voicedRatio * 100)}%），未达到有效口语作答阈值，请重新开口录制后再评估。`,
+          upgradedExpressions: [],
+          clinicAtomIds: ['atom:clinic:phonetics_l1_1'],
+          sourceLabel: '本地声学 VAD 拦截',
+        };
+      }
+
+      const transcript = (req.transcript || '').trim();
+      const vadSummary = `总时长 ${vadMetrics.totalDurationSec.toFixed(1)}s，有效发声 ${vadMetrics.voicedDurationSec.toFixed(1)}s（占比 ${Math.round(vadMetrics.voicedRatio * 100)}%），>350ms 停顿 ${vadMetrics.pauseCountOver350Ms} 次（最长停顿 ${Math.round(vadMetrics.maxPauseMs)}ms）`;
+      const clipboardPrompt = buildSpeakingReviewPromptForClipboard({
+        partLabel: `${req.partLabel}（声学指标：${vadSummary}）`,
+        promptText: req.promptText,
+        transcript: transcript || '(尚未提供文字转写)',
+        durationSec: Math.round(vadMetrics.totalDurationSec),
+      });
+
+      if (!transcript || !isByokConfigured() || !isVaultSessionUnlocked()) {
+        return {
+          trackId: req.trackId,
+          vadMetrics,
+          silenceBlocked: false,
+          feedbackZh: !transcript
+            ? `已完成本地声学流利度采样（${vadSummary}）。补充文字转写或复制诊断指令可获取词汇与语法精批。`
+            : `已完成本地声学流利度采样（${vadSummary}）。当前未启用直连密钥，可一键复制指令到外部 AI 获取三维精批。`,
+          upgradedExpressions: [],
+          clinicAtomIds: vadMetrics.pauseCountOver350Ms >= 8 ? ['atom:clinic:phonetics_l1_1'] : [],
+          sourceLabel: '本地声学 VAD 诊断',
+          clipboardPrompt,
+        };
+      }
+
+      const raw = await callOpenAiCompatible(
+        'You are an objective English Speaking examiner reviewing a text transcript paired with local acoustic VAD metrics. Do NOT score Pronunciation from text alone. Output strictly valid JSON.',
+        clipboardPrompt
+      );
+      const speakingReview = parseDirtySpeakingReviewText(raw);
+      return {
+        trackId: req.trackId,
+        vadMetrics,
+        silenceBlocked: false,
+        speakingReview,
+        feedbackZh: `声学指标：${vadSummary}。流利与连贯：${speakingReview.fluencyAndCoherence.comment}`,
+        upgradedExpressions: speakingReview.upgradedExpressions,
+        clinicAtomIds: [],
+        sourceLabel: '个人直连模型',
+        clipboardPrompt,
+      };
+    },
+
+    async askContextualTutor(
+      req: AiContextualTutorRequest
+    ): Promise<{ answer: string; sourceLabel: string }> {
+      const clipboardPrompt = buildTutorClipboardPromptForGateway(req);
+      const validScenes = new Set<ContextualTutorScene>([
+        'clinic_diagram',
+        'clinic_wrong',
+        'sentences_revealed',
+        'ielts_review',
+        'guide_card',
+        'byoc_syntax',
+      ]);
+      const scene: ContextualTutorScene = validScenes.has(req.scene as ContextualTutorScene)
+        ? (req.scene as ContextualTutorScene)
+        : 'guide_card';
+
+      try {
+        return await askLegacyContextualTutor({
+          scene,
+          baseCefr: req.baseCefr,
+          trackId: req.trackId,
+          title: req.questionStem,
+          content: req.passageOrTranscript || req.questionStem,
+          userAnswer: req.userWrongAnswer,
+          officialExplanation: req.officialExplanation,
+          plainAnalogy: req.plainAnalogy,
+          stepByStep: req.stepByStep,
+          priorTurn: req.priorTurn,
+          question: req.userFollowupQuestion,
+        });
+      } catch (err) {
+        const errMsg = err instanceof Error ? err.message : String(err);
+        if (isByokConfigured() && isVaultSessionUnlocked() && errMsg !== 'TUTOR_FALLBACK_COPY') {
+          throw new TutorFallbackRequiredError('api_error', errMsg, clipboardPrompt);
+        }
+        if (isVaultEncrypted() && !isVaultSessionUnlocked()) {
+          throw new TutorFallbackRequiredError(
+            'vault_locked',
+            '会话密钥尚未解锁',
+            clipboardPrompt
+          );
+        }
+        throw new TutorFallbackRequiredError(
+          'unconfigured',
+          '在线免费助教暂不可用且未配置直连密钥',
+          clipboardPrompt
+        );
+      }
+    },
+
+    async explainWordInContext(req: AiWordInContextRequest): Promise<AiWordInContextResult> {
+      const localEntry = await lookupEnglishWord(req.word).catch(() => null);
+      if (isByokConfigured() && isVaultSessionUnlocked()) {
+        try {
+          const sys = buildCefrAdaptiveTutorSystemPrompt({
+            slideContext: `目标词：${req.word}\n所在原句：${req.sentence}`,
+            baseCefr: req.baseCefr,
+            trackId: 'general',
+          });
+          const raw = await callOpenAiCompatible(
+            sys,
+            `请只输出 JSON：{"pos":"该词在本句中的词性","contextualZh":"该词在本句语境下的贴切中文意思","note":"结合 ${req.baseCefr} 水平的简短搭配/意群提示"}`
+          );
+          return parseDirtyJsonWithSchema(raw, WordInContextLlmJsonSchema);
+        } catch {
+          // Fall back cleanly to offline 25.8k dictionary below
+        }
+      }
+
+      if (localEntry) {
+        return {
+          pos: localEntry.pos || 'n./v.',
+          contextualZh: localEntry.zh,
+          note:
+            localEntry.note ||
+            localEntry.inflectionNote ||
+            (req.baseCefr === 'Pre-A2' || req.baseCefr === 'A2'
+              ? `结合原句意群记忆「${localEntry.headword}」的核心词义`
+              : `结合原句搭配语境理解「${localEntry.headword}」`),
+        };
+      }
+      return {
+        pos: '词条',
+        contextualZh: '请结合整句上下文推断词义',
+        note: '离线词典未命中该变形，可复制句子至助教深查',
+      };
+    },
+  };
+}
+
+export interface BackendApiTransportOptions {
+  baseUrl: string;
+  getAuthToken?: () => string | null;
+  fetchImpl?: typeof fetch;
+  fallbackToLocalOnOffline?: boolean;
+}
+
+/**
+ * Pluggable Phase 4 BackendApiTransport (`/api/v1/ai/*`).
+ * Automatically degrades to local 3-tier transport when offline if `fallbackToLocalOnOffline !== false`.
+ */
+export function createBackendApiTransport(options: BackendApiTransportOptions): AiTransport {
+  const localFallback = createLocalThreeTierTransport();
+  const base = options.baseUrl.replace(/\/+$/, '');
+  const fetcher = options.fetchImpl || ((...args: Parameters<typeof fetch>) => fetch(...args));
+  const allowFallback = options.fallbackToLocalOnOffline !== false;
+
+  async function postJson<T>(path: string, payload: unknown): Promise<T> {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    const token = options.getAuthToken?.();
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const resp = await fetcher(`${base}${path}`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload),
+    });
+    if (!resp.ok) {
+      throw new Error(`BackendApiTransport HTTP ${resp.status} on ${path}`);
+    }
+    return (await resp.json()) as T;
+  }
+
+  return {
+    transportId: 'backend_api_v1',
+
+    async evaluateSentenceOrTranslation(req) {
+      try {
+        return await postJson<AiSentenceEvalResult>('/api/v1/ai/sentence-eval', req);
+      } catch (err) {
+        if (allowFallback && localFallback.evaluateSentenceOrTranslation) {
+          return await localFallback.evaluateSentenceOrTranslation(req);
+        }
+        throw err;
+      }
+    },
+
+    async evaluateWriting(req) {
+      try {
+        return await postJson<AiWritingEvalResult>('/api/v1/ai/writing-eval', req);
+      } catch (err) {
+        if (allowFallback && localFallback.evaluateWriting) {
+          return await localFallback.evaluateWriting(req);
+        }
+        throw err;
+      }
+    },
+
+    async evaluateSpeaking(req) {
+      try {
+        const { audioBlob: _blob, ...serializable } = req;
+        return await postJson<AiSpeakingEvalResult>('/api/v1/ai/speaking-eval', {
+          ...serializable,
+          hasAudioBlob: Boolean(req.audioBlob),
+        });
+      } catch (err) {
+        if (allowFallback && localFallback.evaluateSpeaking) {
+          return await localFallback.evaluateSpeaking(req);
+        }
+        throw err;
+      }
+    },
+
+    async askContextualTutor(req) {
+      try {
+        return await postJson<{ answer: string; sourceLabel: string }>('/api/v1/ai/tutor', req);
+      } catch (err) {
+        if (allowFallback && localFallback.askContextualTutor) {
+          return await localFallback.askContextualTutor(req);
+        }
+        throw err;
+      }
+    },
+
+    async explainWordInContext(req) {
+      try {
+        return await postJson<AiWordInContextResult>('/api/v1/ai/word-context', req);
+      } catch (err) {
+        if (allowFallback && localFallback.explainWordInContext) {
+          return await localFallback.explainWordInContext(req);
+        }
+        throw err;
+      }
+    },
+  };
+}
+
+const defaultLocalTransport = createLocalThreeTierTransport();
+let activeTransport: AiTransport = defaultLocalTransport;
+
+export function setAiGatewayTransport(transport: AiTransport | null): void {
+  activeTransport = transport ?? defaultLocalTransport;
+}
+
+export function getAiGatewayTransport(): AiTransport {
+  return activeTransport;
+}
+
+export function resetAiGatewayTransport(): void {
+  activeTransport = defaultLocalTransport;
+}
+
+export function createAiGateway(explicitTransport?: AiTransport): AiGateway {
+  const resolveTransport = () => explicitTransport ?? activeTransport;
+  return {
+    async evaluateSentenceOrTranslation(req) {
+      const t = resolveTransport();
+      if (t.evaluateSentenceOrTranslation) {
+        return await t.evaluateSentenceOrTranslation(req);
+      }
+      return await defaultLocalTransport.evaluateSentenceOrTranslation!(req);
+    },
+    async evaluateWriting(req) {
+      const t = resolveTransport();
+      if (t.evaluateWriting) {
+        return await t.evaluateWriting(req);
+      }
+      return await defaultLocalTransport.evaluateWriting!(req);
+    },
+    async evaluateSpeaking(req) {
+      const t = resolveTransport();
+      if (t.evaluateSpeaking) {
+        return await t.evaluateSpeaking(req);
+      }
+      return await defaultLocalTransport.evaluateSpeaking!(req);
+    },
+    async askContextualTutor(req) {
+      const t = resolveTransport();
+      if (t.askContextualTutor) {
+        return await t.askContextualTutor(req);
+      }
+      return await defaultLocalTransport.askContextualTutor!(req);
+    },
+    async explainWordInContext(req) {
+      const t = resolveTransport();
+      if (t.explainWordInContext) {
+        return await t.explainWordInContext(req);
+      }
+      return await defaultLocalTransport.explainWordInContext!(req);
+    },
+  };
+}
+
+export const aiGateway: AiGateway = createAiGateway();

@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react';
 import {
+  Calendar,
   HardDriveDownload,
   HelpCircle,
   Keyboard,
@@ -13,10 +14,18 @@ import {
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import type { SettingsTabId } from '../../app/Router';
-import { db } from '../../db/db';
+import { db, hydrateProfileV9Defaults, nextMonotonicTimestamp } from '../../db/db';
+import { buildDailyReminderIcs, shareOrDownloadIcs } from '../../engine/icsReminder';
 import { setTtsSourceMode } from '../../engine/ttsProviders';
 import { THEME_OPTIONS, type ThemeMode } from '../../engine/theme';
-import type { UserProfileRecord } from '../../types/pack';
+import {
+  ALL_TRACK_DESCRIPTORS,
+  buildDualAxisProfilePatch,
+  DEFAULT_TRACK_TARGET_SCORES,
+  getTrackDescriptor,
+  TRACK_TARGET_SCORE_OPTIONS,
+} from '../../tracks/registry';
+import type { BaseCefrLevel, BenchmarkTrackId, UserProfileRecord } from '../../types/pack';
 import { AiKeyVaultPanel } from './AiKeyVaultPanel';
 import { SystemGuideAboutPanel } from './SystemGuideAboutPanel';
 
@@ -66,6 +75,34 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
   onPlanUpdated,
   onNotify,
 }) => {
+  const hydrated = hydrateProfileV9Defaults(profile);
+  const activeTrackId: BenchmarkTrackId = hydrated.activeTrackId || 'ielts';
+  const activeTrack = getTrackDescriptor(activeTrackId);
+  const baseCefr: BaseCefrLevel = hydrated.baseCefr || 'B1';
+  const currentEnrollment = hydrated.enrolledTracks?.[activeTrackId];
+  const currentTargetScore =
+    currentEnrollment?.targetScoreLabel || DEFAULT_TRACK_TARGET_SCORES[activeTrackId];
+  const currentExamDate = currentEnrollment?.examDate || profile?.examDate || '';
+  const currentReminderTime = hydrated.reminderTime || '20:00';
+
+  const applyDualAxisUpdate = async (
+    opts: {
+      activeTrackId?: BenchmarkTrackId;
+      baseCefr?: BaseCefrLevel;
+      targetScoreLabel?: string;
+      examDate?: string;
+    },
+    toastText?: string
+  ) => {
+    const patch = buildDualAxisProfilePatch({
+      current: profile,
+      ...opts,
+    });
+    await db.profile.update('singleton', patch);
+    onPlanUpdated();
+    if (toastText) onNotify(toastText);
+  };
+
   return (
     <div className="space-y-6">
       <div className="border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
@@ -101,65 +138,207 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
           <div className="text-base sm:text-lg font-extrabold">界面外观与训练交互偏好</div>
 
           <div className="space-y-4 divide-y divide-slate-100 dark:divide-slate-800">
-            {/* V8 Global Single Target Selector (ADR-02 / ADR-03 / §3.2) */}
-            <div className="pt-2 space-y-3">
-              <div>
-                <div className="font-bold">学习目标档位（全局单一选择）</div>
-                <div className="text-xs sm:text-sm text-slate-500">
-                  按目标档位自动分配每日分级词库、发音拼写专项与雅思实战比重
+            {/* V9 Dual-Axis Profile: Base CEFR × Active Benchmark Track + Enrolled Target */}
+            <div className="pt-2 space-y-4">
+              <div className="space-y-2">
+                <div>
+                  <div className="font-bold">当前实战标尺（顶栏与底栏第 3 槽位动态适配）</div>
+                  <div className="text-xs sm:text-sm text-slate-500">
+                    词汇与 FSRS 记忆卡片跨标尺 100% 共享，随时切换实战方向零重复建卡
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                  {ALL_TRACK_DESCRIPTORS.map((td) => {
+                    const selected = activeTrackId === td.trackId;
+                    return (
+                      <button
+                        key={td.trackId}
+                        type="button"
+                        data-settings-track-btn={td.trackId}
+                        onClick={() =>
+                          void applyDualAxisUpdate(
+                            { activeTrackId: td.trackId },
+                            `已切换实战标尺：${td.navLabelZh}`
+                          )
+                        }
+                        className={`p-3 rounded-xl border text-left transition ${
+                          selected
+                            ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
+                            : 'border-slate-200 dark:border-slate-700 hover:border-blue-400'
+                        }`}
+                      >
+                        <div className="font-extrabold">{td.navLabelZh}</div>
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">
+                          {td.titleZh}
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                {(
-                  [
-                    { id: 'rehab_55', label: '基础恢复 (~5.5)', desc: '1,500→3,000 高频词 + 易错点纠错 + 情景对话' },
-                    { id: 'ielts_65_70', label: '雅思目标 (6.5~7.0)', desc: '核心 5,000 词 + 听说读写四科实战' },
-                    { id: 'mastery_75_plus', label: '高分精通 (7.5+)', desc: '全三阶词库 + 长篇限时与深度输出' },
-                  ] as const
-                ).map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={async () => {
-                      await db.profile.update('singleton', { targetLevel: opt.id });
-                      onPlanUpdated();
-                      onNotify(`已切换目标档位：${opt.label}`);
-                    }}
-                    className={`p-3 rounded-xl border text-left transition ${
-                      (profile?.targetLevel || 'ielts_65_70') === opt.id
-                        ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
-                        : 'border-slate-200 dark:border-slate-700 hover:border-blue-400'
-                    }`}
-                  >
-                    <div className="font-extrabold">{opt.label}</div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{opt.desc}</div>
-                  </button>
-                ))}
+
+              <div className="space-y-2">
+                <div>
+                  <div className="font-bold">本标尺目标分档（{activeTrack.navLabelZh}）</div>
+                  <div className="text-xs text-slate-500">
+                    当前目标：{activeTrack.formatTargetScore(currentTargetScore)}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                  {TRACK_TARGET_SCORE_OPTIONS[activeTrackId].map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      data-settings-target-score-btn={opt.value}
+                      onClick={() =>
+                        void applyDualAxisUpdate(
+                          { targetScoreLabel: opt.value },
+                          `已更新目标：${activeTrack.formatTargetScore(opt.value)}`
+                        )
+                      }
+                      className={`p-3 rounded-xl border text-left transition ${
+                        currentTargetScore === opt.value
+                          ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
+                          : 'border-slate-200 dark:border-slate-700 hover:border-blue-400'
+                      }`}
+                    >
+                      <div className="font-extrabold">{opt.label}</div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        {opt.desc}
+                      </div>
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div>
+                  <div className="font-bold">通用英语底座等级（调控助教意群分块讲解深度）</div>
+                  <div className="text-xs text-slate-500">
+                    A2 侧重主谓宾主干与短语块；B1 聚焦从句与词伙；B2/C1 直击语篇逻辑与语域差异
+                  </div>
+                </div>
+                <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs">
+                  {(['Pre-A2', 'A2', 'B1', 'B2', 'C1'] as const).map((lvl) => (
+                    <button
+                      key={lvl}
+                      type="button"
+                      data-settings-base-cefr={lvl}
+                      onClick={() =>
+                        void applyDualAxisUpdate(
+                          { baseCefr: lvl },
+                          `已更新通用英语底座等级：${lvl}`
+                        )
+                      }
+                      className={`px-2.5 py-1.5 rounded-lg font-mono font-bold ${
+                        baseCefr === lvl
+                          ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
+                          : 'text-slate-500'
+                      }`}
+                    >
+                      {lvl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <div>
                   <div className="font-bold">暂不备考 / 纯英语模式</div>
                   <div className="text-xs text-slate-500">
-                    开启后隐藏考试倒计时并将「今天」排课切至英语基础与真实语境；顶栏「雅思实战」原地保留随时可点
+                    开启后自动切至「综合实战」，隐藏考试倒计时并将今日排课聚焦英语基础与真实语境
                   </div>
                 </div>
                 <button
                   type="button"
-                  onClick={async () => {
-                    const next = !profile?.pureEnglishMode;
-                    await db.profile.update('singleton', { pureEnglishMode: next });
-                    onPlanUpdated();
-                    onNotify(next ? '已开启纯英语模式（排课聚焦基础与真实输入）' : '已恢复雅思实战联考排课');
+                  data-settings-pure-english-toggle="true"
+                  onClick={() => {
+                    const nextTrack: BenchmarkTrackId =
+                      activeTrackId === 'general' ? 'ielts' : 'general';
+                    void applyDualAxisUpdate(
+                      { activeTrackId: nextTrack },
+                      nextTrack === 'general'
+                        ? '已切换至综合实战（纯英语模式，排课聚焦基础与真实输入）'
+                        : '已切换至雅思实战排课'
+                    );
                   }}
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${
-                    profile?.pureEnglishMode
+                    activeTrackId === 'general'
                       ? 'bg-emerald-600 text-white border-emerald-600'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                   }`}
                 >
-                  {profile?.pureEnglishMode ? '纯英语模式：已开启' : '纯英语模式：关'}
+                  {activeTrackId === 'general' ? '纯英语模式：已开启' : '纯英语模式：关'}
                 </button>
+              </div>
+
+              {/* Strictly Decoupled: examDate ONLY when track.hasExamCountdown; reminderTime ALWAYS visible! */}
+              <div
+                className={`grid gap-3 pt-2 text-xs ${
+                  activeTrack.hasExamCountdown ? 'sm:grid-cols-2' : 'grid-cols-1'
+                }`}
+              >
+                {activeTrack.hasExamCountdown && (
+                  <label data-settings-exam-date="true" className="space-y-1">
+                    <span className="font-bold">
+                      目标考试日期（{activeTrack.navLabelZh}倒计时，可选）
+                    </span>
+                    <input
+                      type="date"
+                      value={currentExamDate}
+                      onChange={(e) =>
+                        void applyDualAxisUpdate(
+                          { examDate: e.target.value },
+                          e.target.value ? `已更新目标考试日期：${e.target.value}` : '已清除考试日期'
+                        )
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    />
+                  </label>
+                )}
+
+                <div data-settings-reminder-time="true" className="space-y-1">
+                  <span className="font-bold block">每日学习提醒时间（全标尺常驻）</span>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="time"
+                      value={currentReminderTime}
+                      onChange={async (e) => {
+                        const val = e.target.value || '20:00';
+                        await db.profile.update('singleton', {
+                          reminderTime: val,
+                          updatedAt: nextMonotonicTimestamp(profile?.updatedAt),
+                        });
+                        onNotify(`每日提醒时间已设为 ${val}`);
+                      }}
+                      className="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    />
+                    <button
+                      type="button"
+                      data-settings-export-ics="true"
+                      onClick={async () => {
+                        const rawOrigin =
+                          typeof window !== 'undefined' && window.location.origin.startsWith('http')
+                            ? `${window.location.origin}${window.location.pathname}`
+                            : undefined;
+                        const mins = profile?.dailyMinutes || 30;
+                        const ics = buildDailyReminderIcs({
+                          reminderTime: currentReminderTime,
+                          dailyMinutes: mins === 90 ? 60 : mins,
+                          trackId: activeTrackId,
+                          siteUrl: rawOrigin,
+                          nextLessonId: '今日整块计划',
+                        });
+                        await shareOrDownloadIcs(ics, undefined, activeTrackId);
+                        onNotify(`已导出每日 ${currentReminderTime} 日历提醒 (.ics)`);
+                      }}
+                      className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1 shrink-0"
+                    >
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span>导出 .ics</span>
+                    </button>
+                  </div>
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -173,7 +352,10 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                       key={m}
                       type="button"
                       onClick={async () => {
-                        await db.profile.update('singleton', { dailyMinutes: m });
+                        await db.profile.update('singleton', {
+                          dailyMinutes: m,
+                          updatedAt: nextMonotonicTimestamp(profile?.updatedAt),
+                        });
                         onPlanUpdated();
                         onNotify(`每日节奏已调整为 ${m} 分钟`);
                       }}

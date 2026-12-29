@@ -1,6 +1,14 @@
-import type { DailyActivityRecord, FsrsCardRecord, UserProfileRecord } from '../types/pack';
+import type {
+  BenchmarkTrackId,
+  DailyActivityRecord,
+  FsrsCardRecord,
+  UserProfileRecord,
+} from '../types/pack';
 import type { AtomProgressRecord, TimeMachineSnapshotRecord } from '../types/v8';
 import { FSRS_MASTERED_STABILITY_DAYS } from '../db/fsrsStore';
+import { hydrateProfileV9Defaults } from '../db/schema';
+import { getTrackDescriptor } from '../tracks/registry';
+import { getCatProfileCefrLabel } from './catPlacementEngine';
 
 export interface MonthlyTimeMachineComparison {
   snapshotCount: number;
@@ -21,6 +29,10 @@ export interface MonthlyReviewSummary {
   yearMonth: string; // e.g. '2026-12'
   monthLabel: string; // e.g. '2026 年 12 月'
   generatedDate: string;
+  trackId: BenchmarkTrackId;
+  brandBadge: string;
+  footerTagline: string;
+  footerSlug: string;
   streakDays: number;
   activeDaysInMonth: number;
   monthlyReviews: number;
@@ -164,10 +176,57 @@ export function buildMonthlyReviewSummary(params: {
     };
   }
 
+  const hydrated = hydrateProfileV9Defaults(params.profile);
+  const trackId: BenchmarkTrackId =
+    hydrated.activeTrackId || (params.profile?.pureEnglishMode ? 'general' : 'ielts');
+  const track = getTrackDescriptor(trackId);
+  const enrolledScore = hydrated.enrolledTracks?.[trackId]?.targetScoreLabel;
+
+  let brandBadge = 'IELTS PILOT V9';
+  let footerTagline = '基于本地离线真实学习数据生成 · 英语基础 × 雅思实战';
+  let footerSlug = 'ielts-pilot';
+  let estimatedBand = params.profile?.catProfile?.estimatedBand || '未定级';
+  let targetLabel =
+    TARGET_LABELS[params.profile?.targetLevel || 'ielts_65_70'] ||
+    `雅思目标 · ${track.formatTargetScore(enrolledScore || '6.5')}`;
+
+  if (trackId === 'general') {
+    brandBadge = 'ENGLISH PILOT V9';
+    footerTagline = '基于本地离线真实学习数据生成 · 英语基础 × 综合实战';
+    footerSlug = 'english-pilot';
+    estimatedBand =
+      params.profile?.catProfile?.mode === 'cat_assessed'
+        ? `CEFR ${getCatProfileCefrLabel(params.profile.catProfile, true)}`
+        : `底座 ${hydrated.baseCefr || 'B1'}`;
+    targetLabel = `综合实战 · ${track.formatTargetScore(enrolledScore || hydrated.baseCefr || 'B2')}`;
+  } else if (trackId === 'cet4') {
+    brandBadge = 'ENGLISH PILOT · CET-4';
+    footerTagline = '基于本地离线真实学习数据生成 · 英语基础 × 四级实战';
+    footerSlug = 'cet4-pilot';
+    estimatedBand =
+      params.profile?.catProfile?.mode === 'cat_assessed'
+        ? `CEFR ${getCatProfileCefrLabel(params.profile.catProfile, false)}`
+        : '未定级';
+    targetLabel = `四级目标 · ${track.formatTargetScore(enrolledScore || '425')}`;
+  } else if (trackId === 'cet6') {
+    brandBadge = 'ENGLISH PILOT · CET-6';
+    footerTagline = '基于本地离线真实学习数据生成 · 英语基础 × 六级实战';
+    footerSlug = 'cet6-pilot';
+    estimatedBand =
+      params.profile?.catProfile?.mode === 'cat_assessed'
+        ? `CEFR ${getCatProfileCefrLabel(params.profile.catProfile, false)}`
+        : '未定级';
+    targetLabel = `六级目标 · ${track.formatTargetScore(enrolledScore || '425')}`;
+  }
+
   return {
     yearMonth: ym,
     monthLabel,
     generatedDate: formatShortDate(now.getTime()),
+    trackId,
+    brandBadge,
+    footerTagline,
+    footerSlug,
     streakDays: params.streakDays,
     activeDaysInMonth,
     monthlyReviews,
@@ -181,8 +240,8 @@ export function buildMonthlyReviewSummary(params: {
     exemptAtomsCount,
     passportEncountersTotal,
     mySentencesCount,
-    estimatedBand: params.profile?.catProfile?.estimatedBand || '未定级',
-    targetLabel: TARGET_LABELS[params.profile?.targetLevel || 'ielts_65_70'] || '雅思目标',
+    estimatedBand,
+    targetLabel,
     timeMachine,
   };
 }
@@ -237,12 +296,12 @@ export function renderMonthlyReviewCardSvg(s: MonthlyReviewSummary): string {
   <rect x="32" y="32" width="836" height="1056" rx="28" fill="none" stroke="#334155" stroke-width="2"/>
 
   <!-- Top Brand Header -->
-  <rect x="64" y="68" width="176" height="36" rx="18" fill="#1d4ed8" fill-opacity="0.28" stroke="#3b82f6" stroke-width="1"/>
-  <text x="152" y="92" text-anchor="middle" fill="#93c5fd" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700">IELTS PILOT V8</text>
+  <rect x="64" y="68" width="220" height="36" rx="18" fill="#1d4ed8" fill-opacity="0.28" stroke="#3b82f6" stroke-width="1"/>
+  <text x="174" y="92" text-anchor="middle" fill="#93c5fd" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700">${escXml(s.brandBadge || 'ENGLISH PILOT V9')}</text>
   <text x="836" y="92" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">${escXml(s.generatedDate)}</text>
 
   <text x="64" y="160" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="42" font-weight="800">${escXml(s.monthLabel)} · 英语成长复盘</text>
-  <text x="64" y="198" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="20">目标档位：${escXml(s.targetLabel)} ｜ 水平估分：${escXml(s.estimatedBand)}</text>
+  <text x="64" y="198" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="20">目标档位：${escXml(s.targetLabel)} ｜ 水平评估：${escXml(s.estimatedBand)}</text>
   <rect x="64" y="220" width="772" height="4" rx="2" fill="url(#accentGrad)"/>
 
   <!-- Row 1: Streak & Active Days -->
@@ -285,8 +344,8 @@ export function renderMonthlyReviewCardSvg(s: MonthlyReviewSummary): string {
   <text x="92" y="920" fill="#94a3b8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">${escXml(tmLine2)}</text>
 
   <!-- Footer -->
-  <text x="64" y="1028" fill="#64748b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">基于本地离线真实学习数据生成 · 英语基础 × 雅思实战</text>
-  <text x="836" y="1028" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">ielts-pilot</text>
+  <text x="64" y="1028" fill="#64748b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">${escXml(s.footerTagline || '基于本地离线真实学习数据生成 · 英语基础 × 综合实战')}</text>
+  <text x="836" y="1028" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">${escXml(s.footerSlug || 'english-pilot')}</text>
 </svg>`;
 }
 
@@ -314,7 +373,8 @@ export async function exportMonthlyReviewCardPng(
   summary: MonthlyReviewSummary
 ): Promise<{ filename: string; format: 'png' | 'svg' }> {
   const svgStr = renderMonthlyReviewCardSvg(summary);
-  const pngName = `ielts-pilot-monthly-${summary.yearMonth}.png`;
+  const slug = summary.footerSlug || 'english-pilot';
+  const pngName = `${slug}-monthly-${summary.yearMonth}.png`;
 
   if (typeof document === 'undefined' || typeof Image === 'undefined') {
     return { filename: pngName, format: 'png' };
@@ -350,7 +410,7 @@ export async function exportMonthlyReviewCardPng(
     return { filename: pngName, format: 'png' };
   } catch {
     // Graceful fallback: download lossless SVG directly (still Safari-safe delayed revoke)
-    const svgName = `ielts-pilot-monthly-${summary.yearMonth}.svg`;
+    const svgName = `${slug}-monthly-${summary.yearMonth}.svg`;
     const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
     triggerDelayedBlobDownload(svgBlob, svgName);
     return { filename: svgName, format: 'svg' };

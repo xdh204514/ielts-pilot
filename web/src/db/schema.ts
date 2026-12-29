@@ -243,12 +243,22 @@ export function aggregateDailyActivities(
     .map((dayKey) => aggregateDailyActivityForDay(dayKey, byDay.get(dayKey)!));
 }
 
-function inferBaseCefrFromLegacyProfile(raw?: Partial<UserProfileRecord>): BaseCefrLevel {
+export function inferBaseCefrFromLegacyProfile(raw?: Partial<UserProfileRecord>): BaseCefrLevel {
   if (raw?.baseCefr) return raw.baseCefr;
   if (raw?.catProfile?.mode === 'cat_assessed' && raw.catProfile.dimLevels) {
-    const vals = Object.values(raw.catProfile.dimLevels).filter(
-      (v): v is 0 | 1 | 2 | 3 | 4 => typeof v === 'number'
-    );
+    const untested = new Set<string>(raw.catProfile.untestedDimensions ?? []);
+    if (raw.pureEnglishMode || raw.activeTrackId === 'general') {
+      untested.add('logic');
+    }
+    const testedEntries = (
+      Object.entries(raw.catProfile.dimLevels) as Array<[string, number]>
+    ).filter(([dim, v]) => !untested.has(dim) && typeof v === 'number');
+    const vals =
+      testedEntries.length > 0
+        ? testedEntries.map(([, v]) => v)
+        : Object.values(raw.catProfile.dimLevels).filter(
+            (v): v is 0 | 1 | 2 | 3 | 4 => typeof v === 'number'
+          );
     if (vals.length > 0) {
       const sum = vals.reduce<number>((a, b) => a + b, 0);
       const avg = Math.max(0, Math.min(4, Math.round(sum / vals.length)));
@@ -267,7 +277,15 @@ function inferBaseCefrFromLegacyProfile(raw?: Partial<UserProfileRecord>): BaseC
   return 'B1';
 }
 
-function inferTargetScoreLabel(targetLevel: UserProfileRecord['targetLevel']): string {
+function inferTargetScoreLabel(
+  targetLevel: UserProfileRecord['targetLevel'],
+  trackId: BenchmarkTrackId = 'ielts'
+): string {
+  if (trackId === 'general') return 'B2';
+  if (trackId === 'cet4' || trackId === 'cet6') {
+    if (targetLevel === 'mastery_75_plus') return '550';
+    return '425';
+  }
   if (targetLevel === 'rehab_55') return '5.5';
   if (targetLevel === 'mastery_75_plus') return '7.5';
   return '6.5';
@@ -278,14 +296,17 @@ export function hydrateProfileV9Defaults(
   nowMs: number = Date.now()
 ): UserProfileRecord {
   const targetLevel = raw?.targetLevel || 'ielts_65_70';
-  const pureEnglishMode = raw?.pureEnglishMode ?? false;
   const activeTrackId: BenchmarkTrackId =
-    raw?.activeTrackId || (pureEnglishMode ? 'general' : 'ielts');
-  const baseCefr = inferBaseCefrFromLegacyProfile(raw);
+    raw?.activeTrackId || (raw?.pureEnglishMode ? 'general' : 'ielts');
+  const pureEnglishMode =
+    raw?.activeTrackId !== undefined
+      ? raw.activeTrackId === 'general'
+      : (raw?.pureEnglishMode ?? false);
+  const baseCefr = inferBaseCefrFromLegacyProfile({ ...raw, activeTrackId, pureEnglishMode });
   const updatedAt = raw?.updatedAt ?? nowMs;
 
   let enrolledTracks: Partial<Record<BenchmarkTrackId, TrackEnrollment>> | undefined =
-    raw?.enrolledTracks;
+    raw?.enrolledTracks ? { ...raw.enrolledTracks } : undefined;
   if (!enrolledTracks || Object.keys(enrolledTracks).length === 0) {
     if (pureEnglishMode || activeTrackId === 'general') {
       enrolledTracks = {
@@ -297,14 +318,21 @@ export function hydrateProfileV9Defaults(
       };
     } else {
       enrolledTracks = {
-        ielts: {
-          trackId: 'ielts',
-          targetScoreLabel: inferTargetScoreLabel(targetLevel),
+        [activeTrackId]: {
+          trackId: activeTrackId,
+          targetScoreLabel: inferTargetScoreLabel(targetLevel, activeTrackId),
           examDate: raw?.examDate,
           updatedAt,
         },
       };
     }
+  } else if (!enrolledTracks[activeTrackId]) {
+    enrolledTracks[activeTrackId] = {
+      trackId: activeTrackId,
+      targetScoreLabel: inferTargetScoreLabel(targetLevel, activeTrackId),
+      ...(activeTrackId !== 'general' && raw?.examDate ? { examDate: raw.examDate } : {}),
+      updatedAt,
+    };
   }
 
   return {

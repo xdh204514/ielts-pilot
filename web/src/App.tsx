@@ -13,15 +13,16 @@ import {
 } from 'lucide-react';
 import { lazyWithRetry } from './app/lazyWithRetry';
 import {
+  buildBenchmarkHash,
   buildClinicHash,
   buildDeckHash,
   buildFoundationCourseHash,
   buildPracticeHash,
   navigateHash,
   useHashRoute,
+  type BenchmarkSkillTabId,
   type FoundationCourseId,
   type FoundationTabId,
-  type IeltsSkillTabId,
   type MeSectionId,
   type PracticeModuleId,
   type SettingsTabId,
@@ -36,12 +37,19 @@ import {
   db,
   getDueFsrsStats,
   getStudyDayKey,
+  hydrateProfileV9Defaults,
+  inferBaseCefrFromLegacyProfile,
   loadV8Manifest,
   markFlowStepDone,
+  nextMonotonicTimestamp,
   PARAPHRASE_BANK_REFLOW_ATOM_ID,
   reconcileCatExemptionsWithRegistry,
   setAtomCooldown,
 } from './db/db';
+import {
+  buildDualAxisProfilePatch,
+  getTrackDescriptor,
+} from './tracks/registry';
 import { stopAllAudio } from './engine/audioEngine';
 import { getCatProfileCefrLabel } from './engine/catPlacementEngine';
 import {
@@ -71,8 +79,10 @@ const AtomUnitPlayer = lazyWithRetry(() =>
     default: m.AtomUnitPlayer,
   }))
 );
-const IeltsHubView = lazyWithRetry(() =>
-  import('./features/ielts/IeltsHubView').then((m) => ({ default: m.IeltsHubView }))
+const BenchmarkArenaHub = lazyWithRetry(() =>
+  import('./features/benchmark/BenchmarkArenaHub').then((m) => ({
+    default: m.BenchmarkArenaHub,
+  }))
 );
 const MeHubView = lazyWithRetry(() =>
   import('./modules/MeHubView').then((m) => ({ default: m.MeHubView }))
@@ -126,41 +136,44 @@ function detectStandalonePwa(): boolean {
   return Boolean(nav.standalone) || window.matchMedia('(display-mode: standalone)').matches;
 }
 
-// Fixed 4+1 Top Navigation (ADR-03: never dynamically renamed or hidden!)
-const TOP_DESTINATIONS = [
-  {
-    id: 'today' as const,
-    hash: '#/today',
-    Icon: ListChecks,
-    label: '今天',
-    mobileLabel: '今天',
-    hint: '每日整块学习计划（每次专注 15 分钟以上）',
-  },
-  {
-    id: 'foundation' as const,
-    hash: '#/foundation',
-    Icon: BookOpen,
-    label: '英语基础',
-    mobileLabel: '英语基础',
-    hint: '分级词库、发音拼写与语法、真实语境输入',
-  },
-  {
-    id: 'ielts' as const,
-    hash: '#/ielts/overview',
-    Icon: Target,
-    label: '雅思实战',
-    mobileLabel: '雅思实战',
-    hint: '水平测试与听说读写四科练习',
-  },
-  {
-    id: 'me' as const,
-    hash: '#/me/overview',
-    Icon: User,
-    label: '我的档案',
-    mobileLabel: '我的档案',
-    hint: '学习总览、复习本与错题本',
-  },
-];
+// Fixed 4+1 Top Navigation (strictly 4 business tabs; slot #3 dynamically displays track.navLabelZh!)
+function buildTopDestinations(activeTrackId: 'general' | 'ielts' | 'cet4' | 'cet6') {
+  const track = getTrackDescriptor(activeTrackId);
+  return [
+    {
+      id: 'today' as const,
+      hash: '#/today',
+      Icon: ListChecks,
+      label: '今天',
+      mobileLabel: '今天',
+      hint: '每日整块学习计划（每次专注 15 分钟以上）',
+    },
+    {
+      id: 'foundation' as const,
+      hash: '#/foundation',
+      Icon: BookOpen,
+      label: '英语基础',
+      mobileLabel: '英语基础',
+      hint: '分级词库、发音拼写与语法、真实语境输入',
+    },
+    {
+      id: 'benchmark' as const,
+      hash: buildBenchmarkHash(track.trackId, 'overview'),
+      Icon: Target,
+      label: track.navLabelZh,
+      mobileLabel: track.navLabelZh,
+      hint: `${track.titleZh}（水平测试与分科实战）`,
+    },
+    {
+      id: 'me' as const,
+      hash: '#/me/overview',
+      Icon: User,
+      label: '我的档案',
+      mobileLabel: '我的档案',
+      hint: '学习总览、复习本与错题本',
+    },
+  ];
+}
 
 export const App: React.FC = () => {
   const route = useHashRoute();
@@ -185,6 +198,10 @@ export const App: React.FC = () => {
   const [externalKeyboardDetected, setExternalKeyboardDetected] = useState(false);
 
   const profile = useLiveQuery(() => db.profile.get('singleton'), []);
+  const hydratedProfile = useMemo(() => hydrateProfileV9Defaults(profile), [profile]);
+  const activeTrackId = hydratedProfile.activeTrackId || 'ielts';
+  const activeTrack = useMemo(() => getTrackDescriptor(activeTrackId), [activeTrackId]);
+  const topDestinations = useMemo(() => buildTopDestinations(activeTrackId), [activeTrackId]);
   const totalFsrsCardsCount = useLiveQuery(() => db.fsrsCards.count(), []) ?? 0;
   const dueStats = useLiveQuery(
     () => getDueFsrsStats(Date.now()),
@@ -307,14 +324,24 @@ export const App: React.FC = () => {
     const exempted = manifest
       ? await applyCatExemptionsToAtoms(catProfile.dimLevels, manifest.clinicAtomRegistry)
       : catProfile.exemptedAtomIds;
+    const nextCat = { ...catProfile, exemptedAtomIds: exempted };
+    const nextBaseCefr = inferBaseCefrFromLegacyProfile({
+      ...profile,
+      baseCefr: undefined,
+      activeTrackId,
+      pureEnglishMode: activeTrackId === 'general',
+      catProfile: nextCat,
+    });
     await db.profile.update('singleton', {
-      catProfile: { ...catProfile, exemptedAtomIds: exempted },
+      catProfile: nextCat,
+      baseCefr: nextBaseCefr,
+      updatedAt: nextMonotonicTimestamp(profile?.updatedAt),
     });
     await refreshPlan(true, undefined, true);
     notify(
       catProfile.mode === 'cat_assessed'
-        ? profile?.pureEnglishMode
-          ? `🎯 水平测试已生效（CEFR ${getCatProfileCefrLabel(catProfile, true)}），${exempted.length} 项基础练习已标记达标`
+        ? activeTrackId !== 'ielts'
+          ? `🎯 水平测试已生效（CEFR ${getCatProfileCefrLabel(catProfile, activeTrackId === 'general')}），${exempted.length} 项基础练习已标记达标`
           : `🎯 水平测试已生效（估分 ${catProfile.estimatedBand}），${exempted.length} 项基础练习已标记达标`
         : '🌱 已切换为基础起步路线'
     );
@@ -388,8 +415,8 @@ export const App: React.FC = () => {
     }
     playMilestoneChord();
     const backHash =
-      route.top === 'practice' && route.from === 'ielts'
-        ? '#/ielts/overview'
+      route.top === 'practice' && (route.from === 'ielts' || route.from === 'benchmark')
+        ? buildBenchmarkHash(activeTrackId, 'overview')
         : route.top === 'practice' && route.from === 'foundation'
           ? '#/foundation/clinic'
           : route.top === 'clinic' && route.from === 'foundation'
@@ -492,10 +519,11 @@ export const App: React.FC = () => {
     );
   }
 
-  const activeTopTab =
+  const rawOriginTab =
     route.top === 'practice' || route.top === 'clinic'
       ? route.from || (route.top === 'clinic' ? 'foundation' : 'today')
       : route.top;
+  const activeTopTab = rawOriginTab === 'ielts' ? 'benchmark' : rawOriginTab;
   const isImmersiveShell = route.top === 'practice' || route.top === 'clinic';
 
   const handleSelectThemeMode = (next: ThemeMode) => {
@@ -551,8 +579,8 @@ export const App: React.FC = () => {
                 route.top === 'clinic'
                   ? route.from === 'today'
                     ? '#/today'
-                    : route.from === 'ielts'
-                      ? `#/ielts/${route.ieltsSkill || 'overview'}`
+                    : route.from === 'ielts' || route.from === 'benchmark'
+                      ? buildBenchmarkHash(activeTrackId, route.ieltsSkill || 'overview')
                       : route.from === 'me'
                         ? '#/me/mistakes'
                         : route.atomId.startsWith('atom:clinic:spell_')
@@ -560,8 +588,8 @@ export const App: React.FC = () => {
                           : route.atomId.startsWith('atom:clinic:out_')
                             ? '#/foundation/redlines'
                             : '#/foundation'
-                  : route.from === 'ielts'
-                    ? '#/ielts/overview'
+                  : route.from === 'ielts' || route.from === 'benchmark'
+                    ? buildBenchmarkHash(activeTrackId, 'overview')
                     : '#/today'
               )
             }
@@ -585,14 +613,15 @@ export const App: React.FC = () => {
               </span>
             </button>
 
-            <nav className="hidden md:flex items-center gap-1">
-              {TOP_DESTINATIONS.map((dest) => {
+            <nav data-desktop-top-nav="true" className="hidden md:flex items-center gap-1">
+              {topDestinations.map((dest) => {
                 const active = activeTopTab === dest.id;
                 const Icon = dest.Icon;
                 return (
                   <Tooltip key={dest.id} content={dest.hint}>
                     <button
                       type="button"
+                      data-top-nav-tab={dest.id}
                       onClick={() => navigateHash(dest.hash)}
                       className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition ${
                         active
@@ -674,7 +703,7 @@ export const App: React.FC = () => {
                 onStartStep={(step) => handleStartTodayStep(step)}
                 onDismissRemediation={(step) => void handleDismissRemediation(step)}
                 onGoFoundation={(tab) => navigateHash(tab ? `#/foundation/${tab}` : '#/foundation')}
-                onGoIelts={() => navigateHash('#/ielts/overview')}
+                onGoIelts={() => navigateHash(buildBenchmarkHash(activeTrack.trackId, 'overview'))}
                 onGoMe={(sec = 'overview') => navigateHash(`#/me/${sec}`)}
                 onRefreshL0Plan={() => void refreshPlan(true, undefined, true)}
                 onOpenStageZero={(m) => setStageZeroModal({ open: true, mode: m })}
@@ -711,17 +740,41 @@ export const App: React.FC = () => {
               />
             )}
 
-            {route.top === 'ielts' && (
-              <IeltsHubView
+            {route.top === 'benchmark' && (
+              <BenchmarkArenaHub
+                trackId={route.trackId}
                 skill={route.skill}
+                drillId={route.drillId}
                 profile={profile}
                 useSoftKeyboard={useSoftKeyboard}
                 externalKeyboardDetected={externalKeyboardDetected}
-                onSelectSkill={(s: IeltsSkillTabId) => navigateHash(`#/ielts/${s}`)}
+                onSelectTrack={async (nextTrackId) => {
+                  const patch = buildDualAxisProfilePatch({
+                    current: profile,
+                    activeTrackId: nextTrackId,
+                  });
+                  await db.profile.update('singleton', patch);
+                  await refreshPlan(true, undefined, true);
+                  navigateHash(buildBenchmarkHash(nextTrackId, 'overview'));
+                  notify(`已切换实战标尺：${getTrackDescriptor(nextTrackId).navLabelZh}`);
+                }}
+                onSelectSkill={(s: BenchmarkSkillTabId) =>
+                  navigateHash(buildBenchmarkHash(route.trackId, s))
+                }
                 onOpenStageZero={(m) => setStageZeroModal({ open: true, mode: m })}
                 onOpenCambridgeModal={() => setCambridgeOpen(true)}
                 onOpenClinicAtom={(atomId, ieltsSkill) =>
-                  navigateHash(buildClinicHash(atomId, 'ielts', ieltsSkill || route.skill))
+                  navigateHash(
+                    buildClinicHash(
+                      atomId,
+                      'ielts',
+                      ieltsSkill ||
+                        (route.skill !== 'translation' ? route.skill : 'overview')
+                    )
+                  )
+                }
+                onOpenFoundationCourse={(course) =>
+                  navigateHash(buildFoundationCourseHash(course))
                 }
                 onNotify={notify}
               />
@@ -782,8 +835,8 @@ export const App: React.FC = () => {
                   navigateHash(
                     route.from === 'today'
                       ? '#/today'
-                      : route.from === 'ielts'
-                        ? `#/ielts/${route.ieltsSkill || 'overview'}`
+                      : route.from === 'ielts' || route.from === 'benchmark'
+                        ? buildBenchmarkHash(activeTrackId, route.ieltsSkill || 'overview')
                         : route.from === 'me'
                           ? '#/me/mistakes'
                           : route.atomId.startsWith('atom:clinic:spell_')
@@ -853,14 +906,18 @@ export const App: React.FC = () => {
 
       {/* Mobile Bottom 4-Tab Bar */}
       {!isImmersiveShell && (
-        <nav className="md:hidden h-14 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 grid grid-cols-4 shrink-0">
-          {TOP_DESTINATIONS.map((dest) => {
+        <nav
+          data-mobile-bottom-nav="true"
+          className="md:hidden h-14 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 grid grid-cols-4 shrink-0"
+        >
+          {topDestinations.map((dest) => {
             const active = activeTopTab === dest.id;
             const Icon = dest.Icon;
             return (
               <button
                 key={dest.id}
                 type="button"
+                data-mobile-nav-tab={dest.id}
                 onClick={() => navigateHash(dest.hash)}
                 className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${
                   active ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500'

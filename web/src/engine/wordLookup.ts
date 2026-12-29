@@ -109,6 +109,25 @@ export function inferLookupSourceLabelFromContext(
   }
   const hash =
     hashOverride ?? (typeof window !== 'undefined' ? window.location.hash || '' : '');
+  const benchMatch = /\/benchmark\/(general|ielts|cet4|cet6)\/([a-z]+)/i.exec(hash);
+  if (benchMatch) {
+    const t = benchMatch[1].toLowerCase();
+    const s = benchMatch[2].toLowerCase();
+    const tZh = t === 'cet4' ? '四级' : t === 'cet6' ? '六级' : t === 'general' ? '综合' : '雅思';
+    const sZh =
+      s === 'reading'
+        ? '阅读'
+        : s === 'listening'
+          ? '听力'
+          : s === 'writing'
+            ? '写作'
+            : s === 'translation'
+              ? '翻译'
+              : s === 'speaking'
+                ? '口语'
+                : '实战';
+    return `${tZh}${sZh}`;
+  }
   if (hash.includes('/ielts/reading')) return '雅思阅读';
   if (hash.includes('/ielts/listening')) return '雅思听力';
   if (hash.includes('/ielts/writing')) return '雅思写作';
