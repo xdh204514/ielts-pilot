@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Clock, History, Mic, PenTool, Square, Trash2 } from 'lucide-react';
-import { db, generateUuidV7, recordPracticeActivity } from '../../db/db';
+import { db, generateUuidV7, nextMonotonicTimestamp, recordPracticeActivity } from '../../db/db';
 import { playMilestoneChord } from '../../engine/soundEffects';
 import {
   computeTimeMachineDelta,
@@ -32,16 +32,34 @@ type SpeechRecInstance = {
 const AudioClipPlayer: React.FC<{ take?: SpeakingTakeRecord }> = ({ take }) => {
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
-    if (!take?.blob) {
+    if (!take) {
       setUrl(null);
       return;
     }
-    const u = URL.createObjectURL(take.blob);
-    setUrl(u);
+    let active = true;
+    let createdUrl: string | null = null;
+    const mediaId = take.mediaId || take.takeId;
+    void db.audioBlobs
+      .get(mediaId)
+      .then((rec) => {
+        if (!active || !rec?.blob) {
+          if (active) setUrl(null);
+          return;
+        }
+        createdUrl = URL.createObjectURL(rec.blob);
+        setUrl(createdUrl);
+      })
+      .catch(() => {
+        if (active) setUrl(null);
+      });
     return () => {
-      window.setTimeout(() => URL.revokeObjectURL(u), 1000);
+      active = false;
+      if (createdUrl) {
+        const toRevoke = createdUrl;
+        window.setTimeout(() => URL.revokeObjectURL(toRevoke), 1000);
+      }
     };
-  }, [take?.takeId, take?.blob]);
+  }, [take?.takeId, take?.mediaId, take?.hasLocalBlob]);
 
   if (!url) return null;
   return (
@@ -216,7 +234,10 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
           durationSec: durSec,
           transcript: draftText || undefined,
         });
-        await db.speakingTakes.update(saved.takeId, { pinned: true });
+        await db.speakingTakes.update(saved.takeId, {
+          pinned: true,
+          updatedAt: nextMonotonicTimestamp(saved.updatedAt),
+        });
         setPendingAudioTakeId(saved.takeId);
         setElapsedSec(durSec);
         setIsRecording(false);

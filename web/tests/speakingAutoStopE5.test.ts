@@ -54,9 +54,10 @@ describe('E4 & E5 Speaking Auto-Stop Timer and Multi-Take Retention', () => {
     expect(onAutoStop).toHaveBeenCalledTimes(1);
   });
 
-  it('E4: auto-pins the 1st baseline take and retains latest 5 + pinned takes per topic/slot', async () => {
+  it('E4: auto-pins the 1st baseline take and retains latest 5 + pinned takes per topic/slot (pruning audioBlobs in lockstep)', async () => {
     vi.useRealTimers();
     await db.speakingTakes.clear();
+    await db.audioBlobs.clear();
 
     const savedIds: string[] = [];
     for (let i = 0; i < 7; i++) {
@@ -85,5 +86,9 @@ describe('E4 & E5 Speaking Auto-Stop Timer and Multi-Take Retention', () => {
 
     const firstBaseline = remaining.find((r) => r.takeId === savedIds[0]);
     expect(firstBaseline?.pinned).toBe(true);
+    expect(firstBaseline?.hasLocalBlob).toBe(true);
+    expect(await db.audioBlobs.get(savedIds[0])).toBeDefined();
+    expect(await db.audioBlobs.get(savedIds[1])).toBeUndefined();
+    expect(await db.audioBlobs.count()).toBe(6);
   });
 });

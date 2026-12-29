@@ -1,9 +1,10 @@
-import type { ErrorTag, ItemProgressRecord } from '../types/pack';
+import type { ErrorTag, ItemProgressRecord, LegacyErrorTag } from '../types/pack';
 import { shuffleArray } from './shuffle';
 
 const TWO_DAYS_MS = 2 * 24 * 3600 * 1000;
 
-export const ERROR_TAG_TO_LISTENING_TAGS: Record<ErrorTag, string[]> = {
+export const ERROR_TAG_TO_LISTENING_TAGS: Record<LegacyErrorTag, string[]> &
+  Partial<Record<ErrorTag, string[]>> = {
   plural_omission: ['plural', 'context_cloze'],
   double_consonant: ['double_consonant', 'silent_letter'],
   vowel_order: ['ei_ie', 'ance_ence', 'able_ible'],
@@ -18,7 +19,8 @@ export const ERROR_TAG_TO_LISTENING_TAGS: Record<ErrorTag, string[]> = {
   subject_reversal: ['context_cloze', 'currency_time'],
 };
 
-export const ERROR_TAG_TO_READING_TRAPS: Record<ErrorTag, string[]> = {
+export const ERROR_TAG_TO_READING_TRAPS: Record<LegacyErrorTag, string[]> &
+  Partial<Record<ErrorTag, string[]>> = {
   tfng_overinference: ['comparative_unmentioned', 'polarity_contradiction', 'absolute_modifier'],
   reading_anchor_miss: ['synonym_paraphrase', 'polarity_contradiction'],
   plural_omission: ['synonym_paraphrase'],

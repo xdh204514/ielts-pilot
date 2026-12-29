@@ -8,7 +8,10 @@ import {
   recordMistakeEvent,
   recordPracticeActivity,
 } from '../db/db';
-import { isListeningZhSpoilerItem } from '../db/schema';
+import {
+  buildListeningContextAndCloze,
+  isListeningZhSpoilerItem,
+} from '../db/schema';
 import { playPronunciation } from '../engine/audioEngine';
 import { lookupWordSyllables } from '../engine/wordLookup';
 import { playErrorThud, playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
@@ -291,10 +294,12 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
       });
 
       const cleanWord = stripLeadingOptionalBracket(currentItem.answers[0]);
-      const fullSentence =
-        currentItem.contextBefore || currentItem.contextAfter
-          ? `${currentItem.contextBefore} ${cleanWord} ${currentItem.contextAfter}`.replace(/\s+/g, ' ').trim()
-          : undefined;
+      const { contextSentence: fullSentence, frontClozeSentence } = buildListeningContextAndCloze({
+        word: cleanWord,
+        answers: currentItem.answers,
+        contextBefore: currentItem.contextBefore,
+        contextAfter: currentItem.contextAfter,
+      });
       const res = await addOrGetFsrsCard({
         itemId: currentItem.itemId,
         source: `听力错词 · ${currentItem.chapterTitle.split(' ')[0]}`,
@@ -306,10 +311,8 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
           phonetic: currentItem.phonetic,
           pos: currentItem.pos,
           zhHint: currentItem.zh,
-          contextSentence:
-            currentItem.contextBefore || currentItem.contextAfter
-              ? `${currentItem.contextBefore} ________ ${currentItem.contextAfter}`.trim()
-              : undefined,
+          contextSentence: fullSentence,
+          frontClozeSentence,
           detail: currentItem.zh,
         },
         encounter: fullSentence

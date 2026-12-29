@@ -9,6 +9,7 @@ import {
   importCorpusPackFromRawText,
   parseAndValidateBackupV8,
   type BackupPreviewInfo,
+  type BackupRestoreMode,
   type BackupSizeEstimate,
 } from '../../db/db';
 import { buildOrUpdateDailyPlan } from '../../engine/localPlannerL0';
@@ -23,6 +24,8 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
   const profile = useLiveQuery(() => db.profile.get('singleton'), []);
   const [migrationInput, setMigrationInput] = useState('');
   const [pendingRestorePreview, setPendingRestorePreview] = useState<BackupPreviewInfo | null>(null);
+  const [restoreMode, setRestoreMode] = useState<BackupRestoreMode>('merge');
+  const [replaceSecondConfirm, setReplaceSecondConfirm] = useState(false);
   const [takeSelectionModal, setTakeSelectionModal] = useState<{
     estimate: BackupSizeEstimate;
     selectedIds: Record<string, boolean>;
@@ -104,6 +107,8 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
   const handlePreviewBackupInput = (rawText: string) => {
     try {
       const preview = parseAndValidateBackupV8(rawText);
+      setRestoreMode('merge');
+      setReplaceSecondConfirm(false);
       setPendingRestorePreview(preview);
     } catch (err) {
       onNotify('备份校验未通过：' + (err instanceof Error ? err.message : String(err)));
@@ -125,15 +130,20 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
 
   const handleConfirmApplyRestore = async () => {
     if (!pendingRestorePreview) return;
+    if (restoreMode === 'replace' && !replaceSecondConfirm) return;
     try {
-      const res = await applyValidatedBackupV8(pendingRestorePreview);
+      const res = await applyValidatedBackupV8(pendingRestorePreview, { mode: restoreMode });
       await buildOrUpdateDailyPlan();
       playSuccessDing();
       setPendingRestorePreview(null);
+      setRestoreMode('merge');
+      setReplaceSecondConfirm(false);
       setMigrationInput('');
       onPlanUpdated();
       onNotify(
-        `进度合并恢复完成：${res.cardsRestored} 张复习卡 · ${res.atomsRestored} 项专项进度 · ${res.takesRestored} 段录音！`
+        restoreMode === 'replace'
+          ? `已清空本机并全量覆盖恢复：${res.cardsRestored} 张复习卡 · ${res.atomsRestored} 项专项进度 · ${res.takesRestored} 段录音！`
+          : `进度智能合并完成：${res.cardsRestored} 张复习卡 · ${res.atomsRestored} 项专项进度 · ${res.takesRestored} 段录音！`
       );
     } catch (err) {
       onNotify('恢复写入失败：' + (err instanceof Error ? err.message : String(err)));
@@ -239,10 +249,10 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
       {pendingRestorePreview && (
         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-4 flex items-center justify-center">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-xs sm:text-sm">
-            <div className="text-base font-extrabold">📥 确认合并恢复学习备份</div>
+            <div className="text-base font-extrabold">📥 确认恢复学习备份 (Schema v{pendingRestorePreview.schemaVersion})</div>
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
               <div>备份时间：{new Date(pendingRestorePreview.exportedAt).toLocaleString()}</div>
-              <div className="font-bold text-slate-800 dark:text-slate-100">将按最新时间戳智能合并：</div>
+              <div className="font-bold text-slate-800 dark:text-slate-100">备份包含数据：</div>
               <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
                 <li>
                   <strong>{pendingRestorePreview.cardsCount}</strong> 张复习卡（含词根/要点卡）
@@ -258,20 +268,106 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
               </ul>
             </div>
 
+            <div className="space-y-2">
+              <div className="text-xs font-bold text-slate-600 dark:text-slate-300">恢复策略：</div>
+              <label
+                data-restore-mode-option="merge"
+                className={`p-3 rounded-xl border flex items-start gap-2.5 cursor-pointer transition ${
+                  restoreMode === 'merge'
+                    ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20'
+                    : 'border-slate-200 dark:border-slate-800'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="restoreMode"
+                  checked={restoreMode === 'merge'}
+                  onChange={() => {
+                    setRestoreMode('merge');
+                    setReplaceSecondConfirm(false);
+                  }}
+                  className="mt-0.5"
+                />
+                <div>
+                  <div className="font-bold text-slate-900 dark:text-white">
+                    智能无损合并（默认推荐）
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    按最新时间戳与多设备打卡分片无损合并，绝不抹空本机已有的口语录音音频
+                  </div>
+                </div>
+              </label>
+
+              <label
+                data-restore-mode-option="replace"
+                className={`p-3 rounded-xl border flex items-start gap-2.5 cursor-pointer transition ${
+                  restoreMode === 'replace'
+                    ? 'border-rose-500 bg-rose-50/60 dark:bg-rose-950/25'
+                    : 'border-slate-200 dark:border-slate-800'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="restoreMode"
+                  checked={restoreMode === 'replace'}
+                  onChange={() => {
+                    setRestoreMode('replace');
+                    setReplaceSecondConfirm(false);
+                  }}
+                  className="mt-0.5"
+                />
+                <div>
+                  <div className="font-bold text-rose-700 dark:text-rose-300">
+                    ⚠️ 清空本机并全量覆盖恢复
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    彻底清空本机现有卡片、打卡记录与本地录音，完全回退至该备份快照状态
+                  </div>
+                </div>
+              </label>
+
+              {restoreMode === 'replace' && (
+                <label
+                  data-restore-replace-step2="true"
+                  className="p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 flex items-start gap-2 cursor-pointer text-xs text-rose-800 dark:text-rose-200 font-semibold"
+                >
+                  <input
+                    type="checkbox"
+                    checked={replaceSecondConfirm}
+                    onChange={(e) => setReplaceSecondConfirm(e.target.checked)}
+                    className="mt-0.5"
+                  />
+                  <span>
+                    二次确认：我已知晓本机现有学习记录及备份未携带的本地录音将被彻底清空，不可撤销
+                  </span>
+                </label>
+              )}
+            </div>
+
             <div className="flex justify-end gap-2.5">
               <button
                 type="button"
-                onClick={() => setPendingRestorePreview(null)}
+                onClick={() => {
+                  setPendingRestorePreview(null);
+                  setRestoreMode('merge');
+                  setReplaceSecondConfirm(false);
+                }}
                 className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold"
               >
                 取消
               </button>
               <button
                 type="button"
+                data-confirm-restore-btn="true"
+                disabled={restoreMode === 'replace' && !replaceSecondConfirm}
                 onClick={() => void handleConfirmApplyRestore()}
-                className="px-5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold"
+                className={`px-5 py-2 rounded-xl text-white font-extrabold disabled:opacity-40 transition ${
+                  restoreMode === 'replace'
+                    ? 'bg-rose-600 hover:bg-rose-700'
+                    : 'bg-emerald-600 hover:bg-emerald-700'
+                }`}
               >
-                确认合并导入
+                {restoreMode === 'replace' ? '确认清空并全量覆盖' : '确认合并导入'}
               </button>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Mic, RotateCcw, Square, Zap } from 'lucide-react';
-import { db, recordPracticeActivity } from '../../db/db';
+import { db, nextMonotonicTimestamp, recordPracticeActivity } from '../../db/db';
 import { compareFluency432Rounds, type Fluency432RoundInput } from '../../engine/speakingMetrics';
 import { playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
 import { saveSpeakingTakeWithRetention, startRecordingCountdown } from './speakingTimer';
@@ -216,7 +216,10 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
       .filter((t) => t.slotKey === `f432_r${roundNum}`)
       .sort((a, b) => b.recordedAt - a.recordedAt)[0];
     if (latest) {
-      await db.speakingTakes.update(latest.takeId, { transcript: text.trim() || undefined });
+      await db.speakingTakes.update(latest.takeId, {
+        transcript: text.trim() || undefined,
+        updatedAt: nextMonotonicTimestamp(latest.updatedAt),
+      });
     }
   };
 
@@ -319,7 +322,7 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
           const roundTakes = existingTakes
             .filter((t) => t.slotKey === `f432_r${r}`)
             .sort((a, b) => b.recordedAt - a.recordedAt);
-          const latestBlob = roundTakes[0]?.blob;
+          const hasLatestAudio = Boolean(roundTakes[0]?.hasLocalBlob);
 
           return (
             <div
@@ -373,9 +376,9 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
                 placeholder={`第 ${r} 轮语音转写 / 手动补充英文复述文本（用于本地测算 WPM 与停顿/填充词率）...`}
                 className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-[11px]"
               />
-              {latestBlob && (
+              {hasLatestAudio && (
                 <div className="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold">
-                  ✓ 音频已保存至本地录音库（{Math.round(latestBlob.size / 1024)} KB）
+                  ✓ 音频已保存至本地录音库
                 </div>
               )}
             </div>

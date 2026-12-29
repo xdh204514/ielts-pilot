@@ -1,5 +1,10 @@
 import { db, generateUuidV7 } from '../../db/db';
-import type { SpeakingTakeRecord } from '../../types/pack';
+import type {
+  AiSpeakingReview,
+  BenchmarkTrackId,
+  LocalAcousticVadMetrics,
+  SpeakingTakeRecord,
+} from '../../types/pack';
 
 export interface RecordingCountdownOptions {
   maxSec: number;
@@ -56,12 +61,15 @@ export function startRecordingCountdown(opts: RecordingCountdownOptions): () => 
  */
 export async function saveSpeakingTakeWithRetention(params: {
   topicId: string;
+  trackId?: BenchmarkTrackId;
   slotKey: string;
   lessonId?: string;
   blob: Blob;
   mimeType: string;
   durationSec: number;
   transcript?: string;
+  vadMetrics?: LocalAcousticVadMetrics;
+  lastReview?: AiSpeakingReview;
   keepLatest?: number;
   recordedAt?: number;
 }): Promise<SpeakingTakeRecord> {
@@ -73,34 +81,52 @@ export async function saveSpeakingTakeWithRetention(params: {
     .toArray();
 
   const isFirstEver = existing.length === 0;
+  const takeId = generateUuidV7();
+  const recordedAt = params.recordedAt ?? Date.now();
   const newTake: SpeakingTakeRecord = {
-    takeId: generateUuidV7(),
+    takeId,
+    trackId: params.trackId,
     topicId: params.topicId,
     slotKey: params.slotKey,
     lessonId: params.lessonId,
-    blob: params.blob,
+    mediaId: takeId,
+    hasLocalBlob: true,
     mimeType: params.mimeType,
     durationSec: params.durationSec,
-    recordedAt: params.recordedAt ?? Date.now(),
+    recordedAt,
+    updatedAt: recordedAt,
     pinned: isFirstEver,
     transcript: params.transcript?.trim() || undefined,
+    vadMetrics: params.vadMetrics,
+    lastReview: params.lastReview,
   };
 
-  await db.speakingTakes.put(newTake);
+  await db.transaction('rw', [db.speakingTakes, db.audioBlobs], async () => {
+    await db.audioBlobs.put({
+      mediaId: takeId,
+      blob: params.blob,
+      mimeType: params.mimeType,
+      byteSize: params.blob.size,
+      uploadStatus: 'local_only',
+      createdAt: recordedAt,
+    });
+    await db.speakingTakes.put(newTake);
 
-  const allSlotTakes = [...existing, newTake].sort((a, b) => b.recordedAt - a.recordedAt);
-  const keepIds = new Set<string>();
-  for (let i = 0; i < allSlotTakes.length; i++) {
-    const t = allSlotTakes[i];
-    if (i < keepLatest || t.pinned) {
-      keepIds.add(t.takeId);
+    const allSlotTakes = [...existing, newTake].sort((a, b) => b.recordedAt - a.recordedAt);
+    const keepIds = new Set<string>();
+    for (let i = 0; i < allSlotTakes.length; i++) {
+      const t = allSlotTakes[i];
+      if (i < keepLatest || t.pinned) {
+        keepIds.add(t.takeId);
+      }
     }
-  }
 
-  const toDelete = allSlotTakes.filter((t) => !keepIds.has(t.takeId)).map((t) => t.takeId);
-  if (toDelete.length > 0) {
-    await db.speakingTakes.bulkDelete(toDelete);
-  }
+    const prunedTakes = allSlotTakes.filter((t) => !keepIds.has(t.takeId));
+    if (prunedTakes.length > 0) {
+      await db.speakingTakes.bulkDelete(prunedTakes.map((t) => t.takeId));
+      await db.audioBlobs.bulkDelete(prunedTakes.map((t) => t.mediaId || t.takeId));
+    }
+  });
 
   return newTake;
 }

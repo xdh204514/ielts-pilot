@@ -368,7 +368,12 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
   const handleCleanupUnpinned = async () => {
     const unpinned = (allTakes || []).filter((t) => !t.pinned).slice(10);
     if (unpinned.length > 0) {
-      await db.speakingTakes.bulkDelete(unpinned.map((t) => t.takeId));
+      const takeIds = unpinned.map((t) => t.takeId);
+      const mediaIds = unpinned.map((t) => t.mediaId || t.takeId);
+      await db.transaction('rw', [db.speakingTakes, db.audioBlobs], async () => {
+        await db.speakingTakes.bulkDelete(takeIds);
+        await db.audioBlobs.bulkDelete(mediaIds);
+      });
       await checkStorageQuota();
       onNotify(`已清理 ${unpinned.length} 条较早的非钉住录音`);
     }

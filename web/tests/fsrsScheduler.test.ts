@@ -60,7 +60,10 @@ describe('fsrsScheduler engine & B8 self-grading constraints', () => {
     await undoFsrsGrade(undoToken);
     const rolledBack = await db.fsrsCards.get(card.cardId);
     expect(rolledBack?.reps).toBe(2);
-    expect(await db.reviewLogs.count()).toBe(0);
+    const logsAfterUndo = await db.reviewLogs.toArray();
+    expect(logsAfterUndo).toHaveLength(1);
+    expect(typeof logsAfterUndo[0].revokedAt).toBe('number');
+    expect(logsAfterUndo.filter((l) => !l.revokedAt)).toHaveLength(0);
   });
 
   it('B8: misspelled answers restrict gradeFsrsCard to 1 (Again) or 2 (Hard) only', async () => {

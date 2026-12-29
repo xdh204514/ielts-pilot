@@ -8,7 +8,15 @@ import type {
   ThemeCollocationItem,
 } from '../types/pack';
 import type { ClinicConsolidationRule, FsrsCardEncounter, FsrsCardTypeV8 } from '../types/v8';
-import { buildClozePattern, db, isListeningLexicalWordItem } from './schema';
+import {
+  buildClozePattern,
+  buildListeningContextAndCloze,
+  db,
+  isListeningLexicalWordItem,
+  nextMonotonicTimestamp,
+  normalizeFsrsHeadword,
+  repairCardSnapshotCloze,
+} from './schema';
 
 export const FSRS_MASTERED_STABILITY_DAYS = 21;
 const MAX_WORD_ENCOUNTERS = 5;
@@ -57,16 +65,19 @@ export function serializeEmptyFsrsCard(params: {
   const cardId = params.cardId
     ? makeFsrsCardId(cardType, params.cardId)
     : makeFsrsCardId(cardType, params.itemId);
+  const createdMs = params.now ? params.now.getTime() : Date.now();
   const empty = createEmptyCard(
-    params.now ?? new Date(Date.now() + (params.dueOffsetMs || 0))
+    params.now ?? new Date(createdMs + (params.dueOffsetMs || 0))
   );
+  const { snapshot: cleanSnapshot } = repairCardSnapshotCloze(params.snapshot);
 
   return {
     cardId,
     itemId: params.itemId,
+    headword: normalizeFsrsHeadword(cleanSnapshot.word, cleanSnapshot.answers?.[0]),
     source: params.source,
     cardType,
-    snapshot: params.snapshot,
+    snapshot: cleanSnapshot,
     due: empty.due.getTime(),
     stability: empty.stability,
     difficulty: empty.difficulty,
@@ -76,16 +87,22 @@ export function serializeEmptyFsrsCard(params: {
     reps: empty.reps,
     lapses: empty.lapses,
     state: empty.state,
+    updatedAt: createdMs,
   };
 }
 
 export async function findVocabCardByHeadword(word: string): Promise<FsrsCardRecord | undefined> {
-  const norm = word.trim().toLowerCase();
+  const norm = normalizeFsrsHeadword(word);
   if (!norm) return undefined;
+  const byIndex = await db.fsrsCards
+    .where('[cardType+headword]')
+    .equals(['vocab', norm])
+    .first();
+  if (byIndex) return byIndex;
   const vocabCards = await db.fsrsCards.where('cardType').equals('vocab').toArray();
   return vocabCards.find(
     (c) =>
-      (c.snapshot.word || '').trim().toLowerCase() === norm ||
+      normalizeFsrsHeadword(c.snapshot.word, c.snapshot.answers?.[0]) === norm ||
       (c.snapshot.answers[0] || '').trim().toLowerCase() === norm
   );
 }
@@ -99,17 +116,23 @@ export async function recordWordEncounterByWord(
   encounter: Omit<FsrsCardEncounter, 'addedAt'>
 ): Promise<{ card: FsrsCardRecord | null; appended: boolean }> {
   const cleanSent = encounter.sentence.trim();
-  const norm = word.trim().toLowerCase();
+  const norm = normalizeFsrsHeadword(word);
   if (!norm || !cleanSent) return { card: null, appended: false };
 
   let target = await findVocabCardByHeadword(norm);
   if (!target) {
-    const spellCards = await db.fsrsCards.where('cardType').equals('spell').toArray();
-    target = spellCards.find(
-      (c) =>
-        (c.snapshot.word || '').trim().toLowerCase() === norm ||
-        (c.snapshot.answers[0] || '').trim().toLowerCase() === norm
-    );
+    target = await db.fsrsCards
+      .where('[cardType+headword]')
+      .equals(['spell', norm])
+      .first();
+    if (!target) {
+      const spellCards = await db.fsrsCards.where('cardType').equals('spell').toArray();
+      target = spellCards.find(
+        (c) =>
+          normalizeFsrsHeadword(c.snapshot.word, c.snapshot.answers?.[0]) === norm ||
+          (c.snapshot.answers[0] || '').trim().toLowerCase() === norm
+      );
+    }
   }
   if (!target) return { card: null, appended: false };
   const prevLen = (target.snapshot.encounters || []).length;
@@ -153,13 +176,25 @@ export async function addOrGetFsrsCard(params: {
     existing = await findVocabCardByHeadword(rawWord);
   }
 
+  const { snapshot: cleanInputSnap } = repairCardSnapshotCloze(params.snapshot);
+
   const resolvedEncounter: Omit<FsrsCardEncounter, 'addedAt'> | undefined =
     params.encounter ||
-    (params.snapshot.contextSentence && !params.snapshot.contextSentence.includes('________')
-      ? { sourceLabel: params.source, sentence: params.snapshot.contextSentence }
+    (cleanInputSnap.contextSentence && !/_{3,}/.test(cleanInputSnap.contextSentence)
+      ? { sourceLabel: params.source, sentence: cleanInputSnap.contextSentence }
       : undefined);
 
   if (existing) {
+    if (!existing.headword || existing.updatedAt === undefined) {
+      existing = {
+        ...existing,
+        headword:
+          existing.headword ||
+          normalizeFsrsHeadword(existing.snapshot.word, existing.snapshot.answers?.[0]),
+        updatedAt: existing.updatedAt ?? existing.last_review ?? Date.now(),
+      };
+      await db.fsrsCards.put(existing);
+    }
     if (resolvedEncounter) {
       const updated = await appendWordEncounter(existing.cardId, resolvedEncounter);
       if (updated) return { card: updated, created: false };
@@ -169,14 +204,14 @@ export async function addOrGetFsrsCard(params: {
 
   const initialEncounters = resolvedEncounter
     ? [{ ...resolvedEncounter, addedAt: Date.now() }]
-    : params.snapshot.encounters;
+    : cleanInputSnap.encounters;
 
   const fresh = serializeEmptyFsrsCard({
     ...params,
     cardId,
     cardType,
     snapshot: {
-      ...params.snapshot,
+      ...cleanInputSnap,
       ...(initialEncounters ? { encounters: initialEncounters.slice(-MAX_WORD_ENCOUNTERS) } : {}),
     },
   });
@@ -208,6 +243,8 @@ export async function appendWordEncounter(
 
   const updated: FsrsCardRecord = {
     ...card,
+    headword: card.headword || normalizeFsrsHeadword(card.snapshot.word, card.snapshot.answers?.[0]),
+    updatedAt: nextMonotonicTimestamp(card.updatedAt),
     snapshot: {
       ...card.snapshot,
       encounters: nextEncounters,
@@ -225,6 +262,8 @@ export async function updateCardMySentence(
   if (!card) return null;
   const updated: FsrsCardRecord = {
     ...card,
+    headword: card.headword || normalizeFsrsHeadword(card.snapshot.word, card.snapshot.answers?.[0]),
+    updatedAt: nextMonotonicTimestamp(card.updatedAt),
     snapshot: {
       ...card.snapshot,
       mySentence: mySentence.trim() || undefined,
@@ -279,6 +318,7 @@ export async function enrollUnitToFsrs(
     const toAdd: FsrsCardRecord[] = [];
     for (const row of rows) {
       if (existingIds.has(row.itemId)) continue;
+      const { contextSentence, frontClozeSentence } = buildListeningContextAndCloze(row);
       toAdd.push(
         serializeEmptyFsrsCard({
           itemId: row.itemId,
@@ -292,10 +332,8 @@ export async function enrollUnitToFsrs(
             phonetic: row.phonetic,
             pos: row.pos,
             topicTag: row.topicTag,
-            contextSentence:
-              row.contextBefore || row.contextAfter
-                ? `${row.contextBefore} ________ ${row.contextAfter}`.trim()
-                : undefined,
+            contextSentence,
+            frontClozeSentence,
             detail: row.chapterTitle,
           },
         })

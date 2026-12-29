@@ -11,7 +11,13 @@ import type {
 import { extractAndRepairJson } from '../engine/parseDirtyAiJson';
 import { advanceSpellingRamp } from '../engine/spellingRamp';
 import { computeStreakDays, getStudyDayKey } from '../engine/streak';
-import { db, generateUuidV7 } from './schema';
+import {
+  aggregateDailyActivityForDay,
+  db,
+  generateUuidV7,
+  hydrateProfileV9Defaults,
+  nextMonotonicTimestamp,
+} from './schema';
 
 const SEVEN_DAYS_MS = 7 * 24 * 3600 * 1000;
 const FOURTEEN_DAYS_MS = 14 * 24 * 3600 * 1000;
@@ -64,6 +70,7 @@ export async function recordAtomProgress(params: {
         : isMastered
           ? now + SEVEN_DAYS_MS
           : prev?.cooldownUntil,
+    updatedAt: nextMonotonicTimestamp(prev?.updatedAt, now),
   };
   await db.atomProgress.put(next);
   return next;
@@ -80,6 +87,7 @@ export async function setAtomCooldown(atomId: string, domain: AtomDomain = 'clin
     attempts: prev?.attempts || 0,
     lastPracticedAt: prev?.lastPracticedAt || now,
     cooldownUntil: now + days * 24 * 3600 * 1000,
+    updatedAt: nextMonotonicTimestamp(prev?.updatedAt, now),
   };
   await db.atomProgress.put(next);
 }
@@ -115,6 +123,7 @@ export async function applyCatExemptionsToAtoms(
         attempts: prev?.attempts || 0,
         lastPracticedAt: prev?.lastPracticedAt || now,
         cooldownUntil: prev?.cooldownUntil,
+        updatedAt: nextMonotonicTimestamp(prev?.updatedAt, now),
       });
       exemptedIds.push(entry.atomId);
     }
@@ -149,6 +158,7 @@ export async function reconcileCatExemptionsWithRegistry(
         ...prev,
         status: 'not_started',
         masteryScore: 0,
+        updatedAt: nextMonotonicTimestamp(prev.updatedAt),
       });
       downgradedIds.push(entry.atomId);
     }
@@ -163,11 +173,12 @@ export async function recordVocabScreening(
   tier: 'rehab' | 'core' | 'mastery',
   decision: 'known' | 'forgot'
 ): Promise<VocabScreeningRecord> {
+  const prev = await db.vocabScreening.get(itemId);
   const rec: VocabScreeningRecord = {
     itemId,
     tier,
     decision,
-    updatedAt: Date.now(),
+    updatedAt: nextMonotonicTimestamp(prev?.updatedAt),
   };
   await db.vocabScreening.put(rec);
   return rec;
@@ -225,6 +236,7 @@ export async function computeRealtimeAtomWeakWeights(
   >();
 
   for (const ev of recentEvents) {
+    if (ev.revokedAt) continue;
     // ADR-07 hard guard: writing/Harper hints never auto-inject into remediation queue
     if (ev.module === 'writing') continue;
     const candidateAtoms = new Set<string>(ev.atomIds || []);
@@ -284,9 +296,18 @@ export async function refreshCachedProfileStreak(now: Date = new Date()): Promis
     await db.profile.update('singleton', {
       streakDays: streak,
       lastActiveDayKey: getStudyDayKey(now),
+      updatedAt: nextMonotonicTimestamp(prof.updatedAt),
     });
   }
   return streak;
+}
+
+async function resolveDeviceIdInTx(): Promise<string> {
+  const cur = await db.profile.get('singleton');
+  if (cur?.deviceId) return cur.deviceId;
+  const hydrated = hydrateProfileV9Defaults(cur);
+  await db.profile.put(hydrated);
+  return hydrated.deviceId!;
 }
 
 export async function recordPracticeActivity(params: {
@@ -296,21 +317,33 @@ export async function recordPracticeActivity(params: {
 }): Promise<void> {
   const dayKey = getStudyDayKey();
   const delta = params.delta ?? 1;
-  await db.transaction('rw', [db.dailyActivity], async () => {
-    const existing = (await db.dailyActivity.get(dayKey)) || {
-      dayKey,
-      reviewsCount: 0,
-      listeningCount: 0,
-      readingCount: 0,
-      outputCount: 0,
-      completedSteps: [],
-    };
-    existing[params.field] = (existing[params.field] || 0) + delta;
-    if (params.completedStepId && !existing.completedSteps.includes(params.completedStepId)) {
-      existing.completedSteps = [...existing.completedSteps, params.completedStepId];
+  await db.transaction(
+    'rw',
+    [db.profile, db.dailyActivity, db.dailyActivityShards],
+    async () => {
+      const deviceId = await resolveDeviceIdInTx();
+      const existingShard = (await db.dailyActivityShards.get([dayKey, deviceId])) || {
+        dayKey,
+        deviceId,
+        reviewsCount: 0,
+        listeningCount: 0,
+        readingCount: 0,
+        outputCount: 0,
+        completedSteps: [],
+        updatedAt: 0,
+      };
+      existingShard[params.field] = Math.max(0, (existingShard[params.field] || 0) + delta);
+      if (params.completedStepId && !existingShard.completedSteps.includes(params.completedStepId)) {
+        existingShard.completedSteps = [...existingShard.completedSteps, params.completedStepId];
+      }
+      existingShard.updatedAt = nextMonotonicTimestamp(existingShard.updatedAt || undefined);
+      await db.dailyActivityShards.put(existingShard);
+
+      const allShardsForDay = await db.dailyActivityShards.where('dayKey').equals(dayKey).toArray();
+      const summary = aggregateDailyActivityForDay(dayKey, allShardsForDay);
+      await db.dailyActivity.put(summary);
     }
-    await db.dailyActivity.put(existing);
-  });
+  );
   await refreshCachedProfileStreak();
 }
 
@@ -350,20 +383,31 @@ export function isFlowStepCompleted(
 
 export async function markFlowStepDone(stepId: string): Promise<void> {
   const dayKey = getStudyDayKey();
-  await db.transaction('rw', [db.dailyActivity], async () => {
-    const existing = (await db.dailyActivity.get(dayKey)) || {
-      dayKey,
-      reviewsCount: 0,
-      listeningCount: 0,
-      readingCount: 0,
-      outputCount: 0,
-      completedSteps: [],
-    };
-    if (!existing.completedSteps.includes(stepId)) {
-      existing.completedSteps = [...existing.completedSteps, stepId];
-      await db.dailyActivity.put(existing);
+  await db.transaction(
+    'rw',
+    [db.profile, db.dailyActivity, db.dailyActivityShards],
+    async () => {
+      const deviceId = await resolveDeviceIdInTx();
+      const existingShard = (await db.dailyActivityShards.get([dayKey, deviceId])) || {
+        dayKey,
+        deviceId,
+        reviewsCount: 0,
+        listeningCount: 0,
+        readingCount: 0,
+        outputCount: 0,
+        completedSteps: [],
+        updatedAt: 0,
+      };
+      if (!existingShard.completedSteps.includes(stepId)) {
+        existingShard.completedSteps = [...existingShard.completedSteps, stepId];
+        existingShard.updatedAt = nextMonotonicTimestamp(existingShard.updatedAt || undefined);
+        await db.dailyActivityShards.put(existingShard);
+      }
+      const allShardsForDay = await db.dailyActivityShards.where('dayKey').equals(dayKey).toArray();
+      const summary = aggregateDailyActivityForDay(dayKey, allShardsForDay);
+      await db.dailyActivity.put(summary);
     }
-  });
+  );
   await refreshCachedProfileStreak();
 }
 
@@ -405,7 +449,7 @@ export async function recordItemOutcome(params: {
         : prev?.bestLatencyMs,
     spellingTier: ramp?.tier ?? prev?.spellingTier,
     spellingStreak: ramp?.consecutiveCorrect ?? prev?.spellingStreak,
-    updatedAt: Date.now(),
+    updatedAt: nextMonotonicTimestamp(prev?.updatedAt),
   };
   await db.itemProgress.put(next);
   return next;

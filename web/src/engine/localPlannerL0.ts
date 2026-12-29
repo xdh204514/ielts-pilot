@@ -10,6 +10,7 @@ import {
   PLAN_IELTS_MODULE_IDS,
   type AiCoachPlanResponse,
   type ErrorTag,
+  type LegacyErrorTag,
   type PlanConfigurableModuleId,
   type PlaylistStep,
   type StudyPlanRecord,
@@ -110,7 +111,7 @@ export async function getAvailableTagInventory() {
  */
 export async function summarizeMistakeLedger(nowMs: number = Date.now()) {
   const mistakes = await db.mistakeLedger.toArray();
-  const counts: Record<ErrorTag, number> = {
+  const counts: Record<LegacyErrorTag, number> & Record<string, number> = {
     plural_omission: 0,
     double_consonant: 0,
     silent_letter: 0,
@@ -129,6 +130,7 @@ export async function summarizeMistakeLedger(nowMs: number = Date.now()) {
   let recentEvents = 0;
 
   for (const m of mistakes) {
+    if (m.revokedAt) continue;
     const ageDays = Math.max(0, (nowMs - m.ts) / (24 * 3600 * 1000));
     if (ageDays > 30) continue;
     recentEvents++;

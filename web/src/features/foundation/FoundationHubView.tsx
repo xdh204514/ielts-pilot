@@ -14,6 +14,7 @@ import {
   loadV8FoundationSpine,
   loadV8GeneralChunks,
   loadV8SentenceBuilder,
+  migrateLocalStorageIslandsToDexie,
 } from '../../db/db';
 import { IELTS_ONLY_SPELLING_ATOMS } from '../../engine/localPlannerL0';
 import { groupFoundationGuidesByLesson } from '../../engine/sentenceBuilderEngine';
@@ -96,17 +97,6 @@ function readLastCourseId(): FoundationCourseId {
     // Ignore storage access errors
   }
   return 'spine';
-}
-
-function readS100SolvedCount(): number {
-  try {
-    const raw = localStorage.getItem('ielts_100_sentences_done_v6');
-    if (!raw) return 0;
-    const parsed = JSON.parse(raw) as Record<string, boolean>;
-    return Object.keys(parsed).length;
-  } catch {
-    return 0;
-  }
 }
 
 export interface FoundationHubViewProps {
@@ -207,6 +197,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
 
   useEffect(() => {
     let alive = true;
+    void migrateLocalStorageIslandsToDexie().catch(() => {});
     void loadV8ClinicSpellingUnits()
       .then((p) => {
         if (alive) setSpellingUnits(p.units);
@@ -296,7 +287,12 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     const sbMastered = itemProgressRows.filter(
       (r) => r.module === 'sentence_builder' && r.status === 'mastered'
     ).length;
-    const s100Solved = readS100SolvedCount();
+    const s100Solved = itemProgressRows.filter(
+      (r) => r.module === 'sentences100' && r.status === 'mastered'
+    ).length;
+    const fausaSolved = itemProgressRows.filter(
+      (r) => r.module === 'fausa' && r.status === 'mastered'
+    ).length;
     const immersionMastered = itemProgressRows.filter(
       (r) => r.module === 'immersion_library' && r.status === 'mastered'
     ).length;
@@ -358,8 +354,8 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
         progressPct: Math.min(100, s100Solved),
       },
       fausa: {
-        metaText: '全 26 集 · 78 幕',
-        progressPct: 0,
+        metaText: fausaSolved > 0 ? `已精听 ${fausaSolved} / 78 幕` : '全 26 集 · 78 幕',
+        progressPct: fausaSolved > 0 ? Math.min(100, Math.round((fausaSolved / 78) * 100)) : 0,
       },
       byoc: {
         metaText: `已精读 ${immersionMastered} / 16 篇`,

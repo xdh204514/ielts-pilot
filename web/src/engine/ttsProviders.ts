@@ -18,20 +18,50 @@ const COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes (H1 #3)
 
 const healthMap = new Map<string, ProviderHealthRecord>();
 
+let cachedTtsSourceMode: TtsSourceMode = 'auto';
+let ttsModePersister: ((mode: TtsSourceMode) => Promise<void>) | null = null;
+let legacyTtsModeMigrator: (() => Promise<void>) | null = null;
+
 export function resetTtsProviderHealthForTests(): void {
   healthMap.clear();
 }
 
+export function setCachedTtsSourceMode(mode: TtsSourceMode): void {
+  cachedTtsSourceMode = mode === 'system_only' ? 'system_only' : 'auto';
+}
+
+export function registerTtsModePersister(
+  persister: (mode: TtsSourceMode) => Promise<void>,
+  migrator?: () => Promise<void>
+): void {
+  ttsModePersister = persister;
+  if (migrator) {
+    legacyTtsModeMigrator = migrator;
+  }
+}
+
 export function getTtsSourceMode(): TtsSourceMode {
   try {
-    if (typeof localStorage !== 'undefined') {
-      const saved = localStorage.getItem('ielts_tts_source_mode');
-      if (saved === 'system_only') return 'system_only';
+    if (typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function') {
+      const legacySaved = localStorage.getItem('ielts_tts_source_mode');
+      if (legacySaved === 'system_only' || legacySaved === 'auto') {
+        cachedTtsSourceMode = legacySaved;
+        if (legacyTtsModeMigrator) {
+          void legacyTtsModeMigrator().catch(() => {});
+        }
+      }
     }
   } catch {
     // Ignore storage restriction
   }
-  return 'auto';
+  return cachedTtsSourceMode;
+}
+
+export async function setTtsSourceMode(mode: TtsSourceMode): Promise<void> {
+  setCachedTtsSourceMode(mode);
+  if (ttsModePersister) {
+    await ttsModePersister(cachedTtsSourceMode);
+  }
 }
 
 export function isProviderHealthy(providerId: string, nowMs: number = Date.now()): boolean {

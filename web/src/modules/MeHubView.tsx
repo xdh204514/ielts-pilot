@@ -90,7 +90,8 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
 
   const activityRows = useLiveQuery(() => db.dailyActivity.toArray(), []) ?? [];
   const allCards = useLiveQuery(() => db.fsrsCards.toArray(), []) ?? [];
-  const mistakeCount = useLiveQuery(() => db.mistakeLedger.count(), []) ?? 0;
+  const mistakeCount =
+    useLiveQuery(() => db.mistakeLedger.filter((m) => !m.revokedAt).count(), []) ?? 0;
   const atomRows = useLiveQuery(() => db.atomProgress.toArray(), []) ?? [];
   const screenedKnownCount =
     useLiveQuery(() => db.vocabScreening.where('decision').equals('known').count(), []) ?? 0;

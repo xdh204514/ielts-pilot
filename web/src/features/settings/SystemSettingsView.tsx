@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import {
   HardDriveDownload,
   HelpCircle,
@@ -11,13 +11,18 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { lazyWithRetry } from '../../app/lazyWithRetry';
 import type { SettingsTabId } from '../../app/Router';
 import { db } from '../../db/db';
+import { setTtsSourceMode } from '../../engine/ttsProviders';
 import { THEME_OPTIONS, type ThemeMode } from '../../engine/theme';
 import type { UserProfileRecord } from '../../types/pack';
 import { AiKeyVaultPanel } from './AiKeyVaultPanel';
-import { DataBackupPanel } from './DataBackupPanel';
 import { SystemGuideAboutPanel } from './SystemGuideAboutPanel';
+
+const DataBackupPanel = lazyWithRetry(() =>
+  import('./DataBackupPanel').then((m) => ({ default: m.DataBackupPanel }))
+);
 
 interface SystemSettingsViewProps {
   tab: SettingsTabId;
@@ -274,12 +279,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                     key={m.id}
                     type="button"
                     onClick={() => {
-                      void db.profile.update('singleton', { ttsSourceMode: m.id });
-                      try {
-                        localStorage.setItem('ielts_tts_source_mode', m.id);
-                      } catch {
-                        // Ignore
-                      }
+                      void setTtsSourceMode(m.id);
                       onNotify(
                         m.id === 'system_only'
                           ? '已切换为纯系统离线语音（零外部语音接口请求）'
@@ -333,7 +333,11 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
       )}
 
       {/* 2. BACKUP & MIGRATION */}
-      {tab === 'backup' && <DataBackupPanel onPlanUpdated={onPlanUpdated} onNotify={onNotify} />}
+      {tab === 'backup' && (
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载数据备份与迁移面板...</div>}>
+          <DataBackupPanel onPlanUpdated={onPlanUpdated} onNotify={onNotify} />
+        </Suspense>
+      )}
 
       {/* 3. AI MODEL KEYS */}
       {tab === 'ai_keys' && <AiKeyVaultPanel onNotify={onNotify} />}

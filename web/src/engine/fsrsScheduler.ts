@@ -1,5 +1,12 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade, type State } from 'ts-fsrs';
-import { db, generateUuidV7 } from '../db/db';
+import {
+  aggregateDailyActivityForDay,
+  db,
+  generateUuidV7,
+  getStudyDayKey,
+  nextMonotonicTimestamp,
+  normalizeFsrsHeadword,
+} from '../db/db';
 import { shuffleOptions } from './shuffle';
 import { advanceSpellingRamp } from './spellingRamp';
 import type { CardKind, FsrsCardRecord, ReviewLogRecord } from '../types/pack';
@@ -271,6 +278,7 @@ export async function gradeFsrsCard(
 
   const updatedRecord: FsrsCardRecord = {
     ...rec,
+    headword: rec.headword || normalizeFsrsHeadword(rec.snapshot.word, rec.snapshot.answers?.[0]),
     errataUpdated: false,
     lastOptionOrder: options?.lastOptionOrder ?? rec.lastOptionOrder,
     spellingTier: nextRamp ? nextRamp.tier : rec.spellingTier,
@@ -285,6 +293,7 @@ export async function gradeFsrsCard(
     lapses: next.lapses,
     state: next.state,
     last_review: next.last_review ? next.last_review.getTime() : nowMs,
+    updatedAt: nextMonotonicTimestamp(rec.updatedAt, nowMs),
   };
 
   await db.transaction('rw', [db.fsrsCards, db.reviewLogs], async () => {
@@ -306,20 +315,81 @@ export async function gradeFsrsCard(
   };
 }
 
-// Idempotent Cmd+Z Undo: rolls back FSRS card state, review log, AND mistakeLedger count!
+// Idempotent Cmd+Z Soft-Revoke Undo: rolls back FSRS card state, marks reviewLogs/mistakeLedger with revokedAt (NEVER physical delete), and decrements shard/summary activity!
 export async function undoFsrsGrade(token: FsrsUndoToken): Promise<void> {
-  await db.transaction('rw', [db.fsrsCards, db.reviewLogs, db.mistakeLedger], async () => {
-    await db.fsrsCards.put(token.previousCard);
-    await db.reviewLogs.delete(token.reviewEventId);
-    if (token.mistakeEventId) {
-      await db.mistakeLedger.delete(token.mistakeEventId);
+  const revokedAt = Date.now();
+  await db.transaction(
+    'rw',
+    [
+      db.fsrsCards,
+      db.reviewLogs,
+      db.mistakeLedger,
+      db.dailyActivity,
+      db.dailyActivityShards,
+      db.profile,
+    ],
+    async () => {
+      const existingLog = await db.reviewLogs.get(token.reviewEventId);
+      const curCard = await db.fsrsCards.get(token.previousCard.cardId);
+      const rolledBackCard: FsrsCardRecord = {
+        ...token.previousCard,
+        headword:
+          token.previousCard.headword ||
+          normalizeFsrsHeadword(
+            token.previousCard.snapshot.word,
+            token.previousCard.snapshot.answers?.[0]
+          ),
+        updatedAt: nextMonotonicTimestamp(
+          Math.max(curCard?.updatedAt ?? 0, token.previousCard.updatedAt ?? 0),
+          revokedAt
+        ),
+      };
+      await db.fsrsCards.put(rolledBackCard);
+
+      const wasNewlyRevoked = Boolean(existingLog && !existingLog.revokedAt);
+      if (existingLog && !existingLog.revokedAt) {
+        await db.reviewLogs.update(token.reviewEventId, { revokedAt });
+      }
+      if (token.mistakeEventId) {
+        const existingMistake = await db.mistakeLedger.get(token.mistakeEventId);
+        if (existingMistake && !existingMistake.revokedAt) {
+          await db.mistakeLedger.update(token.mistakeEventId, { revokedAt });
+        }
+      }
+
+      if (wasNewlyRevoked && existingLog) {
+        const logDayKey = getStudyDayKey(new Date(existingLog.clientTs));
+        const todayDayKey = getStudyDayKey();
+        const prof = await db.profile.get('singleton');
+        const deviceId = prof?.deviceId;
+        if (deviceId) {
+          let targetDayKey = logDayKey;
+          let shard = await db.dailyActivityShards.get([targetDayKey, deviceId]);
+          if ((!shard || shard.reviewsCount <= 0) && todayDayKey !== logDayKey) {
+            targetDayKey = todayDayKey;
+            shard = await db.dailyActivityShards.get([targetDayKey, deviceId]);
+          }
+          if (shard && shard.reviewsCount > 0) {
+            await db.dailyActivityShards.put({
+              ...shard,
+              reviewsCount: Math.max(0, shard.reviewsCount - 1),
+              updatedAt: nextMonotonicTimestamp(shard.updatedAt, revokedAt),
+            });
+            const allDayShards = await db.dailyActivityShards
+              .where('dayKey')
+              .equals(targetDayKey)
+              .toArray();
+            await db.dailyActivity.put(aggregateDailyActivityForDay(targetDayKey, allDayShards));
+          }
+        }
+      }
     }
-  });
+  );
 }
 
-// Multi-device Event-Sourced Monotonic Replay (clamps clock skew via Math.max(lastTs + 1, log.clientTs))
+// Multi-device Event-Sourced Monotonic Replay (ignores practiceOnly & revokedAt tombstones, clamps clock skew via Math.max(lastTs + 1, log.clientTs))
 export function replayCardFromLogs(baseRec: FsrsCardRecord, logs: ReviewLogRecord[]): FsrsCardRecord {
-  const scheduledLogs = logs.filter((l) => !l.practiceOnly);
+  const scheduledLogs = logs.filter((l) => !l.practiceOnly && !l.revokedAt);
   if (scheduledLogs.length === 0) return baseRec;
   const sorted = [...scheduledLogs].sort((a, b) => a.clientTs - b.clientTs);
   let card = createEmptyCard(new Date(sorted[0].clientTs));

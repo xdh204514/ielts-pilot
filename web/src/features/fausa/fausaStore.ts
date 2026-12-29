@@ -1,6 +1,13 @@
+import {
+  db,
+  ensureDefaultProfileV8,
+  migrateLocalStorageIslandsToDexie,
+  nextMonotonicTimestamp,
+} from '../../db/db';
+import type { ItemProgressRecord } from '../../types/pack';
 import type { FausaManifest, FausaProgressState, FausaSearchHit } from './types';
 
-const STORAGE_KEY = 'ielts_pilot_fausa_progress_v1';
+const LEGACY_STORAGE_KEY = 'ielts_pilot_fausa_progress_v1';
 const DEFAULT_MEDIA_BASE = 'https://audio.204514.xyz/fausa';
 const FALLBACK_EPISODES_URL =
   'https://cdn.jsdelivr.net/gh/shaozhengmao/family-album-usa-studied@main/episodes.json';
@@ -126,32 +133,132 @@ const DEFAULT_PROGRESS: FausaProgressState = {
   playbackRate: 1.0,
 };
 
-let memoryProgressFallback: FausaProgressState = DEFAULT_PROGRESS;
+let memoryProgressFallback: FausaProgressState = { ...DEFAULT_PROGRESS };
+
+function sanitizeFausaProgress(parsed: Partial<FausaProgressState>): FausaProgressState {
+  return {
+    completedActIds: Array.isArray(parsed.completedActIds)
+      ? Array.from(new Set(parsed.completedActIds.filter((x): x is string => typeof x === 'string' && Boolean(x.trim()))))
+      : [],
+    lastActId:
+      typeof parsed.lastActId === 'string' && parsed.lastActId ? parsed.lastActId : 'e01_a1',
+    lastLineIndex:
+      typeof parsed.lastLineIndex === 'number' && parsed.lastLineIndex >= 0
+        ? Math.floor(parsed.lastLineIndex)
+        : 0,
+    subtitleMode:
+      parsed.subtitleMode === 'en_only' ||
+      parsed.subtitleMode === 'cn_only' ||
+      parsed.subtitleMode === 'blind'
+        ? parsed.subtitleMode
+        : 'bilingual',
+    playbackRate:
+      typeof parsed.playbackRate === 'number' &&
+      parsed.playbackRate >= 0.5 &&
+      parsed.playbackRate <= 2
+        ? parsed.playbackRate
+        : 1.0,
+  };
+}
+
+export async function loadFausaProgressFromDb(): Promise<FausaProgressState> {
+  try {
+    await migrateLocalStorageIslandsToDexie();
+    const [prof, actRows] = await Promise.all([
+      db.profile.get('singleton'),
+      db.itemProgress.where('module').equals('fausa').toArray(),
+    ]);
+    const completedActIds = actRows
+      .filter((r) => r.status === 'mastered')
+      .map((r) => r.itemId.replace(/^fausa:/, ''))
+      .filter(Boolean);
+
+    const hydrated = sanitizeFausaProgress({
+      completedActIds,
+      lastActId: prof?.fausaLastActId || memoryProgressFallback.lastActId,
+      lastLineIndex: prof?.fausaLastLineIndex ?? memoryProgressFallback.lastLineIndex,
+      subtitleMode: prof?.fausaSubtitleMode || memoryProgressFallback.subtitleMode,
+      playbackRate: prof?.fausaPlaybackRate ?? memoryProgressFallback.playbackRate,
+    });
+    memoryProgressFallback = hydrated;
+    return hydrated;
+  } catch {
+    return memoryProgressFallback;
+  }
+}
+
+async function persistFausaPatchToDb(
+  next: FausaProgressState,
+  patch: Partial<FausaProgressState>
+): Promise<void> {
+  try {
+    const prof = await ensureDefaultProfileV8();
+    const nowTs = nextMonotonicTimestamp(prof.updatedAt);
+
+    await db.transaction('rw', [db.profile, db.itemProgress], async () => {
+      if (
+        patch.lastActId !== undefined ||
+        patch.lastLineIndex !== undefined ||
+        patch.subtitleMode !== undefined ||
+        patch.playbackRate !== undefined
+      ) {
+        await db.profile.update('singleton', {
+          fausaLastActId: next.lastActId,
+          fausaLastLineIndex: next.lastLineIndex,
+          fausaSubtitleMode: next.subtitleMode,
+          fausaPlaybackRate: next.playbackRate,
+          updatedAt: nowTs,
+        });
+      }
+
+      if (patch.completedActIds !== undefined) {
+        const existingRows = await db.itemProgress.where('module').equals('fausa').toArray();
+        const existingByAct = new Map(
+          existingRows.map((r) => [r.itemId.replace(/^fausa:/, ''), r])
+        );
+        const wantedActs = new Set(next.completedActIds);
+
+        const toDeleteIds = existingRows
+          .filter((r) => !wantedActs.has(r.itemId.replace(/^fausa:/, '')))
+          .map((r) => r.itemId);
+        if (toDeleteIds.length > 0) {
+          await db.itemProgress.bulkDelete(toDeleteIds);
+        }
+
+        const toPut: ItemProgressRecord[] = [];
+        for (const actId of wantedActs) {
+          const prev = existingByAct.get(actId);
+          if (!prev || prev.status !== 'mastered') {
+            toPut.push({
+              itemId: `fausa:${actId}`,
+              module: 'fausa',
+              chapterId: actId.split('_')[0] || 'fausa',
+              status: 'mastered',
+              attempts: Math.max(1, prev?.attempts || 1),
+              correctCount: Math.max(1, prev?.correctCount || 1),
+              updatedAt: nextMonotonicTimestamp(prev?.updatedAt, nowTs),
+            });
+          }
+        }
+        if (toPut.length > 0) {
+          await db.itemProgress.bulkPut(toPut);
+        }
+      }
+    });
+  } catch {
+    // Ignore persistence errors in restricted test/storage environments
+  }
+}
 
 export function readFausaProgress(): FausaProgressState {
   try {
     if (typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function') {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return memoryProgressFallback;
-      const parsed = JSON.parse(raw) as Partial<FausaProgressState>;
-      return {
-        completedActIds: Array.isArray(parsed.completedActIds) ? parsed.completedActIds : [],
-        lastActId:
-          typeof parsed.lastActId === 'string' && parsed.lastActId ? parsed.lastActId : 'e01_a1',
-        lastLineIndex: typeof parsed.lastLineIndex === 'number' ? parsed.lastLineIndex : 0,
-        subtitleMode:
-          parsed.subtitleMode === 'en_only' ||
-          parsed.subtitleMode === 'cn_only' ||
-          parsed.subtitleMode === 'blind'
-            ? parsed.subtitleMode
-            : 'bilingual',
-        playbackRate:
-          typeof parsed.playbackRate === 'number' &&
-          parsed.playbackRate >= 0.5 &&
-          parsed.playbackRate <= 2
-            ? parsed.playbackRate
-            : 1.0,
-      };
+      const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacyRaw) {
+        const parsed = JSON.parse(legacyRaw) as Partial<FausaProgressState>;
+        memoryProgressFallback = sanitizeFausaProgress(parsed);
+        void migrateLocalStorageIslandsToDexie().catch(() => {});
+      }
     }
   } catch {
     // Fall back to memory state
@@ -160,15 +267,9 @@ export function readFausaProgress(): FausaProgressState {
 }
 
 export function writeFausaProgress(patch: Partial<FausaProgressState>): FausaProgressState {
-  const next = { ...readFausaProgress(), ...patch };
+  const next = sanitizeFausaProgress({ ...readFausaProgress(), ...patch });
   memoryProgressFallback = next;
-  try {
-    if (typeof localStorage !== 'undefined' && typeof localStorage.setItem === 'function') {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    }
-  } catch {
-    // Ignore storage quota errors
-  }
+  void persistFausaPatchToDb(next, patch);
   return next;
 }
 

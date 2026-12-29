@@ -1,12 +1,47 @@
 import { z } from 'zod';
 import type { SlideHighlightSchema } from './curriculum';
 import type {
-  CatProfileV8,
-  DailyMinutesV8,
-  FsrsCardEncounter,
-  FsrsCardTypeV8,
-  TargetLevelV8,
+  AudioBlobRecord,
+  AudioUploadStatus,
+  BaseCefrLevel,
+  BenchmarkTrackId,
+  ByocDocumentRecord,
+  CardKindSchema,
+  CardSnapshotV8Schema,
+  DailyActivityRecordSchema,
+  DailyActivityShardRecord,
+  ErrorTagV9,
+  ExamAttemptRecord,
+  FsrsCardRecordSchema,
+  ItemProgressRecordSchema,
+  LegacyErrorTag,
+  LocalAcousticVadMetrics,
+  MistakeEventRecordSchema,
+  NamespacedErrorTag,
+  ReviewLogRecordSchema,
+  SpeakingSessionRecordSchema,
+  SpeakingTakeRecordSchema,
+  SyncOutboxRecord,
+  TrackEnrollment,
+  UserProfileRecordSchema,
+  WritingDraftRecordSchema,
+  WritingSentenceRevisionSchema,
 } from './v8';
+
+export type {
+  AudioBlobRecord,
+  AudioUploadStatus,
+  BaseCefrLevel,
+  BenchmarkTrackId,
+  ByocDocumentRecord,
+  DailyActivityShardRecord,
+  ExamAttemptRecord,
+  LegacyErrorTag,
+  LocalAcousticVadMetrics,
+  NamespacedErrorTag,
+  SyncOutboxRecord,
+  TrackEnrollment,
+};
 
 export type SlideHighlightItem = z.infer<typeof SlideHighlightSchema>;
 
@@ -213,147 +248,15 @@ export type WritingItem = z.infer<typeof WritingItemSchema>;
 export type SpeakingItem = z.infer<typeof SpeakingItemSchema>;
 export type CorpusPack = z.infer<typeof CorpusPackSchema>;
 
-// ==================== Self-Contained FSRS Card & V8 Progress Records ====================
-export type CardKind =
-  | 'listening_spell'
-  | 'reading_synonym'
-  | 'writing_collocation'
-  | 'sentence_build'
-  | 'concept'
-  | 'root'
-  | 'rule';
-
-export interface CardSnapshot {
-  word: string;
-  cardKind: CardKind;
-  prompt: string;
-  answers: string[];
-  phonetic?: string;
-  pos?: string;
-  zhHint?: string;
-  clozePattern?: string;
-  contextSentence?: string;
-  /** V8.4c Explicit anti-spoiler front-face cloze sentence (replaces inflected/separated chunks with `________`) */
-  frontClozeSentence?: string;
-  audioUrl?: string;
-  detail?: string;
-  syllables?: string[];
-  morphemeTip?: string;
-  topicTag?: string;
-  // V8 Multi-context "Word Passport" & optional self-authored sentence (reserved in V8.0, UX in V8.2)
-  encounters?: FsrsCardEncounter[];
-  mySentence?: string;
-  // V8.3 Micro Sentence Builder optional local skeleton patterns (non-blocking back-face hint)
-  requiredPatterns?: string[];
-  // V8 Root / Rule consolidation fields (reused directly by ConceptCardReviewStage)
-  atomId?: string;
-  rootId?: string;
-  rootFormula?: string;
-  rootSiblings?: string[];
-  slideId?: string;
-  conceptBadge?: string;
-  headline?: string;
-  question?: string;
-  options?: string[];
-  correctIndex?: number;
-  why?: string;
-  exampleSentence?: string;
-  exampleZh?: string;
-  exampleHighlights?: SlideHighlightItem[];
-}
-
-export interface FsrsCardRecord {
-  cardId: string;
-  itemId: string;
-  source: string;
-  cardType: FsrsCardTypeV8;
-  lastOptionOrder?: string[];
-  snapshot: CardSnapshot;
-  errataUpdated?: boolean;
-  spellingTier?: 1 | 2 | 3;
-  spellingStreak?: number;
-  due: number;
-  stability: number;
-  difficulty: number;
-  elapsed_days: number;
-  scheduled_days: number;
-  learning_steps: number;
-  reps: number;
-  lapses: number;
-  state: number;
-  last_review?: number;
-}
-
-export interface ReviewLogRecord {
-  eventId: string;
-  cardId: string;
-  rating: 1 | 2 | 3 | 4;
-  practiceOnly?: boolean;
-  clientTs: number;
-  synced: 0 | 1;
-}
-
-export interface ItemProgressRecord {
-  itemId: string;
-  module:
-    | 'listening'
-    | 'reading'
-    | 'writing'
-    | 'speaking'
-    | 'reading_vocab'
-    | 'collocation'
-    | 'paraphrase'
-    | 'sentences100'
-    | 'sentence_builder'
-    | 'immersion_library'
-    | 'guide'
-    | 'drill';
-  chapterId: string;
-  status: 'mastered' | 'mistake';
-  attempts: number;
-  correctCount: number;
-  bestLatencyMs?: number;
-  spellingTier?: 1 | 2 | 3;
-  spellingStreak?: number;
-  updatedAt: number;
-}
-
-export interface DailyActivityRecord {
-  dayKey: string; // YYYY-MM-DD (04:00 rollover)
-  reviewsCount: number;
-  listeningCount: number;
-  readingCount: number;
-  outputCount: number;
-  completedSteps: string[];
-}
-
-export type ErrorTag =
-  | 'plural_omission'
-  | 'double_consonant'
-  | 'silent_letter'
-  | 'vowel_order'
-  | 'slow_reflex'
-  | 'listening_distractor'
-  | 'listening_wordlimit'
-  | 'tfng_overinference'
-  | 'absolute_modifier'
-  | 'subject_reversal'
-  | 'reading_anchor_miss'
-  | 'synonym_paraphrase';
-
-export interface MistakeEventRecord {
-  eventId: string;
-  dayKey: string;
-  ts: number;
-  module: 'fsrs' | 'listening' | 'reading' | 'writing' | 'speaking' | 'cambridge' | 'clinic';
-  itemId: string;
-  target: string;
-  userInput: string;
-  errorTags: ErrorTag[];
-  atomIds: string[];
-  deviceType: 'desktop-kb' | 'touch-pad';
-  synced: 0 | 1;
-}
+// ==================== Self-Contained FSRS Card & V8/V9 Progress Records (Single-Source Zod) ====================
+export type CardKind = z.infer<typeof CardKindSchema>;
+export type CardSnapshot = z.infer<typeof CardSnapshotV8Schema>;
+export type FsrsCardRecord = z.infer<typeof FsrsCardRecordSchema>;
+export type ReviewLogRecord = z.infer<typeof ReviewLogRecordSchema>;
+export type ItemProgressRecord = z.infer<typeof ItemProgressRecordSchema>;
+export type DailyActivityRecord = z.infer<typeof DailyActivityRecordSchema>;
+export type ErrorTag = ErrorTagV9;
+export type MistakeEventRecord = z.infer<typeof MistakeEventRecordSchema>;
 
 const BandScoreStringSchema = z
   .union([z.string(), z.number()])
@@ -417,54 +320,10 @@ export type RevisionIssueTag =
   | 'missing_cohesion'
   | 'overlong_sentence';
 
-export interface WritingSentenceRevision {
-  sentenceIndex: number;
-  before: string;
-  after: string;
-  issueTags: RevisionIssueTag[];
-  issueMessages?: string[];
-  keptOriginal?: boolean;
-  keepReason?: string;
-  resolved: boolean;
-}
-
-export interface WritingDraftRecord {
-  draftId: string;
-  promptId?: string;
-  taskType: 'task1' | 'task2';
-  paragraphSubtype?: string;
-  lessonId?: string;
-  promptTitle: string;
-  content: string;
-  wordCount: number;
-  selfCheckPassed?: boolean;
-  revision?: 1 | 2;
-  parentDraftId?: string;
-  revisions?: WritingSentenceRevision[];
-  updatedAt: number;
-  lastReview?: AiEssayReview;
-}
-
-export interface SpeakingTakeRecord {
-  takeId: string;
-  topicId: string;
-  slotKey: string;
-  lessonId?: string;
-  blob?: Blob;
-  audioBase64?: string;
-  mimeType: string;
-  durationSec: number;
-  recordedAt: number;
-  pinned?: boolean;
-  transcript?: string;
-}
-
-export interface SpeakingSessionRecord {
-  sessionId: string;
-  title: string;
-  keywords: string;
-  updatedAt: number;
-}
+export type WritingSentenceRevision = z.infer<typeof WritingSentenceRevisionSchema>;
+export type WritingDraftRecord = z.infer<typeof WritingDraftRecordSchema>;
+export type SpeakingTakeRecord = z.infer<typeof SpeakingTakeRecordSchema>;
+export type SpeakingSessionRecord = z.infer<typeof SpeakingSessionRecordSchema>;
 
 export const PLAN_FOUNDATION_MODULE_IDS = [
   'vocab_screener',
@@ -541,30 +400,4 @@ export type AiCoachPlanResponse = z.infer<typeof AiCoachPlanResponseSchema>;
 
 export type OnboardingStage = 'welcome' | 'placement' | 'first_try' | 'done';
 
-export interface UserProfileRecord {
-  id: 'singleton';
-  targetLevel: TargetLevelV8;
-  pureEnglishMode: boolean;
-  dailyMinutes: DailyMinutesV8;
-  defaultSpeed: 1.0 | 1.2 | 1.4;
-  accent: 'en-GB' | 'en-AU';
-  examDate?: string; // YYYY-MM-DD
-  soundEnabled?: boolean;
-  splitSoftKeyboard?: boolean;
-  importedPacks: Array<{ packId: string; packName: string; version: string; importedAt: number }>;
-  streakDays: number;
-  lastActiveDayKey: string;
-  onboardingDone?: boolean;
-  onboardingStage?: OnboardingStage;
-  reminderTime?: string; // HH:MM
-  firstDayTrialDone?: boolean;
-  firstDayCompletedAt?: number;
-  postOnboardingOpens?: number;
-  ttsSourceMode?: 'auto' | 'system_only';
-  backupReminderDisabled?: boolean;
-  lastBackupExportedAt?: number;
-  catProfile?: CatProfileV8;
-  mutedPlanModules?: PlanConfigurableModuleId[];
-  pinnedPlanModule?: PlanConfigurableModuleId;
-  pinnedAtDayKey?: string;
-}
+export type UserProfileRecord = z.infer<typeof UserProfileRecordSchema>;

@@ -165,7 +165,15 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   const screenedKnownCount =
     useLiveQuery(() => db.vocabScreening.where('decision').equals('known').count(), []) ?? 0;
   const mistakes = useLiveQuery(
-    () => (isMistakesOnly ? db.mistakeLedger.orderBy('ts').reverse().limit(100).toArray() : []),
+    () =>
+      isMistakesOnly
+        ? db.mistakeLedger
+            .orderBy('ts')
+            .reverse()
+            .filter((m) => !m.revokedAt)
+            .limit(100)
+            .toArray()
+        : [],
     [isMistakesOnly]
   );
   const weakSignals = useLiveQuery<AtomWeakSignal[]>(

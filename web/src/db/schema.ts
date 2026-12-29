@@ -1,10 +1,17 @@
-import Dexie, { type Table } from 'dexie';
+import Dexie, { type Table, type Transaction } from 'dexie';
 import {
   CorpusPackSchema,
   ReadingVocabPackSchema,
+  type AudioBlobRecord,
+  type BaseCefrLevel,
+  type BenchmarkTrackId,
+  type ByocDocumentRecord,
+  type CardSnapshot,
   type ChapterMeta,
   type CorpusPack,
   type DailyActivityRecord,
+  type DailyActivityShardRecord,
+  type ExamAttemptRecord,
   type FsrsCardRecord,
   type ItemProgressRecord,
   type ListeningItem,
@@ -16,7 +23,9 @@ import {
   type SpeakingSessionRecord,
   type SpeakingTakeRecord,
   type StudyPlanRecord,
+  type SyncOutboxRecord,
   type ThemeCollocationItem,
+  type TrackEnrollment,
   type UserProfileRecord,
   type WritingDraftRecord,
   type WritingItem,
@@ -61,6 +70,11 @@ import {
 } from '../types/v8';
 import { getStudyDayKey } from '../engine/streak';
 import { extractAndRepairJson } from '../engine/parseDirtyAiJson';
+import {
+  registerTtsModePersister,
+  setCachedTtsSourceMode,
+  type TtsSourceMode,
+} from '../engine/ttsProviders';
 
 export { getStudyDayKey };
 
@@ -84,6 +98,252 @@ export function generateUuidV7(nowMs: number = Date.now()): string {
   }
   const rHex = Array.from(rand, (b) => b.toString(16).padStart(2, '0')).join('');
   return `${hexTs.slice(0, 8)}-${hexTs.slice(8, 12)}-7${rHex.slice(0, 3)}-${((parseInt(rHex.slice(3, 5), 16) & 0x3f) | 0x80).toString(16).padStart(2, '0')}${rHex.slice(5, 7)}-${rHex.slice(7, 19)}`;
+}
+
+export function generateUuidV4(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  const bytes = new Uint8Array(16);
+  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+    crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+}
+
+export function nextMonotonicTimestamp(prev?: number, nowMs: number = Date.now()): number {
+  const minNext = typeof prev === 'number' && Number.isFinite(prev) ? prev + 1 : 0;
+  return Math.max(nowMs, minNext);
+}
+
+export function stripOptionalLeadingArticle(raw: string): string {
+  return (raw || '').replace(/^\([^)]+\)\s*/, '').trim();
+}
+
+export function normalizeFsrsHeadword(word?: string, fallbackAnswer?: string): string {
+  return stripOptionalLeadingArticle(word || fallbackAnswer || '').toLowerCase();
+}
+
+function joinSentenceFragments(parts: Array<string | undefined>): string {
+  return parts
+    .map((p) => (p || '').trim())
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\s+([.,!?;:])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function buildListeningContextAndCloze(
+  item: Pick<ListeningItem, 'word' | 'answers' | 'contextBefore' | 'contextAfter'>
+): { contextSentence?: string; frontClozeSentence?: string } {
+  const before = (item.contextBefore || '').trim();
+  const after = (item.contextAfter || '').trim();
+  if (!before && !after) return {};
+  const fillWord = stripOptionalLeadingArticle(item.word || item.answers?.[0] || '');
+  return {
+    contextSentence: joinSentenceFragments([before, fillWord, after]),
+    frontClozeSentence: joinSentenceFragments([before, '________', after]),
+  };
+}
+
+export function repairCardSnapshotCloze(
+  snapshot: CardSnapshot,
+  listeningItem?: Pick<ListeningItem, 'word' | 'answers' | 'contextBefore' | 'contextAfter'>
+): { snapshot: CardSnapshot; repaired: boolean } {
+  const rawCtx = snapshot.contextSentence?.trim();
+  if (!rawCtx || !/_{3,}/.test(rawCtx)) {
+    return { snapshot, repaired: false };
+  }
+
+  const frontClozeSentence = snapshot.frontClozeSentence?.trim() || rawCtx;
+  let fullSentence: string | undefined;
+
+  if (listeningItem) {
+    fullSentence = buildListeningContextAndCloze(listeningItem).contextSentence;
+  }
+  if (!fullSentence && snapshot.exampleSentence && !/_{3,}/.test(snapshot.exampleSentence)) {
+    fullSentence = snapshot.exampleSentence.trim();
+  }
+  if (!fullSentence && snapshot.encounters?.length) {
+    const cleanEnc = snapshot.encounters.find((e) => e.sentence && !/_{3,}/.test(e.sentence));
+    if (cleanEnc) fullSentence = cleanEnc.sentence.trim();
+  }
+  if (!fullSentence) {
+    const fillWord = stripOptionalLeadingArticle(snapshot.word || snapshot.answers?.[0] || '');
+    if (fillWord) {
+      fullSentence = rawCtx
+        .replace(/_{3,}/g, fillWord)
+        .replace(/\s+([.,!?;:])/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+  }
+
+  return {
+    snapshot: {
+      ...snapshot,
+      contextSentence: fullSentence && !/_{3,}/.test(fullSentence) ? fullSentence : undefined,
+      frontClozeSentence,
+    },
+    repaired: true,
+  };
+}
+
+export function aggregateDailyActivityForDay(
+  dayKey: string,
+  shards: readonly DailyActivityShardRecord[]
+): DailyActivityRecord {
+  let reviewsCount = 0;
+  let listeningCount = 0;
+  let readingCount = 0;
+  let outputCount = 0;
+  const stepSet = new Set<string>();
+
+  for (const s of shards) {
+    if (s.dayKey !== dayKey) continue;
+    reviewsCount += Math.max(0, s.reviewsCount || 0);
+    listeningCount += Math.max(0, s.listeningCount || 0);
+    readingCount += Math.max(0, s.readingCount || 0);
+    outputCount += Math.max(0, s.outputCount || 0);
+    for (const step of s.completedSteps || []) {
+      if (step) stepSet.add(step);
+    }
+  }
+
+  return {
+    dayKey,
+    reviewsCount,
+    listeningCount,
+    readingCount,
+    outputCount,
+    completedSteps: Array.from(stepSet),
+  };
+}
+
+export function aggregateDailyActivities(
+  shards: readonly DailyActivityShardRecord[]
+): DailyActivityRecord[] {
+  const byDay = new Map<string, DailyActivityShardRecord[]>();
+  for (const s of shards) {
+    const list = byDay.get(s.dayKey);
+    if (list) {
+      list.push(s);
+    } else {
+      byDay.set(s.dayKey, [s]);
+    }
+  }
+  return Array.from(byDay.keys())
+    .sort()
+    .map((dayKey) => aggregateDailyActivityForDay(dayKey, byDay.get(dayKey)!));
+}
+
+function inferBaseCefrFromLegacyProfile(raw?: Partial<UserProfileRecord>): BaseCefrLevel {
+  if (raw?.baseCefr) return raw.baseCefr;
+  if (raw?.catProfile?.mode === 'cat_assessed' && raw.catProfile.dimLevels) {
+    const vals = Object.values(raw.catProfile.dimLevels).filter(
+      (v): v is 0 | 1 | 2 | 3 | 4 => typeof v === 'number'
+    );
+    if (vals.length > 0) {
+      const sum = vals.reduce<number>((a, b) => a + b, 0);
+      const avg = Math.max(0, Math.min(4, Math.round(sum / vals.length)));
+      const map: Record<number, BaseCefrLevel> = {
+        0: 'Pre-A2',
+        1: 'A2',
+        2: 'B1',
+        3: 'B2',
+        4: 'C1',
+      };
+      return map[avg] || 'B1';
+    }
+  }
+  if (raw?.targetLevel === 'rehab_55') return 'A2';
+  if (raw?.targetLevel === 'mastery_75_plus') return 'B2';
+  return 'B1';
+}
+
+function inferTargetScoreLabel(targetLevel: UserProfileRecord['targetLevel']): string {
+  if (targetLevel === 'rehab_55') return '5.5';
+  if (targetLevel === 'mastery_75_plus') return '7.5';
+  return '6.5';
+}
+
+export function hydrateProfileV9Defaults(
+  raw?: Partial<UserProfileRecord>,
+  nowMs: number = Date.now()
+): UserProfileRecord {
+  const targetLevel = raw?.targetLevel || 'ielts_65_70';
+  const pureEnglishMode = raw?.pureEnglishMode ?? false;
+  const activeTrackId: BenchmarkTrackId =
+    raw?.activeTrackId || (pureEnglishMode ? 'general' : 'ielts');
+  const baseCefr = inferBaseCefrFromLegacyProfile(raw);
+  const updatedAt = raw?.updatedAt ?? nowMs;
+
+  let enrolledTracks: Partial<Record<BenchmarkTrackId, TrackEnrollment>> | undefined =
+    raw?.enrolledTracks;
+  if (!enrolledTracks || Object.keys(enrolledTracks).length === 0) {
+    if (pureEnglishMode || activeTrackId === 'general') {
+      enrolledTracks = {
+        general: {
+          trackId: 'general',
+          targetScoreLabel: 'B2',
+          updatedAt,
+        },
+      };
+    } else {
+      enrolledTracks = {
+        ielts: {
+          trackId: 'ielts',
+          targetScoreLabel: inferTargetScoreLabel(targetLevel),
+          examDate: raw?.examDate,
+          updatedAt,
+        },
+      };
+    }
+  }
+
+  return {
+    id: 'singleton',
+    userId: raw?.userId || 'local_default',
+    deviceId: raw?.deviceId || generateUuidV4(),
+    baseCefr,
+    activeTrackId,
+    enrolledTracks,
+    targetLevel,
+    pureEnglishMode,
+    dailyMinutes: raw?.dailyMinutes || 30,
+    defaultSpeed: raw?.defaultSpeed || 1.2,
+    accent: raw?.accent || 'en-GB',
+    examDate: raw?.examDate,
+    soundEnabled: raw?.soundEnabled ?? true,
+    splitSoftKeyboard: raw?.splitSoftKeyboard,
+    importedPacks: raw?.importedPacks || [],
+    streakDays: raw?.streakDays ?? 0,
+    lastActiveDayKey: raw?.lastActiveDayKey || getStudyDayKey(),
+    onboardingDone: raw?.onboardingDone ?? false,
+    onboardingStage: raw?.onboardingStage || 'welcome',
+    reminderTime: raw?.reminderTime ?? '20:00',
+    firstDayTrialDone: raw?.firstDayTrialDone,
+    firstDayCompletedAt: raw?.firstDayCompletedAt,
+    postOnboardingOpens: raw?.postOnboardingOpens ?? 0,
+    ttsSourceMode: raw?.ttsSourceMode,
+    backupReminderDisabled: raw?.backupReminderDisabled,
+    lastBackupExportedAt: raw?.lastBackupExportedAt,
+    catProfile: raw?.catProfile,
+    mutedPlanModules: raw?.mutedPlanModules,
+    pinnedPlanModule: raw?.pinnedPlanModule,
+    pinnedAtDayKey: raw?.pinnedAtDayKey,
+    fausaLastActId: raw?.fausaLastActId,
+    fausaLastLineIndex: raw?.fausaLastLineIndex,
+    fausaSubtitleMode: raw?.fausaSubtitleMode,
+    fausaPlaybackRate: raw?.fausaPlaybackRate,
+    updatedAt,
+  };
 }
 
 const CLOZE_PLACEHOLDER_RE = /^(?:\.{2,}|…+|(?:sb|sth|oneself)\.?|sb\/sth)$/i;
@@ -158,12 +418,17 @@ export class IeltsPilotDatabaseV8 extends Dexie {
   reviewLogs!: Table<ReviewLogRecord, string>;
   itemProgress!: Table<ItemProgressRecord, string>;
   dailyActivity!: Table<DailyActivityRecord, string>;
+  dailyActivityShards!: Table<DailyActivityShardRecord, [string, string]>;
   mistakeLedger!: Table<MistakeEventRecord, string>;
   atomProgress!: Table<AtomProgressRecord, string>;
   vocabScreening!: Table<VocabScreeningRecord, string>;
   writingDrafts!: Table<WritingDraftRecord, string>;
   speakingSessions!: Table<SpeakingSessionRecord, string>;
   speakingTakes!: Table<SpeakingTakeRecord, string>;
+  audioBlobs!: Table<AudioBlobRecord, string>;
+  examAttempts!: Table<ExamAttemptRecord, string>;
+  byocDocuments!: Table<ByocDocumentRecord, string>;
+  syncOutbox!: Table<SyncOutboxRecord, number>;
   studyPlans!: Table<StudyPlanRecord, string>;
   resourceBookmarks!: Table<ExternalResourceBookmark, string>;
   timeMachineSnapshots!: Table<TimeMachineSnapshotRecord, string>;
@@ -196,10 +461,458 @@ export class IeltsPilotDatabaseV8 extends Dexie {
     this.version(2).stores({
       timeMachineSnapshots: 'snapshotId, mode, promptId, createdAt',
     });
+    // V9 Phase 1 in-place cloud-sync-ready schema upgrade (audioBlobs, dailyActivityShards, headword, revokedAt)
+    this.version(3)
+      .stores({
+        profile: 'id',
+        fsrsCards:
+          'cardId, [cardType+itemId], [cardType+headword], cardType, due, state, source, updatedAt',
+        reviewLogs: 'eventId, cardId, clientTs, revokedAt, synced',
+        itemProgress: 'itemId, [trackId+module], module, chapterId, status, updatedAt',
+        dailyActivity: 'dayKey',
+        dailyActivityShards: '[dayKey+deviceId], dayKey, deviceId, updatedAt',
+        mistakeLedger:
+          'eventId, dayKey, ts, trackId, module, itemId, revokedAt, *errorTags, *atomIds, synced',
+        atomProgress: 'atomId, domain, status, lastPracticedAt, updatedAt',
+        vocabScreening: 'itemId, tier, decision, updatedAt',
+        writingDrafts: 'draftId, [trackId+taskType], taskType, promptId, updatedAt',
+        speakingSessions: 'sessionId, updatedAt',
+        speakingTakes:
+          'takeId, [trackId+topicId], topicId, slotKey, mediaId, recordedAt, updatedAt',
+        audioBlobs: 'mediaId, byteSize, uploadStatus, createdAt',
+        examAttempts: 'attemptId, [trackId+skill], itemId, createdAt, updatedAt',
+        byocDocuments: 'docId, updatedAt',
+        syncOutbox: '++seq, [entityTable+entityKey], createdAt',
+      })
+      .upgrade(async (tx) => {
+        await upgradeDatabaseToV3(tx);
+      });
+
+    const origDailyClear = this.dailyActivity.clear.bind(this.dailyActivity);
+    this.dailyActivity.clear = () => {
+      if (Dexie.currentTransaction) {
+        return origDailyClear();
+      }
+      return this.transaction('rw', [this.dailyActivity, this.dailyActivityShards], async () => {
+        await origDailyClear();
+        await this.dailyActivityShards.clear();
+      });
+    };
   }
 }
 
 export const db = new IeltsPilotDatabaseV8();
+
+const LS_ISLAND_S100 = 'ielts_100_sentences_done_v6';
+const LS_ISLAND_FAUSA = 'ielts_pilot_fausa_progress_v1';
+const LS_ISLAND_TTS = 'ielts_tts_source_mode';
+const LS_MIGRATED_PREFIX = '_migrated_v8_backup_';
+const LS_MIGRATED_TS_PREFIX = '_migrated_v8_backup_ts_';
+const THIRTY_DAYS_MS = 30 * 24 * 3600 * 1000;
+
+interface LocalStorageIslandPayload {
+  hasChanges: boolean;
+  s100Ids: string[];
+  fausaCompletedActIds: string[];
+  profilePatch: Partial<UserProfileRecord>;
+  commitBackupRename: () => void;
+}
+
+function harvestLocalStorageIslands(nowMs: number = Date.now()): LocalStorageIslandPayload {
+  const empty: LocalStorageIslandPayload = {
+    hasChanges: false,
+    s100Ids: [],
+    fausaCompletedActIds: [],
+    profilePatch: {},
+    commitBackupRename: () => {},
+  };
+  if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') {
+    return empty;
+  }
+
+  try {
+    // Prune backup keys older than 30 days
+    for (const key of [LS_ISLAND_S100, LS_ISLAND_FAUSA, LS_ISLAND_TTS]) {
+      const tsRaw = localStorage.getItem(`${LS_MIGRATED_TS_PREFIX}${key}`);
+      if (tsRaw) {
+        const tsNum = Number(tsRaw);
+        if (Number.isFinite(tsNum) && nowMs - tsNum > THIRTY_DAYS_MS) {
+          localStorage.removeItem(`${LS_MIGRATED_PREFIX}${key}`);
+          localStorage.removeItem(`${LS_MIGRATED_TS_PREFIX}${key}`);
+        }
+      }
+    }
+
+    const rawS100 = localStorage.getItem(LS_ISLAND_S100);
+    const rawFausa = localStorage.getItem(LS_ISLAND_FAUSA);
+    const rawTts = localStorage.getItem(LS_ISLAND_TTS);
+
+    if (rawS100 === null && rawFausa === null && rawTts === null) {
+      return empty;
+    }
+
+    const s100Ids: string[] = [];
+    if (rawS100) {
+      try {
+        const parsed = JSON.parse(rawS100) as Record<string, unknown>;
+        if (parsed && typeof parsed === 'object') {
+          for (const [sid, done] of Object.entries(parsed)) {
+            if (done && sid.trim()) s100Ids.push(sid.trim());
+          }
+        }
+      } catch {
+        // Ignore malformed legacy S100 JSON
+      }
+    }
+
+    const fausaCompletedActIds: string[] = [];
+    const profilePatch: Partial<UserProfileRecord> = {};
+
+    if (rawFausa) {
+      try {
+        const parsed = JSON.parse(rawFausa) as {
+          completedActIds?: unknown;
+          lastActId?: unknown;
+          lastLineIndex?: unknown;
+          subtitleMode?: unknown;
+          playbackRate?: unknown;
+        };
+        if (parsed && typeof parsed === 'object') {
+          if (Array.isArray(parsed.completedActIds)) {
+            for (const aid of parsed.completedActIds) {
+              if (typeof aid === 'string' && aid.trim()) {
+                fausaCompletedActIds.push(aid.trim());
+              }
+            }
+          }
+          if (typeof parsed.lastActId === 'string' && parsed.lastActId.trim()) {
+            profilePatch.fausaLastActId = parsed.lastActId.trim();
+          }
+          if (typeof parsed.lastLineIndex === 'number' && parsed.lastLineIndex >= 0) {
+            profilePatch.fausaLastLineIndex = Math.floor(parsed.lastLineIndex);
+          }
+          if (
+            parsed.subtitleMode === 'bilingual' ||
+            parsed.subtitleMode === 'en_only' ||
+            parsed.subtitleMode === 'cn_only' ||
+            parsed.subtitleMode === 'blind'
+          ) {
+            profilePatch.fausaSubtitleMode = parsed.subtitleMode;
+          }
+          if (
+            typeof parsed.playbackRate === 'number' &&
+            parsed.playbackRate >= 0.5 &&
+            parsed.playbackRate <= 2
+          ) {
+            profilePatch.fausaPlaybackRate = parsed.playbackRate;
+          }
+        }
+      } catch {
+        // Ignore malformed legacy FAUSA JSON
+      }
+    }
+
+    if (rawTts === 'auto' || rawTts === 'system_only') {
+      profilePatch.ttsSourceMode = rawTts;
+    }
+
+    return {
+      hasChanges: true,
+      s100Ids,
+      fausaCompletedActIds,
+      profilePatch,
+      commitBackupRename: () => {
+        try {
+          const pairs: Array<[string, string | null]> = [
+            [LS_ISLAND_S100, rawS100],
+            [LS_ISLAND_FAUSA, rawFausa],
+            [LS_ISLAND_TTS, rawTts],
+          ];
+          for (const [k, val] of pairs) {
+            if (val !== null) {
+              localStorage.setItem(`${LS_MIGRATED_PREFIX}${k}`, val);
+              localStorage.setItem(`${LS_MIGRATED_TS_PREFIX}${k}`, String(nowMs));
+              localStorage.removeItem(k);
+            }
+          }
+        } catch {
+          // Ignore storage quota / security errors
+        }
+      },
+    };
+  } catch {
+    return empty;
+  }
+}
+
+async function applyIslandPayloadToTables(
+  payload: LocalStorageIslandPayload,
+  itemProgressTable: Table<ItemProgressRecord, string>,
+  profileTable: Table<UserProfileRecord, string>,
+  nowMs: number
+): Promise<UserProfileRecord | undefined> {
+  if (!payload.hasChanges) {
+    return await profileTable.get('singleton');
+  }
+
+  const progressToPut: ItemProgressRecord[] = [];
+  for (const rawSid of payload.s100Ids) {
+    const itemId = rawSid.startsWith('sent100:') ? rawSid : `sent100:${rawSid}`;
+    const prev = await itemProgressTable.get(itemId);
+    if (!prev || prev.status !== 'mastered') {
+      progressToPut.push({
+        itemId,
+        module: 'sentences100',
+        chapterId: prev?.chapterId || 'migrated_s100',
+        status: 'mastered',
+        attempts: Math.max(1, prev?.attempts || 1),
+        correctCount: Math.max(1, prev?.correctCount || 1),
+        bestLatencyMs: prev?.bestLatencyMs,
+        updatedAt: nextMonotonicTimestamp(prev?.updatedAt, nowMs),
+      });
+    }
+  }
+
+  for (const rawActId of payload.fausaCompletedActIds) {
+    const cleanActId = rawActId.replace(/^fausa:/, '');
+    const itemId = `fausa:${cleanActId}`;
+    const prev = await itemProgressTable.get(itemId);
+    if (!prev || prev.status !== 'mastered') {
+      progressToPut.push({
+        itemId,
+        module: 'fausa',
+        chapterId: prev?.chapterId || cleanActId.split('_')[0] || 'fausa',
+        status: 'mastered',
+        attempts: Math.max(1, prev?.attempts || 1),
+        correctCount: Math.max(1, prev?.correctCount || 1),
+        bestLatencyMs: prev?.bestLatencyMs,
+        updatedAt: nextMonotonicTimestamp(prev?.updatedAt, nowMs),
+      });
+    }
+  }
+
+  if (progressToPut.length > 0) {
+    await itemProgressTable.bulkPut(progressToPut);
+  }
+
+  const curProf = await profileTable.get('singleton');
+  let nextProf = curProf;
+  if (curProf || Object.keys(payload.profilePatch).length > 0) {
+    nextProf = hydrateProfileV9Defaults(
+      {
+        ...curProf,
+        ...payload.profilePatch,
+        ttsSourceMode: curProf?.ttsSourceMode ?? payload.profilePatch.ttsSourceMode,
+        fausaLastActId: curProf?.fausaLastActId ?? payload.profilePatch.fausaLastActId,
+        fausaLastLineIndex: curProf?.fausaLastLineIndex ?? payload.profilePatch.fausaLastLineIndex,
+        fausaSubtitleMode: curProf?.fausaSubtitleMode ?? payload.profilePatch.fausaSubtitleMode,
+        fausaPlaybackRate: curProf?.fausaPlaybackRate ?? payload.profilePatch.fausaPlaybackRate,
+        updatedAt: nextMonotonicTimestamp(curProf?.updatedAt, nowMs),
+      },
+      nowMs
+    );
+    await profileTable.put(nextProf);
+    setCachedTtsSourceMode(nextProf.ttsSourceMode || 'auto');
+  }
+
+  payload.commitBackupRename();
+  return nextProf;
+}
+
+export async function migrateLocalStorageIslandsToDexie(): Promise<boolean> {
+  const nowMs = Date.now();
+  const payload = harvestLocalStorageIslands(nowMs);
+  if (!payload.hasChanges) return false;
+
+  await db.transaction('rw', [db.itemProgress, db.profile], async () => {
+    await applyIslandPayloadToTables(payload, db.itemProgress, db.profile, nowMs);
+  });
+  return true;
+}
+
+interface LegacySpeakingTakeV2 extends Omit<SpeakingTakeRecord, 'mediaId' | 'hasLocalBlob' | 'updatedAt'> {
+  mediaId?: string;
+  hasLocalBlob?: boolean;
+  updatedAt?: number;
+  blob?: Blob;
+  audioBase64?: string;
+}
+
+function isBlobLike(val: unknown): val is Blob {
+  return Boolean(val && typeof val === 'object');
+}
+
+async function upgradeDatabaseToV3(tx: Transaction): Promise<void> {
+  const nowMs = Date.now();
+  const profileTable = tx.table<UserProfileRecord, string>('profile');
+  const fsrsTable = tx.table<FsrsCardRecord, string>('fsrsCards');
+  const listeningTable = tx.table<ListeningItem, string>('listeningItems');
+  const itemProgressTable = tx.table<ItemProgressRecord, string>('itemProgress');
+  const dailyActivityTable = tx.table<DailyActivityRecord, string>('dailyActivity');
+  const shardsTable = tx.table<DailyActivityShardRecord, [string, string]>('dailyActivityShards');
+  const atomTable = tx.table<AtomProgressRecord, string>('atomProgress');
+  const takesTable = tx.table<LegacySpeakingTakeV2, string>('speakingTakes');
+  const audioBlobsTable = tx.table<AudioBlobRecord, string>('audioBlobs');
+
+  // 1. Hydrate profile singleton (deviceId, userId, dual-axis defaults, updatedAt) + localStorage islands
+  const islandPayload = harvestLocalStorageIslands(nowMs);
+  let hydratedProf = await applyIslandPayloadToTables(
+    islandPayload,
+    itemProgressTable,
+    profileTable,
+    nowMs
+  );
+  if (hydratedProf) {
+    hydratedProf = hydrateProfileV9Defaults(hydratedProf, nowMs);
+    await profileTable.put(hydratedProf);
+    setCachedTtsSourceMode(hydratedProf.ttsSourceMode || 'auto');
+  }
+  const upgradeDeviceId = hydratedProf?.deviceId || generateUuidV4();
+  if (!hydratedProf) {
+    const freshProf = hydrateProfileV9Defaults({ deviceId: upgradeDeviceId }, nowMs);
+    await profileTable.put(freshProf);
+    setCachedTtsSourceMode(freshProf.ttsSourceMode || 'auto');
+  }
+
+  // 2. Backfill fsrsCards headword + updatedAt & repair historical blanked contextSentence
+  const [allCards, allListening] = await Promise.all([
+    fsrsTable.toArray(),
+    listeningTable.toArray(),
+  ]);
+  const listeningMap = new Map(allListening.map((i) => [i.itemId, i]));
+  if (allCards.length > 0) {
+    const upgradedCards: FsrsCardRecord[] = allCards.map((card) => {
+      const { snapshot: repairedSnap } = repairCardSnapshotCloze(
+        card.snapshot,
+        listeningMap.get(card.itemId)
+      );
+      return {
+        ...card,
+        headword:
+          card.headword || normalizeFsrsHeadword(repairedSnap.word, repairedSnap.answers?.[0]),
+        updatedAt: card.updatedAt ?? card.last_review ?? nowMs,
+        snapshot: repairedSnap,
+      };
+    });
+    await fsrsTable.bulkPut(upgradedCards);
+  }
+
+  // 3. Separate embedded binary blobs from speakingTakes into audioBlobs
+  const legacyTakes = await takesTable.toArray();
+  if (legacyTakes.length > 0) {
+    const audioToPut: AudioBlobRecord[] = [];
+    const cleanTakes: SpeakingTakeRecord[] = [];
+    for (const raw of legacyTakes) {
+      const mediaId = raw.mediaId || raw.takeId;
+      let hasBlob = Boolean(raw.hasLocalBlob);
+      if (isBlobLike(raw.blob)) {
+        audioToPut.push({
+          mediaId,
+          blob: raw.blob,
+          mimeType: raw.mimeType || raw.blob.type || 'audio/webm',
+          byteSize: typeof raw.blob.size === 'number' ? raw.blob.size : 0,
+          uploadStatus: 'local_only',
+          createdAt: raw.recordedAt || nowMs,
+        });
+        hasBlob = true;
+      } else {
+        const existingAudio = await audioBlobsTable.get(mediaId);
+        if (existingAudio) hasBlob = true;
+      }
+      const { blob: _legacyBlob, audioBase64: _legacyB64, ...rest } = raw;
+      void _legacyBlob;
+      void _legacyB64;
+      cleanTakes.push({
+        ...rest,
+        mediaId,
+        hasLocalBlob: hasBlob,
+        updatedAt: raw.updatedAt ?? raw.recordedAt ?? nowMs,
+      });
+    }
+    if (audioToPut.length > 0) {
+      await audioBlobsTable.bulkPut(audioToPut);
+    }
+    await takesTable.bulkPut(cleanTakes);
+  }
+
+  // 4. Migrate existing dailyActivity rows into dailyActivityShards
+  const [legacyDaily, existingShards] = await Promise.all([
+    dailyActivityTable.toArray(),
+    shardsTable.toArray(),
+  ]);
+  if (legacyDaily.length > 0) {
+    const daysWithShard = new Set(existingShards.map((s) => s.dayKey));
+    const shardsToPut: DailyActivityShardRecord[] = [];
+    for (const d of legacyDaily) {
+      if (daysWithShard.has(d.dayKey)) continue;
+      shardsToPut.push({
+        dayKey: d.dayKey,
+        deviceId: upgradeDeviceId,
+        reviewsCount: d.reviewsCount || 0,
+        listeningCount: d.listeningCount || 0,
+        readingCount: d.readingCount || 0,
+        outputCount: d.outputCount || 0,
+        completedSteps: Array.isArray(d.completedSteps) ? d.completedSteps : [],
+        updatedAt: nowMs,
+      });
+    }
+    if (shardsToPut.length > 0) {
+      await shardsTable.bulkPut(shardsToPut);
+    }
+  }
+
+  // 5. Backfill atomProgress.updatedAt
+  const allAtoms = await atomTable.toArray();
+  const atomsToUpdate = allAtoms
+    .filter((a) => a.updatedAt === undefined)
+    .map((a) => ({ ...a, updatedAt: a.lastPracticedAt || nowMs }));
+  if (atomsToUpdate.length > 0) {
+    await atomTable.bulkPut(atomsToUpdate);
+  }
+}
+
+export async function repairBlankedFsrsCards(): Promise<number> {
+  const [allCards, allListening] = await Promise.all([
+    db.fsrsCards.toArray(),
+    db.listeningItems.toArray(),
+  ]);
+  if (allCards.length === 0) return 0;
+  const listeningMap = new Map(allListening.map((i) => [i.itemId, i]));
+  const nowMs = Date.now();
+  const toUpdate: FsrsCardRecord[] = [];
+
+  for (const card of allCards) {
+    const { snapshot: repairedSnap, repaired } = repairCardSnapshotCloze(
+      card.snapshot,
+      listeningMap.get(card.itemId)
+    );
+    const expectedHeadword =
+      card.headword || normalizeFsrsHeadword(repairedSnap.word, repairedSnap.answers?.[0]);
+    if (repaired || !card.headword || card.updatedAt === undefined) {
+      toUpdate.push({
+        ...card,
+        headword: expectedHeadword,
+        updatedAt: card.updatedAt ?? card.last_review ?? nowMs,
+        snapshot: repairedSnap,
+      });
+    }
+  }
+  if (toUpdate.length > 0) {
+    await db.fsrsCards.bulkPut(toUpdate);
+  }
+  return toUpdate.length;
+}
+
+registerTtsModePersister(
+  async (mode: TtsSourceMode) => {
+    const prof = await ensureDefaultProfileV8();
+    const updatedAt = nextMonotonicTimestamp(prof.updatedAt);
+    await db.profile.update('singleton', { ttsSourceMode: mode, updatedAt });
+  },
+  async () => {
+    await migrateLocalStorageIslandsToDexie();
+  }
+);
 
 const V8_CLEAN_BOOT_FLAG = 'ielts_v8_clean_boot_done';
 const LEGACY_LOCAL_STORAGE_KEYS = [
@@ -648,24 +1361,26 @@ export async function streamReadingVocabIfNeeded(
 }
 
 export async function ensureDefaultProfileV8(): Promise<UserProfileRecord> {
+  await migrateLocalStorageIslandsToDexie();
   const existing = await db.profile.get('singleton');
-  if (existing) return existing;
-  const fresh: UserProfileRecord = {
-    id: 'singleton',
-    targetLevel: 'ielts_65_70',
-    pureEnglishMode: false,
-    dailyMinutes: 30,
-    defaultSpeed: 1.2,
-    accent: 'en-GB',
-    soundEnabled: true,
-    importedPacks: [],
-    streakDays: 0,
-    lastActiveDayKey: getStudyDayKey(),
-    onboardingDone: false,
-    onboardingStage: 'welcome',
-    reminderTime: '20:00',
-    postOnboardingOpens: 0,
-  };
+  if (existing) {
+    setCachedTtsSourceMode(existing.ttsSourceMode || 'auto');
+    if (
+      !existing.deviceId ||
+      !existing.userId ||
+      !existing.baseCefr ||
+      !existing.activeTrackId ||
+      !existing.enrolledTracks ||
+      existing.updatedAt === undefined
+    ) {
+      const hydrated = hydrateProfileV9Defaults(existing);
+      await db.profile.put(hydrated);
+      return hydrated;
+    }
+    return existing;
+  }
+  const fresh = hydrateProfileV9Defaults();
+  setCachedTtsSourceMode(fresh.ttsSourceMode || 'auto');
   await db.profile.put(fresh);
   return fresh;
 }
@@ -703,6 +1418,8 @@ export async function bootstrapStarterPackIfNeeded(
 
   const rvRes = await streamReadingVocabIfNeeded(expectedReadingVer);
   errataUpdatedCards += rvRes.errataUpdatedCards;
+
+  await repairBlankedFsrsCards();
 
   return { importedStarter, errataUpdatedCards };
 }

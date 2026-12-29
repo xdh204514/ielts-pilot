@@ -1,13 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { ContextualTutorDrawer } from '../components/ContextualTutorDrawer';
 import { DualModeSentenceBuilder } from '../components/DualModeSentenceBuilder';
 import { LookupText } from '../components/LookupText';
 import { Tooltip } from '../components/Tooltip';
 import {
+  db,
   getStudyDayKey,
   loadV8Sentences100,
   markFlowStepDone,
+  migrateLocalStorageIslandsToDexie,
   recordAtomProgress,
   recordItemOutcome,
   recordPracticeActivity,
@@ -59,14 +62,24 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
   const [backboneOn, setBackboneOn] = useState(true);
   const [showBuilder, setShowBuilder] = useState(false);
   const sessionSolvedIdsRef = useRef<Set<string>>(new Set());
-  const [solvedSet, setSolvedSet] = useState<Record<string, boolean>>(() => {
-    try {
-      const raw = localStorage.getItem('ielts_100_sentences_done_v6');
-      return raw ? (JSON.parse(raw) as Record<string, boolean>) : {};
-    } catch {
-      return {};
+  const [optimisticSolved, setOptimisticSolved] = useState<Record<string, boolean>>({});
+  const s100ProgressRows =
+    useLiveQuery(() => db.itemProgress.where('module').equals('sentences100').toArray(), []) ?? [];
+
+  const solvedSet = useMemo(() => {
+    const merged: Record<string, boolean> = { ...optimisticSolved };
+    for (const row of s100ProgressRows) {
+      if (row.status === 'mastered') {
+        const sid = row.itemId.replace(/^sent100:/, '');
+        if (sid) merged[sid] = true;
+      }
     }
-  });
+    return merged;
+  }, [optimisticSolved, s100ProgressRows]);
+
+  useEffect(() => {
+    void migrateLocalStorageIslandsToDexie().catch(() => {});
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -128,13 +141,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
   const solvedCount = Object.keys(solvedSet).length;
 
   const markCurrentSolved = () => {
-    const next = { ...solvedSet, [currentSentence.sentenceId]: true };
-    setSolvedSet(next);
-    try {
-      localStorage.setItem('ielts_100_sentences_done_v6', JSON.stringify(next));
-    } catch {
-      // Ignore quota
-    }
+    setOptimisticSolved((prev) => ({ ...prev, [currentSentence.sentenceId]: true }));
     void recordItemOutcome({
       itemId: `sent100:${currentSentence.sentenceId}`,
       module: 'sentences100',

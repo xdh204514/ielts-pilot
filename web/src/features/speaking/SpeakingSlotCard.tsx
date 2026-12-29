@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { LookupText } from '../../components/LookupText';
-import { db } from '../../db/db';
+import { db, nextMonotonicTimestamp } from '../../db/db';
 import { playPronunciation } from '../../engine/audioEngine';
 import { analyzeSpeakingTranscript } from '../../engine/speakingMetrics';
 import {
@@ -78,34 +78,88 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
   useEffect(() => {
     setShowAngleHint(false);
   }, [slot.key, slot.promptText]);
-  const [aiReview, setAiReview] = useState<AiSpeakingReview | null>(null);
+  const [aiReview, setAiReview] = useState<AiSpeakingReview | null>(
+    () => latestTake?.lastReview ?? null
+  );
   const [aiBusy, setAiBusy] = useState(false);
 
   useEffect(() => {
-    const u1 = firstTake?.blob ? URL.createObjectURL(firstTake.blob) : null;
-    const u2 =
-      latestTake?.blob && latestTake.takeId !== firstTake?.takeId
-        ? URL.createObjectURL(latestTake.blob)
-        : u1;
-    setFirstUrl(u1);
-    setLatestUrl(u2);
+    setAiReview(latestTake?.lastReview ?? null);
+  }, [latestTake?.takeId, latestTake?.lastReview]);
+
+  useEffect(() => {
+    let active = true;
+    let u1: string | null = null;
+    let u2: string | null = null;
     setTranscriptDraft(latestTake?.transcript || '');
+
+    const loadBlobs = async () => {
+      try {
+        const firstMediaId = firstTake ? firstTake.mediaId || firstTake.takeId : null;
+        const latestMediaId = latestTake ? latestTake.mediaId || latestTake.takeId : null;
+        const firstAudio = firstMediaId ? await db.audioBlobs.get(firstMediaId) : undefined;
+        const latestAudio =
+          latestMediaId && latestMediaId !== firstMediaId
+            ? await db.audioBlobs.get(latestMediaId)
+            : firstAudio;
+
+        if (!active) return;
+        u1 = firstAudio?.blob ? URL.createObjectURL(firstAudio.blob) : null;
+        u2 =
+          latestAudio?.blob && latestMediaId !== firstMediaId
+            ? URL.createObjectURL(latestAudio.blob)
+            : u1;
+        setFirstUrl(u1);
+        setLatestUrl(u2);
+      } catch {
+        if (active) {
+          setFirstUrl(null);
+          setLatestUrl(null);
+        }
+      }
+    };
+
+    void loadBlobs();
     return () => {
+      active = false;
       if (u1) URL.revokeObjectURL(u1);
       if (u2 && u2 !== u1) URL.revokeObjectURL(u2);
     };
-  }, [firstTake?.takeId, latestTake?.takeId, latestTake?.transcript]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [
+    firstTake?.takeId,
+    firstTake?.mediaId,
+    firstTake?.hasLocalBlob,
+    latestTake?.takeId,
+    latestTake?.mediaId,
+    latestTake?.hasLocalBlob,
+    latestTake?.transcript,
+  ]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const persistLatestReview = async (review: AiSpeakingReview) => {
+    if (!latestTake) return;
+    await db.speakingTakes.update(latestTake.takeId, {
+      lastReview: review,
+      vadMetrics: latestTake.vadMetrics,
+      updatedAt: nextMonotonicTimestamp(latestTake.updatedAt),
+    });
+  };
 
   const handleSaveTranscript = async (val: string) => {
     setTranscriptDraft(val);
     if (!latestTake) return;
-    await db.speakingTakes.update(latestTake.takeId, { transcript: val.trim() || undefined });
+    await db.speakingTakes.update(latestTake.takeId, {
+      transcript: val.trim() || undefined,
+      updatedAt: nextMonotonicTimestamp(latestTake.updatedAt),
+    });
   };
 
   const handleTogglePinLatest = async () => {
     if (!latestTake) return;
     const nextPinned = !latestTake.pinned;
-    await db.speakingTakes.update(latestTake.takeId, { pinned: nextPinned });
+    await db.speakingTakes.update(latestTake.takeId, {
+      pinned: nextPinned,
+      updatedAt: nextMonotonicTimestamp(latestTake.updatedAt),
+    });
     onNotify(nextPinned ? '已钉住该条录音，不会被自动滚动清理' : '已取消钉住');
   };
 
@@ -141,7 +195,8 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
         durationSec: latestTake?.durationSec,
       });
       setAiReview(res);
-      onNotify('口语转写三维诊断完成');
+      await persistLatestReview(res);
+      onNotify('口语转写三维诊断完成并已保存');
     } catch (err) {
       onNotify('直连诊断未成功：' + (err instanceof Error ? err.message : String(err)));
     } finally {
@@ -370,9 +425,11 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                   type="button"
                   onClick={() => {
                     try {
-                      setAiReview(parseDirtySpeakingReviewText(dirtyAiInput));
+                      const parsed = parseDirtySpeakingReviewText(dirtyAiInput);
+                      setAiReview(parsed);
+                      void persistLatestReview(parsed);
                       setDirtyAiInput('');
-                      onNotify('已解析口语三维诊断报告');
+                      onNotify('已解析并保存口语三维诊断报告');
                     } catch (err) {
                       onNotify('解析失败：' + (err instanceof Error ? err.message : String(err)));
                     }

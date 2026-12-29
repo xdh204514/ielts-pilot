@@ -5,6 +5,7 @@ import { getStudyDayKey, markFlowStepDone } from '../../db/db';
 import { FamilyAlbumStage } from './FamilyAlbumStage';
 import {
   loadFausaManifest,
+  loadFausaProgressFromDb,
   readFausaProgress,
   searchFausaLines,
   writeFausaProgress,
@@ -50,7 +51,16 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
   };
 
   useEffect(() => {
+    let alive = true;
+    void loadFausaProgressFromDb().then((hydrated) => {
+      if (!alive) return;
+      setProgress(hydrated);
+      setJumpLineIdx(hydrated.lastLineIndex);
+    });
     fetchCatalog();
+    return () => {
+      alive = false;
+    };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const flatActs = useMemo(() => {

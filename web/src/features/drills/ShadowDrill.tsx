@@ -32,7 +32,7 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
 
   const topicId = `${lessonId}#d${drillIndex}`;
 
-  // Load latest persisted take from db.speakingTakes so refresh keeps audio! (E4)
+  // Load latest persisted take from db.speakingTakes + db.audioBlobs so refresh keeps audio! (E4)
   useEffect(() => {
     let active = true;
     let createdUrl: string | null = null;
@@ -40,13 +40,14 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
       .where('topicId')
       .equals(topicId)
       .toArray()
-      .then((rows) => {
+      .then(async (rows) => {
         if (!active || rows.length === 0) return;
         const latest = rows.sort((a, b) => b.recordedAt - a.recordedAt)[0];
-        if (latest?.blob) {
-          createdUrl = URL.createObjectURL(latest.blob);
-          setAudioBlobUrl(createdUrl);
-        }
+        if (!latest) return;
+        const audioRec = await db.audioBlobs.get(latest.mediaId || latest.takeId);
+        if (!active || !audioRec?.blob) return;
+        createdUrl = URL.createObjectURL(audioRec.blob);
+        setAudioBlobUrl(createdUrl);
       })
       .catch(() => {});
     return () => {
@@ -117,19 +118,33 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
           return;
         }
 
-        // E4: Persist take into speakingTakes
+        // E4: Persist take metadata into speakingTakes and binary into audioBlobs
         try {
           const existingCount = await db.speakingTakes.where('topicId').equals(topicId).count();
-          await db.speakingTakes.put({
-            takeId: generateUuidV7(),
-            topicId,
-            slotKey: 'shadow',
-            lessonId,
-            blob,
-            mimeType,
-            durationSec: durSec,
-            recordedAt: Date.now(),
-            pinned: existingCount === 0,
+          const takeId = generateUuidV7();
+          const nowTs = Date.now();
+          await db.transaction('rw', [db.speakingTakes, db.audioBlobs], async () => {
+            await db.audioBlobs.put({
+              mediaId: takeId,
+              blob,
+              mimeType,
+              byteSize: blob.size,
+              uploadStatus: 'local_only',
+              createdAt: nowTs,
+            });
+            await db.speakingTakes.put({
+              takeId,
+              topicId,
+              slotKey: 'shadow',
+              lessonId,
+              mediaId: takeId,
+              hasLocalBlob: true,
+              mimeType,
+              durationSec: durSec,
+              recordedAt: nowTs,
+              updatedAt: nowTs,
+              pinned: existingCount === 0,
+            });
           });
         } catch {
           // Non-fatal in test/restricted quota environments

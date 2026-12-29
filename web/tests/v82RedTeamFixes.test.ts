@@ -41,6 +41,7 @@ async function resetDb() {
   await db.mistakeLedger.clear();
   await db.atomProgress.clear();
   await db.speakingTakes.clear();
+  await db.audioBlobs.clear();
   await db.speakingItems.clear();
   await db.listeningItems.clear();
   await db.readingVocabItems.clear();
@@ -235,25 +236,48 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
       contentHash: 'hash_spk_test',
     });
     const dummyBlob = new Blob(['test'], { type: 'audio/webm' });
+    const nowTs = Date.now();
+    await db.audioBlobs.bulkPut([
+      {
+        mediaId: 'take_ielts_1',
+        blob: dummyBlob,
+        mimeType: 'audio/webm',
+        byteSize: dummyBlob.size,
+        uploadStatus: 'local_only',
+        createdAt: nowTs - 2000,
+      },
+      {
+        mediaId: 'take_tm_1',
+        blob: dummyBlob,
+        mimeType: 'audio/webm',
+        byteSize: dummyBlob.size,
+        uploadStatus: 'local_only',
+        createdAt: nowTs - 1000,
+      },
+    ]);
     await db.speakingTakes.bulkPut([
       {
         takeId: 'take_ielts_1',
         topicId: 'spk_p2_env',
         slotKey: 'part2_main',
-        blob: dummyBlob,
+        mediaId: 'take_ielts_1',
+        hasLocalBlob: true,
         mimeType: 'audio/webm',
         durationSec: 45,
-        recordedAt: Date.now() - 2000,
+        recordedAt: nowTs - 2000,
+        updatedAt: nowTs - 2000,
         pinned: true,
       },
       {
         takeId: 'take_tm_1',
         topicId: 'time_machine:tm_speak_city_change',
         slotKey: 'tm_1',
-        blob: dummyBlob,
+        mediaId: 'take_tm_1',
+        hasLocalBlob: true,
         mimeType: 'audio/webm',
         durationSec: 90,
-        recordedAt: Date.now() - 1000,
+        recordedAt: nowTs - 1000,
+        updatedAt: nowTs - 1000,
         pinned: true,
       },
     ]);

@@ -81,16 +81,34 @@ describe('V8 Backup Round-Trip, 10 Corrupted Payloads, Legacy V7 Rejection & Siz
     await recordVocabScreening('rv_001', 'rehab', 'known');
 
     const audioBytes = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    const audioBlob = new Blob([audioBytes], { type: 'audio/webm;codecs=opus' });
+    await db.audioBlobs.put({
+      mediaId: 'take_01',
+      blob: audioBlob,
+      mimeType: 'audio/webm;codecs=opus',
+      byteSize: audioBytes.byteLength,
+      uploadStatus: 'local_only',
+      createdAt: 1700000090000,
+    });
     await db.speakingTakes.put({
       takeId: 'take_01',
       topicId: 'sp_topic_1',
       slotKey: 'part2',
-      blob: new Blob([audioBytes], { type: 'audio/webm;codecs=opus' }),
+      mediaId: 'take_01',
+      hasLocalBlob: true,
       mimeType: 'audio/webm;codecs=opus',
       durationSec: 85,
       recordedAt: 1700000090000,
+      updatedAt: 1700000090000,
       pinned: true,
       transcript: 'I visited a quiet public library last month.',
+      vadMetrics: {
+        totalDurationSec: 85,
+        voicedDurationSec: 68,
+        voicedRatio: 0.8,
+        pauseCountOver350Ms: 6,
+        maxPauseMs: 820,
+      },
     });
 
     // 1) Export full backup file
@@ -144,11 +162,15 @@ describe('V8 Backup Round-Trip, 10 Corrupted Payloads, Legacy V7 Rejection & Siz
     const restoredTake = await db.speakingTakes.get('take_01');
     expect(restoredTake?.durationSec).toBe(85);
     expect(restoredTake?.pinned).toBe(true);
-    const restoredBuf = new Uint8Array(await restoredTake!.blob!.arrayBuffer());
+    expect(restoredTake?.hasLocalBlob).toBe(true);
+    expect(restoredTake?.vadMetrics?.voicedRatio).toBe(0.8);
+    const restoredAudio = await db.audioBlobs.get('take_01');
+    expect(restoredAudio).toBeDefined();
+    const restoredBuf = new Uint8Array(await restoredAudio!.blob.arrayBuffer());
     expect(Array.from(restoredBuf)).toEqual(Array.from(audioBytes));
   });
 
-  it('rejects legacy V7/V5/V32 sync codes and schemaVersion != 8 with clear message and zero DB writes', async () => {
+  it('rejects legacy V7/V5/V32 sync codes and unsupported schemaVersion with clear message while accepting both v8 and v9', async () => {
     await expect(importProgressFromCodeOrJson('IELTS_PILOT_V7:e30=')).rejects.toThrow(/V8/);
     await expect(
       importProgressFromCodeOrJson('IELTS_PILOT_V5:eyJzY2hlbWFWZXJzaW9uIjoiNS4wIn0=')
@@ -161,6 +183,56 @@ describe('V8 Backup Round-Trip, 10 Corrupted Payloads, Legacy V7 Rejection & Siz
     ).rejects.toThrow(/schemaVersion/);
 
     expect(await db.fsrsCards.count()).toBe(0);
+
+    // Both schemaVersion 8 and 9 with open namespaced ErrorTags validate cleanly
+    const v8Preview = parseAndValidateBackupV8(
+      JSON.stringify({
+        schemaVersion: 8,
+        exportedAt: 1700000000000,
+        fsrsCards: [],
+        mistakeLedger: [
+          {
+            eventId: 'ev_v8_1',
+            dayKey: '2026-12-28',
+            ts: 1700000000000,
+            module: 'listening',
+            itemId: 'lis_1',
+            target: 'accommodation',
+            userInput: 'acommodation',
+            errorTags: ['double_consonant', 'core:spelling_geminate'],
+            atomIds: [],
+            deviceType: 'desktop-kb',
+            synced: 0,
+          },
+        ],
+      })
+    );
+    expect(v8Preview.schemaVersion).toBe(8);
+
+    const v9Preview = parseAndValidateBackupV8(
+      JSON.stringify({
+        schemaVersion: 9,
+        exportedAt: 1700000005000,
+        fsrsCards: [],
+        mistakeLedger: [
+          {
+            eventId: 'ev_v9_1',
+            dayKey: '2026-12-29',
+            ts: 1700000005000,
+            trackId: 'cet4',
+            module: 'reading',
+            itemId: 'cet4_bc_01',
+            target: 'sustainable',
+            userInput: 'sustain',
+            errorTags: ['cet4:banked_pos'],
+            atomIds: [],
+            deviceType: 'desktop-kb',
+            synced: 0,
+          },
+        ],
+      })
+    );
+    expect(v9Preview.schemaVersion).toBe(9);
   });
 
   it('cleanly rejects 10 distinct corrupted / malformed inputs without writing partial data', async () => {
@@ -252,25 +324,48 @@ describe('V8 Backup Round-Trip, 10 Corrupted Payloads, Legacy V7 Rejection & Siz
 
   it('triggers size-limit take selection flow when estimated backup exceeds maxBytes', async () => {
     const bigPayload = new Uint8Array(600 * 1024);
+    const bigBlob = new Blob([bigPayload], { type: 'audio/webm' });
+    await db.audioBlobs.bulkPut([
+      {
+        mediaId: 'take_pinned',
+        blob: bigBlob,
+        mimeType: 'audio/webm',
+        byteSize: bigPayload.byteLength,
+        uploadStatus: 'local_only',
+        createdAt: 1000,
+      },
+      {
+        mediaId: 'take_extra',
+        blob: bigBlob,
+        mimeType: 'audio/webm',
+        byteSize: bigPayload.byteLength,
+        uploadStatus: 'local_only',
+        createdAt: 2000,
+      },
+    ]);
     await db.speakingTakes.bulkPut([
       {
         takeId: 'take_pinned',
         topicId: 'sp_1',
         slotKey: 'part2',
-        blob: new Blob([bigPayload], { type: 'audio/webm' }),
+        mediaId: 'take_pinned',
+        hasLocalBlob: true,
         mimeType: 'audio/webm',
         durationSec: 100,
         recordedAt: 1000,
+        updatedAt: 1000,
         pinned: true,
       },
       {
         takeId: 'take_extra',
         topicId: 'sp_1',
         slotKey: 'part2',
-        blob: new Blob([bigPayload], { type: 'audio/webm' }),
+        mediaId: 'take_extra',
+        hasLocalBlob: true,
         mimeType: 'audio/webm',
         durationSec: 100,
         recordedAt: 2000,
+        updatedAt: 2000,
         pinned: false,
       },
     ]);

@@ -1,12 +1,16 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   addOrGetFsrsCard,
+  aggregateDailyActivities,
   appendWordEncounter,
   applyCatExemptionsToAtoms,
   computeRealtimeAtomWeakWeights,
   db,
   enrollClinicRuleCards,
+  ensureDefaultProfileV8,
+  findVocabCardByHeadword,
   getDueFsrsStats,
+  nextMonotonicTimestamp,
   recordAtomProgress,
   recordMistakeEvent,
   recordVocabScreening,
@@ -22,14 +26,61 @@ describe('IeltsPilotDB_V8 Schema, Prefix Isolation, Atom Weak-Weights & Screenin
     await db.open();
   });
 
-  it('uses database name IeltsPilotDB_V8 and contains ZERO obsolete V7 lesson tables', () => {
+  it('uses database name IeltsPilotDB_V8 (version 3) with cloud-sync-ready tables and ZERO obsolete V7 lesson tables', async () => {
     expect(db.name).toBe('IeltsPilotDB_V8');
+    expect(db.verno).toBe(3);
     const tableNames = db.tables.map((t) => t.name);
     expect(tableNames).not.toContain('lessonProgress');
     expect(tableNames).not.toContain('lessonAttempts');
     expect(tableNames).toContain('atomProgress');
     expect(tableNames).toContain('vocabScreening');
     expect(tableNames).toContain('fsrsCards');
+    expect(tableNames).toContain('dailyActivityShards');
+    expect(tableNames).toContain('audioBlobs');
+    expect(tableNames).toContain('examAttempts');
+    expect(tableNames).toContain('byocDocuments');
+    expect(tableNames).toContain('syncOutbox');
+
+    const prof = await ensureDefaultProfileV8();
+    expect(prof.userId).toBe('local_default');
+    expect(prof.deviceId).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+    );
+    expect(typeof prof.updatedAt).toBe('number');
+    expect(nextMonotonicTimestamp(9_999_999_999_999, 1_700_000_000_000)).toBe(10_000_000_000_000);
+
+    const agg = aggregateDailyActivities([
+      {
+        dayKey: '2026-12-29',
+        deviceId: 'mac',
+        reviewsCount: 10,
+        listeningCount: 2,
+        readingCount: 1,
+        outputCount: 0,
+        completedSteps: ['step_fsrs_2026-12-29'],
+        updatedAt: 100,
+      },
+      {
+        dayKey: '2026-12-29',
+        deviceId: 'ipad',
+        reviewsCount: 5,
+        listeningCount: 0,
+        readingCount: 2,
+        outputCount: 1,
+        completedSteps: ['step_fsrs_2026-12-29', 'step_reading_2026-12-29'],
+        updatedAt: 200,
+      },
+    ]);
+    expect(agg).toEqual([
+      {
+        dayKey: '2026-12-29',
+        reviewsCount: 15,
+        listeningCount: 2,
+        readingCount: 3,
+        outputCount: 1,
+        completedSteps: ['step_fsrs_2026-12-29', 'step_reading_2026-12-29'],
+      },
+    ]);
   });
 
   it('enforces strict (cardType, key) prefix isolation so homograph words & roots NEVER collide', async () => {
@@ -60,8 +111,12 @@ describe('IeltsPilotDB_V8 Schema, Prefix Isolation, Atom Weak-Weights & Screenin
       expect(vocabRes.created).toBe(true);
       expect(rootRes.created).toBe(true);
       expect(vocabRes.card.cardId).toBe(`vocab:${w}`);
+      expect(vocabRes.card.headword).toBe(w);
+      expect(typeof vocabRes.card.updatedAt).toBe('number');
       expect(rootRes.card.cardId).toBe(`root:${w}`);
       expect(vocabRes.card.cardId).not.toBe(rootRes.card.cardId);
+      const indexedHit = await findVocabCardByHeadword(w.toUpperCase());
+      expect(indexedHit?.cardId).toBe(`vocab:${w}`);
     }
 
     expect(await db.fsrsCards.count()).toBe(homographs.length * 2);

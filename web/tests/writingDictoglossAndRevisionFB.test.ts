@@ -116,7 +116,10 @@ describe('F-B Writing Dictogloss Reconstruction (B1) & Revision Loop (B2)', () =
     expect(stored?.cardType).toBe('colloc');
     expect(stored?.snapshot.cardKind).toBe('writing_collocation');
     expect(stored?.snapshot.answers).toEqual(['threefold surge']);
-    expect(stored?.snapshot.contextSentence).toContain('________');
+    expect(stored?.snapshot.frontClozeSentence).toContain('________');
+    expect(stored?.snapshot.contextSentence).toBe(
+      'Overall, rail patronage witnessed a threefold surge over two decades.'
+    );
     expect(stored?.snapshot.exampleSentence).toBe(
       'Overall, rail patronage witnessed a threefold surge over two decades.'
     );
