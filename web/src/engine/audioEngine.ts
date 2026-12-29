@@ -3,6 +3,7 @@ import {
   getTtsSourceMode,
   markProviderFailure,
   markProviderSuccess,
+  type TtsAccent,
   type TtsCandidateSource,
 } from './ttsProviders';
 
@@ -129,7 +130,7 @@ export function stopAllAudio(): void {
 export function speakViaTts(
   text: string,
   rate = 1.0,
-  accent: 'en-GB' | 'en-AU' = 'en-GB',
+  accent: TtsAccent = 'en-GB',
   options?: { voiceIndexOffset?: number; pitch?: number; onEnd?: () => void }
 ): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -147,20 +148,36 @@ export function speakViaTts(
     try {
       synth.resume();
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = accent;
       utter.rate = rate;
       if (options?.pitch) utter.pitch = options.pitch;
+      const normLang = (lang: string) => (lang || '').replace(/_/g, '-').toLowerCase();
+      const targetNorm = normLang(accent);
       const voices = synth.getVoices();
-      const enVoices = voices.filter((v) => v.lang.startsWith('en'));
-      const exactMatches = enVoices.filter((v) => v.lang === accent);
+      const enVoices = voices.filter((v) => normLang(v.lang).startsWith('en'));
+      const exactMatches = enVoices.filter(
+        (v) => normLang(v.lang) === targetNorm || normLang(v.lang).startsWith(`${targetNorm}-`)
+      );
+      // For 'en-AU' offline without an installed en-AU voice, gracefully fall back to 'en-GB' before other en* voices
+      const gbFallbackMatches =
+        accent === 'en-AU' && exactMatches.length === 0
+          ? enVoices.filter(
+              (v) => normLang(v.lang) === 'en-gb' || normLang(v.lang).startsWith('en-gb-')
+            )
+          : [];
       const offset = options?.voiceIndexOffset ?? 0;
-      const chosen =
+      const pool =
         exactMatches.length > 0
-          ? exactMatches[offset % exactMatches.length]
-          : enVoices.length > 0
-            ? enVoices[offset % enVoices.length]
-            : undefined;
-      if (chosen) utter.voice = chosen;
+          ? exactMatches
+          : gbFallbackMatches.length > 0
+            ? gbFallbackMatches
+            : enVoices;
+      const chosen = pool.length > 0 ? pool[offset % pool.length] : undefined;
+      if (chosen) {
+        utter.voice = chosen;
+        utter.lang = chosen.lang || accent;
+      } else {
+        utter.lang = accent === 'en-AU' && voices.length > 0 ? 'en-GB' : accent;
+      }
       let ended = false;
       const finishOnce = () => {
         if (ended) return;
@@ -196,7 +213,7 @@ function splitIntoPlayableSentences(text: string, maxLen = 240): string[] {
   if (!normalized) return [];
   if (normalized.length <= maxLen) return [normalized];
 
-  const rawSentences = normalized.split(/(?<=[.!?])\s+/);
+  const rawSentences = normalized.replace(/([.!?])\s+/g, '$1\n').split('\n').filter(Boolean);
   const chunks: string[] = [];
   let buf = '';
 
@@ -307,7 +324,7 @@ export function playPronunciation(params: {
   wordOnly?: string;
   audioUrl?: string;
   rate?: number;
-  accent?: 'en-GB' | 'en-AU';
+  accent?: TtsAccent;
   voiceIndexOffset?: number;
   pitch?: number;
   onEnd?: () => void;

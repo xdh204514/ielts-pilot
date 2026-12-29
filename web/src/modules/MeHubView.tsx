@@ -27,6 +27,11 @@ const MonthlyReviewCardModal = lazyWithRetry(() =>
     default: m.MonthlyReviewCardModal,
   }))
 );
+const WritingRevisionDiffGroup = lazyWithRetry(() =>
+  import('../features/writing/WritingRevisionDiffGroup').then((m) => ({
+    default: m.WritingRevisionDiffGroup,
+  }))
+);
 
 interface MeHubViewProps {
   section: MeSectionId;
@@ -327,17 +332,22 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
       )}
 
       {section === 'mistakes' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载错题本...</div>}>
-          <FsrsView
-            profile={profile}
-            initialSubView="mistakes"
-            useSoftKeyboard={useSoftKeyboard}
-            onNotify={onNotify}
-            onOpenClinicAtom={onOpenClinicAtom}
-            onOpenParaphraseBank={onOpenParaphraseBank}
-            onPlanUpdated={onPlanUpdated}
-          />
-        </Suspense>
+        <div className="space-y-5">
+          <Suspense fallback={null}>
+            <WritingRevisionDiffGroup />
+          </Suspense>
+          <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载错题本...</div>}>
+            <FsrsView
+              profile={profile}
+              initialSubView="mistakes"
+              useSoftKeyboard={useSoftKeyboard}
+              onNotify={onNotify}
+              onOpenClinicAtom={onOpenClinicAtom}
+              onOpenParaphraseBank={onOpenParaphraseBank}
+              onPlanUpdated={onPlanUpdated}
+            />
+          </Suspense>
+        </div>
       )}
     </div>
   );

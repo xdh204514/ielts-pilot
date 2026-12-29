@@ -17,7 +17,11 @@ import {
   AiSpeakingReviewSchema,
   PlanConfigurableModuleIdSchema,
   SourceMetaSchema,
+  TtsAccentSchema,
+  type TtsAccent,
 } from './pack';
+
+export { TtsAccentSchema, type TtsAccent };
 
 // ==================== V8 / V9 Global Target, Dual-Axis Profile & Learner Core ====================
 export const TargetLevelV8Schema = z.enum(['rehab_55', 'ielts_65_70', 'mastery_75_plus']);
@@ -453,7 +457,7 @@ export const UserProfileRecordSchema = z.object({
   pureEnglishMode: z.boolean(),
   dailyMinutes: DailyMinutesV8Schema,
   defaultSpeed: z.union([z.literal(1.0), z.literal(1.2), z.literal(1.4)]),
-  accent: z.enum(['en-GB', 'en-AU']),
+  accent: TtsAccentSchema,
   examDate: z.string().optional(),
   soundEnabled: z.boolean().optional(),
   splitSoftKeyboard: z.boolean().optional(),

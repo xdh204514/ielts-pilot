@@ -9,7 +9,8 @@ import {
 } from '../../db/db';
 import { compareFluency432Rounds, type Fluency432RoundInput } from '../../engine/speakingMetrics';
 import { playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
-import { saveSpeakingTakeWithRetention, startRecordingCountdown } from './speakingTimer';
+import { useAudioRecorder } from '../../engine/useAudioRecorder';
+import { saveSpeakingTakeWithRetention } from './speakingTimer';
 import type { SpeakingItem, SpeakingTakeRecord } from '../../types/pack';
 
 type PresetId = 'ielts_compact' | 'classic_432';
@@ -32,16 +33,6 @@ const PRESETS: Record<
   },
 };
 
-type SpeechRecInstance = {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-};
-
 interface Fluency432ModalProps {
   topic: SpeakingItem;
   existingTakes: SpeakingTakeRecord[];
@@ -55,27 +46,20 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
 }) => {
   const [preset, setPreset] = useState<PresetId>('ielts_compact');
   const [activeRound, setActiveRound] = useState<1 | 2 | 3>(1);
-  const [isRecording, setIsRecording] = useState(false);
-  const [recSeconds, setRecSeconds] = useState(0);
-  const [isWarning10s, setIsWarning10s] = useState(false);
   const [showRefKeywords, setShowRefKeywords] = useState(false);
   const [roundTranscripts, setRoundTranscripts] = useState<Record<number, string>>({});
   const [roundDurations, setRoundDurations] = useState<Record<number, number>>({});
 
-  const recorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
-  const recStartMsRef = useRef<number>(0);
-  const stopCountdownRef = useRef<(() => void) | null>(null);
-  const speechRecRef = useRef<SpeechRecInstance | null>(null);
-  const liveTranscriptRef = useRef<string>('');
+  const topicIdRef = useRef(topic.itemId);
+  const activeRoundRef = useRef<1 | 2 | 3>(1);
+  const roundTranscriptsRef = useRef<Record<number, string>>({});
+  topicIdRef.current = topic.itemId;
+  activeRoundRef.current = activeRound;
 
   // Anti-spoiler reset on topic switch
   useEffect(() => {
     setShowRefKeywords(false);
     setActiveRound(1);
-    setIsRecording(false);
-    setRecSeconds(0);
-    setIsWarning10s(false);
     const initTrans: Record<number, string> = {};
     const initDur: Record<number, number> = {};
     for (const r of [1, 2, 3] as const) {
@@ -87,102 +71,37 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
         initDur[r] = latest.durationSec;
       }
     }
+    roundTranscriptsRef.current = initTrans;
     setRoundTranscripts(initTrans);
     setRoundDurations(initDur);
   }, [topic.itemId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    return () => {
-      stopCountdownRef.current?.();
-      try {
-        speechRecRef.current?.stop();
-      } catch {}
-    };
-  }, []);
-
   const spec = PRESETS[preset];
   const targetSec = spec.durations[activeRound - 1];
 
-  const stopRecording = () => {
-    stopCountdownRef.current?.();
-    stopCountdownRef.current = null;
-    try {
-      speechRecRef.current?.stop();
-    } catch {}
-    speechRecRef.current = null;
-    if (recorderRef.current && recorderRef.current.state !== 'inactive') {
-      recorderRef.current.stop();
-    }
-  };
-
-  const startRoundRecording = async (roundNum: 1 | 2 | 3) => {
-    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      onNotify('当前浏览器不支持麦克风录音；你仍可在下方粘贴/听写转写文本测算三轮语速对比。');
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const preferredMime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-        ? 'audio/webm;codecs=opus'
-        : MediaRecorder.isTypeSupported('audio/mp4')
-          ? 'audio/mp4'
-          : '';
-      const recorder = new MediaRecorder(
-        stream,
-        preferredMime ? { mimeType: preferredMime, audioBitsPerSecond: 56000 } : { audioBitsPerSecond: 56000 }
-      );
-      chunksRef.current = [];
-      recStartMsRef.current = Date.now();
-      liveTranscriptRef.current = '';
-      setRecSeconds(0);
-      setIsWarning10s(false);
-      setActiveRound(roundNum);
-      setIsRecording(true);
-
-      try {
-        const SpeechCtor =
-          (window as unknown as { SpeechRecognition?: new () => SpeechRecInstance }).SpeechRecognition ||
-          (window as unknown as { webkitSpeechRecognition?: new () => SpeechRecInstance })
-            .webkitSpeechRecognition;
-        if (SpeechCtor) {
-          const sr = new SpeechCtor();
-          sr.lang = 'en-US';
-          sr.continuous = true;
-          sr.interimResults = true;
-          sr.onresult = (ev) => {
-            const parts: string[] = [];
-            for (let i = 0; i < ev.results.length; i++) {
-              const t = ev.results[i]?.[0]?.transcript;
-              if (t) parts.push(t);
-            }
-            const joined = parts.join(' ').trim();
-            liveTranscriptRef.current = joined;
-            setRoundTranscripts((prev) => ({ ...prev, [roundNum]: joined }));
-          };
-          sr.onerror = () => {};
-          sr.start();
-          speechRecRef.current = sr;
-        }
-      } catch {
-        // Offline / Safari fallback
-      }
-
-      recorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) chunksRef.current.push(e.data);
-      };
-      recorder.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const actualMime = recorder.mimeType || preferredMime || 'audio/mp4';
-        const blob = new Blob(chunksRef.current, { type: actualMime });
-        const durSec = Math.max(1, Math.round((Date.now() - recStartMsRef.current) / 1000));
-
+  const recorder = useAudioRecorder({
+    itemKey: topic.itemId,
+    enableSpeechRecognition: true,
+    warningLeadSeconds: 10,
+    onTranscript: (joined, tag) => {
+      const r = (Number(tag) || activeRoundRef.current) as 1 | 2 | 3;
+      roundTranscriptsRef.current = { ...roundTranscriptsRef.current, [r]: joined };
+      setRoundTranscripts((prev) => ({ ...prev, [r]: joined }));
+    },
+    onRecorded: (res) => {
+      const roundNum = (Number(res.tag) || activeRoundRef.current) as 1 | 2 | 3;
+      const durSec = Math.max(1, Math.round(res.durationSec));
+      const transcriptText =
+        res.transcript || roundTranscriptsRef.current[roundNum] || undefined;
+      void (async () => {
         await saveSpeakingTakeWithRetention({
-          topicId: topic.itemId,
+          topicId: topicIdRef.current,
           slotKey: `f432_r${roundNum}`,
-          blob,
-          mimeType: actualMime,
+          blob: res.blob,
+          mimeType: res.mimeType,
           durationSec: durSec,
-          transcript: liveTranscriptRef.current || roundTranscripts[roundNum] || undefined,
+          transcript: transcriptText,
+          vadMetrics: res.vadMetrics,
         });
         await recordPracticeActivity({
           field: 'outputCount',
@@ -191,8 +110,6 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
         });
 
         setRoundDurations((prev) => ({ ...prev, [roundNum]: durSec }));
-        setIsRecording(false);
-        setIsWarning10s(false);
         if (roundNum === 3) {
           playMilestoneChord();
           onNotify('🎉 4-3-2 三轮提速复述全部完成！查看下方语速与停顿率对比。');
@@ -201,26 +118,37 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
           setActiveRound((roundNum + 1) as 2 | 3);
           onNotify(`第 ${roundNum} 轮已完成（${durSec}s），准备进入第 ${roundNum + 1} 轮压缩提速！`);
         }
-      };
+      })();
+    },
+    onError: (reason, err) => {
+      if (reason === 'unsupported') {
+        onNotify('当前浏览器不支持麦克风录音；你仍可在下方粘贴/听写转写文本测算三轮语速对比。');
+      } else {
+        onNotify('未能启动麦克风：' + (err instanceof Error ? err.message : String(err || '权限被拒绝')));
+      }
+    },
+  });
 
-      recorderRef.current = recorder;
-      recorder.start();
+  const isRecording = recorder.isRecording;
+  const recSeconds = recorder.elapsedSeconds;
+  const isWarning10s = recorder.isWarningLast10s;
 
-      stopCountdownRef.current = startRecordingCountdown({
-        maxSec: spec.durations[roundNum - 1],
-        onTick: ({ elapsedSec, isWarning }) => {
-          setRecSeconds(elapsedSec);
-          setIsWarning10s(isWarning);
-        },
-        onAutoStop: () => stopRecording(),
-      });
-    } catch (err) {
-      setIsRecording(false);
-      onNotify('未能启动麦克风：' + (err instanceof Error ? err.message : String(err)));
-    }
+  const stopRecording = () => {
+    recorder.stopRecording();
+  };
+
+  const startRoundRecording = async (roundNum: 1 | 2 | 3) => {
+    setActiveRound(roundNum);
+    activeRoundRef.current = roundNum;
+    await recorder.startRecording({
+      maxSeconds: spec.durations[roundNum - 1],
+      tag: String(roundNum),
+      enableSpeechRecognition: true,
+    });
   };
 
   const handleSaveRoundTranscript = async (roundNum: 1 | 2 | 3, text: string) => {
+    roundTranscriptsRef.current = { ...roundTranscriptsRef.current, [roundNum]: text };
     setRoundTranscripts((prev) => ({ ...prev, [roundNum]: text }));
     const latest = existingTakes
       .filter((t) => t.slotKey === `f432_r${roundNum}`)

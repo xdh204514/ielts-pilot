@@ -10,7 +10,7 @@ import type { V8ParaphraseBank } from '../types/v8';
 interface TopicPersonalLexiconPanelProps {
   topicTag?: string;
   resetKey: string;
-  accent?: 'en-GB' | 'en-AU';
+  accent?: 'en-GB' | 'en-US' | 'en-AU';
   onNotify?: (msg: string) => void;
 }
 

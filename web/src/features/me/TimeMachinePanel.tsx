@@ -11,23 +11,21 @@ import {
   type TimeMachinePromptSpec,
 } from '../../engine/timeMachineMetrics';
 import { loadLookupDictionary, type LookupDictPack } from '../../engine/wordLookup';
-import { saveSpeakingTakeWithRetention, startRecordingCountdown } from '../speaking/speakingTimer';
-import type { SpeakingTakeRecord } from '../../types/pack';
+import { useAudioRecorder } from '../../engine/useAudioRecorder';
+import { saveSpeakingTakeWithRetention } from '../speaking/speakingTimer';
+import type { LocalAcousticVadMetrics, SpeakingTakeRecord } from '../../types/pack';
 import type { TimeMachineSnapshotRecord } from '../../types/v8';
 
 interface TimeMachinePanelProps {
   onNotify: (msg: string) => void;
 }
 
-type SpeechRecInstance = {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-};
+interface PendingTimeMachineAudioTake {
+  blob: Blob;
+  mimeType: string;
+  durationSec: number;
+  vadMetrics: LocalAcousticVadMetrics;
+}
 
 const AudioClipPlayer: React.FC<{ take?: SpeakingTakeRecord }> = ({ take }) => {
   const [url, setUrl] = useState<string | null>(null);
@@ -86,16 +84,17 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
   const [draftText, setDraftText] = useState('');
   const [elapsedSec, setElapsedSec] = useState(0);
   const [timerRunning, setTimerRunning] = useState(false);
-  const [isRecording, setIsRecording] = useState(false);
-  const [pendingAudioTakeId, setPendingAudioTakeId] = useState<string | undefined>(undefined);
+  const [hasPendingAudioTake, setHasPendingAudioTake] = useState(false);
   const [compareMode, setCompareMode] = useState<'writing' | 'speaking'>('writing');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-  const recorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
-  const recStartMsRef = useRef<number>(0);
-  const stopCountdownRef = useRef<(() => void) | null>(null);
-  const speechRecRef = useRef<SpeechRecInstance | null>(null);
+  const draftTextRef = useRef('');
+  const pendingAudioTakeRef = useRef<PendingTimeMachineAudioTake | null>(null);
+
+  const setDraftTextSynced = (next: string) => {
+    draftTextRef.current = next;
+    setDraftText(next);
+  };
 
   useEffect(() => {
     let alive = true;
@@ -106,12 +105,47 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
       .catch(() => {});
     return () => {
       alive = false;
-      stopCountdownRef.current?.();
-      try {
-        speechRecRef.current?.stop();
-      } catch {}
+      pendingAudioTakeRef.current = null;
     };
   }, []);
+
+  const recorder = useAudioRecorder({
+    itemKey: activePrompt ? activePrompt.promptId : 'idle',
+    enableSpeechRecognition: true,
+    onTranscript: (joined) => {
+      setDraftTextSynced(joined);
+    },
+    onRecorded: (res) => {
+      const durSec = Math.max(1, Math.round(res.durationSec));
+      if (res.transcript && !draftTextRef.current.trim()) {
+        setDraftTextSynced(res.transcript);
+      }
+      pendingAudioTakeRef.current = {
+        blob: res.blob,
+        mimeType: res.mimeType,
+        durationSec: durSec,
+        vadMetrics: res.vadMetrics,
+      };
+      setHasPendingAudioTake(true);
+      setElapsedSec(durSec);
+      onNotify(`原声录音已采集（${durSec}s），请核对转写文本后点击「封存快照」。`);
+    },
+    onError: (reason, err) => {
+      if (reason === 'unsupported') {
+        onNotify('当前浏览器未开放麦克风录音权限；你仍可手动输入/听写英文转写保存裸说快照。');
+      } else {
+        onNotify('未能启动麦克风：' + (err instanceof Error ? err.message : String(err || '权限被拒绝')));
+      }
+    },
+  });
+
+  const isRecording = recorder.isRecording;
+
+  useEffect(() => {
+    if (recorder.isRecording) {
+      setElapsedSec(recorder.elapsedSeconds);
+    }
+  }, [recorder.isRecording, recorder.elapsedSeconds]);
 
   useEffect(() => {
     if (!timerRunning || !activePrompt || activePrompt.mode !== 'writing') return;
@@ -162,104 +196,27 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
       : null;
 
   const stopSpeakingRecording = () => {
-    stopCountdownRef.current?.();
-    stopCountdownRef.current = null;
-    try {
-      speechRecRef.current?.stop();
-    } catch {}
-    speechRecRef.current = null;
-    if (recorderRef.current && recorderRef.current.state !== 'inactive') {
-      recorderRef.current.stop();
-    }
+    recorder.stopRecording();
   };
 
   const startSpeakingBareRecording = async (prompt: TimeMachinePromptSpec) => {
-    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      onNotify('当前浏览器未开放麦克风录音权限；你仍可手动输入/听写英文转写保存裸说快照。');
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const preferredMime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-        ? 'audio/webm;codecs=opus'
-        : MediaRecorder.isTypeSupported('audio/mp4')
-          ? 'audio/mp4'
-          : '';
-      const recorder = new MediaRecorder(
-        stream,
-        preferredMime ? { mimeType: preferredMime, audioBitsPerSecond: 56000 } : { audioBitsPerSecond: 56000 }
-      );
-      chunksRef.current = [];
-      recStartMsRef.current = Date.now();
-      setElapsedSec(0);
-      setIsRecording(true);
-
-      try {
-        const SpeechCtor =
-          (window as unknown as { SpeechRecognition?: new () => SpeechRecInstance }).SpeechRecognition ||
-          (window as unknown as { webkitSpeechRecognition?: new () => SpeechRecInstance })
-            .webkitSpeechRecognition;
-        if (SpeechCtor) {
-          const sr = new SpeechCtor();
-          sr.lang = 'en-US';
-          sr.continuous = true;
-          sr.interimResults = true;
-          sr.onresult = (ev) => {
-            const parts: string[] = [];
-            for (let i = 0; i < ev.results.length; i++) {
-              const t = ev.results[i]?.[0]?.transcript;
-              if (t) parts.push(t);
-            }
-            setDraftText(parts.join(' ').trim());
-          };
-          sr.onerror = () => {};
-          sr.start();
-          speechRecRef.current = sr;
-        }
-      } catch {}
-
-      recorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) chunksRef.current.push(e.data);
-      };
-      recorder.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const actualMime = recorder.mimeType || preferredMime || 'audio/mp4';
-        const blob = new Blob(chunksRef.current, { type: actualMime });
-        const durSec = Math.max(1, Math.round((Date.now() - recStartMsRef.current) / 1000));
-        const saved = await saveSpeakingTakeWithRetention({
-          topicId: `time_machine:${prompt.promptId}`,
-          slotKey: `tm_${Date.now()}`,
-          blob,
-          mimeType: actualMime,
-          durationSec: durSec,
-          transcript: draftText || undefined,
-        });
-        await db.speakingTakes.update(saved.takeId, {
-          pinned: true,
-          updatedAt: nextMonotonicTimestamp(saved.updatedAt),
-        });
-        setPendingAudioTakeId(saved.takeId);
-        setElapsedSec(durSec);
-        setIsRecording(false);
-        onNotify(`原声录音已采集（${durSec}s），请核对转写文本后点击「封存快照」。`);
-      };
-
-      recorderRef.current = recorder;
-      recorder.start();
-      stopCountdownRef.current = startRecordingCountdown({
-        maxSec: prompt.durationSec,
-        onTick: ({ elapsedSec: sec }) => setElapsedSec(sec),
-        onAutoStop: () => stopSpeakingRecording(),
-      });
-    } catch (err) {
-      setIsRecording(false);
-      onNotify('未能启动麦克风：' + (err instanceof Error ? err.message : String(err)));
-    }
+    pendingAudioTakeRef.current = null;
+    setHasPendingAudioTake(false);
+    setElapsedSec(0);
+    await recorder.startRecording({
+      maxSeconds: prompt.durationSec,
+      enableSpeechRecognition: true,
+    });
   };
 
   const handleSaveSnapshot = async () => {
     if (!activePrompt) return;
-    if (draftText.trim().length < 20) {
+    if (recorder.isRecording) {
+      onNotify('请先停止裸说录音，核对转写文本后再封存快照。');
+      return;
+    }
+    const finalDraftText = draftTextRef.current.trim();
+    if (finalDraftText.length < 20) {
       onNotify('请先完成至少几句英文裸写或裸说转写（≥ 20 字符），再封存时光机快照。');
       return;
     }
@@ -268,13 +225,39 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
     const userCollocPhrases = enrolledCollocs
       .filter((c) => !activePrompt.topicTag || c.snapshot.topicTag === activePrompt.topicTag)
       .map((c) => c.snapshot.word);
+    const effectiveDurationSec = Math.max(
+      1,
+      pendingAudioTakeRef.current?.durationSec ||
+        elapsedSec ||
+        (activePrompt.mode === 'speaking' ? 60 : 300)
+    );
     const metrics = computeTimeMachineMetrics({
       mode: activePrompt.mode,
-      text: draftText,
-      durationSec: Math.max(1, elapsedSec || (activePrompt.mode === 'speaking' ? 60 : 300)),
+      text: finalDraftText,
+      durationSec: effectiveDurationSec,
       dict: loadedDict,
       targetCollocations: [...activePrompt.benchmarkCollocations, ...userCollocPhrases],
     });
+
+    // Only persist & pin the audio recording into IndexedDB when sealing the snapshot!
+    let sealedAudioTakeId: string | undefined;
+    const pendingTake = pendingAudioTakeRef.current;
+    if (activePrompt.mode === 'speaking' && pendingTake) {
+      const saved = await saveSpeakingTakeWithRetention({
+        topicId: `time_machine:${activePrompt.promptId}`,
+        slotKey: `tm_${Date.now()}`,
+        blob: pendingTake.blob,
+        mimeType: pendingTake.mimeType,
+        durationSec: pendingTake.durationSec,
+        transcript: finalDraftText,
+        vadMetrics: pendingTake.vadMetrics,
+      });
+      await db.speakingTakes.update(saved.takeId, {
+        pinned: true,
+        updatedAt: nextMonotonicTimestamp(saved.updatedAt),
+      });
+      sealedAudioTakeId = saved.takeId;
+    }
 
     const record: TimeMachineSnapshotRecord = {
       snapshotId: `tm_${generateUuidV7()}`,
@@ -283,9 +266,9 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
       promptTitle: activePrompt.title,
       topicTag: activePrompt.topicTag,
       createdAt: Date.now(),
-      durationSec: Math.max(1, elapsedSec || (activePrompt.mode === 'speaking' ? 60 : 300)),
-      rawText: draftText.trim(),
-      audioTakeId: pendingAudioTakeId,
+      durationSec: effectiveDurationSec,
+      rawText: finalDraftText,
+      audioTakeId: sealedAudioTakeId,
       metrics,
     };
 
@@ -293,11 +276,13 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
     await recordPracticeActivity({ field: 'outputCount', delta: 1 });
     playMilestoneChord();
     setCompareMode(activePrompt.mode);
+    recorder.clearRecording();
+    pendingAudioTakeRef.current = null;
+    setHasPendingAudioTake(false);
     setActivePrompt(null);
-    setDraftText('');
+    setDraftTextSynced('');
     setElapsedSec(0);
     setTimerRunning(false);
-    setPendingAudioTakeId(undefined);
     onNotify('⏳ 阶段对比记录已保存！可在下方并排对比历史进步情况。');
   };
 
@@ -348,11 +333,12 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
                 key={p.promptId}
                 type="button"
                 onClick={() => {
+                  pendingAudioTakeRef.current = null;
+                  setHasPendingAudioTake(false);
                   setActivePrompt(p);
-                  setDraftText('');
+                  setDraftTextSynced('');
                   setElapsedSec(0);
                   setTimerRunning(p.mode === 'writing');
-                  setPendingAudioTakeId(undefined);
                 }}
                 className="px-3 py-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/8 hover:bg-indigo-600 hover:text-white text-indigo-700 dark:text-indigo-300 font-bold inline-flex items-center gap-1 transition"
               >
@@ -383,7 +369,10 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
               <button
                 type="button"
                 onClick={() => {
-                  stopSpeakingRecording();
+                  recorder.clearRecording();
+                  pendingAudioTakeRef.current = null;
+                  setHasPendingAudioTake(false);
+                  setDraftTextSynced('');
                   setActivePrompt(null);
                   setTimerRunning(false);
                 }}
@@ -422,12 +411,12 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
                   className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold inline-flex items-center gap-1.5"
                 >
                   <Mic className="w-3.5 h-3.5" />
-                  <span>{pendingAudioTakeId ? '重新采集原声录音' : '开始 2 分钟原声裸说'}</span>
+                  <span>{hasPendingAudioTake ? '重新采集原声录音' : '开始 2 分钟原声裸说'}</span>
                 </button>
               )}
-              {pendingAudioTakeId && (
+              {hasPendingAudioTake && (
                 <span className="text-emerald-700 dark:text-emerald-300 font-bold">
-                  ✓ 原声已保存并自动钉住，支持未来与 Day 30 / Day 60 并排回听
+                  ✓ 原声已在内存就绪，点击下方「封存本次时光机快照」后正式保存并钉住
                 </span>
               )}
             </div>
@@ -441,7 +430,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
             data-time-up={isTimeUp ? 'true' : undefined}
             onChange={(e) => {
               if (isTimeUp) return;
-              setDraftText(e.target.value);
+              setDraftTextSynced(e.target.value);
             }}
             spellCheck={false}
             autoCorrect="off"

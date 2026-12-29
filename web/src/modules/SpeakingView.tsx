@@ -10,14 +10,12 @@ import {
   recordPracticeActivity,
 } from '../db/db';
 import { playSuccessDing } from '../engine/soundEffects';
+import { useAudioRecorder } from '../engine/useAudioRecorder';
 import {
   SpeakingSlotCard,
   type SpeakingSlotDefinition,
 } from '../features/speaking/SpeakingSlotCard';
-import {
-  saveSpeakingTakeWithRetention,
-  startRecordingCountdown,
-} from '../features/speaking/speakingTimer';
+import { saveSpeakingTakeWithRetention } from '../features/speaking/speakingTimer';
 
 const Part2TopicTreePanel = lazyWithRetry(() =>
   import('../features/speaking/Part2TopicTreePanel').then((m) => ({
@@ -36,16 +34,6 @@ interface SpeakingViewProps {
   onNotify: (msg: string) => void;
   onCompleteFlow?: () => void;
 }
-
-type SpeechRecInstance = {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-};
 
 export const SpeakingView: React.FC<SpeakingViewProps> = ({
   activeLessonId,
@@ -82,21 +70,14 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
   const [keywords, setKeywords] = useState('');
   const [showSampleKeywords, setShowSampleKeywords] = useState(false);
   const [showHiddenNotes, setShowHiddenNotes] = useState(false);
-  const [activeSlot, setActiveSlot] = useState<string | null>(null);
-  const [recSeconds, setRecSeconds] = useState(0);
-  const [isWarning10s, setIsWarning10s] = useState(false);
-  const [liveTranscript, setLiveTranscript] = useState('');
-  const [wakeLockOn, setWakeLockOn] = useState(false);
   const [lowStorageMb, setLowStorageMb] = useState<number | null>(null);
   const [addedCollocs, setAddedCollocs] = useState<Record<string, boolean>>({});
 
-  const recorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
-  const recStartMsRef = useRef<number>(0);
-  const stopCountdownRef = useRef<(() => void) | null>(null);
-  const speechRecRef = useRef<SpeechRecInstance | null>(null);
-  const liveTranscriptRef = useRef<string>('');
-  const wakeLockRef = useRef<{ release: () => Promise<void> } | null>(null);
+  const recordingContextRef = useRef<{
+    topicId: string;
+    slotKey: string;
+    lessonId?: string;
+  } | null>(null);
 
   const filteredTopics = useMemo(() => {
     const list = allTopics || [];
@@ -125,14 +106,55 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
 
   useEffect(() => {
     void checkStorageQuota();
-    return () => {
-      stopCountdownRef.current?.();
-      try {
-        speechRecRef.current?.stop();
-      } catch {}
-      void wakeLockRef.current?.release?.();
-    };
   }, []);
+
+  const recorder = useAudioRecorder({
+    itemKey: currentTopic?.itemId || 'none',
+    enableSpeechRecognition: true,
+    warningLeadSeconds: 10,
+    onRecorded: (res) => {
+      const ctx = recordingContextRef.current;
+      recordingContextRef.current = null;
+      if (!ctx) return;
+      const durSec = Math.max(1, Math.round(res.durationSec));
+      void (async () => {
+        await saveSpeakingTakeWithRetention({
+          topicId: ctx.topicId,
+          slotKey: ctx.slotKey,
+          lessonId: ctx.lessonId,
+          blob: res.blob,
+          mimeType: res.mimeType,
+          durationSec: durSec,
+          transcript: res.transcript || undefined,
+          vadMetrics: res.vadMetrics,
+        });
+        await recordPracticeActivity({
+          field: 'outputCount',
+          delta: 1,
+          completedStepId: buildFlowStepId('speaking'),
+        });
+        await checkStorageQuota();
+        playSuccessDing();
+        onNotify(`录音已保存（${durSec} 秒），支持「起点 vs 最新版」并排对比回听！`);
+      })();
+    },
+    onError: (reason, err) => {
+      recordingContextRef.current = null;
+      if (reason === 'unsupported') {
+        onNotify('当前浏览器未开放麦克风录音权限');
+      } else {
+        onNotify(
+          '未能启动麦克风：' + (err instanceof Error ? err.message : String(err || '权限被拒绝'))
+        );
+      }
+    },
+  });
+
+  const activeSlot = recorder.isRecording ? recorder.activeTag : null;
+  const recSeconds = recorder.elapsedSeconds;
+  const isWarning10s = recorder.isWarningLast10s;
+  const liveTranscript = recorder.liveTranscript;
+  const wakeLockOn = recorder.wakeLockActive;
 
   useEffect(() => {
     if (!currentTopic) return;
@@ -226,147 +248,24 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
   }, [currentTopic]);
 
   const stopSlotRecording = () => {
-    stopCountdownRef.current?.();
-    stopCountdownRef.current = null;
-    try {
-      speechRecRef.current?.stop();
-    } catch {}
-    speechRecRef.current = null;
-    if (recorderRef.current && recorderRef.current.state !== 'inactive') {
-      recorderRef.current.stop();
-    }
+    recorder.stopRecording();
   };
 
   const startSlotRecording = async (slot: SpeakingSlotDefinition) => {
     if (!currentTopic) return;
-    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      onNotify('当前浏览器未开放麦克风录音权限');
-      return;
-    }
-
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      try {
-        const nav = navigator as Navigator & {
-          wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
-        };
-        if (nav.wakeLock) {
-          wakeLockRef.current = await nav.wakeLock.request('screen');
-          setWakeLockOn(true);
-        }
-      } catch {
-        setWakeLockOn(false);
-      }
-
-      const preferredMime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-        ? 'audio/webm;codecs=opus'
-        : MediaRecorder.isTypeSupported('audio/mp4')
-          ? 'audio/mp4'
-          : '';
-      const recorder = new MediaRecorder(
-        stream,
-        preferredMime ? { mimeType: preferredMime, audioBitsPerSecond: 56000 } : { audioBitsPerSecond: 56000 }
-      );
-
-      chunksRef.current = [];
-      recStartMsRef.current = Date.now();
-      liveTranscriptRef.current = '';
-      setLiveTranscript('');
-      setRecSeconds(0);
-      setIsWarning10s(false);
-      setActiveSlot(slot.key);
-
-      // E3: Best-effort browser SpeechRecognition (gracefully degrades offline/iPad)
-      try {
-        const SpeechCtor = (
-          window as unknown as {
-            SpeechRecognition?: new () => SpeechRecInstance;
-            webkitSpeechRecognition?: new () => SpeechRecInstance;
-          }
-        ).SpeechRecognition ||
-          (
-            window as unknown as {
-              webkitSpeechRecognition?: new () => SpeechRecInstance;
-            }
-          ).webkitSpeechRecognition;
-        if (SpeechCtor) {
-          const sr = new SpeechCtor();
-          sr.lang = 'en-US';
-          sr.continuous = true;
-          sr.interimResults = true;
-          sr.onresult = (ev) => {
-            const parts: string[] = [];
-            for (let i = 0; i < ev.results.length; i++) {
-              const t = ev.results[i]?.[0]?.transcript;
-              if (t) parts.push(t);
-            }
-            const joined = parts.join(' ').trim();
-            liveTranscriptRef.current = joined;
-            setLiveTranscript(joined);
-          };
-          sr.onerror = () => {};
-          sr.start();
-          speechRecRef.current = sr;
-        }
-      } catch {
-        // Fallback to manual / iOS keyboard dictation
-      }
-
-      const topicSnapshot = currentTopic;
-      recorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) chunksRef.current.push(e.data);
-      };
-
-      recorder.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        try {
-          await wakeLockRef.current?.release();
-        } catch {}
-        wakeLockRef.current = null;
-        setWakeLockOn(false);
-
-        const actualMime = recorder.mimeType || preferredMime || 'audio/mp4';
-        const blob = new Blob(chunksRef.current, { type: actualMime });
-        const durSec = Math.max(1, Math.round((Date.now() - recStartMsRef.current) / 1000));
-
-        await saveSpeakingTakeWithRetention({
-          topicId: topicSnapshot.itemId,
-          slotKey: slot.key,
-          lessonId: activeLessonId,
-          blob,
-          mimeType: actualMime,
-          durationSec: durSec,
-          transcript: liveTranscriptRef.current,
-        });
-
-        await recordPracticeActivity({
-          field: 'outputCount',
-          delta: 1,
-          completedStepId: buildFlowStepId('speaking'),
-        });
-        await checkStorageQuota();
-
-        setActiveSlot(null);
-        setIsWarning10s(false);
-        playSuccessDing();
-        onNotify(`录音已保存（${durSec} 秒），支持「起点 vs 最新版」并排对比回听！`);
-      };
-
-      recorderRef.current = recorder;
-      recorder.start();
-
-      // E5: Auto-stop exactly at slot.maxSec with last-10s color warning
-      stopCountdownRef.current = startRecordingCountdown({
-        maxSec: slot.maxSec,
-        onTick: ({ elapsedSec, isWarning }) => {
-          setRecSeconds(elapsedSec);
-          setIsWarning10s(isWarning);
-        },
-        onAutoStop: () => stopSlotRecording(),
-      });
-    } catch (err) {
-      setActiveSlot(null);
-      onNotify('未能启动麦克风：' + (err instanceof Error ? err.message : String(err)));
+    recordingContextRef.current = {
+      topicId: currentTopic.itemId,
+      slotKey: slot.key,
+      lessonId: activeLessonId,
+    };
+    const started = await recorder.startRecording({
+      maxSeconds: slot.maxSec,
+      tag: slot.key,
+      enableSpeechRecognition: true,
+      enableWakeLock: true,
+    });
+    if (!started) {
+      recordingContextRef.current = null;
     }
   };
 

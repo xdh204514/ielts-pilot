@@ -223,11 +223,11 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
             <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="font-bold">默认发音口音与精听语速</div>
-                <div className="text-xs sm:text-sm text-slate-500">支持英式 RP 与澳式发音切换</div>
+                <div className="text-xs sm:text-sm text-slate-500">支持英式 RP、美式 GA 与澳式发音切换</div>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
                 <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
-                  {(['en-GB', 'en-AU'] as const).map((acc) => (
+                  {(['en-GB', 'en-US', 'en-AU'] as const).map((acc) => (
                     <button
                       key={acc}
                       type="button"
@@ -238,7 +238,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                           : 'text-slate-500'
                       }`}
                     >
-                      {acc === 'en-GB' ? '英音 (UK)' : '澳音 (AU)'}
+                      {acc === 'en-GB' ? '英音 (UK)' : acc === 'en-US' ? '美音 (US)' : '澳音 (AU)'}
                     </button>
                   ))}
                 </div>

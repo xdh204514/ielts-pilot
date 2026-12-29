@@ -120,7 +120,7 @@ function sentenceHasConnector(sentenceText: string): boolean {
   const lower = sentenceText.toLowerCase();
   for (const c of ACADEMIC_CONNECTORS) {
     const escaped = c.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (new RegExp(`(?<![a-z])${escaped}(?![a-z])`, 'i').test(lower)) {
+    if (new RegExp(`(?:^|[^a-z])${escaped}(?![a-z])`, 'i').test(lower)) {
       return true;
     }
   }

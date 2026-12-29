@@ -1,4 +1,4 @@
-// Cloudflare Pages Edge Function: GET /api/tts?text=...&accent=en-GB|en-AU
+// Cloudflare Pages Edge Function: GET /api/tts?text=...&accent=en-GB|en-US|en-AU
 // H3 Hardened: Origin/Referer allowlist + echoed CORS + caches.default + per-IP sliding-window rate limit.
 
 const ALLOWED_EXACT_ORIGINS = new Set([
@@ -140,7 +140,9 @@ export async function onRequestGet(context) {
   }
 
   const rawText = (reqUrl.searchParams.get('text') || '').replace(/\s+/g, ' ').trim();
-  const accent = reqUrl.searchParams.get('accent') === 'en-AU' ? 'en-AU' : 'en-GB';
+  const rawAccent = reqUrl.searchParams.get('accent');
+  const accent =
+    rawAccent === 'en-AU' ? 'en-AU' : rawAccent === 'en-US' ? 'en-US' : 'en-GB';
 
   if (!rawText) {
     return new Response('Missing text', { status: 400, headers: corsHeaders });
@@ -169,8 +171,8 @@ export async function onRequestGet(context) {
     }
   }
 
-  const tl = accent === 'en-AU' ? 'en-AU' : 'en-GB';
-  const lan = accent === 'en-AU' ? 'en' : 'uk';
+  const tl = accent === 'en-AU' ? 'en-AU' : accent === 'en-US' ? 'en-US' : 'en-GB';
+  const lan = accent === 'en-GB' ? 'uk' : 'en';
 
   const upstreams = [
     `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=${tl}&q=${encodeURIComponent(text)}`,

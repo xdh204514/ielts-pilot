@@ -4,7 +4,7 @@
  * Computes objective fluency & lexical indicators from a speaking transcript:
  *   - Word count
  *   - Speech rate (WPM = words per minute, using actual recording duration)
- *   - Filler words count & list (um, uh, er, ah, like, you know, I mean, basically, actually)
+ *   - Filler words count & list (um, uh, er, ah, you know, I mean, kind of, sort of, basically, actually)
  *   - Repeated content words (>= 4 occurrences, excluding stopwords)
  *
  * Strictly NEVER outputs a pronunciation score (cannot evaluate pronunciation from text).
@@ -52,7 +52,6 @@ const FILLER_PHRASES = [
   'erm',
   'ah',
   'hmm',
-  'like',
   'basically',
   'actually',
   'literally',
@@ -91,7 +90,7 @@ export function analyzeSpeakingTranscript(
   let fillerTotal = 0;
   for (const phrase of FILLER_PHRASES) {
     const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp(`(?<![a-z])${escaped}(?![a-z])`, 'g');
+    const re = new RegExp(`(?:^|[^a-z])${escaped}(?![a-z])`, 'g');
     const matches = lower.match(re);
     if (matches && matches.length > 0) {
       fillersFound.push({ phrase, count: matches.length });

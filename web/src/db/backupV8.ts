@@ -81,9 +81,8 @@ const UserProfileBackupV8Schema = UserProfileRecordSchema.extend({
   dailyMinutes: DailyMinutesV8Schema.default(30),
   defaultSpeed: z.union([z.literal(1.0), z.literal(1.2), z.literal(1.4)]).default(1.2),
   accent: z
-    .enum(['en-GB', 'en-AU', 'en-US'])
-    .default('en-GB')
-    .transform((a): 'en-GB' | 'en-AU' => (a === 'en-US' ? 'en-GB' : a)),
+    .enum(['en-GB', 'en-US', 'en-AU'])
+    .default('en-GB'),
   importedPacks: UserProfileRecordSchema.shape.importedPacks.default([]),
   streakDays: z.number().int().nonnegative().default(0),
   lastActiveDayKey: z.string().default(''),

@@ -62,7 +62,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   const [mode, setMode] = useState<'auto' | 'follow' | 'masked' | 'blind'>('auto');
   const [showFollowLetters, setShowFollowLetters] = useState(false);
   const [speed, setSpeed] = useState<1.0 | 1.2 | 1.4>(profile?.defaultSpeed || 1.2);
-  const [accent, setAccent] = useState<'en-GB' | 'en-AU'>(profile?.accent || 'en-GB');
+  const [accent, setAccent] = useState<'en-GB' | 'en-US' | 'en-AU'>(profile?.accent || 'en-GB');
 
   const [idx, setIdx] = useState(0);
   const [typed, setTyped] = useState('');
@@ -166,7 +166,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   const currentItem = activeItems.length > 0 ? activeItems[idx % activeItems.length] : null;
 
   const speakCurrent = useCallback(
-    (overrideSpeed?: number, overrideAccent?: 'en-GB' | 'en-AU') => {
+    (overrideSpeed?: number, overrideAccent?: 'en-GB' | 'en-US' | 'en-AU') => {
       if (!currentItem) return;
       const hasContext = Boolean(currentItem.contextBefore || currentItem.contextAfter);
       playPronunciation({

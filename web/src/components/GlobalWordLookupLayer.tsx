@@ -17,7 +17,7 @@ import {
 } from '../engine/wordLookup';
 
 interface GlobalWordLookupLayerProps {
-  accent?: 'en-GB' | 'en-AU';
+  accent?: 'en-GB' | 'en-US' | 'en-AU';
   onNotify: (msg: string) => void;
   onCardEnrolled?: () => void;
 }

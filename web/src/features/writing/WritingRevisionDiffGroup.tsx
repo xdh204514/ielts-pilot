@@ -24,7 +24,10 @@ export const WritingRevisionDiffGroup: React.FC = () => {
   );
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 text-xs sm:text-sm">
+    <div
+      data-writing-revision-diff-group="true"
+      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 text-xs sm:text-sm"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
@@ -35,7 +38,7 @@ export const WritingRevisionDiffGroup: React.FC = () => {
           </p>
         </div>
 
-        {pairs.length > 1 && (
+        {pairs.length > 1 ? (
           <select
             value={activePair.v2.draftId}
             onChange={(e) => setSelectedV2Id(e.target.value)}
@@ -47,6 +50,10 @@ export const WritingRevisionDiffGroup: React.FC = () => {
               </option>
             ))}
           </select>
+        ) : (
+          <span className="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">
+            [{activePair.v2.taskType.toUpperCase()}] {activePair.v2.promptTitle}
+          </span>
         )}
       </div>
 
@@ -161,3 +168,5 @@ export const WritingRevisionDiffGroup: React.FC = () => {
     </div>
   );
 };
+
+export default WritingRevisionDiffGroup;

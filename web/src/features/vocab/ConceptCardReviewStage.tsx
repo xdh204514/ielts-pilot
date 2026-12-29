@@ -73,7 +73,7 @@ export function renderHighlightedExampleSentence(
 
 interface ConceptCardReviewStageProps {
   card: FsrsCardRecord;
-  accent?: 'en-GB' | 'en-AU';
+  accent?: 'en-GB' | 'en-US' | 'en-AU';
   isPracticeAhead?: boolean;
   onCommitGrade: (params: {
     ratingNum: 1 | 3 | 4;

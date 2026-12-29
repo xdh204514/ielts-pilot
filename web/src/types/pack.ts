@@ -28,6 +28,9 @@ import type {
   WritingSentenceRevisionSchema,
 } from './v8';
 
+export const TtsAccentSchema = z.enum(['en-GB', 'en-US', 'en-AU']);
+export type TtsAccent = z.infer<typeof TtsAccentSchema>;
+
 export type {
   AudioBlobRecord,
   AudioUploadStatus,

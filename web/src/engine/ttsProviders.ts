@@ -1,6 +1,7 @@
 // H1 & H2: Multi-Provider TTS Abstraction with 2-Strike 10-Minute Circuit Breaker & System-Only Mode
 
 export type TtsSourceMode = 'auto' | 'system_only';
+export type TtsAccent = 'en-GB' | 'en-US' | 'en-AU';
 
 export interface TtsCandidateSource {
   providerId: string;
@@ -110,13 +111,17 @@ export function getConfiguredTtsEndpoints(rawEnv?: string): string[] {
 }
 
 /**
- * H1 #4 Playback Chain:
- *  - Single word: Youdao -> Baidu -> Configured Custom TTS Endpoints -> System Speech
- *  - Multi-word phrase / sentence: Baidu -> Configured Custom TTS Endpoints -> System Speech
+ * V9 CORS-First & Strict Three-Accent Playback Chain:
+ *  1. Cacheable CORS `/api/tts` endpoints FIRST (`corsFetchable: true`) for all accents (`en-GB` / `en-US` / `en-AU`)
+ *     so Workbox `CacheFirst` caches played TTS audio for genuine offline replay!
+ *  2. Strict opaque fallbacks (never cached by SW):
+ *     - `'en-GB'`: Youdao `type=1` (single word) — never misroutes US/Baidu voices as UK!
+ *     - `'en-US'`: Youdao `type=2` (single word) -> Baidu `lan=en`
+ *     - `'en-AU'`: zero US/UK opaque misrouting (falls through directly to native Web Speech `en-AU` -> `en-GB` voice)
  */
 export function buildHealthyTtsCandidates(
   chunk: string,
-  accent: 'en-GB' | 'en-AU',
+  accent: TtsAccent,
   options?: {
     nowMs?: number;
     rawEndpointsEnv?: string;
@@ -131,27 +136,10 @@ export function buildHealthyTtsCandidates(
   const nowMs = options?.nowMs ?? Date.now();
   const encoded = encodeURIComponent(chunk);
   const isSingleWord = !/\s/.test(chunk) && /^[a-zA-Z][a-zA-Z'-]{0,34}$/.test(chunk);
-  const youdaoType = accent === 'en-GB' ? 1 : 2;
-  const baiduLan = accent === 'en-GB' ? 'uk' : 'en';
 
   const candidates: TtsCandidateSource[] = [];
 
-  if (isSingleWord && isProviderHealthy('youdao', nowMs)) {
-    candidates.push({
-      providerId: 'youdao',
-      url: `https://dict.youdao.com/dictvoice?audio=${encoded}&type=${youdaoType}`,
-      corsFetchable: false, // Opaque response: NEVER cache in Service Worker (G5)
-    });
-  }
-
-  if (isProviderHealthy('baidu', nowMs)) {
-    candidates.push({
-      providerId: 'baidu',
-      url: `https://fanyi.baidu.com/gettts?lan=${baiduLan}&text=${encoded}&spd=4&source=web`,
-      corsFetchable: false, // Opaque response: NEVER cache in Service Worker (G5)
-    });
-  }
-
+  // 1. Cacheable CORS /api/tts endpoints FIRST (offline Workbox CacheFirst!)
   const endpoints = getConfiguredTtsEndpoints(options?.rawEndpointsEnv);
   endpoints.forEach((ep, idx) => {
     const providerId = `edge_tts_${idx}:${ep}`;
@@ -163,6 +151,32 @@ export function buildHealthyTtsCandidates(
       corsFetchable: true, // Supports CORS + SW CacheFirst via fetch -> blob -> objectURL (G5)
     });
   });
+
+  // 2. Strict accent-accurate opaque fallbacks
+  if (accent === 'en-GB') {
+    if (isSingleWord && isProviderHealthy('youdao', nowMs)) {
+      candidates.push({
+        providerId: 'youdao',
+        url: `https://dict.youdao.com/dictvoice?audio=${encoded}&type=1`,
+        corsFetchable: false, // Opaque response: NEVER cache in Service Worker (G5)
+      });
+    }
+  } else if (accent === 'en-US') {
+    if (isSingleWord && isProviderHealthy('youdao', nowMs)) {
+      candidates.push({
+        providerId: 'youdao',
+        url: `https://dict.youdao.com/dictvoice?audio=${encoded}&type=2`,
+        corsFetchable: false, // Opaque response: NEVER cache in Service Worker (G5)
+      });
+    }
+    if (isProviderHealthy('baidu', nowMs)) {
+      candidates.push({
+        providerId: 'baidu',
+        url: `https://fanyi.baidu.com/gettts?lan=en&text=${encoded}&spd=4&source=web`,
+        corsFetchable: false, // Opaque response: NEVER cache in Service Worker (G5)
+      });
+    }
+  }
 
   return candidates;
 }

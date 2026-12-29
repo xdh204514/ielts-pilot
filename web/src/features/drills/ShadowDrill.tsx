@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { LookupText } from '../../components/LookupText';
-import { db, generateUuidV7 } from '../../db/db';
 import { playPronunciation } from '../../engine/audioEngine';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
+import { useAudioRecorder } from '../../engine/useAudioRecorder';
 import { estimateShadowDuration } from './grading';
 import type { DrillComponentProps } from './types';
 
@@ -18,176 +18,82 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
     [drill.shortSentences]
   );
 
-  const [recording, setRecording] = useState(false);
-  const [elapsedSec, setElapsedSec] = useState(0);
-  const [audioBlobUrl, setAudioBlobUrl] = useState<string | null>(null);
-  const [attempts, setAttempts] = useState(0);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [finalState, setFinalState] = useState<'idle' | 'solved' | 'no_mic' | 'self_report' | 'too_short'>('idle');
+  const attemptsRef = useRef(0);
 
-  const recorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<BlobPart[]>([]);
-  const startMsRef = useRef<number>(0);
-  const timerRef = useRef<number | null>(null);
-
-  const topicId = `${lessonId}#d${drillIndex}`;
-
-  // Load latest persisted take from db.speakingTakes + db.audioBlobs so refresh keeps audio! (E4)
-  useEffect(() => {
-    let active = true;
-    let createdUrl: string | null = null;
-    void db.speakingTakes
-      .where('topicId')
-      .equals(topicId)
-      .toArray()
-      .then(async (rows) => {
-        if (!active || rows.length === 0) return;
-        const latest = rows.sort((a, b) => b.recordedAt - a.recordedAt)[0];
-        if (!latest) return;
-        const audioRec = await db.audioBlobs.get(latest.mediaId || latest.takeId);
-        if (!active || !audioRec?.blob) return;
-        createdUrl = URL.createObjectURL(audioRec.blob);
-        setAudioBlobUrl(createdUrl);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-      if (createdUrl) URL.revokeObjectURL(createdUrl);
-    };
-  }, [topicId, attemptNumber]);
+  const itemKey = `${lessonId}#d${drillIndex}:attempt-${attemptNumber}`;
 
   useEffect(() => {
-    return () => {
-      if (timerRef.current) window.clearInterval(timerRef.current);
-      if (audioBlobUrl) URL.revokeObjectURL(audioBlobUrl);
-    };
-  }, [audioBlobUrl]);
+    attemptsRef.current = 0;
+    setStatusMessage(null);
+    setFinalState('idle');
+  }, [itemKey]);
 
-  const stopRecorder = () => {
-    if (timerRef.current) {
-      window.clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
-    if (recorderRef.current && recorderRef.current.state !== 'inactive') {
-      recorderRef.current.stop();
-    }
-    setRecording(false);
-  };
+  const {
+    isRecording: recording,
+    remainingSeconds: remainingSec,
+    audioUrl: audioBlobUrl,
+    startRecording,
+    stopRecording,
+  } = useAudioRecorder({
+    itemKey,
+    maxSeconds: targetRecordSec,
+    onRecorded: ({ durationSec: durSec }) => {
+      const nextAttempts = attemptsRef.current + 1;
+      attemptsRef.current = nextAttempts;
 
-  const handleToggleRecord = async () => {
-    if (recording) {
-      stopRecorder();
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const rec = new MediaRecorder(stream);
-      chunksRef.current = [];
-      startMsRef.current = Date.now();
-      setElapsedSec(0);
-      setStatusMessage(null);
-
-      rec.ondataavailable = (ev) => {
-        if (ev.data.size > 0) chunksRef.current.push(ev.data);
-      };
-
-      rec.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const durSec = Math.max(0.2, Math.round(((Date.now() - startMsRef.current) / 1000) * 10) / 10);
-        const mimeType = rec.mimeType || 'audio/webm';
-        const blob = new Blob(chunksRef.current, { type: mimeType });
-        if (audioBlobUrl) URL.revokeObjectURL(audioBlobUrl);
-        setAudioBlobUrl(URL.createObjectURL(blob));
-
-        const nextAttempts = attempts + 1;
-        setAttempts(nextAttempts);
-
-        // B3: Require >= 60% of estimated speaking duration at 2.5 words/sec
-        if (durSec < minRequiredSec) {
-          playErrorThud();
-          setFinalState('too_short');
-          setStatusMessage(
-            `录音仅 ${durSec}s，未达到完整读出短句的最小时长（${minRequiredSec}s），请重录完整句子`
-          );
-          onResult({
-            correct: false,
-            attempts: nextAttempts,
-            hintsUsed: 0,
-            revealed: false,
-          });
-          return;
-        }
-
-        // E4: Persist take metadata into speakingTakes and binary into audioBlobs
-        try {
-          const existingCount = await db.speakingTakes.where('topicId').equals(topicId).count();
-          const takeId = generateUuidV7();
-          const nowTs = Date.now();
-          await db.transaction('rw', [db.speakingTakes, db.audioBlobs], async () => {
-            await db.audioBlobs.put({
-              mediaId: takeId,
-              blob,
-              mimeType,
-              byteSize: blob.size,
-              uploadStatus: 'local_only',
-              createdAt: nowTs,
-            });
-            await db.speakingTakes.put({
-              takeId,
-              topicId,
-              slotKey: 'shadow',
-              lessonId,
-              mediaId: takeId,
-              hasLocalBlob: true,
-              mimeType,
-              durationSec: durSec,
-              recordedAt: nowTs,
-              updatedAt: nowTs,
-              pinned: existingCount === 0,
-            });
-          });
-        } catch {
-          // Non-fatal in test/restricted quota environments
-        }
-
-        playSuccessDing();
-        setFinalState('solved');
-        setStatusMessage(`✅ 跟读录音已保存（${durSec}s），刷新页面后仍可回听`);
+      // B3: Require >= 60% of estimated speaking duration at 2.5 words/sec
+      if (durSec < minRequiredSec) {
+        playErrorThud();
+        setFinalState('too_short');
+        setStatusMessage(
+          `录音仅 ${durSec}s，未达到完整读出短句的最小时长（${minRequiredSec}s），请重录完整句子`
+        );
         onResult({
-          correct: true,
+          correct: false,
           attempts: nextAttempts,
           hintsUsed: 0,
           revealed: false,
         });
-      };
+        return;
+      }
 
-      recorderRef.current = rec;
-      rec.start();
-      setRecording(true);
+      // Pure in-memory transient playback: NEVER write ephemeral shadow-reading takes to IndexedDB!
+      playSuccessDing();
+      setFinalState('solved');
+      setStatusMessage(`✅ 跟读录音已就绪（${durSec}s，仅内存临时回听，不写入本地数据库）`);
+      onResult({
+        correct: true,
+        attempts: nextAttempts,
+        hintsUsed: 0,
+        revealed: false,
+      });
+    },
+  });
 
-      // E5: Auto-stop timer at targetRecordSec
-      timerRef.current = window.setInterval(() => {
-        const sec = Math.floor((Date.now() - startMsRef.current) / 1000);
-        setElapsedSec(sec);
-        if (sec >= targetRecordSec) {
-          stopRecorder();
-        }
-      }, 300);
-    } catch {
-      // B3: Mic permission denied -> skipped: 'no_mic' (never silently counted as solved!)
+  const handleToggleRecord = async () => {
+    if (recording) {
+      stopRecording();
+      return;
+    }
+    setStatusMessage(null);
+    const started = await startRecording({ maxSeconds: targetRecordSec });
+    if (!started) {
+      const nextAttempts = attemptsRef.current + 1;
+      attemptsRef.current = nextAttempts;
+      // B3: Mic permission denied / unavailable -> skipped: 'no_mic' (never silently counted as solved!)
       setFinalState('no_mic');
       setStatusMessage('未授予麦克风权限，本题已记为无麦跳过（不阻塞结算，也不虚增得分）');
       onResult({
         correct: false,
-        attempts: attempts + 1,
+        attempts: nextAttempts,
         hintsUsed: 0,
         revealed: false,
         skipped: 'no_mic',
       });
     }
   };
-
-  const remainingSec = Math.max(0, targetRecordSec - elapsedSec);
 
   return (
     <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
@@ -241,11 +147,13 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
             <button
               type="button"
               onClick={() => {
+                const nextAttempts = attemptsRef.current + 1;
+                attemptsRef.current = nextAttempts;
                 setFinalState('self_report');
                 setStatusMessage('已登记无麦自报跟读（每课最多豁免 1 题分母，其余需实际开口或答题）');
                 onResult({
                   correct: false,
-                  attempts: attempts + 1,
+                  attempts: nextAttempts,
                   hintsUsed: 0,
                   revealed: false,
                   skipped: 'self_report',

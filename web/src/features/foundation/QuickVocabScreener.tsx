@@ -20,7 +20,7 @@ export interface QuickVocabScreenerProps {
   tier?: 'rehab' | 'core' | 'mastery';
   initialChapterId?: string;
   chunkSize?: number;
-  accent?: 'en-GB' | 'en-AU';
+  accent?: 'en-GB' | 'en-US' | 'en-AU';
   onNotify: (msg: string) => void;
   onExit?: () => void;
 }

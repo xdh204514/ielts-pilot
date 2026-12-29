@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   checkEnglishWithHarper,
   isHarperLoaded,
+  type HarperCheckResult,
   type HarperGrammarHint,
 } from '../../engine/harperBrowser';
 import { playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
@@ -26,6 +27,7 @@ export interface WritingRevisionLoopPanelProps {
   essayText: string;
   lessonId?: string;
   aiReview?: AiEssayReview | null;
+  harperCheck?: (text: string) => Promise<HarperCheckResult>;
   onOpenChange?: (open: boolean) => void;
   onSettled: (v2Content: string, star3Lit: boolean) => void;
   onNotify: (msg: string) => void;
@@ -38,6 +40,7 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
   essayText,
   lessonId,
   aiReview,
+  harperCheck = checkEnglishWithHarper,
   onOpenChange,
   onSettled,
   onNotify,
@@ -46,6 +49,7 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
   const [v1Snapshot, setV1Snapshot] = useState('');
   const [items, setItems] = useState<RevisionCandidateItem[]>([]);
   const [manualMode, setManualMode] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [settling, setSettling] = useState(false);
   const [doneBanner, setDoneBanner] = useState(false);
 
@@ -58,43 +62,50 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
   const currentWords = countWritingWords(essayText);
 
   const handleStartLoop = async () => {
+    if (checking) return;
     if (currentWords < 40) {
       onNotify('请先完成初稿正文，再开始二稿修改对比');
       return;
     }
-    let harperHints: HarperGrammarHint[] = [];
-    if (isHarperLoaded()) {
-      const hr = await checkEnglishWithHarper(essayText);
-      if (hr.available) harperHints = hr.hints;
+    setChecking(true);
+    try {
+      let harperHints: HarperGrammarHint[] = [];
+      // When !aiReview (no AI review yet), automatically invoke Harper Worker check on demand!
+      if (!aiReview || isHarperLoaded()) {
+        const hr = await harperCheck(essayText);
+        if (hr.available) harperHints = hr.hints;
+      }
+      const localReport = runLocalWritingCheck({
+        text: essayText,
+        minWords,
+        maxWords: minWords + 250,
+        mustUse: [],
+      });
+      const candidates = extractRevisionCandidates({
+        essayText,
+        minWords,
+        maxWords: minWords + 250,
+        localReport,
+        harperHints,
+        aiReview,
+        maxSentences: 5,
+      });
+      setV1Snapshot(essayText);
+      setItems(candidates);
+      setManualMode(candidates.length === 0);
+      setDoneBanner(false);
+      setLoopOpen(true);
+    } finally {
+      setChecking(false);
     }
-    const localReport = runLocalWritingCheck({
-      text: essayText,
-      minWords,
-      maxWords: minWords + 250,
-      mustUse: [],
-    });
-    const candidates = extractRevisionCandidates({
-      essayText,
-      minWords,
-      maxWords: minWords + 250,
-      localReport,
-      harperHints,
-      aiReview,
-      maxSentences: 5,
-    });
-    setV1Snapshot(essayText);
-    setItems(candidates);
-    setManualMode(candidates.length === 0);
-    setDoneBanner(false);
-    setLoopOpen(true);
   };
 
   const handleRecheckOne = async (idx: number) => {
     const target = items[idx];
     if (!target) return;
     let harperHints: HarperGrammarHint[] | undefined;
-    if (isHarperLoaded()) {
-      const hr = await checkEnglishWithHarper(target.after);
+    if (!aiReview || isHarperLoaded()) {
+      const hr = await harperCheck(target.after);
       if (hr.available) harperHints = hr.hints;
     }
     const res = recheckRevisedSentence({
@@ -163,10 +174,11 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
           )}
           <button
             type="button"
+            disabled={checking}
             onClick={() => void handleStartLoop()}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition"
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold text-xs transition"
           >
-            {open ? '重新检查初稿' : '开始二稿修改'}
+            {checking ? '正在检查初稿...' : open ? '重新检查初稿' : '开始二稿修改'}
           </button>
         </div>
       </div>

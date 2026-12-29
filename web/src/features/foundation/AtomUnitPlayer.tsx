@@ -43,7 +43,7 @@ import type { ClinicOutputCard, ClinicSpellingUnit } from '../../types/v8';
 export interface AtomUnitPlayerProps {
   atomId: string;
   useSoftKeyboard?: boolean;
-  accent?: 'en-GB' | 'en-AU';
+  accent?: 'en-GB' | 'en-US' | 'en-AU';
   initialSpellingUnit?: ClinicSpellingUnit;
   initialOutputCard?: ClinicOutputCard;
   onOpenDeck?: (params: { mode: 'deck_list'; cardType: 'rule' | 'spell' }) => void;

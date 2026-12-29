@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { lazyWithRetry } from '../app/lazyWithRetry';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -17,6 +18,13 @@ import { sanitizeSvgMarkup } from '../engine/sanitizeSvg';
 import { runLocalWritingCheck } from '../engine/writingCheck';
 import { DictoglossPlayer } from '../features/writing/DictoglossPlayer';
 import { WritingRevisionLoopPanel } from '../features/writing/WritingRevisionLoopPanel';
+import { getWritingRevisionPairs } from '../engine/writingRevisionLoop';
+
+const WritingRevisionDiffGroup = lazyWithRetry(() =>
+  import('../features/writing/WritingRevisionDiffGroup').then((m) => ({
+    default: m.WritingRevisionDiffGroup,
+  }))
+);
 import {
   buildEssayReviewPromptForClipboard,
   isByokConfigured,
@@ -455,6 +463,11 @@ export const WritingView: React.FC<WritingViewProps> = ({
     [allDrafts]
   );
 
+  const archiveRevisionPairCount = useMemo(
+    () => getWritingRevisionPairs(allDrafts || []).length,
+    [allDrafts]
+  );
+
   if (!currentPrompt) {
     return <div className="p-10 text-center text-xs text-slate-500">正在加载写作题库...</div>;
   }
@@ -534,11 +547,14 @@ export const WritingView: React.FC<WritingViewProps> = ({
       {subMode === 'archive' ? (
         <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
           <div className="text-base sm:text-lg font-extrabold">我的历史写作与批改档案</div>
-          {primaryArchiveDrafts.length === 0 ? (
+          <Suspense fallback={null}>
+            <WritingRevisionDiffGroup />
+          </Suspense>
+          {primaryArchiveDrafts.length === 0 && archiveRevisionPairCount === 0 ? (
             <div className="py-12 text-center text-sm text-slate-500">
               还没有保存的作文草稿，切回机考写作台开始你的第一篇练习吧！
             </div>
-          ) : (
+          ) : primaryArchiveDrafts.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
               {primaryArchiveDrafts.map((d) => (
                 <button
@@ -571,7 +587,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                 </button>
               ))}
             </div>
-          )}
+          ) : null}
         </div>
       ) : subMode === 'dictogloss' ? (
         <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-4">
