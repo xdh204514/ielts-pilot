@@ -108,27 +108,34 @@ function purgeLegacyVaultIfPresent(): void {
   }
 }
 
-export function loadIsolatedVault(): IsolatedVaultConfig {
-  purgeLegacyVaultIfPresent();
+function readRawStoredVault(): Partial<IsolatedVaultConfig> {
   try {
     if (typeof localStorage !== 'undefined') {
       const raw = localStorage.getItem(VAULT_STORAGE_KEY_V7);
       if (raw) {
-        const parsed = JSON.parse(raw) as Partial<IsolatedVaultConfig>;
-        const vendor: ByokVendorId =
-          parsed.vendor && parsed.vendor in VENDOR_PRESETS ? parsed.vendor : 'siliconflow';
-        return {
-          vendor,
-          baseUrl: parsed.baseUrl || VENDOR_PRESETS[vendor].baseUrl,
-          model: parsed.model || VENDOR_PRESETS[vendor].defaultModel,
-          apiKey: parsed.encryptedPayload ? sessionUnlockedApiKey || '' : parsed.apiKey || '',
-          customEnabled: parsed.customEnabled,
-          encryptedPayload: parsed.encryptedPayload,
-        };
+        return JSON.parse(raw) as Partial<IsolatedVaultConfig>;
       }
     }
   } catch {
     // Ignore parse errors
+  }
+  return {};
+}
+
+export function loadIsolatedVault(): IsolatedVaultConfig {
+  purgeLegacyVaultIfPresent();
+  const parsed = readRawStoredVault();
+  if (parsed.vendor || parsed.baseUrl || parsed.model || parsed.apiKey || parsed.encryptedPayload) {
+    const vendor: ByokVendorId =
+      parsed.vendor && parsed.vendor in VENDOR_PRESETS ? parsed.vendor : 'siliconflow';
+    return {
+      vendor,
+      baseUrl: parsed.baseUrl || VENDOR_PRESETS[vendor].baseUrl,
+      model: parsed.model || VENDOR_PRESETS[vendor].defaultModel,
+      apiKey: parsed.encryptedPayload ? sessionUnlockedApiKey || '' : parsed.apiKey || '',
+      customEnabled: parsed.customEnabled,
+      encryptedPayload: parsed.encryptedPayload,
+    };
   }
   return {
     vendor: 'siliconflow',
@@ -138,15 +145,132 @@ export function loadIsolatedVault(): IsolatedVaultConfig {
   };
 }
 
-export function saveIsolatedVault(cfg: IsolatedVaultConfig): void {
+/**
+ * Updates endpoint metadata (`vendor`, `baseUrl`, `model`) WITHOUT ever erasing
+ * `encryptedPayload` or writing `sessionUnlockedApiKey` to `localStorage` in plaintext.
+ */
+export function updateVaultEndpointMeta(meta: {
+  vendor?: ByokVendorId;
+  baseUrl?: string;
+  model?: string;
+  customEnabled?: boolean;
+}): IsolatedVaultConfig {
+  purgeLegacyVaultIfPresent();
+  const existing = readRawStoredVault();
+  const vendor: ByokVendorId =
+    meta.vendor && meta.vendor in VENDOR_PRESETS
+      ? meta.vendor
+      : existing.vendor && existing.vendor in VENDOR_PRESETS
+        ? existing.vendor
+        : 'siliconflow';
+
+  const baseUrl =
+    meta.baseUrl !== undefined
+      ? meta.baseUrl
+      : existing.baseUrl || VENDOR_PRESETS[vendor].baseUrl;
+  const model =
+    meta.model !== undefined
+      ? meta.model
+      : existing.model || VENDOR_PRESETS[vendor].defaultModel;
+  const customEnabled =
+    vendor === 'custom'
+      ? true
+      : meta.customEnabled !== undefined
+        ? meta.customEnabled
+        : existing.customEnabled;
+
+  const toStore: IsolatedVaultConfig = existing.encryptedPayload
+    ? {
+        vendor,
+        baseUrl,
+        model,
+        apiKey: '',
+        customEnabled,
+        encryptedPayload: existing.encryptedPayload,
+      }
+    : {
+        vendor,
+        baseUrl,
+        model,
+        apiKey: existing.apiKey || '',
+        customEnabled,
+      };
+
+  localStorage.setItem(VAULT_STORAGE_KEY_V7, JSON.stringify(toStore));
+  return loadIsolatedVault();
+}
+
+/**
+ * Explicitly stores an unencrypted plaintext API key (replacing any previous ciphertext).
+ */
+export function savePlaintextApiKey(
+  apiKey: string,
+  meta?: {
+    vendor?: ByokVendorId;
+    baseUrl?: string;
+    model?: string;
+    customEnabled?: boolean;
+  }
+): IsolatedVaultConfig {
   purgeLegacyVaultIfPresent();
   sessionUnlockedApiKey = null;
+  const existing = readRawStoredVault();
+  const vendor: ByokVendorId =
+    meta?.vendor && meta.vendor in VENDOR_PRESETS
+      ? meta.vendor
+      : existing.vendor && existing.vendor in VENDOR_PRESETS
+        ? existing.vendor
+        : 'siliconflow';
+  const baseUrl =
+    meta?.baseUrl !== undefined
+      ? meta.baseUrl
+      : existing.baseUrl || VENDOR_PRESETS[vendor].baseUrl;
+  const model =
+    meta?.model !== undefined
+      ? meta.model
+      : existing.model || VENDOR_PRESETS[vendor].defaultModel;
+  const customEnabled =
+    vendor === 'custom'
+      ? true
+      : meta?.customEnabled !== undefined
+        ? meta.customEnabled
+        : existing.customEnabled;
+
   const toStore: IsolatedVaultConfig = {
-    ...cfg,
-    customEnabled: cfg.vendor === 'custom' ? true : cfg.customEnabled,
-    encryptedPayload: undefined,
+    vendor,
+    baseUrl,
+    model,
+    apiKey,
+    customEnabled,
   };
   localStorage.setItem(VAULT_STORAGE_KEY_V7, JSON.stringify(toStore));
+  return loadIsolatedVault();
+}
+
+export function saveIsolatedVault(cfg: IsolatedVaultConfig): void {
+  const existing = readRawStoredVault();
+  if (
+    existing.encryptedPayload &&
+    (cfg.apiKey === '' || cfg.apiKey === sessionUnlockedApiKey)
+  ) {
+    updateVaultEndpointMeta({
+      vendor: cfg.vendor,
+      baseUrl: cfg.baseUrl,
+      model: cfg.model,
+      customEnabled: cfg.customEnabled,
+    });
+    return;
+  }
+  savePlaintextApiKey(cfg.apiKey, {
+    vendor: cfg.vendor,
+    baseUrl: cfg.baseUrl,
+    model: cfg.model,
+    customEnabled: cfg.customEnabled,
+  });
+}
+
+export function lockVaultSession(): void {
+  sessionUnlockedApiKey = null;
 }
 
 export function clearIsolatedVault(): void {
@@ -273,7 +397,13 @@ export async function unlockVaultWithPassphrase(passphrase: string): Promise<str
   }
 }
 
-async function callOpenAiCompatible(systemPrompt: string, userPrompt: string): Promise<string> {
+export const AI_DIRECT_TIMEOUT_MS = 25_000;
+
+export async function callOpenAiCompatible(
+  systemPrompt: string,
+  userPrompt: string,
+  options?: { signal?: AbortSignal; timeoutMs?: number }
+): Promise<string> {
   const vault = loadIsolatedVault();
   if (vault.encryptedPayload && !sessionUnlockedApiKey) {
     throw new Error('当前 API Key 已用口令加密，请先在「我的 → AI 复盘与备份」输入会话口令解锁，或使用免 Key 网页中继模式');
@@ -289,29 +419,104 @@ async function callOpenAiCompatible(systemPrompt: string, userPrompt: string): P
     headers.Authorization = `Bearer ${vault.apiKey}`;
   }
 
-  const resp = await fetch(endpoint, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      model: vault.model,
-      temperature: 0.3,
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt },
-      ],
-    }),
+  const timeoutMs = options?.timeoutMs ?? AI_DIRECT_TIMEOUT_MS;
+  const externalSignal = options?.signal;
+  if (externalSignal?.aborted) {
+    throw externalSignal.reason instanceof Error
+      ? externalSignal.reason
+      : new Error('请求已取消');
+  }
+
+  const controller = new AbortController();
+  let timedOut = false;
+
+  const onExternalAbort = () => {
+    controller.abort(externalSignal?.reason);
+  };
+  externalSignal?.addEventListener('abort', onExternalAbort, { once: true });
+
+  const timeoutError = () =>
+    new Error(
+      `直连大模型响应超时（${Math.max(1, Math.round(timeoutMs / 1000))}s），请检查网络连接或切换模型重试`
+    );
+
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort(timeoutError());
+  }, timeoutMs);
+
+  let onAbortHandler: (() => void) | undefined;
+  const abortRacePromise = new Promise<never>((_resolve, reject) => {
+    const onAbort = () => {
+      if (timedOut) {
+        reject(timeoutError());
+      } else {
+        reject(
+          externalSignal?.reason instanceof Error
+            ? externalSignal.reason
+            : new Error('请求已取消')
+        );
+      }
+    };
+    if (controller.signal.aborted) {
+      onAbort();
+      return;
+    }
+    onAbortHandler = onAbort;
+    controller.signal.addEventListener('abort', onAbort, { once: true });
   });
 
-  if (!resp.ok) {
-    const errText = await resp.text();
-    throw new Error(`API 请求失败 (${resp.status}): ${errText.slice(0, 180)}`);
+  try {
+    const requestFlow = (async () => {
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers,
+        signal: controller.signal,
+        body: JSON.stringify({
+          model: vault.model,
+          temperature: 0.3,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt },
+          ],
+        }),
+      });
+
+      if (!resp.ok) {
+        const errText = (await resp.text()).slice(0, 180);
+        if (resp.status === 401 || resp.status === 403) {
+          throw new Error(
+            `API 请求失败 (${resp.status} · 密钥无效或未授权)${errText ? `: ${errText}` : ''}`
+          );
+        }
+        if (resp.status === 429) {
+          throw new Error(
+            `API 请求失败 (429 · 触发频率限制或额度不足)${errText ? `: ${errText}` : ''}`
+          );
+        }
+        throw new Error(`API 请求失败 (${resp.status}): ${errText}`);
+      }
+      const data = await resp.json();
+      const content = data?.choices?.[0]?.message?.content;
+      if (typeof content !== 'string' || !content.trim()) {
+        throw new Error('模型返回内容为空');
+      }
+      return content;
+    })();
+
+    return await Promise.race([requestFlow, abortRacePromise]);
+  } catch (err) {
+    if (timedOut) {
+      throw timeoutError();
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    externalSignal?.removeEventListener('abort', onExternalAbort);
+    if (onAbortHandler) {
+      controller.signal.removeEventListener('abort', onAbortHandler);
+    }
   }
-  const data = await resp.json();
-  const content = data?.choices?.[0]?.message?.content;
-  if (typeof content !== 'string' || !content.trim()) {
-    throw new Error('模型返回内容为空');
-  }
-  return content;
 }
 
 // ==================== 1. Daily Coach Plan Prompt & Runners ====================

@@ -6,8 +6,9 @@ import {
   isVaultEncrypted,
   isVaultSessionUnlocked,
   loadIsolatedVault,
-  saveIsolatedVault,
+  savePlaintextApiKey,
   unlockVaultWithPassphrase,
+  updateVaultEndpointMeta,
   VENDOR_PRESETS,
   type ByokVendorId,
   type IsolatedVaultConfig,
@@ -19,23 +20,38 @@ interface AiKeyVaultPanelProps {
 
 export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({ onNotify }) => {
   const [vault, setVault] = useState<IsolatedVaultConfig>(() => loadIsolatedVault());
+  const [newKeyDraft, setNewKeyDraft] = useState('');
   const [passphraseInput, setPassphraseInput] = useState('');
 
+  const encrypted = isVaultEncrypted();
+  const unlocked = isVaultSessionUnlocked();
+
   const handleVendorChange = (v: ByokVendorId) => {
-    const next: IsolatedVaultConfig = {
+    const next = updateVaultEndpointMeta({
       vendor: v,
       baseUrl: VENDOR_PRESETS[v].baseUrl,
       model: VENDOR_PRESETS[v].defaultModel,
-      apiKey: vault.apiKey,
-    };
+    });
     setVault(next);
-    saveIsolatedVault(next);
   };
 
-  const handleSaveVaultField = (patch: Partial<IsolatedVaultConfig>) => {
-    const next = { ...vault, ...patch };
+  const handleEndpointMetaChange = (patch: { baseUrl?: string; model?: string }) => {
+    const next = updateVaultEndpointMeta(patch);
     setVault(next);
-    saveIsolatedVault(next);
+  };
+
+  const handleApiKeyInputChange = (val: string) => {
+    if (encrypted) {
+      // Never overwrite existing ciphertext or persist plaintext on keystroke while encrypted!
+      setNewKeyDraft(val);
+      return;
+    }
+    const next = savePlaintextApiKey(val, {
+      vendor: vault.vendor,
+      baseUrl: vault.baseUrl,
+      model: vault.model,
+    });
+    setVault(next);
   };
 
   return (
@@ -72,7 +88,7 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({ onNotify }) =>
           <input
             type="text"
             value={vault.baseUrl}
-            onChange={(e) => handleSaveVaultField({ baseUrl: e.target.value })}
+            onChange={(e) => handleEndpointMetaChange({ baseUrl: e.target.value })}
             className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-sm"
           />
         </div>
@@ -81,26 +97,50 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({ onNotify }) =>
           <input
             type="text"
             value={vault.model}
-            onChange={(e) => handleSaveVaultField({ model: e.target.value })}
+            onChange={(e) => handleEndpointMetaChange({ model: e.target.value })}
             className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-sm"
           />
         </div>
         <div>
           <label className="block font-semibold mb-1">
             个人密钥 (API Key){' '}
-            {isVaultEncrypted() && (
+            {encrypted && (
               <span className="text-emerald-600 font-bold">
-                {isVaultSessionUnlocked() ? '· 已口令解锁' : '· 已加密待解锁'}
+                {unlocked ? '· 已口令解锁' : '· 已加密待解锁'}
               </span>
             )}
           </label>
           <input
             type="password"
-            value={vault.apiKey}
-            onChange={(e) => handleSaveVaultField({ apiKey: e.target.value })}
-            placeholder={isVaultEncrypted() ? '已加密存储（输入新值将覆盖）' : '粘贴密钥...'}
+            value={encrypted ? newKeyDraft : vault.apiKey}
+            onChange={(e) => handleApiKeyInputChange(e.target.value)}
+            placeholder={
+              encrypted
+                ? unlocked
+                  ? '密文保护中（输入新 Key 可重新加密）'
+                  : '已加密存储（请先解锁或输入新 Key 重新加密）'
+                : '粘贴密钥...'
+            }
             className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-sm"
           />
+          {encrypted && newKeyDraft.trim() !== '' && (
+            <button
+              type="button"
+              onClick={() => {
+                const next = savePlaintextApiKey(newKeyDraft.trim(), {
+                  vendor: vault.vendor,
+                  baseUrl: vault.baseUrl,
+                  model: vault.model,
+                });
+                setVault(next);
+                setNewKeyDraft('');
+                onNotify('已替换为明文 API Key（建议输入口令重新加密保存）');
+              }}
+              className="mt-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+            >
+              不设口令，直接覆盖为明文密钥
+            </button>
+          )}
         </div>
       </div>
 
@@ -119,13 +159,14 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({ onNotify }) =>
             placeholder="输入 ≥4 位会话口令"
             className="w-40 p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-sm"
           />
-          {isVaultEncrypted() && !isVaultSessionUnlocked() ? (
+          {encrypted && !unlocked && newKeyDraft.trim() === '' ? (
             <button
               type="button"
               onClick={async () => {
                 try {
-                  const unlocked = await unlockVaultWithPassphrase(passphraseInput);
-                  setVault((prev) => ({ ...prev, apiKey: unlocked }));
+                  await unlockVaultWithPassphrase(passphraseInput);
+                  setVault(loadIsolatedVault());
+                  setNewKeyDraft('');
                   setPassphraseInput('');
                   onNotify('会话密钥已解锁（关闭标签页后自动恢复锁定）');
                 } catch (err) {
@@ -141,8 +182,15 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({ onNotify }) =>
               type="button"
               onClick={async () => {
                 try {
-                  await encryptAndSaveVaultWithPassphrase(vault, passphraseInput);
+                  const keyToEncrypt = encrypted
+                    ? newKeyDraft.trim() || vault.apiKey
+                    : vault.apiKey;
+                  await encryptAndSaveVaultWithPassphrase(
+                    { ...vault, apiKey: keyToEncrypt },
+                    passphraseInput
+                  );
                   setVault(loadIsolatedVault());
+                  setNewKeyDraft('');
                   setPassphraseInput('');
                   onNotify('已使用 AES-GCM 加密保存 API Key！');
                 } catch (err) {
@@ -159,6 +207,7 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({ onNotify }) =>
             onClick={() => {
               clearIsolatedVault();
               setVault(loadIsolatedVault());
+              setNewKeyDraft('');
               onNotify('已清除本地保存的个人模型密钥');
             }}
             className="px-3 py-2 rounded-xl border border-rose-300 text-rose-600 font-bold"

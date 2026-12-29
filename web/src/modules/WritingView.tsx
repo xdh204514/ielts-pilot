@@ -11,6 +11,7 @@ import { LookupText } from '../components/LookupText';
 import { Tooltip } from '../components/Tooltip';
 import { TopicPersonalLexiconPanel } from '../components/TopicPersonalLexiconPanel';
 import { playSuccessDing } from '../engine/soundEffects';
+import { sanitizeSvgMarkup } from '../engine/sanitizeSvg';
 import { runLocalWritingCheck } from '../engine/writingCheck';
 import { DictoglossPlayer } from '../features/writing/DictoglossPlayer';
 import { WritingRevisionLoopPanel } from '../features/writing/WritingRevisionLoopPanel';
@@ -128,6 +129,13 @@ export const WritingView: React.FC<WritingViewProps> = ({
     [allPrompts, taskType]
   );
   const currentPrompt = promptsByType[selectedIdx % Math.max(1, promptsByType.length)] ?? null;
+  const safePromptSvg = useMemo(
+    () =>
+      currentPrompt?.visualKind === 'svg' && currentPrompt.visualData
+        ? sanitizeSvgMarkup(currentPrompt.visualData)
+        : '',
+    [currentPrompt?.visualKind, currentPrompt?.visualData]
+  );
 
   useEffect(() => {
     if (initialTaskType) {
@@ -464,10 +472,10 @@ export const WritingView: React.FC<WritingViewProps> = ({
             <div className="font-academic-serif text-slate-700 dark:text-slate-300 leading-relaxed">
               <LookupText text={currentPrompt.prompt} />
             </div>
-            {currentPrompt.visualKind === 'svg' && currentPrompt.visualData && (
+            {currentPrompt.visualKind === 'svg' && safePromptSvg && (
               <div
                 className="bg-white dark:bg-slate-900 rounded-xl max-w-xl"
-                dangerouslySetInnerHTML={{ __html: currentPrompt.visualData }}
+                dangerouslySetInnerHTML={{ __html: safePromptSvg }}
               />
             )}
             {currentPrompt.visualKind === 'markdownTable' &&
@@ -624,10 +632,10 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   <LookupText text={currentPrompt.prompt} />
                 </div>
 
-                {currentPrompt.visualKind === 'svg' && currentPrompt.visualData && (
+                {currentPrompt.visualKind === 'svg' && safePromptSvg && (
                   <div
                     className="bg-white dark:bg-slate-900 rounded-xl"
-                    dangerouslySetInnerHTML={{ __html: currentPrompt.visualData }}
+                    dangerouslySetInnerHTML={{ __html: safePromptSvg }}
                   />
                 )}
 

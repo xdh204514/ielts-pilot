@@ -1152,11 +1152,18 @@ export async function loadV8GeneralChunks(): Promise<V8GeneralChunksPack | null>
 }
 
 // ==================== Corpus & Reading Vocab Pack Bootstrap ====================
+import { sanitizeSvgMarkup } from '../engine/sanitizeSvg';
+
 export async function upsertCorpusPack(pack: CorpusPack): Promise<{
   totalItems: number;
   errataUpdatedCards: number;
 }> {
   const parsed = CorpusPackSchema.parse(pack);
+  const sanitizedWriting = parsed.writing.map((item) =>
+    item.visualKind === 'svg'
+      ? { ...item, visualData: sanitizeSvgMarkup(item.visualData) }
+      : item
+  );
   let errataUpdatedCards = 0;
 
   await db.transaction(
@@ -1186,7 +1193,7 @@ export async function upsertCorpusPack(pack: CorpusPack): Promise<{
       if (parsed.listening.length > 0) await db.listeningItems.bulkPut(parsed.listening);
       if (parsed.collocations.length > 0) await db.collocationItems.bulkPut(parsed.collocations);
       if (parsed.reading.length > 0) await db.readingItems.bulkPut(parsed.reading);
-      if (parsed.writing.length > 0) await db.writingItems.bulkPut(parsed.writing);
+      if (sanitizedWriting.length > 0) await db.writingItems.bulkPut(sanitizedWriting);
       if (parsed.speaking.length > 0) await db.speakingItems.bulkPut(parsed.speaking);
 
       // Sync errata into enrolled spelling/collocation FSRS cards without losing review memory

@@ -14,6 +14,9 @@ import { playPronunciation } from '../engine/audioEngine';
 import {
   askContextualTutor,
   buildContextualTutorClipboardPrompt,
+  isByokConfigured,
+  isVaultEncrypted,
+  isVaultSessionUnlocked,
   type ContextualTutorScene,
 } from '../providers/aiCoach';
 
@@ -53,6 +56,12 @@ interface EphemeralTurn {
   answer: string;
   source: string;
 }
+
+type TutorFallbackState =
+  | null
+  | { kind: 'api_error'; message: string }
+  | { kind: 'vault_locked' }
+  | { kind: 'unconfigured' };
 
 const SCENE_QUICK_FOLLOWUPS: Record<ContextualTutorScene, readonly string[]> = {
   clinic_diagram: [
@@ -107,7 +116,7 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
   const [questionInput, setQuestionInput] = useState('');
   const [asking, setAsking] = useState(false);
   const [turns, setTurns] = useState<EphemeralTurn[]>([]);
-  const [showCopyHint, setShowCopyHint] = useState(false);
+  const [fallbackState, setFallbackState] = useState<TutorFallbackState>(null);
 
   // Destroy ephemeral conversation & collapse drawer immediately on item/context switch
   useEffect(() => {
@@ -115,7 +124,7 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
     setQuestionInput('');
     setAsking(false);
     setTurns([]);
-    setShowCopyHint(false);
+    setFallbackState(null);
   }, [contextId]);
 
   const turnsRemaining = Math.max(0, safeMaxTurns - turns.length);
@@ -139,7 +148,7 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
     if (!cleanQ || asking || turnsRemaining <= 0) return;
     setQuestionInput(cleanQ);
     setAsking(true);
-    setShowCopyHint(false);
+    setFallbackState(null);
     try {
       const res = await askContextualTutor(buildParams(cleanQ));
       setTurns((prev) => [
@@ -147,8 +156,18 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
         { question: cleanQ, answer: res.answer, source: res.sourceLabel },
       ]);
       setQuestionInput('');
-    } catch {
-      setShowCopyHint(true);
+    } catch (err) {
+      const errMsg = err instanceof Error ? err.message : String(err);
+      if (isByokConfigured() && isVaultSessionUnlocked() && errMsg !== 'TUTOR_FALLBACK_COPY') {
+        setFallbackState({
+          kind: 'api_error',
+          message: errMsg || '直连模型请求异常，请检查网络或配置后重试',
+        });
+      } else if (isVaultEncrypted() && !isVaultSessionUnlocked()) {
+        setFallbackState({ kind: 'vault_locked' });
+      } else {
+        setFallbackState({ kind: 'unconfigured' });
+      }
     } finally {
       setAsking(false);
     }
@@ -395,10 +414,55 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
               </div>
             )}
 
-            {showCopyHint && (
-              <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+            {fallbackState?.kind === 'api_error' && (
+              <div
+                role="alert"
+                data-tutor-error="api_error"
+                className="p-3 rounded-xl bg-rose-50/90 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-800/70 flex flex-wrap items-center justify-between gap-2 text-xs"
+              >
+                <div className="space-y-0.5 text-rose-900 dark:text-rose-200">
+                  <div className="font-bold">
+                    直连个人模型调用失败：{fallbackState.message}
+                  </div>
+                  <div className="text-rose-700 dark:text-rose-300">
+                    可检查「系统设置 → 个人大模型 API 密钥配置」中的密钥额度、模型名或网络连接，或先一键复制上下文去外部 AI 应急解答：
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyForExternalAi()}
+                  className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold shrink-0"
+                >
+                  一键复制讲义与问题
+                </button>
+              </div>
+            )}
+
+            {fallbackState?.kind === 'vault_locked' && (
+              <div
+                data-tutor-error="vault_locked"
+                className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/70 flex flex-wrap items-center justify-between gap-2 text-xs"
+              >
+                <span className="text-slate-700 dark:text-slate-200">
+                  检测到已保存口令加密 API Key，但本次会话尚未解锁（请前往「系统设置 → 个人大模型 API 密钥配置」输入会话口令解锁直答），或一键复制完整上下文去外部 AI 秒答：
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyForExternalAi()}
+                  className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold shrink-0"
+                >
+                  一键复制讲义与问题
+                </button>
+              </div>
+            )}
+
+            {fallbackState?.kind === 'unconfigured' && (
+              <div
+                data-tutor-error="unconfigured"
+                className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs"
+              >
                 <span className="text-slate-600 dark:text-slate-300">
-                  当前未连上在线免费助教（可在「系统设置 → BYOK AI 教练」填入百炼/DeepSeek/硅基流动 Key 解锁直答），或一键复制完整上下文去外部 AI 秒答：
+                  当前未连上在线免费助教且尚未配置个人 API Key（可在「系统设置 → 个人大模型 API 密钥配置」填入百炼 / DeepSeek / 硅基流动 Key 解锁直答），或一键复制完整上下文去外部 AI 秒答：
                 </span>
                 <button
                   type="button"
