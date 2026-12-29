@@ -6,12 +6,21 @@ import {
   addOrGetFsrsCard,
   db,
   enrollUnitToFsrs,
+  FSRS_MASTERED_STABILITY_DAYS,
   getStudyDayKey,
   hydrateProfileV9Defaults,
+  loadV8GeneralChunks,
 } from '../../db/db';
 import { playPronunciation } from '../../engine/audioEngine';
 import { FSRS_BACKLOG_OVERLOAD_THRESHOLD } from '../../engine/localPlannerL0';
-import type { BenchmarkTrackId, ChapterMeta, ReadingVocabItem } from '../../types/pack';
+import type {
+  BenchmarkTrackId,
+  ChapterMeta,
+  ExamSyllabusTag,
+  FsrsCardRecord,
+  ReadingVocabItem,
+} from '../../types/pack';
+import type { GeneralChunkItem } from '../../types/v8';
 
 const QuickVocabScreener = lazyWithRetry(() =>
   import('./QuickVocabScreener').then((m) => ({ default: m.QuickVocabScreener }))
@@ -23,6 +32,160 @@ export interface VocabLadderPanelProps {
   onNotify: (msg: string) => void;
 }
 
+export function hasExamSyllabusTag(
+  item: {
+    examTags?: readonly ExamSyllabusTag[];
+    ieltsCore?: boolean;
+    cet4Core?: boolean;
+    cet6Core?: boolean;
+  },
+  tag: ExamSyllabusTag
+): boolean {
+  if (Array.isArray(item.examTags) && item.examTags.length > 0) {
+    return item.examTags.includes(tag);
+  }
+  if (tag === 'cet4') return Boolean(item.cet4Core);
+  if (tag === 'cet6') return Boolean(item.cet6Core);
+  return Boolean(item.ieltsCore);
+}
+
+export interface SyllabusTrackCoverageEntry {
+  trackId: BenchmarkTrackId;
+  syllabusLabelZh: string;
+  syllabusTargetWords: number;
+  totalCoreItems: number;
+  masteredCount: number;
+  inProgressFsrsCount: number;
+  activeCoveredCount: number;
+  masteredPct: number;
+  activeCoveredPct: number;
+}
+
+export interface MultiTrackSyllabusCoverageReport {
+  uniqueVocabAndCollocCardIds: number;
+  duplicateCardIdsDetected: number;
+  byTrack: Record<BenchmarkTrackId, SyllabusTrackCoverageEntry>;
+}
+
+/**
+ * Computes live multi-syllabus vocabulary & chunk coverage across CET-4 (4,500-word core),
+ * CET-6 (6,000-word core), IELTS core, and General foundation from a single shared set of
+ * Quick-Screened (`decision === 'known'`) items and FSRS cards — zero duplicate card creation.
+ */
+export function computeMultiTrackSyllabusCoverage(params: {
+  vocabItems: readonly Pick<
+    ReadingVocabItem,
+    'itemId' | 'word' | 'examTags' | 'ieltsCore' | 'cet4Core' | 'cet6Core'
+  >[];
+  generalChunks?: readonly Pick<GeneralChunkItem, 'chunkId' | 'phrase' | 'examTags'>[];
+  screeningRows: readonly { itemId: string; decision: string }[];
+  fsrsCards: readonly Pick<FsrsCardRecord, 'cardId' | 'itemId' | 'cardType' | 'stability' | 'snapshot'>[];
+}): MultiTrackSyllabusCoverageReport {
+  const { vocabItems, generalChunks = [], screeningRows, fsrsCards } = params;
+  const knownItemIds = new Set(
+    screeningRows.filter((r) => r.decision === 'known').map((r) => r.itemId)
+  );
+
+  const relevantCards = fsrsCards.filter(
+    (c) => c.cardType === 'vocab' || c.cardType === 'colloc'
+  );
+  const seenCardIds = new Set<string>();
+  let duplicateCardIdsDetected = 0;
+  const masteredCardItemIds = new Set<string>();
+  const masteredHeadwords = new Set<string>();
+  const enrolledCardItemIds = new Set<string>();
+  const enrolledHeadwords = new Set<string>();
+
+  for (const c of relevantCards) {
+    if (seenCardIds.has(c.cardId)) {
+      duplicateCardIdsDetected++;
+    } else {
+      seenCardIds.add(c.cardId);
+    }
+    enrolledCardItemIds.add(c.itemId);
+    const hw = (c.snapshot.word || '').trim().toLowerCase();
+    if (hw) enrolledHeadwords.add(hw);
+    if (c.stability >= FSRS_MASTERED_STABILITY_DAYS) {
+      masteredCardItemIds.add(c.itemId);
+      if (hw) masteredHeadwords.add(hw);
+    }
+  }
+
+  const buildEntry = (
+    trackId: BenchmarkTrackId,
+    syllabusLabelZh: string,
+    syllabusTargetWords: number
+  ): SyllabusTrackCoverageEntry => {
+    let totalCoreItems = 0;
+    let masteredCount = 0;
+    let inProgressFsrsCount = 0;
+
+    for (const v of vocabItems) {
+      const included =
+        trackId === 'general' ? true : hasExamSyllabusTag(v, trackId);
+      if (!included) continue;
+      totalCoreItems++;
+      const wLow = v.word.trim().toLowerCase();
+      const isMastered =
+        knownItemIds.has(v.itemId) ||
+        masteredCardItemIds.has(v.itemId) ||
+        (Boolean(wLow) && masteredHeadwords.has(wLow));
+      if (isMastered) {
+        masteredCount++;
+      } else if (
+        enrolledCardItemIds.has(v.itemId) ||
+        (Boolean(wLow) && enrolledHeadwords.has(wLow))
+      ) {
+        inProgressFsrsCount++;
+      }
+    }
+
+    for (const ch of generalChunks) {
+      const included =
+        trackId === 'general'
+          ? true
+          : Array.isArray(ch.examTags) && ch.examTags.includes(trackId);
+      if (!included) continue;
+      totalCoreItems++;
+      const gItemId = `gchunk:${ch.chunkId}`;
+      const pLow = ch.phrase.trim().toLowerCase();
+      if (masteredCardItemIds.has(gItemId) || (Boolean(pLow) && masteredHeadwords.has(pLow))) {
+        masteredCount++;
+      } else if (
+        enrolledCardItemIds.has(gItemId) ||
+        (Boolean(pLow) && enrolledHeadwords.has(pLow))
+      ) {
+        inProgressFsrsCount++;
+      }
+    }
+
+    const denom = Math.max(1, totalCoreItems);
+    const activeCoveredCount = masteredCount + inProgressFsrsCount;
+    return {
+      trackId,
+      syllabusLabelZh,
+      syllabusTargetWords,
+      totalCoreItems,
+      masteredCount,
+      inProgressFsrsCount,
+      activeCoveredCount,
+      masteredPct: Math.min(100, Math.round((masteredCount / denom) * 100)),
+      activeCoveredPct: Math.min(100, Math.round((activeCoveredCount / denom) * 100)),
+    };
+  };
+
+  return {
+    uniqueVocabAndCollocCardIds: seenCardIds.size,
+    duplicateCardIdsDetected,
+    byTrack: {
+      cet4: buildEntry('cet4', '四级 4,500 词纲核心', 4500),
+      cet6: buildEntry('cet6', '六级 6,000 词纲核心', 6000),
+      ielts: buildEntry('ielts', '雅思核心学术词库', 5000),
+      general: buildEntry('general', '通用高频核心词块库', 3500),
+    },
+  };
+}
+
 function getTrackCoreCoverage(
   trackId: BenchmarkTrackId,
   meta: Pick<ChapterMeta, 'itemCount' | 'ieltsCoreCount' | 'cet4CoreCount' | 'cet6CoreCount'>,
@@ -31,25 +194,25 @@ function getTrackCoreCoverage(
   const total = Math.max(1, meta.itemCount || items.length || 1);
   if (trackId === 'cet4') {
     const count =
-      typeof meta.cet4CoreCount === 'number'
-        ? meta.cet4CoreCount
-        : items.filter((it) => Boolean(it.cet4Core)).length;
+      items.length > 0
+        ? items.filter((it) => hasExamSyllabusTag(it, 'cet4')).length
+        : (meta.cet4CoreCount ?? 0);
     const pct = Math.min(100, Math.round((count / total) * 100));
     return { label: `四级核心覆盖 ${pct}%`, count, total, pct };
   }
   if (trackId === 'cet6') {
     const count =
-      typeof meta.cet6CoreCount === 'number'
-        ? meta.cet6CoreCount
-        : items.filter((it) => Boolean(it.cet6Core)).length;
+      items.length > 0
+        ? items.filter((it) => hasExamSyllabusTag(it, 'cet6')).length
+        : (meta.cet6CoreCount ?? 0);
     const pct = Math.min(100, Math.round((count / total) * 100));
     return { label: `六级核心覆盖 ${pct}%`, count, total, pct };
   }
   if (trackId === 'ielts') {
     const count =
-      typeof meta.ieltsCoreCount === 'number'
-        ? meta.ieltsCoreCount
-        : items.filter((it) => Boolean(it.ieltsCore)).length;
+      items.length > 0
+        ? items.filter((it) => hasExamSyllabusTag(it, 'ielts')).length
+        : (meta.ieltsCoreCount ?? 0);
     const pct = Math.min(100, Math.round((count / total) * 100));
     return { label: `雅思核心覆盖 ${pct}%`, count, total, pct };
   }
@@ -104,9 +267,36 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
 
   const chapters =
     useLiveQuery(() => db.chapterMeta.where('tier').equals('reading_vocab').toArray(), []) ?? [];
+  const allReadingVocabItems = useLiveQuery(() => db.readingVocabItems.toArray(), []) ?? [];
   const screeningRows = useLiveQuery(() => db.vocabScreening.toArray(), []) ?? [];
   const enrolledVocabCards =
     useLiveQuery(() => db.fsrsCards.where('cardType').equals('vocab').toArray(), []) ?? [];
+  const enrolledCollocCards =
+    useLiveQuery(() => db.fsrsCards.where('cardType').equals('colloc').toArray(), []) ?? [];
+  const [generalChunksItems, setGeneralChunksItems] = useState<readonly GeneralChunkItem[]>([]);
+
+  useEffect(() => {
+    let alive = true;
+    void loadV8GeneralChunks()
+      .then((pack) => {
+        if (alive && pack?.items) setGeneralChunksItems(pack.items);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const liveSyllabusCoverage = useMemo(
+    () =>
+      computeMultiTrackSyllabusCoverage({
+        vocabItems: allReadingVocabItems,
+        generalChunks: generalChunksItems,
+        screeningRows,
+        fsrsCards: [...enrolledVocabCards, ...enrolledCollocCards],
+      }),
+    [allReadingVocabItems, enrolledCollocCards, enrolledVocabCards, generalChunksItems, screeningRows]
+  );
 
   useEffect(() => {
     if (userSelectedTierRef.current) return;
@@ -331,6 +521,47 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
           )}
         </div>
       </div>
+
+      {allReadingVocabItems.length > 0 && (
+        <div
+          data-live-syllabus-coverage={activeTrackId}
+          className="px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-2.5 text-[11px]"
+        >
+          <div className="font-bold text-slate-700 dark:text-slate-200">
+            🔗 一词多纲实时折算（零重复建卡）：当前【{liveSyllabusCoverage.byTrack[activeTrackId].syllabusLabelZh}】已掌握{' '}
+            <span className="font-mono text-blue-600 dark:text-blue-400">
+              {liveSyllabusCoverage.byTrack[activeTrackId].masteredCount} /{' '}
+              {liveSyllabusCoverage.byTrack[activeTrackId].totalCoreItems}
+            </span>{' '}
+            （{liveSyllabusCoverage.byTrack[activeTrackId].masteredPct}%）
+            {liveSyllabusCoverage.byTrack[activeTrackId].inProgressFsrsCount > 0 && (
+              <span className="text-slate-500">
+                {' '}· 复习中 +{liveSyllabusCoverage.byTrack[activeTrackId].inProgressFsrsCount}
+              </span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+            {(['cet4', 'cet6', 'ielts'] as const).map((tid) => {
+              const row = liveSyllabusCoverage.byTrack[tid];
+              const isCur = tid === activeTrackId;
+              const shortName = tid === 'cet4' ? 'CET-4' : tid === 'cet6' ? 'CET-6' : 'IELTS';
+              return (
+                <span
+                  key={tid}
+                  data-syllabus-pill={tid}
+                  className={`px-2 py-0.5 rounded-full border ${
+                    isCur
+                      ? 'border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300 font-extrabold'
+                      : 'border-slate-200 dark:border-slate-700 text-slate-500'
+                  }`}
+                >
+                  {shortName} {row.masteredCount}/{row.totalCoreItems} ({row.masteredPct}%)
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {isBacklogOverloaded && (
         <div
@@ -623,11 +854,11 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                 const checked = isEnrolled || Boolean(checkedItemIds[it.itemId]);
                 const matchesActiveTrack =
                   activeTrackId === 'cet4'
-                    ? Boolean(it.cet4Core)
+                    ? hasExamSyllabusTag(it, 'cet4')
                     : activeTrackId === 'cet6'
-                      ? Boolean(it.cet6Core)
+                      ? hasExamSyllabusTag(it, 'cet6')
                       : activeTrackId === 'ielts'
-                        ? Boolean(it.ieltsCore)
+                        ? hasExamSyllabusTag(it, 'ielts')
                         : false;
 
                 return (

@@ -23,12 +23,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build starter_public.json, reading_vocab_core.json & V8 packs
+      - name: Build starter_public.json, reading_vocab_core.json, V8 packs & V9 multi-track packs
         run: |
           python3 scripts/build_starter_pack.py
           python3 scripts/build_v8_packs.py
+          python3 scripts/build_benchmark_packs.py
+          git diff --exit-code web/public/packs
 
-      - name: Run V8 content linter & quality system tests
+      - name: Run V8/V9 content linter & quality system tests
         run: |
           python3 scripts/lint_content.py
           python3 -m unittest scripts/resources/quality/test_quality_system.py scripts/resources/quality/test_pipeline.py

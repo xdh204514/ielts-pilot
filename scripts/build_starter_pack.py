@@ -152,6 +152,12 @@ def find_anchor_indices(passage_tokens: list, anchor_phrase: str) -> list:
 def build_all() -> tuple[dict, dict, dict]:
     listen_data = json.loads((BUILD_DIR / "listening_lexicon_approved.json").read_text(encoding="utf-8"))
     reading_approved = json.loads((BUILD_DIR / "reading_lexicon_approved.json").read_text(encoding="utf-8"))
+    exam_tags_map_path = BUILD_DIR / "v9_exam_tags_map.json"
+    vocab_exam_tags_map: dict[str, list[str]] = (
+        json.loads(exam_tags_map_path.read_text(encoding="utf-8")).get("vocabExamTags", {})
+        if exam_tags_map_path.exists()
+        else {}
+    )
 
     # ==================== 1. Tier 1: Listening Spelling Core (§9.6 Scenario x 11-Rule Matrix) ====================
     listening_items = []
@@ -236,10 +242,25 @@ def build_all() -> tuple[dict, dict, dict]:
             unit_cet4_cnt = 0
             unit_cet6_cnt = 0
             for row in chunk:
-                exam_tags = set(row.get("examTags") or [])
-                is_ielts_core = bool("ielts" in exam_tags or row.get("ieltsFocus"))
-                is_cet4_core = bool("cet4" in exam_tags)
-                is_cet6_core = bool("cet6" in exam_tags)
+                word_key = row["word"].strip().lower()
+                if word_key in vocab_exam_tags_map:
+                    canonical_exam_tags = [
+                        t for t in ("ielts", "cet4", "cet6") if t in vocab_exam_tags_map[word_key]
+                    ]
+                else:
+                    raw_tags = set(row.get("examTags") or [])
+                    is_c4_fb = "cet4" in raw_tags
+                    is_c6_fb = is_c4_fb or ("cet6" in raw_tags)
+                    is_ie_fb = bool("ielts" in raw_tags or row.get("ieltsFocus"))
+                    canonical_exam_tags = [
+                        t
+                        for t, ok in (("ielts", is_ie_fb), ("cet4", is_c4_fb), ("cet6", is_c6_fb))
+                        if ok
+                    ]
+                exam_tags_set = set(canonical_exam_tags)
+                is_ielts_core = "ielts" in exam_tags_set
+                is_cet4_core = "cet4" in exam_tags_set
+                is_cet6_core = "cet6" in exam_tags_set
                 if is_ielts_core:
                     unit_ielts_cnt += 1
                 if is_cet4_core:
@@ -259,6 +280,7 @@ def build_all() -> tuple[dict, dict, dict]:
                     "cefr": row["cefr"],
                     "exampleEn": row.get("exampleEn", ""),
                     "exampleZh": row.get("exampleZh", ""),
+                    "examTags": canonical_exam_tags,
                     "ieltsFocus": bool(row.get("ieltsFocus")),
                     "ieltsCore": is_ielts_core,
                     "cet4Core": is_cet4_core,
@@ -445,6 +467,14 @@ def run_assertions(starter: dict, rvocab: dict, listen_data: dict) -> None:
     assert mc["coverageRate"] == 1.0, f"Listening matrix coverage {mc['coveredCells']}/{mc['totalCells']} < 100%"
     assert len(s46["missing"]) == 0, f"Stage 4/6 listening gap answers missing: {s46['missing']}"
     assert rv_cnt >= 2500, f"Reading recognition vocab count {rv_cnt} < 2500"
+    valid_exam_tags = {"ielts", "cet4", "cet6"}
+    assert all(
+        isinstance(x.get("examTags"), list) and set(x["examTags"]).issubset(valid_exam_tags)
+        for x in rvocab["items"]
+    ), "Every reading_vocab_core item must carry canonical examTags subset of {'ielts','cet4','cet6'}"
+    assert sum(1 for x in rvocab["items"] if "cet4" in x["examTags"]) >= 1800
+    assert sum(1 for x in rvocab["items"] if "cet6" in x["examTags"]) >= 2200
+    assert sum(1 for x in rvocab["items"] if "ielts" in x["examTags"]) >= 1500
     assert col_cnt >= 300, f"Collocations count {col_cnt} < 300"
     assert len(starter["reading"]) >= 30
     assert len(starter["writing"]) >= 12

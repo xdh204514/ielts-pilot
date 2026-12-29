@@ -2,8 +2,8 @@
   "packId": "english_os_v8_manifest",
   "schemaVersion": 8,
   "contentVersions": {
-    "starter_public": "8.0.0-c6196525f265d893",
-    "reading_vocab_core": "8.0.0-5943767daa1bdeda",
+    "starter_public": "8.0.0-f34dc1901650cb88",
+    "reading_vocab_core": "8.0.0-0268b6b03123f5d3",
     "lookup_dict": "8.0.0-283022f213a8aa11",
     "cat_placement": "8.0.0-5a1501be30d5fcb2",
     "foundation_spine": "8.0.0-7cfdcee47da02a48",
@@ -14,14 +14,17 @@
     "clinic_spelling_units": "8.0.0-7745cb72fd715411",
     "root_lookup_index": "8.0.0-9c4c782321d0a611",
     "word_usage_index": "8cb535f15108cf52",
-    "general_chunks": "f0208c97d1128b9e",
+    "general_chunks": "163cd64b878f2cf4",
     "roots_drills": "8.0.0-e474c28454117642",
     "clinic_output_cards": "8.0.0-4d1bd6f471de5702",
     "clinic_phonetics": "8.0.0-de1ea792e3d8b995",
     "graded_reading": "8.1.0-a17d0fbf8cdff2d1",
     "academic_listening": "v8.2-53fcebac",
     "sentence_builder": "8.0.0-a60f198b4083ae9e",
-    "immersion_library": "9.0.0"
+    "immersion_library": "9.0.0",
+    "track_cet4": "8.0.0-617f7ff4d5f0649e",
+    "track_cet6": "8.0.0-4c31f66e166d584f",
+    "track_general": "8.0.0-583a03b5c4d84909"
   },
   "topicTags": [
     {
@@ -607,12 +610,12 @@
     "sentenceBuilderGroups": 8,
     "generalChunksItems": 144,
     "spellingClinicUnits": 6,
-    "verifiedAudioSpriteCues": 348
+    "verifiedAudioSpriteCues": 393
   },
   "source": {
     "origin": "self_generated",
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-1cc67a996ad2a80e"
+  "version": "8.0.0-227983f41577e5df"
 }

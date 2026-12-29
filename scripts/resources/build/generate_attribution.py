@@ -64,12 +64,12 @@ RESOURCE_CATALOG = [
     },
     {
         "key": "ecdict",
-        "name": "ECDICT (metadata only: POS, BNC/FRQ frequency, exam tags, fallback IPA)",
+        "name": "ECDICT (MIT-licensed English-Chinese dictionary & morphological exchange table)",
         "authors": "skywind3000 / ECDICT contributors",
         "license": "MIT",
         "url": "https://github.com/skywind3000/ECDICT",
         "licenseUrl": "https://github.com/skywind3000/ECDICT/blob/master/LICENSE",
-        "usage": "Build-time POS cross-check, frequency/tag metadata, and fallback IPA (zero Chinese definitions copied)",
+        "usage": "V9 25k–30k offline `packs/lookup_dict.json` incremental high-frequency lemma expansion (preserving all 8,322 curated seed entries & notes), POS/BNC/COCA frequency/exam-tag ranking, multi-syllabus `examTags` (`ielts`/`cet4`/`cet6`) mapping on `reading_vocab_core.json` & `v8/general_chunks.json` (zero Chinese definitions copied), morphological `inflections` links, and fallback IPA",
     },
     {
         "key": "cmudict",
@@ -78,7 +78,7 @@ RESOURCE_CATALOG = [
         "license": "BSD-2-Clause",
         "url": "https://github.com/cmusphinx/cmudict",
         "licenseUrl": "https://github.com/cmusphinx/cmudict/blob/master/LICENSE",
-        "usage": "Build-time syllable count, primary stress verification & minimal-pair mining",
+        "usage": "Build-time syllable count, primary stress alignment (`s` field in 25k+ `packs/lookup_dict.json`), & minimal-pair mining",
     },
     {
         "key": "tatoeba",
@@ -114,7 +114,7 @@ RESOURCE_CATALOG = [
         "license": "Apache-2.0",
         "url": "https://huggingface.co/hexgrad/Kokoro-82M",
         "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
-        "usage": "Build-time pre-generated synthetic listening audio sprites (labelled as synthetic speech in UI)",
+        "usage": "Build-time pre-generated multi-speaker UK/US synthetic listening audio sprites across IELTS, CAT v2, CET-4, CET-6 & General tracks (`web/public/audio/v8/*.mp3`, labelled as synthetic speech in UI)",
     },
     {
         "key": "wiktionary",
@@ -244,7 +244,7 @@ def main() -> int:
         "",
         "- **Application Source Code** (`web/src/**`, `scripts/**`): **MIT License** (see `LICENSE`).",
         "- **Educational Content & Lexical Packs** (`web/public/packs/**`, `web/public/audio/**`, `scripts/resources/build/**`): **CC BY-SA 4.0** (see `LICENSE-CONTENT`), ensuring full license compatibility with CC BY-SA 4.0 upstream resources (NGSL, NAWL, Octanove C1/C2, Simple English Wikipedia, English Wiktionary / Kaikki.org).",
-        "- **AI / Self-Generated Content Disclosure**: Original texts, practice questions, and Chinese definitions authored for this project are explicitly tagged `\"origin\": \"self_generated\"` or `\"zhSource\": \"self_generated\"` and do **not** claim to be official past papers.",
+        "- **AI / Self-Generated Content Disclosure**: Original texts, practice questions, multi-track benchmark packs (`v8/track_cet4.json`, `v8/track_cet6.json`, `v8/track_general.json`), and Chinese definitions authored for this project are explicitly tagged `\"origin\": \"self_generated\"` or `\"zhSource\": \"self_generated\"` and do **not** claim to be official past papers.",
         "- **Synthetic Speech Disclosure**: Any pre-generated listening audio produced with Kokoro-82M is tagged `\"audioType\": \"synthetic\"` and explicitly labelled **“合成语音（Kokoro）”** in the UI.",
         "",
         "## 2. Live Pack Provenance Counts",

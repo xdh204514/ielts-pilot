@@ -1,0 +1,12485 @@
+{
+  "schema": "v9_exam_tags_map_v1",
+  "source": {
+    "origin": "ecdict_metadata+nawl_1.0+cefrj_1.5",
+    "license": "MIT",
+    "url": "https://github.com/skywind3000/ECDICT",
+    "attribution": "Derived offline from MIT-licensed ECDICT syllabus tag metadata + NAWL 1.0 ieltsFocus + CEFR-J A1/A2 foundation alignment"
+  },
+  "vocabExamTags": {
+    "abandon": [
+      "cet4",
+      "cet6"
+    ],
+    "abdominal": [],
+    "ability": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "able": [],
+    "abortion": [
+      "ielts"
+    ],
+    "abroad": [
+      "cet4",
+      "cet6"
+    ],
+    "absence": [
+      "cet4",
+      "cet6"
+    ],
+    "absolute": [
+      "cet4",
+      "cet6"
+    ],
+    "absolutely": [
+      "cet4",
+      "cet6"
+    ],
+    "absorb": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "absorption": [
+      "cet6"
+    ],
+    "abstract": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "abuse": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "academic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "accelerate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "acceleration": [
+      "cet4",
+      "cet6"
+    ],
+    "accent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "accept": [
+      "cet4",
+      "cet6"
+    ],
+    "acceptable": [
+      "cet4",
+      "cet6"
+    ],
+    "access": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "accident": [
+      "cet4",
+      "cet6"
+    ],
+    "accommodation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "accompany": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "accomplish": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "accord": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "account": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "accumulate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "accumulation": [
+      "ielts"
+    ],
+    "accuracy": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "accurate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "accurately": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "accuse": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "achieve": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "achievement": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "acid": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "acidic": [
+      "ielts"
+    ],
+    "acknowledge": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "acquire": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "acquisition": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "across": [
+      "cet4",
+      "cet6"
+    ],
+    "act": [
+      "cet4",
+      "cet6"
+    ],
+    "activate": [
+      "ielts"
+    ],
+    "active": [
+      "cet4",
+      "cet6"
+    ],
+    "actively": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "actual": [
+      "cet4",
+      "cet6"
+    ],
+    "actually": [
+      "cet4",
+      "cet6"
+    ],
+    "acute": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ad": [
+      "cet4",
+      "cet6"
+    ],
+    "adapt": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "adaptation": [
+      "ielts"
+    ],
+    "adaptive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "addition": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "additional": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "adequate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "adjacent": [
+      "ielts",
+      "cet6"
+    ],
+    "adjust": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "adjustment": [],
+    "administration": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "admire": [
+      "cet4",
+      "cet6"
+    ],
+    "admission": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "admit": [
+      "cet4",
+      "cet6"
+    ],
+    "adolescent": [
+      "ielts",
+      "cet6"
+    ],
+    "adopt": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "adult": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "advance": [
+      "cet4",
+      "cet6"
+    ],
+    "advantage": [
+      "cet4",
+      "cet6"
+    ],
+    "adventure": [
+      "cet4",
+      "cet6"
+    ],
+    "adverse": [
+      "ielts",
+      "cet6"
+    ],
+    "advertise": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "advertisement": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "advice": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "advise": [
+      "cet4",
+      "cet6"
+    ],
+    "adviser": [
+      "cet4",
+      "cet6"
+    ],
+    "advocate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "aerosol": [
+      "ielts"
+    ],
+    "aesthetic": [
+      "ielts",
+      "cet6"
+    ],
+    "affair": [
+      "cet4",
+      "cet6"
+    ],
+    "affect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "affirm": [
+      "ielts",
+      "cet6"
+    ],
+    "afford": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "afterward": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "against": [
+      "cet4",
+      "cet6"
+    ],
+    "agency": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "agenda": [
+      "ielts"
+    ],
+    "agent": [
+      "cet4",
+      "cet6"
+    ],
+    "aggregate": [
+      "ielts"
+    ],
+    "aggressive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "agreement": [
+      "ielts"
+    ],
+    "agricultural": [],
+    "agriculture": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ahead": [
+      "cet4",
+      "cet6"
+    ],
+    "aid": [
+      "cet4",
+      "cet6"
+    ],
+    "aim": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "air": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "aircraft": [
+      "cet4",
+      "cet6"
+    ],
+    "airline": [
+      "cet4",
+      "cet6"
+    ],
+    "airplane": [
+      "cet4",
+      "cet6"
+    ],
+    "alarm": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "alcohol": [
+      "cet4",
+      "cet6"
+    ],
+    "algebra": [
+      "cet4",
+      "cet6"
+    ],
+    "algorithm": [
+      "ielts"
+    ],
+    "alien": [
+      "ielts",
+      "cet6"
+    ],
+    "alive": [
+      "cet4",
+      "cet6"
+    ],
+    "allege": [
+      "ielts",
+      "cet6"
+    ],
+    "alliance": [
+      "ielts",
+      "cet6"
+    ],
+    "allocate": [
+      "ielts",
+      "cet6"
+    ],
+    "allocation": [
+      "ielts"
+    ],
+    "allow": [
+      "cet4",
+      "cet6"
+    ],
+    "ally": [
+      "ielts",
+      "cet6"
+    ],
+    "alongside": [
+      "ielts",
+      "cet6"
+    ],
+    "alright": [],
+    "alter": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "alternative": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "although": [
+      "cet4",
+      "cet6"
+    ],
+    "altitude": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "altogether": [
+      "cet4",
+      "cet6"
+    ],
+    "aluminum": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "amaze": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "amendment": [
+      "ielts"
+    ],
+    "among": [
+      "cet4",
+      "cet6"
+    ],
+    "amongst": [
+      "cet4",
+      "cet6"
+    ],
+    "amount": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "amplitude": [
+      "ielts",
+      "cet6"
+    ],
+    "analogy": [
+      "ielts",
+      "cet6"
+    ],
+    "analysis": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "analyst": [
+      "cet6"
+    ],
+    "analyze": [
+      "cet4",
+      "cet6"
+    ],
+    "ancestor": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ancient": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "anger": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "angle": [
+      "cet4",
+      "cet6"
+    ],
+    "announce": [
+      "cet4",
+      "cet6"
+    ],
+    "announcement": [
+      "ielts"
+    ],
+    "annual": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "anthropology": [
+      "ielts"
+    ],
+    "anti": [],
+    "antibiotic": [
+      "ielts"
+    ],
+    "antibody": [],
+    "anticipate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "antiquity": [],
+    "anxiety": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "anxious": [
+      "cet4",
+      "cet6"
+    ],
+    "anymore": [],
+    "anyway": [
+      "cet4",
+      "cet6"
+    ],
+    "anywhere": [
+      "cet4",
+      "cet6"
+    ],
+    "apart": [
+      "cet4",
+      "cet6"
+    ],
+    "apartment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "apologize": [
+      "cet4",
+      "cet6"
+    ],
+    "apparent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "apparently": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "appeal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "appear": [
+      "cet4",
+      "cet6"
+    ],
+    "appearance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "appendix": [
+      "ielts",
+      "cet6"
+    ],
+    "applause": [
+      "cet4",
+      "cet6"
+    ],
+    "apple": [
+      "cet4",
+      "cet6"
+    ],
+    "application": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "apply": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "appoint": [
+      "cet4",
+      "cet6"
+    ],
+    "appointment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "appreciate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "approach": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "appropriate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "approval": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "approve": [
+      "cet4",
+      "cet6"
+    ],
+    "approximate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "approximately": [
+      "cet4",
+      "cet6"
+    ],
+    "approximation": [],
+    "arbitrary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "archaeology": [
+      "ielts"
+    ],
+    "architect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "architecture": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "area": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "argue": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "argument": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "arise": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "army": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "arrange": [
+      "cet4",
+      "cet6"
+    ],
+    "arrangement": [
+      "cet4",
+      "cet6"
+    ],
+    "array": [
+      "ielts",
+      "cet6"
+    ],
+    "arrest": [
+      "cet4",
+      "cet6"
+    ],
+    "arrival": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "arrow": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "articulate": [
+      "ielts",
+      "cet6"
+    ],
+    "artifact": [
+      "ielts"
+    ],
+    "artificial": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "artist": [
+      "cet4",
+      "cet6"
+    ],
+    "artistic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "artwork": [],
+    "ashamed": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "aside": [
+      "cet4",
+      "cet6"
+    ],
+    "aspect": [
+      "cet4",
+      "cet6"
+    ],
+    "assembly": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "assert": [
+      "ielts",
+      "cet6"
+    ],
+    "assess": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "assessment": [
+      "ielts",
+      "cet6"
+    ],
+    "asset": [
+      "ielts",
+      "cet6"
+    ],
+    "assign": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "assignment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "assist": [
+      "cet4",
+      "cet6"
+    ],
+    "assistance": [
+      "ielts"
+    ],
+    "assistant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "associate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "association": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "assume": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "assumption": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "assure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "athlete": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "athletic": [
+      "ielts",
+      "cet6"
+    ],
+    "atmosphere": [
+      "cet4",
+      "cet6"
+    ],
+    "atom": [
+      "cet4",
+      "cet6"
+    ],
+    "atomic": [
+      "cet4",
+      "cet6"
+    ],
+    "attach": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "attachment": [
+      "cet6"
+    ],
+    "attack": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "attempt": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "attend": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "attendance": [
+      "ielts",
+      "cet6"
+    ],
+    "attention": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "attitude": [
+      "cet4",
+      "cet6"
+    ],
+    "attract": [
+      "cet4",
+      "cet6"
+    ],
+    "attraction": [
+      "cet4",
+      "cet6"
+    ],
+    "attractive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "attribute": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "auction": [
+      "ielts"
+    ],
+    "audience": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "audio": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "audit": [
+      "ielts"
+    ],
+    "author": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "authority": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "automatically": [
+      "cet4",
+      "cet6"
+    ],
+    "autonomy": [
+      "ielts"
+    ],
+    "availability": [
+      "cet6"
+    ],
+    "available": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "average": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "avoid": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "award": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "aware": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "awareness": [
+      "ielts"
+    ],
+    "awful": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "axiom": [],
+    "axis": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "background": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "backward": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bacteria": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bacterial": [
+      "ielts"
+    ],
+    "badly": [
+      "cet4",
+      "cet6"
+    ],
+    "balance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ban": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bang": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "barely": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bargain": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "barrel": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "barrier": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "base": [
+      "cet4",
+      "cet6"
+    ],
+    "basic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "basically": [
+      "cet4",
+      "cet6"
+    ],
+    "basin": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "basis": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bat": [
+      "cet4",
+      "cet6"
+    ],
+    "battle": [
+      "cet4",
+      "cet6"
+    ],
+    "beam": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "beat": [
+      "ielts"
+    ],
+    "beauty": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "beer": [
+      "cet4",
+      "cet6"
+    ],
+    "behave": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "behavior": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "behavioral": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "belief": [
+      "cet4",
+      "cet6"
+    ],
+    "belong": [
+      "cet4",
+      "cet6"
+    ],
+    "belt": [
+      "cet4",
+      "cet6"
+    ],
+    "bend": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "beneath": [
+      "cet4",
+      "cet6"
+    ],
+    "benefit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "besides": [
+      "cet4",
+      "cet6"
+    ],
+    "bet": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "beyond": [
+      "cet4",
+      "cet6"
+    ],
+    "bias": [
+      "ielts",
+      "cet6"
+    ],
+    "bid": [
+      "ielts",
+      "cet6"
+    ],
+    "bilingual": [
+      "ielts"
+    ],
+    "bill": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bin": [],
+    "binary": [
+      "ielts"
+    ],
+    "bind": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "biodiversity": [
+      "ielts"
+    ],
+    "biological": [
+      "ielts"
+    ],
+    "biologist": [
+      "ielts"
+    ],
+    "biology": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bit": [
+      "cet4",
+      "cet6"
+    ],
+    "bite": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bizarre": [
+      "ielts",
+      "cet6"
+    ],
+    "blame": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "blank": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bleed": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bless": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "blind": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "blood": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bloody": [],
+    "bodily": [],
+    "bomb": [
+      "cet4",
+      "cet6"
+    ],
+    "bond": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bonus": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "boom": [
+      "ielts"
+    ],
+    "boost": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "boot": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "border": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bore": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "boss": [
+      "cet4",
+      "cet6"
+    ],
+    "bother": [
+      "ielts"
+    ],
+    "bound": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "boundary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bracket": [
+      "ielts"
+    ],
+    "branch": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "brand": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "breakdown": [
+      "ielts",
+      "cet6"
+    ],
+    "breast": [
+      "cet4",
+      "cet6"
+    ],
+    "breath": [
+      "cet4",
+      "cet6"
+    ],
+    "breed": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "brief": [
+      "cet4",
+      "cet6"
+    ],
+    "briefly": [
+      "cet4",
+      "cet6"
+    ],
+    "brilliant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "broad": [
+      "cet4",
+      "cet6"
+    ],
+    "broadcast": [
+      "cet4",
+      "cet6"
+    ],
+    "broadly": [
+      "cet4",
+      "cet6"
+    ],
+    "bubble": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bucket": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "budget": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bulk": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bullet": [
+      "cet4",
+      "cet6"
+    ],
+    "bunch": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "bundle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "burden": [
+      "cet4",
+      "cet6"
+    ],
+    "burn": [
+      "cet4",
+      "cet6"
+    ],
+    "burst": [
+      "cet4",
+      "cet6"
+    ],
+    "bury": [
+      "cet4",
+      "cet6"
+    ],
+    "buyer": [],
+    "cable": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "calcium": [
+      "ielts"
+    ],
+    "calculate": [
+      "cet4",
+      "cet6"
+    ],
+    "calculation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "calculator": [
+      "cet4",
+      "cet6"
+    ],
+    "calculus": [
+      "cet6"
+    ],
+    "calm": [
+      "cet4",
+      "cet6"
+    ],
+    "campaign": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "campus": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cancel": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cancer": [
+      "cet4",
+      "cet6"
+    ],
+    "candidate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "capability": [
+      "cet6"
+    ],
+    "capable": [
+      "cet4",
+      "cet6"
+    ],
+    "capacity": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "capillary": [],
+    "capital": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "capitalism": [],
+    "capitalist": [],
+    "capture": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "carbon": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "career": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "carpet": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "carrier": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cash": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cast": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "castle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "catalog": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "category": [
+      "ielts",
+      "cet6"
+    ],
+    "cattle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cause": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cell": [
+      "cet4",
+      "cet6"
+    ],
+    "censor": [
+      "ielts",
+      "cet6"
+    ],
+    "cent": [
+      "cet4",
+      "cet6"
+    ],
+    "center": [
+      "ielts"
+    ],
+    "central": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "century": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ceremony": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "certain": [
+      "cet4",
+      "cet6"
+    ],
+    "certainly": [
+      "cet4",
+      "cet6"
+    ],
+    "chain": [
+      "cet4",
+      "cet6"
+    ],
+    "chairman": [
+      "cet4",
+      "cet6"
+    ],
+    "challenge": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "chamber": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "champion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "championship": [],
+    "chance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "channel": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "chapter": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "characteristic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "characterization": [],
+    "characterize": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "charge": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "charity": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "charm": [
+      "ielts",
+      "cet6"
+    ],
+    "chart": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "chase": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "chat": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cheap": [
+      "cet4",
+      "cet6"
+    ],
+    "cheat": [
+      "cet4",
+      "cet6"
+    ],
+    "cheek": [
+      "cet4",
+      "cet6"
+    ],
+    "cheer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "chemical": [
+      "cet4",
+      "cet6"
+    ],
+    "chemistry": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "chemotherapy": [],
+    "chess": [
+      "cet4",
+      "cet6"
+    ],
+    "chest": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "chief": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "childhood": [
+      "cet4",
+      "cet6"
+    ],
+    "chip": [
+      "ielts",
+      "cet6"
+    ],
+    "chloride": [],
+    "choice": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "chromosome": [],
+    "chronic": [
+      "ielts",
+      "cet6"
+    ],
+    "chunk": [
+      "ielts"
+    ],
+    "cigarette": [
+      "cet4",
+      "cet6"
+    ],
+    "cinema": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "circa": [],
+    "circulate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "circulation": [
+      "ielts",
+      "cet6"
+    ],
+    "circumstance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cite": [
+      "ielts",
+      "cet6"
+    ],
+    "citizen": [
+      "cet4",
+      "cet6"
+    ],
+    "civil": [
+      "cet4",
+      "cet6"
+    ],
+    "civilian": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "civilization": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "claim": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "clarify": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "classic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "classical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "classification": [
+      "cet4",
+      "cet6"
+    ],
+    "classify": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "classroom": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "clause": [
+      "ielts"
+    ],
+    "clay": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "clear": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "clearly": [
+      "cet4",
+      "cet6"
+    ],
+    "clever": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "click": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "client": [
+      "ielts",
+      "cet6"
+    ],
+    "climate": [
+      "cet4",
+      "cet6"
+    ],
+    "clinic": [
+      "ielts",
+      "cet6"
+    ],
+    "clinical": [
+      "cet6"
+    ],
+    "clip": [
+      "ielts",
+      "cet6"
+    ],
+    "clone": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "closely": [
+      "cet4",
+      "cet6"
+    ],
+    "closure": [
+      "ielts"
+    ],
+    "clothing": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "clue": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cluster": [
+      "ielts",
+      "cet6"
+    ],
+    "coal": [
+      "cet4",
+      "cet6"
+    ],
+    "coast": [
+      "cet4",
+      "cet6"
+    ],
+    "coefficient": [
+      "cet6"
+    ],
+    "cognitive": [
+      "ielts",
+      "cet6"
+    ],
+    "coherent": [
+      "ielts",
+      "cet6"
+    ],
+    "coin": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "collapse": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "colleague": [
+      "cet4",
+      "cet6"
+    ],
+    "collective": [
+      "cet4",
+      "cet6"
+    ],
+    "colonial": [
+      "ielts",
+      "cet6"
+    ],
+    "colony": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "column": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "combination": [
+      "cet4",
+      "cet6"
+    ],
+    "combine": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "comedy": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "comfort": [
+      "cet4",
+      "cet6"
+    ],
+    "comfortable": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "comma": [
+      "ielts"
+    ],
+    "command": [
+      "cet4",
+      "cet6"
+    ],
+    "comment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "commentary": [
+      "ielts",
+      "cet6"
+    ],
+    "commercial": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "commission": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "commit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "commitment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "committee": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "commodity": [
+      "ielts",
+      "cet6"
+    ],
+    "common": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "commonly": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "communicate": [
+      "cet4",
+      "cet6"
+    ],
+    "communication": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "communicative": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "communist": [
+      "cet4",
+      "cet6"
+    ],
+    "community": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "compact": [
+      "ielts",
+      "cet6"
+    ],
+    "company": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "comparable": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "comparative": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "compare": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "comparison": [
+      "cet4",
+      "cet6"
+    ],
+    "compensate": [
+      "ielts",
+      "cet6"
+    ],
+    "compensation": [
+      "ielts",
+      "cet6"
+    ],
+    "compete": [
+      "cet4",
+      "cet6"
+    ],
+    "competence": [
+      "ielts",
+      "cet6"
+    ],
+    "competent": [
+      "cet4",
+      "cet6"
+    ],
+    "competition": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "competitive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "competitor": [
+      "cet6"
+    ],
+    "complain": [
+      "cet4",
+      "cet6"
+    ],
+    "complaint": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "complement": [
+      "ielts",
+      "cet6"
+    ],
+    "complete": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "completely": [
+      "cet4",
+      "cet6"
+    ],
+    "complex": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "complexity": [
+      "cet6"
+    ],
+    "complicate": [
+      "cet4",
+      "cet6"
+    ],
+    "complication": [
+      "ielts",
+      "cet6"
+    ],
+    "comply": [
+      "ielts",
+      "cet6"
+    ],
+    "component": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "compose": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "composer": [
+      "cet6"
+    ],
+    "composite": [
+      "ielts",
+      "cet6"
+    ],
+    "composition": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "compound": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "comprehension": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "comprehensive": [
+      "cet4",
+      "cet6"
+    ],
+    "comprise": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "compromise": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "computation": [],
+    "compute": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "conceive": [
+      "ielts",
+      "cet6"
+    ],
+    "concentrate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "concentration": [
+      "cet4",
+      "cet6"
+    ],
+    "concept": [
+      "cet4",
+      "cet6"
+    ],
+    "conception": [
+      "ielts",
+      "cet6"
+    ],
+    "conceptual": [
+      "ielts"
+    ],
+    "concern": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "conclude": [
+      "cet4",
+      "cet6"
+    ],
+    "conclusion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "concrete": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "condition": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "conditional": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "conduct": [
+      "cet4",
+      "cet6"
+    ],
+    "conduction": [
+      "ielts"
+    ],
+    "cone": [],
+    "conference": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "confidence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "confident": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "configuration": [
+      "ielts",
+      "cet6"
+    ],
+    "confine": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "confirm": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "conflict": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "confound": [],
+    "confuse": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "confusion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "congruent": [
+      "ielts"
+    ],
+    "connect": [
+      "cet4",
+      "cet6"
+    ],
+    "connection": [
+      "cet4",
+      "cet6"
+    ],
+    "connector": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "connotation": [],
+    "conscious": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "consciousness": [
+      "cet4",
+      "cet6"
+    ],
+    "consensus": [
+      "ielts",
+      "cet6"
+    ],
+    "consent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "consequence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "consequently": [
+      "cet4",
+      "cet6"
+    ],
+    "conservation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "conservative": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "conserve": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "consider": [
+      "cet4",
+      "cet6"
+    ],
+    "considerable": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "consideration": [
+      "cet4",
+      "cet6"
+    ],
+    "consist": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "consistent": [
+      "cet4",
+      "cet6"
+    ],
+    "consonant": [
+      "ielts"
+    ],
+    "constant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "constantly": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "constitute": [
+      "ielts",
+      "cet6"
+    ],
+    "constitution": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "constrain": [
+      "ielts",
+      "cet6"
+    ],
+    "constraint": [
+      "cet6"
+    ],
+    "construct": [
+      "cet4",
+      "cet6"
+    ],
+    "construction": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "consult": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "consultant": [
+      "ielts",
+      "cet6"
+    ],
+    "consultation": [],
+    "consume": [
+      "cet4",
+      "cet6"
+    ],
+    "consumer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "consumption": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "contact": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "contain": [
+      "cet4",
+      "cet6"
+    ],
+    "container": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "contemporary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "content": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "context": [
+      "ielts",
+      "cet6"
+    ],
+    "continent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "continue": [
+      "cet4",
+      "cet6"
+    ],
+    "continuity": [
+      "ielts"
+    ],
+    "continuous": [
+      "cet4",
+      "cet6"
+    ],
+    "contour": [],
+    "contract": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "contradict": [
+      "ielts",
+      "cet6"
+    ],
+    "contradiction": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "contradictory": [
+      "cet6"
+    ],
+    "contrary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "contrast": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "contribute": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "contribution": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "control": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "controversial": [
+      "ielts",
+      "cet6"
+    ],
+    "controversy": [
+      "ielts",
+      "cet6"
+    ],
+    "convention": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "conventional": [
+      "cet4",
+      "cet6"
+    ],
+    "converge": [
+      "ielts",
+      "cet6"
+    ],
+    "convergence": [],
+    "convert": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "convince": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cooperation": [
+      "ielts"
+    ],
+    "coordinate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "coordination": [],
+    "cope": [
+      "cet4",
+      "cet6"
+    ],
+    "cord": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "core": [
+      "cet4",
+      "cet6"
+    ],
+    "coronary": [],
+    "corporate": [
+      "ielts",
+      "cet6"
+    ],
+    "corporation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "corpus": [
+      "ielts"
+    ],
+    "correction": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "correctly": [
+      "cet6"
+    ],
+    "correlate": [
+      "ielts",
+      "cet6"
+    ],
+    "correlation": [
+      "cet6"
+    ],
+    "correspond": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "correspondence": [
+      "ielts",
+      "cet6"
+    ],
+    "corruption": [],
+    "cortex": [
+      "ielts"
+    ],
+    "cost": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cough": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "council": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "counsel": [
+      "ielts",
+      "cet6"
+    ],
+    "count": [
+      "cet4",
+      "cet6"
+    ],
+    "counter": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "country": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "county": [
+      "cet4",
+      "cet6"
+    ],
+    "couple": [
+      "cet4",
+      "cet6"
+    ],
+    "court": [
+      "cet4",
+      "cet6"
+    ],
+    "coverage": [
+      "ielts"
+    ],
+    "crack": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "craft": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "crash": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "crazy": [
+      "cet4",
+      "cet6"
+    ],
+    "create": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "creation": [
+      "ielts"
+    ],
+    "creative": [
+      "cet4",
+      "cet6"
+    ],
+    "creature": [
+      "cet4",
+      "cet6"
+    ],
+    "credibility": [
+      "ielts"
+    ],
+    "credit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "crew": [
+      "cet4",
+      "cet6"
+    ],
+    "crime": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "criminal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "crisis": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "criteria": [
+      "ielts",
+      "cet6"
+    ],
+    "criterion": [
+      "ielts",
+      "cet6"
+    ],
+    "critic": [
+      "cet4",
+      "cet6"
+    ],
+    "critical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "critically": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "criticism": [
+      "cet4",
+      "cet6"
+    ],
+    "criticize": [
+      "cet4",
+      "cet6"
+    ],
+    "critique": [],
+    "crop": [
+      "cet4",
+      "cet6"
+    ],
+    "cross": [
+      "cet4",
+      "cet6"
+    ],
+    "crowd": [
+      "cet4",
+      "cet6"
+    ],
+    "crucial": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "crude": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "crystal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cue": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cultural": [
+      "ielts"
+    ],
+    "cure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "curious": [
+      "cet4",
+      "cet6"
+    ],
+    "currency": [
+      "ielts",
+      "cet6"
+    ],
+    "current": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "currently": [
+      "cet6"
+    ],
+    "curriculum": [
+      "ielts",
+      "cet6"
+    ],
+    "curtain": [
+      "cet4",
+      "cet6"
+    ],
+    "curve": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "custom": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "customer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cycle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "cyclic": [],
+    "cylinder": [
+      "ielts",
+      "cet6"
+    ],
+    "daily": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "damage": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "damn": [
+      "cet6"
+    ],
+    "damp": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "danger": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dangerous": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dare": [
+      "cet4",
+      "cet6"
+    ],
+    "darkness": [],
+    "data": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "database": [
+      "ielts"
+    ],
+    "dead": [
+      "cet4",
+      "cet6"
+    ],
+    "deadline": [
+      "ielts"
+    ],
+    "deal": [
+      "cet4",
+      "cet6"
+    ],
+    "dealer": [
+      "cet6"
+    ],
+    "death": [
+      "cet4",
+      "cet6"
+    ],
+    "debate": [
+      "cet4",
+      "cet6"
+    ],
+    "debt": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "decade": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "decay": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "deceive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "decide": [
+      "cet4",
+      "cet6"
+    ],
+    "decision": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "declare": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "decline": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "decrease": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dedicate": [
+      "ielts",
+      "cet6"
+    ],
+    "deep": [
+      "cet4",
+      "cet6"
+    ],
+    "deeply": [
+      "cet4",
+      "cet6"
+    ],
+    "defeat": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "defect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "defend": [
+      "cet4",
+      "cet6"
+    ],
+    "defense": [],
+    "deficiency": [
+      "ielts",
+      "cet6"
+    ],
+    "deficit": [
+      "ielts",
+      "cet6"
+    ],
+    "define": [
+      "cet4",
+      "cet6"
+    ],
+    "definite": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "definitely": [
+      "cet4",
+      "cet6"
+    ],
+    "definition": [
+      "cet4",
+      "cet6"
+    ],
+    "deflection": [
+      "cet6"
+    ],
+    "degrade": [
+      "ielts",
+      "cet6"
+    ],
+    "degree": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "delay": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "deliberately": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "delight": [
+      "cet4",
+      "cet6"
+    ],
+    "deliver": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "delivery": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "delta": [
+      "ielts"
+    ],
+    "demand": [
+      "cet4",
+      "cet6"
+    ],
+    "democracy": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "democratic": [
+      "cet4",
+      "cet6"
+    ],
+    "demonstrate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "demonstration": [
+      "ielts"
+    ],
+    "demonstrator": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "denominator": [],
+    "denote": [
+      "ielts",
+      "cet6"
+    ],
+    "dense": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "density": [
+      "cet4",
+      "cet6"
+    ],
+    "deny": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "department": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "depend": [
+      "cet4",
+      "cet6"
+    ],
+    "dependence": [
+      "ielts"
+    ],
+    "dependent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "depict": [
+      "ielts",
+      "cet6"
+    ],
+    "deposit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "depress": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "depression": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "depth": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "derivative": [],
+    "derive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "descendent": [],
+    "description": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "descriptor": [
+      "ielts"
+    ],
+    "desert": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "deserve": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "designer": [
+      "ielts"
+    ],
+    "desire": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "despite": [
+      "cet4",
+      "cet6"
+    ],
+    "destination": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "destroy": [
+      "cet4",
+      "cet6"
+    ],
+    "destruction": [
+      "cet4",
+      "cet6"
+    ],
+    "detail": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "detect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "detection": [
+      "cet4",
+      "cet6"
+    ],
+    "determination": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "determine": [
+      "cet4",
+      "cet6"
+    ],
+    "develop": [
+      "cet4",
+      "cet6"
+    ],
+    "development": [
+      "ielts"
+    ],
+    "developmental": [
+      "ielts"
+    ],
+    "deviation": [
+      "cet6"
+    ],
+    "device": [
+      "cet4",
+      "cet6"
+    ],
+    "devote": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "diagnose": [
+      "ielts",
+      "cet6"
+    ],
+    "diagnosis": [],
+    "diagnostic": [
+      "ielts",
+      "cet6"
+    ],
+    "diagram": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dialect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dialog": [
+      "cet4",
+      "cet6"
+    ],
+    "diameter": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "diary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dictate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dictionary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "die": [
+      "cet4",
+      "cet6"
+    ],
+    "diet": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "differ": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "differential": [
+      "ielts"
+    ],
+    "differentiate": [
+      "ielts"
+    ],
+    "differentiation": [],
+    "differently": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "difficulty": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "diffusion": [],
+    "digital": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dilemma": [
+      "ielts",
+      "cet6"
+    ],
+    "dilute": [
+      "ielts",
+      "cet6"
+    ],
+    "dimension": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dimensional": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dioxide": [
+      "ielts",
+      "cet6"
+    ],
+    "direct": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "direction": [
+      "cet4",
+      "cet6"
+    ],
+    "directive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "directly": [
+      "cet4",
+      "cet6"
+    ],
+    "director": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "disability": [],
+    "disadvantage": [
+      "cet4",
+      "cet6"
+    ],
+    "disagree": [
+      "cet4",
+      "cet6"
+    ],
+    "disappear": [
+      "cet4",
+      "cet6"
+    ],
+    "disappoint": [
+      "cet4",
+      "cet6"
+    ],
+    "disaster": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "discharge": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "discipline": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "discount": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "discourse": [
+      "ielts",
+      "cet6"
+    ],
+    "discover": [
+      "cet4",
+      "cet6"
+    ],
+    "discovery": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "discrete": [
+      "ielts",
+      "cet6"
+    ],
+    "discrimination": [
+      "cet4",
+      "cet6"
+    ],
+    "discussion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "disease": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "disk": [
+      "cet4",
+      "cet6"
+    ],
+    "dismiss": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "disorder": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "displacement": [
+      "ielts",
+      "cet6"
+    ],
+    "display": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dispute": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dissection": [],
+    "dissertation": [
+      "ielts"
+    ],
+    "dissolve": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "distance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "distant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "distinct": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "distinction": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "distinguish": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "distribute": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "distribution": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "district": [
+      "cet4",
+      "cet6"
+    ],
+    "disturb": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "disturbance": [
+      "ielts",
+      "cet6"
+    ],
+    "diverse": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "diversity": [],
+    "divide": [
+      "cet4",
+      "cet6"
+    ],
+    "division": [
+      "cet4",
+      "cet6"
+    ],
+    "divorce": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "document": [
+      "cet4",
+      "cet6"
+    ],
+    "domain": [
+      "ielts",
+      "cet6"
+    ],
+    "domestic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dominance": [],
+    "dominant": [
+      "ielts",
+      "cet6"
+    ],
+    "dominate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "domination": [],
+    "donor": [],
+    "dose": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "double": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "doubt": [
+      "cet4",
+      "cet6"
+    ],
+    "dozen": [
+      "cet4",
+      "cet6"
+    ],
+    "draft": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "drag": [
+      "cet4",
+      "cet6"
+    ],
+    "drain": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dramatic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dramatically": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "drift": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "drug": [
+      "cet4",
+      "cet6"
+    ],
+    "duration": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "during": [
+      "cet4",
+      "cet6"
+    ],
+    "dust": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "duty": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dye": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "dynamic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "earn": [
+      "cet4",
+      "cet6"
+    ],
+    "earth": [
+      "cet4",
+      "cet6"
+    ],
+    "ease": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "easily": [
+      "cet4",
+      "cet6"
+    ],
+    "east": [
+      "cet4",
+      "cet6"
+    ],
+    "eastern": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ecological": [
+      "ielts"
+    ],
+    "ecology": [
+      "ielts",
+      "cet6"
+    ],
+    "economic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "economically": [
+      "ielts",
+      "cet6"
+    ],
+    "economist": [
+      "ielts"
+    ],
+    "economy": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "edge": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "edit": [
+      "ielts",
+      "cet6"
+    ],
+    "edition": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "editor": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "educate": [
+      "cet4",
+      "cet6"
+    ],
+    "education": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "educational": [
+      "ielts"
+    ],
+    "effect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "effective": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "effectively": [
+      "ielts"
+    ],
+    "effectiveness": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "efficiency": [
+      "cet4",
+      "cet6"
+    ],
+    "efficient": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "effort": [
+      "cet4",
+      "cet6"
+    ],
+    "elaborate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "elastic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "elasticity": [
+      "ielts"
+    ],
+    "elderly": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "elect": [
+      "cet4",
+      "cet6"
+    ],
+    "election": [
+      "cet4",
+      "cet6"
+    ],
+    "electric": [
+      "cet4",
+      "cet6"
+    ],
+    "electricity": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "electron": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "electronic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "element": [
+      "cet4",
+      "cet6"
+    ],
+    "elementary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "elevate": [
+      "ielts",
+      "cet6"
+    ],
+    "elevation": [
+      "ielts",
+      "cet6"
+    ],
+    "eliminate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "elimination": [
+      "cet4",
+      "cet6"
+    ],
+    "elite": [
+      "ielts",
+      "cet6"
+    ],
+    "elsewhere": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "embarrass": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "embed": [
+      "ielts"
+    ],
+    "embrace": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "emerge": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "emergence": [],
+    "emergency": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "emission": [
+      "ielts",
+      "cet6"
+    ],
+    "emit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "emotion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "emotional": [
+      "cet4",
+      "cet6"
+    ],
+    "emperor": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "emphasis": [
+      "cet4",
+      "cet6"
+    ],
+    "emphasize": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "empire": [
+      "cet4",
+      "cet6"
+    ],
+    "empirical": [
+      "ielts",
+      "cet6"
+    ],
+    "employ": [
+      "cet4",
+      "cet6"
+    ],
+    "employee": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "employer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "employment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "empty": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "enable": [
+      "cet4",
+      "cet6"
+    ],
+    "encode": [
+      "ielts"
+    ],
+    "encounter": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "encourage": [
+      "cet4",
+      "cet6"
+    ],
+    "enemy": [
+      "cet4",
+      "cet6"
+    ],
+    "energy": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "enforcement": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "engage": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "engine": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "enhance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "enormous": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "enormously": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "enough": [
+      "cet4",
+      "cet6"
+    ],
+    "ensure": [
+      "cet4",
+      "cet6"
+    ],
+    "enter": [
+      "cet4",
+      "cet6"
+    ],
+    "enterprise": [
+      "ielts",
+      "cet6"
+    ],
+    "entertain": [
+      "cet4",
+      "cet6"
+    ],
+    "entertainment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "entire": [
+      "cet4",
+      "cet6"
+    ],
+    "entirely": [
+      "cet4",
+      "cet6"
+    ],
+    "entitle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "entity": [
+      "ielts",
+      "cet6"
+    ],
+    "entrance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "entrant": [],
+    "entry": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "envelope": [
+      "cet4",
+      "cet6"
+    ],
+    "environment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "environmental": [
+      "ielts",
+      "cet6"
+    ],
+    "enzyme": [
+      "ielts"
+    ],
+    "epidemic": [
+      "ielts",
+      "cet6"
+    ],
+    "epidemiology": [],
+    "episode": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "equal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "equality": [
+      "cet4",
+      "cet6"
+    ],
+    "equally": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "equation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "equilibrium": [
+      "ielts",
+      "cet6"
+    ],
+    "equipment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "equivalence": [],
+    "equivalent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "era": [
+      "cet4",
+      "cet6"
+    ],
+    "erase": [
+      "ielts"
+    ],
+    "error": [
+      "cet4",
+      "cet6"
+    ],
+    "escape": [
+      "cet4",
+      "cet6"
+    ],
+    "especially": [
+      "cet4",
+      "cet6"
+    ],
+    "essay": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "essence": [
+      "ielts",
+      "cet6"
+    ],
+    "essential": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "essentially": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "establish": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "establishment": [
+      "cet4",
+      "cet6"
+    ],
+    "estate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "estimate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "estimation": [],
+    "ethical": [
+      "ielts",
+      "cet6"
+    ],
+    "ethics": [
+      "ielts",
+      "cet6"
+    ],
+    "ethnic": [
+      "ielts",
+      "cet6"
+    ],
+    "evaluate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "evaluation": [
+      "cet6"
+    ],
+    "even": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "eventually": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ever": [
+      "cet4",
+      "cet6"
+    ],
+    "evidence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "evident": [
+      "cet4",
+      "cet6"
+    ],
+    "evil": [
+      "cet4",
+      "cet6"
+    ],
+    "evolution": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "evolutionary": [
+      "ielts",
+      "cet6"
+    ],
+    "evolve": [
+      "cet4",
+      "cet6"
+    ],
+    "exact": [
+      "cet4",
+      "cet6"
+    ],
+    "exactly": [
+      "cet4",
+      "cet6"
+    ],
+    "exam": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "examination": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "examine": [
+      "cet4",
+      "cet6"
+    ],
+    "exceed": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "except": [
+      "cet4",
+      "cet6"
+    ],
+    "exception": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "excess": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "exchange": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "excite": [
+      "cet4",
+      "cet6"
+    ],
+    "excitement": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "exclude": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "execute": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "execution": [
+      "ielts",
+      "cet6"
+    ],
+    "executive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "exhaust": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "exhibit": [
+      "cet4",
+      "cet6"
+    ],
+    "exhibition": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "exist": [
+      "cet4",
+      "cet6"
+    ],
+    "existence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "exit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "expand": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "expansion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "expect": [
+      "cet4",
+      "cet6"
+    ],
+    "expectation": [
+      "cet4",
+      "cet6"
+    ],
+    "expenditure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "expense": [
+      "cet4",
+      "cet6"
+    ],
+    "experience": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "experiment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "experimental": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "expert": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "expertise": [
+      "ielts",
+      "cet6"
+    ],
+    "explain": [
+      "cet4",
+      "cet6"
+    ],
+    "explanation": [
+      "cet4",
+      "cet6"
+    ],
+    "explicit": [
+      "ielts",
+      "cet6"
+    ],
+    "explicitly": [
+      "ielts",
+      "cet6"
+    ],
+    "exploit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "explore": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "exponential": [],
+    "export": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "expose": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "exposure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "express": [
+      "cet4",
+      "cet6"
+    ],
+    "expression": [
+      "cet4",
+      "cet6"
+    ],
+    "extend": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "extension": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "extensive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "extent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "external": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "extra": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "extract": [
+      "ielts",
+      "cet6"
+    ],
+    "extraordinary": [
+      "cet4",
+      "cet6"
+    ],
+    "extreme": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "extremely": [
+      "cet4",
+      "cet6"
+    ],
+    "fabric": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "facet": [
+      "ielts",
+      "cet6"
+    ],
+    "facilitate": [
+      "ielts",
+      "cet6"
+    ],
+    "facility": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fact": [
+      "cet4",
+      "cet6"
+    ],
+    "factor": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "factorial": [],
+    "faculty": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fade": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fail": [
+      "cet4",
+      "cet6"
+    ],
+    "failure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fairly": [
+      "cet4",
+      "cet6"
+    ],
+    "faith": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "faithfully": [
+      "cet4",
+      "cet6"
+    ],
+    "fall": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "familiar": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fancy": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fantastic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "far": [
+      "cet4",
+      "cet6"
+    ],
+    "fascinate": [
+      "ielts",
+      "cet6"
+    ],
+    "fashion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fatigue": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fault": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "favor": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fear": [
+      "cet4",
+      "cet6"
+    ],
+    "feature": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "federal": [
+      "cet4",
+      "cet6"
+    ],
+    "fee": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "feedback": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fellow": [
+      "cet4",
+      "cet6"
+    ],
+    "female": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fence": [
+      "cet4",
+      "cet6"
+    ],
+    "fertility": [],
+    "fetal": [],
+    "fever": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "few": [
+      "cet4",
+      "cet6"
+    ],
+    "fiber": [
+      "ielts",
+      "cet6"
+    ],
+    "fiction": [
+      "cet4",
+      "cet6"
+    ],
+    "figure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "film": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "filter": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fin": [],
+    "final": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "finally": [
+      "cet4",
+      "cet6"
+    ],
+    "finance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "financial": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "finger": [
+      "cet4",
+      "cet6"
+    ],
+    "finite": [
+      "ielts",
+      "cet6"
+    ],
+    "firm": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "firmly": [],
+    "firstly": [],
+    "fit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fix": [
+      "cet4",
+      "cet6"
+    ],
+    "flash": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "flesh": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "flexibility": [
+      "ielts"
+    ],
+    "flexible": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "flight": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "flip": [
+      "ielts"
+    ],
+    "float": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "flood": [
+      "cet4",
+      "cet6"
+    ],
+    "flow": [
+      "cet4",
+      "cet6"
+    ],
+    "fluid": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "flux": [
+      "ielts",
+      "cet6"
+    ],
+    "fold": [
+      "cet4",
+      "cet6"
+    ],
+    "folk": [
+      "cet4",
+      "cet6"
+    ],
+    "follow": [
+      "cet4",
+      "cet6"
+    ],
+    "fool": [
+      "cet4",
+      "cet6"
+    ],
+    "foot": [
+      "ielts"
+    ],
+    "footnote": [],
+    "force": [
+      "cet4",
+      "cet6"
+    ],
+    "forecast": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "forest": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "forever": [
+      "cet4",
+      "cet6"
+    ],
+    "formal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "formally": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "format": [
+      "ielts"
+    ],
+    "formation": [
+      "cet4",
+      "cet6"
+    ],
+    "former": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "formula": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "formulation": [
+      "ielts",
+      "cet6"
+    ],
+    "forth": [
+      "cet4",
+      "cet6"
+    ],
+    "fortunate": [
+      "cet4",
+      "cet6"
+    ],
+    "fortune": [
+      "cet4",
+      "cet6"
+    ],
+    "forum": [
+      "ielts",
+      "cet6"
+    ],
+    "forward": [
+      "cet4",
+      "cet6"
+    ],
+    "fossil": [
+      "ielts",
+      "cet6"
+    ],
+    "found": [
+      "cet4",
+      "cet6"
+    ],
+    "foundation": [
+      "cet4",
+      "cet6"
+    ],
+    "founds": [],
+    "fraction": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fracture": [
+      "ielts",
+      "cet6"
+    ],
+    "fragment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "frame": [
+      "cet4",
+      "cet6"
+    ],
+    "framework": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "freedom": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "freely": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "freeze": [
+      "cet4",
+      "cet6"
+    ],
+    "frequency": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "frequent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "frequently": [
+      "cet4",
+      "cet6"
+    ],
+    "fresh": [
+      "cet4",
+      "cet6"
+    ],
+    "friction": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "friendly": [],
+    "friendship": [
+      "cet4",
+      "cet6"
+    ],
+    "frighten": [
+      "cet4",
+      "cet6"
+    ],
+    "fringe": [
+      "ielts",
+      "cet6"
+    ],
+    "fuel": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fulfill": [
+      "cet6"
+    ],
+    "fully": [],
+    "function": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "functional": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fund": [
+      "cet4",
+      "cet6"
+    ],
+    "fundamental": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fundamentally": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "fungus": [
+      "ielts"
+    ],
+    "furniture": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "further": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "furthermore": [
+      "cet4",
+      "cet6"
+    ],
+    "fusion": [
+      "ielts"
+    ],
+    "gain": [
+      "cet4",
+      "cet6"
+    ],
+    "gallery": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "gap": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "gas": [
+      "cet4",
+      "cet6"
+    ],
+    "gate": [
+      "cet4",
+      "cet6"
+    ],
+    "gather": [
+      "cet4",
+      "cet6"
+    ],
+    "gauge": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "gay": [
+      "cet4",
+      "cet6"
+    ],
+    "gaze": [
+      "cet4",
+      "cet6"
+    ],
+    "gear": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "gender": [
+      "ielts"
+    ],
+    "gene": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "general": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "generalization": [
+      "cet6"
+    ],
+    "generalize": [
+      "ielts",
+      "cet6"
+    ],
+    "generally": [
+      "cet4",
+      "cet6"
+    ],
+    "generate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "generation": [
+      "cet4",
+      "cet6"
+    ],
+    "genetic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "genetically": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "genetics": [
+      "cet6"
+    ],
+    "gentle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "gentleman": [
+      "cet4",
+      "cet6"
+    ],
+    "gently": [
+      "cet4",
+      "cet6"
+    ],
+    "genuine": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "gesture": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ghost": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "giant": [
+      "cet4",
+      "cet6"
+    ],
+    "glance": [
+      "cet4",
+      "cet6"
+    ],
+    "global": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "globalization": [],
+    "goat": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "god": [
+      "cet4",
+      "cet6"
+    ],
+    "golden": [
+      "cet4",
+      "cet6"
+    ],
+    "golf": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "goodness": [
+      "cet4",
+      "cet6"
+    ],
+    "goods": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "govern": [
+      "cet4",
+      "cet6"
+    ],
+    "government": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "governor": [
+      "cet4",
+      "cet6"
+    ],
+    "grab": [
+      "ielts",
+      "cet6"
+    ],
+    "gradient": [
+      "ielts",
+      "cet6"
+    ],
+    "gradually": [
+      "cet4",
+      "cet6"
+    ],
+    "graduate": [
+      "cet4",
+      "cet6"
+    ],
+    "grain": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "gram": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "grammatical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "grand": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "grant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "graph": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "grasp": [
+      "cet4",
+      "cet6"
+    ],
+    "grateful": [
+      "cet4",
+      "cet6"
+    ],
+    "gravity": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "greatly": [
+      "cet4",
+      "cet6"
+    ],
+    "grid": [
+      "ielts"
+    ],
+    "grin": [
+      "ielts",
+      "cet6"
+    ],
+    "gross": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "growth": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "guarantee": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "guard": [
+      "cet4",
+      "cet6"
+    ],
+    "guide": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "guideline": [
+      "ielts"
+    ],
+    "guilty": [
+      "cet4",
+      "cet6"
+    ],
+    "gun": [
+      "cet4",
+      "cet6"
+    ],
+    "gut": [],
+    "habitat": [
+      "ielts"
+    ],
+    "halfway": [],
+    "handle": [
+      "cet4",
+      "cet6"
+    ],
+    "handout": [
+      "ielts",
+      "cet6"
+    ],
+    "hang": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "happiness": [
+      "cet4",
+      "cet6"
+    ],
+    "harbor": [
+      "ielts",
+      "cet6"
+    ],
+    "hardly": [
+      "cet4",
+      "cet6"
+    ],
+    "harm": [
+      "cet4",
+      "cet6"
+    ],
+    "harvest": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "hate": [
+      "cet4",
+      "cet6"
+    ],
+    "hawk": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "headquarter": [
+      "ielts"
+    ],
+    "heat": [
+      "cet4",
+      "cet6"
+    ],
+    "heavily": [
+      "cet4",
+      "cet6"
+    ],
+    "hedge": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "height": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "helix": [],
+    "hell": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "helpful": [
+      "cet4",
+      "cet6"
+    ],
+    "hence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "hepatitis": [],
+    "herbicide": [
+      "ielts"
+    ],
+    "hero": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "herself": [
+      "cet4",
+      "cet6"
+    ],
+    "hesitate": [
+      "cet4",
+      "cet6"
+    ],
+    "hierarchy": [
+      "ielts",
+      "cet6"
+    ],
+    "highlight": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "highly": [
+      "cet4",
+      "cet6"
+    ],
+    "himself": [
+      "cet4",
+      "cet6"
+    ],
+    "hint": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "hip": [
+      "cet6"
+    ],
+    "hire": [
+      "cet4",
+      "cet6"
+    ],
+    "historian": [
+      "ielts",
+      "cet6"
+    ],
+    "historic": [
+      "ielts",
+      "cet6"
+    ],
+    "historical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "historically": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "hit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "holder": [
+      "ielts"
+    ],
+    "homework": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "honest": [
+      "cet4",
+      "cet6"
+    ],
+    "honor": [],
+    "hook": [
+      "cet4",
+      "cet6"
+    ],
+    "hopefully": [
+      "cet4",
+      "cet6"
+    ],
+    "horizon": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "horizontal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "hormone": [],
+    "horrible": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "host": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "household": [
+      "cet4",
+      "cet6"
+    ],
+    "however": [
+      "cet4",
+      "cet6"
+    ],
+    "huge": [
+      "cet4",
+      "cet6"
+    ],
+    "human": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "humor": [
+      "cet4",
+      "cet6"
+    ],
+    "hunger": [
+      "cet4",
+      "cet6"
+    ],
+    "hunt": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "hydrogen": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "hypothesis": [
+      "ielts",
+      "cet6"
+    ],
+    "identical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "identification": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "identify": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "identity": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ideology": [
+      "ielts",
+      "cet6"
+    ],
+    "ignore": [
+      "cet4",
+      "cet6"
+    ],
+    "ill": [
+      "cet4",
+      "cet6"
+    ],
+    "illegal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "illness": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "illusion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "illustrate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "illustration": [
+      "cet4",
+      "cet6"
+    ],
+    "image": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "imagination": [
+      "cet4",
+      "cet6"
+    ],
+    "immediate": [
+      "cet4",
+      "cet6"
+    ],
+    "immediately": [
+      "cet4",
+      "cet6"
+    ],
+    "immigrant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "immune": [
+      "ielts",
+      "cet6"
+    ],
+    "impact": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "implement": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "implementation": [],
+    "implication": [
+      "cet4",
+      "cet6"
+    ],
+    "implicit": [
+      "ielts",
+      "cet6"
+    ],
+    "imply": [
+      "cet4",
+      "cet6"
+    ],
+    "import": [
+      "cet4",
+      "cet6"
+    ],
+    "importance": [
+      "cet4",
+      "cet6"
+    ],
+    "importantly": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "impose": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "impossible": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "impress": [
+      "cet4",
+      "cet6"
+    ],
+    "impression": [
+      "cet4",
+      "cet6"
+    ],
+    "impressive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "improve": [
+      "cet4",
+      "cet6"
+    ],
+    "improvement": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "impulse": [
+      "ielts",
+      "cet6"
+    ],
+    "incentive": [
+      "ielts",
+      "cet6"
+    ],
+    "inch": [
+      "cet4",
+      "cet6"
+    ],
+    "incidence": [
+      "ielts",
+      "cet6"
+    ],
+    "incident": [
+      "cet4",
+      "cet6"
+    ],
+    "incline": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "include": [
+      "cet4",
+      "cet6"
+    ],
+    "inclusion": [
+      "ielts"
+    ],
+    "income": [
+      "cet4",
+      "cet6"
+    ],
+    "incorporate": [
+      "ielts",
+      "cet6"
+    ],
+    "increase": [
+      "cet4",
+      "cet6"
+    ],
+    "increasingly": [
+      "cet4",
+      "cet6"
+    ],
+    "incredible": [
+      "ielts",
+      "cet6"
+    ],
+    "incredibly": [],
+    "incumbent": [],
+    "indeed": [
+      "cet4",
+      "cet6"
+    ],
+    "independence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "independent": [
+      "cet4",
+      "cet6"
+    ],
+    "independently": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "index": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "indicate": [
+      "cet4",
+      "cet6"
+    ],
+    "indication": [
+      "cet4",
+      "cet6"
+    ],
+    "indicator": [
+      "ielts"
+    ],
+    "indifference": [],
+    "indigenous": [
+      "ielts"
+    ],
+    "indirect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "individual": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "individually": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "induce": [
+      "ielts",
+      "cet6"
+    ],
+    "induction": [
+      "ielts",
+      "cet6"
+    ],
+    "industrial": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "industrialization": [
+      "ielts"
+    ],
+    "industrialize": [
+      "cet4",
+      "cet6"
+    ],
+    "industry": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "inequality": [],
+    "inevitably": [
+      "ielts",
+      "cet6"
+    ],
+    "infant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "infect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "infection": [
+      "ielts"
+    ],
+    "infectious": [
+      "ielts",
+      "cet6"
+    ],
+    "inference": [
+      "ielts",
+      "cet6"
+    ],
+    "inferior": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "infinite": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "infinity": [
+      "cet6"
+    ],
+    "inflation": [
+      "ielts",
+      "cet6"
+    ],
+    "influence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "influential": [
+      "cet4",
+      "cet6"
+    ],
+    "inform": [
+      "cet4",
+      "cet6"
+    ],
+    "informal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "inhibit": [
+      "ielts",
+      "cet6"
+    ],
+    "inhibition": [],
+    "initial": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "initially": [
+      "cet6"
+    ],
+    "initiate": [
+      "ielts",
+      "cet6"
+    ],
+    "initiation": [],
+    "initiative": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "inject": [
+      "ielts",
+      "cet6"
+    ],
+    "injection": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "injure": [
+      "cet4",
+      "cet6"
+    ],
+    "injury": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "innate": [
+      "ielts",
+      "cet6"
+    ],
+    "inner": [
+      "cet4",
+      "cet6"
+    ],
+    "innocent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "innovation": [
+      "ielts",
+      "cet6"
+    ],
+    "input": [
+      "cet4",
+      "cet6"
+    ],
+    "inquiry": [
+      "cet4",
+      "cet6"
+    ],
+    "insect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "insert": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "insight": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "insist": [
+      "cet4",
+      "cet6"
+    ],
+    "inspire": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "instability": [
+      "cet6"
+    ],
+    "install": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "instance": [
+      "cet4",
+      "cet6"
+    ],
+    "instead": [
+      "cet4",
+      "cet6"
+    ],
+    "instinct": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "institution": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "institutional": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "instruction": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "instrument": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "insurance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "insure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "integral": [
+      "ielts",
+      "cet6"
+    ],
+    "integrate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "integration": [
+      "ielts"
+    ],
+    "intellectual": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "intelligence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "intend": [
+      "cet4",
+      "cet6"
+    ],
+    "intense": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "intensity": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "intensive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "intention": [
+      "cet4",
+      "cet6"
+    ],
+    "interact": [
+      "ielts",
+      "cet6"
+    ],
+    "interaction": [
+      "cet4",
+      "cet6"
+    ],
+    "interest": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "interestingly": [],
+    "interface": [
+      "ielts",
+      "cet6"
+    ],
+    "interfere": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "interior": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "intermediate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "internal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "international": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "interpret": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "interpretation": [
+      "cet4",
+      "cet6"
+    ],
+    "interrupt": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "interval": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "intervene": [
+      "ielts",
+      "cet6"
+    ],
+    "intervention": [
+      "ielts",
+      "cet6"
+    ],
+    "interviewer": [
+      "ielts"
+    ],
+    "introduction": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "invade": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "invasion": [
+      "cet4",
+      "cet6"
+    ],
+    "invent": [
+      "cet4",
+      "cet6"
+    ],
+    "inversion": [
+      "ielts"
+    ],
+    "invert": [
+      "ielts",
+      "cet6"
+    ],
+    "invest": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "investigate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "investigation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "investment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "investor": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "invitation": [
+      "cet4",
+      "cet6"
+    ],
+    "invite": [
+      "cet4",
+      "cet6"
+    ],
+    "involve": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "involvement": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ion": [
+      "cet6"
+    ],
+    "iron": [
+      "cet4",
+      "cet6"
+    ],
+    "irrelevant": [
+      "ielts"
+    ],
+    "irrigation": [
+      "ielts",
+      "cet6"
+    ],
+    "isolate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "issue": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "itself": [
+      "cet4",
+      "cet6"
+    ],
+    "jail": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "jazz": [
+      "cet4",
+      "cet6"
+    ],
+    "joint": [
+      "cet4",
+      "cet6"
+    ],
+    "joke": [
+      "cet4",
+      "cet6"
+    ],
+    "journal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "journalist": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "journey": [
+      "cet4",
+      "cet6"
+    ],
+    "joy": [
+      "cet4",
+      "cet6"
+    ],
+    "judgment": [
+      "cet4",
+      "cet6"
+    ],
+    "junior": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "jury": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "justice": [
+      "cet4",
+      "cet6"
+    ],
+    "justification": [
+      "ielts",
+      "cet6"
+    ],
+    "justify": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "keen": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "kidney": [
+      "ielts",
+      "cet6"
+    ],
+    "kilometer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "knock": [
+      "cet4",
+      "cet6"
+    ],
+    "knowledge": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lab": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "label": [
+      "cet4",
+      "cet6"
+    ],
+    "labor": [],
+    "laboratory": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lack": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lake": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "land": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "landscape": [
+      "ielts",
+      "cet6"
+    ],
+    "largely": [
+      "cet4",
+      "cet6"
+    ],
+    "last": [
+      "cet4",
+      "cet6"
+    ],
+    "lateral": [
+      "ielts"
+    ],
+    "latter": [
+      "cet4",
+      "cet6"
+    ],
+    "laughter": [
+      "cet4",
+      "cet6"
+    ],
+    "launch": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "law": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lawyer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lay": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "layer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "layout": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lead": [
+      "cet4",
+      "cet6"
+    ],
+    "leadership": [
+      "cet4",
+      "cet6"
+    ],
+    "leaf": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "league": [],
+    "lean": [
+      "cet4",
+      "cet6"
+    ],
+    "leap": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "least": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "leather": [
+      "cet4",
+      "cet6"
+    ],
+    "lecture": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lecturer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "legal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "legend": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "legislation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "legitimate": [
+      "ielts",
+      "cet6"
+    ],
+    "leisure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lend": [
+      "cet4",
+      "cet6"
+    ],
+    "length": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "less": [
+      "cet4",
+      "cet6"
+    ],
+    "level": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lever": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lexical": [
+      "ielts"
+    ],
+    "liability": [
+      "ielts",
+      "cet6"
+    ],
+    "liable": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "liberal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "license": [
+      "cet4",
+      "cet6"
+    ],
+    "lie": [
+      "cet4",
+      "cet6"
+    ],
+    "lifestyle": [
+      "ielts"
+    ],
+    "lifetime": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lift": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "likelihood": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "likely": [
+      "cet4",
+      "cet6"
+    ],
+    "likewise": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "limb": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "limit": [
+      "cet4",
+      "cet6"
+    ],
+    "limitation": [
+      "cet4",
+      "cet6"
+    ],
+    "linear": [
+      "ielts",
+      "cet6"
+    ],
+    "linguistic": [
+      "ielts",
+      "cet6"
+    ],
+    "linguistics": [
+      "ielts"
+    ],
+    "link": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lip": [
+      "cet4",
+      "cet6"
+    ],
+    "liquid": [
+      "cet4",
+      "cet6"
+    ],
+    "listener": [
+      "cet4",
+      "cet6"
+    ],
+    "liter": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "literally": [
+      "ielts",
+      "cet6"
+    ],
+    "literary": [
+      "cet4",
+      "cet6"
+    ],
+    "literature": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "liver": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "load": [
+      "cet4",
+      "cet6"
+    ],
+    "loan": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "local": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "locally": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "locate": [
+      "cet4",
+      "cet6"
+    ],
+    "location": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lock": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "locus": [],
+    "log": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "logic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "logical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "longitudinal": [
+      "ielts"
+    ],
+    "loop": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "loose": [
+      "cet4",
+      "cet6"
+    ],
+    "lose": [
+      "cet4",
+      "cet6"
+    ],
+    "loss": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "loud": [
+      "cet4",
+      "cet6"
+    ],
+    "lover": [
+      "cet4",
+      "cet6"
+    ],
+    "low": [
+      "cet4",
+      "cet6"
+    ],
+    "lump": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "lung": [
+      "cet4",
+      "cet6"
+    ],
+    "luxury": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "machinery": [
+      "ielts"
+    ],
+    "mad": [
+      "cet4",
+      "cet6"
+    ],
+    "magic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "magnetic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "magnitude": [
+      "ielts",
+      "cet6"
+    ],
+    "main": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mainly": [
+      "cet4",
+      "cet6"
+    ],
+    "maintain": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "maintenance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "major": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "majority": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "maker": [],
+    "male": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mall": [
+      "ielts",
+      "cet6"
+    ],
+    "manage": [
+      "cet4",
+      "cet6"
+    ],
+    "management": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "manager": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "manipulate": [
+      "ielts",
+      "cet6"
+    ],
+    "manipulation": [],
+    "manner": [
+      "cet4",
+      "cet6"
+    ],
+    "manual": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "manufacture": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "manufacturer": [
+      "cet4",
+      "cet6"
+    ],
+    "manuscript": [
+      "ielts",
+      "cet6"
+    ],
+    "marble": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "margin": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "marginal": [
+      "ielts",
+      "cet6"
+    ],
+    "mark": [
+      "cet4",
+      "cet6"
+    ],
+    "marker": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "market": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "marriage": [
+      "cet4",
+      "cet6"
+    ],
+    "marrow": [
+      "ielts"
+    ],
+    "marry": [
+      "cet4",
+      "cet6"
+    ],
+    "mass": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "massive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "master": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mate": [
+      "cet4",
+      "cet6"
+    ],
+    "material": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "maternal": [
+      "ielts"
+    ],
+    "mathematical": [
+      "cet4",
+      "cet6"
+    ],
+    "mathematics": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "matrix": [
+      "ielts"
+    ],
+    "mature": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "maximize": [],
+    "maximum": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mayor": [
+      "cet4",
+      "cet6"
+    ],
+    "meaningful": [
+      "ielts",
+      "cet6"
+    ],
+    "meanwhile": [
+      "cet4",
+      "cet6"
+    ],
+    "measure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "measurement": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mechanic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mechanical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mechanism": [
+      "ielts",
+      "cet6"
+    ],
+    "media": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mediate": [
+      "ielts",
+      "cet6"
+    ],
+    "medical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "medium": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "member": [
+      "cet4",
+      "cet6"
+    ],
+    "membership": [
+      "ielts",
+      "cet6"
+    ],
+    "membrane": [
+      "ielts"
+    ],
+    "memorize": [
+      "ielts"
+    ],
+    "mental": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mention": [
+      "cet4",
+      "cet6"
+    ],
+    "mentor": [
+      "ielts"
+    ],
+    "menu": [
+      "cet4",
+      "cet6"
+    ],
+    "mercury": [
+      "cet4",
+      "cet6"
+    ],
+    "mere": [
+      "cet4",
+      "cet6"
+    ],
+    "merely": [
+      "cet4",
+      "cet6"
+    ],
+    "merge": [
+      "ielts",
+      "cet6"
+    ],
+    "mess": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "messenger": [
+      "cet4",
+      "cet6"
+    ],
+    "metabolism": [
+      "ielts"
+    ],
+    "metal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "metaphor": [
+      "ielts"
+    ],
+    "meter": [],
+    "method": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "methodology": [
+      "ielts"
+    ],
+    "micro": [
+      "ielts"
+    ],
+    "mid": [
+      "ielts"
+    ],
+    "might": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "migrate": [
+      "ielts",
+      "cet6"
+    ],
+    "migration": [
+      "ielts"
+    ],
+    "mile": [
+      "cet4",
+      "cet6"
+    ],
+    "military": [
+      "cet4",
+      "cet6"
+    ],
+    "millimeter": [
+      "ielts"
+    ],
+    "mineral": [
+      "ielts"
+    ],
+    "minimal": [
+      "ielts",
+      "cet6"
+    ],
+    "minimize": [
+      "ielts",
+      "cet6"
+    ],
+    "minimum": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "minister": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "minor": [
+      "cet4",
+      "cet6"
+    ],
+    "minority": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "minus": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mirror": [
+      "cet4",
+      "cet6"
+    ],
+    "missile": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mission": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mistake": [
+      "cet4",
+      "cet6"
+    ],
+    "mix": [
+      "cet4",
+      "cet6"
+    ],
+    "mixture": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mobility": [
+      "ielts",
+      "cet6"
+    ],
+    "mode": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "model": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "moderate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "modern": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "modification": [
+      "cet6"
+    ],
+    "modify": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "module": [
+      "ielts",
+      "cet6"
+    ],
+    "mole": [],
+    "molecular": [
+      "cet6"
+    ],
+    "molecule": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "momentum": [
+      "ielts",
+      "cet6"
+    ],
+    "monetary": [
+      "ielts",
+      "cet6"
+    ],
+    "monitor": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "monkey": [
+      "cet4",
+      "cet6"
+    ],
+    "monopoly": [
+      "ielts",
+      "cet6"
+    ],
+    "monthly": [
+      "cet4",
+      "cet6"
+    ],
+    "mood": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "moral": [
+      "cet4",
+      "cet6"
+    ],
+    "morality": [
+      "ielts",
+      "cet6"
+    ],
+    "moreover": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "morphological": [],
+    "morphology": [
+      "ielts"
+    ],
+    "mortality": [
+      "ielts"
+    ],
+    "mortgage": [
+      "ielts",
+      "cet6"
+    ],
+    "mostly": [
+      "cet4",
+      "cet6"
+    ],
+    "motif": [
+      "ielts"
+    ],
+    "motion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "motivate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "motivation": [
+      "ielts"
+    ],
+    "motive": [
+      "cet4",
+      "cet6"
+    ],
+    "motor": [
+      "cet4",
+      "cet6"
+    ],
+    "mount": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "movement": [
+      "cet4",
+      "cet6"
+    ],
+    "multinational": [],
+    "multiple": [
+      "cet4",
+      "cet6"
+    ],
+    "multiply": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "murder": [
+      "cet4",
+      "cet6"
+    ],
+    "muscle": [
+      "cet4",
+      "cet6"
+    ],
+    "museum": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "musical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "mutation": [
+      "ielts"
+    ],
+    "mutual": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "myself": [
+      "cet4",
+      "cet6"
+    ],
+    "mystery": [
+      "cet4",
+      "cet6"
+    ],
+    "myth": [
+      "ielts",
+      "cet6"
+    ],
+    "naked": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "namely": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "narrative": [
+      "ielts",
+      "cet6"
+    ],
+    "narrow": [
+      "cet4",
+      "cet6"
+    ],
+    "nasty": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "nation": [
+      "cet4",
+      "cet6"
+    ],
+    "national": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "nationalism": [],
+    "native": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "natural": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "naturally": [
+      "cet4",
+      "cet6"
+    ],
+    "nature": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "nearby": [
+      "cet4",
+      "cet6"
+    ],
+    "nearly": [
+      "cet4",
+      "cet6"
+    ],
+    "neat": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "necessarily": [
+      "cet4",
+      "cet6"
+    ],
+    "necessary": [
+      "cet4",
+      "cet6"
+    ],
+    "necessity": [
+      "cet4",
+      "cet6"
+    ],
+    "negative": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "neglect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "negotiate": [
+      "cet6"
+    ],
+    "negotiation": [
+      "cet6"
+    ],
+    "neighborhood": [
+      "cet4",
+      "cet6"
+    ],
+    "neither": [],
+    "nerve": [
+      "cet4",
+      "cet6"
+    ],
+    "nervous": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "nest": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "net": [
+      "cet4",
+      "cet6"
+    ],
+    "network": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "neural": [
+      "ielts"
+    ],
+    "neuron": [
+      "ielts",
+      "cet6"
+    ],
+    "neutral": [
+      "cet4",
+      "cet6"
+    ],
+    "nevertheless": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "newly": [
+      "cet4",
+      "cet6"
+    ],
+    "next": [
+      "cet4",
+      "cet6"
+    ],
+    "nicely": [],
+    "niche": [
+      "ielts"
+    ],
+    "nitrogen": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "noble": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "nobody": [
+      "cet4",
+      "cet6"
+    ],
+    "node": [],
+    "noisy": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "nominal": [
+      "ielts",
+      "cet6"
+    ],
+    "non": [
+      "ielts"
+    ],
+    "none": [],
+    "nonetheless": [
+      "ielts",
+      "cet6"
+    ],
+    "nonlinear": [],
+    "nor": [],
+    "norm": [
+      "ielts",
+      "cet6"
+    ],
+    "normal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "normally": [
+      "cet4",
+      "cet6"
+    ],
+    "north": [
+      "cet4",
+      "cet6"
+    ],
+    "northern": [
+      "cet4",
+      "cet6"
+    ],
+    "notation": [
+      "ielts",
+      "cet6"
+    ],
+    "notice": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "notion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "noun": [
+      "cet4",
+      "cet6"
+    ],
+    "novel": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "novice": [
+      "ielts"
+    ],
+    "nowadays": [
+      "cet4",
+      "cet6"
+    ],
+    "nowhere": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "nuclear": [
+      "cet4",
+      "cet6"
+    ],
+    "nucleus": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "null": [
+      "ielts"
+    ],
+    "numerical": [
+      "ielts",
+      "cet6"
+    ],
+    "numerous": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "nutrient": [
+      "ielts",
+      "cet6"
+    ],
+    "object": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "objection": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "objective": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "obligation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "obscure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "observation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "observe": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "observer": [
+      "cet4",
+      "cet6"
+    ],
+    "obtain": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "obvious": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "obviously": [
+      "cet4",
+      "cet6"
+    ],
+    "occasion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "occasionally": [
+      "cet4",
+      "cet6"
+    ],
+    "occupation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "occupy": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "occur": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "occurrence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ocean": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "odd": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "offense": [],
+    "offer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "official": [
+      "cet4",
+      "cet6"
+    ],
+    "offspring": [
+      "ielts",
+      "cet6"
+    ],
+    "oil": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "online": [
+      "ielts"
+    ],
+    "onset": [
+      "ielts"
+    ],
+    "onto": [
+      "cet4",
+      "cet6"
+    ],
+    "onwards": [
+      "cet6"
+    ],
+    "operate": [
+      "cet4",
+      "cet6"
+    ],
+    "operation": [
+      "cet4",
+      "cet6"
+    ],
+    "operator": [
+      "cet4",
+      "cet6"
+    ],
+    "opinion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "opponent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "opportunity": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "oppose": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "opposite": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "opposition": [],
+    "optical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "optimal": [
+      "ielts",
+      "cet6"
+    ],
+    "optimum": [
+      "ielts",
+      "cet6"
+    ],
+    "option": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "oral": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ordinary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "organ": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "organic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "organism": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "organization": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "organize": [
+      "cet4",
+      "cet6"
+    ],
+    "orient": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "orientation": [
+      "ielts",
+      "cet6"
+    ],
+    "origin": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "original": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "originally": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "oscillation": [
+      "ielts"
+    ],
+    "otherwise": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ought": [
+      "cet4",
+      "cet6"
+    ],
+    "ourselves": [
+      "cet4",
+      "cet6"
+    ],
+    "outcome": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "outer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "outlet": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "outline": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "output": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "overall": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "overcome": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "overhead": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "overlap": [
+      "ielts",
+      "cet6"
+    ],
+    "overseas": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "overview": [
+      "ielts"
+    ],
+    "owe": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ownership": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "oxidize": [
+      "ielts",
+      "cet6"
+    ],
+    "oxygen": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pace": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pack": [
+      "cet4",
+      "cet6"
+    ],
+    "package": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pain": [
+      "cet4",
+      "cet6"
+    ],
+    "painful": [
+      "cet4",
+      "cet6"
+    ],
+    "pale": [
+      "cet4",
+      "cet6"
+    ],
+    "panel": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "panic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "par": [],
+    "paradigm": [
+      "ielts"
+    ],
+    "paradox": [
+      "ielts",
+      "cet6"
+    ],
+    "parallel": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "parameter": [
+      "cet6"
+    ],
+    "parcel": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pardon": [
+      "cet4",
+      "cet6"
+    ],
+    "parental": [
+      "ielts"
+    ],
+    "parenthesis": [],
+    "part": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "partial": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "partially": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "participant": [
+      "cet6"
+    ],
+    "participate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "participation": [],
+    "particle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "particular": [
+      "cet4",
+      "cet6"
+    ],
+    "particularly": [
+      "cet4",
+      "cet6"
+    ],
+    "partition": [
+      "ielts",
+      "cet6"
+    ],
+    "partly": [
+      "cet4",
+      "cet6"
+    ],
+    "partnership": [],
+    "pass": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "passage": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "passenger": [
+      "cet4",
+      "cet6"
+    ],
+    "passion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "path": [
+      "cet4",
+      "cet6"
+    ],
+    "pathway": [
+      "ielts"
+    ],
+    "patient": [
+      "cet4",
+      "cet6"
+    ],
+    "pattern": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pause": [
+      "cet4",
+      "cet6"
+    ],
+    "payment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "peak": [
+      "cet4",
+      "cet6"
+    ],
+    "peasant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "peer": [
+      "ielts",
+      "cet6"
+    ],
+    "penalty": [
+      "ielts",
+      "cet6"
+    ],
+    "pension": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "per": [
+      "ielts"
+    ],
+    "perceive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "percent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "percentage": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "perception": [
+      "ielts",
+      "cet6"
+    ],
+    "perfect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "perfectly": [
+      "cet4",
+      "cet6"
+    ],
+    "perform": [
+      "cet4",
+      "cet6"
+    ],
+    "performance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "perhaps": [
+      "cet4",
+      "cet6"
+    ],
+    "periodic": [
+      "cet6"
+    ],
+    "peripheral": [
+      "cet6"
+    ],
+    "permanent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "permission": [
+      "cet4",
+      "cet6"
+    ],
+    "permit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "personality": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "personally": [],
+    "personnel": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "perspective": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "persuade": [
+      "cet4",
+      "cet6"
+    ],
+    "pest": [
+      "cet6"
+    ],
+    "pesticide": [
+      "ielts"
+    ],
+    "phase": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "phenomenal": [
+      "ielts"
+    ],
+    "phenomenon": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "philosopher": [
+      "cet4",
+      "cet6"
+    ],
+    "philosophical": [
+      "ielts"
+    ],
+    "philosophy": [
+      "cet4",
+      "cet6"
+    ],
+    "phonological": [
+      "ielts"
+    ],
+    "phosphate": [],
+    "photograph": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "photographic": [
+      "cet4",
+      "cet6"
+    ],
+    "phrase": [
+      "cet4",
+      "cet6"
+    ],
+    "physical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "physically": [
+      "ielts",
+      "cet6"
+    ],
+    "physician": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "physics": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "physiological": [
+      "ielts",
+      "cet6"
+    ],
+    "pi": [],
+    "pile": [
+      "cet4",
+      "cet6"
+    ],
+    "pilot": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pipe": [
+      "cet4",
+      "cet6"
+    ],
+    "pitch": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "plain": [
+      "cet4",
+      "cet6"
+    ],
+    "planet": [
+      "cet4",
+      "cet6"
+    ],
+    "planner": [
+      "ielts"
+    ],
+    "plant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "plantation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "plastic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "plate": [
+      "cet4",
+      "cet6"
+    ],
+    "platform": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "plausible": [
+      "ielts",
+      "cet6"
+    ],
+    "pleasant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "plenty": [
+      "cet4",
+      "cet6"
+    ],
+    "plot": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "plug": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "plural": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "plus": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "poet": [
+      "cet4",
+      "cet6"
+    ],
+    "poetry": [
+      "cet4",
+      "cet6"
+    ],
+    "polar": [
+      "ielts",
+      "cet6"
+    ],
+    "pole": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "police": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "policy": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "political": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "politically": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "politician": [
+      "cet4",
+      "cet6"
+    ],
+    "politics": [
+      "cet4",
+      "cet6"
+    ],
+    "poll": [
+      "cet4",
+      "cet6"
+    ],
+    "popular": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "population": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "port": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "portfolio": [
+      "ielts"
+    ],
+    "portion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "portrait": [
+      "cet4",
+      "cet6"
+    ],
+    "portray": [
+      "ielts",
+      "cet6"
+    ],
+    "portrayal": [
+      "ielts",
+      "cet6"
+    ],
+    "pose": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "position": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "positive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "positively": [
+      "cet6"
+    ],
+    "possess": [
+      "cet4",
+      "cet6"
+    ],
+    "possession": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "possibility": [
+      "cet4",
+      "cet6"
+    ],
+    "possible": [
+      "cet4",
+      "cet6"
+    ],
+    "possibly": [
+      "cet4",
+      "cet6"
+    ],
+    "poster": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "postgraduate": [
+      "ielts"
+    ],
+    "pot": [
+      "cet4",
+      "cet6"
+    ],
+    "potassium": [],
+    "potential": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "potentially": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pound": [
+      "cet4",
+      "cet6"
+    ],
+    "pour": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "poverty": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "powder": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "power": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "powerful": [
+      "cet4",
+      "cet6"
+    ],
+    "practical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "practitioner": [
+      "ielts"
+    ],
+    "pragmatic": [
+      "ielts"
+    ],
+    "praise": [
+      "cet4",
+      "cet6"
+    ],
+    "precede": [
+      "ielts",
+      "cet6"
+    ],
+    "precipitate": [
+      "ielts",
+      "cet6"
+    ],
+    "precipitation": [
+      "ielts"
+    ],
+    "precise": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "precisely": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "predator": [
+      "ielts"
+    ],
+    "predict": [
+      "cet4",
+      "cet6"
+    ],
+    "prediction": [
+      "ielts",
+      "cet6"
+    ],
+    "predominantly": [
+      "ielts",
+      "cet6"
+    ],
+    "prefer": [
+      "cet4",
+      "cet6"
+    ],
+    "preference": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pregnancy": [
+      "cet6"
+    ],
+    "pregnant": [
+      "ielts",
+      "cet6"
+    ],
+    "prejudice": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "preliminary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "premise": [
+      "ielts",
+      "cet6"
+    ],
+    "preparation": [
+      "cet4",
+      "cet6"
+    ],
+    "prepare": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "presence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "presentation": [
+      "ielts",
+      "cet6"
+    ],
+    "preserve": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "president": [
+      "cet4",
+      "cet6"
+    ],
+    "presidential": [],
+    "press": [
+      "cet4",
+      "cet6"
+    ],
+    "pressure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "presumably": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "presume": [
+      "cet6"
+    ],
+    "pretend": [
+      "cet4",
+      "cet6"
+    ],
+    "prevalence": [
+      "cet6"
+    ],
+    "prevent": [
+      "cet4",
+      "cet6"
+    ],
+    "previous": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "previously": [
+      "cet4",
+      "cet6"
+    ],
+    "prey": [
+      "ielts",
+      "cet6"
+    ],
+    "pride": [
+      "cet4",
+      "cet6"
+    ],
+    "primarily": [
+      "cet4",
+      "cet6"
+    ],
+    "primary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "prime": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "primer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "primitive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "principal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "principle": [
+      "cet4",
+      "cet6"
+    ],
+    "print": [
+      "cet4",
+      "cet6"
+    ],
+    "printer": [
+      "cet4",
+      "cet6"
+    ],
+    "prior": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "priority": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "prison": [
+      "cet4",
+      "cet6"
+    ],
+    "prisoner": [
+      "cet4",
+      "cet6"
+    ],
+    "private": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "privilege": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "prize": [
+      "cet4",
+      "cet6"
+    ],
+    "pro": [],
+    "probability": [
+      "cet4",
+      "cet6"
+    ],
+    "probably": [
+      "cet4",
+      "cet6"
+    ],
+    "probe": [
+      "ielts",
+      "cet6"
+    ],
+    "problematic": [
+      "ielts"
+    ],
+    "procedure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "proceed": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "process": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "processor": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "produce": [
+      "cet4",
+      "cet6"
+    ],
+    "producer": [
+      "cet6"
+    ],
+    "product": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "production": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "productive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "productivity": [
+      "ielts",
+      "cet6"
+    ],
+    "profession": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "professional": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "professor": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "profile": [
+      "ielts",
+      "cet6"
+    ],
+    "profit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "profound": [
+      "ielts",
+      "cet6"
+    ],
+    "progress": [
+      "cet4",
+      "cet6"
+    ],
+    "progression": [
+      "ielts"
+    ],
+    "progressive": [
+      "cet4",
+      "cet6"
+    ],
+    "project": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "projection": [
+      "ielts"
+    ],
+    "prominent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "promise": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "promote": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "promotion": [
+      "cet6"
+    ],
+    "prompt": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pronounce": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "proof": [
+      "cet4",
+      "cet6"
+    ],
+    "proper": [
+      "cet4",
+      "cet6"
+    ],
+    "properly": [
+      "cet4",
+      "cet6"
+    ],
+    "property": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "proportion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "proposal": [
+      "cet4",
+      "cet6"
+    ],
+    "propose": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "proposition": [
+      "ielts",
+      "cet6"
+    ],
+    "prospect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "protect": [
+      "cet4",
+      "cet6"
+    ],
+    "protection": [
+      "cet4",
+      "cet6"
+    ],
+    "protein": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "protest": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "protocol": [
+      "ielts"
+    ],
+    "proton": [
+      "ielts",
+      "cet6"
+    ],
+    "proud": [
+      "cet4",
+      "cet6"
+    ],
+    "prove": [
+      "cet4",
+      "cet6"
+    ],
+    "provide": [
+      "cet4",
+      "cet6"
+    ],
+    "province": [
+      "cet4",
+      "cet6"
+    ],
+    "provision": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "psychiatric": [
+      "ielts"
+    ],
+    "psychological": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "psychologist": [
+      "ielts"
+    ],
+    "psychology": [
+      "ielts",
+      "cet6"
+    ],
+    "pub": [],
+    "public": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "publication": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "publish": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "publisher": [
+      "cet4",
+      "cet6"
+    ],
+    "pull": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pulse": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pump": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "punch": [
+      "cet4",
+      "cet6"
+    ],
+    "punish": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "punishment": [
+      "cet4",
+      "cet6"
+    ],
+    "pupil": [
+      "ielts"
+    ],
+    "purchase": [
+      "cet4",
+      "cet6"
+    ],
+    "pure": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "purely": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "purpose": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "pursue": [
+      "cet4",
+      "cet6"
+    ],
+    "puzzle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "qualification": [
+      "ielts",
+      "cet6"
+    ],
+    "qualify": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "qualitative": [
+      "ielts",
+      "cet6"
+    ],
+    "quality": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "quantitative": [
+      "ielts",
+      "cet6"
+    ],
+    "quantity": [
+      "cet4",
+      "cet6"
+    ],
+    "quantum": [],
+    "questionnaire": [
+      "ielts",
+      "cet6"
+    ],
+    "quick": [
+      "cet4",
+      "cet6"
+    ],
+    "quietly": [
+      "cet4",
+      "cet6"
+    ],
+    "quite": [
+      "cet4",
+      "cet6"
+    ],
+    "quiz": [
+      "cet4",
+      "cet6"
+    ],
+    "quotation": [
+      "cet4",
+      "cet6"
+    ],
+    "quote": [
+      "cet4",
+      "cet6"
+    ],
+    "race": [
+      "cet4",
+      "cet6"
+    ],
+    "racial": [
+      "cet4",
+      "cet6"
+    ],
+    "rack": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "radar": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "radiation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "radical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "radius": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rail": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rainfall": [
+      "ielts"
+    ],
+    "raise": [
+      "cet4",
+      "cet6"
+    ],
+    "random": [
+      "ielts",
+      "cet6"
+    ],
+    "randomize": [],
+    "randomly": [
+      "ielts",
+      "cet6"
+    ],
+    "range": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rank": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rapid": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rapidly": [
+      "cet4",
+      "cet6"
+    ],
+    "rare": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rarely": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rather": [
+      "cet4",
+      "cet6"
+    ],
+    "ratio": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rational": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rationality": [],
+    "raw": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ray": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reach": [
+      "cet4",
+      "cet6"
+    ],
+    "react": [
+      "cet4",
+      "cet6"
+    ],
+    "reaction": [
+      "cet4",
+      "cet6"
+    ],
+    "reactive": [
+      "cet4",
+      "cet6"
+    ],
+    "reactor": [
+      "ielts",
+      "cet6"
+    ],
+    "readily": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "realism": [],
+    "realistic": [
+      "ielts",
+      "cet6"
+    ],
+    "reality": [
+      "cet4",
+      "cet6"
+    ],
+    "realize": [
+      "cet4",
+      "cet6"
+    ],
+    "realm": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rear": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reasonable": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reasonably": [],
+    "recall": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "receive": [
+      "cet4",
+      "cet6"
+    ],
+    "recent": [
+      "cet4",
+      "cet6"
+    ],
+    "recently": [
+      "cet4",
+      "cet6"
+    ],
+    "receptor": [
+      "ielts"
+    ],
+    "recipe": [
+      "ielts",
+      "cet6"
+    ],
+    "reckon": [
+      "ielts",
+      "cet6"
+    ],
+    "recognition": [
+      "cet4",
+      "cet6"
+    ],
+    "recognize": [
+      "cet4",
+      "cet6"
+    ],
+    "recommend": [
+      "cet4",
+      "cet6"
+    ],
+    "recommendation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reconstruct": [
+      "ielts"
+    ],
+    "record": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "recover": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "recovery": [
+      "cet4",
+      "cet6"
+    ],
+    "recruit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reduce": [
+      "cet4",
+      "cet6"
+    ],
+    "reduction": [
+      "cet4",
+      "cet6"
+    ],
+    "refer": [
+      "cet4",
+      "cet6"
+    ],
+    "reference": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reflect": [
+      "cet4",
+      "cet6"
+    ],
+    "reflection": [
+      "cet4",
+      "cet6"
+    ],
+    "reform": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "refugee": [
+      "ielts",
+      "cet6"
+    ],
+    "refuse": [
+      "cet4",
+      "cet6"
+    ],
+    "regard": [
+      "cet4",
+      "cet6"
+    ],
+    "regardless": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "regime": [
+      "ielts",
+      "cet6"
+    ],
+    "region": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "regional": [
+      "ielts"
+    ],
+    "register": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "registration": [
+      "ielts"
+    ],
+    "regression": [],
+    "regret": [
+      "cet4",
+      "cet6"
+    ],
+    "regular": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "regularly": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "regulate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "regulation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rehabilitation": [],
+    "reinforce": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reject": [
+      "cet4",
+      "cet6"
+    ],
+    "rejection": [
+      "cet6"
+    ],
+    "relate": [
+      "cet4",
+      "cet6"
+    ],
+    "relation": [
+      "cet4",
+      "cet6"
+    ],
+    "relationship": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "relative": [
+      "cet4",
+      "cet6"
+    ],
+    "relatively": [
+      "cet4",
+      "cet6"
+    ],
+    "relax": [
+      "cet4",
+      "cet6"
+    ],
+    "release": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "relevant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reliability": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reliable": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "relief": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "religion": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "religious": [
+      "cet4",
+      "cet6"
+    ],
+    "rely": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "remain": [
+      "cet4",
+      "cet6"
+    ],
+    "remark": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "remarkable": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "remind": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "remote": [
+      "cet4",
+      "cet6"
+    ],
+    "remove": [
+      "cet4",
+      "cet6"
+    ],
+    "render": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "repair": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "repertoire": [
+      "ielts",
+      "cet6"
+    ],
+    "replace": [
+      "cet4",
+      "cet6"
+    ],
+    "replacement": [
+      "ielts",
+      "cet6"
+    ],
+    "replicate": [
+      "ielts"
+    ],
+    "replication": [
+      "ielts"
+    ],
+    "reply": [
+      "cet4",
+      "cet6"
+    ],
+    "report": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "represent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "representation": [
+      "cet6"
+    ],
+    "representative": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reproduce": [
+      "cet4",
+      "cet6"
+    ],
+    "reproduction": [
+      "cet6"
+    ],
+    "republic": [
+      "cet4",
+      "cet6"
+    ],
+    "reputation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "request": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "require": [
+      "cet4",
+      "cet6"
+    ],
+    "requirement": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rescue": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "research": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "researcher": [
+      "cet4",
+      "cet6"
+    ],
+    "resemble": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reserve": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reservoir": [
+      "ielts",
+      "cet6"
+    ],
+    "resident": [
+      "cet4",
+      "cet6"
+    ],
+    "residual": [
+      "ielts",
+      "cet6"
+    ],
+    "residue": [
+      "ielts"
+    ],
+    "resign": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "resist": [
+      "cet4",
+      "cet6"
+    ],
+    "resistance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "resistant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "resolution": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "resolve": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "resort": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "resource": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "respect": [
+      "cet4",
+      "cet6"
+    ],
+    "respectively": [
+      "cet4",
+      "cet6"
+    ],
+    "respiratory": [],
+    "respond": [
+      "cet4",
+      "cet6"
+    ],
+    "response": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "responsibility": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "responsible": [
+      "cet4",
+      "cet6"
+    ],
+    "rest": [],
+    "restore": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "restrict": [
+      "cet4",
+      "cet6"
+    ],
+    "restriction": [
+      "cet4",
+      "cet6"
+    ],
+    "retail": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "retain": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "retire": [
+      "cet4",
+      "cet6"
+    ],
+    "retirement": [
+      "ielts",
+      "cet6"
+    ],
+    "retrieve": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "return": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reveal": [
+      "cet4",
+      "cet6"
+    ],
+    "revenue": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "reverse": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "revise": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "revolution": [
+      "cet4",
+      "cet6"
+    ],
+    "revolutionary": [
+      "cet4",
+      "cet6"
+    ],
+    "reward": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rewrite": [],
+    "rhetoric": [
+      "ielts"
+    ],
+    "rhythm": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rid": [
+      "cet4",
+      "cet6"
+    ],
+    "ridiculous": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rise": [
+      "cet4",
+      "cet6"
+    ],
+    "risk": [
+      "cet4",
+      "cet6"
+    ],
+    "ritual": [
+      "ielts",
+      "cet6"
+    ],
+    "rival": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "road": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "robot": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rock": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "roll": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "romantic": [
+      "cet4",
+      "cet6"
+    ],
+    "roof": [
+      "cet4",
+      "cet6"
+    ],
+    "root": [
+      "cet4",
+      "cet6"
+    ],
+    "rope": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rotate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rotation": [
+      "cet4",
+      "cet6"
+    ],
+    "rough": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "roughly": [
+      "cet4",
+      "cet6"
+    ],
+    "round": [
+      "cet4",
+      "cet6"
+    ],
+    "route": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "routine": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "royal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rub": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ruin": [
+      "cet4",
+      "cet6"
+    ],
+    "ruler": [
+      "cet4",
+      "cet6"
+    ],
+    "rural": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "rush": [
+      "cet4",
+      "cet6"
+    ],
+    "safe": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "safety": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sail": [
+      "cet4",
+      "cet6"
+    ],
+    "sake": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "salary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "salt": [
+      "cet4",
+      "cet6"
+    ],
+    "sample": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sanction": [
+      "ielts",
+      "cet6"
+    ],
+    "sand": [
+      "cet4",
+      "cet6"
+    ],
+    "satisfaction": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "satisfy": [
+      "cet4",
+      "cet6"
+    ],
+    "scale": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "scan": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "scare": [
+      "cet4",
+      "cet6"
+    ],
+    "scatter": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "scenario": [
+      "ielts"
+    ],
+    "scene": [
+      "cet4",
+      "cet6"
+    ],
+    "schedule": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "scheme": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "scholar": [
+      "cet4",
+      "cet6"
+    ],
+    "scholarship": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "scientific": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "scope": [
+      "cet4",
+      "cet6"
+    ],
+    "score": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "scream": [
+      "cet4",
+      "cet6"
+    ],
+    "screen": [
+      "cet4",
+      "cet6"
+    ],
+    "scripture": [
+      "cet6"
+    ],
+    "scroll": [
+      "ielts"
+    ],
+    "seal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "search": [
+      "cet4",
+      "cet6"
+    ],
+    "season": [
+      "ielts"
+    ],
+    "secondary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "secondly": [
+      "cet4",
+      "cet6"
+    ],
+    "secret": [
+      "cet4",
+      "cet6"
+    ],
+    "secretary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "secrete": [
+      "ielts"
+    ],
+    "sector": [
+      "ielts",
+      "cet6"
+    ],
+    "secure": [
+      "cet4",
+      "cet6"
+    ],
+    "security": [
+      "cet4",
+      "cet6"
+    ],
+    "sediment": [
+      "ielts"
+    ],
+    "seed": [
+      "cet4",
+      "cet6"
+    ],
+    "seek": [
+      "cet4",
+      "cet6"
+    ],
+    "seem": [
+      "cet4",
+      "cet6"
+    ],
+    "segment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "select": [
+      "cet4",
+      "cet6"
+    ],
+    "selection": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "selective": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "semantic": [
+      "ielts"
+    ],
+    "semester": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "semi": [],
+    "seminar": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "send": [
+      "cet4",
+      "cet6"
+    ],
+    "senior": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sensation": [
+      "cet6"
+    ],
+    "sense": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sensible": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sensitive": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sensitivity": [
+      "ielts",
+      "cet6"
+    ],
+    "sensory": [
+      "ielts"
+    ],
+    "separate": [
+      "cet4",
+      "cet6"
+    ],
+    "separately": [
+      "cet4",
+      "cet6"
+    ],
+    "separation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sequence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "series": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "serious": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "seriously": [
+      "cet4",
+      "cet6"
+    ],
+    "servant": [
+      "cet4",
+      "cet6"
+    ],
+    "serve": [
+      "cet4",
+      "cet6"
+    ],
+    "server": [],
+    "service": [
+      "ielts"
+    ],
+    "session": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "settle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "settlement": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "several": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "severe": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sex": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sexual": [
+      "cet4",
+      "cet6"
+    ],
+    "sexuality": [],
+    "shade": [
+      "cet4",
+      "cet6"
+    ],
+    "shadow": [
+      "cet4",
+      "cet6"
+    ],
+    "shall": [
+      "cet4",
+      "cet6"
+    ],
+    "shallow": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "shape": [
+      "cet4",
+      "cet6"
+    ],
+    "shareholder": [],
+    "sharp": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sheet": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "shell": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "shelter": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "shift": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "shine": [
+      "cet4",
+      "cet6"
+    ],
+    "shock": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "shoot": [
+      "cet4",
+      "cet6"
+    ],
+    "shore": [
+      "cet4",
+      "cet6"
+    ],
+    "shortly": [
+      "cet4",
+      "cet6"
+    ],
+    "shot": [
+      "cet4",
+      "cet6"
+    ],
+    "shout": [
+      "cet4",
+      "cet6"
+    ],
+    "shut": [
+      "cet4",
+      "cet6"
+    ],
+    "shuttle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sigh": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "signal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "significance": [
+      "cet4",
+      "cet6"
+    ],
+    "significant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "significantly": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "silence": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "silent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "silly": [
+      "cet4",
+      "cet6"
+    ],
+    "silver": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "similar": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "similarity": [
+      "cet6"
+    ],
+    "similarly": [
+      "cet4",
+      "cet6"
+    ],
+    "simple": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "simplify": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "simply": [
+      "cet4",
+      "cet6"
+    ],
+    "simulate": [
+      "ielts",
+      "cet6"
+    ],
+    "simulation": [
+      "ielts"
+    ],
+    "simultaneously": [
+      "ielts",
+      "cet6"
+    ],
+    "sin": [
+      "cet4",
+      "cet6"
+    ],
+    "since": [
+      "cet4",
+      "cet6"
+    ],
+    "single": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "singular": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sink": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "situate": [],
+    "situation": [
+      "cet4",
+      "cet6"
+    ],
+    "sketch": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ski": [
+      "cet4",
+      "cet6"
+    ],
+    "skin": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "skip": [
+      "ielts",
+      "cet6"
+    ],
+    "slab": [
+      "ielts"
+    ],
+    "slash": [],
+    "slave": [
+      "cet4",
+      "cet6"
+    ],
+    "slavery": [
+      "cet4",
+      "cet6"
+    ],
+    "slice": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "slide": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "slight": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "slightly": [
+      "cet4",
+      "cet6"
+    ],
+    "slip": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "slope": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "slot": [
+      "ielts",
+      "cet6"
+    ],
+    "slowly": [
+      "cet4",
+      "cet6"
+    ],
+    "smooth": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "snake": [
+      "cet4",
+      "cet6"
+    ],
+    "snap": [
+      "cet4",
+      "cet6"
+    ],
+    "sneeze": [
+      "cet6"
+    ],
+    "sniff": [
+      "cet6"
+    ],
+    "socialize": [],
+    "socially": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "society": [
+      "cet4",
+      "cet6"
+    ],
+    "sodium": [
+      "cet6"
+    ],
+    "soft": [
+      "cet4",
+      "cet6"
+    ],
+    "software": [
+      "cet4",
+      "cet6"
+    ],
+    "soil": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "solar": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "soldier": [
+      "cet4",
+      "cet6"
+    ],
+    "solid": [
+      "cet4",
+      "cet6"
+    ],
+    "soluble": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "solute": [],
+    "solution": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "solvent": [
+      "ielts"
+    ],
+    "somebody": [
+      "cet4",
+      "cet6"
+    ],
+    "somehow": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sometime": [
+      "cet4",
+      "cet6"
+    ],
+    "sometimes": [],
+    "somewhat": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "somewhere": [
+      "cet4",
+      "cet6"
+    ],
+    "sophisticate": [
+      "cet6"
+    ],
+    "sort": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "soul": [
+      "cet4",
+      "cet6"
+    ],
+    "sound": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "source": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "south": [
+      "cet4",
+      "cet6"
+    ],
+    "southern": [
+      "cet4",
+      "cet6"
+    ],
+    "space": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "span": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "spare": [
+      "ielts"
+    ],
+    "spatial": [
+      "ielts",
+      "cet6"
+    ],
+    "speaker": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "specialist": [
+      "cet4",
+      "cet6"
+    ],
+    "specialize": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "specialty": [
+      "ielts"
+    ],
+    "species": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "specific": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "specifically": [
+      "cet6"
+    ],
+    "specification": [
+      "ielts",
+      "cet6"
+    ],
+    "specify": [
+      "cet4",
+      "cet6"
+    ],
+    "specimen": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "spectrum": [
+      "ielts",
+      "cet6"
+    ],
+    "speed": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sperm": [],
+    "sphere": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "spin": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "spirit": [
+      "cet4",
+      "cet6"
+    ],
+    "splice": [
+      "ielts"
+    ],
+    "split": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sponsor": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sponsorship": [],
+    "spontaneous": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "spray": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "spread": [
+      "cet4",
+      "cet6"
+    ],
+    "square": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stability": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stabilize": [
+      "ielts",
+      "cet6"
+    ],
+    "stable": [
+      "cet4",
+      "cet6"
+    ],
+    "stack": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stadium": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "staff": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stain": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stair": [
+      "cet4",
+      "cet6"
+    ],
+    "stake": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stamp": [
+      "cet4",
+      "cet6"
+    ],
+    "stance": [
+      "ielts"
+    ],
+    "standard": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "standardize": [
+      "ielts",
+      "cet6"
+    ],
+    "stare": [
+      "cet4",
+      "cet6"
+    ],
+    "state": [
+      "cet4",
+      "cet6"
+    ],
+    "statement": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "static": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "statistic": [],
+    "statistical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "statistically": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "statistics": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "status": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "steady": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "steal": [
+      "cet4",
+      "cet6"
+    ],
+    "steel": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stem": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stereotype": [
+      "ielts",
+      "cet6"
+    ],
+    "stick": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stimulate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stimulus": [
+      "ielts",
+      "cet6"
+    ],
+    "stir": [
+      "cet4",
+      "cet6"
+    ],
+    "stock": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stomach": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "storage": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "storm": [
+      "cet4",
+      "cet6"
+    ],
+    "straightforward": [
+      "ielts",
+      "cet6"
+    ],
+    "strain": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "strand": [
+      "ielts"
+    ],
+    "stranger": [
+      "cet4",
+      "cet6"
+    ],
+    "strategic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "strategy": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stream": [
+      "cet4",
+      "cet6"
+    ],
+    "strength": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "strengthen": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stress": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stretch": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "strictly": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "strike": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "string": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "strip": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stripe": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stroke": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "strongly": [
+      "cet4",
+      "cet6"
+    ],
+    "structural": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "structure": [
+      "cet4",
+      "cet6"
+    ],
+    "struggle": [
+      "cet4",
+      "cet6"
+    ],
+    "studio": [
+      "ielts",
+      "cet6"
+    ],
+    "stuff": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "stupid": [
+      "cet4",
+      "cet6"
+    ],
+    "style": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sub": [
+      "ielts"
+    ],
+    "subjective": [
+      "ielts",
+      "cet6"
+    ],
+    "submit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "subsequent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "subsequently": [
+      "cet6"
+    ],
+    "subset": [],
+    "substance": [
+      "cet4",
+      "cet6"
+    ],
+    "substantial": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "substitute": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "substitution": [
+      "ielts"
+    ],
+    "substrate": [
+      "ielts"
+    ],
+    "subtle": [
+      "ielts",
+      "cet6"
+    ],
+    "subtract": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "succeed": [
+      "cet4",
+      "cet6"
+    ],
+    "success": [
+      "cet4",
+      "cet6"
+    ],
+    "successfully": [
+      "cet4",
+      "cet6"
+    ],
+    "such": [
+      "cet4",
+      "cet6"
+    ],
+    "sudden": [
+      "cet4",
+      "cet6"
+    ],
+    "suddenly": [
+      "cet4",
+      "cet6"
+    ],
+    "suffer": [
+      "cet4",
+      "cet6"
+    ],
+    "sufficient": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sufficiently": [
+      "cet4",
+      "cet6"
+    ],
+    "suggest": [
+      "cet4",
+      "cet6"
+    ],
+    "suicide": [
+      "ielts",
+      "cet6"
+    ],
+    "suit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "suitable": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "summarize": [
+      "cet4",
+      "cet6"
+    ],
+    "summary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "super": [
+      "cet4",
+      "cet6"
+    ],
+    "superior": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "supplement": [
+      "cet4",
+      "cet6"
+    ],
+    "supplier": [],
+    "supply": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "support": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "supporter": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "suppose": [
+      "cet4",
+      "cet6"
+    ],
+    "supposedly": [
+      "ielts"
+    ],
+    "surely": [
+      "cet4",
+      "cet6"
+    ],
+    "surface": [
+      "ielts"
+    ],
+    "surgeon": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "surgery": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "surgical": [
+      "ielts"
+    ],
+    "surplus": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "surprisingly": [
+      "cet4",
+      "cet6"
+    ],
+    "surround": [
+      "cet4",
+      "cet6"
+    ],
+    "survival": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "survive": [
+      "cet4",
+      "cet6"
+    ],
+    "susceptible": [
+      "ielts",
+      "cet6"
+    ],
+    "suspect": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "suspend": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sustain": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sustainable": [
+      "ielts"
+    ],
+    "swap": [
+      "ielts"
+    ],
+    "swear": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sweep": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "swell": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "swing": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "switch": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "sword": [
+      "cet4",
+      "cet6"
+    ],
+    "syllable": [
+      "ielts"
+    ],
+    "syllabus": [
+      "ielts"
+    ],
+    "symbol": [
+      "cet4",
+      "cet6"
+    ],
+    "symbolic": [],
+    "symptom": [
+      "ielts",
+      "cet6"
+    ],
+    "syndrome": [],
+    "syntactic": [
+      "ielts"
+    ],
+    "syntax": [
+      "ielts"
+    ],
+    "synthesis": [
+      "ielts",
+      "cet6"
+    ],
+    "synthetic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "system": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "systematic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tackle": [
+      "ielts",
+      "cet6"
+    ],
+    "tail": [
+      "cet4",
+      "cet6"
+    ],
+    "tale": [
+      "cet4",
+      "cet6"
+    ],
+    "talent": [
+      "cet4",
+      "cet6"
+    ],
+    "tank": [
+      "cet4",
+      "cet6"
+    ],
+    "tap": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tape": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "target": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "task": [
+      "cet4",
+      "cet6"
+    ],
+    "taste": [
+      "cet4",
+      "cet6"
+    ],
+    "tax": [
+      "cet4",
+      "cet6"
+    ],
+    "tear": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tech": [],
+    "technical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "technically": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "technique": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "teenager": [
+      "cet4",
+      "cet6"
+    ],
+    "temperature": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "temporal": [
+      "ielts"
+    ],
+    "temporary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tempt": [
+      "cet4",
+      "cet6"
+    ],
+    "tend": [
+      "cet4",
+      "cet6"
+    ],
+    "tendency": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tender": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tense": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tension": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tent": [
+      "cet4",
+      "cet6"
+    ],
+    "term": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "terminal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "terminology": [
+      "cet6"
+    ],
+    "terribly": [],
+    "territory": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "terrorist": [
+      "cet6"
+    ],
+    "text": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "textbook": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "theme": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "themselves": [
+      "cet4",
+      "cet6"
+    ],
+    "theorem": [
+      "cet6"
+    ],
+    "theoretical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "theorist": [],
+    "theory": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "therapy": [
+      "ielts",
+      "cet6"
+    ],
+    "thereby": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "therefore": [
+      "cet4",
+      "cet6"
+    ],
+    "thermal": [
+      "ielts",
+      "cet6"
+    ],
+    "thesis": [
+      "ielts",
+      "cet6"
+    ],
+    "thickness": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "thirst": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "though": [
+      "cet4",
+      "cet6"
+    ],
+    "thread": [
+      "cet4",
+      "cet6"
+    ],
+    "threat": [
+      "cet4",
+      "cet6"
+    ],
+    "threaten": [
+      "cet4",
+      "cet6"
+    ],
+    "threshold": [
+      "ielts",
+      "cet6"
+    ],
+    "throat": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "throughout": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "thumb": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "thus": [
+      "cet4",
+      "cet6"
+    ],
+    "tie": [
+      "cet4",
+      "cet6"
+    ],
+    "till": [
+      "cet4",
+      "cet6"
+    ],
+    "tiny": [
+      "cet4",
+      "cet6"
+    ],
+    "tip": [
+      "cet4",
+      "cet6"
+    ],
+    "tire": [
+      "cet4",
+      "cet6"
+    ],
+    "tissue": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "title": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tolerance": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ton": [
+      "cet4",
+      "cet6"
+    ],
+    "tone": [
+      "cet4",
+      "cet6"
+    ],
+    "tongue": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "total": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "totally": [],
+    "tough": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tour": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tourism": [
+      "ielts"
+    ],
+    "tourist": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tournament": [
+      "ielts"
+    ],
+    "toward": [
+      "cet4",
+      "cet6"
+    ],
+    "toxic": [
+      "ielts",
+      "cet6"
+    ],
+    "trace": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "track": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tract": [
+      "ielts",
+      "cet6"
+    ],
+    "trade": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tradition": [
+      "cet4",
+      "cet6"
+    ],
+    "traditional": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "traditionally": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "traffic": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "trail": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "trait": [
+      "ielts",
+      "cet6"
+    ],
+    "trajectory": [
+      "ielts"
+    ],
+    "transaction": [
+      "ielts",
+      "cet6"
+    ],
+    "transcribe": [
+      "ielts"
+    ],
+    "transcription": [],
+    "transfer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "transform": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "transformation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "transition": [
+      "ielts",
+      "cet6"
+    ],
+    "translate": [
+      "cet4",
+      "cet6"
+    ],
+    "translation": [
+      "cet4",
+      "cet6"
+    ],
+    "transmission": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "transmit": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "transparency": [],
+    "transplant": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "transport": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "transportation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "trap": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "trauma": [
+      "ielts"
+    ],
+    "treat": [
+      "cet4",
+      "cet6"
+    ],
+    "treatment": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "treaty": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tremendous": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "trend": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "trial": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "triangle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tribe": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "trick": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tricky": [
+      "ielts"
+    ],
+    "trigger": [
+      "ielts",
+      "cet6"
+    ],
+    "trivial": [
+      "ielts",
+      "cet6"
+    ],
+    "troop": [
+      "cet4",
+      "cet6"
+    ],
+    "tropical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "trouble": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "truly": [
+      "cet4",
+      "cet6"
+    ],
+    "trust": [
+      "cet4",
+      "cet6"
+    ],
+    "truth": [
+      "cet4",
+      "cet6"
+    ],
+    "tumor": [],
+    "tune": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "turbulent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "tutor": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "twice": [
+      "cet4",
+      "cet6"
+    ],
+    "twin": [
+      "cet4",
+      "cet6"
+    ],
+    "twist": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "typical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "typically": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "ultimate": [
+      "cet4",
+      "cet6"
+    ],
+    "ultimately": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "unable": [
+      "cet4",
+      "cet6"
+    ],
+    "uncertainty": [],
+    "unclear": [],
+    "undergo": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "undergraduate": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "underlie": [],
+    "undermine": [
+      "ielts",
+      "cet6"
+    ],
+    "underneath": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "understand": [
+      "cet4",
+      "cet6"
+    ],
+    "undertake": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "unemployed": [],
+    "unemployment": [
+      "ielts",
+      "cet6"
+    ],
+    "unfortunately": [
+      "cet4",
+      "cet6"
+    ],
+    "uniform": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "unify": [
+      "ielts",
+      "cet6"
+    ],
+    "unintelligible": [],
+    "union": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "unique": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "unit": [
+      "cet4",
+      "cet6"
+    ],
+    "unite": [
+      "cet4",
+      "cet6"
+    ],
+    "unity": [
+      "cet4",
+      "cet6"
+    ],
+    "universal": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "universe": [
+      "cet4",
+      "cet6"
+    ],
+    "university": [
+      "cet4",
+      "cet6"
+    ],
+    "unknown": [
+      "cet4",
+      "cet6"
+    ],
+    "unless": [
+      "cet4",
+      "cet6"
+    ],
+    "unlike": [
+      "cet4",
+      "cet6"
+    ],
+    "unlikely": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "unstable": [
+      "cet4",
+      "cet6"
+    ],
+    "unusual": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "update": [
+      "ielts",
+      "cet6"
+    ],
+    "uplift": [],
+    "upon": [
+      "cet4",
+      "cet6"
+    ],
+    "upper": [
+      "cet4",
+      "cet6"
+    ],
+    "upset": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "upward": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "urban": [
+      "cet4",
+      "cet6"
+    ],
+    "urge": [
+      "cet4",
+      "cet6"
+    ],
+    "urine": [],
+    "usage": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "useful": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "user": [
+      "cet4",
+      "cet6"
+    ],
+    "usual": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "utility": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "utilize": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "utterance": [],
+    "vague": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "valid": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "validity": [
+      "ielts",
+      "cet6"
+    ],
+    "valley": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "valuable": [
+      "cet4",
+      "cet6"
+    ],
+    "value": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "valve": [
+      "ielts",
+      "cet6"
+    ],
+    "van": [
+      "cet4",
+      "cet6"
+    ],
+    "variability": [
+      "ielts"
+    ],
+    "variable": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "variance": [],
+    "variant": [
+      "ielts"
+    ],
+    "variation": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "variety": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "various": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "vary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "vast": [
+      "cet4",
+      "cet6"
+    ],
+    "vector": [
+      "cet6"
+    ],
+    "vegetation": [
+      "ielts",
+      "cet6"
+    ],
+    "vehicle": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "vein": [
+      "ielts",
+      "cet6"
+    ],
+    "velocity": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "venture": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "verb": [
+      "cet4",
+      "cet6"
+    ],
+    "verbal": [
+      "ielts",
+      "cet6"
+    ],
+    "version": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "versus": [
+      "ielts",
+      "cet6"
+    ],
+    "vertical": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "vessel": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "veteran": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "via": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "viable": [
+      "ielts"
+    ],
+    "vice": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "victim": [
+      "cet4",
+      "cet6"
+    ],
+    "victory": [
+      "cet4",
+      "cet6"
+    ],
+    "view": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "village": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "violence": [
+      "cet4",
+      "cet6"
+    ],
+    "violent": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "virtually": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "virtue": [
+      "cet4",
+      "cet6"
+    ],
+    "virus": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "visible": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "vision": [
+      "cet4",
+      "cet6"
+    ],
+    "visitor": [
+      "cet4",
+      "cet6"
+    ],
+    "visual": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "vital": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "vitamin": [
+      "cet4",
+      "cet6"
+    ],
+    "vocabulary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "voice": [
+      "cet4",
+      "cet6"
+    ],
+    "volition": [],
+    "volume": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "voluntary": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "volunteer": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "voter": [],
+    "vowel": [
+      "cet6"
+    ],
+    "wage": [
+      "cet4",
+      "cet6"
+    ],
+    "wander": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "warn": [
+      "cet4",
+      "cet6"
+    ],
+    "waste": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "watershed": [
+      "ielts"
+    ],
+    "wave": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "wavelength": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "weak": [
+      "cet4",
+      "cet6"
+    ],
+    "weakness": [
+      "cet4",
+      "cet6"
+    ],
+    "wealth": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "wealthy": [
+      "cet4",
+      "cet6"
+    ],
+    "weapon": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "weave": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "web": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "wed": [],
+    "weekly": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "weigh": [
+      "cet4",
+      "cet6"
+    ],
+    "weight": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "weird": [
+      "ielts"
+    ],
+    "welfare": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "west": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "western": [
+      "ielts"
+    ],
+    "wet": [
+      "cet4",
+      "cet6"
+    ],
+    "whatever": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "wheat": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "whenever": [
+      "cet4",
+      "cet6"
+    ],
+    "whereas": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "whereby": [
+      "ielts",
+      "cet6"
+    ],
+    "wherever": [
+      "cet4",
+      "cet6"
+    ],
+    "whether": [],
+    "whichever": [
+      "cet4",
+      "cet6"
+    ],
+    "while": [
+      "cet4",
+      "cet6"
+    ],
+    "whilst": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "whisper": [
+      "cet4",
+      "cet6"
+    ],
+    "whoever": [
+      "cet4",
+      "cet6"
+    ],
+    "whole": [
+      "cet4",
+      "cet6"
+    ],
+    "wide": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "widely": [
+      "cet4",
+      "cet6"
+    ],
+    "widespread": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "wild": [
+      "cet4",
+      "cet6"
+    ],
+    "wine": [
+      "cet4",
+      "cet6"
+    ],
+    "wing": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "winner": [
+      "cet4",
+      "cet6"
+    ],
+    "wipe": [
+      "cet4",
+      "cet6"
+    ],
+    "wire": [
+      "cet4",
+      "cet6"
+    ],
+    "wisdom": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "wise": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "withdraw": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "within": [
+      "cet4",
+      "cet6"
+    ],
+    "without": [
+      "cet4",
+      "cet6"
+    ],
+    "witness": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "wonder": [
+      "cet4",
+      "cet6"
+    ],
+    "wood": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "wooden": [
+      "cet4",
+      "cet6"
+    ],
+    "workshop": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "worth": [],
+    "wound": [
+      "cet4",
+      "cet6"
+    ],
+    "wrap": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "yeah": [],
+    "yeast": [
+      "cet6"
+    ],
+    "yield": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "youth": [
+      "ielts",
+      "cet4",
+      "cet6"
+    ],
+    "zone": [
+      "cet4",
+      "cet6"
+    ]
+  }
+}

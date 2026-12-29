@@ -15,13 +15,15 @@ import {
 import {
   AiEssayReviewSchema,
   AiSpeakingReviewSchema,
+  ExamSyllabusTagSchema,
   PlanConfigurableModuleIdSchema,
   SourceMetaSchema,
   TtsAccentSchema,
+  type ExamSyllabusTag,
   type TtsAccent,
 } from './pack';
 
-export { TtsAccentSchema, type TtsAccent };
+export { ExamSyllabusTagSchema, TtsAccentSchema, type ExamSyllabusTag, type TtsAccent };
 
 // ==================== V8 / V9 Global Target, Dual-Axis Profile & Learner Core ====================
 export const TargetLevelV8Schema = z.enum(['rehab_55', 'ielts_65_70', 'mastery_75_plus']);
@@ -1230,6 +1232,7 @@ export const GeneralChunkItemSchema = z.object({
   exampleEn: z.string().min(1),
   clozeSentence: z.string().min(1),
   exampleZh: z.string().min(1),
+  examTags: z.array(ExamSyllabusTagSchema).optional(),
   source: SourceMetaSchema,
 });
 export type GeneralChunkItem = z.infer<typeof GeneralChunkItemSchema>;
@@ -1244,3 +1247,5 @@ export const V8GeneralChunksPackSchema = z.object({
   source: SourceMetaSchema,
 });
 export type V8GeneralChunksPack = z.infer<typeof V8GeneralChunksPackSchema>;
+
+export * from './trackPackSchema';

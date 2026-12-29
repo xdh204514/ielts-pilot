@@ -763,6 +763,14 @@ def verify_audio_sprite_alignment(drills_by_skill: Dict[str, List[dict]]) -> int
     for l_idx in range(cat_lis_count):
         kept_pairs.add((CAT_LISTENING_SPRITE_LESSON_ID, l_idx))
 
+    # Include V9 PR-3.1 multi-track listening sprite cues (`cet_cet4_listening`, `cet_cet6_listening`, `cet_general_listening`)
+    from v9_benchmark_data import CET4_TRACK_RAW, CET6_TRACK_RAW, GENERAL_TRACK_RAW
+
+    for raw_tk in (CET4_TRACK_RAW, CET6_TRACK_RAW, GENERAL_TRACK_RAW):
+        sp_lid = raw_tk["spriteLessonId"]
+        for p_idx in range(len(raw_tk.get("listening", []))):
+            kept_pairs.add((sp_lid, p_idx))
+
     sprite_files = sorted(AUDIO_DIR.rglob("*.json")) if AUDIO_DIR.exists() else []
     verified_cues = 0
     missing: List[Tuple[str, int, str]] = []
@@ -1267,6 +1275,9 @@ def build_all_v8() -> None:
         ("academic_listening", "academic_listening.json"),
         ("sentence_builder", "sentence_builder.json"),
         ("immersion_library", "immersion_library.json"),
+        ("track_cet4", "track_cet4.json"),
+        ("track_cet6", "track_cet6.json"),
+        ("track_general", "track_general.json"),
     ):
         opt_path = V8_DIR / opt_file
         if opt_path.exists():

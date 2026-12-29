@@ -1,0 +1,190 @@
+{
+  "lessonId": "cet_general_listening",
+  "stageId": "v8",
+  "audioFile": "cet_general_listening.mp3",
+  "audioUrl": "audio/v8/cet_general_listening.mp3",
+  "format": "mp3",
+  "bitrateKbps": 96,
+  "durationSec": 125.6,
+  "audioType": "synthetic",
+  "synthesisLabel": "合成语音（Kokoro）",
+  "voicesUsed": [
+    "af_kore",
+    "am_puck",
+    "bf_isabella",
+    "bm_daniel",
+    "bm_george"
+  ],
+  "source": {
+    "origin": "kokoro_82m",
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "license": "Apache-2.0",
+    "attribution": "Kokoro-82M (hexgrad, Apache-2.0)",
+    "audioType": "synthetic"
+  },
+  "answerWords": [
+    "latency",
+    "invoice"
+  ],
+  "cues": [
+    {
+      "cueId": "gen_lis_meet_01_t0",
+      "drillIndex": 0,
+      "drillKind": "workplace_meeting",
+      "turnIndex": 0,
+      "speaker": "A",
+      "voice": "bf_isabella",
+      "text": "Thanks everyone for hopping on. We are forty-eight hours away from Thursday's billing portal rollout. Marcus, how did overnight load testing go?",
+      "startSec": 0.2,
+      "endSec": 9.6,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "gen_lis_meet_01_t1",
+      "drillIndex": 0,
+      "drillKind": "workplace_meeting",
+      "turnIndex": 1,
+      "speaker": "B",
+      "voice": "am_puck",
+      "text": "Core checkout handled five thousand concurrent requests smoothly, Sophie, except invoice PDF exports queued up whenever customers attached multipage receipts.",
+      "startSec": 10.0,
+      "endSec": 21.55,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "gen_lis_meet_01_t2",
+      "drillIndex": 0,
+      "drillKind": "workplace_meeting",
+      "turnIndex": 2,
+      "speaker": "C",
+      "voice": "bm_daniel",
+      "text": "Our quality checks saw the same bottleneck. Nobody lost payment data, yet export emails arrived nearly twelve minutes late under peak load.",
+      "startSec": 21.95,
+      "endSec": 30.675,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "gen_lis_meet_01_t3",
+      "drillIndex": 0,
+      "drillKind": "workplace_meeting",
+      "turnIndex": 3,
+      "speaker": "A",
+      "voice": "bf_isabella",
+      "text": "Twelve minutes will trigger duplicate support tickets from enterprise finance teams. Can we isolate PDF rendering onto a separate worker queue today?",
+      "startSec": 31.075,
+      "endSec": 40.575,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "gen_lis_meet_01_t4",
+      "drillIndex": 0,
+      "drillKind": "workplace_meeting",
+      "turnIndex": 4,
+      "speaker": "B",
+      "voice": "am_puck",
+      "text": "Yes, splitting the background worker takes about three hours, and we can rerun the stress test before London logs on tomorrow morning.",
+      "startSec": 40.975,
+      "endSec": 49.825,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "gen_lis_meet_01_t5",
+      "drillIndex": 0,
+      "drillKind": "workplace_meeting",
+      "turnIndex": 5,
+      "speaker": "A",
+      "voice": "bf_isabella",
+      "text": "Great. Let's keep Thursday's launch as a staged rollout to twenty percent of accounts first, and hold full release until Friday morning once latency stays under ten seconds.",
+      "startSec": 50.225,
+      "endSec": 61.075,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "gen_lis_serv_01_t0",
+      "drillIndex": 1,
+      "drillKind": "daily_service",
+      "turnIndex": 0,
+      "speaker": "A",
+      "voice": "af_kore",
+      "text": "Hello, I received a text alert saying my parcel from Frankfurt is being held at the regional depot. Could you check what is missing?",
+      "startSec": 61.475,
+      "endSec": 70.725,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "gen_lis_serv_01_t1",
+      "drillIndex": 1,
+      "drillKind": "daily_service",
+      "turnIndex": 1,
+      "speaker": "B",
+      "voice": "bm_george",
+      "text": "Certainly. Looking at your tracking record, the sender declared replacement camera lenses, but the commercial invoice omits the serial numbers.",
+      "startSec": 71.125,
+      "endSec": 81.05,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "gen_lis_serv_01_t2",
+      "drillIndex": 1,
+      "drillKind": "daily_service",
+      "turnIndex": 2,
+      "speaker": "A",
+      "voice": "af_kore",
+      "text": "I have the repair workshop's PDF receipt right here on my laptop. Will I be charged daily warehouse storage fees while customs reviews it?",
+      "startSec": 81.45,
+      "endSec": 91.9,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "gen_lis_serv_01_t3",
+      "drillIndex": 1,
+      "drillKind": "daily_service",
+      "turnIndex": 3,
+      "speaker": "B",
+      "voice": "bm_george",
+      "text": "No storage fee applies during the first five business days, provided you upload the document through our clearance portal before five o'clock today.",
+      "startSec": 92.3,
+      "endSec": 102.825,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "gen_lis_serv_01_t4",
+      "drillIndex": 1,
+      "drillKind": "daily_service",
+      "turnIndex": 4,
+      "speaker": "A",
+      "voice": "af_kore",
+      "text": "I will upload it right after this call. Also, I am travelling on Wednesday—can the driver leave the parcel at a self-service locker instead of my flat?",
+      "startSec": 103.225,
+      "endSec": 114.05,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "gen_lis_serv_01_t5",
+      "drillIndex": 1,
+      "drillKind": "daily_service",
+      "turnIndex": 5,
+      "speaker": "B",
+      "voice": "bm_george",
+      "text": "Yes, once customs clears the shipment, select the pharmacy parcel locker on Station Road in the app and you will receive a six-digit pickup code.",
+      "startSec": 114.45,
+      "endSec": 125.4,
+      "audioType": "synthetic"
+    }
+  ],
+  "qc": {
+    "sprite": "web/public/audio/v8/cet_general_listening.json",
+    "audioFile": "cet_general_listening.mp3",
+    "sizeKB": 1472.9,
+    "durationSec": 125.6,
+    "cueCount": 12,
+    "wer": 0.0389,
+    "answerWordsTotal": 2,
+    "answerWordsMissed": [],
+    "answerWordAccuracy": 1.0,
+    "utmos": 4.344,
+    "minCueUtmos": 4.019,
+    "boundaryCuts": [],
+    "passed": true
+  }
+}

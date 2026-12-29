@@ -6,7 +6,7 @@
 
 - **Application Source Code** (`web/src/**`, `scripts/**`): **MIT License** (see `LICENSE`).
 - **Educational Content & Lexical Packs** (`web/public/packs/**`, `web/public/audio/**`, `scripts/resources/build/**`): **CC BY-SA 4.0** (see `LICENSE-CONTENT`), ensuring full license compatibility with CC BY-SA 4.0 upstream resources (NGSL, NAWL, Octanove C1/C2, Simple English Wikipedia, English Wiktionary / Kaikki.org).
-- **AI / Self-Generated Content Disclosure**: Original texts, practice questions, and Chinese definitions authored for this project are explicitly tagged `"origin": "self_generated"` or `"zhSource": "self_generated"` and do **not** claim to be official past papers.
+- **AI / Self-Generated Content Disclosure**: Original texts, practice questions, multi-track benchmark packs (`v8/track_cet4.json`, `v8/track_cet6.json`, `v8/track_general.json`), and Chinese definitions authored for this project are explicitly tagged `"origin": "self_generated"` or `"zhSource": "self_generated"` and do **not** claim to be official past papers.
 - **Synthetic Speech Disclosure**: Any pre-generated listening audio produced with Kokoro-82M is tagged `"audioType": "synthetic"` and explicitly labelled **“合成语音（Kokoro）”** in the UI.
 
 ## 2. Live Pack Provenance Counts
@@ -16,15 +16,16 @@
 | Origin | Entries |
 |---|---:|
 | `ngsl_1.01` | 2160 |
-| `self_generated` | 1614 |
+| `self_generated` | 1656 |
 | `nawl_1.0` | 1012 |
 | `cefrj_1.5` | 137 |
 | `wiktionary` | 47 |
-| `kokoro_82m` | 17 |
+| `kokoro_82m` | 21 |
 | `fraze_finder+ngsl+self_generated` | 11 |
 | `Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum (Kokoro-82M Apache-2.0 synthetic audio)` | 6 |
 | `ngsl+self_generated` | 5 |
 | `Simple English Wikipedia (adapted)` | 2 |
+| `self_generated+ecdict+ipa_dict+cmudict+cefrj` | 1 |
 | `unknown` | 1 |
 | `Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum + Kokoro-82M Apache-2.0 audio sprites` | 1 |
 | `Self-authored V8.2 phonetics curriculum verified against CMUdict (BSD-2-Clause) & ipa-dict UK (MIT)` | 1 |
@@ -172,11 +173,11 @@
 
 | License | Entries |
 |---|---:|
-| `CC-BY-SA-4.0` | 4691 |
-| `CC BY-SA 4.0` | 170 |
+| `CC-BY-SA-4.0` | 4732 |
+| `CC BY-SA 4.0` | 172 |
 | `CEFR-J-Citation` | 137 |
 | `CC BY 2.0 FR` | 128 |
-| `Apache-2.0` | 17 |
+| `Apache-2.0` | 21 |
 | `Public Domain` | 8 |
 | `unknown` | 1 |
 | `CC BY 4.0` | 1 |
@@ -196,12 +197,12 @@
 | **CEFR-J Vocabulary Profile (ver 1.5) & CEFR-J Grammar Profile** | Yukio Tono / Tono Laboratory, Tokyo University of Foreign Studies (TUFS) | `Free for research & commercial use with citation` | [Homepage](https://github.com/openlanguageprofiles/olp-en-cefrj) · [License](https://github.com/openlanguageprofiles/olp-en-cefrj#terms-of-use) | CEFR A1–B2 vocabulary grading, stage lexical linting (L-CEFR), V8.4b word usage tags & V8.4c G10–G12 grammar spine alignment |
 | **Octanove Vocabulary Profile C1/C2 (ver 1.0)** | Octanove Labs | `CC BY-SA 4.0` | [Homepage](https://github.com/openlanguageprofiles/olp-en-cefrj) · [License](https://creativecommons.org/licenses/by-sa/4.0/) | CEFR C1/C2 vocabulary grading extension |
 | **ipa-dict (en_UK)** | open-dict-data contributors | `MIT` | [Homepage](https://github.com/open-dict-data/ipa-dict) · [License](https://github.com/open-dict-data/ipa-dict/blob/master/LICENSE) | British English IPA phonetic transcriptions |
-| **ECDICT (MIT-licensed English-Chinese dictionary & morphological exchange table)** | skywind3000 / ECDICT contributors | `MIT` | [Homepage](https://github.com/skywind3000/ECDICT) · [License](https://github.com/skywind3000/ECDICT/blob/master/LICENSE) | V9 25k–30k offline `packs/lookup_dict.json` incremental high-frequency lemma expansion (preserving all 8,322 curated seed entries & notes), POS/BNC/COCA frequency/exam-tag ranking, morphological `inflections` links, and fallback IPA |
-| **CMU Pronouncing Dictionary (cmudict)** | Carnegie Mellon University | `BSD-2-Clause` (MIT-compatible) | [Homepage](https://github.com/cmusphinx/cmudict) · [License](https://github.com/cmusphinx/cmudict/blob/master/LICENSE) | Build-time syllable count, primary stress alignment (`s` field in 25k+ `packs/lookup_dict.json`), & minimal-pair mining |
+| **ECDICT (MIT-licensed English-Chinese dictionary & morphological exchange table)** | skywind3000 / ECDICT contributors | `MIT` | [Homepage](https://github.com/skywind3000/ECDICT) · [License](https://github.com/skywind3000/ECDICT/blob/master/LICENSE) | V9 25k–30k offline `packs/lookup_dict.json` incremental high-frequency lemma expansion (preserving all 8,322 curated seed entries & notes), POS/BNC/COCA frequency/exam-tag ranking, multi-syllabus `examTags` (`ielts`/`cet4`/`cet6`) mapping on `reading_vocab_core.json` & `v8/general_chunks.json` (zero Chinese definitions copied), morphological `inflections` links, and fallback IPA |
+| **CMU Pronouncing Dictionary (cmudict)** | Carnegie Mellon University | `BSD-2-Clause` | [Homepage](https://github.com/cmusphinx/cmudict) · [License](https://github.com/cmusphinx/cmudict/blob/master/LICENSE) | Build-time syllable count, primary stress alignment (`s` field in 25k+ `packs/lookup_dict.json`), & minimal-pair mining |
 | **Tatoeba Sentence Corpus** | Tatoeba contributors (per-sentence author/ID credited in item `source`) | `CC BY 2.0 FR` | [Homepage](https://tatoeba.org/en/terms_of_use) · [License](https://creativecommons.org/licenses/by/2.0/fr/) | Sentence-builder, long-sentence, V8.4b word usage examples & V8.4c general chunks authentic sentences (filtered by CEFR, length & Harper) |
 | **VOA Learning English (excluding AP/Reuters wire content)** | Voice of America (U.S. Government Works) | `Public Domain` | [Homepage](https://learningenglish.voanews.com/) · [License](https://www.voanews.com/p/5338.html) | Source material adapted locally into IELTS academic reading passages |
 | **Simple English Wikipedia** | Wikipedia contributors (per-article URL credited in item `source`) | `CC BY-SA 4.0` | [Homepage](https://simple.wikipedia.org/) · [License](https://creativecommons.org/licenses/by-sa/4.0/) | Source material adapted locally into IELTS academic reading passages |
-| **Kokoro-82M TTS** | hexgrad / Kokoro contributors | `Apache-2.0` | [Homepage](https://huggingface.co/hexgrad/Kokoro-82M) · [License](https://www.apache.org/licenses/LICENSE-2.0) | Build-time pre-generated synthetic listening audio sprites (labelled as synthetic speech in UI) |
+| **Kokoro-82M TTS** | hexgrad / Kokoro contributors | `Apache-2.0` | [Homepage](https://huggingface.co/hexgrad/Kokoro-82M) · [License](https://www.apache.org/licenses/LICENSE-2.0) | Build-time pre-generated multi-speaker UK/US synthetic listening audio sprites across IELTS, CAT v2, CET-4, CET-6 & General tracks (`web/public/audio/v8/*.mp3`, labelled as synthetic speech in UI) |
 | **English Wiktionary (via Kaikki.org / Wiktextract)** | Wiktionary contributors & Tatu Ylonen (Kaikki.org / tatuylonen/wiktextract) | `CC BY-SA 4.0` | [Homepage](https://kaikki.org/) · [License](https://creativecommons.org/licenses/by-sa/4.0/) | V8.0 45 Latin/Greek root family etymologies (`v8/root_lookup_index.json`, `v8/roots_drills.json`) & V8.4b sense-level grammar/transitivity/countability tags (`v8/word_usage_index.json`; strictly zero Etymonline) |
 | **verb.forms.dictionary** | monolithpl | `MIT` | [Homepage](https://github.com/monolithpl/verb.forms.dictionary) · [License](https://github.com/monolithpl/verb.forms.dictionary/blob/master/LICENSE) | V8.4b irregular & regular verb inflection tables (`v8/word_usage_index.json`) & V8.4c inflection-aware anti-spoiler cloze generation (`v8/general_chunks.json`) |
 | **MorphyNet (English Derivational Morphology)** | Khuyagbaatar Batsuren et al. (kbatsuren/MorphyNet) | `CC BY-SA 3.0` | [Homepage](https://github.com/kbatsuren/MorphyNet) · [License](https://github.com/kbatsuren/MorphyNet/blob/main/LICENSE) | V8.4b verified derivational word families intersected with `affix_whitelist.json` (`v8/word_usage_index.json`, distributed under CC BY-SA 4.0) |

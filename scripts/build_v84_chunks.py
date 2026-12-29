@@ -26,6 +26,8 @@ VALID_GROUP_IDS = {
     "gchunk_workplace_daily",
 }
 VALID_LEVELS = {"A2", "B1", "B2"}
+CANON_EXAM_TAGS = ("ielts", "cet4", "cet6")
+VALID_EXAM_TAGS = set(CANON_EXAM_TAGS)
 
 
 def _sha256_short(payload: object) -> str:
@@ -58,6 +60,7 @@ def build_general_chunks_pack() -> Dict[str, Any]:
         example_en = str(it.get("exampleEn") or "").strip()
         cloze = str(it.get("clozeSentence") or "").strip()
         example_zh = str(it.get("exampleZh") or "").strip()
+        raw_exam_tags = it.get("examTags")
         source = it.get("source")
 
         if not cid or cid in seen_ids:
@@ -66,6 +69,13 @@ def build_general_chunks_pack() -> Dict[str, Any]:
             raise ValueError(f"Invalid groupId for {cid}: {gid!r}")
         if level not in VALID_LEVELS:
             raise ValueError(f"Invalid level for {cid}: {level!r}")
+        if (
+            not isinstance(raw_exam_tags, list)
+            or not raw_exam_tags
+            or not set(raw_exam_tags).issubset(VALID_EXAM_TAGS)
+        ):
+            raise ValueError(f"Invalid examTags on chunk {cid}: {raw_exam_tags!r}")
+        exam_tags = [t for t in CANON_EXAM_TAGS if t in raw_exam_tags]
         norm_phrase = phrase.lower()
         if not phrase or norm_phrase in seen_phrases:
             raise ValueError(f"Invalid or duplicate phrase for {cid}: {phrase!r}")
@@ -89,6 +99,7 @@ def build_general_chunks_pack() -> Dict[str, Any]:
                 "exampleEn": example_en,
                 "clozeSentence": cloze,
                 "exampleZh": example_zh,
+                "examTags": exam_tags,
                 "source": source,
             }
         )

@@ -31,6 +31,9 @@ import type {
 export const TtsAccentSchema = z.enum(['en-GB', 'en-US', 'en-AU']);
 export type TtsAccent = z.infer<typeof TtsAccentSchema>;
 
+export const ExamSyllabusTagSchema = z.enum(['ielts', 'cet4', 'cet6']);
+export type ExamSyllabusTag = z.infer<typeof ExamSyllabusTagSchema>;
+
 export type {
   AudioBlobRecord,
   AudioUploadStatus,
@@ -115,6 +118,7 @@ export const ReadingVocabItemSchema = z.object({
   cefr: z.string().optional(),
   exampleEn: z.string().optional(),
   exampleZh: z.string().optional(),
+  examTags: z.array(ExamSyllabusTagSchema).optional(),
   ieltsFocus: z.boolean().default(false),
   ieltsCore: z.boolean().optional(),
   cet4Core: z.boolean().optional(),

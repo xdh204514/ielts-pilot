@@ -49,6 +49,7 @@ import {
   V8SentenceBuilderPackSchema,
   V8Sentences100PackSchema,
   type AtomProgressRecord,
+  type NonIeltsTrackId,
   type TimeMachineSnapshotRecord,
   type V8AcademicListeningPack,
   type V8CatPlacementPack,
@@ -66,6 +67,7 @@ import {
   type V8RootsDrillsPack,
   type V8SentenceBuilderPack,
   type V8Sentences100Pack,
+  type V8TrackBenchmarkPack,
   type VocabScreeningRecord,
 } from '../types/v8';
 import { getStudyDayKey } from '../engine/streak';
@@ -1034,6 +1036,7 @@ let cachedAcademicListeningV8: V8AcademicListeningPack | null = null;
 let cachedSentenceBuilderV8: V8SentenceBuilderPack | null = null;
 let cachedImmersionLibraryV8: V8ImmersionLibraryPack | null = null;
 let cachedGeneralChunksV8: V8GeneralChunksPack | null = null;
+let cachedTrackPacksV8: Partial<Record<NonIeltsTrackId, V8TrackBenchmarkPack>> = {};
 let inflightReadingVocabStream: Promise<{ imported: number; errataUpdatedCards: number }> | null =
   null;
 let inflightStarterBootstrap: Promise<{
@@ -1064,6 +1067,7 @@ export function clearV8MemoryCaches(): void {
   cachedSentenceBuilderV8 = null;
   cachedImmersionLibraryV8 = null;
   cachedGeneralChunksV8 = null;
+  cachedTrackPacksV8 = {};
 }
 
 async function readCachedPackJson(url: string): Promise<unknown | undefined> {
@@ -1251,6 +1255,25 @@ export async function loadV8GeneralChunks(): Promise<V8GeneralChunksPack | null>
   } catch {
     return null;
   }
+}
+
+export async function loadV8TrackPack(trackId: NonIeltsTrackId): Promise<V8TrackBenchmarkPack>;
+export async function loadV8TrackPack(
+  trackId: BenchmarkTrackId
+): Promise<V8TrackBenchmarkPack | null>;
+export async function loadV8TrackPack(
+  trackId: BenchmarkTrackId
+): Promise<V8TrackBenchmarkPack | null> {
+  if (trackId === 'ielts') return null;
+  const hit = cachedTrackPacksV8[trackId];
+  if (hit) return hit;
+  const [raw, { V8TrackBenchmarkPackSchema }] = await Promise.all([
+    fetchJsonPack(`v8/track_${trackId}.json`),
+    import('../types/trackPackSchema'),
+  ]);
+  const parsed = V8TrackBenchmarkPackSchema.parse(raw);
+  cachedTrackPacksV8[trackId] = parsed;
+  return parsed;
 }
 
 // ==================== Corpus & Reading Vocab Pack Bootstrap ====================

@@ -139,6 +139,9 @@ def load_v8_packs() -> Dict[str, Tuple[Path, Any]]:
         V8_DIR / "paraphrase_bank.json",
         V8_DIR / "sentences_100.json",
         V8_DIR / "clinic_spelling_units.json",
+        V8_DIR / "track_cet4.json",
+        V8_DIR / "track_cet6.json",
+        V8_DIR / "track_general.json",
     ]
     optional = [
         V8_DIR / "root_lookup_index.json",
@@ -352,6 +355,35 @@ def collect_v8_mcqs(packs: Dict[str, Tuple[Path, Any]]) -> List[Dict[str, Any]]:
                         "rawCorrectIndex": int(q.get("correctIndex", 0)),
                         "isCat": False,
                     })
+
+    # 9. V9 Multi-Track Benchmark Packs (track_cet4 / track_cet6 / track_general) MCQs
+    for tk_file in ("track_cet4.json", "track_cet6.json", "track_general.json"):
+        if tk_file not in packs:
+            continue
+        tk_path, tk_data = packs[tk_file]
+        tk_rel = rel_path(tk_path)
+        tk_sec = tk_data.get("sections", {})
+        for sec_name in ("listening", "carefulReading"):
+            for p in tk_sec.get(sec_name, []):
+                for q in p.get("questions", []):
+                    if q.get("qType") == "mcq" and isinstance(q.get("options"), list):
+                        try:
+                            cidx = int(q.get("answer", 0))
+                        except ValueError:
+                            cidx = (
+                                q["options"].index(q["answer"])
+                                if q.get("answer") in q["options"]
+                                else 0
+                            )
+                        items.append({
+                            "category": f"{tk_data.get('trackId', 'track')}_{sec_name}_mcq",
+                            "file": tk_rel,
+                            "itemId": f"{p['passageId']}:{q['questionId']}",
+                            "prompt": q.get("prompt", ""),
+                            "rawOptions": q["options"],
+                            "rawCorrectIndex": cidx,
+                            "isCat": False,
+                        })
 
     return items
 
@@ -787,6 +819,22 @@ def run_all_rules() -> List[RuleReport]:
         check_source_obj(rel_path(gc_path), "general_chunks", gc_data)
         for ch in gc_data.get("items", []):
             check_source_obj(rel_path(gc_path), ch.get("chunkId", "?"), ch)
+    for tk_file in ("track_cet4.json", "track_cet6.json", "track_general.json"):
+        if tk_file in packs:
+            tk_path, tk_data = packs[tk_file]
+            tk_rel = rel_path(tk_path)
+            check_source_obj(tk_rel, tk_data.get("packId", tk_file), tk_data)
+            for sec_name, id_key in (
+                ("listening", "passageId"),
+                ("bankedCloze", "passageId"),
+                ("paragraphMatching", "passageId"),
+                ("carefulReading", "passageId"),
+                ("writing", "promptId"),
+                ("translation", "translationId"),
+                ("speaking", "speakingId"),
+            ):
+                for row in tk_data.get("sections", {}).get(sec_name, []):
+                    check_source_obj(tk_rel, row.get(id_key, sec_name), row)
 
     r_src.total_count = src_checked
     r_src.hit_count = len(r_src.hits)
@@ -824,8 +872,8 @@ def run_all_rules() -> List[RuleReport]:
         for line_no, line in enumerate(text.splitlines(), start=1):
             for m_b in banned_re.finditer(line):
                 pos = m_b.start()
-                prefix_ctx = line[max(0, pos - 12) : pos]
-                if re.search(r'"(?:start|end)"\s*:\s*$', prefix_ctx):
+                prefix_ctx = line[max(0, pos - 16) : pos]
+                if re.search(r'"(?:start|end|startSec|endSec|durationSec)"\s*:\s*$', prefix_ctx):
                     continue
                 hash_ctx = line[max(0, pos - 40) : pos]
                 if re.search(r'"(?:contentHash|version)"\s*:\s*"[0-9a-fA-F.-]*$', hash_ctx):
@@ -2083,6 +2131,211 @@ def run_all_rules() -> List[RuleReport]:
     r_t1_svg.passed = r_t1_svg.hit_count == 0
     r_t1_svg.summary_note = f"核查 {t1_checked} 道 Task 1 SVG 图表/地图，违规 {r_t1_svg.hit_count} 处"
     reports.append(r_t1_svg)
+
+    # -------------------------------------------------------------------------
+    # L-BANKED-CLOZE: V9 PR-3.1 15-choose-10 Banked Cloze slot/POS uniqueness & anti-spoiler
+    # -------------------------------------------------------------------------
+    r_bc = RuleReport(
+        "L-BANKED-CLOZE",
+        "四六级 15 选 10 选词填空词库唯一性、词性预判标注、[1]..[10] 槽位对齐与防剧透校验",
+        "每标尺 >= 2 篇、15 个不重复词库项（A..O 带词性与形态提示）、10 个空一一唯一映射且正文零答案泄漏",
+    )
+    bc_checked = 0
+    expected_bc_letters = [chr(ord("A") + i) for i in range(15)]
+    for tk_file in ("track_cet4.json", "track_cet6.json"):
+        tk_path, tk_data = packs[tk_file]
+        tk_rel = rel_path(tk_path)
+        bc_list = tk_data.get("sections", {}).get("bankedCloze", [])
+        if len(bc_list) < 2:
+            r_bc.add_hit(tk_rel, "sections.bankedCloze", f"至少需要 2 篇 15 选 10 篇章，当前 {len(bc_list)} 篇")
+        for bc in bc_list:
+            bc_checked += 1
+            pid = str(bc.get("passageId") or "banked_cloze")
+            ptext = str(bc.get("passageText") or "")
+            bank = bc.get("wordBank") or []
+            blanks = bc.get("blanks") or []
+
+            if [w.get("letter") for w in bank] != expected_bc_letters:
+                r_bc.add_hit(tk_rel, pid, f"wordBank 字母编号必须严格为 A..O，当前 {[w.get('letter') for w in bank]}")
+            bank_words = [str(w.get("word") or "").strip().lower() for w in bank]
+            if len(bank_words) != 15 or any(not w for w in bank_words) or len(set(bank_words)) != 15:
+                r_bc.add_hit(tk_rel, pid, "wordBank 必须包含 15 个互不重复的非空英文单词")
+            for w in bank:
+                if not (str(w.get("pos") or "").strip() and str(w.get("morphHintZh") or "").strip() and str(w.get("zh") or "").strip()):
+                    r_bc.add_hit(tk_rel, f"{pid}:{w.get('letter')}", "词库项缺少 pos / morphHintZh / zh")
+
+            slots = [int(x) for x in re.findall(r"\[(\d+)\]", ptext)]
+            if slots != list(range(1, 11)):
+                r_bc.add_hit(tk_rel, pid, f"正文占位符必须按顺序唯一出现 [1]..[10]，当前为 {slots}")
+            if [b.get("blankNumber") for b in blanks] != list(range(1, 11)):
+                r_bc.add_hit(tk_rel, pid, "blanks 编号必须为 1..10")
+
+            bank_by_letter = {w.get("letter"): w for w in bank}
+            passage_tokens = set(re.findall(r"[a-z]+", re.sub(r"\[\d+\]", " ", ptext.lower())))
+            used_letters: List[str] = []
+            for b in blanks:
+                bno = b.get("blankNumber")
+                let = str(b.get("answerLetter") or "")
+                aw = str(b.get("answerWord") or "").strip()
+                epos = str(b.get("expectedPos") or "").strip()
+                shint = str(b.get("slotSyntaxHintZh") or "").strip()
+                used_letters.append(let)
+                bw = bank_by_letter.get(let)
+                if not bw or bw.get("word") != aw:
+                    r_bc.add_hit(tk_rel, f"{pid}[{bno}]", f"答案 {let}:{aw!r} 与词库不匹配")
+                elif str(bw.get("pos") or "").strip() != epos:
+                    r_bc.add_hit(tk_rel, f"{pid}[{bno}]", f"槽位词性 {epos!r} 与词库词性 {bw.get('pos')!r} 不一致")
+                if aw.lower() in passage_tokens:
+                    r_bc.add_hit(tk_rel, f"{pid}[{bno}]", f"正文泄露目标答案词 {aw!r}")
+                if aw and aw.lower() in shint.lower():
+                    r_bc.add_hit(tk_rel, f"{pid}[{bno}]", f"槽位语法提示泄露答案词 {aw!r}")
+            if len(set(used_letters)) != 10:
+                r_bc.add_hit(tk_rel, pid, f"10 个空必须映射 10 个互不重复词库字母，当前: {used_letters}")
+
+    r_bc.total_count = bc_checked
+    r_bc.hit_count = len(r_bc.hits)
+    r_bc.passed = r_bc.hit_count == 0
+    r_bc.summary_note = f"核查 {bc_checked} 篇四六级 15 选 10 篇章（{bc_checked * 10} 个空位），违规 {r_bc.hit_count} 处"
+    reports.append(r_bc)
+
+    # -------------------------------------------------------------------------
+    # L-MATCHING: V9 PR-3.1 Long-Passage Paragraph Information Matching (A-J/K+)
+    # -------------------------------------------------------------------------
+    r_pm = RuleReport(
+        "L-MATCHING",
+        "四六级长篇段落信息匹配（A–J/K+ >= 10 段、10 题定位、干扰段比例 15%~40% 与原文证据句校验）",
+        "每篇 >= 10 段连续编号、10 道题、未命中干扰段占比 15%~40%、单段最多复选 2 次且 evidenceQuote 原文精确命中",
+    )
+    pm_checked = 0
+    for tk_file in ("track_cet4.json", "track_cet6.json"):
+        tk_path, tk_data = packs[tk_file]
+        tk_rel = rel_path(tk_path)
+        pm_list = tk_data.get("sections", {}).get("paragraphMatching", [])
+        if len(pm_list) < 1:
+            r_pm.add_hit(tk_rel, "sections.paragraphMatching", "缺少长篇段落信息匹配题组")
+        for pm in pm_list:
+            pm_checked += 1
+            pid = str(pm.get("passageId") or "paragraph_matching")
+            paras = pm.get("paragraphs") or []
+            stmts = pm.get("statements") or []
+            if len(paras) < 10:
+                r_pm.add_hit(tk_rel, pid, f"段落数必须 >= 10（A–J+），当前 {len(paras)} 段")
+            labels = [str(p.get("label") or p.get("id") or "") for p in paras]
+            expected_labels = [chr(ord("A") + i) for i in range(len(paras))]
+            if labels != expected_labels:
+                r_pm.add_hit(tk_rel, pid, f"段落编号必须为连续 A..{expected_labels[-1] if expected_labels else '?'}，当前 {labels}")
+            para_map = {str(p.get("label") or p.get("id") or ""): str(p.get("text") or "") for p in paras}
+
+            if len(stmts) != 10 or [s.get("statementNumber") for s in stmts] != list(range(1, 11)):
+                r_pm.add_hit(tk_rel, pid, "必须包含严格编号 1..10 的 10 条信息匹配陈述")
+
+            hit_counter: Counter[str] = Counter()
+            ans_order: List[str] = []
+            for s in stmts:
+                sid = str(s.get("statementId") or "stmt")
+                ap = str(s.get("answerParagraph") or "")
+                eq = str(s.get("evidenceQuote") or "").strip()
+                ans_order.append(ap)
+                hit_counter[ap] += 1
+                if ap not in para_map:
+                    r_pm.add_hit(tk_rel, f"{pid}:{sid}", f"answerParagraph {ap!r} 不存在于段落列表中")
+                elif not eq or eq not in para_map[ap]:
+                    r_pm.add_hit(tk_rel, f"{pid}:{sid}", f"evidenceQuote 未在段落 {ap} 原文中精确命中: {eq!r}")
+
+            unmatched = sorted(set(para_map.keys()) - set(hit_counter.keys()))
+            declared_dist = sorted(pm.get("distractorParagraphs") or [])
+            if unmatched != declared_dist:
+                r_pm.add_hit(tk_rel, pid, f"distractorParagraphs ({declared_dist}) 与实际未匹配段落 ({unmatched}) 不一致")
+            dist_ratio = len(unmatched) / max(1, len(paras))
+            if not (0.15 <= dist_ratio <= 0.40):
+                r_pm.add_hit(tk_rel, pid, f"干扰段落占比 {dist_ratio:.2%} 超出合理区间 [15%, 40%]")
+            if max(hit_counter.values(), default=0) > 2:
+                r_pm.add_hit(tk_rel, pid, f"单一自然段被匹配超过 2 次: {dict(hit_counter)}")
+            if ans_order == sorted(ans_order):
+                r_pm.add_hit(tk_rel, pid, "匹配答案呈单调字母顺序，缺乏真实乱序定位挑战")
+
+    r_pm.total_count = pm_checked
+    r_pm.hit_count = len(r_pm.hits)
+    r_pm.passed = r_pm.hit_count == 0
+    r_pm.summary_note = f"核查 {pm_checked} 套长篇段落信息匹配（{pm_checked * 10} 道定位题），违规 {r_pm.hit_count} 处"
+    reports.append(r_pm)
+
+    # -------------------------------------------------------------------------
+    # L-TRACK-AUDIO: V9 PR-3.1 Multi-Track Listening Sprite & Anti-Spoiler Gate
+    # -------------------------------------------------------------------------
+    r_ta = RuleReport(
+        "L-TRACK-AUDIO",
+        "多标尺（cet4 / cet6 / general）听力 Sprite 文件存在性、cueId 时间戳对齐与题干零台词剧透",
+        "100% 绑定有效 web/public/audio/v8/*.{mp3,json}、endSec > startSec > 0 且题干零台词原句泄漏",
+    )
+    ta_checked = 0
+    sprite_cache: Dict[str, Dict[str, Any]] = {}
+    for tk_file in ("track_cet4.json", "track_cet6.json", "track_general.json"):
+        tk_path, tk_data = packs[tk_file]
+        tk_rel = rel_path(tk_path)
+        lis_list = tk_data.get("sections", {}).get("listening", [])
+        if not lis_list:
+            r_ta.add_hit(tk_rel, "sections.listening", "听力模块为空")
+        for lp in lis_list:
+            pid = str(lp.get("passageId") or "listening")
+            audio_rel = str(lp.get("audioUrl") or "").lstrip("/")
+            json_rel = str(lp.get("spriteJsonUrl") or "").lstrip("/")
+            mp3_p = public_dir / audio_rel if audio_rel else None
+            js_p = public_dir / json_rel if json_rel else None
+
+            if not mp3_p or not mp3_p.exists() or mp3_p.stat().st_size <= 1024:
+                r_ta.add_hit(tk_rel, pid, f"缺失或损坏的听力 MP3 文件: {audio_rel!r}")
+            if not js_p or not js_p.exists():
+                r_ta.add_hit(tk_rel, pid, f"缺失听力 Sprite JSON 索引文件: {json_rel!r}")
+                continue
+
+            if json_rel not in sprite_cache:
+                sprite_cache[json_rel] = json.loads(js_p.read_text(encoding="utf-8"))
+            sp_meta = sprite_cache[json_rel]
+            sp_cues = {c.get("cueId"): c for c in sp_meta.get("cues", [])}
+
+            lp_cues = {c.get("cueId"): c for c in lp.get("cues", [])}
+            for cid, lc in lp_cues.items():
+                sc = sp_cues.get(cid)
+                if not sc:
+                    r_ta.add_hit(tk_rel, f"{pid}:{cid}", f"cueId {cid!r} 在 {json_rel} 中不存在")
+                    continue
+                st_s = float(sc.get("startSec", 0))
+                en_s = float(sc.get("endSec", 0))
+                if not (en_s > st_s > 0):
+                    r_ta.add_hit(tk_rel, f"{pid}:{cid}", f"非法 cue 时间戳 [{st_s}, {en_s}]")
+                if abs(float(lc.get("startSec", -1)) - st_s) > 0.01 or abs(float(lc.get("endSec", -1)) - en_s) > 0.01:
+                    r_ta.add_hit(tk_rel, f"{pid}:{cid}", f"题包 cue 时间戳与 Sprite JSON 不一致")
+
+            for q in lp.get("questions", []):
+                ta_checked += 1
+                qid = str(q.get("questionId") or "q")
+                ev_cid = str(q.get("evidenceCueId") or "")
+                prompt_txt = str(q.get("prompt") or "").strip()
+                prompt_low = prompt_txt.lower()
+                if ev_cid not in sp_cues or ev_cid not in lp_cues:
+                    r_ta.add_hit(tk_rel, f"{pid}:{qid}", f"evidenceCueId {ev_cid!r} 未命中有效 Sprite cue")
+                else:
+                    cue_text = str(sp_cues[ev_cid].get("text") or "")
+                    ev_quote = str(q.get("evidenceQuote") or "")
+                    if not ev_quote or ev_quote not in cue_text:
+                        r_ta.add_hit(tk_rel, f"{pid}:{qid}", f"evidenceQuote 未在 {ev_cid} 台词中精确命中")
+                for sc_c in lp_cues.values():
+                    ct = str(sc_c.get("text") or "").strip()
+                    if len(ct) >= 20 and ct.lower() in prompt_low:
+                        r_ta.add_hit(tk_rel, f"{pid}:{qid}", f"题干直接泄露完整录音台词: {ct!r}")
+                if q.get("qType") == "gap_completion":
+                    ans_w = str(q.get("answer") or "").strip().lower()
+                    if ans_w and re.search(r"(?<![a-z0-9])" + re.escape(ans_w) + r"(?![a-z0-9])", prompt_low):
+                        r_ta.add_hit(tk_rel, f"{pid}:{qid}", f"填空题干泄露目标答案词: {ans_w!r}")
+
+    r_ta.total_count = ta_checked
+    r_ta.hit_count = len(r_ta.hits)
+    r_ta.passed = r_ta.hit_count == 0
+    r_ta.summary_note = (
+        f"核查 3 套标尺题包共 {ta_checked} 道听力真音频题（绑定 {len(sprite_cache)} 个 Kokoro Sprite），违规 {r_ta.hit_count} 处"
+    )
+    reports.append(r_ta)
 
     return reports
 
