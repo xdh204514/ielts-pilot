@@ -137,12 +137,31 @@ export interface AiWordInContextResult {
   note: string;
 }
 
+export interface AiExamNoteSplitCard {
+  word: string;
+  zh: string;
+  note: string;
+  errorTag: ErrorTag;
+  isSpelling: boolean;
+}
+
+export interface AiExamNoteSplitRequest {
+  trackId: BenchmarkTrackId;
+  rawText: string;
+}
+
+export interface AiExamNoteSplitResult {
+  cards: AiExamNoteSplitCard[];
+  sourceLabel: string;
+}
+
 export interface AiGateway {
   evaluateSentenceOrTranslation(req: AiSentenceEvalRequest): Promise<AiSentenceEvalResult>;
   evaluateWriting(req: AiWritingEvalRequest): Promise<AiWritingEvalResult>;
   evaluateSpeaking(req: AiSpeakingEvalRequest): Promise<AiSpeakingEvalResult>;
   askContextualTutor(req: AiContextualTutorRequest): Promise<{ answer: string; sourceLabel: string }>;
   explainWordInContext(req: AiWordInContextRequest): Promise<AiWordInContextResult>;
+  splitExamMistakeNotes(req: AiExamNoteSplitRequest): Promise<AiExamNoteSplitResult>;
 }
 
 export interface AiTransport {
@@ -152,6 +171,7 @@ export interface AiTransport {
   evaluateSpeaking?(req: AiSpeakingEvalRequest): Promise<AiSpeakingEvalResult>;
   askContextualTutor?(req: AiContextualTutorRequest): Promise<{ answer: string; sourceLabel: string }>;
   explainWordInContext?(req: AiWordInContextRequest): Promise<AiWordInContextResult>;
+  splitExamMistakeNotes?(req: AiExamNoteSplitRequest): Promise<AiExamNoteSplitResult>;
 }
 
 export class TutorFallbackRequiredError extends Error {
@@ -223,6 +243,249 @@ const WordInContextLlmJsonSchema = z.object({
   contextualZh: z.string().min(1),
   note: z.string().default(''),
 });
+
+const ExamNoteSplitLlmJsonSchema = z.object({
+  cards: z
+    .array(
+      z.object({
+        word: z.string().min(1),
+        zh: z.string().min(1),
+        note: z.string().default(''),
+        errorTag: z.string().min(1),
+        isSpelling: z.boolean().default(false),
+      })
+    )
+    .min(1),
+});
+
+function coerceValidErrorTag(rawTag: string, trackId: BenchmarkTrackId): ErrorTag {
+  const clean = (rawTag || '').trim();
+  const legacySet = new Set<string>([
+    'plural_omission',
+    'double_consonant',
+    'silent_letter',
+    'vowel_order',
+    'slow_reflex',
+    'listening_distractor',
+    'listening_wordlimit',
+    'tfng_overinference',
+    'absolute_modifier',
+    'subject_reversal',
+    'reading_anchor_miss',
+    'synonym_paraphrase',
+  ]);
+  if (
+    legacySet.has(clean) ||
+    /^(?:core|ielts|cet|cet4|cet6|general):[A-Za-z0-9_.-]+$/.test(clean)
+  ) {
+    return clean as ErrorTag;
+  }
+  if (trackId === 'cet4') return 'cet4:banked_cloze_pos';
+  if (trackId === 'cet6') return 'cet6:banked_cloze_pos';
+  if (trackId === 'general') return 'general:reading_paraphrase';
+  return 'synonym_paraphrase';
+}
+
+function inferErrorTagFromNoteHint(
+  hintText: string,
+  trackId: BenchmarkTrackId
+): { errorTag: ErrorTag; isSpelling: boolean } {
+  const low = hintText.toLowerCase();
+  if (/复数|plural/.test(low)) {
+    return {
+      errorTag: trackId === 'cet4' ? 'cet4:banked_cloze_inflection' : 'plural_omission',
+      isSpelling: true,
+    };
+  }
+  if (/拼写|双写|漏写|字母|spell|double/.test(low)) {
+    return {
+      errorTag:
+        trackId === 'general' ? 'general:listening_minimal_pairs' : 'double_consonant',
+      isSpelling: true,
+    };
+  }
+  if (/听力|连读|弱读|新闻|对话|讲座|listen/.test(low)) {
+    if (trackId === 'cet4') {
+      return { errorTag: 'cet4:listening_news_keyfact', isSpelling: true };
+    }
+    if (trackId === 'cet6') {
+      return { errorTag: 'cet6:lecture_listening_signpost', isSpelling: true };
+    }
+    if (trackId === 'general') {
+      return { errorTag: 'general:listening_connected_speech', isSpelling: true };
+    }
+    return { errorTag: 'listening_distractor', isSpelling: true };
+  }
+  if (/15\s*选\s*10|选词|词性|pos\b/.test(low)) {
+    return {
+      errorTag: trackId === 'cet6' ? 'cet6:banked_cloze_pos' : 'cet4:banked_cloze_pos',
+      isSpelling: false,
+    };
+  }
+  if (/匹配|定位|matching/.test(low)) {
+    if (trackId === 'cet4') return { errorTag: 'cet4:paragraph_matching', isSpelling: false };
+    if (trackId === 'cet6') return { errorTag: 'cet6:paragraph_matching', isSpelling: false };
+    return { errorTag: 'reading_anchor_miss', isSpelling: false };
+  }
+  if (/翻译|汉译英|双谓语|非谓语|句干|translat/.test(low)) {
+    if (trackId === 'cet6') return { errorTag: 'cet6:translation_nonfinite', isSpelling: false };
+    if (trackId === 'cet4') return { errorTag: 'cet4:translation_double_verb', isSpelling: false };
+    return { errorTag: 'core:double_predicate', isSpelling: false };
+  }
+  if (/邮件|语域|复盘|register|tone/.test(low) && trackId === 'general') {
+    return { errorTag: 'general:writing_register_tone', isSpelling: false };
+  }
+  if (trackId === 'general') {
+    return { errorTag: 'general:reading_paraphrase', isSpelling: false };
+  }
+  return { errorTag: 'synonym_paraphrase', isSpelling: false };
+}
+
+/**
+ * Deterministic zero-network multi-line / snippet parser for ExamReflowModal pasted-text card splitting.
+ * Supports delimiter formats (`-`, `—`, `|`, `:`, `：`, `\t`), parenthetical Chinese glosses `word（释义）`,
+ * inline English + CJK lines (`1. take into account 考虑到`), and English-only lines.
+ * Strictly zero JS regex lookbehinds for Safari compatibility.
+ */
+export function parsePastedExamNotesLocally(
+  rawText: string,
+  trackId: BenchmarkTrackId = 'ielts'
+): AiExamNoteSplitCard[] {
+  const lines = (rawText || '')
+    .split(/\r?\n|；(?=\s*[A-Za-z])/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  const results: AiExamNoteSplitCard[] = [];
+  const seenWords = new Set<string>();
+
+  for (const rawLine of lines) {
+    // Strip leading bullets or numbering like "1.", "2)", "•", "- "
+    const line = rawLine.replace(/^(?:\d+[.)、]\s*|[-*•·]\s*)/, '').trim();
+    if (!line) continue;
+
+    let word = '';
+    let zh = '';
+    let note = '';
+
+    // Extract optional trailing note in [brackets] or (备注/注意/原文...)
+    let working = line;
+    const bracketMatch = working.match(/^(.*?)\s*[\[【]([^\]】]+)[\]】]\s*$/);
+    if (bracketMatch) {
+      working = bracketMatch[1].trim();
+      note = bracketMatch[2].trim();
+    }
+
+    // Case 1: Pipe-delimited `word | zh | note`
+    if (working.includes('|')) {
+      const parts = working.split('|').map((p) => p.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        word = parts[0];
+        zh = parts[1];
+        if (parts.length >= 3) {
+          note = [note, parts.slice(2).join('；')].filter(Boolean).join(' · ');
+        }
+      }
+    }
+
+    // Case 2: Explicit separator (` — `, ` - `, `: `, `：`, `\t`, ` = `)
+    if (!word) {
+      const sepMatch = working.match(
+        /^([A-Za-z][A-Za-z0-9'’\-\s/()]{0,60}?)\s*(?:\t+|—+|–+|\s-\s|[:：=])\s*(.+)$/
+      );
+      if (sepMatch) {
+        word = sepMatch[1].trim();
+        zh = sepMatch[2].trim();
+      }
+    }
+
+    // Case 3: `word (中文释义)` or `word（中文释义）`
+    if (!word) {
+      const parenZh = working.match(
+        /^([A-Za-z][A-Za-z0-9'’\-\s]{0,55}?)\s*[（(]([^()（）]*[\u4e00-\u9fff][^()（）]*)[)）](.*)$/
+      );
+      if (parenZh) {
+        word = parenZh[1].trim();
+        zh = parenZh[2].trim();
+        const extra = parenZh[3].replace(/^[\s,，;；\-—:：]+/, '').trim();
+        if (extra) note = [note, extra].filter(Boolean).join(' · ');
+      }
+    }
+
+    // Case 4: Inline `english phrase [pos.] 中文释义`
+    if (!word) {
+      const cjkIdx = working.search(/[\u4e00-\u9fff]/);
+      if (cjkIdx > 0) {
+        let left = working.slice(0, cjkIdx).trim();
+        let right = working.slice(cjkIdx).trim();
+        const trailingPos = left.match(
+          /^(.*?)\s+((?:n|v|vt|vi|adj|adv|prep|conj|phr)\.)\s*$/i
+        );
+        if (trailingPos && trailingPos[1].trim()) {
+          left = trailingPos[1].trim();
+          right = `${trailingPos[2]} ${right}`;
+        }
+        if (/^[A-Za-z]/.test(left)) {
+          word = left;
+          zh = right;
+        }
+      }
+    }
+
+    // Case 5: Pure English word or short phrase line (<= 6 words)
+    if (!word && /^[A-Za-z][A-Za-z0-9'’\-\s]{1,50}$/.test(working)) {
+      const tokens = working.split(/\s+/).filter(Boolean);
+      if (tokens.length >= 1 && tokens.length <= 6) {
+        word = working;
+        zh = '';
+      }
+    }
+
+    if (!word) continue;
+
+    // Extract trailing parenthetical note inside `zh` such as `v. 恶化 (同义替换)`
+    const zhNoteMatch = zh.match(/^(.*?)\s*[（(]([^()（）]{2,})[)）]\s*$/);
+    if (zhNoteMatch && zhNoteMatch[1].trim()) {
+      zh = zhNoteMatch[1].trim();
+      note = [note, zhNoteMatch[2].trim()].filter(Boolean).join(' · ');
+    }
+
+    const cleanWord = word.replace(/^['"“”‘’]+|['"“”‘’]+$/g, '').trim();
+    if (!cleanWord || !/[A-Za-z]{2,}/.test(cleanWord)) continue;
+    const dedupeKey = cleanWord.toLowerCase();
+    if (seenWords.has(dedupeKey)) continue;
+    seenWords.add(dedupeKey);
+
+    const inferred = inferErrorTagFromNoteHint(`${zh} ${note} ${rawLine}`, trackId);
+    results.push({
+      word: cleanWord,
+      zh: zh.trim(),
+      note: note.trim(),
+      errorTag: inferred.errorTag,
+      isSpelling: inferred.isSpelling,
+    });
+  }
+
+  return results.slice(0, 25);
+}
+
+export function compileFlexibleTargetPattern(rawPattern: string): RegExp | null {
+  const clean = (rawPattern || '').trim();
+  if (!clean) return null;
+  if (clean.includes('...')) {
+    const escapedParts = clean
+      .split(/\s*\.\.\.\s*/)
+      .map((part) => part.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .filter(Boolean);
+    if (escapedParts.length === 0) return null;
+    return new RegExp(escapedParts.join('(?:\\s+\\S+){0,8}\\s+'), 'i');
+  }
+  try {
+    return new RegExp(clean, 'i');
+  } catch {
+    return new RegExp(clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+  }
+}
 
 export function buildSentenceEvalClipboardPrompt(req: AiSentenceEvalRequest): string {
   const modeZh =
@@ -297,13 +560,10 @@ function buildLocalDeterministicSentenceEval(req: AiSentenceEvalRequest): AiSent
   let matchedPatterns = 0;
   let coreHit = patternList.length === 0;
   for (let i = 0; i < patternList.length; i++) {
-    try {
-      if (new RegExp(patternList[i], 'i').test(trimmed)) {
-        matchedPatterns++;
-        if (i === 0) coreHit = true;
-      }
-    } catch {
-      // Ignore malformed pattern
+    const compiled = compileFlexibleTargetPattern(patternList[i]);
+    if (compiled && compiled.test(trimmed)) {
+      matchedPatterns++;
+      if (i === 0) coreHit = true;
     }
   }
 
@@ -717,6 +977,71 @@ export function createLocalThreeTierTransport(): AiTransport {
         note: '离线词典未命中该变形，可复制句子至助教深查',
       };
     },
+
+    async splitExamMistakeNotes(req: AiExamNoteSplitRequest): Promise<AiExamNoteSplitResult> {
+      const localCards = parsePastedExamNotesLocally(req.rawText, req.trackId);
+      const enrichedLocal: AiExamNoteSplitCard[] = [];
+      for (const c of localCards) {
+        let zh = c.zh;
+        if (!zh) {
+          const hit = await lookupEnglishWord(c.word).catch(() => null);
+          zh = hit ? `${hit.pos ? `${hit.pos} ` : ''}${hit.zh}`.trim() : '待补充中文词义';
+        }
+        enrichedLocal.push({ ...c, zh });
+      }
+
+      if (isByokConfigured() && isVaultSessionUnlocked() && req.rawText.trim()) {
+        try {
+          const trackDescZh =
+            req.trackId === 'cet4'
+              ? '大学英语四级（CET-4）'
+              : req.trackId === 'cet6'
+                ? '大学英语六级（CET-6）'
+                : req.trackId === 'general'
+                  ? '日常与职场实用英语'
+                  : '剑桥雅思真题';
+          const raw = await callOpenAiCompatible(
+            'You extract clean English vocabulary/collocation flashcard items from exam mistake notes. Output strictly valid JSON.',
+            [
+              `请从以下【${trackDescZh}】错题笔记文本中自动拆解出需要复习的英文单词或短语卡片，并只输出合法 JSON：`,
+              req.rawText.trim(),
+              '',
+              JSON.stringify(
+                {
+                  cards: [
+                    {
+                      word: '<英文单词或词伙，不含中文>',
+                      zh: '<精准中文词性与释义>',
+                      note: '<可选背面防错提醒，绝不放在正面>',
+                      errorTag:
+                        '<如 synonym_paraphrase / plural_omission / double_consonant / cet4:banked_cloze_pos / cet4:paragraph_matching / cet4:translation_double_verb / cet6:academic_reading_logic / general:reading_paraphrase>',
+                      isSpelling: false,
+                    },
+                  ],
+                },
+                null,
+                2
+              ),
+            ].join('\n')
+          );
+          const parsed = parseDirtyJsonWithSchema(raw, ExamNoteSplitLlmJsonSchema);
+          return {
+            cards: parsed.cards.map((c) => ({
+              word: c.word.trim(),
+              zh: c.zh.trim(),
+              note: c.note.trim(),
+              errorTag: coerceValidErrorTag(c.errorTag, req.trackId),
+              isSpelling: Boolean(c.isSpelling),
+            })),
+            sourceLabel: '个人直连模型',
+          };
+        } catch {
+          return { cards: enrichedLocal, sourceLabel: '本地智能拆卡引擎' };
+        }
+      }
+
+      return { cards: enrichedLocal, sourceLabel: '本地智能拆卡引擎' };
+    },
   };
 }
 
@@ -813,6 +1138,17 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
         throw err;
       }
     },
+
+    async splitExamMistakeNotes(req) {
+      try {
+        return await postJson<AiExamNoteSplitResult>('/api/v1/ai/split-exam-notes', req);
+      } catch (err) {
+        if (allowFallback && localFallback.splitExamMistakeNotes) {
+          return await localFallback.splitExamMistakeNotes(req);
+        }
+        throw err;
+      }
+    },
   };
 }
 
@@ -868,6 +1204,13 @@ export function createAiGateway(explicitTransport?: AiTransport): AiGateway {
         return await t.explainWordInContext(req);
       }
       return await defaultLocalTransport.explainWordInContext!(req);
+    },
+    async splitExamMistakeNotes(req) {
+      const t = resolveTransport();
+      if (t.splitExamMistakeNotes) {
+        return await t.splitExamMistakeNotes(req);
+      }
+      return await defaultLocalTransport.splitExamMistakeNotes!(req);
     },
   };
 }

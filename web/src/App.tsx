@@ -27,7 +27,6 @@ import {
   type PracticeModuleId,
   type SettingsTabId,
 } from './app/Router';
-import { GlobalWordLookupLayer } from './components/GlobalWordLookupLayer';
 import { Tooltip } from './components/Tooltip';
 import {
   applyCatExemptionsToAtoms,
@@ -115,8 +114,13 @@ const HundredSentencesView = lazyWithRetry(() =>
 const StageZeroAndCatModal = lazyWithRetry(() =>
   import('./components/StageZeroAndCatModal').then((m) => ({ default: m.StageZeroAndCatModal }))
 );
-const CambridgeReflowModal = lazyWithRetry(() =>
-  import('./components/CambridgeReflowModal').then((m) => ({ default: m.CambridgeReflowModal }))
+const ExamReflowModal = lazyWithRetry(() =>
+  import('./components/ExamReflowModal').then((m) => ({ default: m.ExamReflowModal }))
+);
+const GlobalWordLookupLayer = lazyWithRetry(() =>
+  import('./components/GlobalWordLookupLayer').then((m) => ({
+    default: m.GlobalWordLookupLayer,
+  }))
 );
 const FirstDayExperience = lazyWithRetry(() =>
   import('./features/onboarding/FirstDayExperience').then((m) => ({
@@ -981,7 +985,9 @@ export const App: React.FC = () => {
       )}
 
       {/* Global Word Lookup Layer */}
-      <GlobalWordLookupLayer accent={profile?.accent || 'en-GB'} onNotify={notify} />
+      <Suspense fallback={null}>
+        <GlobalWordLookupLayer accent={profile?.accent || 'en-GB'} onNotify={notify} />
+      </Suspense>
 
       {/* Modals */}
       {stageZeroModal.open && manifest && (
@@ -999,8 +1005,9 @@ export const App: React.FC = () => {
 
       {cambridgeOpen && (
         <Suspense fallback={null}>
-          <CambridgeReflowModal
+          <ExamReflowModal
             open={cambridgeOpen}
+            activeTrackId={route.top === 'benchmark' ? route.trackId : activeTrackId}
             onClose={() => setCambridgeOpen(false)}
             onSuccess={(msg) => {
               notify(msg);

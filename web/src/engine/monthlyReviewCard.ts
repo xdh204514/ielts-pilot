@@ -8,7 +8,7 @@ import type { AtomProgressRecord, TimeMachineSnapshotRecord } from '../types/v8'
 import { FSRS_MASTERED_STABILITY_DAYS } from '../db/fsrsStore';
 import { hydrateProfileV9Defaults } from '../db/schema';
 import { getTrackDescriptor } from '../tracks/registry';
-import { getCatProfileCefrLabel } from './catPlacementEngine';
+import { formatTrackProficiencyBadge } from './timeMachineMetrics';
 
 export interface MonthlyTimeMachineComparison {
   snapshotCount: number;
@@ -181,11 +181,16 @@ export function buildMonthlyReviewSummary(params: {
     hydrated.activeTrackId || (params.profile?.pureEnglishMode ? 'general' : 'ielts');
   const track = getTrackDescriptor(trackId);
   const enrolledScore = hydrated.enrolledTracks?.[trackId]?.targetScoreLabel;
+  const latestSnap = sortedSnaps.length > 0 ? sortedSnaps[sortedSnaps.length - 1] : null;
+  const estimatedBand = formatTrackProficiencyBadge({
+    trackId,
+    profile: hydrated,
+    latestMetrics: latestSnap?.metrics ?? null,
+  });
 
   let brandBadge = 'IELTS PILOT V9';
   let footerTagline = '基于本地离线真实学习数据生成 · 英语基础 × 雅思实战';
   let footerSlug = 'ielts-pilot';
-  let estimatedBand = params.profile?.catProfile?.estimatedBand || '未定级';
   let targetLabel =
     TARGET_LABELS[params.profile?.targetLevel || 'ielts_65_70'] ||
     `雅思目标 · ${track.formatTargetScore(enrolledScore || '6.5')}`;
@@ -194,28 +199,16 @@ export function buildMonthlyReviewSummary(params: {
     brandBadge = 'ENGLISH PILOT V9';
     footerTagline = '基于本地离线真实学习数据生成 · 英语基础 × 综合实战';
     footerSlug = 'english-pilot';
-    estimatedBand =
-      params.profile?.catProfile?.mode === 'cat_assessed'
-        ? `CEFR ${getCatProfileCefrLabel(params.profile.catProfile, true)}`
-        : `底座 ${hydrated.baseCefr || 'B1'}`;
     targetLabel = `综合实战 · ${track.formatTargetScore(enrolledScore || hydrated.baseCefr || 'B2')}`;
   } else if (trackId === 'cet4') {
     brandBadge = 'ENGLISH PILOT · CET-4';
     footerTagline = '基于本地离线真实学习数据生成 · 英语基础 × 四级实战';
     footerSlug = 'cet4-pilot';
-    estimatedBand =
-      params.profile?.catProfile?.mode === 'cat_assessed'
-        ? `CEFR ${getCatProfileCefrLabel(params.profile.catProfile, false)}`
-        : '未定级';
     targetLabel = `四级目标 · ${track.formatTargetScore(enrolledScore || '425')}`;
   } else if (trackId === 'cet6') {
     brandBadge = 'ENGLISH PILOT · CET-6';
     footerTagline = '基于本地离线真实学习数据生成 · 英语基础 × 六级实战';
     footerSlug = 'cet6-pilot';
-    estimatedBand =
-      params.profile?.catProfile?.mode === 'cat_assessed'
-        ? `CEFR ${getCatProfileCefrLabel(params.profile.catProfile, false)}`
-        : '未定级';
     targetLabel = `六级目标 · ${track.formatTargetScore(enrolledScore || '425')}`;
   }
 

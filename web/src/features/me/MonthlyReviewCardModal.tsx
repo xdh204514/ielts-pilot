@@ -86,9 +86,15 @@ export const MonthlyReviewCardModal: React.FC<MonthlyReviewCardModalProps> = ({
       >
         <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <div className="text-sm sm:text-base font-extrabold flex items-center gap-2">
+            <div className="text-sm sm:text-base font-extrabold flex flex-wrap items-center gap-2">
               <ImageIcon className="w-4 h-4 text-blue-600" />
               <span>{summary.monthLabel} · 月度成长复盘存图卡</span>
+              <span
+                data-monthly-review-proficiency-badge={summary.trackId}
+                className="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono text-xs font-bold"
+              >
+                {summary.estimatedBand}
+              </span>
             </div>
             <div className="text-[11px] text-slate-500">
               基于本地真实学习记录生成 · 已牢记词卡与已筛过熟词分开统计 · 支持一键存图

@@ -297,7 +297,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
 
           {/* V8.1 English Time Machine (Strictly housed inside 能力总览, zero extra tabs) */}
           <Suspense fallback={<div className="p-6 text-center text-xs text-slate-500">加载英语时光机...</div>}>
-            <TimeMachinePanel onNotify={onNotify} />
+            <TimeMachinePanel profile={profile} onNotify={onNotify} />
           </Suspense>
 
           <CoachReviewPanel

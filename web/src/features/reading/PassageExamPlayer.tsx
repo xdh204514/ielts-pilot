@@ -4,6 +4,8 @@ import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
 import {
   buildFlowStepId,
+  db,
+  generateUuidV7,
   recordItemOutcome,
   recordMistakeEvent,
   recordPracticeActivity,
@@ -14,7 +16,7 @@ import { shuffleOptions, type ShuffledOptionsResult } from '../../engine/shuffle
 import { playErrorThud, playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
 import '../../tracks/registry'; // Ensures TrackDescriptor error-tag -> atom mapper is registered
 import type { DrillResult, GapWordLimit, ScaffoldedDrill } from '../../types/curriculum';
-import type { ErrorTag } from '../../types/pack';
+import type { BenchmarkTrackId, ErrorTag } from '../../types/pack';
 import type {
   V8GradedReadingHeading,
   V8GradedReadingPack,
@@ -506,6 +508,7 @@ export function evaluatePassageExamSubmission(params: {
 
 export interface PassageExamPlayerProps {
   passage: PassageExamPassage | V8GradedReadingPassage;
+  trackId?: BenchmarkTrackId;
   useSoftKeyboard: boolean;
   onBack?: () => void;
   onNotify?: (msg: string) => void;
@@ -559,6 +562,7 @@ function formatQuestionTypeBadge(q: PassageExamQuestion): string {
  */
 export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
   passage,
+  trackId = 'ielts',
   useSoftKeyboard,
   onBack,
   onNotify,
@@ -654,11 +658,25 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
         delta: 1,
         completedStepId: buildFlowStepId('reading'),
       });
+      if (trackId !== 'ielts') {
+        const now = Date.now();
+        await db.examAttempts.put({
+          attemptId: `attempt_${generateUuidV7(now)}`,
+          trackId,
+          skill: 'reading',
+          itemId: passage.passageId,
+          score: result.correctCount,
+          maxScore: result.totalCount,
+          answersJson: JSON.stringify(answers),
+          createdAt: now,
+          updatedAt: now,
+        });
+      }
 
       for (const out of result.outcomes) {
         if (!out.isCorrect) {
           await recordMistakeEvent({
-            trackId: 'ielts',
+            trackId,
             module: 'reading',
             itemId: out.questionId,
             target: out.expectedDisplay,

@@ -32,6 +32,7 @@ import {
   hydrateProfileV9Defaults,
   loadV8IeltsDrills,
   loadV8IeltsGuides,
+  loadV8TrackPack,
   recordItemOutcome,
   recordMistakeEvent,
 } from '../../db/db';
@@ -46,10 +47,12 @@ import { DRILL_KIND_LABELS, ScaffoldedDrillRenderer } from '../drills/registry';
 import type { ScaffoldedDrill } from '../../types/curriculum';
 import type { BenchmarkTrackId, ErrorTag, UserProfileRecord } from '../../types/pack';
 import type {
+  NonIeltsTrackId,
   V8GuideCard,
   V8IeltsDrillEntry,
   V8IeltsDrillsPack,
   V8IeltsGuidesPack,
+  V8TrackBenchmarkPack,
 } from '../../types/v8';
 
 const ListeningView = lazyWithRetry(() =>
@@ -71,6 +74,21 @@ const IeltsStrategyCoursePanel = lazyWithRetry(() =>
   import('../ielts/IeltsStrategyCoursePanel').then((m) => ({
     default: m.IeltsStrategyCoursePanel,
   }))
+);
+const BankedClozePlayer = lazyWithRetry(() =>
+  import('./BankedClozePlayer').then((m) => ({ default: m.BankedClozePlayer }))
+);
+const ParagraphMatchingPlayer = lazyWithRetry(() =>
+  import('./ParagraphMatchingPlayer').then((m) => ({ default: m.ParagraphMatchingPlayer }))
+);
+const ParagraphTranslationBench = lazyWithRetry(() =>
+  import('./ParagraphTranslationBench').then((m) => ({ default: m.ParagraphTranslationBench }))
+);
+const PracticalWorkplaceBench = lazyWithRetry(() =>
+  import('./PracticalWorkplaceBench').then((m) => ({ default: m.PracticalWorkplaceBench }))
+);
+const PassageExamPlayer = lazyWithRetry(() =>
+  import('../reading/PassageExamPlayer').then((m) => ({ default: m.PassageExamPlayer }))
 );
 
 type RealIeltsSkillId = Exclude<IeltsSkillTabId, 'overview'>;
@@ -308,6 +326,7 @@ export interface BenchmarkArenaHubProps {
   /** Optional preloaded packs (used by unit tests to avoid network fetch) */
   initialGuidesPack?: V8IeltsGuidesPack;
   initialDrillsPack?: V8IeltsDrillsPack;
+  initialTrackPack?: V8TrackBenchmarkPack;
 }
 
 const SKILL_ICON_MAP: Record<SkillSlotId, React.ComponentType<{ className?: string }>> = {
@@ -424,6 +443,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
   onNotify,
   initialGuidesPack,
   initialDrillsPack,
+  initialTrackPack,
 }) => {
   const track = getTrackDescriptor(trackId);
   const hydratedProfile = useMemo(() => hydrateProfileV9Defaults(profile), [profile]);
@@ -437,6 +457,14 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
   const [drillsPack, setDrillsPack] = useState<V8IeltsDrillsPack | null>(
     initialDrillsPack ?? null
   );
+  const [trackPack, setTrackPack] = useState<V8TrackBenchmarkPack | null>(() =>
+    initialTrackPack && initialTrackPack.trackId === track.trackId ? initialTrackPack : null
+  );
+  const [trackPackLoading, setTrackPackLoading] = useState(false);
+  const [cetReadingSubTab, setCetReadingSubTab] = useState<
+    'banked_cloze' | 'paragraph_matching' | 'careful_reading'
+  >('banked_cloze');
+  const [selectedCarefulReadingId, setSelectedCarefulReadingId] = useState<string>('');
 
   const [skillMode, setSkillMode] = useState<SkillMode>(() => (drillId ? 'drills' : 'course'));
   const [courseLessonId, setCourseLessonId] = useState<string | undefined>(undefined);
@@ -510,6 +538,42 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
       alive = false;
     };
   }, [initialGuidesPack, initialDrillsPack, track.trackId]);
+
+  useEffect(() => {
+    if (track.trackId === 'ielts') {
+      setTrackPack(null);
+      setTrackPackLoading(false);
+      return;
+    }
+    if (initialTrackPack && initialTrackPack.trackId === track.trackId) {
+      setTrackPack(initialTrackPack);
+      setSelectedCarefulReadingId(initialTrackPack.sections.carefulReading[0]?.passageId || '');
+      setTrackPackLoading(false);
+      return;
+    }
+
+    let alive = true;
+    setTrackPackLoading(true);
+    void loadV8TrackPack(track.trackId as NonIeltsTrackId)
+      .then((loaded) => {
+        if (!alive) return;
+        setTrackPack(loaded);
+        setSelectedCarefulReadingId(loaded.sections.carefulReading[0]?.passageId || '');
+      })
+      .catch(() => {
+        if (alive) setTrackPack(null);
+      })
+      .finally(() => {
+        if (alive) setTrackPackLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [initialTrackPack, track.trackId]);
+
+  useEffect(() => {
+    setCetReadingSubTab(track.trackId === 'general' ? 'careful_reading' : 'banked_cloze');
+  }, [track.trackId]);
 
   const applyJumpState = (jump: PendingIeltsJump) => {
     setSkillMode(jump.skillMode);
@@ -852,12 +916,12 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
         </div>
       </div>
 
-      {/* NON-IELTS TRACKS (general / cet4 / cet6): Clean Multi-Track Overview & Skill Bridge Scaffold */}
+      {/* NON-IELTS TRACKS (general / cet4 / cet6): Live 5-Skill Interactive Workbenches */}
       {track.trackId !== 'ielts' && (
         <div data-benchmark-track-scaffold={track.trackId} className="space-y-5">
           {skill === 'overview' ? (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
                 <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
                   <div className="text-base font-extrabold">🧭 3 分钟自适应能力摸底</div>
                   <p className="text-slate-500 text-xs leading-relaxed">
@@ -900,12 +964,41 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     </button>
                   </div>
                 </div>
+
+                <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+                  <div className="text-base font-extrabold">📓 错题与笔记自动拆卡回流</div>
+                  <p className="text-slate-500 text-xs leading-relaxed">
+                    线下做完套卷或积累实战生词后，支持单条录入或粘贴整段错题笔记自动拆卡入库 FSRS，并联动定位英语基础薄弱点。
+                  </p>
+                  <button
+                    type="button"
+                    data-open-exam-reflow-btn={track.trackId}
+                    onClick={onOpenCambridgeModal}
+                    className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-xs font-bold"
+                  >
+                    + 录入错题 / 粘贴自动拆卡
+                  </button>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 {track.skills.map((sp) => {
                   const Icon = SKILL_ICON_MAP[sp.skillId] || Target;
                   const bridge = SKILL_FOUNDATION_BRIDGE[sp.skillId];
+                  const statsSummary = trackPack
+                    ? sp.skillId === 'listening'
+                      ? `${trackPack.stats.listeningPassages} 篇精听 · ${trackPack.stats.listeningQuestions} 题`
+                      : sp.skillId === 'reading'
+                        ? track.trackId === 'general'
+                          ? `${trackPack.stats.carefulReadingPassages} 篇外刊与文档长文`
+                          : `15选10 ${trackPack.stats.bankedClozePassages} 篇 · 匹配 ${trackPack.stats.paragraphMatchingPassages} 篇 · 仔细阅读 ${trackPack.stats.carefulReadingPassages} 篇`
+                        : sp.skillId === 'writing'
+                          ? `${trackPack.stats.writingPrompts} 道实战写作工作台`
+                          : sp.skillId === 'translation'
+                            ? `${trackPack.stats.translationPrompts} 段 15 分制汉译英`
+                            : `${trackPack.stats.speakingPrompts} 个开口实战场景`
+                    : `评分标尺：${sp.rubricId}`;
+
                   return (
                     <div
                       key={sp.skillId}
@@ -920,7 +1013,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                           <div>
                             <div className="text-sm sm:text-base font-extrabold">{sp.labelZh}</div>
                             <div className="text-[11px] text-slate-500 font-mono">
-                              评分标尺：{sp.rubricId}
+                              {statsSummary}
                             </div>
                           </div>
                         </div>
@@ -932,9 +1025,9 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                         <button
                           type="button"
                           onClick={() => selectSkillTab(sp.skillId)}
-                          className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                          className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
                         >
-                          查看专项说明
+                          进入实战工作台 →
                         </button>
                         <button
                           type="button"
@@ -950,49 +1043,177 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                 })}
               </div>
             </>
+          ) : !trackPack ? (
+            <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-500">
+              {trackPackLoading
+                ? `正在加载【${track.navLabelZh}】离线实战题包...`
+                : `暂未加载到【${track.navLabelZh}】题包，请刷新重试。`}
+            </div>
           ) : (
-            (() => {
-              const activeSpec =
-                track.skills.find((s) => s.skillId === skill) || track.skills[0];
-              const bridge = SKILL_FOUNDATION_BRIDGE[activeSpec.skillId];
-              return (
-                <div
-                  data-benchmark-skill-scaffold={activeSpec.skillId}
-                  className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 text-xs sm:text-sm"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="space-y-0.5">
-                      <div className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
-                        {track.navLabelZh} · {activeSpec.labelZh}
-                      </div>
-                      <div className="text-xs text-slate-500 font-mono">
-                        标尺规则：{activeSpec.rubricId} ｜ 打卡联动：{activeSpec.flowStepPrefix} ｜ 题包路径：{track.packUrl}
-                      </div>
-                    </div>
-                  </div>
-                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {bridge.summaryZh}
-                  </p>
-                  <div className="flex flex-wrap gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => handleOpenFoundationBridge(bridge.course)}
-                      className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5"
-                    >
-                      <span>{bridge.ctaLabel}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => selectSkillTab('overview')}
-                      className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold"
-                    >
-                      返回{track.navLabelZh}总览
-                    </button>
-                  </div>
+            <Suspense
+              fallback={
+                <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-500">
+                  正在打开{track.navLabelZh}专项工作台...
                 </div>
-              );
-            })()
+              }
+            >
+              {skill === 'listening' && (
+                <PracticalWorkplaceBench
+                  trackId={track.trackId as NonIeltsTrackId}
+                  skill="listening"
+                  pack={trackPack}
+                  baseCefr={hydratedProfile.baseCefr}
+                  accent={hydratedProfile.accent}
+                  useSoftKeyboard={useSoftKeyboard}
+                  onOpenClinicAtom={(aid) => onOpenClinicAtom?.(aid)}
+                  onNotify={onNotify}
+                />
+              )}
+
+              {skill === 'reading' && (
+                <div data-track-reading-hub={track.trackId} className="space-y-4">
+                  {track.trackId !== 'general' && (
+                    <div
+                      data-cet-reading-subtabs="true"
+                      className="inline-flex flex-wrap rounded-2xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs font-bold"
+                    >
+                      <button
+                        type="button"
+                        data-reading-subtab="banked_cloze"
+                        onClick={() => setCetReadingSubTab('banked_cloze')}
+                        className={`px-3.5 py-2 rounded-xl transition ${
+                          cetReadingSubTab === 'banked_cloze'
+                            ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                            : 'text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        🗂️ 15 选 10 选词填空 ({trackPack.sections.bankedCloze.length})
+                      </button>
+                      <button
+                        type="button"
+                        data-reading-subtab="paragraph_matching"
+                        onClick={() => setCetReadingSubTab('paragraph_matching')}
+                        className={`px-3.5 py-2 rounded-xl transition ${
+                          cetReadingSubTab === 'paragraph_matching'
+                            ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                            : 'text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        📑 长篇段落匹配 ({trackPack.sections.paragraphMatching.length})
+                      </button>
+                      <button
+                        type="button"
+                        data-reading-subtab="careful_reading"
+                        onClick={() => setCetReadingSubTab('careful_reading')}
+                        className={`px-3.5 py-2 rounded-xl transition ${
+                          cetReadingSubTab === 'careful_reading'
+                            ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                            : 'text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        📖 {track.trackId === 'cet6' ? '深度学术阅读' : '仔细阅读'} (
+                        {trackPack.sections.carefulReading.length})
+                      </button>
+                    </div>
+                  )}
+
+                  {track.trackId !== 'general' && cetReadingSubTab === 'banked_cloze' ? (
+                    <BankedClozePlayer
+                      trackId={track.trackId as NonIeltsTrackId}
+                      passages={trackPack.sections.bankedCloze}
+                      useSoftKeyboard={useSoftKeyboard}
+                      onOpenClinicAtom={(aid) => onOpenClinicAtom?.(aid)}
+                      onNotify={onNotify}
+                    />
+                  ) : track.trackId !== 'general' && cetReadingSubTab === 'paragraph_matching' ? (
+                    <ParagraphMatchingPlayer
+                      trackId={track.trackId as NonIeltsTrackId}
+                      passages={trackPack.sections.paragraphMatching}
+                      useSoftKeyboard={useSoftKeyboard}
+                      onOpenClinicAtom={(aid) => onOpenClinicAtom?.(aid)}
+                      onNotify={onNotify}
+                    />
+                  ) : (
+                    (() => {
+                      const carefulList = trackPack.sections.carefulReading;
+                      const activeCareful =
+                        carefulList.find((p) => p.passageId === selectedCarefulReadingId) ||
+                        carefulList[0];
+                      if (!activeCareful) return null;
+                      return (
+                        <div className="space-y-4">
+                          {carefulList.length > 1 && (
+                            <div className="flex flex-wrap items-center gap-2">
+                              {carefulList.map((p, idx) => {
+                                const active = p.passageId === activeCareful.passageId;
+                                return (
+                                  <button
+                                    key={p.passageId}
+                                    type="button"
+                                    data-careful-reading-btn={p.passageId}
+                                    onClick={() => setSelectedCarefulReadingId(p.passageId)}
+                                    className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition ${
+                                      active
+                                        ? 'border-blue-600 bg-blue-600 text-white shadow-2xs'
+                                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                                    }`}
+                                  >
+                                    篇目 {idx + 1} · {p.title}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                          <PassageExamPlayer
+                            passage={activeCareful}
+                            trackId={track.trackId}
+                            useSoftKeyboard={useSoftKeyboard}
+                            onNotify={onNotify}
+                          />
+                        </div>
+                      );
+                    })()
+                  )}
+                </div>
+              )}
+
+              {skill === 'writing' && (
+                <PracticalWorkplaceBench
+                  trackId={track.trackId as NonIeltsTrackId}
+                  skill="writing"
+                  pack={trackPack}
+                  baseCefr={hydratedProfile.baseCefr}
+                  accent={hydratedProfile.accent}
+                  useSoftKeyboard={useSoftKeyboard}
+                  onOpenClinicAtom={(aid) => onOpenClinicAtom?.(aid)}
+                  onNotify={onNotify}
+                />
+              )}
+
+              {skill === 'translation' &&
+                (track.trackId === 'cet4' || track.trackId === 'cet6') && (
+                  <ParagraphTranslationBench
+                    trackId={track.trackId}
+                    prompts={trackPack.sections.translation}
+                    useSoftKeyboard={useSoftKeyboard}
+                    onOpenClinicAtom={(aid) => onOpenClinicAtom?.(aid)}
+                    onNotify={onNotify}
+                  />
+                )}
+
+              {skill === 'speaking' && (
+                <PracticalWorkplaceBench
+                  trackId={track.trackId as NonIeltsTrackId}
+                  skill="speaking"
+                  pack={trackPack}
+                  baseCefr={hydratedProfile.baseCefr}
+                  accent={hydratedProfile.accent}
+                  useSoftKeyboard={useSoftKeyboard}
+                  onOpenClinicAtom={(aid) => onOpenClinicAtom?.(aid)}
+                  onNotify={onNotify}
+                />
+              )}
+            </Suspense>
           )}
         </div>
       )}
