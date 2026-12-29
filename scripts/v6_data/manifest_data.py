@@ -101,3 +101,9 @@ STAGE_ZERO_GUIDE_V6 = {
     **_V7_GUIDE,
     "studyHoursLedger": STUDY_HOURS_LEDGER_V6,
 }
+
+# V9 PR-1.3: Narrowed CAT auto-exemption boundary — root families (45) and output redlines (5)
+# must NEVER receive direct CAT auto-exemption without dedicated practice/mastery.
+CAT_NON_EXEMPT_ATOM_GROUPS = ("root_family", "output_redline")
+CAT_LISTENING_SPRITE_STAGE_ID = "v8"
+CAT_LISTENING_SPRITE_LESSON_ID = "cat_listening"

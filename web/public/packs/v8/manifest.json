@@ -4,7 +4,7 @@
   "contentVersions": {
     "starter_public": "8.0.0-2132e3bd2bfdec03",
     "reading_vocab_core": "8.0.0-3208a5b6e854da83",
-    "cat_placement": "8.0.0-fdba1cc2021b95be",
+    "cat_placement": "8.0.0-5a1501be30d5fcb2",
     "foundation_spine": "8.0.0-7cfdcee47da02a48",
     "ielts_guides": "8.0.0-94348a75f6764e31",
     "ielts_drills": "8.0.0-af1fced5086659b4",
@@ -176,401 +176,301 @@
       "atomId": "atom:root:spect",
       "domain": "vocab",
       "group": "root_family",
-      "title": "spect（看、观察）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "spect（看、观察）"
     },
     {
       "atomId": "atom:root:duct",
       "domain": "vocab",
       "group": "root_family",
-      "title": "duct/duc（引导、带领）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "duct/duc（引导、带领）"
     },
     {
       "atomId": "atom:root:port",
       "domain": "vocab",
       "group": "root_family",
-      "title": "port（搬运、携带）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "port（搬运、携带）"
     },
     {
       "atomId": "atom:root:struct",
       "domain": "vocab",
       "group": "root_family",
-      "title": "struct（建造、搭建）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "struct（建造、搭建）"
     },
     {
       "atomId": "atom:root:tract",
       "domain": "vocab",
       "group": "root_family",
-      "title": "tract（拉、拖、吸引）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "tract（拉、拖、吸引）"
     },
     {
       "atomId": "atom:root:rupt",
       "domain": "vocab",
       "group": "root_family",
-      "title": "rupt（打破、破裂）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "rupt（打破、破裂）"
     },
     {
       "atomId": "atom:root:ject",
       "domain": "vocab",
       "group": "root_family",
-      "title": "ject（投掷、抛出）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "ject（投掷、抛出）"
     },
     {
       "atomId": "atom:root:vers",
       "domain": "vocab",
       "group": "root_family",
-      "title": "vers/vert（转向、改变）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "vers/vert（转向、改变）"
     },
     {
       "atomId": "atom:root:scrib",
       "domain": "vocab",
       "group": "root_family",
-      "title": "scrib/script（书写、记录）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "scrib/script（书写、记录）"
     },
     {
       "atomId": "atom:root:vis",
       "domain": "vocab",
       "group": "root_family",
-      "title": "vis/vid（看见、视觉）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "vis/vid（看见、视觉）"
     },
     {
       "atomId": "atom:root:fer",
       "domain": "vocab",
       "group": "root_family",
-      "title": "fer（带来、携带、承载）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "fer（带来、携带、承载）"
     },
     {
       "atomId": "atom:root:mit",
       "domain": "vocab",
       "group": "root_family",
-      "title": "mit/miss（送出、派遣、放行）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "mit/miss（送出、派遣、放行）"
     },
     {
       "atomId": "atom:root:ven",
       "domain": "vocab",
       "group": "root_family",
-      "title": "ven/vent（来到、到来）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "ven/vent（来到、到来）"
     },
     {
       "atomId": "atom:root:press",
       "domain": "vocab",
       "group": "root_family",
-      "title": "press（压、按、挤）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "press（压、按、挤）"
     },
     {
       "atomId": "atom:root:form",
       "domain": "vocab",
       "group": "root_family",
-      "title": "form（形状、构成）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "form（形状、构成）"
     },
     {
       "atomId": "atom:root:dict",
       "domain": "vocab",
       "group": "root_family",
-      "title": "dict（说、宣称、指明）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "dict（说、宣称、指明）"
     },
     {
       "atomId": "atom:root:aud",
       "domain": "vocab",
       "group": "root_family",
-      "title": "aud（听、声音）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "aud（听、声音）"
     },
     {
       "atomId": "atom:root:bio",
       "domain": "vocab",
       "group": "root_family",
-      "title": "bio（生命、生物）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "bio（生命、生物）"
     },
     {
       "atomId": "atom:root:geo",
       "domain": "vocab",
       "group": "root_family",
-      "title": "geo（地球、土地）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "geo（地球、土地）"
     },
     {
       "atomId": "atom:root:chron",
       "domain": "vocab",
       "group": "root_family",
-      "title": "chron（时间、长期）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "chron（时间、长期）"
     },
     {
       "atomId": "atom:root:log",
       "domain": "vocab",
       "group": "root_family",
-      "title": "log（言辞、逻辑、学科）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "log（言辞、逻辑、学科）"
     },
     {
       "atomId": "atom:root:graph",
       "domain": "vocab",
       "group": "root_family",
-      "title": "graph/gram（写、画、图表）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "graph/gram（写、画、图表）"
     },
     {
       "atomId": "atom:root:gen",
       "domain": "vocab",
       "group": "root_family",
-      "title": "gen（产生、出生、族类）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "gen（产生、出生、族类）"
     },
     {
       "atomId": "atom:root:grad",
       "domain": "vocab",
       "group": "root_family",
-      "title": "grad/gress（迈步、走向、等级）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "grad/gress（迈步、走向、等级）"
     },
     {
       "atomId": "atom:root:cred",
       "domain": "vocab",
       "group": "root_family",
-      "title": "cred（相信、信任、信用）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "cred（相信、信任、信用）"
     },
     {
       "atomId": "atom:root:flu",
       "domain": "vocab",
       "group": "root_family",
-      "title": "flu（流动、流向）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "flu（流动、流向）"
     },
     {
       "atomId": "atom:root:plic",
       "domain": "vocab",
       "group": "root_family",
-      "title": "plic/plex（折叠、交织、倍增）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "plic/plex（折叠、交织、倍增）"
     },
     {
       "atomId": "atom:root:pend",
       "domain": "vocab",
       "group": "root_family",
-      "title": "pend/pens（悬挂、称重、支付）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "pend/pens（悬挂、称重、支付）"
     },
     {
       "atomId": "atom:root:tend",
       "domain": "vocab",
       "group": "root_family",
-      "title": "tend/tens（伸展、拉紧、趋向）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "tend/tens（伸展、拉紧、趋向）"
     },
     {
       "atomId": "atom:root:voc",
       "domain": "vocab",
       "group": "root_family",
-      "title": "voc/vok（声音、呼唤）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "voc/vok（声音、呼唤）"
     },
     {
       "atomId": "atom:root:solv",
       "domain": "vocab",
       "group": "root_family",
-      "title": "solv/sol（解开、溶解、松开）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "solv/sol（解开、溶解、松开）"
     },
     {
       "atomId": "atom:root:cap",
       "domain": "vocab",
       "group": "root_family",
-      "title": "cap/cept（抓取、容纳、接受）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "cap/cept（抓取、容纳、接受）"
     },
     {
       "atomId": "atom:root:ced",
       "domain": "vocab",
       "group": "root_family",
-      "title": "ced/cess（行走、推进、让步）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "ced/cess（行走、推进、让步）"
     },
     {
       "atomId": "atom:root:clud",
       "domain": "vocab",
       "group": "root_family",
-      "title": "clud/clus（关闭、圈入、排除）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "clud/clus（关闭、圈入、排除）"
     },
     {
       "atomId": "atom:root:cur",
       "domain": "vocab",
       "group": "root_family",
-      "title": "cur/curr（奔跑、流通、发生）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "cur/curr（奔跑、流通、发生）"
     },
     {
       "atomId": "atom:root:fac",
       "domain": "vocab",
       "group": "root_family",
-      "title": "fac/fact（制作、做、促成）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "fac/fact（制作、做、促成）"
     },
     {
       "atomId": "atom:root:fin",
       "domain": "vocab",
       "group": "root_family",
-      "title": "fin（边界、终点、限定）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "fin（边界、终点、限定）"
     },
     {
       "atomId": "atom:root:flect",
       "domain": "vocab",
       "group": "root_family",
-      "title": "flect/flex（弯曲、折返）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "flect/flex（弯曲、折返）"
     },
     {
       "atomId": "atom:root:man",
       "domain": "vocab",
       "group": "root_family",
-      "title": "man（手、手工、操控）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "man（手、手工、操控）"
     },
     {
       "atomId": "atom:root:mot",
       "domain": "vocab",
       "group": "root_family",
-      "title": "mob/mot/mov（移动、推动、触动）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "mob/mot/mov（移动、推动、触动）"
     },
     {
       "atomId": "atom:root:pel",
       "domain": "vocab",
       "group": "root_family",
-      "title": "pel/puls（推动、驱赶）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "pel/puls（推动、驱赶）"
     },
     {
       "atomId": "atom:root:pos",
       "domain": "vocab",
       "group": "root_family",
-      "title": "pon/pos（放置、摆放）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "pon/pos（放置、摆放）"
     },
     {
       "atomId": "atom:root:sect",
       "domain": "vocab",
       "group": "root_family",
-      "title": "sect（切割、划分）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "sect（切割、划分）"
     },
     {
       "atomId": "atom:root:sens",
       "domain": "vocab",
       "group": "root_family",
-      "title": "sens/sent（感觉、感知、意见）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "sens/sent（感觉、感知、意见）"
     },
     {
       "atomId": "atom:root:stat",
       "domain": "vocab",
       "group": "root_family",
-      "title": "stat/sist（站立、稳固、坚持）",
-      "catExemptDim": "vocab",
-      "catExemptMinCefr": 4
+      "title": "stat/sist（站立、稳固、坚持）"
     },
     {
       "atomId": "atom:clinic:out_tense_passive",
       "domain": "clinic",
       "group": "output_redline",
-      "title": "语法纠错 1 · 时间与主被动（附 50 高频不规则动词表）",
-      "catExemptDim": "grammar",
-      "catExemptMinCefr": 3
+      "title": "语法纠错 1 · 时间与主被动（附 50 高频不规则动词表）"
     },
     {
       "atomId": "atom:clinic:out_double_verb",
       "domain": "clinic",
       "group": "output_redline",
-      "title": "语法纠错 2 · 一句一谓语（解决双动词与缺系动词）",
-      "catExemptDim": "grammar",
-      "catExemptMinCefr": 3
+      "title": "语法纠错 2 · 一句一谓语（解决双动词与缺系动词）"
     },
     {
       "atomId": "atom:clinic:out_articles_uncountable",
       "domain": "clinic",
       "group": "output_redline",
-      "title": "语法纠错 3 · 冠词与可数 / 不可数易错点",
-      "catExemptDim": "grammar",
-      "catExemptMinCefr": 4
+      "title": "语法纠错 3 · 冠词与可数 / 不可数易错点"
     },
     {
       "atomId": "atom:clinic:out_punctuation_splice",
       "domain": "clinic",
       "group": "output_redline",
-      "title": "语法纠错 4 · 逗号拼接与句子边界",
-      "catExemptDim": "grammar",
-      "catExemptMinCefr": 3
+      "title": "语法纠错 4 · 逗号拼接与句子边界"
     },
     {
       "atomId": "atom:clinic:out_discourse_logic",
       "domain": "clinic",
       "group": "output_redline",
-      "title": "语法纠错 5 · 语篇衔接与逻辑路标",
-      "catExemptDim": "logic",
-      "catExemptMinCefr": 4
+      "title": "语法纠错 5 · 语篇衔接与逻辑路标"
     },
     {
       "atomId": "atom:clinic:phonetics_minimal_pairs",
@@ -706,12 +606,12 @@
     "sentenceBuilderGroups": 8,
     "generalChunksItems": 144,
     "spellingClinicUnits": 6,
-    "verifiedAudioSpriteCues": 319
+    "verifiedAudioSpriteCues": 348
   },
   "source": {
     "origin": "self_generated",
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-1d52debff2a840eb"
+  "version": "8.0.0-334ce2f75b16da8a"
 }

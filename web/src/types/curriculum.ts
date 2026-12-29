@@ -534,20 +534,44 @@ export const LessonIndexEntrySchema = z.object({
 export type LessonIndexEntry = z.infer<typeof LessonIndexEntrySchema>;
 
 // ==================== 2. Stage 0 Guide, CAT & Stage-Chunked Manifest V6 ====================
-export const CefrTierSchema = z.enum(['A2', 'B1', 'B2', 'C1']);
+export const QuestionCefrTierSchema = z.enum(['A2', 'B1', 'B2', 'C1']);
+export type QuestionCefrTier = z.infer<typeof QuestionCefrTierSchema>;
+
+export const CefrTierSchema = z.enum(['Pre-A2', 'A2', 'B1', 'B2', 'C1']);
 export type CefrTier = z.infer<typeof CefrTierSchema>;
 
 export const AssessmentDimensionSchema = z.enum(['vocab', 'grammar', 'listening', 'logic']);
 export type AssessmentDimension = z.infer<typeof AssessmentDimensionSchema>;
 
+export const PlacementAudioSpriteRefSchema = z.object({
+  stageId: z.string(),
+  lessonId: z.string(),
+  audioUrl: z.string(),
+  drillIndex: z.number().int().nonnegative(),
+  cueIds: z.array(z.string()).min(1),
+  startSec: z.number().nonnegative(),
+  endSec: z.number().positive(),
+});
+export type PlacementAudioSpriteRef = z.infer<typeof PlacementAudioSpriteRefSchema>;
+
 export const PlacementQuestionSchema = z.object({
   questionId: z.string(),
   dimension: AssessmentDimensionSchema,
-  tier: CefrTierSchema,
+  tier: QuestionCefrTierSchema,
   kind: z.enum(['choice', 'audio_spell']),
   prompt: z.string(),
   subText: z.string().optional(),
   speakText: z.string().optional(),
+  audioScript: z
+    .array(
+      z.object({
+        speaker: z.string(),
+        text: z.string(),
+        voice: z.string().optional(),
+      })
+    )
+    .optional(),
+  audioSprite: PlacementAudioSpriteRefSchema.optional(),
   options: z.array(z.string()).optional(),
   correctIndex: z.number().int().nonnegative().optional(),
   expectedSpellings: z.array(z.string()).optional(),
@@ -724,6 +748,7 @@ export interface DrillResult {
   hintsUsed: number;
   revealed: boolean;
   skipped?: 'no_mic' | 'self_report' | 'user_skip';
+  userAnswer?: string;
 }
 
 export interface LessonAttemptRecord {

@@ -528,7 +528,7 @@ def run_all_rules() -> List[RuleReport]:
         if q.get("kind") == "audio_spell":
             leak_checked += 1
             hay = f"{q.get('prompt', '')} {q.get('subText', '')}"
-            for ans in q.get("acceptedAnswers", []):
+            for ans in (q.get("expectedSpellings") or q.get("acceptedAnswers") or []):
                 for st in extract_word_stems(ans):
                     if contains_answer_word(hay, st):
                         r_leak.add_hit(cat_rel, q["questionId"], f"audio_spell 题干泄露答案词 {st!r}")
@@ -1680,6 +1680,144 @@ def run_all_rules() -> List[RuleReport]:
     r_gc.passed = r_gc.hit_count == 0
     r_gc.summary_note = f"核查 {gc_checked} 组日常通用词块、显式防透题挖空与许可白名单，违规 {r_gc.hit_count} 处"
     reports.append(r_gc)
+
+    # -------------------------------------------------------------------------
+    # 25. L-CAT-VALIDITY: V9 PR-1.3 CAT v2 Listening Real Audio, Anti-Spoiler & Logic Purity
+    # -------------------------------------------------------------------------
+    r_cat_val = RuleReport(
+        "L-CAT-VALIDITY",
+        "CAT v2 听力整句预生成音频/防透题重叠率 (<25%)/零答案词泄漏与 Logic 纯正性硬门禁",
+        "12 道听力题 100% 挂载真实音频且词重叠率 < 25%、零答案泄漏、Logic 零考试规则八股/双句号",
+    )
+    cat_qs = cat_data.get("questions", [])
+    cat_val_checked = 0
+    ielts_trivia_re = re.compile(
+        r"(小作文|大作文|Task\s*[12]|Overall\s*概述|Part\s*[1234]|压到\s*\d\s*分|\d\.\d\+|任务回应|让步反驳段|报告类|审题)",
+        re.IGNORECASE,
+    )
+    cjk_re = re.compile(r"[\u4e00-\u9fff]")
+    pure_en_logic_count = 0
+    sprite_json_cache: Dict[str, Dict[str, Any]] = {}
+
+    for q in cat_qs:
+        qid = str(q.get("questionId") or "?")
+        dim = str(q.get("dimension") or "")
+        prompt_txt = str(q.get("prompt") or "").strip()
+        sub_txt = str(q.get("subText") or "").strip()
+        opts_list = [str(o) for o in (q.get("options") or [])]
+
+        for field_name, field_val in [("prompt", prompt_txt), ("subText", sub_txt)] + [
+            (f"options[{ idx }]", ov) for idx, ov in enumerate(opts_list)
+        ]:
+            if ".." in field_val.replace("...", ""):
+                r_cat_val.add_hit(cat_rel, qid, f"{field_name} 含双句号 '..' 拼写瑕疵: {field_val!r}")
+
+        if dim == "listening":
+            cat_val_checked += 1
+            speak_txt = str(q.get("speakText") or "").strip()
+            if count_en_words(speak_txt) < 8:
+                r_cat_val.add_hit(
+                    cat_rel,
+                    qid,
+                    f"听力定级题必须配备完整自然整句音频台词 (>=8 词)，当前词数={count_en_words(speak_txt)}: {speak_txt!r}",
+                )
+
+            sp_ref = q.get("audioSprite")
+            if not isinstance(sp_ref, dict):
+                r_cat_val.add_hit(cat_rel, qid, "缺少预生成多角色音频引用字段 audioSprite")
+            else:
+                st_id = str(sp_ref.get("stageId") or "").strip()
+                les_id = str(sp_ref.get("lessonId") or "").strip()
+                a_url = str(sp_ref.get("audioUrl") or "").strip()
+                cue_ids = sp_ref.get("cueIds") or []
+                mp3_file = ROOT / "web" / "public" / a_url if a_url else Path("")
+                sp_json_file = ROOT / "web" / "public" / "audio" / st_id / f"{les_id}.json"
+                if not (a_url and mp3_file.is_file() and mp3_file.stat().st_size > 10_000):
+                    r_cat_val.add_hit(cat_rel, qid, f"预生成音频文件不存在或过小: {a_url!r}")
+                if not sp_json_file.is_file():
+                    r_cat_val.add_hit(cat_rel, qid, f"音频时间戳索引文件不存在: {rel_path(sp_json_file)}")
+                else:
+                    cache_key = str(sp_json_file)
+                    if cache_key not in sprite_json_cache:
+                        sprite_json_cache[cache_key] = json.loads(sp_json_file.read_text(encoding="utf-8"))
+                    cue_map = {c["cueId"]: c for c in sprite_json_cache[cache_key].get("cues", [])}
+                    if not isinstance(cue_ids, list) or len(cue_ids) == 0:
+                        r_cat_val.add_hit(cat_rel, qid, "audioSprite.cueIds 不能为空")
+                    else:
+                        for cid in cue_ids:
+                            c_obj = cue_map.get(cid)
+                            if not c_obj or float(c_obj.get("endSec", 0)) <= float(c_obj.get("startSec", 0)):
+                                r_cat_val.add_hit(cat_rel, qid, f"audioSprite 引用了无效 cueId: {cid!r}")
+
+            if not sub_txt:
+                r_cat_val.add_hit(cat_rel, qid, "听力定级题 subText 必须提供简短场景提示")
+            elif speak_txt:
+                en_sub = set(re.findall(r"[a-z0-9']+", sub_txt.lower()))
+                en_speak = set(re.findall(r"[a-z0-9']+", speak_txt.lower()))
+                all_sub = set(re.findall(r"[a-z0-9']+|[\u4e00-\u9fff]", sub_txt.lower()))
+                all_speak = set(re.findall(r"[a-z0-9']+|[\u4e00-\u9fff]", speak_txt.lower()))
+                overlap_speak = len(en_sub & en_speak) / max(1, len(en_speak))
+                overlap_sub_en = (len(en_sub & en_speak) / len(en_sub)) if en_sub else 0.0
+                overlap_all = len(all_sub & all_speak) / max(1, min(len(all_sub), len(all_speak)))
+                max_overlap = max(overlap_speak, overlap_sub_en, overlap_all)
+                if max_overlap >= 0.25:
+                    r_cat_val.add_hit(
+                        cat_rel,
+                        qid,
+                        f"subText 与 speakText 词重叠率 {max_overlap*100:.1f}% >= 25%（剧透台词）",
+                    )
+
+            hay_low = f"{prompt_txt} {sub_txt}".lower()
+            hay_tokens = set(re.findall(r"[a-z0-9']+", hay_low))
+            if q.get("kind") == "audio_spell":
+                for ans in (q.get("expectedSpellings") or q.get("acceptedAnswers") or []):
+                    ans_clean = str(ans).strip().lower()
+                    if ans_clean and (ans_clean in hay_tokens or contains_answer_word(hay_low, ans_clean)):
+                        r_cat_val.add_hit(cat_rel, qid, f"听力拼写题 prompt/subText 泄漏答案词 {ans!r}")
+                    for st in extract_word_stems(ans_clean):
+                        if st in hay_tokens or contains_answer_word(hay_low, st):
+                            r_cat_val.add_hit(cat_rel, qid, f"听力拼写题 prompt/subText 泄漏答案词干 {st!r}")
+            elif q.get("kind") == "choice":
+                ci = int(q.get("correctIndex") or 0)
+                if 0 <= ci < len(opts_list):
+                    corr_opt = opts_list[ci].strip()
+                    if corr_opt and corr_opt.lower() in hay_low:
+                        r_cat_val.add_hit(cat_rel, qid, f"听力选择题 prompt/subText 直接包含正确选项 {corr_opt!r}")
+                    for tok in re.findall(r"[a-z0-9]{2,}", corr_opt.lower()):
+                        if tok in hay_tokens:
+                            r_cat_val.add_hit(cat_rel, qid, f"听力选择题 prompt/subText 泄漏答案标记 {tok!r}")
+
+        elif dim == "logic":
+            cat_val_checked += 1
+            joined_logic = " ".join([prompt_txt, sub_txt, *opts_list])
+            if ielts_trivia_re.search(joined_logic):
+                r_cat_val.add_hit(cat_rel, qid, f"Logic 题残留中文雅思考试规则八股题面: {prompt_txt[:48]!r}")
+            if not cjk_re.search(joined_logic) and count_en_words(sub_txt) >= 12:
+                pure_en_logic_count += 1
+
+    if pure_en_logic_count < 5:
+        r_cat_val.add_hit(
+            cat_rel,
+            "logic_pure_english",
+            f"Logic 维度纯英文语篇衔接/指代消解/论证漏洞题不足 5 道（当前 {pure_en_logic_count} 道）",
+        )
+
+    for entry in m_data.get("clinicAtomRegistry", []):
+        if entry.get("group") in {"root_family", "output_redline"}:
+            if entry.get("catExemptDim") is not None or entry.get("catExemptMinCefr") is not None:
+                r_cat_val.add_hit(
+                    m_rel,
+                    str(entry.get("atomId")),
+                    f"禁止为 {entry.get('group')} 原子配置直接 CAT 免修",
+                )
+
+    r_cat_val.total_count = cat_val_checked
+    r_cat_val.hit_count = len(r_cat_val.hits)
+    r_cat_val.passed = r_cat_val.hit_count == 0
+    r_cat_val.summary_note = (
+        f"核查 {cat_val_checked} 道 CAT 听力/逻辑题与免修边界（纯英文 Logic 题={pure_en_logic_count} 道），违规 {r_cat_val.hit_count} 处"
+    )
+    reports.append(r_cat_val)
 
     return reports
 

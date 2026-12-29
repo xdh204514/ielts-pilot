@@ -62,21 +62,24 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
       if (!ok) allOk = false;
     });
     setLockedRight(nextRight);
+    const userAnswer = drill.questions
+      .map((q, idx) => `${q.place}: ${draftAnswers[idx] || '?'}`)
+      .join(' | ');
 
     if (allOk) {
       playSuccessDing();
       setStatus('solved');
-      onResult({ correct: true, attempts: nextAttempts, hintsUsed: 0, revealed: false });
+      onResult({ correct: true, attempts: nextAttempts, hintsUsed: 0, revealed: false, userAnswer });
       return;
     }
 
     playErrorThud();
     if (nextAttempts >= 2) {
       setStatus('revealed');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
+      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
     } else {
       setStatus('retry');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: false });
+      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: false, userAnswer });
     }
   };
 
@@ -99,9 +102,12 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
   const handleGiveUp = () => {
     if (isFinal) return;
     const nextAttempts = attempts + 1;
+    const userAnswer = drill.questions
+      .map((q, idx) => `${q.place}: ${draftAnswers[idx] || '(放弃未选)'}`)
+      .join(' | ');
     setAttempts(nextAttempts);
     setStatus('revealed');
-    onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
+    onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
   };
 
   const cellMap = new Map<string, { type: 'landmark' | 'slot'; label: string }>();
@@ -123,6 +129,7 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
           drillIndex={drillIndex}
           audioScript={drill.audioScript}
           primaryLabel="播放导览录音"
+          allowTranscriptReveal={isFinal}
         />
       </div>
 

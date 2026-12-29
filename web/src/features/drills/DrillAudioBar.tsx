@@ -15,6 +15,7 @@ interface DrillAudioBarProps {
   audioScript?: DialogueLine[];
   speakText?: string;
   primaryLabel?: string;
+  allowTranscriptReveal?: boolean;
 }
 
 const SPEEDS: Array<0.8 | 1.0 | 1.2> = [0.8, 1.0, 1.2];
@@ -25,6 +26,7 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
   audioScript,
   speakText,
   primaryLabel = '播放整段录音',
+  allowTranscriptReveal = false,
 }) => {
   const [spriteMeta, setSpriteMeta] = useState<LessonAudioSpriteMeta | null>(null);
   const [rate, setRate] = useState<0.8 | 1.0 | 1.2>(1.0);
@@ -39,6 +41,8 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
     setPlayingAll(false);
     setActiveCueId(null);
     setLoopCueId(null);
+    setShowIntensive(false);
+    setShowTranscript(false);
     void loadLessonAudioSprite(lessonId).then((meta) => {
       if (alive) setSpriteMeta(meta);
     });
@@ -48,6 +52,13 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
       stopAllAudio();
     };
   }, [lessonId, drillIndex]);
+
+  useEffect(() => {
+    if (!allowTranscriptReveal) {
+      setShowIntensive(false);
+      setShowTranscript(false);
+    }
+  }, [allowTranscriptReveal]);
 
   const drillCues: SpriteCue[] = useMemo(() => {
     if (!spriteMeta) return [];
@@ -159,17 +170,27 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
 
         {hasSprite && (
           <>
-            <button
-              type="button"
-              onClick={() => setShowIntensive((v) => !v)}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold transition ${
-                showIntensive
-                  ? 'border-indigo-500 bg-indigo-500/12 text-indigo-700 dark:text-indigo-300'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
-              }`}
-            >
-              🔁 逐句精听 ({drillCues.length} 句)
-            </button>
+            {allowTranscriptReveal ? (
+              <button
+                type="button"
+                onClick={() => setShowIntensive((v) => !v)}
+                className={`px-2.5 py-1.5 rounded-xl border font-bold transition ${
+                  showIntensive
+                    ? 'border-indigo-500 bg-indigo-500/12 text-indigo-700 dark:text-indigo-300'
+                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                🔁 逐句精听 ({drillCues.length} 句)
+              </button>
+            ) : (
+              <span
+                data-transcript-locked="true"
+                title="完成本题作答结算后解锁逐句精听与录音原文"
+                className="px-2.5 py-1.5 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-400 dark:text-slate-500 select-none"
+              >
+                🔒 结算后解锁逐句精听与原文
+              </span>
+            )}
             <span
               className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400"
               title="本课听力由开源离线音频预生成，零外部接口依赖"
@@ -183,8 +204,8 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
         )}
       </div>
 
-      {/* Ear2Finger / LiTy-inspired sentence-by-sentence intensive listening panel */}
-      {hasSprite && showIntensive && (
+      {/* Ear2Finger / LiTy-inspired sentence-by-sentence intensive listening panel (strictly locked until allowTranscriptReveal) */}
+      {hasSprite && allowTranscriptReveal && showIntensive && (
         <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-bold text-slate-700 dark:text-slate-200">
@@ -216,7 +237,9 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
                       #{idx + 1} · {cue.speaker}
                     </span>
                     <span className="text-slate-700 dark:text-slate-200 font-serif">
-                      {showTranscript ? cue.text : `（无字幕第 ${idx + 1} 句 · ${(cue.endSec - cue.startSec).toFixed(1)}s）`}
+                      {allowTranscriptReveal && showTranscript
+                        ? cue.text
+                        : `（无字幕第 ${idx + 1} 句 · ${(cue.endSec - cue.startSec).toFixed(1)}s）`}
                     </span>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">

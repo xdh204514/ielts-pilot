@@ -1,6 +1,8 @@
 {
   "packId": "v8_cat_placement",
   "totalQuestions": 48,
+  "spriteStageId": "v8",
+  "spriteLessonId": "cat_listening",
   "questions": [
     {
       "questionId": "cat_voc_a2_1",
@@ -511,9 +513,16 @@
       "dimension": "listening",
       "tier": "A2",
       "kind": "audio_spell",
-      "prompt": "点击播放原音，听音拼写句子空白处的星期名称：",
-      "subText": "The campus orientation tour starts on ________ morning.",
-      "speakText": "Wednesday",
+      "prompt": "点击播放原音，听迎新广播，拼写图书馆导览所在的【星期名称】（限填 1 词）：",
+      "subText": "🎧 场景：新生报到中心广播通知（英音单人 · 注意介词与星期名称的语流连读）",
+      "audioScript": [
+        {
+          "speaker": "A",
+          "voice": "bf_isabella",
+          "text": "Good morning everyone, and welcome to campus. Before classes begin next week, please remember that our library tour runs on Wednesday morning at half past nine."
+        }
+      ],
+      "speakText": "Good morning everyone, and welcome to campus. Before classes begin next week, please remember that our library tour runs on Wednesday morning at half past nine.",
       "expectedSpellings": [
         "Wednesday",
         "wednesday"
@@ -523,6 +532,18 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 0,
+        "cueIds": [
+          "cat_listening_d0_t0_s0",
+          "cat_listening_d0_t0_s1"
+        ],
+        "startSec": 0.2,
+        "endSec": 11.75
       }
     },
     {
@@ -530,9 +551,21 @@
       "dimension": "listening",
       "tier": "A2",
       "kind": "choice",
-      "prompt": "听或读租房对话片段，租客最终确认的搬入日期是哪天？",
-      "subText": "Tenant: I planned to move in on the 13th of May. Oh, wait—my train arrives late that night, so put me down for the 14th instead.",
-      "speakText": "I planned to move in on the thirteenth of May. Oh, wait, my train arrives late that night, so put me down for the fourteenth instead.",
+      "prompt": "点击播放对话录音，租客最终确认的搬入日期是哪一天？",
+      "subText": "🎧 场景：学生公寓入住电话登记（英音双人对话 · 注意说话人中途日期自我更正）",
+      "audioScript": [
+        {
+          "speaker": "A",
+          "voice": "bm_george",
+          "text": "Hello, City Student Flats. Which date would you like on your tenancy contract?"
+        },
+        {
+          "speaker": "B",
+          "voice": "bf_emma",
+          "text": "I originally asked to move in on the thirteenth of May. Oh, wait—my train arrives near midnight, so please put me down for the fourteenth instead."
+        }
+      ],
+      "speakText": "Hello, City Student Flats. Which date would you like on your tenancy contract? I originally asked to move in on the thirteenth of May. Oh, wait—my train arrives near midnight, so please put me down for the fourteenth instead.",
       "options": [
         "5 月 14 日",
         "5 月 13 日",
@@ -545,6 +578,20 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 1,
+        "cueIds": [
+          "cat_listening_d1_t0_s0",
+          "cat_listening_d1_t0_s1",
+          "cat_listening_d1_t1_s0",
+          "cat_listening_d1_t1_s1"
+        ],
+        "startSec": 12.15,
+        "endSec": 30.175
       }
     },
     {
@@ -552,9 +599,21 @@
       "dimension": "listening",
       "tier": "A2",
       "kind": "choice",
-      "prompt": "听或读前台登记对话，访客更正后的准确邮政编码是？",
-      "subText": "Visitor: My postcode is MK4 8PB. Sorry, my mistake—it should be MK4 8DP, D for Delta.",
-      "speakText": "My postcode is M K four, eight P B. Sorry, my mistake, it should be M K four, eight D P, D for Delta.",
+      "prompt": "点击播放前台登记对话，访客更正后的准确邮政编码是哪一项？",
+      "subText": "🎧 场景：社区诊所前台地址核对（英音双人对话 · 注意末尾两个字母的口头修正）",
+      "audioScript": [
+        {
+          "speaker": "A",
+          "voice": "bf_isabella",
+          "text": "Could I take your current postcode so we can mail your clinic registration card?"
+        },
+        {
+          "speaker": "B",
+          "voice": "bm_daniel",
+          "text": "Sure, it is M K four, eight P B. Sorry, my mistake—the last two letters are D P, so M K four, eight D P, D for Delta."
+        }
+      ],
+      "speakText": "Could I take your current postcode so we can mail your clinic registration card? Sure, it is M K four, eight P B. Sorry, my mistake—the last two letters are D P, so M K four, eight D P, D for Delta.",
       "options": [
         "MK4 8PB",
         "MK4 8DP",
@@ -567,6 +626,19 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 2,
+        "cueIds": [
+          "cat_listening_d2_t0_s0",
+          "cat_listening_d2_t1_s0",
+          "cat_listening_d2_t1_s1"
+        ],
+        "startSec": 30.575,
+        "endSec": 46.625
       }
     },
     {
@@ -574,9 +646,21 @@
       "dimension": "listening",
       "tier": "B1",
       "kind": "audio_spell",
-      "prompt": "点击播放原音，听音拼写租房场景高频名词（意为押金）：",
-      "subText": "Tenants are required to pay a refundable ________ of two hundred pounds.",
-      "speakText": "deposit",
+      "prompt": "点击播放租房咨询录音，听音拼写需提前缴纳的可退还【押金】英文名词（限填 1 词）：",
+      "subText": "🎧 场景：校外租房合同条款答疑（英美双人对话 · 注意冠词与介词弱读包裹的核心词）",
+      "audioScript": [
+        {
+          "speaker": "A",
+          "voice": "af_kore",
+          "text": "Do I need to pay anything upfront before collecting the flat keys on Friday?"
+        },
+        {
+          "speaker": "B",
+          "voice": "bm_george",
+          "text": "Yes, every tenant has to pay a refundable deposit of two hundred pounds, which comes straight back when you move out."
+        }
+      ],
+      "speakText": "Do I need to pay anything upfront before collecting the flat keys on Friday? Yes, every tenant has to pay a refundable deposit of two hundred pounds, which comes straight back when you move out.",
       "expectedSpellings": [
         "deposit"
       ],
@@ -585,6 +669,18 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 3,
+        "cueIds": [
+          "cat_listening_d3_t0_s0",
+          "cat_listening_d3_t1_s0"
+        ],
+        "startSec": 47.025,
+        "endSec": 61.475
       }
     },
     {
@@ -592,20 +688,52 @@
       "dimension": "listening",
       "tier": "B1",
       "kind": "choice",
-      "prompt": "语法预判（限填一词）：匹配空前 Several 与空后 were damaged，哪项拼写正确？",
-      "subText": "Several laboratory ________ were damaged during the overnight storm.",
+      "prompt": "点击播放实验中心预约对话，男生最终报名参加哪一场实验安全培训？",
+      "subText": "🎧 场景：理学院实验教学中心前台（英音双人对话 · 注意时间冲突后的时段改选）",
+      "audioScript": [
+        {
+          "speaker": "A",
+          "voice": "bm_daniel",
+          "text": "Hi, I would like to book Tuesday's afternoon lab safety session, or maybe Wednesday morning if Tuesday is already full."
+        },
+        {
+          "speaker": "B",
+          "voice": "bf_isabella",
+          "text": "Tuesday afternoon is completely full, and Wednesday morning clashes with your maths seminar—shall I put you in Thursday's morning group?"
+        },
+        {
+          "speaker": "A",
+          "voice": "bm_daniel",
+          "text": "Oh, good catch! Yes, Thursday morning works perfectly for me."
+        }
+      ],
+      "speakText": "Hi, I would like to book Tuesday's afternoon lab safety session, or maybe Wednesday morning if Tuesday is already full. Tuesday afternoon is completely full, and Wednesday morning clashes with your maths seminar—shall I put you in Thursday's morning group? Oh, good catch! Yes, Thursday morning works perfectly for me.",
       "options": [
-        "equipments",
-        "instrument",
-        "instruments",
-        "apparatus"
+        "周二下午场培训",
+        "周三上午场培训",
+        "周四上午场培训",
+        "周五下午场培训"
       ],
       "correctIndex": 2,
-      "diagnosticTag": "L1.8",
+      "diagnosticTag": "L2.12",
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 4,
+        "cueIds": [
+          "cat_listening_d4_t0_s0",
+          "cat_listening_d4_t1_s0",
+          "cat_listening_d4_t2_s0",
+          "cat_listening_d4_t2_s1"
+        ],
+        "startSec": 61.875,
+        "endSec": 84.525
       }
     },
     {
@@ -613,9 +741,21 @@
       "dimension": "listening",
       "tier": "B1",
       "kind": "choice",
-      "prompt": "听或读导览介绍，十月份大学生参观该展馆实际需支付多少费用？",
-      "subText": "Guide: Adult tickets cost twelve pounds, and students normally pay eight—though throughout October admission is waived for degree holders and students alike.",
-      "speakText": "Adult tickets cost twelve pounds, and students normally pay eight, though throughout October admission is waived for degree holders and students alike.",
+      "prompt": "点击播放美术馆导览对话，十月份在校大学生参观该特展实际需支付多少费用？",
+      "subText": "🎧 场景：市立美术馆售票咨询台（英音双人对话 · 注意转折连词后的当月特例）",
+      "audioScript": [
+        {
+          "speaker": "A",
+          "voice": "bf_emma",
+          "text": "Excuse me, how much is an exhibition ticket if I have my university student card with me?"
+        },
+        {
+          "speaker": "B",
+          "voice": "bm_george",
+          "text": "Standard adult tickets cost twelve pounds and students usually pay eight, but throughout October entry is completely free for all university students."
+        }
+      ],
+      "speakText": "Excuse me, how much is an exhibition ticket if I have my university student card with me? Standard adult tickets cost twelve pounds and students usually pay eight, but throughout October entry is completely free for all university students.",
       "options": [
         "每人 12 英镑",
         "每人 8 英镑",
@@ -628,6 +768,18 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 5,
+        "cueIds": [
+          "cat_listening_d5_t0_s0",
+          "cat_listening_d5_t1_s0"
+        ],
+        "startSec": 84.925,
+        "endSec": 102.8
       }
     },
     {
@@ -635,9 +787,21 @@
       "dimension": "listening",
       "tier": "B2",
       "kind": "audio_spell",
-      "prompt": "点击播放原音，听音拼写校园住宿申请高频名词（意为住宿）：",
-      "subText": "First-year undergraduates are guaranteed campus ________.",
-      "speakText": "accommodation",
+      "prompt": "点击播放住宿办对话，听音拼写大一新生获保障的【住宿】英文名词（限填 1 词）：",
+      "subText": "🎧 场景：大学住宿管理处咨询（美英双人对话 · 注意多音节重音移位与双写辅音）",
+      "audioScript": [
+        {
+          "speaker": "A",
+          "voice": "am_puck",
+          "text": "If I submit my housing form before June, am I likely to get a room near the main lecture halls?"
+        },
+        {
+          "speaker": "B",
+          "voice": "bf_isabella",
+          "text": "Yes, all first-year undergraduates are guaranteed campus accommodation within a ten-minute walk of their department."
+        }
+      ],
+      "speakText": "If I submit my housing form before June, am I likely to get a room near the main lecture halls? Yes, all first-year undergraduates are guaranteed campus accommodation within a ten-minute walk of their department.",
       "expectedSpellings": [
         "accommodation"
       ],
@@ -646,6 +810,18 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 6,
+        "cueIds": [
+          "cat_listening_d6_t0_s0",
+          "cat_listening_d6_t1_s0"
+        ],
+        "startSec": 103.2,
+        "endSec": 118.0
       }
     },
     {
@@ -653,9 +829,21 @@
       "dimension": "listening",
       "tier": "B2",
       "kind": "audio_spell",
-      "prompt": "点击播放原音，听音拼写调研场景高频名词（意为调查问卷）：",
-      "subText": "Participants completed an online ________ regarding weekday sleep habits.",
-      "speakText": "questionnaire",
+      "prompt": "点击播放课题讨论录音，听音拼写志愿者填写的线上【调查问卷】英文名词（限填 1 词）：",
+      "subText": "🎧 场景：心理学小组调研汇报（英音双人讨论 · 注意不定冠词弱读与后缀双写辅音）",
+      "audioScript": [
+        {
+          "speaker": "A",
+          "voice": "bf_emma",
+          "text": "How did your group gather data on commuters' weekday sleep routines so quickly?"
+        },
+        {
+          "speaker": "B",
+          "voice": "bm_daniel",
+          "text": "Over three hundred volunteers completed an online questionnaire about their evening screen habits before our seminar."
+        }
+      ],
+      "speakText": "How did your group gather data on commuters' weekday sleep routines so quickly? Over three hundred volunteers completed an online questionnaire about their evening screen habits before our seminar.",
       "expectedSpellings": [
         "questionnaire"
       ],
@@ -664,6 +852,18 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 7,
+        "cueIds": [
+          "cat_listening_d7_t0_s0",
+          "cat_listening_d7_t1_s0"
+        ],
+        "startSec": 118.4,
+        "endSec": 131.45
       }
     },
     {
@@ -671,21 +871,45 @@
       "dimension": "listening",
       "tier": "B2",
       "kind": "choice",
-      "prompt": "地图方位辨析：从南门直走，咖啡厅的具体位置在哪里？",
-      "subText": "Walk straight from the South Gate; the café sits just past the fountain on the left-hand bend.",
-      "speakText": "Walk straight from the South Gate; the cafe sits just past the fountain on the left-hand bend.",
+      "prompt": "点击播放论文辅导对话，导师对男生提出『将访谈样本翻倍』的想法持什么态度？",
+      "subText": "🎧 场景：社会学毕业论文导师辅导课（英音双人对话 · 注意导师先肯定后转折的真实态度）",
+      "audioScript": [
+        {
+          "speaker": "A",
+          "voice": "bm_daniel",
+          "text": "To make my survey look more convincing, I am thinking of doubling the interview sample from twenty shopkeepers to forty next week."
+        },
+        {
+          "speaker": "B",
+          "voice": "bf_isabella",
+          "text": "Your enthusiasm is admirable, Leo, yet transcribing forty recordings in ten days would leave you zero time to analyse the patterns properly."
+        }
+      ],
+      "speakText": "To make my survey look more convincing, I am thinking of doubling the interview sample from twenty shopkeepers to forty next week. Your enthusiasm is admirable, Leo, yet transcribing forty recordings in ten days would leave you zero time to analyse the patterns properly.",
       "options": [
-        "越过喷泉之后的左侧拐弯处",
-        "还没走到喷泉的右侧直道旁",
-        "喷泉正南面紧挨南门入口处",
-        "越过喷泉之后的右侧岔路口"
+        "担忧耗时过长会挤占深度分析时间",
+        "赞同立即扩充样本以增强数据说服力",
+        "建议放弃访谈改用纯历史档案文献",
+        "认为二十位受访店主很难在本地找齐"
       ],
       "correctIndex": 0,
-      "diagnosticTag": "L4.1",
+      "diagnosticTag": "L4.6",
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 8,
+        "cueIds": [
+          "cat_listening_d8_t0_s0",
+          "cat_listening_d8_t1_s0"
+        ],
+        "startSec": 131.85,
+        "endSec": 149.675
       }
     },
     {
@@ -693,9 +917,16 @@
       "dimension": "listening",
       "tier": "C1",
       "kind": "audio_spell",
-      "prompt": "点击播放原音，听音拼写学术讲座高频复数名词（意为市政当局）：",
-      "subText": "Coastal ________ have invested heavily in offshore tidal barriers.",
-      "speakText": "municipalities",
+      "prompt": "点击播放海岸工程讲座片段，听音拼写投资建设防潮屏障的沿海【市政当局（复数）】英文词：",
+      "subText": "🎧 场景：环境工程公开课讲座（英音学术独白 · 注意复数词尾变形与助动词弱读连读）",
+      "audioScript": [
+        {
+          "speaker": "NARRATOR",
+          "voice": "bm_george",
+          "text": "Following three severe winter storm surges, several coastal municipalities have invested heavily in movable tidal barriers rather than higher concrete seawalls."
+        }
+      ],
+      "speakText": "Following three severe winter storm surges, several coastal municipalities have invested heavily in movable tidal barriers rather than higher concrete seawalls.",
       "expectedSpellings": [
         "municipalities"
       ],
@@ -704,6 +935,17 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 9,
+        "cueIds": [
+          "cat_listening_d9_t0_s0"
+        ],
+        "startSec": 150.075,
+        "endSec": 162.075
       }
     },
     {
@@ -711,9 +953,16 @@
       "dimension": "listening",
       "tier": "C1",
       "kind": "audio_spell",
-      "prompt": "点击播放原音，听音拼写工程讲座高频不可数名词（意为维护保养）：",
-      "subText": "Annual ________ of offshore wind turbines requires specialised vessels.",
-      "speakText": "maintenance",
+      "prompt": "点击播放可再生能源讲座片段，听音拼写远海风电场日常【维护保养】英文不可数名词：",
+      "subText": "🎧 场景：海上风电运维成本讲座（英音学术独白 · 注意后接介词弱读时的词尾鼻音）",
+      "audioScript": [
+        {
+          "speaker": "NARRATOR",
+          "voice": "bf_isabella",
+          "text": "While turbine manufacturing costs have fallen steadily, routine maintenance of offshore wind farms still requires specialised vessels during calm summer windows."
+        }
+      ],
+      "speakText": "While turbine manufacturing costs have fallen steadily, routine maintenance of offshore wind farms still requires specialised vessels during calm summer windows.",
       "expectedSpellings": [
         "maintenance"
       ],
@@ -722,6 +971,17 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 10,
+        "cueIds": [
+          "cat_listening_d10_t0_s0"
+        ],
+        "startSec": 162.475,
+        "endSec": 172.85
       }
     },
     {
@@ -729,13 +989,31 @@
       "dimension": "listening",
       "tier": "C1",
       "kind": "choice",
-      "prompt": "Part 3 课题讨论：男女生最终决定如何处理野外水质样本环节？",
-      "subText": "Liam: Shall we test fifty river samples ourselves? Maya: The lab spectrometer is booked solid till June, and Dr Patel warned against delaying our draft—so citing the environment agency's archive dataset is our only realistic route. Liam: Fair point, let's go with that.",
+      "prompt": "点击播放课题组讨论录音，两位学生最终对『河流微塑料采样方案』达成了什么决定？",
+      "subText": "🎧 场景：环境科学毕业课题双人研讨（英音双人对话 · 注意女生的现实顾虑与男生的态度转变）",
+      "audioScript": [
+        {
+          "speaker": "A",
+          "voice": "bm_daniel",
+          "text": "At first I was keen to test fifty river water samples ourselves this month so our dissertation would stand out."
+        },
+        {
+          "speaker": "B",
+          "voice": "bf_emma",
+          "text": "I can see the appeal, Liam, but the faculty spectrometer is booked solid until June, and Doctor Patel warned us against delaying our methodology chapter—so drawing on the environment agency's verified archive dataset is far wiser."
+        },
+        {
+          "speaker": "A",
+          "voice": "bm_daniel",
+          "text": "Fair point—I had not factored in the lab queue. Let's go with their archive records and focus on statistical modelling."
+        }
+      ],
+      "speakText": "At first I was keen to test fifty river water samples ourselves this month so our dissertation would stand out. I can see the appeal, Liam, but the faculty spectrometer is booked solid until June, and Doctor Patel warned us against delaying our methodology chapter—so drawing on the environment agency's verified archive dataset is far wiser. Fair point—I had not factored in the lab queue. Let's go with their archive records and focus on statistical modelling.",
       "options": [
-        "预约光谱仪亲自检测五十份河水样本",
-        "直接引用环保署现有的归档监测数据",
-        "向导师申请把论文初稿推迟到六月后",
-        "改换课题放弃对河流水质数据的分析"
+        "预约院系光谱仪亲自检测五十份河水样本",
+        "采用环保署现成归档数据并专注统计建模",
+        "向导师申请将论文方法论章节推迟至六月",
+        "放弃河流水质方向改做大气颗粒物新课题"
       ],
       "correctIndex": 1,
       "diagnosticTag": "L4.6",
@@ -743,6 +1021,20 @@
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
+      },
+      "audioSprite": {
+        "stageId": "v8",
+        "lessonId": "cat_listening",
+        "audioUrl": "audio/v8/cat_listening.mp3",
+        "drillIndex": 11,
+        "cueIds": [
+          "cat_listening_d11_t0_s0",
+          "cat_listening_d11_t1_s0",
+          "cat_listening_d11_t2_s0",
+          "cat_listening_d11_t2_s1"
+        ],
+        "startSec": 173.25,
+        "endSec": 205.45
       }
     },
     {
@@ -771,16 +1063,16 @@
       "dimension": "logic",
       "tier": "A2",
       "kind": "choice",
-      "prompt": "图表小作文：2010–2020 年纸质书销量从 80 万册降至 35 万册，总体段最该写？",
-      "subText": "考察 Task 1 Overall 概述段的写法准则：",
+      "prompt": "Which connector best completes the second sentence so the two ideas fit logically?",
+      "subText": "The campus shuttle bus is completely free for students. ______ many undergraduates still prefer cycling to morning lectures.",
       "options": [
-        "把十年间每一年对应的精确销量数字逐一罗列",
-        "主观推测销量下滑是因为当代年轻人沉迷手机",
-        "概括十年间纸质书销量整体呈现显著下滑趋势",
-        "只抄写起始年份的八十万册而不提后续的变化"
+        "As a direct result,",
+        "For this main reason,",
+        "Even so, on dry days,",
+        "In exactly the same way,"
       ],
       "correctIndex": 2,
-      "diagnosticTag": "L5.1",
+      "diagnosticTag": "L3.6",
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
@@ -855,8 +1147,8 @@
       "dimension": "logic",
       "tier": "B1",
       "kind": "choice",
-      "prompt": "段落主旨配对（List of Headings）：读下面段首与转折句，本段核心主旨是？",
-      "subText": "Early steamships were hailed as maritime marvels. Yet chronic boiler explosions and ruinous coal consumption kept transoceanic merchants loyal to sailing clippers for another four decades..",
+      "prompt": "段落主旨概括：读下面段首句与转折句，本段的核心主旨是？",
+      "subText": "Early steamships were praised as engineering marvels. Yet frequent boiler explosions and heavy coal consumption kept ocean merchants loyal to sailing ships for another four decades.",
       "options": [
         "蒸汽轮船在十九世纪彻底淘汰了远洋帆船",
         "帆船制造工匠如何联合抵制港口机械化改革",
@@ -897,16 +1189,16 @@
       "dimension": "logic",
       "tier": "B2",
       "kind": "choice",
-      "prompt": "大作文审题：面对 \"Do the advantages outweigh the disadvantages?\"，哪种结构会因漏题被压到 5 分？",
-      "subText": "考察利弊权重比较题（outweigh）的任务回应硬性要求：",
+      "prompt": "In the passage below, what does the phrase \"this unforeseen bottleneck\" refer to?",
+      "subText": "Regional hospitals digitised patient records to speed up referrals between clinics. Yet incompatible software across districts forced nurses to re-enter blood test results manually, and this unforeseen bottleneck delayed specialist appointments by weeks.",
       "options": [
-        "全文只列举三项好处，对弊端只字不提且不做权重对比",
-        "先让步承认两项次要弊端，再论证核心收益远大于代价",
-        "客观剖析利弊两端后，明确给出弊大于利的清晰权重结论",
-        "首段亮明利大于弊立场，主体段通过对比凸显长期净收益"
+        "Manual re-entry caused by mismatched clinic software",
+        "Rising demand for specialist blood testing laboratories",
+        "Public resistance to storing medical records online",
+        "Shortages of qualified nurses in regional hospitals"
       ],
       "correctIndex": 0,
-      "diagnosticTag": "L5.10",
+      "diagnosticTag": "L3.3",
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
@@ -918,16 +1210,16 @@
       "dimension": "logic",
       "tier": "B2",
       "kind": "choice",
-      "prompt": "口语 Part 3 追问：\"Why do fewer young people mend broken items today?\" 哪项回答最符合 6.5+ 社会视角？",
-      "subText": "Part 3 需跳出个人叙事，从社会经济与产业变化展开分析：",
+      "prompt": "Which sentence best fills the gap to maintain coherent paragraph progression?",
+      "subText": "Urban rooftop gardens are widely praised for cooling concrete buildings during summer heatwaves. ______ Thin soil layers dry out within hours, meaning roofs without automated drip irrigation often lose most of their plants by August.",
       "options": [
-        "把刚才第二部分自己修旧电脑的个人经历原样复述一遍",
-        "从流水线新品廉价与电子产品高度集成难拆修两方面分析",
-        "只用一句话回答当代年轻人都太懒惰，随后陷入沉默冷场",
-        "背诵一段科技日新月异推动人类文明迈入新纪元的万能套话"
+        "Consequently, municipal councils have replaced most ground-level public parks.",
+        "Sustaining those plantings, however, poses a practical maintenance challenge.",
+        "For instance, winter snowfall provides more moisture than rooftop herbs need.",
+        "In addition, underground car parks benefit directly from thicker roof concrete."
       ],
       "correctIndex": 1,
-      "diagnosticTag": "L6.4",
+      "diagnosticTag": "L3.6",
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
@@ -960,16 +1252,16 @@
       "dimension": "logic",
       "tier": "C1",
       "kind": "choice",
-      "prompt": "大作文让步反驳段：针对『博物馆免费会导致经费枯竭』，逻辑最严密的反驳是？",
-      "subText": "考察 Admittedly 退一步承认后，如何用 However 精准瓦解对方核心前提：",
+      "prompt": "In the extract below, what claim does the phrase \"such optimism\" call into question?",
+      "subText": "Advocates of biodegradable packaging argue that replacing conventional plastics with plant-based films will rapidly clear marine litter. Yet most compostable polymers break down only inside industrial digesters heated above fifty degrees, rendering such optimism misplaced in cold ocean waters.",
       "options": [
-        "承认门票收入会减少，但转头夸赞馆藏青铜器造型精美绝伦",
-        "先断言免费绝不会少收一分钱，后半段又建议没钱立刻闭馆",
-        "堆砌十几个生僻形容词感叹历史文化遗产是全人类的无价之宝",
-        "承认票房会减少，但指出财政拨款与文创增收可补足经费缺口"
+        "The belief that industrial digesters can operate below fifty degrees",
+        "The view that marine litter comes mainly from commercial fishing gear",
+        "The assumption that consumers refuse to pay for plant-based packaging",
+        "The expectation that plant-based films will quickly reduce sea litter"
       ],
       "correctIndex": 3,
-      "diagnosticTag": "L5.8",
+      "diagnosticTag": "L3.8",
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
@@ -981,16 +1273,16 @@
       "dimension": "logic",
       "tier": "C1",
       "kind": "choice",
-      "prompt": "报告类大作文（Causes & Solutions）审题：题尾问成因与对策时，首段哪句写法最扣题？",
-      "subText": "题目：Youth physical fitness is declining in many cities. What are the causes and what measures could address it?",
+      "prompt": "Which statement identifies the central logical flaw in the researcher's argument?",
+      "subText": "Employees who attend voluntary lunchtime yoga sessions report thirty percent fewer sick days than colleagues who skip them. Therefore, making lunchtime yoga compulsory for every staff member will cut company-wide sick leave by nearly a third.",
       "options": [
-        "明确写出我强烈不同意青少年体能正在下降这一争议性观点",
-        "改写体能下滑现象，并预告下文将剖析两大成因及配套干预措施",
-        "花整段篇幅讨论青少年体能下降究竟是好事还是坏事并权衡利弊",
-        "大谈工业革命以来人类城市化进程三百年波澜壮阔的历史背景"
+        "It relies on health records gathered from more than one financial year.",
+        "It overlooks that healthier staff may self-select into optional classes.",
+        "It fails to specify whether yoga instructors hold medical qualifications.",
+        "It assumes office employees prefer indoor exercise to outdoor walking."
       ],
       "correctIndex": 1,
-      "diagnosticTag": "L5.11",
+      "diagnosticTag": "L5.8",
       "source": {
         "origin": "self_generated",
         "license": "CC-BY-SA-4.0",
@@ -1003,5 +1295,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-fdba1cc2021b95be"
+  "version": "8.0.0-5a1501be30d5fcb2"
 }

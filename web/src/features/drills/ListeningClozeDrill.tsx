@@ -37,11 +37,12 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
     const nextAttempts = attempts + 1;
     setAttempts(nextAttempts);
 
+    const userAnswer = input.trim() || '(未填)';
     const ok = isAnswerAccepted(drill.answers, input);
     if (ok) {
       playSuccessDing();
       setStatus('solved');
-      onResult({ correct: true, attempts: nextAttempts, hintsUsed: 0, revealed: false });
+      onResult({ correct: true, attempts: nextAttempts, hintsUsed: 0, revealed: false, userAnswer });
       return;
     }
 
@@ -49,20 +50,21 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
     if (nextAttempts >= 2) {
       setDiff(computePureCharDiff(drill.answers[0], input));
       setStatus('revealed');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
+      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
     } else {
       setStatus('retry');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: false });
+      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: false, userAnswer });
     }
   };
 
   const handleGiveUp = () => {
     if (isLocked) return;
     const nextAttempts = attempts + 1;
+    const userAnswer = input.trim() || '(放弃未填)';
     setAttempts(nextAttempts);
     setDiff(computePureCharDiff(drill.answers[0], input));
     setStatus('revealed');
-    onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
+    onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
   };
 
   return (
@@ -76,6 +78,7 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
           drillIndex={drillIndex}
           speakText={drill.speakText}
           primaryLabel="播放语境听写"
+          allowTranscriptReveal={isLocked}
         />
       </div>
 

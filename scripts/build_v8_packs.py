@@ -32,7 +32,13 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from v6_data.manifest_data import CAT_PLACEMENT_BANK_V6, STAGE_ZERO_GUIDE_V6  # noqa: E402
+from v6_data.manifest_data import (  # noqa: E402
+    CAT_LISTENING_SPRITE_LESSON_ID,
+    CAT_LISTENING_SPRITE_STAGE_ID,
+    CAT_NON_EXEMPT_ATOM_GROUPS,
+    CAT_PLACEMENT_BANK_V6,
+    STAGE_ZERO_GUIDE_V6,
+)
 from v6_data.special_banks import HUNDRED_SENTENCES_V6, PARAPHRASE_BANK_V6  # noqa: E402
 from v6_data.stage1_2 import LESSONS_STAGE_1_2_V6  # noqa: E402
 from v6_data.stage3_4 import LESSONS_STAGE_3_4_V6  # noqa: E402
@@ -602,6 +608,11 @@ def verify_audio_sprite_alignment(drills_by_skill: Dict[str, List[dict]]) -> int
         for passage in al_data.get("passages", []):
             kept_pairs.add((passage.get("spriteLessonId", passage["passageId"]), 0))
 
+    # Include V9 PR-1.3 CAT v2 listening sprite cues (`cat_listening.json`, 12 listening questions)
+    cat_lis_count = sum(1 for q in CAT_PLACEMENT_BANK_V6 if q.get("dimension") == "listening")
+    for l_idx in range(cat_lis_count):
+        kept_pairs.add((CAT_LISTENING_SPRITE_LESSON_ID, l_idx))
+
     sprite_files = sorted(AUDIO_DIR.rglob("*.json")) if AUDIO_DIR.exists() else []
     verified_cues = 0
     missing: List[Tuple[str, int, str]] = []
@@ -647,14 +658,44 @@ def build_all_v8() -> None:
         "reading_vocab_core": rvocab["version"],
     }
 
-    # 1. cat_placement.json (48 4D CAT questions, lossless)
-    cat_items = [ensure_source(dict(q)) for q in CAT_PLACEMENT_BANK_V6]
-    assert len(cat_items) == 48, f"Expected 48 CAT questions, got {len(cat_items)}"
+    # 1. cat_placement.json (48 4D CAT questions, with pre-generated multi-speaker listening sprite refs)
+    cat_sprite_json_path = AUDIO_DIR / CAT_LISTENING_SPRITE_STAGE_ID / f"{CAT_LISTENING_SPRITE_LESSON_ID}.json"
+    cat_sprite_mp3_path = AUDIO_DIR / CAT_LISTENING_SPRITE_STAGE_ID / f"{CAT_LISTENING_SPRITE_LESSON_ID}.mp3"
+    assert cat_sprite_json_path.exists() and cat_sprite_mp3_path.exists(), (
+        f"Missing CAT listening sprite: {cat_sprite_json_path} / {cat_sprite_mp3_path}"
+    )
+    cat_sprite_meta = json.loads(cat_sprite_json_path.read_text(encoding="utf-8"))
+    cat_cues_by_drill: Dict[int, List[dict]] = {}
+    for cue in cat_sprite_meta.get("cues", []):
+        cat_cues_by_drill.setdefault(int(cue["drillIndex"]), []).append(cue)
+
+    cat_items: List[dict] = []
+    lis_idx = 0
+    for q in CAT_PLACEMENT_BANK_V6:
+        item = ensure_source(dict(q))
+        if item.get("dimension") == "listening":
+            matched_cues = cat_cues_by_drill.get(lis_idx, [])
+            assert matched_cues, f"Missing sprite cues for CAT listening question {item['questionId']} (drillIndex={lis_idx})"
+            item["audioSprite"] = {
+                "stageId": CAT_LISTENING_SPRITE_STAGE_ID,
+                "lessonId": CAT_LISTENING_SPRITE_LESSON_ID,
+                "audioUrl": cat_sprite_meta["audioUrl"],
+                "drillIndex": lis_idx,
+                "cueIds": [c["cueId"] for c in matched_cues],
+                "startSec": matched_cues[0]["startSec"],
+                "endSec": matched_cues[-1]["endSec"],
+            }
+            lis_idx += 1
+        cat_items.append(item)
+
+    assert len(cat_items) == 48 and lis_idx == 12, f"Expected 48 CAT questions (12 listening), got {len(cat_items)} ({lis_idx} listening)"
     versions["cat_placement"] = write_pack(
         V8_DIR / "cat_placement.json",
         {
             "packId": "v8_cat_placement",
             "totalQuestions": len(cat_items),
+            "spriteStageId": CAT_LISTENING_SPRITE_STAGE_ID,
+            "spriteLessonId": CAT_LISTENING_SPRITE_LESSON_ID,
             "questions": cat_items,
             "source": dict(SELF_GEN_SOURCE),
         },
@@ -1075,8 +1116,6 @@ def build_all_v8() -> None:
                             "domain": "clinic",
                             "group": "output_redline",
                             "title": card["title"],
-                            "catExemptDim": card.get("catExemptDim", "grammar"),
-                            "catExemptMinCefr": card.get("catExemptMinCefr", 4),
                         }
                     )
             elif opt_key == "clinic_phonetics":
@@ -1098,8 +1137,6 @@ def build_all_v8() -> None:
                             "domain": "vocab",
                             "group": "root_family",
                             "title": fam["title"],
-                            "catExemptDim": "vocab",
-                            "catExemptMinCefr": 4,
                         }
                     )
 
@@ -1126,6 +1163,11 @@ def build_all_v8() -> None:
                 "catExemptMinCefr": meta["catExemptMinCefr"],
             }
         )
+
+    for ca in clinic_atoms:
+        if ca.get("group") in CAT_NON_EXEMPT_ATOM_GROUPS:
+            ca.pop("catExemptDim", None)
+            ca.pop("catExemptMinCefr", None)
 
     # 7. manifest.json (fast-boot V8 directory)
     manifest_ver = write_pack(

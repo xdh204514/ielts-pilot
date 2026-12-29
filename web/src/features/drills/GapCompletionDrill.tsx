@@ -69,21 +69,22 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
 
     setLockedRight(nextRight);
     setOverLimitSlots(nextOver);
+    const userAnswer = inputs.map((v) => v.trim() || '(未填)').join(' / ');
 
     if (allOk) {
       playSuccessDing();
       setStatus('solved');
-      onResult({ correct: true, attempts: nextAttempts, hintsUsed: 0, revealed: false });
+      onResult({ correct: true, attempts: nextAttempts, hintsUsed: 0, revealed: false, userAnswer });
       return;
     }
 
     playErrorThud();
     if (nextAttempts >= 2) {
       setStatus('revealed');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
+      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
     } else {
       setStatus('retry');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: false });
+      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: false, userAnswer });
     }
   };
 
@@ -97,9 +98,10 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
   const handleGiveUp = () => {
     if (isFinal) return;
     const nextAttempts = attempts + 1;
+    const userAnswer = inputs.map((v) => v.trim() || '(放弃未填)').join(' / ');
     setAttempts(nextAttempts);
     setStatus('revealed');
-    onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
+    onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
   };
 
   // Render template lines with inline input boxes for [0], [1], ...
@@ -182,6 +184,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
             drillIndex={drillIndex}
             audioScript={drill.audioScript}
             primaryLabel="播放录音"
+            allowTranscriptReveal={isFinal}
           />
         )}
       </div>

@@ -45,29 +45,36 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
     });
     setSlotResults(perSlot);
 
+    const userAnswer = Array.from({ length: slotCnt })
+      .map((_, i) => (inputs[i] || '').trim() || '(未填)')
+      .join(' / ');
+
     if (allOk) {
       playSuccessDing();
       setCheckedStatus('solved');
-      onResult({ correct: true, attempts: nextAttempts, hintsUsed: 0, revealed: false });
+      onResult({ correct: true, attempts: nextAttempts, hintsUsed: 0, revealed: false, userAnswer });
       return;
     }
 
     playErrorThud();
     if (nextAttempts >= 2) {
       setCheckedStatus('revealed');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
+      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
     } else {
       setCheckedStatus('retry');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: false });
+      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: false, userAnswer });
     }
   };
 
   const handleGiveUp = () => {
     if (locked) return;
     const nextAttempts = attempts + 1;
+    const userAnswer = Array.from({ length: slotCnt })
+      .map((_, i) => (inputs[i] || '').trim() || '(放弃未填)')
+      .join(' / ');
     setAttempts(nextAttempts);
     setCheckedStatus('revealed');
-    onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
+    onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
   };
 
   return (
@@ -81,6 +88,7 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
           drillIndex={drillIndex}
           speakText={drill.speakText}
           primaryLabel="播放精听语流"
+          allowTranscriptReveal={locked}
         />
       </div>
 

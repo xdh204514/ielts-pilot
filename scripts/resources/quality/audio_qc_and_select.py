@@ -106,13 +106,22 @@ _DIGIT_WORDS = {
     "18": "eighteen", "19": "nineteen", "20": "twenty", "30": "thirty",
     "40": "forty", "50": "fifty", "60": "sixty", "70": "seventy",
     "80": "eighty", "90": "ninety",
+    "13th": "thirteenth", "14th": "fourteenth", "15th": "fifteenth",
+    "200": "two hundred", "300": "three hundred",
 }
 
 
 def norm_asr(s: str) -> str:
     s = (s or "").lower().replace("’", "'").replace("—", " ").replace("-", " ")
     s = re.sub(r"\bhelp\s+line\b", "helpline", s)
+    s = re.sub(r"\bdata\s+set\b", "dataset", s)
     s = re.sub(r"\bdr\.?\s+", "doctor ", s)
+    # Expand UK alphanumeric postcodes fused by Whisper (e.g. "mk48pb" / "mk4 8dp" -> "m k four eight p b")
+    s = re.sub(
+        r"\b([a-z]{1,2})(\d)\s*(\d)([a-z]{2})\b",
+        lambda m: " ".join(list(m.group(1)) + [_DIGIT_WORDS.get(m.group(2), m.group(2)), _DIGIT_WORDS.get(m.group(3), m.group(3))] + list(m.group(4))),
+        s,
+    )
     s = re.sub(r"(\d+)\s*%", r"\1 percent", s)
     s = re.sub(r"£\s*(\d+)", r"\1 pounds", s)
     s = re.sub(r"(\d+)\s*cm\b", r"\1 centimetres", s)
@@ -140,6 +149,7 @@ def norm_asr(s: str) -> str:
         "favour": "favor", "favours": "favors", "labour": "labor", "defence": "defense",
         "travelled": "traveled", "travelling": "traveling", "cancelled": "canceled",
         "practise": "practice", "per cent": "percent",
+        "maths": "math", "analyse": "analyze", "specialised": "specialized", "modelling": "modeling",
     }
     s = re.sub(r"[^a-z0-9' ]+", " ", s)
     toks = []

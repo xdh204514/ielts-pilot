@@ -1,22 +1,21 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { playPronunciation } from '../engine/audioEngine';
 import {
   advanceCatSession,
   buildDirectStartCatProfileV8,
+  cefrLevelToTier,
   computeCatProfileV8,
   createInitialCatSession,
   DIMENSION_LABELS,
   DIMENSIONS,
-  evaluateCatQuestionInput,
   getCatProfileCefrLabel,
   getCatSessionProgress,
   pickCurrentCatQuestion,
-  prepareCatChoiceOptions,
   PURE_ENGLISH_DIMENSIONS,
   type CatSessionState,
 } from '../engine/catPlacementEngine';
 import { loadV8CatPlacement, loadV8IeltsGuides } from '../db/db';
 import { playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
+import { CatPlacementRunner } from '../features/onboarding/CatPlacementRunner';
 import type { AssessmentDimension, PlacementQuestion, StageZeroGuide } from '../types/curriculum';
 import type { CatProfileV8, V8Manifest } from '../types/v8';
 
@@ -29,19 +28,32 @@ interface StageZeroAndCatModalProps {
   onApplyCatProfile: (catProfile: CatProfileV8) => Promise<void>;
 }
 
-const RadarChartSvg: React.FC<{ scores: Record<AssessmentDimension, number> }> = ({ scores }) => {
+const RadarChartSvg: React.FC<{
+  scores: Record<AssessmentDimension, number>;
+  untestedDimensions?: AssessmentDimension[];
+}> = ({ scores, untestedDimensions = [] }) => {
+  const untestedSet = new Set<AssessmentDimension>(untestedDimensions);
   const cx = 130;
   const cy = 120;
   const rMax = 76;
-  const axes: Array<{ key: AssessmentDimension; label: string; dx: number; dy: number; lx: number; ly: number }> = [
+  const axes: Array<{
+    key: AssessmentDimension;
+    label: string;
+    dx: number;
+    dy: number;
+    lx: number;
+    ly: number;
+  }> = [
     { key: 'vocab', label: '词汇辨识', dx: 0, dy: -1, lx: 130, ly: 24 },
     { key: 'grammar', label: '长难句拆解', dx: 1, dy: 0, lx: 235, ly: 124 },
-    { key: 'logic', label: '阅读写作逻辑', dx: 0, dy: 1, lx: 130, ly: 222 },
-    { key: 'listening', label: '听力拼写', dx: -1, dy: 0, lx: 25, ly: 124 },
+    { key: 'logic', label: '语篇论证逻辑', dx: 0, dy: 1, lx: 130, ly: 222 },
+    { key: 'listening', label: '听力辨音拼写', dx: -1, dy: 0, lx: 25, ly: 124 },
   ];
   const polyPoints = axes
     .map((a) => {
-      const ratio = Math.max(0.15, Math.min(1, (scores[a.key] || 30) / 100));
+      const isUntested = untestedSet.has(a.key);
+      const val = isUntested ? 15 : scores[a.key] || 15;
+      const ratio = Math.max(0.15, Math.min(1, val / 100));
       return `${cx + a.dx * rMax * ratio},${cy + a.dy * rMax * ratio}`;
     })
     .join(' ');
@@ -76,13 +88,28 @@ const RadarChartSvg: React.FC<{ scores: Record<AssessmentDimension, number> }> =
         strokeWidth="2.5"
       />
       {axes.map((a) => {
-        const val = scores[a.key] || 30;
+        const isUntested = untestedSet.has(a.key);
+        const val = isUntested ? 15 : scores[a.key] || 15;
         const ratio = Math.max(0.15, Math.min(1, val / 100));
         return (
           <g key={a.key}>
-            <circle cx={cx + a.dx * rMax * ratio} cy={cy + a.dy * rMax * ratio} r="4.5" className="fill-blue-600 dark:fill-blue-400" />
-            <text x={a.lx} y={a.ly} textAnchor="middle" className="fill-slate-700 dark:fill-slate-200 text-[10px] font-bold">
-              {a.label} {val}
+            <circle
+              cx={cx + a.dx * rMax * ratio}
+              cy={cy + a.dy * rMax * ratio}
+              r="4.5"
+              className={
+                isUntested
+                  ? 'fill-slate-400 dark:fill-slate-600'
+                  : 'fill-blue-600 dark:fill-blue-400'
+              }
+            />
+            <text
+              x={a.lx}
+              y={a.ly}
+              textAnchor="middle"
+              className="fill-slate-700 dark:fill-slate-200 text-[10px] font-bold"
+            >
+              {a.label} {isUntested ? '未测' : val}
             </text>
           </g>
         );
@@ -113,8 +140,6 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
   const [catState, setCatState] = useState<CatSessionState>(() =>
     createInitialCatSession(undefined, activeDimensions)
   );
-  const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
-  const [typedSpell, setTypedSpell] = useState('');
   const [lastFeedback, setLastFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [generatedProfile, setGeneratedProfile] = useState<CatProfileV8 | null>(null);
   const [applying, setApplying] = useState(false);
@@ -124,8 +149,6 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
     setMode(initialMode);
     setGuideStep(0);
     setCatState(createInitialCatSession(undefined, activeDimensions));
-    setSelectedChoice(null);
-    setTypedSpell('');
     setLastFeedback(null);
     setGeneratedProfile(null);
 
@@ -149,30 +172,19 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
     [placementBank, catState, activeDimensions]
   );
 
-  const preparedChoices = useMemo(
-    () =>
-      currentQuestion && currentQuestion.kind === 'choice'
-        ? prepareCatChoiceOptions(currentQuestion, catState.sessionSeed)
-        : null,
-    [currentQuestion, catState.sessionSeed]
-  );
-
   if (!open) return null;
 
   const catProgress = getCatSessionProgress(catState, activeDimensions);
   const activeStrategy = stageZeroGuide?.tianjiStrategies[targetBand];
 
-  const handleSubmitCatAnswer = (isUnsureClick = false) => {
+  const handleAnswerEvaluated = ({
+    isCorrect,
+    isUnsure,
+  }: {
+    isCorrect: boolean;
+    isUnsure: boolean;
+  }) => {
     if (!currentQuestion) return;
-    const { isCorrect, isUnsure } = evaluateCatQuestionInput(
-      currentQuestion,
-      {
-        selectedIndex: selectedChoice ?? undefined,
-        typedText: typedSpell,
-        isUnsureClick,
-      },
-      catState.sessionSeed
-    );
     if (isCorrect) playSuccessDing();
     else playKeyClick();
 
@@ -194,8 +206,6 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
         activeDimensions
       );
       setCatState(next);
-      setSelectedChoice(null);
-      setTypedSpell('');
       setLastFeedback(null);
       if (next.finished) {
         const result = computeCatProfileV8({
@@ -353,138 +363,69 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                   }}
                   className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold"
                 >
-                  开始 3 分钟四项水平测试 →
+                  {pureEnglishMode ? '开始 3 分钟三项英语定级 →' : '开始 3 分钟四项水平测试 →'}
                 </button>
               </div>
             </div>
           )}
 
           {mode === 'cat_quiz' && currentQuestion && (
-            <div className="space-y-4">
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs text-slate-500">
-                  <span>
-                    维度 {catProgress.dimNumber}/{catProgress.dimTotal}：{DIMENSION_LABELS[currentQuestion.dimension]}
-                  </span>
-                  <span className="font-mono font-bold">
-                    {catProgress.current} / {catProgress.totalLabel}
-                  </span>
-                </div>
-                <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                  <div className="h-full bg-blue-600 transition-all" style={{ width: `${catProgress.percent}%` }} />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <div className="text-base font-extrabold">{currentQuestion.prompt}</div>
-                {currentQuestion.subText && (
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-serif text-sm">
-                    {currentQuestion.subText}
-                  </div>
-                )}
-                {currentQuestion.speakText && (
-                  <button
-                    type="button"
-                    onClick={() => playPronunciation({ text: currentQuestion.speakText!, rate: 0.95, accent: 'en-GB' })}
-                    className="px-3.5 py-2 rounded-xl bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-bold"
-                  >
-                    🔊 播放本题原音
-                  </button>
-                )}
-              </div>
-
-              {currentQuestion.kind === 'choice' && preparedChoices ? (
-                <div className="space-y-2">
-                  {preparedChoices.displayOptions.map((opt, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setSelectedChoice(idx)}
-                      className={`w-full p-3.5 rounded-xl border text-left transition ${
-                        selectedChoice === idx
-                          ? 'border-blue-600 bg-blue-600/10 font-bold'
-                          : 'border-slate-200 dark:border-slate-800 hover:border-blue-400'
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  ))}
-                  <div className="flex justify-end pt-2">
-                    <button
-                      type="button"
-                      disabled={selectedChoice === null}
-                      onClick={() => handleSubmitCatAnswer(false)}
-                      className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-extrabold text-xs disabled:opacity-40"
-                    >
-                      提交本题 →
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  <input
-                    type="text"
-                    value={typedSpell}
-                    onChange={(e) => setTypedSpell(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && typedSpell.trim()) handleSubmitCatAnswer(false);
-                    }}
-                    placeholder="听音输入拼写（回车提交）..."
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono"
-                  />
-                  <div className="flex justify-end gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleSubmitCatAnswer(true)}
-                      className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold"
-                    >
-                      不确定 / 没听清
-                    </button>
-                    <button
-                      type="button"
-                      disabled={!typedSpell.trim()}
-                      onClick={() => handleSubmitCatAnswer(false)}
-                      className="px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
-                    >
-                      提交拼写 →
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {lastFeedback && (
-                <div
-                  className={`p-3 rounded-xl text-xs font-bold ${
-                    lastFeedback.ok
-                      ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                      : 'bg-amber-500/12 text-amber-800 dark:text-amber-300'
-                  }`}
-                >
-                  {lastFeedback.msg}
-                </div>
-              )}
-            </div>
+            <CatPlacementRunner
+              question={currentQuestion}
+              catState={catState}
+              activeDimensions={activeDimensions}
+              onSubmitAnswer={handleAnswerEvaluated}
+              feedback={lastFeedback}
+              submitChoiceLabel="提交本题 →"
+              disabled={Boolean(lastFeedback)}
+            />
           )}
 
           {mode === 'result' && generatedProfile && (
             <div className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-4 items-center">
-                <RadarChartSvg scores={generatedProfile.dimScores} />
+                <RadarChartSvg
+                  scores={generatedProfile.dimScores}
+                  untestedDimensions={generatedProfile.untestedDimensions}
+                />
                 <div className="space-y-2.5">
                   <div className="text-lg font-extrabold">
                     {pureEnglishMode ? (
                       <>
-                        当前综合等级：
+                        当前综合等级：{' '}
                         <span className="text-blue-600 font-mono">
                           CEFR {getCatProfileCefrLabel(generatedProfile, true)}
                         </span>
                       </>
                     ) : (
                       <>
-                        综合估分：
-                        <span className="text-blue-600 font-mono">{generatedProfile.estimatedBand}</span>
+                        综合估分：{' '}
+                        <span className="text-blue-600 font-mono">
+                          {generatedProfile.estimatedBand}（CEFR{' '}
+                          {getCatProfileCefrLabel(generatedProfile, false)}）
+                        </span>
                       </>
                     )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    {DIMENSIONS.map((dim) => {
+                      const isUntested = Boolean(
+                        generatedProfile.untestedDimensions?.includes(dim)
+                      );
+                      return (
+                        <div
+                          key={dim}
+                          className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex items-center justify-between gap-1"
+                        >
+                          <span className="text-[11px] text-slate-500 truncate" title={DIMENSION_LABELS[dim]}>
+                            {DIMENSION_LABELS[dim]}
+                          </span>
+                          <span className="font-mono font-extrabold text-slate-900 dark:text-white shrink-0">
+                            {isUntested ? '未测' : cefrLevelToTier(generatedProfile.dimLevels[dim])}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                   <div className="text-xs text-slate-600 dark:text-slate-300">
                     优先补强维度：<strong>{DIMENSION_LABELS[generatedProfile.weakestDimension]}</strong>

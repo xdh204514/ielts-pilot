@@ -11,9 +11,16 @@ import {
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import type { IeltsSkillTabId } from '../../app/Router';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
-import { db, loadV8IeltsDrills, loadV8IeltsGuides, recordItemOutcome } from '../../db/db';
+import {
+  db,
+  loadV8IeltsDrills,
+  loadV8IeltsGuides,
+  recordItemOutcome,
+  recordMistakeEvent,
+} from '../../db/db';
 import { DRILL_KIND_LABELS, ScaffoldedDrillRenderer } from '../drills/registry';
-import type { UserProfileRecord } from '../../types/pack';
+import type { ScaffoldedDrill } from '../../types/curriculum';
+import type { ErrorTag, UserProfileRecord } from '../../types/pack';
 import type {
   V8GuideCard,
   V8IeltsDrillEntry,
@@ -43,6 +50,205 @@ const IeltsStrategyCoursePanel = lazyWithRetry(() =>
 );
 
 type RealSkillId = Exclude<IeltsSkillTabId, 'overview'>;
+
+interface ExtractedDrillTutorMeta {
+  stem: string;
+  passageOrTranscript: string;
+  target: string;
+  officialExplanation: string;
+  errorTags: ErrorTag[];
+}
+
+function extractDrillTutorMeta(
+  drill: ScaffoldedDrill,
+  skill: RealSkillId
+): ExtractedDrillTutorMeta {
+  switch (drill.kind) {
+    case 'sentence_dictation':
+      return {
+        stem: drill.template,
+        passageOrTranscript: drill.speakText,
+        target: drill.expectedWords.join(' / '),
+        officialExplanation: [
+          `标准填词：${drill.expectedWords.join(' / ')}`,
+          drill.phoneticTip ? `听辨要点：${drill.phoneticTip}` : '',
+        ]
+          .filter(Boolean)
+          .join('；'),
+        errorTags: ['listening_distractor'],
+      };
+    case 'guided_listening_cloze':
+      return {
+        stem: `${drill.contextBefore} ______ ${drill.contextAfter}`.trim(),
+        passageOrTranscript: drill.speakText,
+        target: drill.answers[0] || '',
+        officialExplanation: `标准拼写：${drill.answers.join(' / ')}。审题预判：${drill.grammarTip}`,
+        errorTags: ['plural_omission'],
+      };
+    case 'gap_completion': {
+      const scriptTxt = drill.audioScript
+        ? drill.audioScript.map((l) => `${l.speaker}: ${l.text}`).join('\n')
+        : '';
+      const targetAns = drill.answers.map((alts) => alts[0] || '').join(' / ');
+      return {
+        stem: `[字数限制 ${drill.wordLimit}] ${drill.template}`,
+        passageOrTranscript: drill.passage || scriptTxt,
+        target: targetAns,
+        officialExplanation: [
+          `标准答案：${targetAns}`,
+          drill.explanation || '',
+        ]
+          .filter(Boolean)
+          .join('。'),
+        errorTags: [
+          drill.source === 'listening' ? 'listening_wordlimit' : 'reading_anchor_miss',
+        ],
+      };
+    }
+    case 'mcq_single': {
+      const scriptTxt = drill.audioScript
+        ? drill.audioScript.map((l) => `${l.speaker}: ${l.text}`).join('\n')
+        : '';
+      return {
+        stem: drill.questions
+          .map((q, i) => `Q${i + 1}. ${q.prompt} (${q.options.join(' / ')})`)
+          .join('\n'),
+        passageOrTranscript: drill.passage || scriptTxt,
+        target: drill.questions
+          .map((q) => q.options[q.correctIndex] || '')
+          .join(' | '),
+        officialExplanation: drill.questions
+          .map((q, i) => `Q${i + 1} 正解：${q.options[q.correctIndex] || ''} — ${q.explanation}`)
+          .join('\n'),
+        errorTags: [skill === 'listening' ? 'listening_distractor' : 'synonym_paraphrase'],
+      };
+    }
+    case 'mcq_multi': {
+      const scriptTxt = drill.audioScript
+        ? drill.audioScript.map((l) => `${l.speaker}: ${l.text}`).join('\n')
+        : '';
+      const corr = drill.correctIndices.map((ci) => drill.options[ci] || '').join(' + ');
+      return {
+        stem: `${drill.prompt} (${drill.options.join(' / ')})`,
+        passageOrTranscript: drill.passage || scriptTxt,
+        target: corr,
+        officialExplanation: `正解组合：${corr}。${drill.explanation}`,
+        errorTags: [skill === 'listening' ? 'listening_distractor' : 'synonym_paraphrase'],
+      };
+    }
+    case 'map_labelling':
+      return {
+        stem: drill.questions.map((q, i) => `Q${i + 1}. ${q.place}`).join(' / '),
+        passageOrTranscript: drill.audioScript
+          .map((l) => `${l.speaker}: ${l.text}`)
+          .join('\n'),
+        target: drill.questions.map((q) => `${q.place}: [${q.answerLetter}]`).join(' | '),
+        officialExplanation: drill.questions
+          .map((q) => `${q.place} -> [${q.answerLetter}] ${q.explanation}`)
+          .join('；'),
+        errorTags: ['listening_distractor'],
+      };
+    case 'matching':
+    case 'matching_headings': {
+      const scriptTxt =
+        drill.kind === 'matching' && drill.audioScript
+          ? drill.audioScript.map((l) => `${l.speaker}: ${l.text}`).join('\n')
+          : '';
+      const paraTxt = drill.paragraphs
+        ? drill.paragraphs.map((p) => `[${p.label}] ${p.text}`).join('\n')
+        : '';
+      const targetStr = drill.items
+        .map((it, idx) => `${it} -> ${drill.options[drill.answer[idx]] || ''}`)
+        .join(' | ');
+      return {
+        stem: `${drill.title}：${drill.items.join(' / ')}`,
+        passageOrTranscript: paraTxt || scriptTxt,
+        target: targetStr,
+        officialExplanation: `标准配对：${targetStr}。${drill.explanation}`,
+        errorTags: [skill === 'listening' ? 'listening_distractor' : 'synonym_paraphrase'],
+      };
+    }
+    case 'tfng_guided':
+      return {
+        stem: drill.statement,
+        passageOrTranscript: drill.passageSnippet,
+        target: drill.answer,
+        officialExplanation: `标准判定：${drill.answer}（证据句：${drill.evidencePhrase}）。${drill.explanation}`,
+        errorTags: ['tfng_overinference'],
+      };
+    case 'multi_question_passage':
+      return {
+        stem: drill.questions.map((q, i) => `Q${i + 1}. ${q.prompt}`).join('\n'),
+        passageOrTranscript: drill.paragraphs.map((p) => `[${p.label}] ${p.text}`).join('\n'),
+        target: drill.questions
+          .map((q, i) => `Q${i + 1}: ${q.options[q.correctIndex] || ''}`)
+          .join(' | '),
+        officialExplanation: drill.questions
+          .map((q, i) => `Q${i + 1} (${q.options[q.correctIndex] || ''})：${q.explanation}`)
+          .join('\n'),
+        errorTags: ['synonym_paraphrase'],
+      };
+    case 'reading_endurance_sprint':
+      return {
+        stem: `${drill.title}（共 ${drill.questions.length} 题）`,
+        passageOrTranscript: drill.paragraphs.map((p) => `[${p.label}] ${p.text}`).join('\n'),
+        target: `${drill.questions.length} 题综合长篇冲刺`,
+        officialExplanation: '请结合各题证据句复盘同义改写与绝对词陷阱。',
+        errorTags: ['reading_anchor_miss'],
+      };
+    case 'causal_chain_builder':
+      return {
+        stem: `${drill.theme}：${drill.zhChain.join(' -> ')}`,
+        passageOrTranscript: drill.sentenceTemplate,
+        target: drill.fullModelSentence,
+        officialExplanation: `标准论证范句：${drill.fullModelSentence}`,
+        errorTags: ['ielts:writing_cohesion'],
+      };
+    case 'paragraph_writing':
+      return {
+        stem: drill.prompt,
+        passageOrTranscript: drill.modelParagraph,
+        target: drill.mustUse.join(', '),
+        officialExplanation: `高分参考段落：${drill.modelParagraph}`,
+        errorTags: ['ielts:writing_task_response'],
+      };
+    case 'dictogloss':
+      return {
+        stem: `${drill.title}（${drill.paragraph.zhSummary}）`,
+        passageOrTranscript: drill.paragraph.text,
+        target: drill.paragraph.blanks.map((b) => b.answer).join(' / '),
+        officialExplanation: `范文原段：${drill.paragraph.text}`,
+        errorTags: ['synonym_paraphrase'],
+      };
+    case 'speaking_short_shadow':
+      return {
+        stem: drill.zhIdea,
+        passageOrTranscript: drill.shortSentences.map((s) => s.en).join(' '),
+        target: drill.shortSentences.map((s) => s.en).join(' '),
+        officialExplanation: drill.shortSentences.map((s) => `${s.en} (${s.zh})`).join(' | '),
+        errorTags: ['ielts:speaking_fluency'],
+      };
+    default:
+      return {
+        stem: DRILL_KIND_LABELS[drill.kind] || drill.kind,
+        passageOrTranscript: '',
+        target: DRILL_KIND_LABELS[drill.kind] || drill.kind,
+        officialExplanation: '请核对标准答案与题干同义替换。',
+        errorTags: ['synonym_paraphrase'],
+      };
+  }
+}
+
+function captureDomUserAnswer(host: HTMLElement | null): string {
+  if (!host) return '';
+  const inputs = Array.from(
+    host.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[type="text"], textarea')
+  )
+    .map((el) => el.value.trim())
+    .filter(Boolean);
+  if (inputs.length > 0) return inputs.join(' / ');
+  return '';
+}
 type SkillMode = 'course' | 'arena' | 'part34' | 'drills';
 type ReadingTierTab = 'warmup_short' | 'medium_450' | 'full_800';
 type SpeakingSubMode = 'studio' | 'mother_tree' | 'fluency_432' | 'archive';
@@ -148,6 +354,8 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
   const [drillLessonFilter, setDrillLessonFilter] = useState<string>('all');
   const [activeDrillIdx, setActiveDrillIdx] = useState(0);
   const [drillSolved, setDrillSolved] = useState(false);
+  const [terminalDrillUserAnswer, setTerminalDrillUserAnswer] = useState<string>('');
+  const drillHostRef = useRef<HTMLDivElement | null>(null);
   const [readingTierTab, setReadingTierTab] = useState<ReadingTierTab | undefined>(undefined);
   const [speakingSubMode, setSpeakingSubMode] = useState<SpeakingSubMode | undefined>(undefined);
 
@@ -319,6 +527,11 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
       ? Math.min(activeDrillIdx, filteredDrills.length - 1)
       : 0;
   const activeDrill = filteredDrills[safeDrillIdx] || null;
+
+  useEffect(() => {
+    setDrillSolved(false);
+    setTerminalDrillUserAnswer('');
+  }, [activeDrill?.drillId]);
 
   // Overview 2x2 skill progress stats
   const overviewSkillStats = useMemo(() => {
@@ -1044,37 +1257,82 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
                     </div>
                   </div>
 
-                  <ScaffoldedDrillRenderer
-                    key={activeDrill.drillId}
-                    drill={activeDrill.drill}
-                    drillIndex={activeDrill.sourceDrillIndex}
-                    lessonId={activeDrill.sourceLessonId}
-                    isActive
-                    externalKeyboardDetected={externalKeyboardDetected}
-                    onResult={(res) => {
-                      setDrillSolved(true);
-                      if (res.correct) {
-                        void recordItemOutcome({
-                          itemId: activeDrill.drillId,
-                          module: 'drill',
-                          chapterId: skill,
-                          isCorrect: true,
-                        });
-                        onNotify('✅ 真题型互动题作答通过！');
-                      }
-                    }}
-                  />
+                  <div ref={drillHostRef}>
+                    <ScaffoldedDrillRenderer
+                      key={activeDrill.drillId}
+                      drill={activeDrill.drill}
+                      drillIndex={activeDrill.sourceDrillIndex}
+                      lessonId={activeDrill.sourceLessonId}
+                      isActive
+                      externalKeyboardDetected={externalKeyboardDetected}
+                      onResult={(res) => {
+                        const isTerminal = Boolean(res.correct || res.revealed);
+                        if (!isTerminal) {
+                          // First-attempt retry state: keep ContextualTutorDrawer locked & defer outcome recording!
+                          return;
+                        }
+                        const meta = extractDrillTutorMeta(
+                          activeDrill.drill,
+                          skill as RealSkillId
+                        );
+                        const userAns = (
+                          res.userAnswer ||
+                          captureDomUserAnswer(drillHostRef.current) ||
+                          (res.correct ? meta.target : '(作答未通过 / 已揭晓)')
+                        ).trim();
+                        setTerminalDrillUserAnswer(userAns);
+                        setDrillSolved(true);
 
-                  {/* Controlled ContextualTutorDrawer Node #3: strictly ONLY after drill submission/reveal! */}
-                  {drillSolved && (
-                    <ContextualTutorDrawer
-                      scene="ielts_review"
-                      contextId={activeDrill.drillId}
-                      title={`${DRILL_KIND_LABELS[activeDrill.drill.kind] || activeDrill.kind} · ${stripLegacyExamSuffix(activeDrill.lessonTitle)}`}
-                      content={`来源题型：${activeDrill.kind}，请结合题目原文与标准解析复盘同义替换与干扰项陷阱。`}
-                      onNotify={onNotify}
+                        if (res.correct) {
+                          void recordItemOutcome({
+                            itemId: activeDrill.drillId,
+                            module: 'drill',
+                            chapterId: skill,
+                            isCorrect: true,
+                          });
+                          onNotify('✅ 真题型互动题作答通过！');
+                        } else if (res.revealed) {
+                          void recordItemOutcome({
+                            itemId: activeDrill.drillId,
+                            module: 'drill',
+                            chapterId: skill,
+                            isCorrect: false,
+                          });
+                          void recordMistakeEvent({
+                            module: skill as 'listening' | 'reading' | 'writing' | 'speaking',
+                            itemId: activeDrill.drillId,
+                            target: meta.target,
+                            userInput: userAns,
+                            errorTags: meta.errorTags,
+                            deviceType: externalKeyboardDetected ? 'desktop-kb' : 'touch-pad',
+                          }).catch(() => {
+                            // Non-blocking mistake ledger side-effect per Guardrails §2.4
+                          });
+                        }
+                      }}
                     />
-                  )}
+                  </div>
+
+                  {/* Controlled ContextualTutorDrawer Node #3: strictly ONLY in terminal state (res.correct || res.revealed)! */}
+                  {drillSolved &&
+                    (() => {
+                      const meta = extractDrillTutorMeta(
+                        activeDrill.drill,
+                        skill as RealSkillId
+                      );
+                      return (
+                        <ContextualTutorDrawer
+                          scene="ielts_review"
+                          contextId={activeDrill.drillId}
+                          title={`${DRILL_KIND_LABELS[activeDrill.drill.kind] || activeDrill.kind} · ${stripLegacyExamSuffix(activeDrill.lessonTitle)}`}
+                          content={`【题干】\n${meta.stem}${meta.passageOrTranscript ? `\n\n【原文 / 录音文本】\n${meta.passageOrTranscript}` : ''}`}
+                          exampleSentence={meta.passageOrTranscript || undefined}
+                          userAnswer={terminalDrillUserAnswer || undefined}
+                          officialExplanation={meta.officialExplanation}
+                          onNotify={onNotify}
+                        />
+                      );
+                    })()}
                 </>
               ) : (
                 <div className="p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">

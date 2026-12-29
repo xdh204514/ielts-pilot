@@ -122,6 +122,7 @@ export interface CatProfileV8 {
   estimatedBand: EstimatedBandV7;
   weakestDimension: AssessmentDimension;
   exemptedAtomIds: string[];
+  untestedDimensions?: AssessmentDimension[];
 }
 
 export const CatProfileV8Schema = z.object({
@@ -142,6 +143,7 @@ export const CatProfileV8Schema = z.object({
   estimatedBand: z.enum(['<4.0', '4.0', '4.5-5.0', '5.5-6.5', '7.0+']),
   weakestDimension: z.enum(['vocab', 'grammar', 'listening', 'logic']),
   exemptedAtomIds: z.array(z.string()).default([]),
+  untestedDimensions: z.array(z.enum(['vocab', 'grammar', 'listening', 'logic'])).optional(),
 });
 
 // ==================== Single-Source Runtime & Backup Entity Schemas (V8 / V9) ====================
@@ -526,6 +528,8 @@ export const V8CatPlacementPackSchema = z.object({
   packId: z.string().min(1),
   version: z.string().min(1),
   totalQuestions: z.number().int().positive(),
+  spriteStageId: z.string().optional(),
+  spriteLessonId: z.string().optional(),
   questions: z.array(PlacementQuestionSchema).min(12),
   source: SourceMetaSchema.optional(),
 });

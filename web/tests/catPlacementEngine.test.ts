@@ -5,10 +5,12 @@ import { describe, expect, it } from 'vitest';
 import {
   advanceCatSession,
   CAT_UNSURE_OPTION_LABEL,
+  cefrLevelToTier,
   computeCatProfileV8,
   createInitialCatSession,
   DIMENSIONS,
   estimateDimensionLevel,
+  estimateDimensionWeightedScore,
   evaluateCatQuestionInput,
   getCatProfileCefrLabel,
   getCatSessionProgress,
@@ -16,17 +18,19 @@ import {
   pickWeakestDimension,
   prepareCatChoiceOptions,
   PURE_ENGLISH_DIMENSIONS,
+  TIER_ORDER,
   type CatAnswerRecord,
 } from '../src/engine/catPlacementEngine';
-import type { PlacementQuestion } from '../src/types/curriculum';
+import type { PlacementQuestion, QuestionCefrTier } from '../src/types/curriculum';
 import type { V8CatPlacementPack, V8Manifest } from '../src/types/v8';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC_DIR = path.resolve(__dirname, '../public');
 const CAT_PACK = JSON.parse(
-  fs.readFileSync(path.resolve(__dirname, '../public/packs/v8/cat_placement.json'), 'utf-8')
+  fs.readFileSync(path.join(PUBLIC_DIR, 'packs/v8/cat_placement.json'), 'utf-8')
 ) as V8CatPlacementPack;
 const MANIFEST = JSON.parse(
-  fs.readFileSync(path.resolve(__dirname, '../public/packs/v8/manifest.json'), 'utf-8')
+  fs.readFileSync(path.join(PUBLIC_DIR, 'packs/v8/manifest.json'), 'utf-8')
 ) as V8Manifest;
 const BANK = CAT_PACK.questions;
 
@@ -73,12 +77,46 @@ function answerMatchingTiers(
   };
 }
 
-describe('V8 Staircase Non-Compensatory CAT Placement Engine (48 Questions & Atom Exemptions)', () => {
+function makeRecord(tier: QuestionCefrTier, isCorrect: boolean, idx = 0): CatAnswerRecord {
+  return {
+    questionId: `q_${tier}_${idx}`,
+    dimension: 'grammar',
+    tier,
+    isCorrect,
+    isUnsure: false,
+    diagnosticTag: 'L2.1',
+  };
+}
+
+function simulateSingleDimAdaptiveRecords(stepOutcomes: boolean[]): CatAnswerRecord[] {
+  let tierIdx = 1; // Starts at B1
+  let lastTier: number | null = null;
+  let lastOutcome: boolean | null = null;
+  let streak = 0;
+  const out: CatAnswerRecord[] = [];
+
+  for (let step = 0; step < stepOutcomes.length; step++) {
+    const ok = stepOutcomes[step];
+    const tier = TIER_ORDER[tierIdx];
+    out.push(makeRecord(tier, ok, step));
+    streak = lastTier === tierIdx && lastOutcome === ok ? streak + 1 : 1;
+    if (step + 1 >= 4 || (step + 1 >= 3 && streak >= 2)) {
+      break;
+    }
+    lastTier = tierIdx;
+    lastOutcome = ok;
+    tierIdx = ok ? Math.min(TIER_ORDER.length - 1, tierIdx + 1) : Math.max(0, tierIdx - 1);
+  }
+  return out;
+}
+
+describe('V9 PR-1.3 CAT v2 Monotonic Placement Engine, Pre-A2 Tier, Untested Dimensions & Narrowed Exemptions', () => {
   it('1. A2/B1 all correct, B2/C1 all wrong -> all dims B1 (level 2), estimatedBand 4.5-5.0, no B2 exemptions', () => {
     const { catProfile } = runSimulatedCatV8(answerMatchingTiers(new Set(['A2', 'B1'])), 101);
     expect(catProfile.dimLevels).toEqual({ vocab: 2, grammar: 2, listening: 2, logic: 2 });
     expect(catProfile.estimatedBand).toBe('4.5-5.0');
     expect(catProfile.exemptedAtomIds).toEqual([]);
+    expect(catProfile.untestedDimensions).toEqual([]);
   });
 
   it('2. A2~B2 all correct, C1 all wrong -> all dims B2 (level 3), estimatedBand 5.5-6.5, exempts B2-threshold clinic atoms', () => {
@@ -101,10 +139,10 @@ describe('V8 Staircase Non-Compensatory CAT Placement Engine (48 Questions & Ato
 
   it('4. B1✓ -> B2✓ -> C1✗ -> B2✗ -> certified as B1 (level 2), because B2 is 1-for-2', () => {
     const synthetic: CatAnswerRecord[] = [
-      { questionId: 'q1', dimension: 'grammar', tier: 'B1', isCorrect: true, isUnsure: false, diagnosticTag: 'L2.1' },
-      { questionId: 'q2', dimension: 'grammar', tier: 'B2', isCorrect: true, isUnsure: false, diagnosticTag: 'L2.4' },
-      { questionId: 'q3', dimension: 'grammar', tier: 'C1', isCorrect: false, isUnsure: false, diagnosticTag: 'L2.6' },
-      { questionId: 'q4', dimension: 'grammar', tier: 'B2', isCorrect: false, isUnsure: false, diagnosticTag: 'L2.5' },
+      makeRecord('B1', true, 1),
+      makeRecord('B2', true, 2),
+      makeRecord('C1', false, 3),
+      makeRecord('B2', false, 4),
     ];
     expect(estimateDimensionLevel(synthetic)).toBe(2);
   });
@@ -141,7 +179,13 @@ describe('V8 Staircase Non-Compensatory CAT Placement Engine (48 Questions & Ato
     }
   });
 
-  it('6. Always choosing "不确定 / 没听清" -> all dims level 0 (<4.0), zero exemptions', () => {
+  it('6. Always choosing "不确定 / 没听清" -> all dims level 0 (Pre-A2, <4.0), zero exemptions', () => {
+    expect(cefrLevelToTier(0)).toBe('Pre-A2');
+    expect(cefrLevelToTier(1)).toBe('A2');
+    expect(cefrLevelToTier(2)).toBe('B1');
+    expect(cefrLevelToTier(3)).toBe('B2');
+    expect(cefrLevelToTier(4)).toBe('C1');
+
     const { catProfile } = runSimulatedCatV8((q, s) => {
       if (q.kind === 'choice') {
         const prep = prepareCatChoiceOptions(q, s);
@@ -152,6 +196,7 @@ describe('V8 Staircase Non-Compensatory CAT Placement Engine (48 Questions & Ato
 
     expect(catProfile.dimLevels).toEqual({ vocab: 0, grammar: 0, listening: 0, logic: 0 });
     expect(catProfile.estimatedBand).toBe('<4.0');
+    expect(getCatProfileCefrLabel(catProfile)).toBe('Pre-A2');
     expect(catProfile.exemptedAtomIds).toEqual([]);
   });
 
@@ -193,7 +238,7 @@ describe('V8 Staircase Non-Compensatory CAT Placement Engine (48 Questions & Ato
     expect(pickWeakestDimension(levels, ansUnsureTie)).toBe('grammar');
   });
 
-  it('9. Pure English 3D CAT skips logic, keeps DIMENSIONS intact, fills logic with 3-dim rounded mean, and outputs CEFR tier', () => {
+  it('9. Pure English 3D CAT skips logic, records untestedDimensions: ["logic"], NEVER fabricates logic numbers, and computes overall mean only over tested dimensions', () => {
     expect(DIMENSIONS).toEqual(['vocab', 'grammar', 'listening', 'logic']);
 
     let state = createInitialCatSession(909, PURE_ENGLISH_DIMENSIONS);
@@ -207,7 +252,7 @@ describe('V8 Staircase Non-Compensatory CAT Placement Engine (48 Questions & Ato
       const q = pickCurrentCatQuestion(BANK, state);
       if (!q) break;
       askedDimensions.add(q.dimension);
-      // vocab -> C1 (4), grammar -> B1 (2), listening -> B2 (3) => mean = 3 (B2)
+      // vocab -> C1 (4), grammar -> B1 (2), listening -> B2 (3) => tested mean = 3 (B2)
       const passSet =
         q.dimension === 'vocab'
           ? new Set(['A2', 'B1', 'B2', 'C1'])
@@ -227,11 +272,132 @@ describe('V8 Staircase Non-Compensatory CAT Placement Engine (48 Questions & Ato
       clinicAtomRegistry: MANIFEST.clinicAtomRegistry,
       activeDimensions: PURE_ENGLISH_DIMENSIONS,
     });
+    expect(catProfile.untestedDimensions).toEqual(['logic']);
     expect(catProfile.dimLevels.vocab).toBe(4);
     expect(catProfile.dimLevels.grammar).toBe(2);
     expect(catProfile.dimLevels.listening).toBe(3);
-    expect(catProfile.dimLevels.logic).toBe(Math.round((4 + 2 + 3) / 3));
+    // Untested dimension must NOT fabricate the 3-dim mean (3); it stays 0 and is excluded via untestedDimensions
+    expect(catProfile.dimLevels.logic).toBe(0);
+    expect(catProfile.dimScores.logic).toBe(0);
     expect(catProfile.weakestDimension).toBe('grammar');
+    expect(catProfile.estimatedBand).toBe('5.5-6.5');
+    expect(getCatProfileCefrLabel(catProfile)).toBe('B2');
     expect(getCatProfileCefrLabel(catProfile, true)).toBe('B2');
+  });
+
+  it('10. Early slip recovery B1✗ -> A2✓ -> B1✓ -> B2✓ converges above A2 (B1, level 2) instead of locking at A2', () => {
+    const slipRecovery: CatAnswerRecord[] = [
+      makeRecord('B1', false, 1),
+      makeRecord('A2', true, 2),
+      makeRecord('B1', true, 3),
+      makeRecord('B2', true, 4),
+    ];
+    const level = estimateDimensionLevel(slipRecovery);
+    expect(level).toBeGreaterThan(1);
+    expect(cefrLevelToTier(level)).toBe('B1');
+
+    // Pure A2 ceiling check: even 8 consecutive A2✓ answers without higher tiers stays A2 (level 1)
+    const onlyA2 = Array.from({ length: 8 }, (_, i) => makeRecord('A2', true, i));
+    expect(estimateDimensionLevel(onlyA2)).toBe(1);
+  });
+
+  it('11. Strict monotonicity holds across all 16x16 adaptive CAT trajectories and fixed-item wrong subsets', () => {
+    // (a) Exhaustive adaptive step-vector monotonicity: if u_i >= v_i for all steps, score(u) >= score(v) & level(u) >= level(v)
+    for (let uMask = 0; uMask < 16; uMask++) {
+      const uVec = [0, 1, 2, 3].map((bit) => Boolean((uMask >> bit) & 1));
+      const uRecs = simulateSingleDimAdaptiveRecords(uVec);
+      const uScore = estimateDimensionWeightedScore(uRecs);
+      const uLevel = estimateDimensionLevel(uRecs);
+
+      for (let vMask = 0; vMask < 16; vMask++) {
+        const vVec = [0, 1, 2, 3].map((bit) => Boolean((vMask >> bit) & 1));
+        const dominates = [0, 1, 2, 3].every((i) => Number(uVec[i]) >= Number(vVec[i]));
+        if (!dominates) continue;
+
+        const vRecs = simulateSingleDimAdaptiveRecords(vVec);
+        const vScore = estimateDimensionWeightedScore(vRecs);
+        const vLevel = estimateDimensionLevel(vRecs);
+
+        expect(uScore).toBeGreaterThanOrEqual(vScore - 1e-9);
+        expect(uLevel).toBeGreaterThanOrEqual(vLevel);
+      }
+    }
+
+    // (b) Fixed-item subset-wrong monotonicity across 120 multi-tier combinations
+    const sampleTiers: QuestionCefrTier[][] = [
+      ['B1', 'A2', 'B1', 'B2'],
+      ['B1', 'B2', 'C1', 'C1'],
+      ['A2', 'B1', 'B2', 'C1'],
+      ['B1', 'B2', 'B1', 'A2'],
+    ];
+    for (const tiers of sampleTiers) {
+      for (let hiMask = 0; hiMask < 16; hiMask++) {
+        const hiRecs = tiers.map((t, i) => makeRecord(t, Boolean((hiMask >> i) & 1), i));
+        const hiScore = estimateDimensionWeightedScore(hiRecs);
+        const hiLevel = estimateDimensionLevel(hiRecs);
+
+        for (let loMask = 0; loMask < 16; loMask++) {
+          if ((loMask & ~hiMask) !== 0) continue; // loMask must be a subset of hiMask's correct answers
+          const loRecs = tiers.map((t, i) => makeRecord(t, Boolean((loMask >> i) & 1), i));
+          expect(hiScore).toBeGreaterThanOrEqual(estimateDimensionWeightedScore(loRecs) - 1e-9);
+          expect(hiLevel).toBeGreaterThanOrEqual(estimateDimensionLevel(loRecs));
+        }
+      }
+    }
+  });
+
+  it('12. Narrowed CAT exemptions: ALL 45 root_family and ALL 5 output_redline atoms have zero direct CAT auto-exemption', () => {
+    const rootAtoms = MANIFEST.clinicAtomRegistry.filter((a) => a.group === 'root_family');
+    const outputAtoms = MANIFEST.clinicAtomRegistry.filter((a) => a.group === 'output_redline');
+    expect(rootAtoms).toHaveLength(45);
+    expect(outputAtoms).toHaveLength(5);
+
+    for (const entry of [...rootAtoms, ...outputAtoms]) {
+      expect(entry.catExemptDim).toBeUndefined();
+      expect(entry.catExemptMinCefr).toBeUndefined();
+    }
+
+    const { catProfile } = runSimulatedCatV8(
+      answerMatchingTiers(new Set(['A2', 'B1', 'B2', 'C1'])),
+      4040
+    );
+    const forbiddenIds = new Set([...rootAtoms, ...outputAtoms].map((a) => a.atomId));
+    for (const exId of catProfile.exemptedAtomIds) {
+      expect(forbiddenIds.has(exId)).toBe(false);
+    }
+  });
+
+  it('13. sessionSeed shuffle & grading parity holds 100% across all choice questions, and all 12 listening items carry real audio sprite cues', () => {
+    const choiceQs = BANK.filter((q) => q.kind === 'choice');
+    expect(choiceQs.length).toBe(42);
+    for (const seed of [1, 42, 2026, 999983]) {
+      for (const q of choiceQs) {
+        const prep = prepareCatChoiceOptions(q, seed);
+        expect(
+          evaluateCatQuestionInput(q, { selectedIndex: prep.correctDisplayIndex }, seed)
+        ).toEqual({ isCorrect: true, isUnsure: false });
+
+        const wrongIdx = (prep.correctDisplayIndex + 1) % (prep.displayOptions.length - 1);
+        expect(evaluateCatQuestionInput(q, { selectedIndex: wrongIdx }, seed)).toEqual({
+          isCorrect: false,
+          isUnsure: false,
+        });
+
+        expect(
+          evaluateCatQuestionInput(q, { selectedIndex: prep.unsureDisplayIndex }, seed)
+        ).toEqual({ isCorrect: false, isUnsure: true });
+      }
+    }
+
+    const listeningQs = BANK.filter((q) => q.dimension === 'listening');
+    expect(listeningQs).toHaveLength(12);
+    for (const q of listeningQs) {
+      expect((q.speakText || '').split(/\s+/).length).toBeGreaterThanOrEqual(8);
+      expect(q.audioSprite).toBeTruthy();
+      expect(q.audioSprite!.cueIds.length).toBeGreaterThanOrEqual(1);
+      expect(q.audioSprite!.endSec).toBeGreaterThan(q.audioSprite!.startSec);
+      const mp3Abs = path.join(PUBLIC_DIR, q.audioSprite!.audioUrl);
+      expect(fs.existsSync(mp3Abs)).toBe(true);
+    }
   });
 });

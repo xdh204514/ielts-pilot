@@ -90,8 +90,12 @@ export const McqDrill: React.FC<McqDrillProps> = ({
     setAttempts(nextAttempts);
 
     let allOk = true;
+    let userAnswer = '';
     if (drill.kind === 'mcq_single') {
       const nextRight: Record<number, boolean> = {};
+      userAnswer = preparedSingle
+        .map((q, idx) => q.displayOptions[singleChoices[idx]] || '?')
+        .join(' | ');
       preparedSingle.forEach((q, idx) => {
         const ok = singleChoices[idx] === q.displayCorrectIndex;
         nextRight[idx] = ok;
@@ -99,6 +103,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
       });
       setSingleLockedRight(nextRight);
     } else if (preparedMulti) {
+      userAnswer = multiPicked.map((idx) => preparedMulti.options[idx] || '?').join(' + ');
       allOk =
         multiPicked.length === drill.choose &&
         multiPicked.every((idx) => preparedMulti.correctSet.has(idx));
@@ -107,17 +112,17 @@ export const McqDrill: React.FC<McqDrillProps> = ({
     if (allOk) {
       playSuccessDing();
       setStatus('solved');
-      onResult({ correct: true, attempts: nextAttempts, hintsUsed: 0, revealed: false });
+      onResult({ correct: true, attempts: nextAttempts, hintsUsed: 0, revealed: false, userAnswer });
       return;
     }
 
     playErrorThud();
     if (nextAttempts >= 2) {
       setStatus('revealed');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
+      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
     } else {
       setStatus('retry');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: false });
+      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: false, userAnswer });
     }
   };
 
@@ -138,9 +143,17 @@ export const McqDrill: React.FC<McqDrillProps> = ({
   const handleGiveUp = () => {
     if (isFinal) return;
     const nextAttempts = attempts + 1;
+    const userAnswer =
+      drill.kind === 'mcq_single'
+        ? preparedSingle
+            .map((q, idx) => q.displayOptions[singleChoices[idx]] || '(放弃未选)')
+            .join(' | ')
+        : (preparedMulti
+            ? multiPicked.map((idx) => preparedMulti.options[idx] || '?').join(' + ')
+            : '') || '(放弃未选)';
     setAttempts(nextAttempts);
     setStatus('revealed');
-    onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
+    onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
   };
 
   return (
@@ -155,6 +168,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
             drillIndex={drillIndex}
             audioScript={drill.audioScript}
             primaryLabel="播放多人对话"
+            allowTranscriptReveal={isFinal}
           />
         )}
       </div>

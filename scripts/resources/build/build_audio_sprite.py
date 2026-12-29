@@ -120,7 +120,7 @@ def extract_lesson_cues(lesson: Dict[str, Any], voices: Dict[str, str]) -> Tuple
             if script:
                 for t_idx, turn in enumerate(script):
                     spk = turn.get("speaker", "A")
-                    v = speaker_voice.get(spk, voices["uk_female"])
+                    v = turn.get("voice") or speaker_voice.get(spk, voices["uk_female"])
                     for s_idx, sent in enumerate(split_turn_sentences(turn.get("text", ""))):
                         cues.append({
                             "cueId": f"{lid}_d{d_idx}_t{t_idx}_s{s_idx}",
@@ -484,6 +484,43 @@ def build_v8_academic_listening_sprites(
     return built
 
 
+def build_v8_cat_listening_sprite(sel: Dict[str, Any], audio_root: Path = AUDIO_ROOT) -> Path:
+    """Build web/public/audio/v8/cat_listening.{mp3,json} for all 12 CAT v2 listening items."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from v6_data.placement_and_guide import CAT_PLACEMENT_BANK_V7
+
+    listening_qs = [q for q in CAT_PLACEMENT_BANK_V7 if q.get("dimension") == "listening"]
+    if len(listening_qs) != 12:
+        raise ValueError(f"Expected 12 CAT listening questions, found {len(listening_qs)}")
+
+    drills: List[Dict[str, Any]] = []
+    for q in listening_qs:
+        script = q.get("audioScript") or [
+            {"speaker": "A", "voice": sel["selected"]["uk_female"]["id"], "text": q.get("speakText", "")}
+        ]
+        ans = [[w] for w in (q.get("expectedSpellings") or [])[:1]]
+        drills.append(
+            {
+                "kind": "gap_completion",
+                "source": "listening",
+                "audioScript": script,
+                "answers": ans,
+            }
+        )
+
+    synthetic_lesson = {
+        "lessonId": "cat_listening",
+        "scaffoldedDrills": drills,
+    }
+    return build_lesson_sprite(
+        "v8",
+        synthetic_lesson,
+        sel,
+        verify=False,
+        audio_root=audio_root,
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", default="")
@@ -491,6 +528,7 @@ def main() -> int:
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--v8-phonetics", action="store_true")
     ap.add_argument("--v8-academic-listening", action="store_true")
+    ap.add_argument("--v8-cat-listening", action="store_true")
     ap.add_argument("--passage", default="")
     ap.add_argument("--no-verify", action="store_true")
     ap.add_argument("--packs-dir", default=str(ROOT / "web" / "public" / "packs" / "v6"))
@@ -507,6 +545,8 @@ def main() -> int:
         built_jsons.extend(
             build_v8_academic_listening_sprites(sel, passage_filter=a.passage, audio_root=audio_root_abs)
         )
+    elif a.v8_cat_listening:
+        built_jsons.append(build_v8_cat_listening_sprite(sel, audio_root=audio_root_abs))
     else:
         if not a.stage:
             raise SystemExit("Pass --stage <id>, --v8-phonetics, or --v8-academic-listening")
