@@ -362,6 +362,7 @@ export async function onRequestPost(context) {
           sourceLabel: '云端 Gemini 写作精批',
         },
         estimatedUsd: result.estimatedUsd,
+        tokenUsage: result.tokenBreakdown,
       };
     }
   );

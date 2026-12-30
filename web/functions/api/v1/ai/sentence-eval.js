@@ -294,6 +294,7 @@ export async function onRequestPost(context) {
             : '云端 Gemini 造句精批',
         },
         estimatedUsd: result.estimatedUsd,
+        tokenUsage: result.tokenBreakdown,
       };
     }
   );

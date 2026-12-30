@@ -2,11 +2,13 @@
 // Cloudflare R2 (with Range / 206 support), Cloudflare Edge Cache (`caches.default`),
 // and a local Pages Functions router (`createMockV1Fetch`).
 
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 
+// @ts-expect-error Cloudflare Pages Function JS module
+import * as adminUsageHandler from '../../functions/api/v1/admin/usage.js';
 // @ts-expect-error Cloudflare Pages Function JS module
 import * as authLoginHandler from '../../functions/api/v1/auth/login.js';
 // @ts-expect-error Cloudflare Pages Function JS module
@@ -36,10 +38,15 @@ import * as aiWritingEvalHandler from '../../functions/api/v1/ai/writing-eval.js
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const DEFAULT_MIGRATION_PATH = resolve(
-  __dirname,
-  '../../migrations/0001_v9_phase4_init.sql'
+const MIGRATIONS_DIR = resolve(__dirname, '../../migrations');
+export const MIGRATION_0001_PATH = resolve(
+  MIGRATIONS_DIR,
+  '0001_v9_phase4_init.sql'
 );
+export const DEFAULT_MIGRATION_PATHS = readdirSync(MIGRATIONS_DIR)
+  .filter((name) => name.endsWith('.sql'))
+  .sort()
+  .map((name) => resolve(MIGRATIONS_DIR, name));
 
 // ==================== Mock Cloudflare D1 ====================
 
@@ -123,7 +130,7 @@ function normalizeD1PositionalQuery(
 }
 
 export function createMockD1Database(
-  migrationSqlPaths: string[] = [DEFAULT_MIGRATION_PATH]
+  migrationSqlPaths: string[] = DEFAULT_MIGRATION_PATHS
 ): MockD1Database {
   const sqlite = new DatabaseSync(':memory:');
   for (const migrationPath of migrationSqlPaths) {
@@ -628,6 +635,7 @@ export interface MockCloudflareEnv {
   MAX_USER_AUDIO_BYTES: string;
   GEMINI_LIGHT_MODEL: string;
   GEMINI_HEAVY_MODEL: string;
+  ADMIN_ACCOUNTS?: string;
   GEMINI_FETCH_IMPL?: typeof fetch;
   __ALLOW_NO_ORIGIN_FOR_TESTS?: string;
   edgeCache: MockEdgeCache;
@@ -657,6 +665,7 @@ export function createMockCloudflareEnv(
     MAX_USER_AUDIO_BYTES: '262144000',
     GEMINI_LIGHT_MODEL: 'gemini-3-flash',
     GEMINI_HEAVY_MODEL: 'gemini-3-flash',
+    ADMIN_ACCOUNTS: 'xdh204514@gmail.com',
     ...overrides,
     edgeCache,
     installGlobalCaches() {
@@ -722,6 +731,7 @@ const DEFAULT_V1_ROUTES: MockV1Route[] = [
     handler: authRecoverHandler as PagesFunctionModule,
   },
   { pattern: '/api/v1/auth/me', handler: authMeHandler as PagesFunctionModule },
+  { pattern: '/api/v1/admin/usage', handler: adminUsageHandler as PagesFunctionModule },
   { pattern: '/api/v1/sync/push', handler: syncPushHandler as PagesFunctionModule },
   { pattern: '/api/v1/sync/pull', handler: syncPullHandler as PagesFunctionModule },
   {

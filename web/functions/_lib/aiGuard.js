@@ -5,6 +5,7 @@
 // Stage 3: caches.default Edge Cache Lookup (0 quota deduction on HIT)
 // Stage 4: Switch 2 — Per-User Daily Quota in D1 ai_usage (429 with fallbackToLocal: true)
 
+import { ensureAiUsageTokenColumns } from './aiUsageSchema.js';
 import { sha256Hex, verifyRequestAuth } from './crypto.js';
 import { DEFAULT_HEAVY_MODEL, DEFAULT_LIGHT_MODEL, GeminiUpstreamError } from './gemini.js';
 import { authorizeOrigin, checkIpRateLimit, jsonResponse } from './http.js';
@@ -145,6 +146,8 @@ export async function runAiGuardedHandler(context, optionsOrResolver, executor) 
       corsOrigin
     );
   }
+
+  await ensureAiUsageTokenColumns(env.DB);
 
   const dayKey = getBeijingStudyDayKey();
   const monthPrefix = getBeijingMonthPrefix(dayKey);
@@ -417,6 +420,14 @@ export async function runAiGuardedHandler(context, optionsOrResolver, executor) 
   const responseBody = execResult?.responseBody ?? {};
   const skipQuotaCharge = Boolean(execResult?.skipQuotaCharge);
   const estimatedUsd = roundUsd(Number(execResult?.estimatedUsd || 0));
+  const rawTokenUsage =
+    execResult?.tokenUsage && typeof execResult.tokenUsage === 'object'
+      ? execResult.tokenUsage
+      : null;
+  const addInputTextTokens = parseNonNegativeInt(rawTokenUsage?.inputTextTokens, 0);
+  const addInputAudioTokens = parseNonNegativeInt(rawTokenUsage?.inputAudioTokens, 0);
+  const addOutputTokens = parseNonNegativeInt(rawTokenUsage?.outputTokens, 0);
+  const addThoughtTokens = parseNonNegativeInt(rawTokenUsage?.thoughtTokens, 0);
 
   if (skipQuotaCharge) {
     await releaseReservedQuota();
@@ -424,11 +435,24 @@ export async function runAiGuardedHandler(context, optionsOrResolver, executor) 
     const nowMs = Date.now();
     await env.DB.prepare(
       `UPDATE ai_usage
-       SET estimated_usd = estimated_usd + ?1,
-           updated_at = ?2
-       WHERE user_id = ?3 AND day_key = ?4`
+       SET estimated_usd = ROUND(estimated_usd + ?1, 6),
+           input_text_tokens = input_text_tokens + ?2,
+           input_audio_tokens = input_audio_tokens + ?3,
+           output_tokens = output_tokens + ?4,
+           thought_tokens = thought_tokens + ?5,
+           updated_at = ?6
+       WHERE user_id = ?7 AND day_key = ?8`
     )
-      .bind(estimatedUsd, nowMs, auth.user.user_id, dayKey)
+      .bind(
+        estimatedUsd,
+        addInputTextTokens,
+        addInputAudioTokens,
+        addOutputTokens,
+        addThoughtTokens,
+        nowMs,
+        auth.user.user_id,
+        dayKey
+      )
       .run();
   }
 

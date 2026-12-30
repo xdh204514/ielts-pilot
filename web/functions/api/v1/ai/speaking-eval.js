@@ -489,6 +489,7 @@ export async function onRequestPost(context) {
           sourceLabel: hasAudioInput ? '云端 Gemini 多模态口语诊断' : '云端 Gemini 口语诊断',
         },
         estimatedUsd: result.estimatedUsd,
+        tokenUsage: result.tokenBreakdown,
       };
     }
   );

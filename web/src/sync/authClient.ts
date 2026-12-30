@@ -20,10 +20,90 @@ export interface CloudAiQuota {
   lightRemaining: number;
 }
 
+export interface CloudAiUsageBucket {
+  heavyCount: number;
+  lightCount: number;
+  inputTextTokens: number;
+  inputAudioTokens: number;
+  outputTokens: number;
+  thoughtTokens: number;
+  totalTokens: number;
+  estimatedUsd: number;
+}
+
+export interface CloudAiUsageMonthBucket extends CloudAiUsageBucket {
+  monthKey: string;
+}
+
+export interface CloudAiUsageStats {
+  today: CloudAiUsageBucket;
+  month: CloudAiUsageMonthBucket;
+  lifetime: CloudAiUsageBucket;
+}
+
 export interface CloudMeResponse {
   user: CloudUserProfile;
   audioBytesQuota: number;
   aiQuota: CloudAiQuota;
+  isAdmin?: boolean;
+  aiUsageStats?: CloudAiUsageStats;
+}
+
+export interface AdminAiUsageSummary {
+  totalRegisteredUsers: number;
+  activeAiUsersInMonth: number;
+  monthHeavyCount: number;
+  monthLightCount: number;
+  monthInputTextTokens: number;
+  monthInputAudioTokens: number;
+  monthOutputTokens: number;
+  monthThoughtTokens: number;
+  monthTotalTokens: number;
+  monthEstimatedUsd: number;
+  lifetimeTotalTokens: number;
+  lifetimeEstimatedUsd: number;
+}
+
+export interface AdminAiUsageUserRow {
+  userId: string;
+  account: string;
+  displayName: string;
+  monthHeavyCount: number;
+  monthLightCount: number;
+  monthInputTextTokens: number;
+  monthInputAudioTokens: number;
+  monthOutputTokens: number;
+  monthThoughtTokens: number;
+  monthTotalTokens: number;
+  monthEstimatedUsd: number;
+  lifetimeHeavyCount: number;
+  lifetimeLightCount: number;
+  lifetimeTotalTokens: number;
+  lifetimeEstimatedUsd: number;
+  audioBytesUsed: number;
+}
+
+export interface AdminAiUsageDailyRow {
+  dayKey: string;
+  userId: string;
+  account: string;
+  displayName: string;
+  heavyCount: number;
+  lightCount: number;
+  inputTextTokens: number;
+  inputAudioTokens: number;
+  outputTokens: number;
+  thoughtTokens: number;
+  totalTokens: number;
+  estimatedUsd: number;
+}
+
+export interface AdminAiUsageResponse {
+  monthKey: string;
+  monthlyBudgetUsd: number;
+  summary: AdminAiUsageSummary;
+  users: AdminAiUsageUserRow[];
+  recentDaily: AdminAiUsageDailyRow[];
 }
 
 export interface CloudAuthSession {
@@ -424,6 +504,21 @@ export async function fetchCloudMe(opts?: CloudRequestOptions): Promise<CloudMeR
     updateCloudAuthSession({ user: data.user });
   }
   return data;
+}
+
+export async function fetchAdminAiUsage(
+  month?: string,
+  opts?: CloudRequestOptions
+): Promise<AdminAiUsageResponse> {
+  const trimmed = typeof month === 'string' ? month.trim() : '';
+  const query = /^\d{4}-\d{2}$/.test(trimmed)
+    ? `?month=${encodeURIComponent(trimmed)}`
+    : '';
+  const res = await cloudAuthedFetch(`/api/v1/admin/usage${query}`, { method: 'GET' }, opts);
+  if (!res.ok) {
+    throw await parseErrorResponse(res);
+  }
+  return (await res.json()) as AdminAiUsageResponse;
 }
 
 export function logoutCloudAccount(): void {

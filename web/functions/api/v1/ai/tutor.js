@@ -158,6 +158,7 @@ export async function onRequestPost(context) {
           cached: false,
         },
         estimatedUsd: result.estimatedUsd,
+        tokenUsage: result.tokenBreakdown,
       };
     }
   );

@@ -111,6 +111,7 @@ export async function onRequestPost(context) {
           note,
         },
         estimatedUsd: result.estimatedUsd,
+        tokenUsage: result.tokenBreakdown,
       };
     }
   );

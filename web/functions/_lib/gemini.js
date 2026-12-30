@@ -15,15 +15,15 @@ export const GEMINI_TIMEOUT_MS = 30_000; // 30s upstream timeout
 const PRICING_PER_MILLION = {
   light: {
     inputText: 0.1,
-    inputAudio: 0.1,
+    inputAudio: 0.3,
     output: 0.4,
     fallbackFloor: 0.0001,
   },
   heavy: {
-    inputText: 0.3,
+    inputText: 0.5,
     inputAudio: 1.0,
-    output: 2.5,
-    fallbackFloor: 0.001,
+    output: 3.0,
+    fallbackFloor: 0.0005,
   },
 };
 
@@ -50,10 +50,82 @@ function isLightModel(model) {
   return String(model || '').toLowerCase().includes('flash-lite');
 }
 
+function toSafeTokenInt(value) {
+  const n = Number(value || 0);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.max(0, Math.round(n));
+}
+
 /**
- * Conservative Gemini 2.5 pricing estimator based on `usageMetadata`.
- * - gemini-2.5-flash-lite: input $0.10/1M, output $0.40/1M (fallback floor $0.0001)
- * - gemini-2.5-flash: input $0.30/1M (audio input $1.00/1M), output $2.50/1M (fallback floor $0.001)
+ * Extracts exact text input, audio input, candidate output, and thinking token counts
+ * from Gemini `usageMetadata`.
+ *
+ * @param {Record<string, any> | null | undefined} usageMetadata
+ * @param {boolean} [hasAudioInput=false]
+ * @returns {{
+ *   inputTextTokens: number,
+ *   inputAudioTokens: number,
+ *   outputTokens: number,
+ *   thoughtTokens: number,
+ *   totalTokens: number,
+ * }}
+ */
+export function extractGeminiTokenBreakdown(usageMetadata, hasAudioInput = false) {
+  if (!usageMetadata || typeof usageMetadata !== 'object') {
+    return {
+      inputTextTokens: 0,
+      inputAudioTokens: 0,
+      outputTokens: 0,
+      thoughtTokens: 0,
+      totalTokens: 0,
+    };
+  }
+
+  const promptTokenCount = toSafeTokenInt(usageMetadata.promptTokenCount);
+  const outputTokens = toSafeTokenInt(usageMetadata.candidatesTokenCount);
+  const thoughtTokens = toSafeTokenInt(usageMetadata.thoughtsTokenCount);
+
+  let inputTextTokens = 0;
+  let inputAudioTokens = 0;
+  const details = Array.isArray(usageMetadata.promptTokensDetails)
+    ? usageMetadata.promptTokensDetails
+    : null;
+
+  if (details && details.length > 0) {
+    let rawAudioTokens = 0;
+    for (const d of details) {
+      if (String(d?.modality || '').toUpperCase() === 'AUDIO') {
+        rawAudioTokens += toSafeTokenInt(d?.tokenCount);
+      }
+    }
+    inputAudioTokens = Math.min(promptTokenCount, rawAudioTokens);
+    inputTextTokens = Math.max(0, promptTokenCount - inputAudioTokens);
+  } else if (hasAudioInput) {
+    inputAudioTokens = promptTokenCount;
+    inputTextTokens = 0;
+  } else {
+    inputAudioTokens = 0;
+    inputTextTokens = promptTokenCount;
+  }
+
+  const totalTokens =
+    inputTextTokens + inputAudioTokens + outputTokens + thoughtTokens;
+
+  return {
+    inputTextTokens,
+    inputAudioTokens,
+    outputTokens,
+    thoughtTokens,
+    totalTokens,
+  };
+}
+
+/**
+ * Official Google Gemini 3 Flash paid-tier pricing estimator based on `usageMetadata`:
+ * - gemini-3* (gemini-3-flash / gemini-3-flash-preview):
+ *   input text $0.50/1M, input audio $1.00/1M, output+thought $3.00/1M (fallback floor $0.0005)
+ * - flash-lite (e.g. gemini-3.5-flash-lite fallback):
+ *   input text $0.10/1M, input audio $0.30/1M, output+thought $0.40/1M (fallback floor $0.0001)
  * Always returns a finite non-negative float rounded to 6 decimal places.
  *
  * @param {string} model
@@ -67,51 +139,17 @@ export function estimateGeminiCostUsd(model, usageMetadata, hasAudioInput = fals
     return rates.fallbackFloor;
   }
 
-  const promptTokens = Number(usageMetadata.promptTokenCount);
-  const candidatesTokens = Number(usageMetadata.candidatesTokenCount ?? 0);
-  const thoughtsTokens = Number(usageMetadata.thoughtsTokenCount ?? 0);
-
-  const hasValidPrompt = Number.isFinite(promptTokens) && promptTokens > 0;
-  const hasValidOutput =
-    (Number.isFinite(candidatesTokens) && candidatesTokens > 0) ||
-    (Number.isFinite(thoughtsTokens) && thoughtsTokens > 0);
-
-  if (!hasValidPrompt && !hasValidOutput) {
+  const breakdown = extractGeminiTokenBreakdown(usageMetadata, hasAudioInput);
+  if (breakdown.totalTokens <= 0) {
     return rates.fallbackFloor;
   }
 
-  const safePrompt = hasValidPrompt ? promptTokens : 0;
-  const safeOutput =
-    (Number.isFinite(candidatesTokens) && candidatesTokens > 0 ? candidatesTokens : 0) +
-    (Number.isFinite(thoughtsTokens) && thoughtsTokens > 0 ? thoughtsTokens : 0);
-
-  let inputCost = 0;
-  const details = Array.isArray(usageMetadata.promptTokensDetails)
-    ? usageMetadata.promptTokensDetails
-    : null;
-
-  if (details && details.length > 0 && hasAudioInput) {
-    let audioTokens = 0;
-    let otherTokens = 0;
-    for (const d of details) {
-      const count = Number(d?.tokenCount || 0);
-      if (!Number.isFinite(count) || count <= 0) continue;
-      if (String(d?.modality || '').toUpperCase() === 'AUDIO') {
-        audioTokens += count;
-      } else {
-        otherTokens += count;
-      }
-    }
-    const accounted = audioTokens + otherTokens;
-    const remainder = Math.max(0, safePrompt - accounted);
-    inputCost =
-      (audioTokens * rates.inputAudio + (otherTokens + remainder) * rates.inputText) / 1_000_000;
-  } else {
-    const inputRate = hasAudioInput ? rates.inputAudio : rates.inputText;
-    inputCost = (safePrompt * inputRate) / 1_000_000;
-  }
-
-  const outputCost = (safeOutput * rates.output) / 1_000_000;
+  const inputCost =
+    (breakdown.inputTextTokens * rates.inputText +
+      breakdown.inputAudioTokens * rates.inputAudio) /
+    1_000_000;
+  const outputCost =
+    ((breakdown.outputTokens + breakdown.thoughtTokens) * rates.output) / 1_000_000;
   const rounded = roundUsd(inputCost + outputCost);
   return rounded > 0 ? rounded : 0.000001;
 }
@@ -542,12 +580,14 @@ export async function callGeminiGenerateContent({
   }
 
   const usageMetadata = data?.usageMetadata || null;
+  const tokenBreakdown = extractGeminiTokenBreakdown(usageMetadata, hasAudioInput);
   const estimatedUsd = estimateGeminiCostUsd(activeModel, usageMetadata, hasAudioInput);
 
   return {
     text,
     parsedJson,
     usageMetadata,
+    tokenBreakdown,
     estimatedUsd,
     model: activeModel,
   };
