@@ -13,10 +13,6 @@ export const FAUSA_TOTAL_ACTS = 78;
 
 const LEGACY_STORAGE_KEY = 'ielts_pilot_fausa_progress_v1';
 const DEFAULT_MEDIA_BASE = 'https://audio.204514.xyz/fausa';
-const FALLBACK_EPISODES_URL =
-  'https://cdn.jsdelivr.net/gh/shaozhengmao/family-album-usa-studied@main/episodes.json';
-const FALLBACK_AUDIO_BASE =
-  'https://cdn.jsdelivr.net/gh/shaozhengmao/family-album-usa-studied@main/audio-acts';
 
 let cachedManifest: FausaManifest | null = null;
 let inflightManifest: Promise<FausaManifest> | null = null;
@@ -53,7 +49,7 @@ export function getFausaMediaBaseUrl(): string {
 export function buildFausaAudioCandidates(audioFile: string): string[] {
   const cleanFile = audioFile.replace(/^.*[/\\]/, '');
   const primaryBase = getFausaMediaBaseUrl();
-  return [`${primaryBase}/audio/${cleanFile}`, `${FALLBACK_AUDIO_BASE}/${cleanFile}`];
+  return [`${primaryBase}/audio/${cleanFile}`];
 }
 
 function normalizeRawManifest(raw: unknown): FausaManifest {
@@ -122,7 +118,7 @@ export async function loadFausaManifest(): Promise<FausaManifest> {
   if (cachedManifest) return cachedManifest;
   if (inflightManifest) return inflightManifest;
 
-  const urls = [`${getFausaMediaBaseUrl()}/episodes.json`, FALLBACK_EPISODES_URL];
+  const urls = [`${getFausaMediaBaseUrl()}/episodes.json`];
 
   inflightManifest = (async () => {
     let lastError: unknown = null;

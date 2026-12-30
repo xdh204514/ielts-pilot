@@ -64,10 +64,10 @@ describe('Family Album USA Course Tab & Store', () => {
     });
   });
 
-  it('builds R2 primary audio URL with CDN fallback and searches bilingual lines', () => {
+  it('builds self-hosted R2 audio URL without third-party jsdelivr fallback and searches bilingual lines', () => {
     const urls = buildFausaAudioCandidates('audio-acts/e01_a1.mp3');
-    expect(urls[0]).toBe('https://audio.204514.xyz/fausa/audio/e01_a1.mp3');
-    expect(urls.length).toBeGreaterThanOrEqual(2);
+    expect(urls).toEqual(['https://audio.204514.xyz/fausa/audio/e01_a1.mp3']);
+    expect(urls.every((u) => !u.includes('jsdelivr.net'))).toBe(true);
 
     const hitsEn = searchFausaLines(SAMPLE_MANIFEST, 'photographer');
     expect(hitsEn).toHaveLength(1);

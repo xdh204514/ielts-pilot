@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { lazyWithRetry } from '../../app/lazyWithRetry';
 import {
   applyValidatedBackupV8,
   db,
@@ -15,6 +16,10 @@ import {
 } from '../../db/db';
 import { buildOrUpdateDailyPlan } from '../../engine/localPlannerL0';
 import { playSuccessDing } from '../../engine/soundEffects';
+
+const AccountSyncPanel = lazyWithRetry(() =>
+  import('./AccountSyncPanel').then((m) => ({ default: m.AccountSyncPanel }))
+);
 
 interface DataBackupPanelProps {
   onPlanUpdated: () => void;
@@ -172,6 +177,16 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
 
   return (
     <div className="max-w-3xl xl:max-w-4xl space-y-5 text-xs sm:text-sm">
+      <Suspense
+        fallback={
+          <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-xs text-slate-500">
+            正在加载云同步账号模块...
+          </div>
+        }
+      >
+        <AccountSyncPanel onPlanUpdated={onPlanUpdated} onNotify={onNotify} />
+      </Suspense>
+
       <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4 shadow-2xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>

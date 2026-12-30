@@ -1,0 +1,31 @@
+# Cloudflare Pages + D1 + R2 configuration for IELTS Pilot V9 Phase 4
+# Apply D1 migrations before deploying to production:
+#   cd web && npx wrangler d1 migrations apply ielts-pilot-db --remote
+#
+# Encrypted secrets (NEVER commit to git; configure in Cloudflare Pages Dashboard ->
+# Settings -> Environment variables -> Encrypt):
+#   - GEMINI_API_KEY   (required): Google Gemini Official REST API key
+#   - JWT_SECRET       (required): Random >=32-byte hex secret (`openssl rand -hex 32`)
+#   - INVITE_CODE      (optional): Non-empty invite code to gate registration; leave unset for open signup
+
+name = "ielts-pilot"
+compatibility_date = "2025-05-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ielts-pilot-db"
+database_id = "503d8605-e3a9-4394-bcc4-c1b79b55886f"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "USER_AUDIO_BUCKET"
+bucket_name = "ielts-pilot-user-audio"
+
+[vars]
+AI_DAILY_HEAVY_LIMIT = "15"
+AI_DAILY_LIGHT_LIMIT = "80"
+AI_MONTHLY_BUDGET_USD = "90"
+MAX_USER_AUDIO_BYTES = "262144000"
+GEMINI_LIGHT_MODEL = "gemini-2.5-flash-lite"
+GEMINI_HEAVY_MODEL = "gemini-2.5-flash"
