@@ -1404,6 +1404,26 @@ const SavedTakeAudioPlayer: React.FC<{ take: SpeakingTakeRecord }> = ({ take }) 
   return <audio controls src={url} className="w-full h-8" />;
 };
 
+const BENCH_FILLER_SPLIT_RE = /\b(you\s+know|um+|uh+|er+|ah+|like)\b/gi;
+const BENCH_FILLER_EXACT_RE = /^(?:you\s+know|um+|uh+|er+|ah+|like)$/i;
+
+function renderBenchVerbatimWithFillers(text: string): React.ReactNode {
+  const parts = text.split(BENCH_FILLER_SPLIT_RE);
+  return parts.map((part, idx) =>
+    BENCH_FILLER_EXACT_RE.test(part) ? (
+      <mark
+        key={idx}
+        data-filler-token="true"
+        className="px-1 py-0.5 mx-0.5 rounded bg-amber-200/80 dark:bg-amber-500/30 text-amber-950 dark:text-amber-100 font-semibold"
+      >
+        {part}
+      </mark>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
+}
+
 const TrackSpeakingWorkbench: React.FC<{
   trackId: NonIeltsTrackId;
   prompts: readonly TrackSpeakingPrompt[];
@@ -1532,12 +1552,20 @@ const TrackSpeakingWorkbench: React.FC<{
 
     setEvaluating(true);
     try {
+      const matchedTake = latestTakeId
+        ? savedTakes.find((t) => t.takeId === latestTakeId)
+        : undefined;
+      const effectiveMediaId = matchedTake?.mediaId || latestTakeId || undefined;
+      const effectiveRemoteAudioKey = matchedTake?.remoteAudioKey;
+
       const res = await aiGateway.evaluateSpeaking({
         trackId,
         partLabel: `${track.navLabelZh} · ${SPEAKING_TASK_LABELS[activePrompt.taskKind]}`,
         promptText: `${activePrompt.scenarioZh}\n${activePrompt.promptEn}`,
         vadMetrics: effectiveVad,
         audioBlob: latestBlob,
+        mediaId: effectiveMediaId,
+        remoteAudioKey: effectiveRemoteAudioKey,
         transcript: cleanTranscript || undefined,
       });
       setEvalResult(res);
@@ -1548,11 +1576,34 @@ const TrackSpeakingWorkbench: React.FC<{
         playErrorThud();
       }
 
+      const returnedVerbatim = (
+        res.verbatimTranscript ||
+        res.speakingReview?.verbatimTranscript ||
+        ''
+      ).trim();
+      const returnedFixes =
+        res.pronunciationFixes && res.pronunciationFixes.length > 0
+          ? res.pronunciationFixes
+          : res.speakingReview?.pronunciationFixes;
+      const finalTranscript = cleanTranscript || returnedVerbatim;
+      if (returnedVerbatim && !cleanTranscript) {
+        setTranscriptSynced(returnedVerbatim);
+      }
+
       try {
-        if (latestTakeId && res.speakingReview) {
+        const mergedReview = res.speakingReview
+          ? {
+              ...res.speakingReview,
+              ...(returnedVerbatim ? { verbatimTranscript: returnedVerbatim } : {}),
+              ...(returnedFixes && returnedFixes.length > 0
+                ? { pronunciationFixes: returnedFixes }
+                : {}),
+            }
+          : undefined;
+        if (latestTakeId && (mergedReview || finalTranscript)) {
           await db.speakingTakes.update(latestTakeId, {
-            transcript: cleanTranscript || undefined,
-            lastReview: res.speakingReview,
+            ...(finalTranscript ? { transcript: finalTranscript } : {}),
+            ...(mergedReview ? { lastReview: mergedReview } : {}),
             updatedAt: nextMonotonicTimestamp(),
           });
         }
@@ -1563,7 +1614,7 @@ const TrackSpeakingWorkbench: React.FC<{
           skill: 'speaking',
           itemId: activePrompt.speakingId,
           answersJson: JSON.stringify({
-            transcript: cleanTranscript,
+            transcript: finalTranscript,
             vadMetrics: effectiveVad,
             silenceBlocked: res.silenceBlocked,
           }),
@@ -1869,53 +1920,167 @@ const TrackSpeakingWorkbench: React.FC<{
         </div>
       </div>
 
-      {evalResult && (
-        <div
-          data-track-speaking-review="true"
-          className="p-5 rounded-2xl border border-blue-500/35 bg-white dark:bg-slate-900 space-y-3 text-xs"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="font-extrabold text-sm text-slate-900 dark:text-white">
-              🎙️ 口语诊断结果（{evalResult.sourceLabel}）
+      {evalResult && (() => {
+        const evalVerbatim =
+          evalResult.verbatimTranscript || evalResult.speakingReview?.verbatimTranscript;
+        const evalFixes =
+          evalResult.pronunciationFixes && evalResult.pronunciationFixes.length > 0
+            ? evalResult.pronunciationFixes
+            : evalResult.speakingReview?.pronunciationFixes;
+        const evalUpgrades =
+          evalResult.upgradedExpressions && evalResult.upgradedExpressions.length > 0
+            ? evalResult.upgradedExpressions
+            : evalResult.speakingReview?.upgradedExpressions || [];
+
+        return (
+          <div
+            data-track-speaking-review="true"
+            className="p-5 rounded-2xl border border-blue-500/35 bg-white dark:bg-slate-900 space-y-3 text-xs"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-extrabold text-sm text-slate-900 dark:text-white">
+                  🎙️ 口语诊断结果（{evalResult.sourceLabel}）
+                </span>
+                {evalResult.overallScoreLabel && (
+                  <span className="px-2 py-0.5 rounded-full bg-blue-600/15 text-blue-700 dark:text-blue-300 font-extrabold">
+                    {evalResult.overallScoreLabel}
+                  </span>
+                )}
+                {evalResult.speakingReview?.pronunciationBand && (
+                  <span
+                    data-pronunciation-band="true"
+                    className="px-2 py-0.5 rounded-full bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 font-extrabold"
+                  >
+                    发音与语调 ({evalResult.speakingReview.pronunciationBand})
+                  </span>
+                )}
+              </div>
+              {evalResult.clipboardPrompt && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (evalResult.clipboardPrompt && navigator.clipboard) {
+                      void navigator.clipboard.writeText(evalResult.clipboardPrompt).catch(() => {});
+                      onNotify('已复制口语三维精批指令到剪贴板！');
+                    }
+                  }}
+                  className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 font-bold inline-flex items-center gap-1"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                  <span>复制口语外部精批指令</span>
+                </button>
+              )}
             </div>
-            {evalResult.clipboardPrompt && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (evalResult.clipboardPrompt && navigator.clipboard) {
-                    void navigator.clipboard.writeText(evalResult.clipboardPrompt).catch(() => {});
-                    onNotify('已复制口语三维精批指令到剪贴板！');
-                  }
-                }}
-                className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 font-bold inline-flex items-center gap-1"
+            <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
+              {evalResult.feedbackZh}
+            </p>
+
+            {evalVerbatim && (
+              <div
+                data-verbatim-transcript="true"
+                className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1"
               >
-                <Copy className="w-3.5 h-3.5" />
-                <span>复制口语外部精批指令</span>
-              </button>
+                <div className="font-bold text-slate-700 dark:text-slate-200">
+                  🎙️ 含语气词逐词转写
+                </div>
+                <p className="font-serif text-sm leading-6 text-slate-800 dark:text-slate-100">
+                  {renderBenchVerbatimWithFillers(evalVerbatim)}
+                </p>
+              </div>
+            )}
+
+            {evalFixes && evalFixes.length > 0 && (
+              <div
+                data-pronunciation-fixes="true"
+                className="p-3 rounded-xl bg-indigo-50/40 dark:bg-indigo-950/20 border border-indigo-500/25 space-y-2"
+              >
+                <div className="font-bold text-indigo-700 dark:text-indigo-300">
+                  🔊 发音与重音纠错清单
+                </div>
+                <ul className="space-y-1.5">
+                  {evalFixes.map((fix, idx) => (
+                    <li
+                      key={`${fix.wordOrPhrase}-${idx}`}
+                      className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-0.5"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono font-extrabold text-slate-900 dark:text-white">
+                          {fix.wordOrPhrase}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            playPronunciation({
+                              text: fix.wordOrPhrase,
+                              rate: 0.9,
+                              accent,
+                            })
+                          }
+                          className="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-[11px] font-bold hover:border-indigo-500"
+                        >
+                          🔊 听读音
+                        </button>
+                        {fix.timestampHint && (
+                          <span className="font-mono text-[11px] text-slate-500">
+                            @{fix.timestampHint}
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-rose-700 dark:text-rose-300">问题：{fix.issueZh}</div>
+                      <div className="text-emerald-700 dark:text-emerald-300">
+                        纠音建议：{fix.tipZh}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {evalUpgrades.length > 0 && (
+              <div
+                data-upgraded-expressions="true"
+                className="p-3 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-500/25 space-y-1.5"
+              >
+                <div className="font-bold text-emerald-700 dark:text-emerald-300">
+                  ✨ 地道表达升级建议
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {evalUpgrades.map((expr, idx) => (
+                    <span
+                      key={`${expr.phrase}-${idx}`}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-500/25"
+                    >
+                      <span className="font-mono font-bold text-slate-900 dark:text-white">
+                        {expr.phrase}
+                      </span>
+                      <span className="text-slate-600 dark:text-slate-300">{expr.zh}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {evalResult.clinicAtomIds.length > 0 && onOpenClinicAtom && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-bold text-amber-700 dark:text-amber-300">
+                  🔗 建议回炉语音/语流基础项：
+                </span>
+                {evalResult.clinicAtomIds.map((aid) => (
+                  <button
+                    key={aid}
+                    type="button"
+                    onClick={() => onOpenClinicAtom(aid)}
+                    className="px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-900 dark:text-amber-200 font-mono font-bold"
+                  >
+                    {aid} →
+                  </button>
+                ))}
+              </div>
             )}
           </div>
-          <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
-            {evalResult.feedbackZh}
-          </p>
-          {evalResult.clinicAtomIds.length > 0 && onOpenClinicAtom && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-bold text-amber-700 dark:text-amber-300">
-                🔗 建议回炉语音/语流基础项：
-              </span>
-              {evalResult.clinicAtomIds.map((aid) => (
-                <button
-                  key={aid}
-                  type="button"
-                  onClick={() => onOpenClinicAtom(aid)}
-                  className="px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-900 dark:text-amber-200 font-mono font-bold"
-                >
-                  {aid} →
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+        );
+      })()}
 
       {showSampleAndFollowUps && (
         <div

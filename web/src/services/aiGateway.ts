@@ -20,6 +20,14 @@ import {
   parseDirtySpeakingReviewText,
   type ContextualTutorScene,
 } from '../providers/aiCoach';
+import {
+  applyRefreshedTokenHeader,
+  getCloudAuthSession,
+  getCloudAuthToken,
+  getSyncFetchImpl,
+  resolveCloudApiBaseUrl,
+  subscribeCloudAuth,
+} from '../sync/authClient';
 import { mapTrackErrorToFoundationAtoms, type TrackSkillSpec } from '../tracks/registry';
 import type {
   AiEssayReview,
@@ -28,9 +36,10 @@ import type {
   BenchmarkTrackId,
   ErrorTag,
   LocalAcousticVadMetrics,
+  SpeakingPronunciationFix,
 } from '../types/pack';
 
-export type { LocalAcousticVadMetrics, MinimalDiffSegment };
+export type { LocalAcousticVadMetrics, MinimalDiffSegment, SpeakingPronunciationFix };
 
 export interface AiSentenceEvalRequest {
   trackId: BenchmarkTrackId;
@@ -95,6 +104,8 @@ export interface AiSpeakingEvalRequest {
   promptText: string;
   vadMetrics: LocalAcousticVadMetrics;
   audioBlob?: Blob;
+  mediaId?: string;
+  remoteAudioKey?: string;
   transcript?: string;
 }
 
@@ -103,6 +114,8 @@ export interface AiSpeakingEvalResult {
   overallScoreLabel?: string;
   vadMetrics: LocalAcousticVadMetrics;
   silenceBlocked: boolean;
+  verbatimTranscript?: string;
+  pronunciationFixes?: SpeakingPronunciationFix[];
   speakingReview?: AiSpeakingReview;
   feedbackZh: string;
   upgradedExpressions: Array<{ phrase: string; zh: string }>;
@@ -1045,16 +1058,65 @@ export function createLocalThreeTierTransport(): AiTransport {
   };
 }
 
+const MAX_AUDIO_BASE64_BYTES = 15 * 1024 * 1024;
+
+function isAcousticSilenceBlocked(vadMetrics: LocalAcousticVadMetrics): boolean {
+  return (
+    (vadMetrics.totalDurationSec >= 3 && vadMetrics.voicedRatio < 0.08) ||
+    vadMetrics.voicedDurationSec < 1.0
+  );
+}
+
+function buildAcousticSilenceBlockedResult(req: AiSpeakingEvalRequest): AiSpeakingEvalResult {
+  const { vadMetrics } = req;
+  return {
+    trackId: req.trackId,
+    vadMetrics,
+    silenceBlocked: true,
+    feedbackZh: `本地声学 VAD 检测到有效发声时长仅 ${vadMetrics.voicedDurationSec.toFixed(1)}s（发声占比 ${Math.round(vadMetrics.voicedRatio * 100)}%），未达到有效口语作答阈值，请重新开口录制后再评估。`,
+    upgradedExpressions: [],
+    clinicAtomIds: ['atom:clinic:phonetics_l1_1'],
+    sourceLabel: '本地声学 VAD 拦截',
+  };
+}
+
+export async function blobToBase64(blob: Blob): Promise<string> {
+  if (blob.size > MAX_AUDIO_BASE64_BYTES) {
+    throw new Error(`Audio blob exceeds 15 MB limit (${blob.size} bytes)`);
+  }
+  const buf =
+    typeof blob.arrayBuffer === 'function'
+      ? await blob.arrayBuffer()
+      : await new Response(blob).arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  if (bytes.byteLength > MAX_AUDIO_BASE64_BYTES) {
+    throw new Error(`Audio buffer exceeds 15 MB limit (${bytes.byteLength} bytes)`);
+  }
+  let binary = '';
+  const CHUNK_SIZE = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK_SIZE) {
+    const slice = bytes.subarray(i, Math.min(i + CHUNK_SIZE, bytes.length));
+    let chunkStr = '';
+    for (let j = 0; j < slice.length; j++) {
+      chunkStr += String.fromCharCode(slice[j]);
+    }
+    binary += chunkStr;
+  }
+  return btoa(binary);
+}
+
 export interface BackendApiTransportOptions {
   baseUrl: string;
   getAuthToken?: () => string | null;
   fetchImpl?: typeof fetch;
   fallbackToLocalOnOffline?: boolean;
+  onRefreshedToken?: (token: string, response: Response) => void;
 }
 
 /**
  * Pluggable Phase 4 BackendApiTransport (`/api/v1/ai/*`).
- * Automatically degrades to local 3-tier transport when offline if `fallbackToLocalOnOffline !== false`.
+ * Automatically degrades to local 3-tier transport when offline, unauthenticated (401),
+ * quota-limited (429), or circuit-broken (503) if `fallbackToLocalOnOffline !== false`.
  */
 export function createBackendApiTransport(options: BackendApiTransportOptions): AiTransport {
   const localFallback = createLocalThreeTierTransport();
@@ -1071,6 +1133,10 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
       headers,
       body: JSON.stringify(payload),
     });
+    const refreshed = resp.headers?.get?.('X-Auth-Refreshed-Token');
+    if (refreshed && refreshed.trim()) {
+      options.onRefreshedToken?.(refreshed.trim(), resp);
+    }
     if (!resp.ok) {
       throw new Error(`BackendApiTransport HTTP ${resp.status} on ${path}`);
     }
@@ -1082,7 +1148,44 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
 
     async evaluateSentenceOrTranslation(req) {
       try {
-        return await postJson<AiSentenceEvalResult>('/api/v1/ai/sentence-eval', req);
+        const res = await postJson<AiSentenceEvalResult>('/api/v1/ai/sentence-eval', req);
+        const trimmed = req.userEn.trim();
+        const redlines = trimmed ? checkSentenceGrammarRedlines(trimmed) : [];
+        const clipboardPrompt = res.clipboardPrompt || buildSentenceEvalClipboardPrompt(req);
+        const correctedEn = (res.correctedEn || req.referenceEn || '').trim() || req.referenceEn;
+        const minimalDiff =
+          Array.isArray(res.minimalDiff) && res.minimalDiff.length > 0
+            ? res.minimalDiff
+            : computeWordMinimalDiff(req.userEn, correctedEn);
+
+        const atomSet = new Set<string>(res.clinicAtomIds || []);
+        const errorTagSet = new Set<ErrorTag>(res.errorTags || []);
+        for (const rl of redlines) {
+          for (const a of rl.clinicAtomIds) atomSet.add(a);
+          errorTagSet.add(rl.errorTag);
+        }
+
+        const finalVerdict: AiSentenceEvalResult['verdict'] =
+          redlines.length > 0 && res.verdict === 'pass' ? 'needs_fix' : res.verdict;
+        const redlinePrefix =
+          redlines.length > 0
+            ? redlines.map((r) => `${r.titleZh}：${r.messageZh}`).join(' ')
+            : '';
+        const feedbackZh =
+          redlinePrefix && !res.feedbackZh.includes(redlines[0].titleZh)
+            ? `${redlinePrefix}\n${res.feedbackZh}`
+            : res.feedbackZh;
+
+        return {
+          ...res,
+          verdict: finalVerdict,
+          feedbackZh,
+          correctedEn,
+          minimalDiff,
+          clinicAtomIds: Array.from(atomSet),
+          errorTags: errorTagSet.size > 0 ? Array.from(errorTagSet) : res.errorTags,
+          clipboardPrompt,
+        };
       } catch (err) {
         if (allowFallback && localFallback.evaluateSentenceOrTranslation) {
           return await localFallback.evaluateSentenceOrTranslation(req);
@@ -1103,12 +1206,63 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
     },
 
     async evaluateSpeaking(req) {
+      // Deterministic acoustic silence guard BEFORE hitting cloud network (0 tokens spent)
+      if (isAcousticSilenceBlocked(req.vadMetrics)) {
+        return buildAcousticSilenceBlockedResult(req);
+      }
       try {
-        const { audioBlob: _blob, ...serializable } = req;
-        return await postJson<AiSpeakingEvalResult>('/api/v1/ai/speaking-eval', {
+        const { audioBlob, remoteAudioKey, ...serializable } = req;
+        const payload: Record<string, unknown> = {
           ...serializable,
-          hasAudioBlob: Boolean(req.audioBlob),
-        });
+          hasAudioBlob: Boolean(audioBlob),
+        };
+        if (
+          !(req.mediaId && remoteAudioKey) &&
+          audioBlob &&
+          audioBlob.size > 0 &&
+          audioBlob.size <= MAX_AUDIO_BASE64_BYTES
+        ) {
+          try {
+            payload.audioBase64 = await blobToBase64(audioBlob);
+            payload.audioMimeType = audioBlob.type || 'audio/webm';
+          } catch {
+            // Non-blocking: fall back to VAD + transcript payload if base64 encoding fails
+          }
+        }
+
+        const res = await postJson<AiSpeakingEvalResult>('/api/v1/ai/speaking-eval', payload);
+        const verbatimTranscript =
+          (typeof res.verbatimTranscript === 'string' && res.verbatimTranscript.trim()) ||
+          (typeof res.speakingReview?.verbatimTranscript === 'string' &&
+            res.speakingReview.verbatimTranscript.trim()) ||
+          undefined;
+        const pronunciationFixes =
+          Array.isArray(res.pronunciationFixes) && res.pronunciationFixes.length > 0
+            ? res.pronunciationFixes
+            : Array.isArray(res.speakingReview?.pronunciationFixes) &&
+                res.speakingReview.pronunciationFixes.length > 0
+              ? res.speakingReview.pronunciationFixes
+              : undefined;
+        const normalizedReview: AiSpeakingReview | undefined = res.speakingReview
+          ? {
+              ...res.speakingReview,
+              ...(verbatimTranscript ? { verbatimTranscript } : {}),
+              ...(pronunciationFixes ? { pronunciationFixes } : {}),
+            }
+          : undefined;
+
+        return {
+          ...res,
+          vadMetrics: res.vadMetrics || req.vadMetrics,
+          verbatimTranscript,
+          pronunciationFixes,
+          speakingReview: normalizedReview,
+          upgradedExpressions:
+            Array.isArray(res.upgradedExpressions) && res.upgradedExpressions.length > 0
+              ? res.upgradedExpressions
+              : normalizedReview?.upgradedExpressions || [],
+          clinicAtomIds: Array.isArray(res.clinicAtomIds) ? res.clinicAtomIds : [],
+        };
       } catch (err) {
         if (allowFallback && localFallback.evaluateSpeaking) {
           return await localFallback.evaluateSpeaking(req);
@@ -1165,6 +1319,37 @@ export function getAiGatewayTransport(): AiTransport {
 
 export function resetAiGatewayTransport(): void {
   activeTransport = defaultLocalTransport;
+}
+
+export interface BindAiGatewayAuthOptions {
+  fetchImpl?: typeof fetch;
+  apiBaseUrl?: string;
+}
+
+export function syncAiGatewayTransportWithAuth(opts?: BindAiGatewayAuthOptions): AiTransport {
+  const session = getCloudAuthSession();
+  if (!session?.token) {
+    resetAiGatewayTransport();
+    return getAiGatewayTransport();
+  }
+  const transport = createBackendApiTransport({
+    baseUrl: resolveCloudApiBaseUrl(opts?.apiBaseUrl ?? session.apiBaseUrl),
+    getAuthToken: getCloudAuthToken,
+    fetchImpl: (input, init) => (opts?.fetchImpl ?? getSyncFetchImpl())(input, init),
+    fallbackToLocalOnOffline: true,
+    onRefreshedToken: (_token, resp) => {
+      applyRefreshedTokenHeader(resp);
+    },
+  });
+  setAiGatewayTransport(transport);
+  return transport;
+}
+
+export function bindAiGatewayToCloudAuth(opts?: BindAiGatewayAuthOptions): () => void {
+  syncAiGatewayTransportWithAuth(opts);
+  return subscribeCloudAuth(() => {
+    syncAiGatewayTransportWithAuth(opts);
+  });
 }
 
 export function createAiGateway(explicitTransport?: AiTransport): AiGateway {

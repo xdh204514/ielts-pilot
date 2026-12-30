@@ -307,6 +307,15 @@ export const AiEssayReviewSchema = z.object({
 
 export type AiEssayReview = z.infer<typeof AiEssayReviewSchema>;
 
+export const SpeakingPronunciationFixSchema = z.object({
+  wordOrPhrase: z.string().min(1),
+  issueZh: z.string().min(1),
+  tipZh: z.string().min(1),
+  timestampHint: z.string().optional(),
+});
+
+export type SpeakingPronunciationFix = z.infer<typeof SpeakingPronunciationFixSchema>;
+
 export const AiSpeakingReviewSchema = z.object({
   fluencyAndCoherence: z.object({
     band: BandScoreStringSchema,
@@ -323,9 +332,12 @@ export const AiSpeakingReviewSchema = z.object({
     comment: z.string().min(1),
     evidence: z.string().default(''),
   }),
+  pronunciationBand: BandScoreStringSchema.optional(),
   pronunciationNote: z
     .string()
     .default('基于文字转写无法评估发音与语调（Pronunciation 不予评分）'),
+  verbatimTranscript: z.string().optional(),
+  pronunciationFixes: z.array(SpeakingPronunciationFixSchema).optional(),
   upgradedExpressions: z
     .array(z.object({ phrase: z.string().min(1), zh: z.string().min(1) }))
     .default([]),

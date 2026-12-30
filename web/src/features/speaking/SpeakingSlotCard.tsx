@@ -7,9 +7,14 @@ import {
   buildSpeakingReviewPromptForClipboard,
   isByokConfigured,
   parseDirtySpeakingReviewText,
-  runDirectApiSpeakingReview,
 } from '../../providers/aiCoach';
-import type { AiSpeakingReview, SpeakingTakeRecord } from '../../types/pack';
+import { aiGateway } from '../../services/aiGateway';
+import { isCloudLoggedIn, subscribeCloudAuth } from '../../sync/authClient';
+import type {
+  AiSpeakingReview,
+  LocalAcousticVadMetrics,
+  SpeakingTakeRecord,
+} from '../../types/pack';
 
 export interface SpeakingSlotDefinition {
   key: string;
@@ -45,6 +50,26 @@ function isMimePlayable(mimeType: string): boolean {
   return probe.canPlayType(mimeType) !== '' || probe.canPlayType(cleanMime) !== '';
 }
 
+const FILLER_SPLIT_RE = /\b(you\s+know|um+|uh+|er+|ah+|like)\b/gi;
+const FILLER_EXACT_RE = /^(?:you\s+know|um+|uh+|er+|ah+|like)$/i;
+
+function renderVerbatimWithFillers(text: string): React.ReactNode {
+  const parts = text.split(FILLER_SPLIT_RE);
+  return parts.map((part, idx) =>
+    FILLER_EXACT_RE.test(part) ? (
+      <mark
+        key={idx}
+        data-filler-token="true"
+        className="px-1 py-0.5 mx-0.5 rounded bg-amber-200/80 dark:bg-amber-500/30 text-amber-950 dark:text-amber-100 font-semibold"
+      >
+        {part}
+      </mark>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
+}
+
 export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
   slot,
   takes,
@@ -70,6 +95,7 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
 
   const [firstUrl, setFirstUrl] = useState<string | null>(null);
   const [latestUrl, setLatestUrl] = useState<string | null>(null);
+  const [loadingRemoteAudio, setLoadingRemoteAudio] = useState(false);
   const [transcriptDraft, setTranscriptDraft] = useState('');
   const [showAiPanel, setShowAiPanel] = useState(false);
   const [showAngleHint, setShowAngleHint] = useState(false);
@@ -82,6 +108,14 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
     () => latestTake?.lastReview ?? null
   );
   const [aiBusy, setAiBusy] = useState(false);
+  const [cloudLoggedIn, setCloudLoggedIn] = useState(() => isCloudLoggedIn());
+
+  useEffect(() => {
+    setCloudLoggedIn(isCloudLoggedIn());
+    return subscribeCloudAuth((session) => {
+      setCloudLoggedIn(Boolean(session?.token));
+    });
+  }, []);
 
   useEffect(() => {
     setAiReview(latestTake?.lastReview ?? null);
@@ -103,16 +137,50 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
             ? await db.audioBlobs.get(latestMediaId)
             : firstAudio;
 
+        let firstBlob: Blob | null = firstAudio?.blob ?? null;
+        let latestBlob: Blob | null = latestAudio?.blob ?? null;
+
+        const needFirstRemote = Boolean(
+          !firstBlob && firstMediaId && !firstTake?.hasLocalBlob && firstTake?.remoteAudioKey
+        );
+        const needLatestRemote = Boolean(
+          latestMediaId &&
+            latestMediaId !== firstMediaId &&
+            !latestBlob &&
+            !latestTake?.hasLocalBlob &&
+            latestTake?.remoteAudioKey
+        );
+
+        if (needFirstRemote || needLatestRemote) {
+          if (active) setLoadingRemoteAudio(true);
+          try {
+            const { fetchRemoteAudioBlob } = await import('../../sync/mediaSync');
+            if (needFirstRemote && firstMediaId) {
+              firstBlob = await fetchRemoteAudioBlob(firstMediaId);
+            }
+            if (needLatestRemote && latestMediaId) {
+              latestBlob = await fetchRemoteAudioBlob(latestMediaId);
+            } else if (latestMediaId === firstMediaId) {
+              latestBlob = firstBlob;
+            }
+          } catch {
+            // Non-blocking cloud audio fallback
+          } finally {
+            if (active) setLoadingRemoteAudio(false);
+          }
+        }
+
         if (!active) return;
-        u1 = firstAudio?.blob ? URL.createObjectURL(firstAudio.blob) : null;
+        u1 = firstBlob ? URL.createObjectURL(firstBlob) : null;
         u2 =
-          latestAudio?.blob && latestMediaId !== firstMediaId
-            ? URL.createObjectURL(latestAudio.blob)
+          latestBlob && latestMediaId !== firstMediaId
+            ? URL.createObjectURL(latestBlob)
             : u1;
         setFirstUrl(u1);
         setLatestUrl(u2);
       } catch {
         if (active) {
+          setLoadingRemoteAudio(false);
           setFirstUrl(null);
           setLatestUrl(null);
         }
@@ -122,23 +190,35 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
     void loadBlobs();
     return () => {
       active = false;
-      if (u1) URL.revokeObjectURL(u1);
-      if (u2 && u2 !== u1) URL.revokeObjectURL(u2);
+      const revoke1 = u1;
+      const revoke2 = u2;
+      if (revoke1 || revoke2) {
+        setTimeout(() => {
+          if (revoke1) URL.revokeObjectURL(revoke1);
+          if (revoke2 && revoke2 !== revoke1) URL.revokeObjectURL(revoke2);
+        }, 1000);
+      }
     };
   }, [
     firstTake?.takeId,
     firstTake?.mediaId,
     firstTake?.hasLocalBlob,
+    firstTake?.remoteAudioKey,
     latestTake?.takeId,
     latestTake?.mediaId,
     latestTake?.hasLocalBlob,
+    latestTake?.remoteAudioKey,
     latestTake?.transcript,
   ]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const persistLatestReview = async (review: AiSpeakingReview) => {
+  const persistLatestReview = async (
+    review: AiSpeakingReview,
+    overrideTranscript?: string
+  ) => {
     if (!latestTake) return;
     await db.speakingTakes.update(latestTake.takeId, {
       lastReview: review,
+      ...(overrideTranscript ? { transcript: overrideTranscript } : {}),
       vadMetrics: latestTake.vadMetrics,
       updatedAt: nextMonotonicTimestamp(latestTake.updatedAt),
     });
@@ -182,23 +262,99 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
   };
 
   const handleDirectSpeakingReview = async () => {
-    if (transcriptDraft.trim().length < 10) {
+    if (!latestTake) {
+      onNotify('请先录制一段口语回答再请求诊断');
+      return;
+    }
+    const cleanDraft = transcriptDraft.trim();
+    const mediaId = latestTake.mediaId || latestTake.takeId;
+    const audioRec = await db.audioBlobs.get(mediaId);
+    const audioBlob = audioRec?.blob;
+    const hasAudio = Boolean(audioBlob || latestTake.remoteAudioKey);
+
+    if (!cloudLoggedIn && cleanDraft.length < 10) {
       onNotify('请先补充英文转写文本再请求诊断');
       return;
     }
+    if (cloudLoggedIn && !hasAudio && cleanDraft.length < 10) {
+      onNotify('未找到可分析的录音，请重新录制或补充英文转写文本');
+      return;
+    }
+
+    const dur = Math.max(1, latestTake.durationSec || 15);
+    const fallbackVad: LocalAcousticVadMetrics = {
+      totalDurationSec: dur,
+      voicedDurationSec: Math.max(1.2, Number((dur * 0.78).toFixed(1))),
+      voicedRatio: 0.78,
+      pauseCountOver350Ms: Math.max(0, Math.floor(dur / 12)),
+      maxPauseMs: 500,
+    };
+
+    setShowAiPanel(true);
     setAiBusy(true);
     try {
-      const res = await runDirectApiSpeakingReview({
+      const res = await aiGateway.evaluateSpeaking({
+        trackId: latestTake.trackId || 'ielts',
         partLabel: slot.label,
         promptText: slot.promptText,
-        transcript: transcriptDraft,
-        durationSec: latestTake?.durationSec,
+        vadMetrics: latestTake.vadMetrics || fallbackVad,
+        audioBlob,
+        mediaId: latestTake.mediaId,
+        remoteAudioKey: latestTake.remoteAudioKey,
+        transcript: cleanDraft || undefined,
       });
-      setAiReview(res);
-      await persistLatestReview(res);
-      onNotify('口语转写三维诊断完成并已保存');
+
+      if (res.silenceBlocked) {
+        onNotify(res.feedbackZh || '有效发声时长不足，请重新开口录制后再评估。');
+        return;
+      }
+
+      const verbatim =
+        res.verbatimTranscript || res.speakingReview?.verbatimTranscript || undefined;
+      const fixes =
+        res.pronunciationFixes && res.pronunciationFixes.length > 0
+          ? res.pronunciationFixes
+          : res.speakingReview?.pronunciationFixes;
+
+      if (res.speakingReview) {
+        const mergedReview: AiSpeakingReview = {
+          ...res.speakingReview,
+          ...(verbatim ? { verbatimTranscript: verbatim } : {}),
+          ...(fixes && fixes.length > 0 ? { pronunciationFixes: fixes } : {}),
+          upgradedExpressions:
+            res.speakingReview.upgradedExpressions?.length
+              ? res.speakingReview.upgradedExpressions
+              : res.upgradedExpressions || [],
+        };
+        setAiReview(mergedReview);
+        const shouldFillTranscript = Boolean(verbatim && !cleanDraft);
+        if (shouldFillTranscript && verbatim) {
+          setTranscriptDraft(verbatim);
+        }
+        await persistLatestReview(
+          mergedReview,
+          shouldFillTranscript ? verbatim : undefined
+        );
+        onNotify(
+          mergedReview.pronunciationBand || (fixes && fixes.length > 0)
+            ? '云端多模态口语诊断完成（含逐词转写与发音纠错），已保存'
+            : '口语诊断完成并已保存'
+        );
+      } else {
+        if (verbatim && !cleanDraft) {
+          setTranscriptDraft(verbatim);
+          await db.speakingTakes.update(latestTake.takeId, {
+            transcript: verbatim,
+            updatedAt: nextMonotonicTimestamp(latestTake.updatedAt),
+          });
+        }
+        onNotify(
+          res.feedbackZh ||
+            '已完成本地声学采样；当前未连上云端/直连模型，可复制指令贴给外部 AI 诊断。'
+        );
+      }
     } catch (err) {
-      onNotify('直连诊断未成功：' + (err instanceof Error ? err.message : String(err)));
+      onNotify('口语诊断未成功：' + (err instanceof Error ? err.message : String(err)));
     } finally {
       setAiBusy(false);
     }
@@ -304,6 +460,8 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                 </div>
                 {firstUrl && isMimePlayable(firstTake.mimeType) ? (
                   <audio controls src={firstUrl} className="h-8 w-full" />
+                ) : loadingRemoteAudio && firstTake.remoteAudioKey ? (
+                  <div className="text-blue-600 dark:text-blue-400">☁️ 正在从云端拉取录音...</div>
                 ) : (
                   <div className="text-amber-600">该录音（{firstTake.mimeType}）在本设备上无法直接播放</div>
                 )}
@@ -319,6 +477,8 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                 </div>
                 {latestUrl && isMimePlayable(latestTake.mimeType) ? (
                   <audio controls src={latestUrl} className="h-8 w-full" />
+                ) : loadingRemoteAudio && latestTake.remoteAudioKey ? (
+                  <div className="text-blue-600 dark:text-blue-400">☁️ 正在从云端拉取录音...</div>
                 ) : (
                   <div className="text-amber-600">该录音（{latestTake.mimeType}）在本设备上无法直接播放</div>
                 )}
@@ -331,6 +491,8 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
               </span>
               {latestUrl && isMimePlayable(latestTake.mimeType) ? (
                 <audio controls src={latestUrl} className="h-8 w-full max-w-sm" />
+              ) : loadingRemoteAudio && latestTake.remoteAudioKey ? (
+                <span className="text-blue-600 dark:text-blue-400">☁️ 正在从云端拉取录音...</span>
               ) : (
                 <span className="text-amber-600">该录音在本设备上无法直接播放</span>
               )}
@@ -399,16 +561,25 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
               )}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] text-amber-700 dark:text-amber-300 font-bold">
-                  ⚠️ 基于文字无法评估发音（Pronunciation 不打分）· AI 分数仅供参考，误差可达 ±1 分
+                  {cloudLoggedIn
+                    ? '✨ 已开启云端多模态诊断：可直接听录音输出逐词转写与发音纠错 · AI 分数仅供参考'
+                    : '⚠️ 基于文字无法评估发音（Pronunciation 不打分）· AI 分数仅供参考，误差可达 ±1 分'}
                 </span>
-                {isByokConfigured() && (
+                {(cloudLoggedIn || isByokConfigured()) && (
                   <button
                     type="button"
+                    data-speaking-ai-eval-btn="true"
                     disabled={aiBusy}
                     onClick={() => void handleDirectSpeakingReview()}
-                    className="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold"
+                    className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold"
                   >
-                    {aiBusy ? '诊断中...' : '⚡ 直连个人模型诊断'}
+                    {aiBusy
+                      ? '诊断中...'
+                      : cloudLoggedIn && (latestUrl || latestTake.remoteAudioKey)
+                        ? '✨ 云端多模态口语诊断（含逐词转写与发音纠错）'
+                        : cloudLoggedIn
+                          ? '✨ 云端口语诊断'
+                          : '⚡ 直连个人模型诊断'}
                   </button>
                 )}
               </div>
@@ -441,20 +612,138 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
               </div>
 
               {aiReview && (
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
-                  <div className="font-bold text-amber-600">{aiReview.pronunciationNote}</div>
-                  <div>
-                    <strong>1. 流利与连贯 ({aiReview.fluencyAndCoherence.band}):</strong>{' '}
-                    {aiReview.fluencyAndCoherence.comment}
+                <div
+                  data-speaking-ai-review-card="true"
+                  className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    {aiReview.pronunciationBand && (
+                      <span
+                        data-pronunciation-band="true"
+                        className="px-2 py-0.5 rounded-full bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 font-extrabold"
+                      >
+                        发音与语调 ({aiReview.pronunciationBand})
+                      </span>
+                    )}
+                    <span className="font-bold text-amber-600 dark:text-amber-400">
+                      {aiReview.pronunciationNote}
+                    </span>
                   </div>
-                  <div>
-                    <strong>2. 词汇资源 ({aiReview.lexicalResource.band}):</strong>{' '}
-                    {aiReview.lexicalResource.comment}
+                  <div className="space-y-1">
+                    <div>
+                      <strong>1. 流利与连贯 ({aiReview.fluencyAndCoherence.band}):</strong>{' '}
+                      {aiReview.fluencyAndCoherence.comment}
+                    </div>
+                    <div>
+                      <strong>2. 词汇资源 ({aiReview.lexicalResource.band}):</strong>{' '}
+                      {aiReview.lexicalResource.comment}
+                    </div>
+                    <div>
+                      <strong>3. 语法广度与准确度 ({aiReview.grammaticalRangeAndAccuracy.band}):</strong>{' '}
+                      {aiReview.grammaticalRangeAndAccuracy.comment}
+                    </div>
                   </div>
-                  <div>
-                    <strong>3. 语法广度与准确度 ({aiReview.grammaticalRangeAndAccuracy.band}):</strong>{' '}
-                    {aiReview.grammaticalRangeAndAccuracy.comment}
-                  </div>
+
+                  {aiReview.verbatimTranscript && (
+                    <div
+                      data-verbatim-transcript="true"
+                      className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1"
+                    >
+                      <div className="font-bold text-slate-700 dark:text-slate-200">
+                        🎙️ 含语气词逐词转写
+                      </div>
+                      <p className="font-serif text-sm leading-6 text-slate-800 dark:text-slate-100">
+                        {renderVerbatimWithFillers(aiReview.verbatimTranscript)}
+                      </p>
+                    </div>
+                  )}
+
+                  {aiReview.pronunciationFixes && aiReview.pronunciationFixes.length > 0 && (
+                    <div
+                      data-pronunciation-fixes="true"
+                      className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-500/25 space-y-2"
+                    >
+                      <div className="font-bold text-indigo-700 dark:text-indigo-300">
+                        🔊 发音与重音纠错清单
+                      </div>
+                      <ul className="space-y-1.5">
+                        {aiReview.pronunciationFixes.map((fix, idx) => (
+                          <li
+                            key={`${fix.wordOrPhrase}-${idx}`}
+                            className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-0.5"
+                          >
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-mono font-extrabold text-slate-900 dark:text-white">
+                                {fix.wordOrPhrase}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  playPronunciation({
+                                    text: fix.wordOrPhrase,
+                                    rate: 0.9,
+                                    accent: 'en-GB',
+                                  })
+                                }
+                                className="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold hover:border-indigo-500"
+                              >
+                                🔊 听读音
+                              </button>
+                              {fix.timestampHint && (
+                                <span className="font-mono text-[11px] text-slate-500">
+                                  @{fix.timestampHint}
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-rose-700 dark:text-rose-300">
+                              问题：{fix.issueZh}
+                            </div>
+                            <div className="text-emerald-700 dark:text-emerald-300">
+                              纠音建议：{fix.tipZh}
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {aiReview.upgradedExpressions && aiReview.upgradedExpressions.length > 0 && (
+                    <div
+                      data-upgraded-expressions="true"
+                      className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-500/25 space-y-1.5"
+                    >
+                      <div className="font-bold text-emerald-700 dark:text-emerald-300">
+                        ✨ 地道表达升级建议
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {aiReview.upgradedExpressions.map((expr, idx) => (
+                          <span
+                            key={`${expr.phrase}-${idx}`}
+                            className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25"
+                          >
+                            <span className="font-mono font-bold text-slate-900 dark:text-white">
+                              {expr.phrase}
+                            </span>
+                            <span className="text-slate-600 dark:text-slate-300">{expr.zh}</span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                playPronunciation({
+                                  text: expr.phrase,
+                                  rate: 0.95,
+                                  accent: 'en-GB',
+                                })
+                              }
+                              aria-label={`朗读 ${expr.phrase}`}
+                              className="text-emerald-700 dark:text-emerald-300 hover:underline"
+                            >
+                              🔊
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

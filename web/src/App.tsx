@@ -354,6 +354,63 @@ export const App: React.FC = () => {
     };
   }, [booting, manifest, activeTrackId]);
 
+  // Non-blocking lazy cloud sync bootstrap after first paint when logged in (keeps app-v8 entry lean)
+  useEffect(() => {
+    if (booting) return;
+    let cancelled = false;
+    let stopAutoSync: (() => void) | null = null;
+    try {
+      if (
+        typeof localStorage === 'undefined' ||
+        !localStorage.getItem('ielts_pilot_cloud_auth_v9')
+      ) {
+        return;
+      }
+    } catch {
+      return;
+    }
+
+    void import('./sync/syncEngine')
+      .then((mod) => {
+        if (cancelled) return;
+        mod.installSyncOutboxHooks();
+        stopAutoSync = mod.startAutoSyncLifecycle();
+        void mod.syncNow().catch(() => {
+          // Non-blocking background cloud sync (Guardrails §2.4)
+        });
+      })
+      .catch(() => {
+        // Non-blocking lazy chunk load
+      });
+
+    return () => {
+      cancelled = true;
+      stopAutoSync?.();
+    };
+  }, [booting]);
+
+  // Non-blocking lazy Cloud Auth <-> AiGateway auto-switch binding after first paint
+  // Runs even if initially logged out so logging in later via AccountSyncPanel immediately enables BackendApiTransport
+  useEffect(() => {
+    if (booting) return;
+    let cancelled = false;
+    let unsubAi: (() => void) | null = null;
+
+    void import('./services/aiGateway')
+      .then((mod) => {
+        if (cancelled) return;
+        unsubAi = mod.bindAiGatewayToCloudAuth();
+      })
+      .catch(() => {
+        // Non-blocking lazy chunk load
+      });
+
+    return () => {
+      cancelled = true;
+      unsubAi?.();
+    };
+  }, [booting]);
+
   useEffect(() => {
     stopAllAudio();
   }, [route]);
