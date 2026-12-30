@@ -549,7 +549,7 @@ describe('F-B Writing Dictogloss Reconstruction (B1) & Revision Loop (B2)', () =
         if (shouldFailCloud) {
           throw new TutorFallbackRequiredError(
             'api_error',
-            '⚠️ 云端 AI 暂未调通（GEMINI_UPSTREAM_ERROR: Quota exceeded），已自动回退本地诊断：可使用免 Key 剪贴板批改指令完成外部精批。',
+            '云端 AI 暂未调通（GEMINI_UPSTREAM_ERROR: Quota exceeded），已自动回退本地诊断：可使用免 Key 剪贴板批改指令完成外部精批。',
             'MOCK_CLIPBOARD_PROMPT'
           );
         }
@@ -622,7 +622,7 @@ describe('F-B Writing Dictogloss Reconstruction (B1) & Revision Loop (B2)', () =
       await flushUi(6);
 
       expect(
-        notifications.some((m) => m.includes('⚠️ 云端 AI 暂未调通') && m.includes('Quota exceeded'))
+        notifications.some((m) => m.includes('云端 AI 暂未调通') && m.includes('Quota exceeded'))
       ).toBe(true);
       expect(host!.textContent).toContain('1. 复制本文批改指令');
     } finally {

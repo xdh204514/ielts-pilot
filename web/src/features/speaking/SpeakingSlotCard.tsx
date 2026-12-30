@@ -1,5 +1,22 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
-import { ClipboardList, Cloud, Sparkles } from 'lucide-react';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ClipboardList,
+  Cloud,
+  FileText,
+  History,
+  Lightbulb,
+  Mic,
+  Pin,
+  Radio,
+  Sparkles,
+  Square,
+  Volume2,
+  Zap,
+} from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { AiEngineBadge } from '../../components/AiEngineBadge';
 import { LookupText } from '../../components/LookupText';
@@ -71,7 +88,7 @@ function renderVerbatimWithFillers(text: string): React.ReactNode {
       <mark
         key={idx}
         data-filler-token="true"
-        className="px-1 py-0.5 mx-0.5 rounded bg-amber-200/80 dark:bg-amber-500/30 text-amber-950 dark:text-amber-100 font-semibold"
+        className="px-1 py-0.5 mx-0.5 rounded-sm bg-[var(--status-warning)]/18 text-[var(--status-warning)] font-medium"
       >
         {part}
       </mark>
@@ -393,28 +410,30 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
 
   return (
     <div
-      className={`p-4 rounded-2xl border bg-slate-50/70 dark:bg-slate-950/60 space-y-3 text-xs ${
-        isRecording ? 'border-2 border-rose-500' : 'border-slate-200 dark:border-slate-800'
+      className={`py-4 space-y-3.5 text-xs sm:text-sm ${
+        isRecording ? 'border-l-2 border-[var(--status-danger)] pl-4' : ''
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1 flex-1 min-w-0">
+        <div className="space-y-1.5 flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-extrabold text-sm">{slot.label}</span>
+            <span className="font-semibold text-sm text-[var(--ink-primary)]">{slot.label}</span>
             <button
               type="button"
               onClick={() => playPronunciation({ text: slot.promptText, rate: 1.0, accent: 'en-GB' })}
-              className="px-2.5 py-0.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+              className="btn-editorial-secondary min-h-[32px] px-2.5 py-1 text-xs inline-flex items-center gap-1.5"
             >
-              🔊 听考官提问
+              <Volume2 className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+              <span>听考官提问</span>
             </button>
             {takes.length > 0 && (
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold">
-                ✓ 累计录制 {takes.length} 版（保留最近 5 版 + 钉住起点）
+              <span className="text-xs text-[var(--status-success)] font-medium inline-flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>累计录制 {takes.length} 版（保留最近 5 版 + 钉住起点）</span>
               </span>
             )}
           </div>
-          <div className="font-semibold text-slate-800 dark:text-slate-200">
+          <div className="font-editorial-serif text-[16.5px] leading-[1.68] text-[var(--ink-primary)]">
             <LookupText text={slot.promptText} />
           </div>
           {slot.hint && (
@@ -422,12 +441,22 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAngleHint((v) => !v)}
-                className="text-[11px] font-bold text-amber-700 dark:text-amber-300 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--brand-text)] hover:underline"
               >
-                {showAngleHint ? '隐藏思路角度提示 ▲' : '💡 需要思路角度提示？点此展开（默认隐藏防透题）'}
+                <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>
+                  {showAngleHint
+                    ? '隐藏思路角度提示'
+                    : '需要思路角度提示？点此展开（默认隐藏防透题）'}
+                </span>
+                {showAngleHint ? (
+                  <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                )}
               </button>
               {showAngleHint && (
-                <div className="mt-1 p-2 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-500/25 text-slate-600 dark:text-slate-300">
+                <div className="mt-1.5 border-l-2 border-[var(--status-warning)] pl-3 py-0.5 text-xs text-[var(--ink-secondary)] leading-relaxed">
                   {slot.hint}
                 </div>
               )}
@@ -440,87 +469,121 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
             <button
               type="button"
               onClick={onStopRecord}
-              className={`px-4 py-2 rounded-xl font-extrabold animate-pulse ${
+              className={`min-h-[44px] px-5 py-2 rounded-[10px] text-sm font-medium inline-flex items-center gap-1.5 animate-pulse ${
                 isWarningLast10s
-                  ? 'bg-amber-500 text-slate-950'
-                  : 'bg-rose-600 text-white'
+                  ? 'bg-[var(--status-warning)] text-white'
+                  : 'bg-[var(--status-danger)] text-white'
               }`}
             >
-              ⏹ 停止保存 ({recSeconds}s / {slot.maxSec}s{isWarningLast10s ? ' · 即将到时' : ''})
+              <Square className="w-3.5 h-3.5 stroke-[1.75] fill-current" aria-hidden="true" />
+              <span>
+                停止保存 ({recSeconds}s / {slot.maxSec}s{isWarningLast10s ? ' · 即将到时' : ''})
+              </span>
             </button>
           ) : (
             <button
               type="button"
               disabled={anySlotRecording}
               onClick={onStartRecord}
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-extrabold"
+              className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-40 text-white text-sm font-medium inline-flex items-center gap-1.5 transition"
             >
-              🎙️ {latestTake ? `再录一版 (限 ${slot.maxSec}s)` : `开始录音 (限 ${slot.maxSec}s)`}
+              <Mic className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              <span>
+                {latestTake ? `再录一版 (限 ${slot.maxSec}s)` : `开始录音 (限 ${slot.maxSec}s)`}
+              </span>
             </button>
           )}
         </div>
       </div>
 
       {isRecording && liveTranscript && (
-        <div className="p-2.5 rounded-xl bg-blue-600/8 border border-blue-500/20 font-serif text-slate-700 dark:text-slate-200">
-          🎤 实时语音识别：{liveTranscript}
+        <div className="border-l-2 border-[var(--brand-text)] pl-3.5 py-1 space-y-0.5">
+          <div className="text-xs font-medium text-[var(--ink-muted)] inline-flex items-center gap-1.5">
+            <Radio className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-danger)]" aria-hidden="true" />
+            <span>实时语音识别</span>
+          </div>
+          <div className="font-editorial-serif text-[16px] leading-[1.68] text-[var(--ink-primary)]">
+            {liveTranscript}
+          </div>
         </div>
       )}
 
       {/* E4: Side-by-side First Baseline vs Latest Take Players */}
       {latestTake && (
-        <div className="space-y-2.5 pt-1">
+        <div className="space-y-3.5 pt-2">
           {hasComparison && firstTake ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
-                <div className="flex items-center justify-between font-bold text-slate-600 dark:text-slate-300">
-                  <span>📌 第一次（起点基线）</span>
-                  <span className="font-mono">{firstTake.durationSec}s</span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:divide-x md:divide-[var(--border-hairline)] py-3 border-y border-[var(--border-hairline)]">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-secondary)]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Pin className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>第一次（起点基线）</span>
+                  </span>
+                  <span className="font-mono tabular-nums">{firstTake.durationSec}s</span>
                 </div>
                 {firstUrl && isMimePlayable(firstTake.mimeType) ? (
-                  <audio controls src={firstUrl} className="h-8 w-full" />
+                  <audio controls src={firstUrl} className="h-9 w-full" />
                 ) : loadingRemoteAudio && firstTake.remoteAudioKey ? (
-                  <div className="text-blue-600 dark:text-blue-400">☁️ 正在从云端拉取录音...</div>
+                  <div className="text-xs text-[var(--brand-text)] inline-flex items-center gap-1.5">
+                    <Cloud className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>正在从云端拉取录音...</span>
+                  </div>
                 ) : (
-                  <div className="text-amber-600">该录音（{firstTake.mimeType}）在本设备上无法直接播放</div>
+                  <div className="text-xs text-[var(--status-warning)]">
+                    该录音（{firstTake.mimeType}）在本设备上无法直接播放
+                  </div>
                 )}
               </div>
 
-              <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-500/40 space-y-1.5">
-                <div className="flex items-center justify-between font-bold text-emerald-700 dark:text-emerald-300">
-                  <span>🚀 最近一次（第 {takes.length} 版）</span>
-                  <span className="font-mono">
+              <div className="space-y-2 md:pl-4 pt-3 md:pt-0 border-t md:border-t-0 border-[var(--border-hairline)]">
+                <div className="flex items-center justify-between text-xs font-medium text-[var(--status-success)]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <History className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>最近一次（第 {takes.length} 版）</span>
+                  </span>
+                  <span className="font-mono tabular-nums">
                     {latestTake.durationSec}s ({durDelta >= 0 ? `+${durDelta}s` : `${durDelta}s`}
                     {wordDelta !== null ? ` · ${wordDelta >= 0 ? `+${wordDelta}` : wordDelta} 词` : ''})
                   </span>
                 </div>
                 {latestUrl && isMimePlayable(latestTake.mimeType) ? (
-                  <audio controls src={latestUrl} className="h-8 w-full" />
+                  <audio controls src={latestUrl} className="h-9 w-full" />
                 ) : loadingRemoteAudio && latestTake.remoteAudioKey ? (
-                  <div className="text-blue-600 dark:text-blue-400">☁️ 正在从云端拉取录音...</div>
+                  <div className="text-xs text-[var(--brand-text)] inline-flex items-center gap-1.5">
+                    <Cloud className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>正在从云端拉取录音...</span>
+                  </div>
                 ) : (
-                  <div className="text-amber-600">该录音（{latestTake.mimeType}）在本设备上无法直接播放</div>
+                  <div className="text-xs text-[var(--status-warning)]">
+                    该录音（{latestTake.mimeType}）在本设备上无法直接播放
+                  </div>
                 )}
               </div>
             </div>
           ) : (
-            <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold text-slate-700 dark:text-slate-200">
-                📌 第一次录音已自动钉住为起点（{latestTake.durationSec}s）· 再录一版即可并排对比进步！
+            <div className="py-3 border-y border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2.5 text-xs">
+              <span className="font-medium text-[var(--ink-secondary)] inline-flex items-center gap-1.5">
+                <Pin className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
+                <span>
+                  第一次录音已自动钉住为起点（{latestTake.durationSec}s）· 再录一版即可并排对比进步
+                </span>
               </span>
               {latestUrl && isMimePlayable(latestTake.mimeType) ? (
-                <audio controls src={latestUrl} className="h-8 w-full max-w-sm" />
+                <audio controls src={latestUrl} className="h-9 w-full max-w-sm" />
               ) : loadingRemoteAudio && latestTake.remoteAudioKey ? (
-                <span className="text-blue-600 dark:text-blue-400">☁️ 正在从云端拉取录音...</span>
+                <span className="text-[var(--brand-text)] inline-flex items-center gap-1.5">
+                  <Cloud className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>正在从云端拉取录音...</span>
+                </span>
               ) : (
-                <span className="text-amber-600">该录音在本设备上无法直接播放</span>
+                <span className="text-[var(--status-warning)]">该录音在本设备上无法直接播放</span>
               )}
             </div>
           )}
 
           {/* Top-level Primary Multimodal AI Action Bar (Strictly gated behind latestTake!) */}
-          <div className="p-3 rounded-xl bg-indigo-500/6 dark:bg-indigo-950/25 border border-indigo-500/20 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               <button
                 type="button"
                 data-speaking-primary-ai-btn="true"
@@ -536,9 +599,9 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                     setShowInlineAuthChoice((v) => !v);
                   }
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold transition-colors shadow-2xs"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 text-white text-xs sm:text-sm font-medium transition"
               >
-                <Sparkles className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+                <Sparkles className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
                 <span>
                   {aiBusy
                     ? 'AI 正在听录音一步诊断...'
@@ -556,9 +619,9 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
             {showInlineAuthChoice && !aiStatus.isCloudLoggedIn && (
               <div
                 data-speaking-inline-auth-choice="true"
-                className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-500/25 space-y-2.5 text-xs"
+                className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5 text-xs"
               >
-                <div className="text-slate-600 dark:text-slate-300 leading-5">
+                <div className="text-[var(--ink-secondary)] leading-relaxed">
                   当前录音已保存在本页（零丢失）。口语原声发音评分与语气词逐词转写需多模态音频模型支持，请选择诊断方式：
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -566,9 +629,9 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                     type="button"
                     data-speaking-quick-login-btn="true"
                     onClick={() => setQuickAuthOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition-colors"
+                    className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium transition"
                   >
-                    <Cloud className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+                    <Cloud className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
                     <span>10 秒原页登录免 Key 直连官方原声诊断</span>
                   </button>
                   <button
@@ -578,9 +641,9 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                       setShowInlineAuthChoice(false);
                       setShowAiPanel(true);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold transition-colors"
+                    className="btn-editorial-secondary min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs"
                   >
-                    <ClipboardList className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+                    <ClipboardList className="w-4 h-4 stroke-[1.75] shrink-0 text-[var(--ink-secondary)]" aria-hidden="true" />
                     <span>手动转写 / 复制去网页 AI 诊断</span>
                   </button>
                 </div>
@@ -590,32 +653,38 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
             {aiReview && (
               <div
                 data-speaking-ai-review-card="true"
-                className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5"
+                className="pt-3 border-t border-[var(--border-hairline)] space-y-3 text-xs sm:text-sm"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   {aiReview.pronunciationBand && (
                     <span
                       data-pronunciation-band="true"
-                      className="px-2 py-0.5 rounded-full bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 font-extrabold tabular-nums"
+                      className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] text-xs font-medium tabular-nums"
                     >
                       发音与语调 ({aiReview.pronunciationBand})
                     </span>
                   )}
-                  <span className="font-bold text-amber-600 dark:text-amber-400">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     {aiReview.pronunciationNote}
                   </span>
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1.5 text-[var(--ink-secondary)] leading-relaxed">
                   <div>
-                    <strong>1. 流利与连贯 ({aiReview.fluencyAndCoherence.band}):</strong>{' '}
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      1. 流利与连贯 ({aiReview.fluencyAndCoherence.band}):
+                    </strong>{' '}
                     {aiReview.fluencyAndCoherence.comment}
                   </div>
                   <div>
-                    <strong>2. 词汇资源 ({aiReview.lexicalResource.band}):</strong>{' '}
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      2. 词汇资源 ({aiReview.lexicalResource.band}):
+                    </strong>{' '}
                     {aiReview.lexicalResource.comment}
                   </div>
                   <div>
-                    <strong>3. 语法广度与准确度 ({aiReview.grammaticalRangeAndAccuracy.band}):</strong>{' '}
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      3. 语法广度与准确度 ({aiReview.grammaticalRangeAndAccuracy.band}):
+                    </strong>{' '}
                     {aiReview.grammaticalRangeAndAccuracy.comment}
                   </div>
                 </div>
@@ -623,12 +692,13 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                 {aiReview.verbatimTranscript && (
                   <div
                     data-verbatim-transcript="true"
-                    className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 space-y-1"
+                    className="border-l-2 border-[var(--brand-text)] pl-4 py-0.5 space-y-1"
                   >
-                    <div className="font-bold text-slate-700 dark:text-slate-200">
-                      🎙️ 含语气词逐词转写
+                    <div className="text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center gap-1.5">
+                      <Mic className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>含语气词逐词转写</span>
                     </div>
-                    <p className="font-serif text-sm leading-6 text-slate-800 dark:text-slate-100">
+                    <p className="font-editorial-serif text-[16px] leading-[1.72] text-[var(--ink-primary)]">
                       {renderVerbatimWithFillers(aiReview.verbatimTranscript)}
                     </p>
                   </div>
@@ -637,19 +707,20 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                 {aiReview.pronunciationFixes && aiReview.pronunciationFixes.length > 0 && (
                   <div
                     data-pronunciation-fixes="true"
-                    className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-indigo-500/20 space-y-2"
+                    className="pt-2 border-t border-[var(--border-hairline)] space-y-2"
                   >
-                    <div className="font-bold text-indigo-700 dark:text-indigo-300">
-                      🔊 发音与重音纠错清单
+                    <div className="text-xs font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                      <Volume2 className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+                      <span>发音与重音纠错清单</span>
                     </div>
-                    <ul className="space-y-1.5">
+                    <ul className="divide-y divide-[var(--border-hairline)]">
                       {aiReview.pronunciationFixes.map((fix, idx) => (
                         <li
                           key={`${fix.wordOrPhrase}-${idx}`}
-                          className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-0.5"
+                          className="py-2.5 first:pt-1 last:pb-0 space-y-1 text-xs"
                         >
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono font-extrabold text-slate-900 dark:text-white">
+                            <span className="font-editorial-serif text-[16px] font-medium text-[var(--ink-primary)]">
                               {fix.wordOrPhrase}
                             </span>
                             <button
@@ -661,20 +732,21 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                                   accent: 'en-GB',
                                 })
                               }
-                              className="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold hover:border-indigo-500"
+                              className="btn-editorial-secondary min-h-[28px] px-2.5 py-0.5 text-xs inline-flex items-center gap-1"
                             >
-                              🔊 听读音
+                              <Volume2 className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                              <span>听读音</span>
                             </button>
                             {fix.timestampHint && (
-                              <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+                              <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
                                 @{fix.timestampHint}
                               </span>
                             )}
                           </div>
-                          <div className="text-rose-700 dark:text-rose-300">
+                          <div className="text-[var(--status-danger)]">
                             问题：{fix.issueZh}
                           </div>
-                          <div className="text-emerald-700 dark:text-emerald-300">
+                          <div className="text-[var(--status-success)]">
                             纠音建议：{fix.tipZh}
                           </div>
                         </li>
@@ -686,21 +758,22 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                 {aiReview.upgradedExpressions && aiReview.upgradedExpressions.length > 0 && (
                   <div
                     data-upgraded-expressions="true"
-                    className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-emerald-500/20 space-y-1.5"
+                    className="pt-2 border-t border-[var(--border-hairline)] space-y-2"
                   >
-                    <div className="font-bold text-emerald-700 dark:text-emerald-300">
-                      ✨ 地道表达升级建议
+                    <div className="text-xs font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+                      <span>地道表达升级建议</span>
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {aiReview.upgradedExpressions.map((expr, idx) => (
                         <span
                           key={`${expr.phrase}-${idx}`}
-                          className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs"
                         >
-                          <span className="font-mono font-bold text-slate-900 dark:text-white">
+                          <span className="font-editorial-serif text-[15.5px] font-medium text-[var(--ink-primary)]">
                             {expr.phrase}
                           </span>
-                          <span className="text-slate-600 dark:text-slate-300">{expr.zh}</span>
+                          <span className="text-[var(--ink-secondary)]">{expr.zh}</span>
                           <button
                             type="button"
                             onClick={() =>
@@ -711,9 +784,10 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                               })
                             }
                             aria-label={`朗读 ${expr.phrase}`}
-                            className="text-emerald-700 dark:text-emerald-300 hover:underline"
+                            title={`朗读 ${expr.phrase}`}
+                            className="p-1 rounded-md text-[var(--brand-text)] hover:bg-[var(--surface-card)] transition"
                           >
-                            🔊
+                            <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                           </button>
                         </span>
                       ))}
@@ -725,35 +799,44 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
           </div>
 
           {/* E3: Secondary Transcript Editor & Offline Clipboard / JSON Relay */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => void handleTogglePinLatest()}
-                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                className="btn-editorial-secondary min-h-[36px] px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
               >
-                {latestTake.pinned ? '📌 已钉住本版' : '📍 钉住当前版'}
+                <Pin className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+                <span>{latestTake.pinned ? '已钉住本版' : '钉住当前版'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setShowAiPanel((v) => !v)}
-                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                className="btn-editorial-secondary min-h-[36px] px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
               >
-                {showAiPanel ? '收起文字转写与 AI 口语诊断 ▲' : '📝 文字转写与 AI 口语诊断 ▼'}
+                <FileText className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+                <span>
+                  {showAiPanel ? '收起文字转写与 AI 口语诊断' : '文字转写与 AI 口语诊断'}
+                </span>
+                {showAiPanel ? (
+                  <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                )}
               </button>
             </div>
             <button
               type="button"
               onClick={() => void handleCopySpeakingAiPrompt()}
-              className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="btn-editorial-secondary min-h-[36px] px-3 py-1.5 text-xs"
             >
               复制口语 AI 诊断指令
             </button>
           </div>
 
           {showAiPanel && (
-            <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
-              <div className="text-[11px] text-slate-500">
+            <div className="pt-3 border-t border-[var(--border-hairline)] space-y-3">
+              <div className="text-xs text-[var(--ink-muted)]">
                 若浏览器未自动转写，可点开输入框使用 iOS/系统键盘麦克风听写，或手动粘贴口语转写稿（共 {latestWords} 词）：
               </div>
               <textarea
@@ -761,34 +844,50 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                 value={transcriptDraft}
                 onChange={(e) => void handleSaveTranscript(e.target.value)}
                 placeholder="录音转写英文文本（优先浏览器语音识别；若设备不支持可手动粘贴或使用 iOS 键盘麦克风听写，文字无法评估发音）..."
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2.5 font-serif text-base"
+                className="w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-canvas)] p-3 font-editorial-serif text-[16px] leading-[1.7] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--brand-primary)] transition"
               />
               {localDiagnostics.wordCount > 0 && (
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5 text-[11px]">
-                  <div className="flex flex-wrap items-center gap-3 font-mono font-bold text-slate-700 dark:text-slate-200 tabular-nums">
+                <div className="border-l-2 border-[var(--border-strong)] pl-3.5 py-0.5 space-y-1 text-xs">
+                  <div className="flex flex-wrap items-center gap-3 font-mono font-medium text-[var(--ink-primary)] tabular-nums">
                     <span>词数：{localDiagnostics.wordCount}</span>
-                    {localDiagnostics.wpm !== null && <span>语速：约 {localDiagnostics.wpm} 词/分</span>}
+                    {localDiagnostics.wpm !== null && (
+                      <span>语速：约 {localDiagnostics.wpm} 词/分</span>
+                    )}
                     <span>填充词：{localDiagnostics.fillerTotal} 次</span>
                   </div>
                   {localDiagnostics.fillersFound.length > 0 && (
-                    <div className="text-amber-700 dark:text-amber-300">
+                    <div className="text-[var(--status-warning)]">
                       高频填充词：
                       {localDiagnostics.fillersFound.map((f) => `${f.phrase}×${f.count}`).join(' · ')}
                     </div>
                   )}
                   {localDiagnostics.repeatedContentWords.length > 0 && (
-                    <div className="text-slate-600 dark:text-slate-300">
+                    <div className="text-[var(--ink-secondary)]">
                       重复实词（可尝试同义替换）：
-                      {localDiagnostics.repeatedContentWords.map((r) => `${r.word}×${r.count}`).join(' · ')}
+                      {localDiagnostics.repeatedContentWords
+                        .map((r) => `${r.word}×${r.count}`)
+                        .join(' · ')}
                     </div>
                   )}
                 </div>
               )}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] text-amber-700 dark:text-amber-300 font-bold">
-                  {cloudLoggedIn
-                    ? '✨ 已开启云端多模态诊断：可直接听录音输出逐词转写与发音纠错 · AI 分数仅供参考'
-                    : '⚠️ 基于文字无法评估发音（Pronunciation 不打分）· AI 分数仅供参考，误差可达 ±1 分'}
+                <span className="text-xs text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5">
+                  {cloudLoggedIn ? (
+                    <>
+                      <Sparkles className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
+                      <span>
+                        已开启云端多模态诊断：可直接听录音输出逐词转写与发音纠错 · AI 分数仅供参考
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-warning)] shrink-0" aria-hidden="true" />
+                      <span>
+                        基于文字无法评估发音（Pronunciation 不打分）· AI 分数仅供参考，误差可达 ±1 分
+                      </span>
+                    </>
+                  )}
                 </span>
                 {(cloudLoggedIn || aiStatus.byokConfigured) && (
                   <button
@@ -796,15 +895,22 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                     data-speaking-ai-eval-btn="true"
                     disabled={aiBusy}
                     onClick={() => void handleDirectSpeakingReview()}
-                    className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold"
+                    className="min-h-[38px] px-4 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 text-white text-xs font-medium inline-flex items-center gap-1.5 transition"
                   >
-                    {aiBusy
-                      ? '诊断中...'
-                      : cloudLoggedIn && (latestUrl || latestTake.remoteAudioKey)
-                        ? '✨ 云端多模态口语诊断（含逐词转写与发音纠错）'
-                        : cloudLoggedIn
-                          ? '✨ 云端口语诊断'
-                          : '⚡ 直连个人模型诊断（基于转写文字）'}
+                    {cloudLoggedIn ? (
+                      <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    ) : (
+                      <Zap className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    )}
+                    <span>
+                      {aiBusy
+                        ? '诊断中...'
+                        : cloudLoggedIn && (latestUrl || latestTake.remoteAudioKey)
+                          ? '云端多模态口语诊断（含逐词转写与发音纠错）'
+                          : cloudLoggedIn
+                            ? '云端口语诊断'
+                            : '直连个人模型诊断（基于转写文字）'}
+                    </span>
                   </button>
                 )}
               </div>
@@ -815,7 +921,7 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                   value={dirtyAiInput}
                   onChange={(e) => setDirtyAiInput(e.target.value)}
                   placeholder="将网页 AI 返回的口语诊断 JSON 粘贴回此处..."
-                  className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 font-mono text-base"
+                  className="flex-1 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-canvas)] p-2.5 font-mono text-xs text-[var(--ink-primary)] focus:outline-none focus:border-[var(--brand-primary)]"
                 />
                 <button
                   type="button"
@@ -830,7 +936,7 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                       onNotify('解析失败：' + (err instanceof Error ? err.message : String(err)));
                     }
                   }}
-                  className="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold shrink-0"
+                  className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium shrink-0 transition"
                 >
                   解析诊断
                 </button>

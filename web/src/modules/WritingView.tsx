@@ -1,6 +1,21 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowRight, ClipboardList, Cloud, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  Bookmark,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ClipboardList,
+  Clock,
+  Cloud,
+  FileText,
+  Lightbulb,
+  Lock,
+  Plus,
+  Sparkles,
+} from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { AiEngineBadge } from '../components/AiEngineBadge';
 import {
@@ -124,22 +139,25 @@ function renderMarkdownTable(md: string): React.ReactNode {
   const rows = lines.slice(2).map(parseRow);
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+    <div className="overflow-x-auto rounded-[10px] border border-[var(--border-hairline)]">
       <table className="w-full text-xs text-left border-collapse">
-        <thead className="bg-slate-100 dark:bg-slate-800/80">
+        <thead className="bg-[var(--surface-inset)] text-[var(--ink-secondary)]">
           <tr>
             {headers.map((h, i) => (
-              <th key={i} className="px-2.5 py-2 border-b border-slate-200 dark:border-slate-700 font-bold">
+              <th
+                key={i}
+                className="px-3 py-2 border-b border-[var(--border-hairline)] font-semibold text-[var(--ink-primary)]"
+              >
                 {h}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900">
+        <tbody className="divide-y divide-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-primary)]">
           {rows.map((r, rIdx) => (
             <tr key={rIdx}>
               {r.map((cell, cIdx) => (
-                <td key={cIdx} className="px-2.5 py-2 font-mono">
+                <td key={cIdx} className="px-3 py-2 font-mono tabular-nums">
                   {cell}
                 </td>
               ))}
@@ -578,7 +596,11 @@ export const WritingView: React.FC<WritingViewProps> = ({
   );
 
   if (!currentPrompt) {
-    return <div className="p-10 text-center text-xs text-slate-500">正在加载写作题库...</div>;
+    return (
+      <div className="p-10 text-center text-xs text-[var(--ink-muted)]">
+        正在加载写作题库...
+      </div>
+    );
   }
 
   const wordCount = (essayText.trim().match(/\S+/g) || []).length;
@@ -588,50 +610,56 @@ export const WritingView: React.FC<WritingViewProps> = ({
 
   return (
     <div className="space-y-3 lg:space-y-0 lg:h-full lg:flex lg:flex-col lg:gap-3 animate-fade-up">
-      {/* Sub-navigation: Exam Desk vs My Essay Portfolio Archive */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2 text-xs sm:text-sm shrink-0">
+      {/* Sub-navigation: Exam Desk vs Dictogloss vs Essay Portfolio Archive */}
+      <div className="flex flex-wrap items-center justify-between gap-2 surface-card rounded-2xl p-2 text-xs sm:text-sm shrink-0">
         <div className="flex flex-wrap gap-1">
           <button
             type="button"
             onClick={() => setSubMode('desk')}
-            className={`px-3.5 py-2 rounded-xl font-bold transition ${
-              subMode === 'desk' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+            className={`min-h-[40px] px-3.5 py-2 rounded-[10px] font-medium transition ${
+              subMode === 'desk'
+                ? 'bg-[var(--brand-primary)] text-white'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            🖥️ 写作台
+            写作台
           </button>
           <button
             type="button"
             onClick={() => setSubMode('dictogloss')}
-            className={`px-3.5 py-2 rounded-xl font-bold transition ${
+            className={`min-h-[40px] px-3.5 py-2 rounded-[10px] font-medium transition ${
               subMode === 'dictogloss'
-                ? 'bg-violet-600 text-white'
-                : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+                ? 'bg-[var(--brand-primary)] text-white'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            🧩 范文复原
+            范文复原
           </button>
           <button
             type="button"
             onClick={() => setSubMode('archive')}
-            className={`px-3.5 py-2 rounded-xl font-bold transition ${
-              subMode === 'archive' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+            className={`min-h-[40px] px-3.5 py-2 rounded-[10px] font-medium transition ${
+              subMode === 'archive'
+                ? 'bg-[var(--brand-primary)] text-white'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            🗂️ 我的历史作文集 ({primaryArchiveDrafts.length})
+            我的历史作文集 ({primaryArchiveDrafts.length})
           </button>
         </div>
 
         {(subMode === 'desk' || subMode === 'dictogloss') && (
-          <div className="flex flex-wrap items-center gap-1.5 px-1">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-[10px] bg-[var(--surface-inset)] p-1">
             <button
               type="button"
               onClick={() => {
                 setTaskType('task1');
                 setSelectedIdx(0);
               }}
-              className={`px-3 py-1.5 rounded-xl font-bold ${
-                taskType === 'task1' ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' : 'text-slate-500'
+              className={`min-h-[34px] px-3 py-1 rounded-md text-xs sm:text-sm font-medium transition ${
+                taskType === 'task1'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-[var(--shadow-card)]'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               Task 1 图表 (7套)
@@ -642,8 +670,10 @@ export const WritingView: React.FC<WritingViewProps> = ({
                 setTaskType('task2');
                 setSelectedIdx(0);
               }}
-              className={`px-3 py-1.5 rounded-xl font-bold ${
-                taskType === 'task2' ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' : 'text-slate-500'
+              className={`min-h-[34px] px-3 py-1 rounded-md text-xs sm:text-sm font-medium transition ${
+                taskType === 'task2'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-[var(--shadow-card)]'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               Task 2 议论文 (7套)
@@ -654,47 +684,57 @@ export const WritingView: React.FC<WritingViewProps> = ({
 
       {/* ==================== ARCHIVE PORTFOLIO VIEW ==================== */}
       {subMode === 'archive' ? (
-        <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
-          <div className="text-base sm:text-lg font-extrabold">我的历史写作与批改档案</div>
+        <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <div className="text-base sm:text-lg font-semibold text-[var(--ink-primary)]">
+            我的历史写作与批改档案
+          </div>
           <Suspense fallback={null}>
             <WritingRevisionDiffGroup />
           </Suspense>
           {primaryArchiveDrafts.length === 0 && archiveRevisionPairCount === 0 ? (
-            <div className="py-12 text-center text-sm text-slate-500">
-              还没有保存的作文草稿，切回机考写作台开始你的第一篇练习吧！
+            <div className="py-12 text-center text-sm text-[var(--ink-muted)]">
+              还没有保存的作文草稿，切回机考写作台开始你的第一篇练习吧。
             </div>
           ) : primaryArchiveDrafts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
               {primaryArchiveDrafts.map((d) => (
                 <button
                   key={d.draftId}
                   type="button"
                   onClick={() => openDraftFromArchive(d.draftId, d.taskType)}
-                  className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-left space-y-2 transition"
+                  className="p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] text-left space-y-2.5 transition"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold uppercase text-xs">
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium uppercase text-xs">
                         {d.taskType}
                       </span>
                       {d.revision === 2 && (
-                        <span className="px-2 py-0.5 rounded-md bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-bold text-xs">
+                        <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] font-medium text-xs">
                           已完成二稿改写
                         </span>
                       )}
                     </div>
                     {d.lastReview ? (
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold text-xs">
+                      <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] font-medium text-xs tabular-nums">
                         Band {d.lastReview.overallBand}
                       </span>
                     ) : (
-                      <span className="text-slate-400 text-xs">草稿 · {d.wordCount} 词</span>
+                      <span className="text-[var(--ink-muted)] text-xs tabular-nums">
+                        草稿 · {d.wordCount} 词
+                      </span>
                     )}
                   </div>
-                  <div className="text-sm font-bold truncate" title={d.promptTitle}>
+                  <div
+                    className="text-sm font-semibold text-[var(--ink-primary)] truncate"
+                    title={d.promptTitle}
+                  >
                     {d.promptTitle}
                   </div>
-                  <p className="text-slate-500 line-clamp-2 font-mono text-xs" title={d.content}>
+                  <p
+                    className="font-editorial-serif text-[15px] leading-relaxed text-[var(--ink-secondary)] line-clamp-2"
+                    title={d.content}
+                  >
                     {d.content}
                   </p>
                 </button>
@@ -703,17 +743,17 @@ export const WritingView: React.FC<WritingViewProps> = ({
           ) : null}
         </div>
       ) : subMode === 'dictogloss' ? (
-        <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-4">
+        <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto surface-card rounded-2xl p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center gap-1.5">
             {promptsByType.map((p, i) => (
               <button
                 key={p.itemId}
                 type="button"
                 onClick={() => setSelectedIdx(i)}
-                className={`px-3 py-1.5 rounded-xl font-bold text-xs transition ${
+                className={`min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium text-xs transition ${
                   i === selectedIdx
-                    ? 'bg-violet-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    ? 'bg-[var(--brand-primary)] text-white'
+                    : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.archetypeTag || p.topicTag] || p.topicTag}
@@ -721,14 +761,16 @@ export const WritingView: React.FC<WritingViewProps> = ({
             ))}
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3 text-sm">
-            <div className="font-bold text-slate-900 dark:text-white">{currentPrompt.title}</div>
-            <div className="font-academic-serif text-slate-700 dark:text-slate-300 leading-relaxed">
+          <div className="pb-5 border-b border-[var(--border-hairline)] space-y-3.5">
+            <div className="text-base font-semibold text-[var(--ink-primary)]">
+              {currentPrompt.title}
+            </div>
+            <div className="border-l-2 border-[var(--brand-text)] pl-4 font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.72] text-[var(--ink-primary)]">
               <LookupText text={currentPrompt.prompt} />
             </div>
             {currentPrompt.visualKind === 'svg' && safePromptSvg && (
               <div
-                className="bg-white dark:bg-slate-900 rounded-xl max-w-xl"
+                className="bg-[var(--surface-card)] rounded-[10px] max-w-xl"
                 dangerouslySetInnerHTML={{ __html: safePromptSvg }}
               />
             )}
@@ -738,22 +780,22 @@ export const WritingView: React.FC<WritingViewProps> = ({
           </div>
 
           {!currentPrompt.modelParagraphs || currentPrompt.modelParagraphs.length === 0 ? (
-            <div className="p-8 rounded-2xl border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500">
+            <div className="py-10 text-center text-xs text-[var(--ink-muted)]">
               本题暂无范文复原单元，请切换上方其他题目练习。
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="font-bold text-slate-500 mr-1">选择复原段落：</span>
+                <span className="font-medium text-[var(--ink-muted)] mr-1">选择复原段落：</span>
                 {currentPrompt.modelParagraphs.map((mp, pIdx) => (
                   <button
                     key={mp.paraId}
                     type="button"
                     onClick={() => setSelectedParaIdx(pIdx)}
-                    className={`px-3 py-1.5 rounded-xl font-bold transition ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-[10px] font-medium transition ${
                       selectedParaIdx === pIdx
-                        ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                        ? 'bg-[var(--brand-primary)] text-white'
+                        : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
                     第 {pIdx + 1} 段 ({mp.role})
@@ -776,18 +818,18 @@ export const WritingView: React.FC<WritingViewProps> = ({
           )}
         </div>
       ) : (
-        <div className="lg:flex-1 lg:min-h-0 flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
-          {/* 1:1 Independent Viewport-Scroll Split Pane (order-3 visually below header/drawer, DOM-first so chart SVG precedes toolbar icons) */}
-          <div className="order-3 lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-            <div className="lg:col-span-5 lg:h-full lg:overflow-y-auto p-5 space-y-4 text-sm">
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
-                <div className="font-academic-serif font-bold text-[15px] sm:text-base leading-relaxed">
+        <div className="lg:flex-1 lg:min-h-0 flex flex-col surface-card rounded-2xl overflow-hidden">
+          {/* 5:7 Independent Viewport-Scroll Split Desk (order-3 visually below header/drawer, DOM-first so chart SVG precedes toolbar icons) */}
+          <div className="order-3 lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
+            <div className="lg:col-span-5 lg:h-full lg:overflow-y-auto p-5 sm:p-6 space-y-5 text-sm">
+              <div className="space-y-3.5">
+                <div className="border-l-2 border-[var(--brand-text)] pl-4 font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.72] text-[var(--ink-primary)]">
                   <LookupText text={currentPrompt.prompt} />
                 </div>
 
                 {currentPrompt.visualKind === 'svg' && safePromptSvg && (
                   <div
-                    className="bg-white dark:bg-slate-900 rounded-xl"
+                    className="bg-[var(--surface-card)] rounded-[10px]"
                     dangerouslySetInnerHTML={{ __html: safePromptSvg }}
                   />
                 )}
@@ -796,7 +838,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   <img
                     src={currentPrompt.visualData}
                     alt={currentPrompt.title}
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800"
+                    className="w-full rounded-[10px] border border-[var(--border-hairline)]"
                   />
                 )}
 
@@ -806,10 +848,13 @@ export const WritingView: React.FC<WritingViewProps> = ({
               </div>
 
               {showScaffold && (
-                <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-1.5 leading-relaxed">
-                  <div className="font-bold text-amber-800 dark:text-amber-300">💡 审题要点与高分段落骨架：</div>
-                  <div className="text-slate-700 dark:text-slate-300">{currentPrompt.trTrapAlert}</div>
-                  <ul className="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-400 pt-1">
+                <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 space-y-1.5 leading-relaxed text-xs sm:text-sm">
+                  <div className="font-semibold text-[var(--status-warning)] flex items-center gap-1.5">
+                    <Lightbulb className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+                    <span>审题要点与高分段落骨架</span>
+                  </div>
+                  <div className="text-[var(--ink-primary)]">{currentPrompt.trTrapAlert}</div>
+                  <ul className="list-disc pl-4 space-y-1 text-[var(--ink-secondary)] pt-0.5">
                     {currentPrompt.scaffold.map((step, sIdx) => (
                       <li key={sIdx}>{step}</li>
                     ))}
@@ -826,37 +871,48 @@ export const WritingView: React.FC<WritingViewProps> = ({
 
               <div
                 data-writing-collocations-panel="true"
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 overflow-hidden"
+                className="pt-3 border-t border-[var(--border-hairline)]"
               >
                 <button
                   type="button"
                   data-writing-collocations-toggle="true"
                   aria-expanded={showCollocations}
                   onClick={() => setShowCollocations((v) => !v)}
-                  className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-900 transition"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-[10px] flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition"
                 >
-                  <span>
-                    💎 本题高分搭配（{currentPrompt.collocations.length} 组 · 默认折叠防透题）
+                  <span className="inline-flex items-center gap-2">
+                    <Bookmark
+                      className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      本题高分搭配（{currentPrompt.collocations.length} 组）
+                    </span>
                   </span>
-                  <span className="text-xs font-extrabold text-blue-600 dark:text-blue-400 shrink-0">
-                    {showCollocations ? '收起 ▲' : '展开参考 ▼'}
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--brand-text)] shrink-0">
+                    <span>{showCollocations ? '收起' : '展开参考'}</span>
+                    {showCollocations ? (
+                      <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    )}
                   </span>
                 </button>
 
                 {showCollocations && (
-                  <div className="px-3.5 pb-3.5 pt-1 space-y-1.5 border-t border-slate-200/80 dark:border-slate-800">
+                  <div className="mt-1 px-2 divide-y divide-[var(--border-hairline)]">
                     {currentPrompt.collocations.map((col) => {
                       const added = Boolean(addedCollocs[col.phrase]);
                       return (
                         <div
                           key={col.phrase}
-                          className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800"
+                          className="flex items-center justify-between gap-3 py-2.5"
                         >
                           <div className="min-w-0 space-y-0.5">
-                            <div className="font-mono font-semibold leading-snug break-words">
+                            <div className="font-editorial-serif text-[16px] font-medium leading-snug text-[var(--ink-primary)] break-words">
                               <LookupText text={col.phrase} />
                             </div>
-                            <div className="text-slate-500 dark:text-slate-400 leading-snug">
+                            <div className="text-xs text-[var(--ink-secondary)] leading-snug">
                               {col.zh}
                             </div>
                           </div>
@@ -864,13 +920,23 @@ export const WritingView: React.FC<WritingViewProps> = ({
                             type="button"
                             disabled={added}
                             onClick={() => void handleAddCollocation(col.phrase, col.zh)}
-                            className={`px-2.5 py-1 rounded-lg font-bold shrink-0 ${
+                            className={`min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1 shrink-0 transition ${
                               added
-                                ? 'bg-slate-200 dark:bg-slate-800 text-slate-400'
-                                : 'bg-blue-600 text-white'
+                                ? 'bg-[var(--surface-inset)] text-[var(--ink-muted)]'
+                                : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
                             }`}
                           >
-                            {added ? '✓ 已收藏' : '+ 收藏'}
+                            {added ? (
+                              <>
+                                <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                                <span>已收藏</span>
+                              </>
+                            ) : (
+                              <>
+                                <Plus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                                <span>收藏</span>
+                              </>
+                            )}
                           </button>
                         </div>
                       );
@@ -880,10 +946,16 @@ export const WritingView: React.FC<WritingViewProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-7 lg:h-full lg:overflow-y-auto p-5 flex flex-col justify-between gap-3">
+            <div className="lg:col-span-7 lg:h-full lg:overflow-y-auto p-5 sm:p-6 flex flex-col justify-between gap-4">
               {revisionLoopOpen && (
-                <div className="px-3.5 py-2 rounded-xl bg-indigo-500/12 border border-indigo-500/30 text-indigo-800 dark:text-indigo-200 text-xs font-bold">
-                  🔒 修改对比进行中，主编辑框已暂时锁定以保留初稿 (v1) 记录。请在下方逐句修改并点击「完成本篇」，或点击「收起并解锁编辑」。
+                <div className="border-l-2 border-[var(--brand-text)] pl-3.5 py-1 text-xs font-medium text-[var(--ink-secondary)] flex items-start gap-2 leading-relaxed">
+                  <Lock
+                    className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    修改对比进行中，主编辑框已暂时锁定以保留初稿 (v1) 记录。请在下方逐句修改并点击「完成本篇」，或点击「收起并解锁编辑」。
+                  </span>
                 </div>
               )}
               <textarea
@@ -900,19 +972,21 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   if (revisionLoopOpen) return;
                   handleEssayChange(e.target.value);
                 }}
-                className={`w-full min-h-[300px] flex-1 rounded-2xl border p-4 text-sm sm:text-[15px] font-mono leading-7 focus:outline-none ${
+                className={`w-full min-h-[300px] flex-1 rounded-[10px] border p-4 font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.75] focus:outline-none transition ${
                   revisionLoopOpen
-                    ? 'border-indigo-300 dark:border-indigo-800 bg-slate-100/80 dark:bg-slate-900/70 text-slate-500 cursor-not-allowed'
-                    : 'border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 focus:border-blue-600'
+                    ? 'border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--ink-muted)] cursor-not-allowed'
+                    : 'border-[var(--border-strong)] bg-[var(--surface-canvas)] text-[var(--ink-primary)] focus:border-[var(--brand-primary)]'
                 }`}
               />
 
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[var(--ink-muted)]">
                 <span>{saveStatus}</span>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <span
-                    className={`font-mono font-bold ${
-                      wordCount >= targetWords ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-200'
+                    className={`font-mono tabular-nums font-medium ${
+                      wordCount >= targetWords
+                        ? 'text-[var(--status-success)]'
+                        : 'text-[var(--ink-primary)]'
                     }`}
                   >
                     词数统计: {wordCount} / {targetWords}+
@@ -921,68 +995,86 @@ export const WritingView: React.FC<WritingViewProps> = ({
                     <button
                       type="button"
                       onClick={onCompleteFlow}
-                      className="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold"
+                      className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition"
                     >
-                      🎉 完成今日训练打卡
+                      <CheckCircle2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                      <span>完成今日训练打卡</span>
                     </button>
                   )}
                 </div>
               </div>
 
-              {wordCount >= 20 && (() => {
-                const localCheck = runLocalWritingCheck({
-                  text: essayText,
-                  minWords: targetWords,
-                  maxWords: targetWords + 220,
-                  mustUse: [],
-                });
-                return (
-                  <div className="p-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
-                    <div className="font-extrabold text-slate-700 dark:text-slate-200">
-                      本地基础检查：连接词 {localCheck.foundConnectors.length} 处 · 共 {localCheck.sentenceCount} 句（句长标准差 {localCheck.sentenceLengthStdDev}）
+              {wordCount >= 20 &&
+                (() => {
+                  const localCheck = runLocalWritingCheck({
+                    text: essayText,
+                    minWords: targetWords,
+                    maxWords: targetWords + 220,
+                    mustUse: [],
+                  });
+                  return (
+                    <div className="pt-3 border-t border-[var(--border-hairline)] text-xs space-y-1.5">
+                      <div className="font-semibold text-[var(--ink-primary)]">
+                        本地基础检查：连接词 {localCheck.foundConnectors.length} 处 · 共{' '}
+                        {localCheck.sentenceCount} 句（句长标准差 {localCheck.sentenceLengthStdDev}）
+                      </div>
+                      {!localCheck.connectorsOk && (
+                        <div className="border-l-2 border-[var(--status-warning)] pl-3 text-[var(--status-warning)] font-medium">
+                          建议补充学术逻辑连接词（如 overall / whereas / consequently / furthermore）
+                        </div>
+                      )}
+                      {!localCheck.sentenceVarietyOk && (
+                        <div className="border-l-2 border-[var(--status-warning)] pl-3 text-[var(--status-warning)] font-medium">
+                          当前所有句子均不足 10 词，建议尝试主从复合句或非谓语结构
+                        </div>
+                      )}
+                      {!localCheck.repetitionOk && (
+                        <div className="border-l-2 border-[var(--status-warning)] pl-3 text-[var(--ink-secondary)]">
+                          高频重复实词：
+                          {localCheck.repeatedWords
+                            .slice(0, 4)
+                            .map((r) => `${r.word}(${r.count})`)
+                            .join(', ')}
+                        </div>
+                      )}
+                      {localCheck.mechanicsIssues.slice(0, 3).map((iss, idx) => (
+                        <div
+                          key={idx}
+                          className="border-l-2 border-[var(--status-danger)] pl-3 text-[var(--status-danger)] font-medium"
+                        >
+                          书写提示：{iss.message}
+                        </div>
+                      ))}
                     </div>
-                    {!localCheck.connectorsOk && (
-                      <div className="text-amber-600 font-semibold">建议补充学术逻辑连接词（如 overall / whereas / consequently / furthermore）</div>
-                    )}
-                    {!localCheck.sentenceVarietyOk && (
-                      <div className="text-amber-600 font-semibold">当前所有句子均不足 10 词，建议尝试主从复合句或非谓语结构</div>
-                    )}
-                    {!localCheck.repetitionOk && (
-                      <div className="text-amber-600">
-                        高频重复实词：{localCheck.repeatedWords.slice(0, 4).map((r) => `${r.word}(${r.count})`).join(', ')}
-                      </div>
-                    )}
-                    {localCheck.mechanicsIssues.slice(0, 3).map((iss, idx) => (
-                      <div key={idx} className="text-rose-600 font-semibold">
-                        书写提示：{iss.message}
-                      </div>
-                    ))}
-                  </div>
-                );
-              })()}
+                  );
+                })()}
 
               {wordCount >= 12 && <LocalGrammarHintsPanel text={essayText} />}
 
               {/* Passive direct links to V8 5 Chinese-Output Redline Clinic Cards (ADR-09 — NEVER auto-injected into Today) */}
               <div
                 data-writing-clinic-links="true"
-                className="p-3 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-500/20 text-xs space-y-1.5"
+                className="pt-3 border-t border-[var(--border-hairline)] text-xs space-y-2"
               >
-                <div className="font-bold text-indigo-800 dark:text-indigo-200">
-                  🩺 常见中式写作纠错（按需点开，不打断当前写作）：
+                <div className="font-medium text-[var(--ink-secondary)] flex items-center gap-1.5">
+                  <FileText
+                    className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>常见中式写作纠错（按需点开，不打断当前写作）：</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {[
-                    { id: 'atom:clinic:out_tense_passive', label: '① 时间与主被动' },
-                    { id: 'atom:clinic:out_double_verb', label: '② 一句一谓语' },
-                    { id: 'atom:clinic:out_articles_uncountable', label: '③ 冠词与不可数' },
-                    { id: 'atom:clinic:out_punctuation_splice', label: '④ 逗号拼接边界' },
-                    { id: 'atom:clinic:out_discourse_logic', label: '⑤ 语篇逻辑路标' },
+                    { id: 'atom:clinic:out_tense_passive', label: '1. 时间与主被动' },
+                    { id: 'atom:clinic:out_double_verb', label: '2. 一句一谓语' },
+                    { id: 'atom:clinic:out_articles_uncountable', label: '3. 冠词与不可数' },
+                    { id: 'atom:clinic:out_punctuation_splice', label: '4. 逗号拼接边界' },
+                    { id: 'atom:clinic:out_discourse_logic', label: '5. 语篇逻辑路标' },
                   ].map((c) => (
                     <a
                       key={c.id}
                       href={`#/clinic/${encodeURIComponent(c.id)}?from=ielts`}
-                      className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-indigo-500/25 text-indigo-700 dark:text-indigo-300 font-semibold hover:border-indigo-500 transition"
+                      className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] font-medium transition"
                     >
                       {c.label}
                     </a>
@@ -991,14 +1083,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
               </div>
 
               {wordCount >= 40 && (
-                <div
-                  ref={revisionLoopAnchorRef}
-                  className={
-                    review && !revisionLoopOpen
-                      ? 'rounded-2xl ring-2 ring-indigo-500/50 transition-shadow'
-                      : undefined
-                  }
-                >
+                <div ref={revisionLoopAnchorRef}>
                   <WritingRevisionLoopPanel
                     promptId={currentPrompt.itemId}
                     taskType={currentPrompt.taskType}
@@ -1033,17 +1118,17 @@ export const WritingView: React.FC<WritingViewProps> = ({
               )}
 
               {review && (
-                <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 space-y-3 text-xs sm:text-sm">
+                <div className="pt-4 border-t border-[var(--border-hairline)] space-y-4 text-xs sm:text-sm">
                   {!revisionLoopOpen && (
                     <div
                       data-writing-recommend-revision="true"
-                      className="p-3 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-2.5"
+                      className="border-l-2 border-[var(--brand-text)] pl-4 py-1 flex flex-wrap items-center justify-between gap-3"
                     >
                       <div className="space-y-0.5">
-                        <div className="font-bold text-indigo-900 dark:text-indigo-200">
+                        <div className="font-semibold text-[var(--ink-primary)]">
                           推荐下一步：趁热进入二稿逐句改写对比（锁定初稿 v1，沉淀修改稿 v2）
                         </div>
-                        <div className="text-xs text-indigo-700 dark:text-indigo-300">
+                        <div className="text-xs text-[var(--ink-secondary)]">
                           结合考官四维建议逐句打磨薄弱句，改完自动存入复习库「一二稿并排差异档案」。
                         </div>
                       </div>
@@ -1064,59 +1149,82 @@ export const WritingView: React.FC<WritingViewProps> = ({
                           ).find((b) => b.textContent?.includes('开始二稿修改'));
                           startBtn?.click();
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors shrink-0"
+                        className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium transition shrink-0"
                       >
                         <span>进入二稿逐句改写对比</span>
-                        <ArrowRight className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
+                        <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       </button>
                     </div>
                   )}
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400">
+                    <div className="text-sm sm:text-base font-semibold text-[var(--status-success)]">
                       四项写作评分参考 · 预估总分 Band {review.overallBand}
                     </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                    <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium">
                       AI 分数仅供参考，误差可能达到 ±1 分
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                      <strong>
-                        1. {taskType === 'task1' ? '任务完成度 (TA)' : '审题与任务回应 (TR)'}: Band {review.trOrTa.band}
-                      </strong>
-                      <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.trOrTa.comment}</p>
+                  <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                    <div className="py-3.5 space-y-1.5">
+                      <div className="font-semibold text-[var(--ink-primary)]">
+                        1. {taskType === 'task1' ? '任务完成度 (TA)' : '审题与任务回应 (TR)'}: Band{' '}
+                        {review.trOrTa.band}
+                      </div>
+                      <p className="text-[var(--ink-secondary)] leading-relaxed">
+                        {review.trOrTa.comment}
+                      </p>
                       {review.trOrTa.evidence && (
-                        <p className="text-xs font-serif italic text-slate-500">原文依据：“{review.trOrTa.evidence}”</p>
+                        <p className="font-editorial-serif italic text-[15px] text-[var(--ink-muted)] border-l-2 border-[var(--border-strong)] pl-3">
+                          原文依据：“{review.trOrTa.evidence}”
+                        </p>
                       )}
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                      <strong>2. 连贯与衔接 (CC): Band {review.cc.band}</strong>
-                      <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.cc.comment}</p>
+                    <div className="py-3.5 space-y-1.5">
+                      <div className="font-semibold text-[var(--ink-primary)]">
+                        2. 连贯与衔接 (CC): Band {review.cc.band}
+                      </div>
+                      <p className="text-[var(--ink-secondary)] leading-relaxed">
+                        {review.cc.comment}
+                      </p>
                       {review.cc.evidence && (
-                        <p className="text-xs font-serif italic text-slate-500">原文依据：“{review.cc.evidence}”</p>
+                        <p className="font-editorial-serif italic text-[15px] text-[var(--ink-muted)] border-l-2 border-[var(--border-strong)] pl-3">
+                          原文依据：“{review.cc.evidence}”
+                        </p>
                       )}
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                      <strong>3. 词汇丰富度 (LR): Band {review.lr.band}</strong>
-                      <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.lr.comment}</p>
+                    <div className="py-3.5 space-y-1.5">
+                      <div className="font-semibold text-[var(--ink-primary)]">
+                        3. 词汇丰富度 (LR): Band {review.lr.band}
+                      </div>
+                      <p className="text-[var(--ink-secondary)] leading-relaxed">
+                        {review.lr.comment}
+                      </p>
                       {review.lr.evidence && (
-                        <p className="text-xs font-serif italic text-slate-500">原文依据：“{review.lr.evidence}”</p>
+                        <p className="font-editorial-serif italic text-[15px] text-[var(--ink-muted)] border-l-2 border-[var(--border-strong)] pl-3">
+                          原文依据：“{review.lr.evidence}”
+                        </p>
                       )}
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                      <strong>4. 语法多样性与准确性 (GRA): Band {review.gra.band}</strong>
-                      <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.gra.comment}</p>
+                    <div className="py-3.5 space-y-1.5">
+                      <div className="font-semibold text-[var(--ink-primary)]">
+                        4. 语法多样性与准确性 (GRA): Band {review.gra.band}
+                      </div>
+                      <p className="text-[var(--ink-secondary)] leading-relaxed">
+                        {review.gra.comment}
+                      </p>
                       {review.gra.evidence && (
-                        <p className="text-xs font-serif italic text-slate-500">原文依据：“{review.gra.evidence}”</p>
+                        <p className="font-editorial-serif italic text-[15px] text-[var(--ink-muted)] border-l-2 border-[var(--border-strong)] pl-3">
+                          原文依据：“{review.gra.evidence}”
+                        </p>
                       )}
                     </div>
                   </div>
 
                   {review.recommendedCollocations.length > 0 && (
                     <div className="pt-1 flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-bold">推荐替换搭配：</span>
+                      <span className="font-medium text-[var(--ink-secondary)]">推荐替换搭配：</span>
                       {review.recommendedCollocations.map((col) => {
                         const added = Boolean(addedCollocs[col.phrase]);
                         return (
@@ -1125,11 +1233,25 @@ export const WritingView: React.FC<WritingViewProps> = ({
                             type="button"
                             disabled={added}
                             onClick={() => void handleAddCollocation(col.phrase, col.zh)}
-                            className={`px-3 py-1 rounded-xl font-semibold ${
-                              added ? 'bg-slate-200 dark:bg-slate-800 text-slate-500' : 'bg-blue-600 text-white'
+                            className={`min-h-[34px] px-3 py-1 rounded-[10px] font-medium inline-flex items-center gap-1 transition ${
+                              added
+                                ? 'bg-[var(--surface-inset)] text-[var(--ink-muted)]'
+                                : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
                             }`}
                           >
-                            {added ? `✓ 已收藏: ${col.phrase}` : `+ 收藏: ${col.phrase} (${col.zh})`}
+                            {added ? (
+                              <>
+                                <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                                <span>已收藏: {col.phrase}</span>
+                              </>
+                            ) : (
+                              <>
+                                <Plus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                                <span>
+                                  收藏: <span className="font-editorial-serif text-[14.5px]">{col.phrase}</span> ({col.zh})
+                                </span>
+                              </>
+                            )}
                           </button>
                         );
                       })}
@@ -1140,8 +1262,8 @@ export const WritingView: React.FC<WritingViewProps> = ({
             </div>
           </div>
 
-          {/* Topic Pill Strip & Exam Timer (order-1 visually pinned at top of desk card) */}
-          <div className="order-1 px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shrink-0">
+          {/* Topic Strip & Exam Timer (order-1 visually pinned at top of desk card) */}
+          <div className="order-1 px-4 py-2.5 bg-[var(--surface-inset)]/70 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shrink-0">
             <div className="flex flex-wrap items-center gap-1.5 min-w-0">
               {promptsByType.map((p, i) => (
                 <Tooltip
@@ -1150,10 +1272,10 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   maxWidthClass="max-w-sm"
                   content={
                     <div className="space-y-0.5">
-                      <div className="font-bold">
+                      <div className="font-semibold">
                         题 {i + 1} · {p.title}
                       </div>
-                      <div className="text-slate-300 line-clamp-2" title={p.prompt}>
+                      <div className="opacity-85 line-clamp-2" title={p.prompt}>
                         {p.prompt}
                       </div>
                     </div>
@@ -1162,10 +1284,10 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setSelectedIdx(i)}
-                    className={`px-3 py-1.5 rounded-xl font-bold transition ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition ${
                       i === selectedIdx
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400'
+                        ? 'bg-[var(--brand-primary)] text-white'
+                        : 'bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
                     题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.archetypeTag || p.topicTag] || p.topicTag}
@@ -1175,7 +1297,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
               <Tooltip side="bottom" maxWidthClass="max-w-md" content={currentPrompt.title}>
                 <span
                   title={currentPrompt.title}
-                  className="ml-1 font-bold text-slate-700 dark:text-slate-200 truncate max-w-[220px] sm:max-w-md xl:max-w-xl cursor-default"
+                  className="ml-1 font-medium text-[var(--ink-primary)] truncate max-w-[220px] sm:max-w-md xl:max-w-xl cursor-default"
                 >
                   {currentPrompt.title}
                 </span>
@@ -1186,25 +1308,29 @@ export const WritingView: React.FC<WritingViewProps> = ({
               <button
                 type="button"
                 onClick={() => setTimerRunning((r) => !r)}
-                className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono font-bold tabular-nums"
+                className="btn-editorial-secondary min-h-[38px] px-3 py-1.5 text-xs font-mono tabular-nums inline-flex items-center gap-1.5"
               >
-                ⏱️ {mm}:{ss} {timerRunning ? '暂停' : '开始计时'}
+                <Clock className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+                <span>
+                  {mm}:{ss} {timerRunning ? '暂停' : '开始计时'}
+                </span>
               </button>
               <button
                 type="button"
                 onClick={() => setShowScaffold((s) => !s)}
-                className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+                className="btn-editorial-secondary min-h-[38px] px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
               >
-                💡 审题提示: {showScaffold ? '开' : '关'}
+                <Lightbulb className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+                <span>审题提示: {showScaffold ? '开' : '关'}</span>
               </button>
               <button
                 type="button"
                 data-writing-primary-ai-btn="true"
                 disabled={reviewLoading}
                 onClick={() => void handleApiReview()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold transition-colors shadow-2xs"
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 text-white text-xs sm:text-sm font-medium transition"
               >
-                <Sparkles className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+                <Sparkles className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
                 <span>{reviewLoading ? 'AI 考官四维精批中...' : 'AI 考官四维精批'}</span>
               </button>
               <AiEngineBadge
@@ -1217,26 +1343,26 @@ export const WritingView: React.FC<WritingViewProps> = ({
                 data-writing-clipboard-toggle="true"
                 onClick={() => setShowClipboardDrawer((v) => !v)}
                 title="打开免 Key 网页 AI 剪贴板批改辅助面板"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium transition-colors"
+                className="btn-editorial-secondary min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs"
               >
-                <ClipboardList className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+                <ClipboardList className="w-3.5 h-3.5 stroke-[1.75] shrink-0 text-[var(--ink-secondary)]" aria-hidden="true" />
                 <span>剪贴板辅助</span>
               </button>
             </div>
           </div>
 
           {showClipboardDrawer && (
-            <div className="order-2 p-4 bg-indigo-50/55 dark:bg-indigo-950/20 border-b border-slate-200 dark:border-slate-800 space-y-3 text-xs sm:text-sm shrink-0">
+            <div className="order-2 p-4 sm:p-5 bg-[var(--surface-inset)] border-b border-[var(--border-hairline)] space-y-3.5 text-xs sm:text-sm shrink-0">
               {!aiStatus.hasLiveAi ? (
                 <div
                   data-writing-quick-auth-banner="true"
-                  className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-500/25 flex flex-wrap items-center justify-between gap-2.5"
+                  className="border-l-2 border-[var(--brand-text)] pl-4 py-1 flex flex-wrap items-center justify-between gap-3"
                 >
                   <div className="space-y-0.5">
-                    <div className="font-bold text-slate-900 dark:text-white">
+                    <div className="font-semibold text-[var(--ink-primary)]">
                       原页零丢稿连接官方 AI 考官（每日享 15 次免费四维精批）
                     </div>
-                    <div className="text-xs text-slate-600 dark:text-slate-300">
+                    <div className="text-xs text-[var(--ink-secondary)]">
                       登录后当前草稿 100% 保留并可直接一键精批；不想登录也可继续使用下方网页 AI 复制粘贴。
                     </div>
                   </div>
@@ -1244,38 +1370,40 @@ export const WritingView: React.FC<WritingViewProps> = ({
                     type="button"
                     data-writing-quick-auth-btn="true"
                     onClick={() => setQuickAuthOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition-colors shrink-0"
+                    className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium transition shrink-0"
                   >
-                    <Cloud className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+                    <Cloud className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
                     <span>10 秒原页登录云账号 · 免 Key 一键考官精批</span>
                   </button>
                 </div>
               ) : (
                 <div
                   data-writing-live-ai-ready="true"
-                  className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-500/25 flex flex-wrap items-center justify-between gap-2.5"
+                  className="border-l-2 border-[var(--brand-text)] pl-4 py-1 flex flex-wrap items-center justify-between gap-3"
                 >
-                  <span className="font-semibold text-indigo-800 dark:text-indigo-200">
+                  <span className="font-medium text-[var(--ink-primary)]">
                     已就绪（{aiStatus.badgeLabel}）· 当前草稿完整保留，可直接一键发起考官四维精批：
                   </span>
                   <button
                     type="button"
                     disabled={reviewLoading}
                     onClick={() => void handleApiReview()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-semibold transition-colors"
+                    className="min-h-[38px] inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 text-white text-xs font-medium transition"
                   >
-                    <Sparkles className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
+                    <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>立即一键发起考官精批</span>
                   </button>
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-bold">使用任意免费网页 AI 批改（复制指令发给豆包 / Kimi / ChatGPT，再粘贴结果即可）</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-hairline)]">
+                <span className="font-medium text-[var(--ink-primary)]">
+                  使用任意免费网页 AI 批改（复制指令发给豆包 / Kimi / ChatGPT，再粘贴结果即可）
+                </span>
                 <button
                   type="button"
                   onClick={() => void handleCopyExaminerPrompt()}
-                  className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium transition"
                 >
                   1. 复制本文批改指令
                 </button>
@@ -1285,13 +1413,13 @@ export const WritingView: React.FC<WritingViewProps> = ({
                 value={dirtyReviewInput}
                 onChange={(e) => setDirtyReviewInput(e.target.value)}
                 placeholder="2. 将 AI 回复的内容完整粘贴到这里..."
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 font-mono text-xs"
+                className="w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] p-3 font-mono text-xs text-[var(--ink-primary)] focus:outline-none focus:border-[var(--brand-primary)]"
               />
               <div className="flex justify-end">
                 <button
                   type="button"
                   onClick={() => void handleApplyDirtyReview()}
-                  className="px-4 py-1.5 rounded-lg bg-emerald-600 text-white font-bold"
+                  className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium transition"
                 >
                   生成四维评分报告
                 </button>

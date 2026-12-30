@@ -1,4 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  BookOpen,
+  BookPlus,
+  Check,
+  CheckCircle2,
+  Headphones,
+  Table2,
+  Volume2,
+  Zap,
+} from 'lucide-react';
 import { Tooltip } from '../components/Tooltip';
 import {
   addOrGetFsrsCard,
@@ -99,7 +111,11 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
   );
 
   if (loading || !bank || !activeUnit) {
-    return <div className="p-10 text-center text-xs text-slate-500">正在加载阅读与听力核心同义替换快反库...</div>;
+    return (
+      <div className="p-10 text-center text-xs text-[var(--ink-muted)]">
+        正在加载阅读与听力核心同义替换快反库...
+      </div>
+    );
   }
 
   const allBatchMatched =
@@ -177,12 +193,12 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
   };
 
   return (
-    <div className="space-y-5">
+    <div className="max-w-5xl mx-auto space-y-5">
       {/* Top Category & Mode Header */}
-      <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 text-xs">
+      <div className="surface-card rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 text-xs">
               <button
                 type="button"
                 onClick={() => {
@@ -191,13 +207,14 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
                   setMatchedIds({});
                   setSelectedStemId(null);
                 }}
-                className={`px-3 py-1.5 rounded-lg font-extrabold transition ${
+                className={`px-3 py-1.5 rounded-md font-medium inline-flex items-center gap-1.5 transition ${
                   categoryTab === 'reading_core'
-                    ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                    : 'text-slate-600 dark:text-slate-300'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                📖 阅读高频同义对
+                <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>阅读高频同义对</span>
               </button>
               <button
                 type="button"
@@ -207,48 +224,57 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
                   setMatchedIds({});
                   setSelectedStemId(null);
                 }}
-                className={`px-3 py-1.5 rounded-lg font-extrabold transition ${
+                className={`px-3 py-1.5 rounded-md font-medium inline-flex items-center gap-1.5 transition ${
                   categoryTab === 'listening_core'
-                    ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                    : 'text-slate-600 dark:text-slate-300'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                🎧 听力题干-原音对
+                <Headphones className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>听力题干-原音对</span>
               </button>
             </div>
-            <span className="text-xs font-mono text-slate-400">全库 {bank.totalPairs} 组</span>
+            <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] tabular-nums">
+              全库 {bank.totalPairs} 组
+            </span>
           </div>
-          <p className="text-xs text-slate-500">
-            戒掉“英译中”慢速中转，直接建立考场「题干词 ⇄ 原文/音频改写表达」的英英秒级条件反射
+          <p className="text-xs text-[var(--ink-secondary)]">
+            直接建立考场「题干词 ⇄ 原文/音频改写表达」的英英秒级条件反射。
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 text-xs">
+        <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 text-xs">
           <button
             type="button"
             onClick={() => setMode('arena')}
-            className={`px-3 py-1.5 rounded-lg font-bold ${
-              mode === 'arena' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-500'
+            className={`px-3 py-1.5 rounded-md font-medium inline-flex items-center gap-1.5 transition ${
+              mode === 'arena'
+                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            ⚡ 闪电配对训练
+            <Zap className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>闪电配对训练</span>
           </button>
           <button
             type="button"
             onClick={() => setMode('table')}
-            className={`px-3 py-1.5 rounded-lg font-bold ${
-              mode === 'table' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-500'
+            className={`px-3 py-1.5 rounded-md font-medium inline-flex items-center gap-1.5 transition ${
+              mode === 'table'
+                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            📋 对照速查表
+            <Table2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>对照速查表</span>
           </button>
         </div>
       </div>
 
       {/* Master-Detail: Left Unit List (4 cols) + Right Reflex Workspace (8 cols) */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-        <div className="md:col-span-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800/80">
-          <div className="px-4 py-2.5 bg-slate-50/70 dark:bg-slate-950/60 text-[11px] font-bold text-slate-400">
+        <div className="md:col-span-4 surface-card rounded-2xl overflow-hidden divide-y divide-[var(--border-hairline)]">
+          <div className="px-4 py-3 bg-[var(--surface-inset)]/70 text-xs font-medium text-[var(--ink-muted)]">
             专题单元目录
           </div>
           {filteredUnits.map((u) => {
@@ -260,8 +286,8 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
                 maxWidthClass="max-w-sm"
                 content={
                   <div className="space-y-0.5">
-                    <div className="font-bold">{u.title}</div>
-                    <div className="text-slate-300">{u.subtitle}</div>
+                    <div className="font-semibold">{u.title}</div>
+                    <div className="opacity-80">{u.subtitle}</div>
                   </div>
                 }
               >
@@ -275,44 +301,60 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
                   }}
                   className={`w-full px-4 py-3 text-left flex items-center justify-between gap-2 transition ${
                     active
-                      ? 'bg-blue-600/8 dark:bg-blue-500/12 border-l-4 border-l-blue-600'
-                      : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                      ? 'bg-[var(--brand-subtle)] border-l-2 border-l-[var(--brand-primary)]'
+                      : 'hover:bg-[var(--surface-inset)]/50'
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="text-xs sm:text-sm font-extrabold line-clamp-2 leading-snug">{u.title}</div>
-                    <div className="text-[11px] text-slate-400 truncate mt-0.5">{u.subtitle}</div>
+                    <div
+                      className="text-sm font-semibold text-[var(--ink-primary)] line-clamp-2 leading-snug"
+                      title={u.title}
+                    >
+                      {u.title}
+                    </div>
+                    <div
+                      className="text-xs text-[var(--ink-muted)] truncate mt-0.5"
+                      title={u.subtitle}
+                    >
+                      {u.subtitle}
+                    </div>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400 shrink-0">{u.pairs.length}组</span>
+                  <span className="text-xs font-mono text-[var(--ink-muted)] shrink-0 tabular-nums">
+                    {u.pairs.length}组
+                  </span>
                 </button>
               </Tooltip>
             );
           })}
         </div>
 
-        <div className="md:col-span-8 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-            <div>
-              <h3 className="text-sm sm:text-base font-extrabold">{activeUnit.title}</h3>
-              <p className="text-xs text-slate-500">{activeUnit.subtitle}</p>
+        <div className="md:col-span-8 surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
+            <div className="space-y-0.5">
+              <h3 className="text-base font-semibold text-[var(--ink-primary)]">
+                {activeUnit.title}
+              </h3>
+              <p className="text-xs text-[var(--ink-secondary)]">{activeUnit.subtitle}</p>
             </div>
             {mode === 'arena' && (
-              <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-xs font-bold">
+              <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] font-mono text-xs font-medium text-[var(--ink-secondary)] tabular-nums shrink-0">
                 第 {(batchPage % totalBatches) + 1} / {totalBatches} 组
               </span>
             )}
           </div>
 
           {mode === 'arena' ? (
-            <div className="space-y-4">
-              <div className="text-xs text-slate-500">
-                👆 先点左侧<strong>「题干原词」</strong>（自动发音），再点右侧等价的<strong>「原文/音频同义改写」</strong>完成连线消除：
+            <div className="space-y-5">
+              <div className="text-xs text-[var(--ink-secondary)]">
+                先点左侧<strong className="font-semibold text-[var(--ink-primary)]">「题干原词」</strong>（自动发音），再点右侧等价的<strong className="font-semibold text-[var(--ink-primary)]">「原文/音频同义改写」</strong>完成连线消除：
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {/* Left Column: Stems */}
-                <div className="space-y-2">
-                  <div className="text-[11px] font-bold text-slate-400 px-1">题干高频考点词 (Stem)</div>
+                <div className="space-y-2.5">
+                  <div className="text-xs font-medium text-[var(--ink-muted)] px-1">
+                    题干高频考点词 (Stem)
+                  </div>
                   {currentBatchPairs.map((p) => {
                     const done = matchedIds[p.pairId];
                     const selected = selectedStemId === p.pairId;
@@ -326,24 +368,28 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
                           setSelectedStemId(p.pairId);
                           playPronunciation({ text: p.stem, rate: 1.0, accent: 'en-GB' });
                         }}
-                        className={`w-full p-3 rounded-xl border text-left transition ${
+                        className={`w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left transition active:scale-[0.99] ${
                           done
-                            ? 'border-emerald-500/30 bg-emerald-500/8 text-emerald-700 dark:text-emerald-400 opacity-65'
+                            ? 'border-[var(--status-success)]/40 bg-[var(--status-success)]/[0.06] text-[var(--status-success)] opacity-75'
                             : selected
-                              ? 'border-2 border-blue-600 bg-blue-600/10 text-blue-700 dark:text-blue-300 font-extrabold'
-                              : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 hover:border-blue-500 font-semibold'
+                              ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)] font-medium'
+                              : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/50 text-[var(--ink-primary)]'
                         }`}
                       >
-                        <div className="text-xs sm:text-sm font-serif">{p.stem}</div>
-                        {done && <div className="text-[10px] mt-0.5">{p.zh}</div>}
+                        <div className="font-editorial-serif text-[15px] sm:text-[16px] leading-[1.6]">
+                          {p.stem}
+                        </div>
+                        {done && <div className="text-xs mt-0.5">{p.zh}</div>}
                       </button>
                     );
                   })}
                 </div>
 
                 {/* Right Column: Paraphrases */}
-                <div className="space-y-2">
-                  <div className="text-[11px] font-bold text-slate-400 px-1">原文 / 音频改写 (Paraphrase)</div>
+                <div className="space-y-2.5">
+                  <div className="text-xs font-medium text-[var(--ink-muted)] px-1">
+                    原文 / 音频改写 (Paraphrase)
+                  </div>
                   {rightShuffledPairs.map((p) => {
                     const done = matchedIds[p.pairId];
                     const wrong = wrongFlashId === p.pairId;
@@ -353,18 +399,23 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
                         type="button"
                         disabled={done}
                         onClick={() => void handleTapRight(p)}
-                        className={`w-full p-3 rounded-xl border text-left transition ${
+                        className={`w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left transition active:scale-[0.99] ${
                           done
-                            ? 'border-emerald-500/30 bg-emerald-500/8 text-emerald-700 dark:text-emerald-400 opacity-65'
+                            ? 'border-[var(--status-success)]/40 bg-[var(--status-success)]/[0.06] text-[var(--status-success)] opacity-75'
                             : wrong
-                              ? 'border-rose-500 bg-rose-500/12 animate-shake'
-                              : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 hover:border-indigo-500 font-semibold'
+                              ? 'border-[var(--status-danger)] bg-[var(--status-danger)]/10 text-[var(--status-danger)] animate-shake'
+                              : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/50 text-[var(--ink-primary)]'
                         }`}
                       >
-                        <div className="text-xs sm:text-sm font-serif">{p.paraphrase}</div>
+                        <div className="font-editorial-serif text-[15px] sm:text-[16px] leading-[1.6]">
+                          {p.paraphrase}
+                        </div>
                         {done && (
-                          <div className="text-[10px] mt-0.5">
-                            ✓ [{p.ruleType}] 对应 {p.stem}
+                          <div className="text-xs mt-0.5 inline-flex items-center gap-1">
+                            <Check className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                            <span>
+                              [{p.ruleType}] 对应 {p.stem}
+                            </span>
                           </div>
                         )}
                       </button>
@@ -374,9 +425,15 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
               </div>
 
               {allBatchMatched && (
-                <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <div className="font-extrabold text-emerald-800 dark:text-emerald-300">
-                    🎉 本组 5 对同义改写全部秒配成功！可点击下方换下一组或将生疏词对收入闪卡。
+                <div className="border-l-2 border-[var(--status-success)] pl-4 py-2 flex flex-wrap items-center justify-between gap-3 text-sm">
+                  <div className="font-medium text-[var(--ink-primary)] inline-flex items-center gap-2">
+                    <CheckCircle2
+                      className="w-4 h-4 stroke-[1.75] text-[var(--status-success)] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      本组 5 对同义改写全部配对成功，可进入下一组或切至速查表将生疏词对收入闪卡。
+                    </span>
                   </div>
                   <button
                     type="button"
@@ -385,53 +442,78 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
                       setMatchedIds({});
                       setSelectedStemId(null);
                     }}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 text-white font-extrabold"
+                    className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
                   >
-                    下一组闪电配对 →
+                    <span>下一组闪电配对</span>
+                    <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                   </button>
                 </div>
               )}
             </div>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto">
+            <div className="divide-y divide-[var(--border-hairline)] max-h-[540px] overflow-y-auto">
               {activeUnit.pairs.map((p) => (
-                <div key={p.pairId} className="py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <div className="space-y-1 min-w-0 flex-1">
+                <div
+                  key={p.pairId}
+                  className="py-4 first:pt-1 flex flex-wrap items-center justify-between gap-3 text-xs"
+                >
+                  <div className="space-y-1.5 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-serif font-extrabold text-sm text-blue-700 dark:text-blue-300">
+                      <span className="font-editorial-serif font-semibold text-[16px] text-[var(--ink-primary)]">
                         {p.stem}
                       </span>
-                      <span className="text-slate-400">⇄</span>
-                      <span className="font-serif font-extrabold text-sm text-emerald-700 dark:text-emerald-300">
+                      <ArrowLeftRight
+                        className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span className="font-editorial-serif font-semibold text-[16px] text-[var(--brand-text)]">
                         {p.paraphrase}
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold text-slate-500">
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
                         {p.ruleType}
                       </span>
-                      <span className="text-slate-500">{p.zh}</span>
+                      <span className="text-[var(--ink-secondary)]">{p.zh}</span>
                     </div>
                     {p.contextExample && (
-                      <div className="text-[11px] font-serif text-slate-500">{p.contextExample}</div>
+                      <div className="font-editorial-serif text-[15px] leading-[1.65] text-[var(--ink-secondary)]">
+                        {p.contextExample}
+                      </div>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
+                      aria-label={`朗读 ${p.stem} 与 ${p.paraphrase}`}
+                      title={`朗读 ${p.stem} 与 ${p.paraphrase}`}
                       onClick={() =>
                         playPronunciation({ text: `${p.stem}. ${p.paraphrase}`, rate: 0.98, accent: 'en-GB' })
                       }
-                      className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700"
+                      className="btn-editorial-secondary min-h-[36px] px-2.5 py-1.5 rounded-[10px] inline-flex items-center justify-center"
                     >
-                      🔊
+                      <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       disabled={savedCardIds[p.pairId]}
                       onClick={() => void handleAddPairToFsrs(p)}
-                      className="px-2.5 py-1 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold disabled:opacity-45"
+                      className={`min-h-[36px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition ${
+                        savedCardIds[p.pairId]
+                          ? 'bg-[var(--surface-inset)] text-[var(--status-success)]'
+                          : 'btn-editorial-secondary'
+                      }`}
                     >
-                      {savedCardIds[p.pairId] ? '✓ 已收' : '+ 闪卡'}
+                      {savedCardIds[p.pairId] ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>已收</span>
+                        </>
+                      ) : (
+                        <>
+                          <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>闪卡</span>
+                        </>
+                      )}
                     </button>
                   </div>
                 </div>

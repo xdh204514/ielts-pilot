@@ -335,7 +335,7 @@ describe('V8.4 — IELTS Strategy Course Revival, Drills Bank & Direct Jumps', (
     const activePart34Tab = container.querySelector(
       '[data-ielts-submode-btn="part34"]'
     ) as HTMLButtonElement;
-    expect(activePart34Tab?.className).toContain('text-blue-600');
+    expect(activePart34Tab?.className).toContain('text-[var(--brand-text)]');
     expect(container.querySelector('[data-ielts-strategy-course]')).toBeNull();
 
     // 2) Return to Overview -> Reading 450/800w Graded Reading (must open arena on medium_450)
@@ -358,13 +358,13 @@ describe('V8.4 — IELTS Strategy Course Revival, Drills Bank & Direct Jumps', (
     const activeReadingArena = container.querySelector(
       '[data-ielts-submode-btn="arena"]'
     ) as HTMLButtonElement;
-    expect(activeReadingArena?.className).toContain('text-blue-600');
+    expect(activeReadingArena?.className).toContain('text-[var(--brand-text)]');
     const tierTabs = container.querySelector('[data-reading-tier-tabs]');
     expect(tierTabs).not.toBeNull();
     const mediumBtn = Array.from(tierTabs!.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('450 词')
     );
-    expect(mediumBtn?.className).toContain('text-blue-600');
+    expect(mediumBtn?.className).toContain('text-[var(--brand-text)]');
 
     // 3) Return to Overview -> Speaking Part 2 Mother Tree (must open arena on mother_tree)
     await act(async () => {
@@ -384,10 +384,10 @@ describe('V8.4 — IELTS Strategy Course Revival, Drills Bank & Direct Jumps', (
 
     expect(
       container.querySelector('[data-ielts-submode-btn="arena"]')?.className
-    ).toContain('text-blue-600');
+    ).toContain('text-[var(--brand-text)]');
     const motherTreeTabBtn = Array.from(container.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Part 2 四大母题串题树')
     );
-    expect(motherTreeTabBtn?.className).toContain('bg-emerald-600');
+    expect(motherTreeTabBtn?.className).toContain('bg-[var(--brand-primary)]');
   });
 });

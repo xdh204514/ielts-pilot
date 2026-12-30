@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { GitBranch } from 'lucide-react';
 import { db } from '../../db/db';
 import {
   computeWordDiffSegments,
@@ -26,14 +27,20 @@ export const WritingRevisionDiffGroup: React.FC = () => {
   return (
     <div
       data-writing-revision-diff-group="true"
-      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 text-xs sm:text-sm"
+      className="surface-card rounded-2xl p-5 sm:p-6 space-y-5 text-xs sm:text-sm"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
-            ✍️ 写作分组 · 一稿 (v1) 与二稿 (v2) 并排改写对比 ({pairs.length} 篇)
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border-hairline)]">
+        <div className="space-y-0.5">
+          <div className="text-[15px] sm:text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+            <GitBranch
+              className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+              aria-hidden="true"
+            />
+            <span>
+              写作分组 · 一稿 (v1) 与二稿 (v2) 并排改写对比 ({pairs.length} 篇)
+            </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[var(--ink-muted)]">
             左侧标红为一稿删改表达，右侧标绿为二稿升级表达。
           </p>
         </div>
@@ -42,7 +49,7 @@ export const WritingRevisionDiffGroup: React.FC = () => {
           <select
             value={activePair.v2.draftId}
             onChange={(e) => setSelectedV2Id(e.target.value)}
-            className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-bold"
+            className="min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] text-xs font-medium text-[var(--ink-primary)] focus:outline-none focus:border-[var(--brand-primary)]"
           >
             {pairs.map((p) => (
               <option key={p.v2.draftId} value={p.v2.draftId}>
@@ -51,27 +58,29 @@ export const WritingRevisionDiffGroup: React.FC = () => {
             ))}
           </select>
         ) : (
-          <span className="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">
+          <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
             [{activePair.v2.taskType.toUpperCase()}] {activePair.v2.promptTitle}
           </span>
         )}
       </div>
 
-      {/* Side-by-Side Full Draft Comparison */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-          <div className="flex items-center justify-between text-xs font-bold">
-            <span className="text-rose-700 dark:text-rose-300">一稿 (draft_v1)</span>
-            <span className="font-mono text-slate-500">{activePair.v1.wordCount} 词</span>
+      {/* Side-by-Side Full Draft Comparison (de-boxed hairline columns) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:divide-x lg:divide-[var(--border-hairline)]">
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between text-xs font-medium">
+            <span className="text-[var(--status-danger)]">一稿 (draft_v1)</span>
+            <span className="font-mono tabular-nums text-[var(--ink-muted)]">
+              {activePair.v1.wordCount} 词
+            </span>
           </div>
-          <div className="font-mono text-xs sm:text-[13px] leading-6 whitespace-pre-wrap text-slate-700 dark:text-slate-300">
+          <div className="border-l-2 border-[var(--border-strong)] pl-3.5 font-editorial-serif text-[16px] leading-[1.75] whitespace-pre-wrap text-[var(--ink-secondary)]">
             {fullDiff.map((seg, i) => {
               if (seg.type === 'added') return null;
               if (seg.type === 'removed') {
                 return (
                   <span
                     key={i}
-                    className="bg-rose-500/20 text-rose-800 dark:text-rose-200 line-through px-0.5 rounded"
+                    className="bg-[var(--status-danger)]/14 text-[var(--status-danger)] line-through px-0.5 rounded-sm"
                   >
                     {seg.text}
                   </span>
@@ -82,19 +91,21 @@ export const WritingRevisionDiffGroup: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-emerald-500/30 space-y-2">
-          <div className="flex items-center justify-between text-xs font-bold">
-            <span className="text-emerald-700 dark:text-emerald-300">二稿 (draft_v2)</span>
-            <span className="font-mono text-slate-500">{activePair.v2.wordCount} 词</span>
+        <div className="space-y-2.5 lg:pl-5 pt-4 lg:pt-0 border-t lg:border-t-0 border-[var(--border-hairline)]">
+          <div className="flex items-center justify-between text-xs font-medium">
+            <span className="text-[var(--status-success)]">二稿 (draft_v2)</span>
+            <span className="font-mono tabular-nums text-[var(--ink-muted)]">
+              {activePair.v2.wordCount} 词
+            </span>
           </div>
-          <div className="font-mono text-xs sm:text-[13px] leading-6 whitespace-pre-wrap text-slate-800 dark:text-slate-100">
+          <div className="border-l-2 border-[var(--brand-text)] pl-3.5 font-editorial-serif text-[16px] leading-[1.75] whitespace-pre-wrap text-[var(--ink-primary)]">
             {fullDiff.map((seg, i) => {
               if (seg.type === 'removed') return null;
               if (seg.type === 'added') {
                 return (
                   <span
                     key={i}
-                    className="bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 font-bold px-0.5 rounded"
+                    className="bg-[var(--status-success)]/15 text-[var(--status-success)] font-medium px-0.5 rounded-sm"
                   >
                     {seg.text}
                   </span>
@@ -108,48 +119,48 @@ export const WritingRevisionDiffGroup: React.FC = () => {
 
       {/* Per-Sentence Revision Log */}
       {activePair.v2.revisions && activePair.v2.revisions.length > 0 && (
-        <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div className="text-xs font-bold text-slate-500">逐句改写记录：</div>
-          <div className="space-y-2">
+        <div className="space-y-2.5 pt-4 border-t border-[var(--border-hairline)]">
+          <div className="text-xs font-medium text-[var(--ink-muted)]">逐句改写记录</div>
+          <div className="divide-y divide-[var(--border-hairline)]">
             {activePair.v2.revisions.map((rev) => {
               const sDiff = computeWordDiffSegments(rev.before, rev.after);
               return (
                 <div
                   key={rev.sentenceIndex}
-                  className="p-3 rounded-xl bg-slate-50/70 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1 text-xs"
+                  className="py-3 first:pt-1 last:pb-0 space-y-1.5"
                 >
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono font-bold text-slate-500">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span className="font-mono tabular-nums font-medium text-[var(--ink-muted)]">
                       第 {rev.sentenceIndex + 1} 句
                     </span>
                     {rev.issueTags.map((t) => (
                       <span
                         key={t}
-                        className="px-2 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold"
+                        className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium"
                       >
                         {REVISION_ISSUE_LABELS[t]}
                       </span>
                     ))}
                     {rev.keptOriginal && (
-                      <span className="text-slate-500">
+                      <span className="text-xs text-[var(--ink-muted)]">
                         （保留原句：{rev.keepReason || '无'}）
                       </span>
                     )}
                   </div>
                   {!rev.keptOriginal && (
-                    <div className="font-mono leading-relaxed">
+                    <div className="font-editorial-serif text-[16px] leading-[1.72] text-[var(--ink-primary)]">
                       {sDiff.map((seg, idx) =>
                         seg.type === 'removed' ? (
                           <span
                             key={idx}
-                            className="bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through px-0.5 rounded"
+                            className="bg-[var(--status-danger)]/14 text-[var(--status-danger)] line-through px-0.5 rounded-sm"
                           >
                             {seg.text}
                           </span>
                         ) : seg.type === 'added' ? (
                           <span
                             key={idx}
-                            className="bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-bold px-0.5 rounded"
+                            className="bg-[var(--status-success)]/15 text-[var(--status-success)] font-medium px-0.5 rounded-sm"
                           >
                             {seg.text}
                           </span>

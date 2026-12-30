@@ -1,5 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, CheckCircle2, Clock, RotateCcw, XCircle } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  BookOpenCheck,
+  CheckCircle2,
+  Clock,
+  ListOrdered,
+  RotateCcw,
+  XCircle,
+} from 'lucide-react';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
 import {
@@ -528,7 +538,7 @@ function renderParagraphWithHighlight(text: string, quote?: string): React.React
   return (
     <>
       <LookupText text={before} />
-      <mark className="px-1 py-0.5 rounded bg-emerald-300/60 dark:bg-emerald-700/60 text-slate-900 dark:text-white font-semibold">
+      <mark className="px-1 py-0.5 rounded-md bg-[var(--status-success)]/20 text-[var(--ink-primary)] font-semibold">
         <LookupText text={quote} />
       </mark>
       <LookupText text={after} />
@@ -541,7 +551,7 @@ function formatQuestionTypeBadge(q: PassageExamQuestion): string {
   if (q.qType === 'gap_completion') {
     return q.wordLimitLabel
       ? `原文填空 (${q.wordLimitLabel})`
-      : `原文填空 (限 ≤ ${q.wordLimit || 1} 词)`;
+      : `原文填空 (限 <= ${q.wordLimit || 1} 词)`;
   }
   if (q.qType === 'matching_heading' || q.qType === 'matching_headings') {
     return q.paragraphRef ? `段落主旨匹配 (Para ${q.paragraphRef})` : '段落主旨匹配';
@@ -551,6 +561,15 @@ function formatQuestionTypeBadge(q: PassageExamQuestion): string {
   }
   return '四选一单选';
 }
+
+const TFNG_OPTION_SPECS: ReadonlyArray<{
+  value: 'TRUE' | 'FALSE' | 'NOT GIVEN';
+  keycap: string;
+}> = [
+  { value: 'TRUE', keycap: 'T' },
+  { value: 'FALSE', keycap: 'F' },
+  { value: 'NOT GIVEN', keycap: 'NG' },
+];
 
 /**
  * V9 Unified Dual-Column Passage Exam Player (`PassageExamPlayer.tsx`):
@@ -716,392 +735,476 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
   const ss = String(secondsLeft % 60).padStart(2, '0');
   const elapsedMin = Math.max(1, Math.round((totalBudgetSec - secondsLeft) / 60));
 
+  const computedWordCount = useMemo(() => {
+    const joined = passage.paragraphs.map((p) => p.text).join(' ');
+    return joined.trim().split(/\s+/).filter(Boolean).length;
+  }, [passage.paragraphs]);
+  const effectiveWordCount = passage.wordCount || computedWordCount;
+  const isSingleFlowMonograph = effectiveWordCount <= 180 && totalCount <= 1;
+
+  const passageSection = (
+    <>
+      <header className="space-y-1.5 pb-4 border-b border-[var(--border-hairline)]">
+        <h2 className="font-editorial-serif text-xl sm:text-2xl font-semibold text-[var(--ink-primary)] leading-snug">
+          {passage.title}
+        </h2>
+        <p className="text-xs text-[var(--ink-muted)]">{passage.subtitle}</p>
+      </header>
+
+      <div className="space-y-4 font-editorial-serif text-[17px] leading-[1.75] text-[var(--ink-primary)]">
+        {passage.paragraphs.map((para) => {
+          const highlightQuote =
+            submission && focusedQuestion?.evidenceParagraph === para.label
+              ? focusedQuestion.evidenceQuote
+              : undefined;
+          return (
+            <p
+              key={para.label}
+              className={`transition ${
+                highlightQuote
+                  ? 'p-3 -mx-3 rounded-[10px] bg-[var(--status-success)]/[0.06] ring-1 ring-[var(--status-success)]/30'
+                  : ''
+              }`}
+            >
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[var(--surface-inset)] font-sans font-mono text-xs font-medium text-[var(--ink-secondary)] mr-2.5 align-baseline">
+                {para.label}
+              </span>
+              {renderParagraphWithHighlight(para.text, highlightQuote)}
+            </p>
+          );
+        })}
+      </div>
+    </>
+  );
+
+  const questionsSection = (
+    <>
+      {submission && (
+        <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[var(--ink-primary)]">
+            <BookOpenCheck
+              className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+              aria-hidden="true"
+            />
+            <span>
+              交卷成绩：{submission.correctCount} / {submission.totalCount}（正确率{' '}
+              {submission.accuracyPct}%）
+            </span>
+          </div>
+          <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+            点击下方任意题目即可在原文高亮对应证据句，并可展开讲解分析同义改写与干扰项。
+          </p>
+        </div>
+      )}
+
+      {/* Headings Reference List for Full 800w Passages with passage-wide List of Headings */}
+      {passage.headingsBank && passage.headingsBank.length > 0 && (
+        <div
+          data-no-context-ai={!submission ? 'true' : undefined}
+          className="p-4 rounded-[10px] bg-[var(--surface-inset)] space-y-2"
+        >
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+            <ListOrdered
+              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+              aria-hidden="true"
+            />
+            <span>段落主旨备选标题池（List of Headings）</span>
+          </div>
+          <div className="space-y-1.5 font-editorial-serif text-[15px] leading-relaxed text-[var(--ink-primary)]">
+            {passage.headingsBank.map((h) => (
+              <div key={h.headingId} className="flex items-baseline gap-2">
+                <span className="font-sans font-mono text-xs font-medium text-[var(--ink-secondary)] shrink-0">
+                  {h.headingId}.
+                </span>
+                <span>{h.text}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* De-Boxed Questions Separated by Hairlines */}
+      <div
+        data-no-context-ai={!submission ? 'true' : undefined}
+        className="divide-y divide-[var(--border-hairline)]"
+      >
+        {normalizedQuestions.map((q, qIdx) => {
+          const outcome = submission?.outcomes[qIdx];
+          const isFocused = focusedReviewQid === q.questionId;
+          const shufChoices = isChoiceShuffledQuestion(q)
+            ? shuffledChoiceMap.get(q.questionId)
+            : undefined;
+          const curVal = answers[q.questionId] || '';
+          const paraChoices =
+            q.qType === 'paragraph_matching'
+              ? q.options && q.options.length > 0
+                ? q.options
+                : paragraphLabels
+              : [];
+
+          return (
+            <div
+              key={q.questionId}
+              onClick={() => submission && setFocusedReviewQid(q.questionId)}
+              className={`py-5 first:pt-0 last:pb-0 space-y-3.5 transition ${
+                submission ? 'cursor-pointer' : ''
+              } ${
+                submission && isFocused
+                  ? 'bg-[var(--brand-subtle)]/45 -mx-3 px-3 rounded-[10px]'
+                  : ''
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+                    Q{qIdx + 1} / {totalCount}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                    {formatQuestionTypeBadge(q)}
+                  </span>
+                </div>
+                {outcome && (
+                  <span
+                    className={`inline-flex items-center gap-1 text-xs font-medium ${
+                      outcome.isCorrect
+                        ? 'text-[var(--status-success)]'
+                        : 'text-[var(--status-danger)]'
+                    }`}
+                  >
+                    {outcome.isCorrect ? (
+                      <CheckCircle2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                    ) : (
+                      <XCircle className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                    )}
+                    <span>{outcome.isCorrect ? '正确' : '失分'}</span>
+                  </span>
+                )}
+              </div>
+
+              <div className="font-editorial-serif text-[16px] font-medium text-[var(--ink-primary)] leading-[1.65]">
+                <LookupText text={q.prompt} />
+              </div>
+
+              {/* Interactive Input per Question Type */}
+              {q.qType === 'tfng' && (
+                <div className="space-y-2">
+                  {TFNG_OPTION_SPECS.map(({ value: opt, keycap }) => {
+                    const selected = curVal.toUpperCase() === opt;
+                    const isExpected = q.answer.trim().toUpperCase() === opt;
+                    let rowCls =
+                      'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]';
+                    if (submission) {
+                      if (isExpected) {
+                        rowCls =
+                          'border-[var(--status-success)]/50 bg-[var(--status-success)]/[0.06] text-[var(--status-success)]';
+                      } else if (selected) {
+                        rowCls =
+                          'border-[var(--status-danger)]/50 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]';
+                      }
+                    } else if (selected) {
+                      rowCls =
+                        'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]';
+                    }
+
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        disabled={Boolean(submission)}
+                        onClick={() => setAnswers((prev) => ({ ...prev, [q.questionId]: opt }))}
+                        className={`w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left flex items-center gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
+                      >
+                        <span className="px-1.5 min-w-6 h-6 rounded-md bg-[var(--surface-inset)] font-mono text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
+                          {keycap}
+                        </span>
+                        <span className="text-[15px] font-editorial-serif font-medium">{opt}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {q.qType === 'gap_completion' && (
+                <div className="space-y-1.5">
+                  <input
+                    type="text"
+                    disabled={Boolean(submission)}
+                    value={curVal}
+                    onChange={(e) =>
+                      setAnswers((prev) => ({ ...prev, [q.questionId]: e.target.value }))
+                    }
+                    spellCheck={false}
+                    autoCorrect="off"
+                    placeholder={`填入原文原词（不超过 ${q.wordLimit || 1} 个英文词）...`}
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-mono text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
+                  />
+                  {outcome?.overWordLimit && (
+                    <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--status-danger)]">
+                      <AlertTriangle
+                        className="w-3.5 h-3.5 stroke-[1.75] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>超出字数上限（考场规则判零分）</span>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {(q.qType === 'matching_heading' || q.qType === 'matching_headings') &&
+                !shufChoices &&
+                passage.headingsBank && (
+                  <div className="flex flex-wrap gap-2">
+                    {passage.headingsBank.map((h) => {
+                      const selected = curVal === h.headingId;
+                      return (
+                        <button
+                          key={h.headingId}
+                          type="button"
+                          disabled={Boolean(submission)}
+                          onClick={() =>
+                            setAnswers((prev) => ({ ...prev, [q.questionId]: h.headingId }))
+                          }
+                          className={`min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-[10px] border font-mono text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
+                            selected
+                              ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
+                              : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)]'
+                          }`}
+                        >
+                          {h.headingId}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+              {q.qType === 'paragraph_matching' && (
+                <div className="flex flex-wrap gap-2">
+                  {paraChoices.map((pLabel) => {
+                    const selected = curVal.toUpperCase() === pLabel.toUpperCase();
+                    return (
+                      <button
+                        key={pLabel}
+                        type="button"
+                        disabled={Boolean(submission)}
+                        onClick={() =>
+                          setAnswers((prev) => ({ ...prev, [q.questionId]: pLabel }))
+                        }
+                        className={`min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-[10px] border font-mono text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
+                          selected
+                            ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
+                            : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)]'
+                        }`}
+                      >
+                        [{pLabel}]
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {shufChoices && (
+                <div className="space-y-2">
+                  {shufChoices.options.map((optText, oIdx) => {
+                    const letter = String.fromCharCode(65 + oIdx);
+                    const selected = curVal === String(oIdx);
+                    const isRight = oIdx === shufChoices.correctIndex;
+                    let rowCls =
+                      'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]';
+                    if (submission) {
+                      if (isRight) {
+                        rowCls =
+                          'border-[var(--status-success)]/50 bg-[var(--status-success)]/[0.06] text-[var(--status-success)]';
+                      } else if (selected) {
+                        rowCls =
+                          'border-[var(--status-danger)]/50 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]';
+                      }
+                    } else if (selected) {
+                      rowCls =
+                        'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]';
+                    }
+
+                    return (
+                      <button
+                        key={oIdx}
+                        type="button"
+                        disabled={Boolean(submission)}
+                        onClick={() =>
+                          setAnswers((prev) => ({ ...prev, [q.questionId]: String(oIdx) }))
+                        }
+                        className={`w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 flex items-start gap-3 ${rowCls}`}
+                      >
+                        <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] font-mono text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
+                          {letter}
+                        </span>
+                        <span className="text-[15px] leading-relaxed font-editorial-serif">
+                          {optText}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* STRICTLY POST-SUBMIT SCHOLARLY LEFT-RULE REVIEW + CONTROLLED TUTOR DRAWER */}
+              {submission && outcome && (
+                <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="font-semibold text-[var(--status-success)]">
+                      标准答案：{outcome.expectedDisplay}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs font-medium">
+                      定位：Para {q.evidenceParagraph}
+                    </span>
+                    {!outcome.isCorrect && (
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-warning)] text-xs font-medium">
+                        错因：{ERROR_TAG_ZH[outcome.errorTag] || outcome.errorTag}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                    {q.explanationZh}
+                  </p>
+                  {q.evidenceQuote && (
+                    <p className="font-editorial-serif italic text-[15px] text-[var(--ink-secondary)] leading-relaxed">
+                      原文证据：“{q.evidenceQuote}”
+                    </p>
+                  )}
+
+                  {isFocused && onNotify && (
+                    <div className="pt-1">
+                      <ContextualTutorDrawer
+                        scene="ielts_review"
+                        contextId={q.questionId}
+                        title={`Q${qIdx + 1} 错题/定位复盘 · ${passage.title}`}
+                        content={`题干：${q.prompt}\n原文证据（Para ${q.evidenceParagraph}）：${q.evidenceQuote}`}
+                        userAnswer={outcome.userDisplay}
+                        officialExplanation={`${outcome.expectedDisplay} — ${q.explanationZh}`}
+                        staticGuide={q.tutorGuide}
+                        onNotify={onNotify}
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {!submission && (
+        <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+            已作答 {answeredCount} / {totalCount} 题
+          </span>
+          <button
+            type="button"
+            onClick={() => void handleSubmit()}
+            className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm inline-flex items-center gap-2 transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2"
+          >
+            <span>交卷批改并查看原文证据</span>
+            <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+    </>
+  );
+
   return (
     <div
       data-passage-exam-player="true"
       data-graded-reading-player="true"
       data-passage-id={passage.passageId}
       data-submitted={submission ? 'true' : 'false'}
-      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs space-y-0"
+      data-reading-layout={isSingleFlowMonograph ? 'single-monograph' : 'split-desk'}
+      className={`${isSingleFlowMonograph ? 'max-w-3xl mx-auto' : ''} space-y-4 animate-fade-up`}
     >
-      {/* Top Exam Toolbar */}
-      <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
-          {onBack && !embeddedDrillMode && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold inline-flex items-center gap-1"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>返回篇目列表</span>
-            </button>
-          )}
-          <span
-            className={`px-2 py-0.5 rounded-full font-bold ${
-              passage.tier === 'full_800'
-                ? 'bg-indigo-600/12 text-indigo-700 dark:text-indigo-300'
-                : 'bg-blue-600/12 text-blue-700 dark:text-blue-300'
-            }`}
-          >
-            {passage.tier === 'full_800' ? '真题级全篇 · 800 词' : '中篇双题型 · 450 词'}
-          </span>
-          <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold">
-            {formatUnifiedTopicLabel(passage.topicTag)}
-          </span>
-          <span className="font-mono text-slate-500">{passage.wordCount} 词</span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono font-bold text-slate-600 dark:text-slate-300">
-            进度 {answeredCount} / {totalCount}
-          </span>
-          <button
-            type="button"
-            disabled={Boolean(submission)}
-            onClick={() => setTimerRunning((r) => !r)}
-            className={`px-3 py-1.5 rounded-xl border font-mono font-bold inline-flex items-center gap-1 ${
-              secondsLeft <= 120 && !submission
-                ? 'border-rose-500 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-                : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900'
-            }`}
-          >
-            <Clock className="w-3.5 h-3.5" />
-            <span>
-              {mm}:{ss} {!submission ? (timerRunning ? '暂停' : '继续') : `（用时约 ${elapsedMin}m）`}
-            </span>
-          </button>
-          {submission && (
-            <button
-              type="button"
-              onClick={handleRetry}
-              className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold inline-flex items-center gap-1"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>重刷本篇</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Thin Progress Bar */}
-      <div className="h-1.5 bg-slate-100 dark:bg-slate-800">
-        <div className="h-full bg-blue-600 transition-all" style={{ width: `${progressPct}%` }} />
-      </div>
-
-      {/* Dual Split-Scroll Pane */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-        {/* Left Pane: Academic Passage */}
-        <div className="lg:col-span-6 p-5 sm:p-6 space-y-4 lg:max-h-[74vh] lg:overflow-y-auto">
-          <div className="space-y-1">
-            <h2 className="text-lg sm:text-xl font-extrabold font-academic-serif text-slate-900 dark:text-white leading-snug">
-              {passage.title}
-            </h2>
-            <p className="text-xs text-slate-500">{passage.subtitle}</p>
-          </div>
-
-          <div className="space-y-4 font-academic-serif text-[15px] leading-7 text-slate-800 dark:text-slate-200">
-            {passage.paragraphs.map((para) => {
-              const highlightQuote =
-                submission && focusedQuestion?.evidenceParagraph === para.label
-                  ? focusedQuestion.evidenceQuote
-                  : undefined;
-              return (
-                <div
-                  key={para.label}
-                  className={`p-3 rounded-xl transition ${
-                    highlightQuote
-                      ? 'bg-emerald-50/70 dark:bg-emerald-950/25 ring-1 ring-emerald-500/40'
-                      : ''
-                  }`}
-                >
-                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-200/80 dark:bg-slate-800 font-sans font-extrabold text-xs text-slate-700 dark:text-slate-200 mr-2 align-baseline">
-                    {para.label}
-                  </span>
-                  {renderParagraphWithHighlight(para.text, highlightQuote)}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Right Pane: Questions & Post-Submit Review */}
-        <div className="lg:col-span-6 p-5 sm:p-6 space-y-4 lg:max-h-[74vh] lg:overflow-y-auto text-xs sm:text-sm">
-          {submission && (
-            <div className="p-4 rounded-2xl border border-emerald-500/35 bg-emerald-500/8 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="text-base font-extrabold text-emerald-800 dark:text-emerald-200">
-                  📊 交卷成绩：{submission.correctCount} / {submission.totalCount}（正确率 {submission.accuracyPct}%）
-                </div>
-                <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  点击下方任意题目即可在左侧原文高亮证据句，并可展开 AI 讲解分析同义改写与干扰选项。
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Headings Reference Box for Full 800w Passages with passage-wide List of Headings */}
-          {passage.headingsBank && passage.headingsBank.length > 0 && (
-            <div
-              data-no-context-ai={!submission ? 'true' : undefined}
-              className="p-3.5 rounded-2xl border border-indigo-500/25 bg-indigo-50/50 dark:bg-indigo-950/20 space-y-1.5 text-xs"
-            >
-              <div className="font-extrabold text-indigo-800 dark:text-indigo-200">
-                📑 段落主旨备选标题池（List of Headings · 含干扰项）：
-              </div>
-              <div className="grid grid-cols-1 gap-1">
-                {passage.headingsBank.map((h) => (
-                  <div key={h.headingId} className="text-slate-700 dark:text-slate-200">
-                    <span className="font-mono font-extrabold text-indigo-700 dark:text-indigo-300 mr-1.5">
-                      {h.headingId}.
-                    </span>
-                    <span>{h.text}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Question Cards */}
-          <div
-            data-no-context-ai={!submission ? 'true' : undefined}
-            className="space-y-3.5"
-          >
-            {normalizedQuestions.map((q, qIdx) => {
-              const outcome = submission?.outcomes[qIdx];
-              const isFocused = focusedReviewQid === q.questionId;
-              const shufChoices = isChoiceShuffledQuestion(q)
-                ? shuffledChoiceMap.get(q.questionId)
-                : undefined;
-              const curVal = answers[q.questionId] || '';
-              const paraChoices =
-                q.qType === 'paragraph_matching'
-                  ? q.options && q.options.length > 0
-                    ? q.options
-                    : paragraphLabels
-                  : [];
-
-              return (
-                <div
-                  key={q.questionId}
-                  onClick={() => submission && setFocusedReviewQid(q.questionId)}
-                  className={`p-4 rounded-2xl border space-y-2.5 transition ${
-                    submission
-                      ? isFocused
-                        ? 'border-blue-500 bg-blue-50/30 dark:bg-blue-950/20'
-                        : outcome?.isCorrect
-                          ? 'border-emerald-500/35 bg-emerald-500/5'
-                          : 'border-rose-500/40 bg-rose-500/5'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-mono font-extrabold text-blue-600 dark:text-blue-400">
-                        Q{qIdx + 1} / {totalCount}
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[10px]">
-                        {formatQuestionTypeBadge(q)}
-                      </span>
-                    </div>
-                    {outcome && (
-                      <span
-                        className={`inline-flex items-center gap-1 font-bold ${
-                          outcome.isCorrect
-                            ? 'text-emerald-700 dark:text-emerald-300'
-                            : 'text-rose-600 dark:text-rose-400'
-                        }`}
-                      >
-                        {outcome.isCorrect ? (
-                          <CheckCircle2 className="w-4 h-4" />
-                        ) : (
-                          <XCircle className="w-4 h-4" />
-                        )}
-                        <span>{outcome.isCorrect ? '正确' : '失分'}</span>
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="font-semibold text-slate-900 dark:text-white leading-relaxed">
-                    <LookupText text={q.prompt} />
-                  </div>
-
-                  {/* Interactive Input per Question Type */}
-                  {q.qType === 'tfng' && (
-                    <div className="grid grid-cols-3 gap-2 text-xs">
-                      {(['TRUE', 'FALSE', 'NOT GIVEN'] as const).map((opt) => (
-                        <button
-                          key={opt}
-                          type="button"
-                          disabled={Boolean(submission)}
-                          onClick={() => setAnswers((prev) => ({ ...prev, [q.questionId]: opt }))}
-                          className={`py-2 rounded-xl border font-extrabold transition ${
-                            curVal === opt
-                              ? 'border-blue-600 bg-blue-600 text-white'
-                              : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-400'
-                          }`}
-                        >
-                          {opt}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  {q.qType === 'gap_completion' && (
-                    <div className="space-y-1">
-                      <input
-                        type="text"
-                        disabled={Boolean(submission)}
-                        value={curVal}
-                        onChange={(e) =>
-                          setAnswers((prev) => ({ ...prev, [q.questionId]: e.target.value }))
-                        }
-                        spellCheck={false}
-                        autoCorrect="off"
-                        placeholder={`填入原文原词（不超过 ${q.wordLimit || 1} 个英文词）...`}
-                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs sm:text-sm"
-                      />
-                      {outcome?.overWordLimit && (
-                        <div className="text-[11px] font-bold text-rose-600">
-                          ⚠️ 超出字数上限（考场规则判零分）
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {(q.qType === 'matching_heading' || q.qType === 'matching_headings') &&
-                    !shufChoices &&
-                    passage.headingsBank && (
-                      <div className="flex flex-wrap gap-1.5 text-xs">
-                        {passage.headingsBank.map((h) => (
-                          <button
-                            key={h.headingId}
-                            type="button"
-                            disabled={Boolean(submission)}
-                            onClick={() =>
-                              setAnswers((prev) => ({ ...prev, [q.questionId]: h.headingId }))
-                            }
-                            className={`px-3 py-1.5 rounded-xl border font-mono font-bold transition ${
-                              curVal === h.headingId
-                                ? 'border-indigo-600 bg-indigo-600 text-white'
-                                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400'
-                            }`}
-                          >
-                            {h.headingId}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-
-                  {q.qType === 'paragraph_matching' && (
-                    <div className="flex flex-wrap gap-1.5 text-xs">
-                      {paraChoices.map((pLabel) => (
-                        <button
-                          key={pLabel}
-                          type="button"
-                          disabled={Boolean(submission)}
-                          onClick={() =>
-                            setAnswers((prev) => ({ ...prev, [q.questionId]: pLabel }))
-                          }
-                          className={`px-3 py-1.5 rounded-xl border font-mono font-bold transition ${
-                            curVal.toUpperCase() === pLabel.toUpperCase()
-                              ? 'border-indigo-600 bg-indigo-600 text-white'
-                              : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400'
-                          }`}
-                        >
-                          [{pLabel}]
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  {shufChoices && (
-                    <div className="space-y-1.5 text-xs">
-                      {shufChoices.options.map((optText, oIdx) => {
-                        const letter = String.fromCharCode(65 + oIdx);
-                        const selected = curVal === String(oIdx);
-                        return (
-                          <button
-                            key={oIdx}
-                            type="button"
-                            disabled={Boolean(submission)}
-                            onClick={() =>
-                              setAnswers((prev) => ({ ...prev, [q.questionId]: String(oIdx) }))
-                            }
-                            className={`w-full p-2.5 rounded-xl border text-left transition flex items-start gap-2 ${
-                              selected
-                                ? 'border-blue-600 bg-blue-600/10 text-blue-900 dark:text-blue-200 font-bold'
-                                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-400'
-                            }`}
-                          >
-                            <span className="font-mono font-extrabold shrink-0">{letter}.</span>
-                            <span>{optText}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {/* STRICTLY POST-SUBMIT REVIEW + CONTROLLED TUTOR DRAWER (ADR-11 Node #3) */}
-                  {submission && outcome && (
-                    <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-2 text-xs">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-bold text-emerald-700 dark:text-emerald-300">
-                          标准答案：{outcome.expectedDisplay}
-                        </span>
-                        <span className="px-2 py-0.5 rounded bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-mono text-[10px]">
-                          定位：Para {q.evidenceParagraph}
-                        </span>
-                        {!outcome.isCorrect && (
-                          <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold text-[10px]">
-                            错因：{ERROR_TAG_ZH[outcome.errorTag] || outcome.errorTag}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                        {q.explanationZh}
-                      </p>
-                      {q.evidenceQuote && (
-                        <div className="p-2 rounded-lg bg-slate-100/80 dark:bg-slate-900 font-serif text-[11px] text-slate-600 dark:text-slate-300">
-                          原文证据：“{q.evidenceQuote}”
-                        </div>
-                      )}
-
-                      {isFocused && onNotify && (
-                        <ContextualTutorDrawer
-                          scene="ielts_review"
-                          contextId={q.questionId}
-                          title={`Q${qIdx + 1} 错题/定位复盘 · ${passage.title}`}
-                          content={`题干：${q.prompt}\n原文证据（Para ${q.evidenceParagraph}）：${q.evidenceQuote}`}
-                          userAnswer={outcome.userDisplay}
-                          officialExplanation={`${outcome.expectedDisplay} — ${q.explanationZh}`}
-                          staticGuide={q.tutorGuide}
-                          onNotify={onNotify}
-                        />
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {!submission && (
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs text-slate-500">
-                已作答 {answeredCount} / {totalCount} 题（交卷后自动高亮原文证据并记入错题本）
-              </span>
+      {/* Quiet Editorial Top Toolbar */}
+      <div className="surface-card rounded-2xl px-4 py-3 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            {onBack && !embeddedDrillMode && (
               <button
                 type="button"
-                onClick={() => void handleSubmit()}
-                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm"
+                onClick={onBack}
+                className="min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
               >
-                交卷批改并查看原文证据 →
+                <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>返回篇目列表</span>
               </button>
-            </div>
-          )}
+            )}
+            <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
+              {passage.tier === 'full_800' ? '真题级全篇 · 800 词' : '中篇双题型 · 450 词'}
+            </span>
+            <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
+              {formatUnifiedTopicLabel(passage.topicTag)}
+            </span>
+            <span className="font-mono text-[var(--ink-muted)] tabular-nums">
+              {effectiveWordCount} 词
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] font-mono font-medium text-[var(--ink-secondary)] tabular-nums">
+              进度 {answeredCount} / {totalCount}
+            </span>
+            <button
+              type="button"
+              disabled={Boolean(submission)}
+              onClick={() => setTimerRunning((r) => !r)}
+              className={`min-h-[38px] px-3 py-1.5 rounded-[10px] border font-mono font-medium tabular-nums inline-flex items-center gap-1.5 transition ${
+                secondsLeft <= 120 && !submission
+                  ? 'border-[var(--status-warning)]/50 bg-[var(--status-warning)]/[0.08] text-[var(--status-warning)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)]'
+              }`}
+            >
+              <Clock className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>
+                {mm}:{ss} {!submission ? (timerRunning ? '暂停' : '继续') : `（用时约 ${elapsedMin}m）`}
+              </span>
+            </button>
+            {submission && (
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
+              >
+                <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>重刷本篇</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Thin Editorial Progress Hairline */}
+        <div className="h-1 rounded-full bg-[var(--surface-inset)] overflow-hidden">
+          <div
+            className="h-full bg-[var(--brand-primary)] transition-all"
+            style={{ width: `${progressPct}%` }}
+          />
         </div>
       </div>
+
+      {/* Viewport-Fit Adaptive Layout: Rule A (<=180w & 1Q Monograph) vs Rule B (7:5 Split Monograph Desk) */}
+      {isSingleFlowMonograph ? (
+        <article className="surface-card rounded-2xl p-6 sm:p-10 space-y-7">
+          <div className="space-y-5">{passageSection}</div>
+          <section className="pt-7 border-t border-[var(--border-hairline)] space-y-5">
+            {questionsSection}
+          </section>
+        </article>
+      ) : (
+        <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+          {/* Left Pane (7/12): 17px Crimson Pro Academic Passage */}
+          <article className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-9 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-5">
+            {passageSection}
+          </article>
+
+          {/* Right Pane (5/12): De-Boxed Questions & Scholarly Left-Rule Explanations */}
+          <section className="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-7 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-5">
+            {questionsSection}
+          </section>
+        </div>
+      )}
     </div>
   );
 };

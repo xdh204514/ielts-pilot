@@ -1,6 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowRight, BookOpen, BookPlus, Check } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  BookPlus,
+  Check,
+  EyeOff,
+  Layers,
+  PenLine,
+  Sparkles,
+  Volume2,
+} from 'lucide-react';
 import { ContextualTutorDrawer } from '../components/ContextualTutorDrawer';
 import { DualModeSentenceBuilder } from '../components/DualModeSentenceBuilder';
 import { LookupText } from '../components/LookupText';
@@ -159,7 +170,11 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
   );
 
   if (loading || !pack || !currentSentence) {
-    return <div className="p-10 text-center text-xs text-slate-500">正在加载 100 句学术长难句精拆专库...</div>;
+    return (
+      <div className="p-10 text-center text-xs text-[var(--ink-muted)]">
+        正在加载 100 句学术长难句精拆专库...
+      </div>
+    );
   }
 
   const solvedCount = Object.keys(solvedSet).length;
@@ -192,7 +207,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
         .then(() => {
           onPlanUpdated?.();
           if (initialAtomId === targetAtomId) {
-            onNotify('✅ 已完成本级长难句专项练习，同类错题提醒 7 天内不再重复打扰！');
+            onNotify('已完成本级长难句专项练习，同类错题提醒 7 天内不再重复打扰！');
           }
         })
         .catch(() => {});
@@ -206,19 +221,25 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
       : CATEGORY_TO_SPINE_LINK['简单句与介词修饰']);
 
   return (
-    <div className="space-y-4">
-      {/* V8.4a Lightweight 1-line Syntax Spine Link Strip (replaces nested GrammarSpinePanel) */}
+    <div className="max-w-5xl mx-auto space-y-5">
+      {/* V8.4a Lightweight 1-line Syntax Spine Link Strip */}
       <div
         data-s100-spine-link-bar="true"
-        className="px-4 py-2.5 rounded-xl border border-indigo-500/25 bg-indigo-50/60 dark:bg-indigo-950/20 flex flex-wrap items-center justify-between gap-2 text-xs"
+        className="surface-card rounded-2xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs"
       >
-        <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200 min-w-0">
-          <BookOpen className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+        <div className="flex items-center gap-2 text-[var(--ink-secondary)] min-w-0">
+          <BookOpen
+            className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+            aria-hidden="true"
+          />
           <span
             className="truncate"
             title={`关联语法骨架课：第 ${linkedSpine.order} 讲（${linkedSpine.lessonId} · ${linkedSpine.label}）`}
           >
-            关联语法骨架课：<strong className="text-indigo-700 dark:text-indigo-300">第 {linkedSpine.order} 讲（{linkedSpine.lessonId} · {linkedSpine.label}）</strong>
+            关联语法骨架课：
+            <strong className="font-semibold text-[var(--ink-primary)]">
+              第 {linkedSpine.order} 讲（{linkedSpine.lessonId} · {linkedSpine.label}）
+            </strong>
           </span>
         </div>
         {onOpenSpineLesson && (
@@ -226,23 +247,28 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
             type="button"
             data-s100-open-spine={linkedSpine.lessonId}
             onClick={() => onOpenSpineLesson(linkedSpine.lessonId)}
-            className="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold inline-flex items-center gap-1 shrink-0 transition"
+            className="btn-editorial-secondary px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 shrink-0"
           >
             <span>去回顾</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
           </button>
         )}
       </div>
 
       {/* Header + Category Filter */}
-      <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+      <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-extrabold">
-              🦴 100 句长难句剥洋葱专库（按句长与从句层数循序渐进 · 已拆透 {solvedCount} / {pack.sentences.length} 句）
-            </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              先用「一键高亮主干」把 35 词复合句缩成 6 词简单句看懂结构，再切到「双模回译造句」亲手拼/敲出来，打通长句理解与书面输出！
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2 className="text-base font-semibold text-[var(--ink-primary)]">
+                100 句长难句精拆专库
+              </h2>
+              <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] tabular-nums">
+                已拆透 {solvedCount} / {pack.sentences.length} 句
+              </span>
+            </div>
+            <p className="text-xs text-[var(--ink-secondary)]">
+              先高亮主干看清复合句骨架，再切入遮盖回译独立重组输出。
             </p>
           </div>
         </div>
@@ -253,10 +279,10 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
               key={cat}
               type="button"
               onClick={() => setCategoryFilter(cat)}
-              className={`px-3 py-1.5 rounded-lg font-bold transition ${
+              className={`px-3 py-1.5 rounded-[10px] font-medium transition ${
                 categoryFilter === cat
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  ? 'bg-[var(--brand-primary)] text-white'
+                  : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               {cat}
@@ -265,18 +291,18 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
         </div>
       </div>
 
-      {/* Master-Detail Split: Left 100-Sentence List (4 cols) + Right Onion-Peeler Stage (8 cols) */}
+      {/* Master-Detail Split: Left 100-Sentence Catalog (4 cols) + Right Monograph Stage (8 cols) */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-        <div className="md:col-span-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
-          <div className="px-4 py-2.5 bg-slate-50/70 dark:bg-slate-950/60 text-[11px] font-bold text-slate-400 border-b border-slate-100 dark:border-slate-800">
+        <div className="md:col-span-4 surface-card rounded-2xl overflow-hidden">
+          <div className="px-4 py-3 bg-[var(--surface-inset)]/70 text-xs font-medium text-[var(--ink-muted)] border-b border-[var(--border-hairline)] tabular-nums">
             长难句目录 ({filteredSentences.length} 句)
           </div>
-          <div className="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[560px] overflow-y-auto">
+          <div className="divide-y divide-[var(--border-hairline)] max-h-[560px] overflow-y-auto">
             {filteredSentences.map((s) => {
               const active = s.sentenceId === currentSentence.sentenceId;
               const maskActiveSentence = active && showBuilder;
               const sidebarPreviewText = maskActiveSentence
-                ? s.zhTranslation || '🙈 回译进行中（原句已遮盖）'
+                ? s.zhTranslation || '回译进行中（原句已遮盖）'
                 : s.fullSentence;
               const done = solvedSet[s.sentenceId];
               return (
@@ -286,13 +312,11 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                   maxWidthClass="max-w-md"
                   content={
                     <div className="space-y-1">
-                      <div className="text-[11px] text-blue-300 font-semibold">
+                      <div className="text-xs opacity-80 font-medium">
                         #{s.sentenceId} · {s.category}
                       </div>
-                      <div className="font-serif text-white leading-relaxed">
-                        {maskActiveSentence
-                          ? s.zhTranslation || '🙈 回译进行中（原句已遮盖）'
-                          : s.fullSentence}
+                      <div className="font-editorial-serif leading-relaxed">
+                        {sidebarPreviewText}
                       </div>
                     </div>
                   }
@@ -305,22 +329,35 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                     }}
                     className={`w-full px-4 py-3 text-left flex items-center justify-between gap-2 transition ${
                       active
-                        ? 'bg-blue-600/8 dark:bg-blue-500/12 border-l-4 border-l-blue-600'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                        ? 'bg-[var(--brand-subtle)] border-l-2 border-l-[var(--brand-primary)]'
+                        : 'hover:bg-[var(--surface-inset)]/50'
                     }`}
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-[11px] font-extrabold text-blue-600 dark:text-blue-400">
+                        <span className="font-mono text-xs font-medium text-[var(--brand-text)]">
                           #{s.sentenceId}
                         </span>
-                        <span className="text-[11px] text-slate-400 truncate">{s.category}</span>
+                        <span
+                          className="text-xs text-[var(--ink-muted)] truncate"
+                          title={s.category}
+                        >
+                          {s.category}
+                        </span>
                       </div>
-                      <div className="text-xs sm:text-sm font-serif text-slate-700 dark:text-slate-200 line-clamp-2 leading-snug mt-0.5">
+                      <div
+                        className="text-sm font-editorial-serif text-[var(--ink-primary)] line-clamp-2 leading-snug mt-0.5"
+                        title={sidebarPreviewText}
+                      >
                         {sidebarPreviewText}
                       </div>
                     </div>
-                    {done && <span className="text-xs font-extrabold text-emerald-500 shrink-0">✓</span>}
+                    {done && (
+                      <Check
+                        className="w-4 h-4 stroke-[1.75] text-[var(--status-success)] shrink-0"
+                        aria-hidden="true"
+                      />
+                    )}
                   </button>
                 </Tooltip>
               );
@@ -328,25 +365,28 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
           </div>
         </div>
 
-        {/* Right Detail Stage */}
+        {/* Right Monograph Stage */}
         <div className="md:col-span-8 space-y-4">
-          <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="surface-card rounded-2xl p-5 sm:p-7 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-md bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-mono text-xs font-extrabold">
+                <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono text-xs font-medium">
                   {currentSentence.sentenceId}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-md bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-bold">
+                <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium">
                   {currentSentence.category}
                 </span>
                 {currentSentence.stageId && (
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                  <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium">
                     对应 {currentSentence.stageId.replace('stage_', '第 ')} 阶
                   </span>
                 )}
                 {currentSentence.wordCount && (
-                  <span className="text-[11px] font-mono text-slate-400">
-                    {currentSentence.wordCount} 词{currentSentence.clauseDepth !== undefined ? ` · 从句层数 ${currentSentence.clauseDepth}` : ''}
+                  <span className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
+                    {currentSentence.wordCount} 词
+                    {currentSentence.clauseDepth !== undefined
+                      ? ` · 从句层数 ${currentSentence.clauseDepth}`
+                      : ''}
                   </span>
                 )}
               </div>
@@ -355,22 +395,24 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setBackboneOn((v) => !v)}
-                  className={`px-3 py-1.5 rounded-xl font-extrabold border transition ${
+                  className={`min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition ${
                     backboneOn
-                      ? 'bg-blue-600 text-white border-blue-600'
-                      : 'border-slate-200 dark:border-slate-700'
+                      ? 'bg-[var(--brand-primary)] text-white'
+                      : 'btn-editorial-secondary'
                   }`}
                 >
-                  🦴 拆解主干：{backboneOn ? '开' : '关'}
+                  <Layers className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>拆解主干：{backboneOn ? '开' : '关'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() =>
                     playPronunciation({ text: currentSentence.fullSentence, rate: 0.96, accent: 'en-GB' })
                   }
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
+                  className="btn-editorial-secondary min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5"
                 >
-                  🔊 朗读
+                  <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>朗读</span>
                 </button>
                 {(() => {
                   const sentenceItemId = `s100:${currentSentence.sentenceId}`;
@@ -399,81 +441,102 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                             : `长难句 ${currentSentence.sentenceId} 已在复习本中。`
                         );
                       }}
-                      className={`px-3 py-1.5 rounded-xl font-extrabold inline-flex items-center gap-1 transition ${
+                      className={`min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition ${
                         isSentenceEnrolled
-                          ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
-                          : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                          ? 'bg-[var(--surface-inset)] text-[var(--status-success)]'
+                          : 'btn-editorial-secondary'
                       }`}
                     >
                       {isSentenceEnrolled ? (
-                        <Check className="w-3.5 h-3.5" />
+                        <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       ) : (
-                        <BookPlus className="w-3.5 h-3.5" />
+                        <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       )}
-                      <span>{isSentenceEnrolled ? '长难句已入库' : '+ 长难句入复习本'}</span>
+                      <span>{isSentenceEnrolled ? '长难句已入库' : '长难句入复习本'}</span>
                     </button>
                   );
                 })()}
               </div>
             </div>
 
-            {/* Annotated Long Sentence Box (hidden while back-translation builder is open so answer isn't leaked) */}
+            {/* Annotated Long Sentence Monograph Flow (hidden while back-translation builder is open so answer isn't leaked) */}
             {showBuilder ? (
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2">
-                <span>🙈 原句与拆解心法已遮盖，请先在下方回译组装台完成独立回译。</span>
+              <div className="border-l-2 border-[var(--border-strong)] pl-4 py-2 text-xs text-[var(--ink-secondary)] flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2">
+                  <EyeOff
+                    className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>原句与拆解心法已遮盖，请先在下方回译组装台完成独立回译。</span>
+                </span>
                 <button
                   type="button"
                   onClick={() => setShowBuilder(false)}
-                  className="font-bold text-blue-600 dark:text-blue-400 hover:underline shrink-0"
+                  className="font-medium text-[var(--brand-text)] hover:underline shrink-0"
                 >
                   显示原句
                 </button>
               </div>
             ) : (
               <>
-                <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 font-serif text-base sm:text-lg leading-[2.2]">
+                <div className="py-4 border-y border-[var(--border-hairline)] font-editorial-serif text-[17px] sm:text-[18px] leading-[1.75] text-[var(--ink-primary)]">
                   {currentSentence.segments.map((seg, i) => {
                     const role = seg.grammarRole;
                     let cls = '';
                     if (backboneOn) {
                       if (role === 'subject') {
-                        cls = 'bg-blue-500/12 text-blue-900 dark:text-blue-200 border-b-2 border-blue-500 px-1 rounded';
+                        cls =
+                          'bg-[var(--brand-subtle)] text-[var(--ink-primary)] border-b-2 border-[var(--brand-text)] px-1 rounded-md';
                       } else if (role === 'verb') {
                         cls =
-                          'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 border-b-2 border-emerald-500 px-1 rounded font-semibold';
+                          'bg-[var(--status-success)]/12 text-[var(--ink-primary)] border-b-2 border-[var(--status-success)] px-1 rounded-md font-semibold';
                       } else if (role === 'object') {
-                        cls = 'bg-indigo-500/10 text-indigo-900 dark:text-indigo-200 border-b border-indigo-400 px-1 rounded';
+                        cls =
+                          'bg-[var(--ai-accent)]/10 text-[var(--ink-primary)] border-b border-[var(--ai-accent)] px-1 rounded-md';
                       } else if (role === 'modifier') {
-                        cls = 'opacity-50 text-slate-500 dark:text-slate-400 text-[0.93em]';
+                        cls = 'opacity-65 text-[var(--ink-secondary)]';
                       } else if (role === 'connector') {
-                        cls = 'bg-rose-500/12 text-rose-700 dark:text-rose-300 px-1.5 rounded font-bold';
+                        cls =
+                          'bg-[var(--surface-inset)] text-[var(--brand-text)] px-1.5 rounded-md font-medium';
                       }
                     }
                     return (
                       <span key={i} className="mr-1.5 inline">
-                        {backboneOn && role === 'modifier' && <span className="opacity-45">(</span>}
+                        {backboneOn && role === 'modifier' && (
+                          <span className="opacity-45">(</span>
+                        )}
                         <span className={cls}>
                           <LookupText text={seg.text} />
                         </span>
                         {backboneOn && ROLE_LABELS[role] && role !== 'modifier' && (
-                          <sup className="ml-0.5 px-1 rounded text-[10px] font-sans font-extrabold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 select-none">
+                          <sup className="ml-1 px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-sans font-medium text-[var(--ink-secondary)] select-none">
                             {ROLE_LABELS[role]}
                           </sup>
                         )}
-                        {backboneOn && role === 'modifier' && <span className="opacity-45">)</span>}
+                        {backboneOn && role === 'modifier' && (
+                          <span className="opacity-45">)</span>
+                        )}
                       </span>
                     );
                   })}
                 </div>
 
-                {/* Analysis & Translation */}
-                <div className="p-4 rounded-xl bg-amber-500/8 border border-amber-500/25 text-xs space-y-1.5 leading-relaxed">
-                  <div>
-                    🔪 <strong>剥洋葱拆解心法：</strong>
-                    {currentSentence.analysisTip}
+                {/* Analysis & Translation (Scholarly Left Rule) */}
+                <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 text-sm space-y-2 leading-relaxed">
+                  <div className="text-[var(--ink-primary)] flex items-start gap-1.5">
+                    <Sparkles
+                      className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0 mt-1"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <strong className="font-semibold">拆解心法：</strong>
+                      <span className="text-[var(--ink-secondary)]">
+                        {currentSentence.analysisTip}
+                      </span>
+                    </div>
                   </div>
-                  <div className="text-slate-600 dark:text-slate-300">
-                    🇨🇳 <strong>精准译文：</strong>
+                  <div className="text-[var(--ink-secondary)]">
+                    <strong className="font-semibold text-[var(--ink-primary)]">参考译文：</strong>
                     {currentSentence.zhTranslation}
                   </div>
                 </div>
@@ -503,14 +566,21 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                   return (
                     <div
                       key={kv.word}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)]"
                     >
                       <button
                         type="button"
                         onClick={() => playPronunciation({ text: kv.word, wordOnly: kv.word })}
-                        className="hover:text-blue-600 font-medium"
+                        className="hover:text-[var(--brand-text)] font-medium inline-flex items-center gap-1.5"
                       >
-                        <strong className="font-mono">{kv.word}</strong> {kv.zh} 🔊
+                        <strong className="font-editorial-serif text-sm font-semibold text-[var(--ink-primary)]">
+                          {kv.word}
+                        </strong>
+                        <span>{kv.zh}</span>
+                        <Volume2
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                          aria-hidden="true"
+                        />
                       </button>
                       <button
                         type="button"
@@ -540,13 +610,20 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                               : `已将本句语境补充到「${kv.word}」的词卡例句记录！`
                           );
                         }}
-                        className={`ml-1 px-1.5 py-0.5 rounded font-bold text-[11px] transition ${
+                        className={`ml-1 px-2 py-0.5 rounded-md font-medium text-xs inline-flex items-center gap-1 transition ${
                           alreadyEnrolled
-                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                            : 'bg-blue-600 hover:bg-blue-700 text-white'
+                            ? 'bg-[var(--surface-card)] text-[var(--status-success)]'
+                            : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
                         }`}
                       >
-                        {alreadyEnrolled ? '✓ 已收' : '+ 收词'}
+                        {alreadyEnrolled ? (
+                          <>
+                            <Check className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                            <span>已收</span>
+                          </>
+                        ) : (
+                          <span>+ 收词</span>
+                        )}
                       </button>
                     </div>
                   );
@@ -554,22 +631,28 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
               </div>
             )}
 
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   data-s100-toggle-builder="true"
                   onClick={() => setShowBuilder((v) => !v)}
-                  className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold shadow-2xs"
+                  className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
                 >
-                  {showBuilder ? '收起回译组装台' : '✍️ 遮住原句 · 完成双模回译方可点亮已掌握'}
+                  <PenLine className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                  <span>
+                    {showBuilder
+                      ? '收起回译组装台'
+                      : '遮住原句 · 完成双模回译方可点亮已掌握'}
+                  </span>
                 </button>
                 {solvedSet[currentSentence.sentenceId] && (
                   <span
                     data-s100-mastered-badge={currentSentence.sentenceId}
-                    className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold"
+                    className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] text-xs font-medium inline-flex items-center gap-1"
                   >
-                    ✓ 已通过回译掌握
+                    <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>已通过回译掌握</span>
                   </span>
                 )}
               </div>
@@ -587,9 +670,10 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                       setShowBuilder(false);
                     }
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
+                  className="btn-editorial-secondary min-h-[40px] px-3.5 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5"
                 >
-                  ← 上一句
+                  <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>上一句</span>
                 </button>
                 <button
                   type="button"
@@ -603,9 +687,10 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                       setShowBuilder(false);
                     }
                   }}
-                  className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-blue-500 font-extrabold"
+                  className="btn-editorial-secondary min-h-[40px] px-3.5 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5"
                 >
-                  下一句 →
+                  <span>下一句</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 </button>
               </div>
             </div>

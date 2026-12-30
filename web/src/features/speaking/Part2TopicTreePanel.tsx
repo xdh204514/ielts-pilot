@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { GitBranch, Mic, Zap } from 'lucide-react';
+import { Compass, GitBranch, MapPin, Mic, Package, User, Zap } from 'lucide-react';
 import { formatUnifiedTopicLabel } from '../../engine/semanticTokens';
 import type { SpeakingItem, SpeakingTakeRecord } from '../../types/pack';
 
@@ -22,29 +22,43 @@ const BRANCH_SPECS: ReadonlyArray<{
 }> = [
   {
     id: 'person',
-    label: '👤 人物母题（Person）',
+    label: '人物母题（Person）',
     subtitle: '把 1 个立体人物故事串通「榜样 / 邻居 / 跨代交流 / 技能导师」多张题卡',
-    badgeCls: 'bg-blue-600/10 text-blue-700 dark:text-blue-300 border-blue-500/30',
+    badgeCls: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] border-[var(--border-hairline)]',
   },
   {
     id: 'place',
-    label: '🏛️ 地点母题（Place）',
+    label: '地点母题（Place）',
     subtitle: '用 1 处熟悉空间的感官细节复用至「静谧场所 / 城市建筑 / 生态公园 / 社区空间」',
-    badgeCls: 'bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+    badgeCls: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] border-[var(--border-hairline)]',
   },
   {
     id: 'object',
-    label: '📦 物品母题（Object）',
+    label: '物品母题（Object）',
     subtitle: '以 1 件高情感/实用物品串起「旧物 / 科技产品 / 书籍影视 / 礼物收藏」',
-    badgeCls: 'bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-500/30',
+    badgeCls: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] border-[var(--border-hairline)]',
   },
   {
     id: 'event',
-    label: '🧭 事件与经历母题（Event & Experience）',
-    subtitle: '打磨 1 条清晰“起因→转折→收获”故事线，串通「挑战 / 改变习惯 / 独自出行 / 团队协作」',
-    badgeCls: 'bg-violet-600/10 text-violet-700 dark:text-violet-300 border-violet-500/30',
+    label: '事件与经历母题（Event & Experience）',
+    subtitle: '打磨 1 条清晰“起因 - 转折 - 收获”故事线，串通「挑战 / 改变习惯 / 独自出行 / 团队协作」',
+    badgeCls: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] border-[var(--border-hairline)]',
   },
 ];
+
+function renderBranchIcon(id: Part2MotherBranchId): React.ReactNode {
+  const cls = 'w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0';
+  switch (id) {
+    case 'person':
+      return <User className={cls} aria-hidden="true" />;
+    case 'place':
+      return <MapPin className={cls} aria-hidden="true" />;
+    case 'object':
+      return <Package className={cls} aria-hidden="true" />;
+    case 'event':
+      return <Compass className={cls} aria-hidden="true" />;
+  }
+}
 
 /**
  * Pure helper classifying all Part 2+3 speaking topics into the 4 canonical Mother Trees
@@ -110,15 +124,15 @@ export const Part2TopicTreePanel: React.FC<Part2TopicTreePanelProps> = ({
   const totalRadiated = branches.reduce((s, b) => s + b.totalLinkedThemes, 0);
 
   return (
-    <div data-part2-mother-tree="true" className="space-y-4 text-xs">
-      <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="text-sm sm:text-base font-extrabold flex items-center gap-2">
-              <GitBranch className="w-4 h-4 text-blue-600" />
-              <span>Part 2 四大母题串题树（一材多用 · 告别死背 50 篇稿）</span>
+    <div data-part2-mother-tree="true" className="space-y-4 text-xs sm:text-sm">
+      <div className="surface-card rounded-2xl p-5 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="text-[15px] sm:text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+              <GitBranch className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
+              <span>Part 2 四大母题串题树</span>
             </div>
-            <p className="text-slate-500 mt-0.5">
+            <p className="text-xs text-[var(--ink-secondary)]">
               现有 {totalPart2} 张核心母题卡可辐射串联 {totalRadiated} 个常见考场变体；先把每枝母题用 4-3-2 提速练熟，考场灵活换壳即可。
             </p>
           </div>
@@ -126,10 +140,10 @@ export const Part2TopicTreePanel: React.FC<Part2TopicTreePanelProps> = ({
             <button
               type="button"
               onClick={() => setActiveBranch('all')}
-              className={`px-3 py-1.5 rounded-xl font-bold ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition ${
                 activeBranch === 'all'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  ? 'bg-[var(--brand-primary)] text-white'
+                  : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               全部四大母题 ({totalPart2})
@@ -139,10 +153,10 @@ export const Part2TopicTreePanel: React.FC<Part2TopicTreePanelProps> = ({
                 key={b.id}
                 type="button"
                 onClick={() => setActiveBranch(b.id)}
-                className={`px-3 py-1.5 rounded-xl font-bold ${
+                className={`min-h-[38px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition ${
                   activeBranch === b.id
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                    ? 'bg-[var(--brand-primary)] text-white'
+                    : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {b.label.split('（')[0]} ({b.topics.length})
@@ -156,76 +170,81 @@ export const Part2TopicTreePanel: React.FC<Part2TopicTreePanelProps> = ({
         {visibleBranches.map((branch) => (
           <div
             key={branch.id}
-            className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3"
+            className="surface-card rounded-2xl p-5 sm:p-6 space-y-4"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-              <div>
-                <div className="text-sm font-extrabold text-slate-900 dark:text-white">
-                  {branch.label}
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
+              <div className="space-y-0.5">
+                <div className="text-[15px] font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+                  {renderBranchIcon(branch.id)}
+                  <span>{branch.label}</span>
                 </div>
-                <div className="text-slate-500 text-[11px] mt-0.5">{branch.subtitle}</div>
+                <div className="text-xs text-[var(--ink-secondary)]">{branch.subtitle}</div>
               </div>
-              <span className={`px-2.5 py-1 rounded-full border font-mono font-bold text-[11px] ${branch.badgeCls}`}>
-                {branch.topics.length} 母题 → 辐射 {branch.totalLinkedThemes} 变体
+              <span
+                className={`px-2.5 py-1 rounded-md border font-mono tabular-nums font-medium text-xs ${branch.badgeCls}`}
+              >
+                {branch.topics.length} 母题 · 辐射 {branch.totalLinkedThemes} 变体
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="divide-y divide-[var(--border-hairline)]">
               {branch.topics.map((topic) => {
                 const takeCount = takesByTopic.get(topic.itemId) || 0;
                 return (
                   <div
                     key={topic.itemId}
-                    className="p-3.5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 flex flex-col justify-between gap-3"
+                    className="py-4 first:pt-1 last:pb-0 flex flex-col justify-between gap-3.5"
                   >
-                    <div className="space-y-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="font-extrabold text-slate-900 dark:text-white leading-snug">
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div className="text-[15px] font-semibold text-[var(--ink-primary)] leading-snug">
                           {topic.title}
                         </div>
                         {topic.topicTag && (
-                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold shrink-0">
+                          <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium shrink-0">
                             {formatUnifiedTopicLabel(topic.topicTag)}
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-slate-600 dark:text-slate-300 font-serif">
+                      <div className="border-l-2 border-[var(--border-strong)] pl-3.5 font-editorial-serif text-[16px] leading-[1.68] text-[var(--ink-secondary)]">
                         {topic.cueCard}
                       </div>
-                      <div className="space-y-1">
-                        <div className="text-[10px] font-bold text-slate-400">可一材多用串联分支：</div>
-                        <div className="flex flex-wrap gap-1">
+                      <div className="space-y-1.5">
+                        <div className="text-xs font-medium text-[var(--ink-muted)]">
+                          可一材多用串联分支：
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
                           {topic.linkedThemes.map((th) => (
                             <span
                               key={th}
-                              className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-700 dark:text-slate-200"
+                              className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]"
                             >
-                              ↳ {th}
+                              {th}
                             </span>
                           ))}
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800/70">
-                      <span className="font-mono text-[11px] text-slate-400">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <span className="font-mono tabular-nums text-xs text-[var(--ink-muted)]">
                         {takeCount > 0 ? `已录 ${takeCount} 段` : '尚未录音'}
                       </span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => onSelectTopicForStudio(topic.itemId)}
-                          className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 font-bold inline-flex items-center gap-1"
+                          className="btn-editorial-secondary min-h-[40px] px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5"
                         >
-                          <Mic className="w-3 h-3" />
+                          <Mic className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                           <span>连考录音</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => onLaunchFluency432(topic.itemId)}
-                          className="px-2.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold inline-flex items-center gap-1"
+                          className="min-h-[40px] px-4 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium inline-flex items-center gap-1.5 transition"
                         >
-                          <Zap className="w-3 h-3" />
+                          <Zap className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                           <span>4-3-2 提速</span>
                         </button>
                       </div>

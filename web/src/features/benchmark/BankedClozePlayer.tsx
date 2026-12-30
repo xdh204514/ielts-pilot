@@ -1,11 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowRight,
   BookPlus,
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   HelpCircle,
+  Layers,
+  Link2,
   RotateCcw,
   Sparkles,
   XCircle,
@@ -168,7 +171,7 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
 
   if (!activePassage) {
     return (
-      <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-500">
+      <div className="surface-card p-6 rounded-2xl text-xs text-[var(--ink-muted)]">
         当前标尺暂无 15 选 10 选词填空题包。
       </div>
     );
@@ -372,10 +375,10 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
                 type="button"
                 data-banked-cloze-passage-btn={p.passageId}
                 onClick={() => setSelectedPassageId(p.passageId)}
-                className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition ${
+                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   active
-                    ? 'border-blue-600 bg-blue-600 text-white shadow-2xs'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
+                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 篇目 {idx + 1} · {p.title}
@@ -385,26 +388,25 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
         </div>
       )}
 
-      {/* Main Exam Card */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
-        {/* Top Toolbar */}
-        <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+      {/* Quiet Editorial Metadata & Progress Strip */}
+      <div className="surface-card rounded-2xl overflow-hidden">
+        <div className="px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 font-bold">
+            <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
               15 选 10 选词填空（Banked Cloze）
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold">
+            <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
               {formatUnifiedTopicLabel(activePassage.topicTag)}
             </span>
-            <span className="font-mono text-slate-500">
+            <span className="font-mono tabular-nums text-[var(--ink-muted)]">
               {activePassage.wordCount} 词 · 建议 {activePassage.recommendedMinutes} 分钟
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span
               data-cloze-progress="true"
-              className="font-mono font-extrabold text-slate-700 dark:text-slate-200"
+              className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono tabular-nums font-medium text-[var(--ink-primary)]"
             >
               进度 {filledCount} / {totalBlanks}
             </span>
@@ -413,364 +415,393 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
                 type="button"
                 data-banked-cloze-retry="true"
                 onClick={handleRetry}
-                className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold inline-flex items-center gap-1"
+                className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>重刷本篇</span>
               </button>
             )}
           </div>
         </div>
 
-        <div className="h-1.5 bg-slate-100 dark:bg-slate-800">
-          <div className="h-full bg-blue-600 transition-all" style={{ width: `${progressPct}%` }} />
+        <div className="h-1 bg-[var(--surface-inset)]">
+          <div
+            className="h-full bg-[var(--brand-primary)] transition-all"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+      </div>
+
+      {/* 7:5 Left-Passage / Right-Questions Split Monograph Desk on lg: >= 1024px */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 lg:items-start">
+        {/* Left Pane (7 cols): Cloze Passage with [1]..[10] Slots */}
+        <div className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-5">
+          <div className="space-y-1.5 pb-4 border-b border-[var(--border-hairline)]">
+            <h3 className="font-editorial-serif text-xl sm:text-[22px] font-semibold leading-snug text-[var(--ink-primary)]">
+              {activePassage.title}
+            </h3>
+            <p className="text-xs text-[var(--ink-muted)]">{activePassage.subtitle}</p>
+          </div>
+
+          {!submitted && activeBlankSpec && (
+            <div className="pb-3.5 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="font-medium text-[var(--ink-primary)] flex flex-wrap items-center gap-1.5">
+                <span>当前聚焦空格</span>
+                <span className="px-2 py-0.5 rounded-md bg-[var(--brand-primary)] text-white font-mono">
+                  [{activeBlank}]
+                </span>
+                <span className="text-[var(--ink-muted)]">
+                  点击右侧词库入槽；再次点击已填空格可清空
+                </span>
+              </div>
+              <button
+                type="button"
+                data-toggle-slot-syntax-hint="true"
+                onClick={() => setShowSlotSyntaxHint((v) => !v)}
+                className="min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
+              >
+                <HelpCircle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>{showSlotSyntaxHint ? '收起本空句法提示' : '查看本空句法槽位提示'}</span>
+              </button>
+            </div>
+          )}
+
+          {!submitted && showSlotSyntaxHint && activeBlankSpec && (
+            <div
+              data-active-slot-hint="true"
+              className="border-l-2 border-[var(--brand-text)] pl-4 py-1 text-xs text-[var(--ink-secondary)] leading-relaxed"
+            >
+              <strong className="text-[var(--ink-primary)] font-semibold">
+                空格 [{activeBlank}] 句法预判：
+              </strong>
+              预期词性{' '}
+              <code className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono font-medium text-[var(--ink-primary)]">
+                {activeBlankSpec.expectedPos}
+              </code>{' '}
+              —— {activeBlankSpec.slotSyntaxHintZh}
+            </div>
+          )}
+
+          <div className="space-y-4 font-editorial-serif text-[17px] leading-[1.75] text-[var(--ink-primary)]">
+            {paragraphTokens.map((tokens, pIdx) => (
+              <p key={pIdx} className="leading-[2]">
+                {tokens.map((tok, tIdx) => {
+                  if (tok.kind === 'text') {
+                    return <LookupText key={tIdx} text={tok.text || ''} />;
+                  }
+                  const bNum = tok.blankNumber || 1;
+                  const pickedLetter = assignments[bNum];
+                  const pickedWord = pickedLetter ? wordByLetter.get(pickedLetter) : undefined;
+                  const blankSpec = blankByNumber.get(bNum);
+                  const isActive = !submitted && activeBlank === bNum;
+                  const isCorrect = submitted && blankSpec && pickedLetter === blankSpec.answerLetter;
+
+                  return (
+                    <button
+                      key={tIdx}
+                      type="button"
+                      data-cloze-blank={bNum}
+                      data-filled-letter={pickedLetter || ''}
+                      disabled={submitted}
+                      onClick={() => handleBlankClick(bNum)}
+                      className={`mx-1 px-2.5 py-0.5 min-h-[34px] rounded-md border font-sans text-sm font-medium inline-flex items-center gap-1.5 align-baseline transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
+                        submitted
+                          ? isCorrect
+                            ? 'border-[var(--status-success)]/50 bg-[var(--status-success)]/[0.08] text-[var(--status-success)]'
+                            : 'border-[var(--status-danger)]/50 bg-[var(--status-danger)]/[0.08] text-[var(--status-danger)]'
+                          : isActive
+                            ? 'border-[var(--brand-primary)] ring-2 ring-[var(--brand-primary)]/20 bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                            : pickedWord
+                              ? 'border-[var(--border-strong)] bg-[var(--surface-inset)] text-[var(--ink-primary)]'
+                              : 'border-dashed border-[var(--border-strong)] bg-[var(--surface-inset)]/50 text-[var(--ink-muted)] hover:border-[var(--brand-primary)]'
+                      }`}
+                    >
+                      <span className="font-mono text-xs opacity-80">[{bNum}]</span>
+                      <span className="font-editorial-serif text-[16px]">
+                        {pickedWord
+                          ? `${pickedWord.letter}. ${pickedWord.word}`
+                          : '____'}
+                      </span>
+                      {submitted && !isCorrect && blankSpec && (
+                        <span className="font-editorial-serif text-[15px] text-[var(--status-success)] ml-1">
+                          → {blankSpec.answerLetter}. {blankSpec.answerWord}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </p>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-          {/* Left Column: Cloze Passage with [1]..[10] Slots */}
-          <div className="lg:col-span-7 p-5 sm:p-6 space-y-4">
-            <div className="space-y-1">
-              <h3 className="text-lg font-extrabold font-academic-serif text-slate-900 dark:text-white">
-                {activePassage.title}
-              </h3>
-              <p className="text-xs text-slate-500">{activePassage.subtitle}</p>
+        {/* Right Pane (5 cols): 15-Word Bank (A..O) & Anti-Spoiler POS Pre-Judgment Scaffold */}
+        <div
+          data-banked-cloze-word-bank="true"
+          data-no-lookup={!submitted ? 'true' : undefined}
+          className="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
+            <div className="text-[15px] font-semibold text-[var(--ink-primary)] inline-flex items-center gap-2">
+              <Layers className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+              <span>15 词备选词库（A–O）</span>
             </div>
-
-            {!submitted && activeBlankSpec && (
-              <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
-                <div className="font-bold text-slate-700 dark:text-slate-200">
-                  当前聚焦空格：
-                  <span className="ml-1 px-2 py-0.5 rounded bg-blue-600 text-white font-mono">
-                    [{activeBlank}]
-                  </span>
-                  <span className="ml-2 font-normal text-slate-500">
-                    （点击右侧词库入槽；再次点击已填空格可清空）
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  data-toggle-slot-syntax-hint="true"
-                  onClick={() => setShowSlotSyntaxHint((v) => !v)}
-                  className="px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 font-bold inline-flex items-center gap-1"
-                >
-                  <HelpCircle className="w-3.5 h-3.5" />
-                  <span>{showSlotSyntaxHint ? '收起本空句法提示' : '查看本空句法槽位提示'}</span>
-                </button>
-              </div>
-            )}
-
-            {!submitted && showSlotSyntaxHint && activeBlankSpec && (
-              <div
-                data-active-slot-hint="true"
-                className="p-3 rounded-xl border border-amber-500/35 bg-amber-50/70 dark:bg-amber-950/25 text-xs text-amber-900 dark:text-amber-200"
+            {!submitted && (
+              <button
+                type="button"
+                data-toggle-bank-pos-hints="true"
+                aria-expanded={showBankPosHints}
+                onClick={() => setShowBankPosHints((v) => !v)}
+                className="min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
               >
-                <strong>空格 [{activeBlank}] 句法预判：</strong>
-                预期词性 <code className="font-mono font-bold">{activeBlankSpec.expectedPos}</code> ——{' '}
-                {activeBlankSpec.slotSyntaxHintZh}
-              </div>
+                {showBankPosHints ? (
+                  <>
+                    <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>收起词性预判支架</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>展开 15 词词性预判支架</span>
+                  </>
+                )}
+              </button>
             )}
+          </div>
 
-            <div className="space-y-4 font-academic-serif text-[15px] leading-8 text-slate-800 dark:text-slate-200">
-              {paragraphTokens.map((tokens, pIdx) => (
-                <p key={pIdx} className="leading-8">
-                  {tokens.map((tok, tIdx) => {
-                    if (tok.kind === 'text') {
-                      return <LookupText key={tIdx} text={tok.text || ''} />;
-                    }
-                    const bNum = tok.blankNumber || 1;
-                    const pickedLetter = assignments[bNum];
-                    const pickedWord = pickedLetter ? wordByLetter.get(pickedLetter) : undefined;
-                    const blankSpec = blankByNumber.get(bNum);
-                    const isActive = !submitted && activeBlank === bNum;
-                    const isCorrect = submitted && blankSpec && pickedLetter === blankSpec.answerLetter;
-
-                    return (
-                      <button
-                        key={tIdx}
-                        type="button"
-                        data-cloze-blank={bNum}
-                        data-filled-letter={pickedLetter || ''}
-                        disabled={submitted}
-                        onClick={() => handleBlankClick(bNum)}
-                        className={`mx-1 px-2.5 py-0.5 rounded-lg border font-sans text-xs sm:text-sm font-bold inline-flex items-center gap-1 align-baseline transition ${
-                          submitted
-                            ? isCorrect
-                              ? 'border-emerald-600 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200'
-                              : 'border-rose-500 bg-rose-500/12 text-rose-700 dark:text-rose-300'
-                            : isActive
-                              ? 'border-blue-600 ring-2 ring-blue-500/30 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300'
-                              : pickedWord
-                                ? 'border-indigo-500/50 bg-indigo-50/70 dark:bg-indigo-950/30 text-indigo-800 dark:text-indigo-200'
-                                : 'border-dashed border-slate-400 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 text-slate-500 hover:border-blue-500'
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {activePassage.wordBank.map((w) => {
+              const assignedBlankNum = assignedBlankByLetter.get(w.letter);
+              const isSelected = assignedBlankNum !== undefined;
+              return (
+                <button
+                  key={w.letter}
+                  type="button"
+                  data-bank-word={w.letter}
+                  data-bank-selected={isSelected ? 'true' : 'false'}
+                  data-assigned-blank={isSelected ? String(assignedBlankNum) : undefined}
+                  disabled={submitted}
+                  onClick={() => handleWordBankClick(w.letter)}
+                  className={`min-h-[46px] px-3 py-2.5 rounded-[10px] border text-left transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] space-y-1.5 ${
+                    isSelected && !submitted
+                      ? 'opacity-50 bg-[var(--surface-inset)] border-[var(--border-hairline)] text-[var(--ink-muted)]'
+                      : 'bg-[var(--surface-card)] border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/50 text-[var(--ink-primary)]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      <span className="w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
+                        {w.letter}
+                      </span>
+                      <span
+                        className={`font-editorial-serif text-[16px] font-medium ${
+                          isSelected && !submitted ? 'line-through' : 'text-[var(--ink-primary)]'
                         }`}
                       >
-                        <span className="font-mono text-[11px] opacity-75">[{bNum}]</span>
-                        <span>
-                          {pickedWord
-                            ? `${pickedWord.letter}. ${pickedWord.word}`
-                            : '____'}
-                        </span>
-                        {submitted && !isCorrect && blankSpec && (
-                          <span className="font-mono text-emerald-700 dark:text-emerald-300 ml-1">
-                            → {blankSpec.answerLetter}. {blankSpec.answerWord}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </p>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column: 15-Word Bank (A..O) & Anti-Spoiler POS Pre-Judgment Scaffold */}
-          <div
-            data-banked-cloze-word-bank="true"
-            data-no-lookup={!submitted ? 'true' : undefined}
-            className="lg:col-span-5 p-5 sm:p-6 space-y-4 bg-slate-50/40 dark:bg-slate-950/30"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="font-extrabold text-slate-900 dark:text-white">
-                🗂️ 15 词备选词库（A–O）
-              </div>
-              {!submitted && (
-                <button
-                  type="button"
-                  data-toggle-bank-pos-hints="true"
-                  aria-expanded={showBankPosHints}
-                  onClick={() => setShowBankPosHints((v) => !v)}
-                  className="px-3 py-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-bold inline-flex items-center gap-1"
-                >
-                  {showBankPosHints ? (
-                    <>
-                      <ChevronUp className="w-3.5 h-3.5" />
-                      <span>收起词性预判支架</span>
-                    </>
-                  ) : (
-                    <>
-                      <ChevronDown className="w-3.5 h-3.5" />
-                      <span>展开 15 词词性预判支架</span>
-                    </>
-                  )}
-                </button>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {activePassage.wordBank.map((w) => {
-                const assignedBlankNum = assignedBlankByLetter.get(w.letter);
-                const isSelected = assignedBlankNum !== undefined;
-                return (
-                  <button
-                    key={w.letter}
-                    type="button"
-                    data-bank-word={w.letter}
-                    data-bank-selected={isSelected ? 'true' : 'false'}
-                    data-assigned-blank={isSelected ? String(assignedBlankNum) : undefined}
-                    disabled={submitted}
-                    onClick={() => handleWordBankClick(w.letter)}
-                    className={`p-2.5 rounded-xl border text-left transition space-y-1 ${
-                      isSelected && !submitted
-                        ? 'opacity-50 bg-slate-100 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 text-slate-400'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-blue-500'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className={`font-mono font-bold ${isSelected && !submitted ? 'line-through' : 'text-slate-900 dark:text-white'}`}>
-                        <span className="text-blue-600 dark:text-blue-400 mr-1">{w.letter}.</span>
                         {w.word}
                       </span>
-                      <div className="flex items-center gap-1 shrink-0">
-                        {(showBankPosHints || submitted) && (
-                          <span
-                            data-bank-pos={w.letter}
-                            className="px-1.5 py-0.5 rounded bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-mono text-[10px] font-bold"
-                          >
-                            {w.pos}
-                          </span>
-                        )}
-                        {isSelected && (
-                          <span className="px-1.5 py-0.5 rounded bg-slate-900 dark:bg-slate-200 text-white dark:text-slate-900 font-mono text-[10px] font-extrabold">
-                            #{assignedBlankNum}
-                          </span>
-                        )}
-                      </div>
+                    </span>
+                    <div className="flex items-center gap-1 shrink-0">
+                      {(showBankPosHints || submitted) && (
+                        <span
+                          data-bank-pos={w.letter}
+                          className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs font-medium"
+                        >
+                          {w.pos}
+                        </span>
+                      )}
+                      {isSelected && (
+                        <span className="px-1.5 py-0.5 rounded-md bg-[var(--brand-primary)] text-white font-mono text-xs font-medium">
+                          #{assignedBlankNum}
+                        </span>
+                      )}
                     </div>
+                  </div>
 
-                    {showBankPosHints && !submitted && (
-                      <div
-                        data-bank-morph-hint={w.letter}
-                        className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug"
-                      >
-                        {stripDistractorSpoiler(w.morphHintZh)}
-                      </div>
-                    )}
+                  {showBankPosHints && !submitted && (
+                    <div
+                      data-bank-morph-hint={w.letter}
+                      className="text-xs text-[var(--ink-muted)] leading-snug"
+                    >
+                      {stripDistractorSpoiler(w.morphHintZh)}
+                    </div>
+                  )}
 
-                    {submitted && (
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-                        <span className="font-semibold text-slate-700 dark:text-slate-300">{w.zh}</span>
-                        {' · '}
-                        {w.morphHintZh}
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {!submitted && (
-              <div className="pt-2 space-y-2">
-                <button
-                  type="button"
-                  data-banked-cloze-submit="true"
-                  onClick={() => void handleSubmit()}
-                  className="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-xs transition"
-                >
-                  交卷批改并生成词性槽位复盘（已填 {filledCount}/{totalBlanks}）
+                  {submitted && (
+                    <div className="text-xs text-[var(--ink-muted)] leading-snug">
+                      <span className="font-medium text-[var(--ink-secondary)]">{w.zh}</span>
+                      {' · '}
+                      {w.morphHintZh}
+                    </div>
+                  )}
                 </button>
+              );
+            })}
+          </div>
+
+          {!submitted && (
+            <div className="pt-2">
+              <button
+                type="button"
+                data-banked-cloze-submit="true"
+                onClick={() => void handleSubmit()}
+                className="w-full min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm transition active:scale-[0.99]"
+              >
+                交卷批改并生成词性槽位复盘（已填 {filledCount}/{totalBlanks}）
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Post-Submission POS & Syntactic Slot Post-Mortem Review */}
+      {submitted && (
+        <div
+          data-cloze-postmortem="true"
+          className="surface-card rounded-2xl p-6 sm:p-8 space-y-5"
+        >
+          <div className="pb-4 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
+            <div className="border-l-2 border-[var(--status-success)] pl-4 space-y-0.5">
+              <div className="text-base font-semibold text-[var(--status-success)] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+                <span>
+                  15 选 10 完卷成绩：{correctCount} / {totalBlanks}（正确率 {accuracyPct}%）
+                </span>
               </div>
+              <div className="text-xs text-[var(--ink-secondary)]">
+                错题已自动按词性/词形错因回流至英语基础薄弱点账本，支持一键将错词加入 FSRS 记忆库。
+              </div>
+            </div>
+            {missedWordsForEnrollment.length > 0 && (
+              <button
+                type="button"
+                data-enroll-missed-cloze="true"
+                onClick={() => void handleBatchEnrollMissed()}
+                className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
+              >
+                <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>一键将 {missedWordsForEnrollment.length} 个错词加入 FSRS</span>
+              </button>
             )}
           </div>
-        </div>
 
-        {/* Post-Submission POS & Syntactic Slot Post-Mortem Review */}
-        {submitted && (
-          <div
-            data-cloze-postmortem="true"
-            className="p-5 sm:p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-4"
-          >
-            <div className="p-4 rounded-2xl border border-emerald-500/35 bg-emerald-500/8 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="text-base font-extrabold text-emerald-800 dark:text-emerald-200">
-                  📊 15 选 10 完卷成绩：{correctCount} / {totalBlanks}（正确率 {accuracyPct}%）
-                </div>
-                <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  错题已自动按词性/词形错因回流至英语基础薄弱点账本，支持一键将错词加入 FSRS 记忆库。
-                </div>
-              </div>
-              {missedWordsForEnrollment.length > 0 && (
-                <button
-                  type="button"
-                  data-enroll-missed-cloze="true"
-                  onClick={() => void handleBatchEnrollMissed()}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5"
+          <div className="divide-y divide-[var(--border-hairline)] text-xs">
+            {gradedBlanks.map(({ blank, pickedWord, expectedWord, isCorrect, atomIds }) => {
+              const isEnrolled = expectedWord ? enrolledWords.has(expectedWord.word) : false;
+              return (
+                <div
+                  key={blank.blankNumber}
+                  data-cloze-review-item={blank.blankNumber}
+                  className="py-4 first:pt-0 last:pb-0 space-y-2.5"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>一键将 {missedWordsForEnrollment.length} 个错词加入 FSRS</span>
-                </button>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              {gradedBlanks.map(({ blank, pickedWord, expectedWord, isCorrect, atomIds }) => {
-                const isEnrolled = expectedWord ? enrolledWords.has(expectedWord.word) : false;
-                return (
-                  <div
-                    key={blank.blankNumber}
-                    data-cloze-review-item={blank.blankNumber}
-                    className={`p-4 rounded-2xl border space-y-2 ${
-                      isCorrect
-                        ? 'border-emerald-500/35 bg-white dark:bg-slate-900'
-                        : 'border-rose-500/40 bg-rose-50/30 dark:bg-rose-950/15'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 font-bold">
-                        {isCorrect ? (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                        ) : (
-                          <XCircle className="w-4 h-4 text-rose-600" />
-                        )}
-                        <span className="font-mono">空格 [{blank.blankNumber}]</span>
-                        <span className="px-2 py-0.5 rounded bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-mono text-[10px]">
-                          槽位词性：{blank.expectedPos}
-                        </span>
-                      </div>
-
-                      {expectedWord && (
-                        <button
-                          type="button"
-                          data-enroll-cloze-word={expectedWord.word}
-                          disabled={isEnrolled}
-                          onClick={() => void handleEnrollWordClick(expectedWord, blank)}
-                          className={`px-2.5 py-1 rounded-lg border font-bold inline-flex items-center gap-1 ${
-                            isEnrolled
-                              ? 'border-emerald-500/30 text-emerald-700 dark:text-emerald-300 opacity-70'
-                              : 'border-slate-300 dark:border-slate-700 hover:border-blue-500'
-                          }`}
-                        >
-                          {isEnrolled ? (
-                            <>
-                              <Check className="w-3 h-3" />
-                              <span>已入词库</span>
-                            </>
-                          ) : (
-                            <>
-                              <BookPlus className="w-3 h-3" />
-                              <span>加入 FSRS</span>
-                            </>
-                          )}
-                        </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2 font-medium">
+                      {isCorrect ? (
+                        <CheckCircle2
+                          className="w-4 h-4 stroke-[1.75] text-[var(--status-success)]"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <XCircle
+                          className="w-4 h-4 stroke-[1.75] text-[var(--status-danger)]"
+                          aria-hidden="true"
+                        />
                       )}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 font-mono">
-                      <span className="text-emerald-700 dark:text-emerald-300 font-bold">
-                        正解：{blank.answerLetter}. {blank.answerWord}
-                        {expectedWord ? ` (${expectedWord.pos} ${expectedWord.zh})` : ''}
+                      <span className="font-mono text-[var(--ink-primary)]">
+                        空格 [{blank.blankNumber}]
                       </span>
-                      {!isCorrect && (
-                        <span className="text-rose-600 dark:text-rose-400">
-                          你的选择：
-                          {pickedWord
-                            ? `${pickedWord.letter}. ${pickedWord.word} (${pickedWord.pos})`
-                            : '未作答'}
-                        </span>
-                      )}
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs">
+                        槽位词性：{blank.expectedPos}
+                      </span>
                     </div>
 
-                    <div className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                      <strong>句法槽位：</strong>
-                      {blank.slotSyntaxHintZh}
-                    </div>
-                    <div className="text-slate-700 dark:text-slate-200 leading-relaxed">
-                      <strong>错因解析：</strong>
-                      {blank.explanationZh}
-                    </div>
-
-                    {!isCorrect && atomIds.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="text-[11px] text-amber-700 dark:text-amber-300 font-bold">
-                          🔗 已回流基础补洞：
-                        </span>
-                        {atomIds.map((aid) =>
-                          onOpenClinicAtom ? (
-                            <button
-                              key={aid}
-                              type="button"
-                              onClick={() => onOpenClinicAtom(aid)}
-                              className="px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-200 font-mono text-[10px] font-bold"
-                            >
-                              {aid} →
-                            </button>
-                          ) : (
-                            <span
-                              key={aid}
-                              className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-200 font-mono text-[10px]"
-                            >
-                              {aid}
-                            </span>
-                          )
+                    {expectedWord && (
+                      <button
+                        type="button"
+                        data-enroll-cloze-word={expectedWord.word}
+                        disabled={isEnrolled}
+                        onClick={() => void handleEnrollWordClick(expectedWord, blank)}
+                        className={`min-h-[36px] px-3 py-1 rounded-[10px] border font-medium inline-flex items-center gap-1.5 transition ${
+                          isEnrolled
+                            ? 'border-[var(--status-success)]/40 text-[var(--status-success)] opacity-80'
+                            : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)]'
+                        }`}
+                      >
+                        {isEnrolled ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                            <span>已入词库</span>
+                          </>
+                        ) : (
+                          <>
+                            <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                            <span>加入 FSRS</span>
+                          </>
                         )}
-                      </div>
+                      </button>
                     )}
                   </div>
-                );
-              })}
-            </div>
+
+                  <div className="flex flex-wrap items-baseline gap-3">
+                    <span className="font-editorial-serif text-[16px] text-[var(--status-success)] font-medium">
+                      正解：{blank.answerLetter}. {blank.answerWord}
+                      {expectedWord ? ` (${expectedWord.pos} ${expectedWord.zh})` : ''}
+                    </span>
+                    {!isCorrect && (
+                      <span className="font-editorial-serif text-[15px] text-[var(--status-danger)]">
+                        你的选择：
+                        {pickedWord
+                          ? `${pickedWord.letter}. ${pickedWord.word} (${pickedWord.pos})`
+                          : '未作答'}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="border-l-2 border-[var(--brand-text)] pl-4 py-0.5 space-y-1">
+                    <div className="text-[var(--ink-secondary)] leading-relaxed">
+                      <strong className="font-medium text-[var(--ink-primary)]">句法槽位：</strong>
+                      {blank.slotSyntaxHintZh}
+                    </div>
+                    <div className="text-[var(--ink-secondary)] leading-relaxed">
+                      <strong className="font-medium text-[var(--ink-primary)]">错因解析：</strong>
+                      {blank.explanationZh}
+                    </div>
+                  </div>
+
+                  {!isCorrect && atomIds.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      <span className="inline-flex items-center gap-1 text-xs text-[var(--status-warning)] font-medium">
+                        <Link2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>已回流基础补洞：</span>
+                      </span>
+                      {atomIds.map((aid) =>
+                        onOpenClinicAtom ? (
+                          <button
+                            key={aid}
+                            type="button"
+                            onClick={() => onOpenClinicAtom(aid)}
+                            className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-mono text-xs font-medium inline-flex items-center gap-1 transition"
+                          >
+                            <span>{aid}</span>
+                            <ArrowRight className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                          </button>
+                        ) : (
+                          <span
+                            key={aid}
+                            className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs"
+                          >
+                            {aid}
+                          </span>
+                        )
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

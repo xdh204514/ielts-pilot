@@ -478,7 +478,7 @@ describe('V9 Red-Team Frontend UX, Anti-Spoiler Guardrails & Multi-Track Routing
       const activeCrBtn = arenaHost.querySelector(
         `[data-careful-reading-btn="${targetCareful.passageId}"]`
       );
-      expect(activeCrBtn?.className).toContain('bg-blue-600');
+      expect(activeCrBtn?.className).toContain('bg-[var(--brand-primary)]');
     }
 
     // ParagraphTranslationBench records mistakes with module: 'clinic' so computeRealtimeAtomWeakWeights picks them up!

@@ -332,7 +332,7 @@ export function renderMonthlyReviewCardSvg(s: MonthlyReviewSummary): string {
 
   <!-- Row 4: English Time Machine Snapshot Comparison -->
   <rect x="64" y="788" width="772" height="172" rx="22" fill="#0f172a" stroke="#3b82f6" stroke-opacity="0.55" stroke-width="1.5"/>
-  <text x="92" y="832" fill="#60a5fa" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="800">⏳ 阶段进步对比 · 独立自测记录</text>
+  <text x="92" y="832" fill="#93B4F8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="700">阶段进步对比 · 独立自测记录</text>
   <text x="92" y="876" fill="#e2e8f0" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="600">${escXml(tmLine1)}</text>
   <text x="92" y="920" fill="#94a3b8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">${escXml(tmLine2)}</text>
 

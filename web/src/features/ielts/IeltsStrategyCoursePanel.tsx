@@ -1,13 +1,22 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
+  Check,
   CheckCircle2,
   Eye,
   EyeOff,
+  GitBranch,
+  Headphones,
+  HelpCircle,
+  Lightbulb,
+  RotateCcw,
   Sparkles,
+  Target,
   Volume2,
+  X,
 } from 'lucide-react';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
@@ -139,11 +148,11 @@ const SKILL_DISPLAY_META: Record<IeltsCourseSkill, { name: string; subtitle: str
 };
 
 const HIGHLIGHT_ROLE_CLS: Record<string, string> = {
-  subject: 'bg-blue-500/12 text-blue-900 dark:text-blue-200 border-b-2 border-blue-500',
-  verb: 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 border-b-2 border-emerald-500 font-semibold',
-  object: 'bg-indigo-500/12 text-indigo-900 dark:text-indigo-200 border-b border-indigo-400',
-  modifier: 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300',
-  signal: 'bg-rose-500/12 text-rose-800 dark:text-rose-200 border-b-2 border-rose-500 font-bold',
+  subject: 'bg-[var(--brand-subtle)] text-[var(--ink-primary)] border-b-2 border-[var(--brand-text)]',
+  verb: 'bg-[var(--status-success)]/12 text-[var(--ink-primary)] border-b-2 border-[var(--status-success)] font-semibold',
+  object: 'bg-[var(--ai-accent)]/10 text-[var(--ink-primary)] border-b border-[var(--ai-accent)]',
+  modifier: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]',
+  signal: 'bg-[var(--status-danger)]/10 text-[var(--ink-primary)] border-b-2 border-[var(--status-danger)] font-medium',
 };
 
 /**
@@ -253,10 +262,10 @@ function renderHighlightedSentence(
     }
     const cls = HIGHLIGHT_ROLE_CLS[sp.role] || HIGHLIGHT_ROLE_CLS.modifier;
     nodes.push(
-      <span key={`hl-${i}`} className={`inline px-1 rounded ${cls}`}>
+      <span key={`hl-${i}`} className={`inline px-1 rounded-md ${cls}`}>
         <LookupText text={sp.raw} />
         {sp.label && (
-          <sup className="ml-0.5 px-1 rounded text-[10px] font-sans font-extrabold bg-white/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-500 select-none">
+          <sup className="ml-1 px-1.5 py-0.5 rounded-md text-xs font-sans font-medium bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-muted)] select-none">
             {sp.label}
           </sup>
         )}
@@ -408,7 +417,7 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
         isCorrect: true,
       });
       if (!silent) {
-        onNotify(`✅ 已将 ${lessonId} 标记为已掌握！`);
+        onNotify(`已将 ${lessonId} 标记为已掌握！`);
       }
       return true;
     } catch {
@@ -496,7 +505,7 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
 
   if (allLectures.length === 0 || !activeLecture || !activeCard) {
     return (
-      <div className="p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">
+      <div className="surface-card rounded-2xl p-8 text-center text-xs text-[var(--ink-muted)]">
         正在加载系统方法课...
       </div>
     );
@@ -526,30 +535,33 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
   return (
     <div
       data-ielts-strategy-course={skill}
-      className="rounded-2xl border border-blue-500/25 bg-white dark:bg-slate-900 overflow-hidden shadow-2xs space-y-0"
+      className="surface-card rounded-2xl overflow-hidden space-y-0"
     >
       {/* Course Header & 3-Tier Lecture Catalog */}
-      <div className="p-4 sm:p-5 bg-blue-50/55 dark:bg-blue-950/20 border-b border-blue-500/15 space-y-3.5">
+      <div className="p-5 sm:p-6 border-b border-[var(--border-hairline)] space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="space-y-0.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white inline-flex items-center gap-1.5">
-                <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-base font-semibold text-[var(--ink-primary)] inline-flex items-center gap-2">
+                <BookOpen
+                  className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+                  aria-hidden="true"
+                />
                 <span>{meta.name}</span>
               </span>
               <span
                 data-strategy-progress-badge="true"
-                className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-bold"
+                className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-mono font-medium tabular-nums"
               >
                 已学 {completedCount} / {allLectures.length} 讲
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300">{meta.subtitle}</p>
+            <p className="text-xs text-[var(--ink-secondary)]">{meta.subtitle}</p>
           </div>
         </div>
 
-        {/* 3-Tier Grouped Lecture Pills */}
-        <div className="space-y-2.5 text-xs">
+        {/* 3-Tier Grouped Lecture Chips */}
+        <div className="space-y-3 text-xs">
           {tiers.map((tier) => (
             <div
               key={tier.label}
@@ -557,15 +569,16 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
               className="space-y-1.5"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-extrabold text-blue-800 dark:text-blue-300">
+                <span className="text-xs font-semibold text-[var(--ink-secondary)]">
                   {tier.label}（{tier.lectures.length} 讲）
                 </span>
                 {tier.badge && (
                   <span
                     data-strategy-tier-badge="true"
-                    className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold"
+                    className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] text-xs font-medium inline-flex items-center gap-1"
                   >
-                    ✓ {tier.badge}
+                    <Check className="w-3 h-3 stroke-[1.75] shrink-0" aria-hidden="true" />
+                    <span>{tier.badge}</span>
                   </span>
                 )}
               </div>
@@ -584,17 +597,26 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                         type="button"
                         data-strategy-lecture-btn={lec.lessonId}
                         onClick={() => selectLecture(lec.lessonId)}
-                        className={`px-2.5 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 transition max-w-[240px] ${
+                        className={`px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition max-w-[240px] ${
                           isActive
-                            ? 'bg-blue-600 text-white shadow-2xs'
+                            ? 'bg-[var(--brand-primary)] text-white'
                             : done
-                              ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20'
-                              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-blue-400'
+                              ? 'bg-[var(--surface-inset)] text-[var(--ink-primary)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
+                              : 'bg-[var(--surface-card)] text-[var(--ink-secondary)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
                         }`}
                       >
-                        {done && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
-                        <span className="font-mono text-[11px] shrink-0">{lec.lessonId}</span>
-                        <span className="truncate">{getCompactLessonLabel(lec.title)}</span>
+                        {done && (
+                          <CheckCircle2
+                            className={`w-3.5 h-3.5 stroke-[1.75] shrink-0 ${
+                              isActive ? 'text-white' : 'text-[var(--status-success)]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="font-mono text-xs shrink-0">{lec.lessonId}</span>
+                        <span className="truncate" title={lec.title}>
+                          {getCompactLessonLabel(lec.title)}
+                        </span>
                       </button>
                     </Tooltip>
                   );
@@ -606,24 +628,25 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
       </div>
 
       {/* Active Lecture Card Player */}
-      <div className="p-4 sm:p-6 space-y-4 animate-fade-up">
+      <div className="p-5 sm:p-6 space-y-5 animate-fade-up">
         {/* Active Lecture Title + Card Step Switcher */}
-        <div className="space-y-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div className="space-y-2 pb-3.5 border-b border-[var(--border-hairline)]">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full bg-blue-600/12 text-blue-700 dark:text-blue-300 font-mono font-extrabold">
+              <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] font-mono font-medium">
                 {activeLecture.lessonId}
               </span>
               <span
                 data-strategy-card-progress="true"
-                className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-mono font-bold text-slate-600 dark:text-slate-300"
+                className="px-2 py-1 rounded-md bg-[var(--surface-inset)] font-mono font-medium text-[var(--ink-secondary)] tabular-nums"
               >
                 {cardIdx + 1} / {activeLecture.cards.length}
               </span>
-              <span className="text-slate-500 font-semibold">{activeCard.badge}</span>
+              <span className="text-[var(--ink-muted)] font-medium">{activeCard.badge}</span>
               {isActiveLessonMastered && (
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
-                  ✓ 本讲已掌握
+                <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] font-medium inline-flex items-center gap-1">
+                  <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>本讲已掌握</span>
                 </span>
               )}
             </div>
@@ -639,17 +662,29 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                     type="button"
                     data-strategy-card-tab={idx}
                     onClick={() => switchCard(idx)}
-                    className={`px-2.5 py-1 rounded-lg font-mono font-bold transition ${
+                    className={`px-2.5 py-1 rounded-md font-mono font-medium inline-flex items-center gap-1 transition ${
                       idx === cardIdx
-                        ? 'bg-blue-600 text-white'
+                        ? 'bg-[var(--brand-primary)] text-white'
                         : checked
-                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                          ? 'bg-[var(--status-success)]/12 text-[var(--status-success)]'
                           : failed
-                            ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                            ? 'bg-[var(--status-danger)]/12 text-[var(--status-danger)]'
+                            : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
-                    {checked ? `✓ ${idx + 1}` : failed ? `✗ ${idx + 1}` : `卡 ${idx + 1}`}
+                    {checked ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>{idx + 1}</span>
+                      </>
+                    ) : failed ? (
+                      <>
+                        <X className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>{idx + 1}</span>
+                      </>
+                    ) : (
+                      <span>卡 {idx + 1}</span>
+                    )}
                   </button>
                 );
               })}
@@ -658,49 +693,49 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
 
           <div
             data-strategy-lesson-title="true"
-            className="text-xs font-bold text-slate-500 dark:text-slate-400"
+            className="text-xs font-medium text-[var(--ink-muted)]"
           >
             {activeLecture.title}
           </div>
         </div>
 
         {/* Headline & Explanation */}
-        <div className="space-y-2">
-          <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+        <div className="space-y-2.5">
+          <h3 className="text-base sm:text-lg font-semibold text-[var(--ink-primary)] leading-snug">
             <LookupText text={activeCard.headline} />
           </h3>
-          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-7">
+          <p className="text-[15px] text-[var(--ink-secondary)] whitespace-pre-line leading-[1.75]">
             <LookupText text={activeCard.explanation} />
           </p>
         </div>
 
-        {/* Visual Example with Colored Constituent Highlights + Anti-Spoiler Collapsed zhTranslation */}
+        {/* Visual Example with Constituent Highlights + Anti-Spoiler Collapsed zhTranslation */}
         {activeCard.visualExample && (
           <div
             data-strategy-visual-example="true"
-            className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/90 dark:border-slate-800 space-y-2.5"
+            className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-extrabold text-slate-500 inline-flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-blue-500" />
-                <span>结构图解例句（点任意词可离线查词）</span>
+              <span className="font-medium text-[var(--ink-muted)] inline-flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>结构图解例句 · 点任意词可离线查词</span>
               </span>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 {activeCard.visualExample.zhTranslation && (
                   <button
                     type="button"
                     data-strategy-zh-toggle="true"
                     onClick={() => setShowZhTranslation((v) => !v)}
-                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1 text-slate-600 dark:text-slate-300 transition"
+                    className="btn-editorial-secondary px-2.5 py-1 rounded-[10px] font-medium inline-flex items-center gap-1.5"
                   >
                     {showZhTranslation ? (
                       <>
-                        <EyeOff className="w-3.5 h-3.5" />
+                        <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                         <span>隐藏中文译文</span>
                       </>
                     ) : (
                       <>
-                        <Eye className="w-3.5 h-3.5" />
+                        <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                         <span>查看中文译文</span>
                       </>
                     )}
@@ -715,15 +750,15 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                       accent: 'en-GB',
                     })
                   }
-                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1 text-slate-700 dark:text-slate-200 transition"
+                  className="btn-editorial-secondary px-2.5 py-1 rounded-[10px] font-medium inline-flex items-center gap-1.5"
                 >
-                  <Volume2 className="w-3.5 h-3.5 text-blue-600" />
+                  <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   <span>朗读例句</span>
                 </button>
               </div>
             </div>
 
-            <div className="font-serif text-base sm:text-lg leading-[2.1] text-slate-900 dark:text-slate-100">
+            <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.85] text-[var(--ink-primary)]">
               {renderHighlightedSentence(
                 activeCard.visualExample.sentence,
                 activeCard.visualExample.highlights || []
@@ -733,9 +768,9 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
             {showZhTranslation && activeCard.visualExample.zhTranslation && (
               <div
                 data-strategy-zh-content="true"
-                className="text-xs text-slate-600 dark:text-slate-300 pt-1.5 border-t border-slate-200/70 dark:border-slate-800 animate-fade-up"
+                className="text-sm text-[var(--ink-secondary)] pt-2 border-t border-[var(--border-hairline)] animate-fade-up"
               >
-                🇨🇳 {activeCard.visualExample.zhTranslation}
+                {activeCard.visualExample.zhTranslation}
               </div>
             )}
           </div>
@@ -743,7 +778,7 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
 
         {/* Audio Compare Pair (if present in tutorGuide) */}
         {activeCard.tutorGuide?.audioCompare && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 text-xs">
             <button
               type="button"
               onClick={() =>
@@ -753,13 +788,13 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                   accent: 'en-GB',
                 })
               }
-              className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 hover:border-blue-500 text-left space-y-1 transition"
+              className="border-l-2 border-[var(--border-strong)] pl-3.5 py-2 pr-3 rounded-r-[10px] hover:bg-[var(--surface-inset)]/70 text-left space-y-1 transition"
             >
-              <div className="flex items-center justify-between font-bold text-slate-500">
+              <div className="flex items-center justify-between font-medium text-[var(--ink-muted)]">
                 <span>{activeCard.tutorGuide.audioCompare.labelLeft}</span>
-                <Volume2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
               </div>
-              <div className="font-serif font-semibold text-slate-800 dark:text-slate-100">
+              <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)]">
                 {activeCard.tutorGuide.audioCompare.sayLeft}
               </div>
             </button>
@@ -772,13 +807,13 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                   accent: 'en-GB',
                 })
               }
-              className="p-3 rounded-xl border border-emerald-500/35 bg-emerald-50/60 dark:bg-emerald-950/20 hover:border-emerald-500 text-left space-y-1 transition"
+              className="border-l-2 border-[var(--status-success)]/60 pl-3.5 py-2 pr-3 rounded-r-[10px] hover:bg-[var(--surface-inset)]/70 text-left space-y-1 transition"
             >
-              <div className="flex items-center justify-between font-bold text-emerald-700 dark:text-emerald-300">
+              <div className="flex items-center justify-between font-medium text-[var(--status-success)]">
                 <span>{activeCard.tutorGuide.audioCompare.labelRight}</span>
-                <Volume2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
               </div>
-              <div className="font-serif font-semibold text-slate-900 dark:text-white">
+              <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)]">
                 {activeCard.tutorGuide.audioCompare.sayRight}
               </div>
             </button>
@@ -789,28 +824,35 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
         {activeCard.quickCheck && shuffledQuickCheck && (
           <div
             data-strategy-quickcheck="true"
-            className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-3 text-xs sm:text-sm"
+            className="border-t border-[var(--border-hairline)] pt-5 space-y-3.5"
           >
-            <div className="font-extrabold text-slate-900 dark:text-white">
-              ⚡ 随堂小测：{activeCard.quickCheck.question}
+            <div className="text-[15px] sm:text-[16px] font-semibold text-[var(--ink-primary)] inline-flex items-start gap-2">
+              <HelpCircle
+                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0 mt-1"
+                aria-hidden="true"
+              />
+              <span>随堂小测：{activeCard.quickCheck.question}</span>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {shuffledQuickCheck.options.map((opt, idx) => {
                 const answered = selectedOpt !== null;
                 const isCorrect = idx === shuffledQuickCheck.correctIndex;
                 const isChosen = idx === selectedOpt;
                 let btnCls =
-                  'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 text-slate-800 dark:text-slate-100';
+                  'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/40 text-[var(--ink-primary)]';
+                let keycapCls = 'bg-[var(--surface-inset)] text-[var(--ink-muted)]';
                 if (answered) {
                   if (isCorrect) {
                     btnCls =
-                      'border-emerald-500 bg-emerald-500/12 text-emerald-900 dark:text-emerald-200 font-bold';
+                      'border-[var(--status-success)] bg-[var(--status-success)]/[0.06] text-[var(--ink-primary)] font-medium';
+                    keycapCls = 'bg-[var(--status-success)]/15 text-[var(--status-success)]';
                   } else if (isChosen) {
                     btnCls =
-                      'border-rose-500 bg-rose-500/12 text-rose-900 dark:text-rose-200 font-bold';
+                      'border-[var(--status-danger)] bg-[var(--status-danger)]/[0.06] text-[var(--ink-primary)] font-medium';
+                    keycapCls = 'bg-[var(--status-danger)]/15 text-[var(--status-danger)]';
                   } else {
                     btnCls =
-                      'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 text-slate-400';
+                      'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-muted)] opacity-60';
                   }
                 }
                 return (
@@ -820,12 +862,15 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                     data-strategy-quickcheck-opt={idx}
                     disabled={answered}
                     onClick={() => void handleSelectOption(idx)}
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-left transition ${btnCls}`}
+                    className={`min-h-[46px] w-full px-4 py-3 rounded-[10px] border text-left text-[15px] leading-[1.6] font-editorial-serif flex items-center gap-3 transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${btnCls}`}
                   >
-                    <span className="font-mono font-extrabold mr-2">
-                      {String.fromCharCode(65 + idx)}.
+                    <span
+                      className={`w-6 h-6 inline-flex items-center justify-center rounded-md font-sans font-mono text-xs font-medium shrink-0 ${keycapCls}`}
+                    >
+                      {String.fromCharCode(65 + idx)}
+                      <span className="sr-only">. </span>
                     </span>
-                    <span>{opt}</span>
+                    <span className="min-w-0 flex-1">{opt}</span>
                   </button>
                 );
               })}
@@ -834,17 +879,33 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
             {selectedOpt !== null && (
               <div
                 data-strategy-quickcheck-why="true"
-                className={`p-3.5 rounded-xl text-xs leading-relaxed space-y-2 animate-fade-up ${
+                className={`border-l-2 pl-4 py-1 text-sm leading-relaxed space-y-2 animate-fade-up ${
                   selectedOpt === shuffledQuickCheck.correctIndex
-                    ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-900 dark:text-emerald-200'
-                    : 'bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200'
+                    ? 'border-[var(--status-success)]/60'
+                    : 'border-[var(--status-warning)]/60'
                 }`}
               >
-                <div>
-                  <strong>
-                    {selectedOpt === shuffledQuickCheck.correctIndex ? '✓ 回答正确：' : '💡 解析：'}
-                  </strong>
-                  {activeCard.quickCheck.why}
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-medium">
+                    {selectedOpt === shuffledQuickCheck.correctIndex ? (
+                      <>
+                        <CheckCircle2
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="text-[var(--status-success)]">回答正确</span>
+                      </>
+                    ) : (
+                      <>
+                        <Lightbulb
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-warning)] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="text-[var(--status-warning)]">解析</span>
+                      </>
+                    )}
+                  </div>
+                  <div className="text-[var(--ink-secondary)]">{activeCard.quickCheck.why}</div>
                 </div>
                 {selectedOpt !== shuffledQuickCheck.correctIndex && (
                   <div className="pt-1">
@@ -852,9 +913,10 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                       type="button"
                       data-quickcheck-retry="true"
                       onClick={() => handleRetryCard()}
-                      className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-extrabold"
+                      className="btn-editorial-secondary min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
                     >
-                      🔄 重答本题
+                      <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>重答本题</span>
                     </button>
                   </div>
                 )}
@@ -862,7 +924,7 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
             )}
 
             {activeMasteryGate.answeredAll && !isActiveLessonMastered && !activeMasteryGate.qualifies && unpassedCardEntry && (
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-800 dark:text-rose-200">
+              <div className="border-l-2 border-[var(--status-danger)] pl-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--status-danger)]">
                 <span>本讲需首答 ≥ 80% 或错题全部重答通过后方可标记已掌握。</span>
                 <button
                   type="button"
@@ -870,9 +932,10 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                   onClick={() =>
                     handleRetryCard(unpassedCardEntry.card.guideId, unpassedCardEntry.idx)
                   }
-                  className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold"
+                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--status-danger)] text-white font-medium inline-flex items-center gap-1.5"
                 >
-                  去重答错题（卡 {unpassedCardEntry.idx + 1}）→
+                  <span>去重答错题（卡 {unpassedCardEntry.idx + 1}）</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 </button>
               </div>
             )}
@@ -891,16 +954,18 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
         />
 
         {/* Study-Practice Loop Footer */}
-        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2.5 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             {matchingDrillCount > 0 && (
               <button
                 type="button"
                 data-strategy-jump-drills={activeLecture.lessonId}
                 onClick={() => onJumpToLessonDrills(activeLecture.lessonId)}
-                className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold inline-flex items-center gap-1.5 transition shadow-2xs"
+                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
               >
-                <span>🎯 趁热练本讲配套题（{matchingDrillCount} 题）→</span>
+                <Target className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                <span>趁热练本讲配套题（{matchingDrillCount} 题）</span>
+                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               </button>
             )}
 
@@ -909,9 +974,11 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                 type="button"
                 data-strategy-jump-dictation="true"
                 onClick={onJumpToListeningDictation}
-                className="px-3.5 py-2 rounded-xl bg-emerald-600/12 hover:bg-emerald-600/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-extrabold inline-flex items-center gap-1 transition"
+                className="btn-editorial-secondary min-h-[44px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5"
               >
-                <span>🎧 去练语境拼写听写 →</span>
+                <Headphones className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>去练语境拼写听写</span>
+                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               </button>
             )}
 
@@ -920,9 +987,11 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                 type="button"
                 data-strategy-jump-mother-tree="true"
                 onClick={onJumpToSpeakingMotherTree}
-                className="px-3.5 py-2 rounded-xl bg-emerald-600/12 hover:bg-emerald-600/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-extrabold inline-flex items-center gap-1 transition"
+                className="btn-editorial-secondary min-h-[44px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5"
               >
-                <span>🌳 去练 Part 2 母题串题树 →</span>
+                <GitBranch className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>去练 Part 2 母题串题树</span>
+                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               </button>
             )}
 
@@ -930,13 +999,13 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
               type="button"
               data-strategy-mark-mastered={activeLecture.lessonId}
               onClick={() => void markLessonMastered(activeLecture.lessonId)}
-              className={`px-3 py-2 rounded-xl border font-bold inline-flex items-center gap-1 transition ${
+              className={`min-h-[44px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition ${
                 isActiveLessonMastered
-                  ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                  : 'border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-slate-700 dark:text-slate-200'
+                  ? 'bg-[var(--surface-inset)] text-[var(--status-success)]'
+                  : 'btn-editorial-secondary'
               }`}
             >
-              <CheckCircle2 className="w-3.5 h-3.5" />
+              <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>{isActiveLessonMastered ? '已掌握本讲' : '标记本讲已掌握'}</span>
             </button>
           </div>
@@ -947,18 +1016,20 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
               data-strategy-prev-card="true"
               disabled={cardIdx <= 0}
               onClick={() => switchCard(cardIdx - 1)}
-              className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 disabled:opacity-40 font-bold"
+              className="btn-editorial-secondary min-h-[44px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5"
             >
-              ← 上一卡
+              <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>上一卡</span>
             </button>
             {cardIdx < activeLecture.cards.length - 1 ? (
               <button
                 type="button"
                 data-strategy-next-card="true"
                 onClick={() => switchCard(cardIdx + 1)}
-                className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold"
+                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
               >
-                下一卡 →
+                <span>下一卡</span>
+                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               </button>
             ) : nextLecture ? (
               <button
@@ -968,19 +1039,20 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                   void markLessonMastered(activeLecture.lessonId, true);
                   selectLecture(nextLecture.lessonId);
                 }}
-                className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold inline-flex items-center gap-1"
+                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
               >
                 <span>完成本讲 · 下一讲 ({nextLecture.lessonId})</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               </button>
             ) : (
               <button
                 type="button"
                 data-strategy-finish-last="true"
                 onClick={() => void markLessonMastered(activeLecture.lessonId)}
-                className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold"
+                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
               >
-                ✓ 完成最后一讲
+                <Check className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                <span>完成最后一讲</span>
               </button>
             )}
           </div>

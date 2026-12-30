@@ -1,5 +1,24 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import {
+  AlertTriangle,
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  FileText,
+  FolderOpen,
+  GitBranch,
+  Headphones,
+  Key,
+  Mic,
+  Play,
+  Plus,
+  Sun,
+  Zap,
+} from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { TopicPersonalLexiconPanel } from '../components/TopicPersonalLexiconPanel';
 import {
@@ -317,7 +336,11 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
   };
 
   if (!currentTopic) {
-    return <div className="p-10 text-center text-xs text-slate-500">正在加载口语题库...</div>;
+    return (
+      <div className="p-10 text-center text-xs text-[var(--ink-muted)]">
+        正在加载口语题库...
+      </div>
+    );
   }
 
   const currentTopicTakes = (allTakes || []).filter((t) => t.topicId === currentTopic.itemId);
@@ -336,42 +359,53 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
     };
   });
 
+  const part1DoneCount = slotDefinitions.filter((s) => recordedSlotSet.has(s.key)).length;
+
   return (
-    <div className="space-y-4 animate-fade-up text-xs">
+    <div className="space-y-4 animate-fade-up text-xs sm:text-sm">
       {lowStorageMb !== null && (
-        <div className="p-3 rounded-2xl bg-rose-500/12 border border-rose-500/30 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-bold text-rose-700 dark:text-rose-300">
-            ⚠️ 浏览器剩余存储配额仅剩 {lowStorageMb} MB（低于 50 MB 安全线），建议清理旧录音释放空间。
+        <div className="surface-card rounded-2xl p-4 border-l-2 border-l-[var(--status-danger)] flex flex-wrap items-center justify-between gap-3">
+          <span className="font-medium text-[var(--status-danger)] inline-flex items-center gap-2 text-xs sm:text-sm">
+            <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+            <span>
+              浏览器剩余存储配额仅剩 {lowStorageMb} MB（低于 50 MB 安全线），建议清理旧录音释放空间。
+            </span>
           </span>
           <button
             type="button"
             onClick={() => void handleCleanupUnpinned()}
-            className="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold"
+            className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[var(--status-danger)] text-white text-xs font-medium transition"
           >
             一键清理旧录音（保留钉住起点）
           </button>
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 surface-card rounded-2xl p-2">
         <div className="flex flex-wrap gap-1">
           <button
             type="button"
             onClick={() => setSubMode('studio')}
-            className={`px-3.5 py-2 rounded-xl font-bold ${
-              subMode === 'studio' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+            className={`min-h-[40px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition ${
+              subMode === 'studio'
+                ? 'bg-[var(--brand-primary)] text-white'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            🎙️ 口语连考录音室
+            <Mic className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+            <span>口语连考录音室</span>
           </button>
           <button
             type="button"
             onClick={() => setSubMode('mother_tree')}
-            className={`px-3.5 py-2 rounded-xl font-bold ${
-              subMode === 'mother_tree' ? 'bg-emerald-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+            className={`min-h-[40px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition ${
+              subMode === 'mother_tree'
+                ? 'bg-[var(--brand-primary)] text-white'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            🌳 Part 2 四大母题串题树
+            <GitBranch className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+            <span>Part 2 四大母题串题树</span>
           </button>
           <button
             type="button"
@@ -385,31 +419,44 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
               }
               setSubMode('fluency_432');
             }}
-            className={`px-3.5 py-2 rounded-xl font-bold ${
-              subMode === 'fluency_432' ? 'bg-amber-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+            className={`min-h-[40px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition ${
+              subMode === 'fluency_432'
+                ? 'bg-[var(--brand-primary)] text-white'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            ⚡ 4-3-2 提速复述法
+            <Zap className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+            <span>4-3-2 提速复述法</span>
           </button>
           <button
             type="button"
             onClick={() => setSubMode('archive')}
-            className={`px-3.5 py-2 rounded-xl font-bold ${
-              subMode === 'archive' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+            className={`min-h-[40px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition ${
+              subMode === 'archive'
+                ? 'bg-[var(--brand-primary)] text-white'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            🗂️ 历史多版录音库 ({(allTakes || []).length} 段)
+            <FolderOpen className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+            <span>历史多版录音库 ({(allTakes || []).length} 段)</span>
           </button>
         </div>
         {wakeLockOn && (
-          <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold">
-            🔆 录音常亮保护中
+          <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium inline-flex items-center gap-1.5">
+            <Sun className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>录音常亮保护中</span>
           </span>
         )}
       </div>
 
       {subMode === 'mother_tree' ? (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载四大母题串题树...</div>}>
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-xs text-[var(--ink-muted)]">
+              加载四大母题串题树...
+            </div>
+          }
+        >
           <Part2TopicTreePanel
             topics={allTopics || []}
             takes={allTakes || []}
@@ -426,7 +473,13 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
           />
         </Suspense>
       ) : subMode === 'fluency_432' ? (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 4-3-2 提速复述法...</div>}>
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-xs text-[var(--ink-muted)]">
+              加载 4-3-2 提速复述法...
+            </div>
+          }
+        >
           <Fluency432Modal
             topic={
               currentTopic.part === 'part1'
@@ -438,10 +491,14 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
           />
         </Suspense>
       ) : subMode === 'archive' ? (
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
-          <div className="text-base font-extrabold">我的口语历史录音成长档案</div>
+        <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div className="text-base font-semibold text-[var(--ink-primary)]">
+            我的口语历史录音成长档案
+          </div>
           {archivedTopicsSummary.length === 0 ? (
-            <div className="py-12 text-center text-slate-500">尚未录制口语样本，切回录音室录下你的第一版起点吧！</div>
+            <div className="py-12 text-center text-sm text-[var(--ink-muted)]">
+              尚未录制口语样本，切回录音室录下你的第一版起点吧。
+            </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {archivedTopicsSummary.map((item) => (
@@ -454,10 +511,15 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                     setStage('record');
                     setSubMode('studio');
                   }}
-                  className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-left flex items-center justify-between gap-2"
+                  className="p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] text-left flex items-center justify-between gap-2 transition"
                 >
-                  <span className="font-bold text-sm">{item.title}</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold shrink-0">
+                  <span
+                    className="font-semibold text-sm text-[var(--ink-primary)] truncate"
+                    title={item.title}
+                  >
+                    {item.title}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium tabular-nums shrink-0">
                     共 {item.count} 版录音
                   </span>
                 </button>
@@ -466,10 +528,10 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
           )}
         </div>
       ) : (
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5 shadow-xs">
-          <div className="space-y-2.5 pb-4 border-b border-slate-200 dark:border-slate-800">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 gap-0.5">
+        <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <div className="space-y-3 pb-4 border-b border-[var(--border-hairline)]">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 gap-1">
                 {(
                   [
                     { id: 'all', label: `全部题卡 (${(allTopics || []).length})` },
@@ -481,8 +543,10 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                     key={tab.id}
                     type="button"
                     onClick={() => setPartFilter(tab.id)}
-                    className={`px-3 py-1.5 rounded-lg font-extrabold ${
-                      partFilter === tab.id ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+                    className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium transition ${
+                      partFilter === tab.id
+                        ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-[var(--shadow-card)]'
+                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
                     {tab.label}
@@ -490,42 +554,27 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                 ))}
               </div>
 
-              {currentTopic.part === 'part1' && (
-                <div className="p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/25 border border-blue-500/25 space-y-1.5">
-                  <div className="flex items-center justify-between font-bold text-blue-800 dark:text-blue-200">
-                    <span>⚡ Part 1 20 秒限时快答进度</span>
-                    <span className="font-mono">
-                      已完成 {slotDefinitions.filter((s) => recordedSlotSet.has(s.key)).length} / {slotDefinitions.length} 题
-                    </span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-blue-200/70 dark:bg-blue-900/60 overflow-hidden">
-                    <div
-                      className="h-full bg-blue-600 transition-all"
-                      style={{
-                        width: `${Math.round(
-                          (slotDefinitions.filter((s) => recordedSlotSet.has(s.key)).length /
-                            Math.max(1, slotDefinitions.length)) *
-                            100
-                        )}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-              )}
-
               {currentTopic.part !== 'part1' && (
-                <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
+                <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 gap-1">
                   <button
                     type="button"
                     onClick={() => setStage('prep')}
-                    className={`px-3 py-1.5 rounded-lg font-bold ${stage === 'prep' ? 'bg-blue-600 text-white' : ''}`}
+                    className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium transition ${
+                      stage === 'prep'
+                        ? 'bg-[var(--brand-primary)] text-white'
+                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                    }`}
                   >
                     1. 60秒提纲准备
                   </button>
                   <button
                     type="button"
                     onClick={() => setStage('record')}
-                    className={`px-3 py-1.5 rounded-lg font-bold ${stage === 'record' ? 'bg-blue-600 text-white' : ''}`}
+                    className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium transition ${
+                      stage === 'record'
+                        ? 'bg-[var(--brand-primary)] text-white'
+                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                    }`}
                   >
                     2. 连续三段录音 ({recordedSlotSet.size}/{slotDefinitions.length})
                   </button>
@@ -539,10 +588,10 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                   key={t.itemId}
                   type="button"
                   onClick={() => setSelectedTopicId(t.itemId)}
-                  className={`px-3 py-1.5 rounded-xl font-semibold transition ${
+                  className={`min-h-[34px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition ${
                     t.itemId === currentTopic.itemId
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                      ? 'bg-[var(--brand-primary)] text-white'
+                      : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   #{i + 1} {t.title.split('（')[0]}
@@ -551,21 +600,28 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-slate-500 font-semibold">话题辐射：</span>
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="text-[var(--ink-muted)] font-medium">话题辐射：</span>
               {currentTopic.linkedThemes.map((th) => (
-                <span key={th} className="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-medium">
+                <span
+                  key={th}
+                  className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium"
+                >
                   {th}
                 </span>
               ))}
             </div>
-            <div className="text-sm sm:text-base font-bold pt-1">{currentTopic.cueCard}</div>
-            <ul className="list-disc pl-5 text-slate-600 dark:text-slate-400 space-y-0.5">
-              {currentTopic.bullets.map((b, i) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
+            <div className="border-l-2 border-[var(--brand-text)] pl-4 space-y-2">
+              <div className="font-editorial-serif text-[17px] leading-[1.68] font-medium text-[var(--ink-primary)]">
+                {currentTopic.cueCard}
+              </div>
+              <ul className="list-disc pl-5 font-editorial-serif text-[15.5px] leading-[1.65] text-[var(--ink-secondary)] space-y-0.5">
+                {currentTopic.bullets.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* V8.1 Anti-Spoiler Cross-Module Topic Personal Lexicon Panel (collapsed by default) */}
@@ -576,31 +632,50 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
           />
 
           {/* Opt-in Sample Keywords Toggle (Anti-Spoiler: hidden by default for both Part 1 20s & Part 2) */}
-          <div className="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 space-y-2">
+          <div className="pt-3 border-t border-[var(--border-hairline)] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold text-slate-700 dark:text-slate-200">
-                🔑 {currentTopic.part === 'part1' ? 'Part 1 20 秒快答关键词提示' : 'Part 2 考官参考关键词'}
+              <span className="text-xs sm:text-sm font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                <Key
+                  className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>
+                  {currentTopic.part === 'part1'
+                    ? 'Part 1 20 秒快答关键词提示'
+                    : 'Part 2 考官参考关键词'}
+                </span>
               </span>
               <button
                 type="button"
                 data-toggle-sample-keywords="true"
                 onClick={() => setShowSampleKeywords((v) => !v)}
-                className="px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 font-bold"
+                className="btn-editorial-secondary min-h-[36px] px-3 py-1.5 text-xs inline-flex items-center gap-1"
               >
-                {showSampleKeywords ? '隐藏参考关键词 ▲' : '按需展开参考关键词（默认折叠防透题）'}
+                <span>
+                  {showSampleKeywords
+                    ? '隐藏参考关键词'
+                    : '按需展开参考关键词（默认折叠防透题）'}
+                </span>
+                {showSampleKeywords ? (
+                  <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                )}
               </button>
             </div>
             {showSampleKeywords && (
               <div
                 data-sample-keywords-content="true"
-                className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-500/25 font-mono text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2"
+                className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 flex flex-wrap items-center justify-between gap-2"
               >
-                <span>{currentTopic.sampleKeywords}</span>
+                <span className="font-editorial-serif text-[16px] text-[var(--ink-primary)]">
+                  {currentTopic.sampleKeywords}
+                </span>
                 {currentTopic.part !== 'part1' && stage === 'prep' && (
                   <button
                     type="button"
                     onClick={() => void handleKeywordsChange(currentTopic.sampleKeywords)}
-                    className="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-sans font-bold text-[11px]"
+                    className="btn-editorial-secondary min-h-[34px] px-3 py-1 text-xs"
                   >
                     填入白板修改
                   </button>
@@ -610,19 +685,30 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
           </div>
 
           {stage === 'prep' && currentTopic.part !== 'part1' ? (
-            <div className="p-5 rounded-2xl border-2 border-dashed border-amber-500/50 bg-amber-500/5 space-y-3">
+            <div className="pt-4 border-t border-[var(--border-hairline)] space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-bold text-amber-700 dark:text-amber-400">
-                  ⏱️ 考场 1 分钟关键词白板（不超过 15 个英文词，严禁背整篇稿）：
+                <span className="text-xs sm:text-sm font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                  <Clock
+                    className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    考场 1 分钟关键词白板（不超过 15 个英文词，严禁背整篇稿）：
+                  </span>
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-extrabold text-base">{prepSeconds}s</span>
+                  <span className="font-mono tabular-nums font-semibold text-base text-[var(--ink-primary)]">
+                    {prepSeconds}s
+                  </span>
                   <button
                     type="button"
                     onClick={() => setPrepRunning((r) => !r)}
-                    className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
+                    className="btn-editorial-secondary min-h-[38px] px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                   >
-                    {prepRunning ? '暂停' : '▶ 开始 60s 计时'}
+                    {!prepRunning && (
+                      <Play className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    )}
+                    <span>{prepRunning ? '暂停' : '开始 60s 计时'}</span>
                   </button>
                 </div>
               </div>
@@ -631,10 +717,16 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                 value={keywords}
                 onChange={(e) => void handleKeywordsChange(e.target.value)}
                 placeholder="用 / 分隔关键词..."
-                className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-base"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-canvas)] font-editorial-serif text-[16px] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--brand-primary)] transition"
               />
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className={keywordCount > 15 ? 'text-rose-600 font-bold' : 'text-slate-500'}>
+                <span
+                  className={`text-xs font-mono tabular-nums ${
+                    keywordCount > 15
+                      ? 'text-[var(--status-danger)] font-medium'
+                      : 'text-[var(--ink-muted)]'
+                  }`}
+                >
                   已写关键词：{keywordCount} / 15
                 </span>
                 <button
@@ -643,30 +735,33 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                     setPrepRunning(false);
                     setStage('record');
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold"
+                  className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 transition"
                 >
-                  🎙️ 开始模拟口语录音 →
+                  <Mic className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                  <span>开始模拟口语录音</span>
+                  <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                 </button>
               </div>
             </div>
           ) : (
-            <div className="space-y-3.5">
+            <div className="space-y-4 pt-3 border-t border-[var(--border-hairline)]">
               {currentTopic.part === 'part1' && (
-                <div className="p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/25 border border-blue-500/25 space-y-1.5">
-                  <div className="flex items-center justify-between font-bold text-blue-800 dark:text-blue-200">
-                    <span>⚡ Part 1 20 秒限时快答进度</span>
-                    <span className="font-mono">
-                      已完成 {slotDefinitions.filter((s) => recordedSlotSet.has(s.key)).length} / {slotDefinitions.length} 题
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-secondary)]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>Part 1 20 秒限时快答进度</span>
+                    </span>
+                    <span className="font-mono tabular-nums">
+                      已完成 {part1DoneCount} / {slotDefinitions.length} 题
                     </span>
                   </div>
-                  <div className="h-1.5 rounded-full bg-blue-200/70 dark:bg-blue-900/60 overflow-hidden">
+                  <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
                     <div
-                      className="h-full bg-blue-600 transition-all"
+                      className="h-full bg-[var(--brand-primary)] transition-all"
                       style={{
                         width: `${Math.round(
-                          (slotDefinitions.filter((s) => recordedSlotSet.has(s.key)).length /
-                            Math.max(1, slotDefinitions.length)) *
-                            100
+                          (part1DoneCount / Math.max(1, slotDefinitions.length)) * 100
                         )}%`,
                       }}
                     />
@@ -675,12 +770,19 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
               )}
 
               {currentTopic.part !== 'part1' && (
-                <div className="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80">
-                  📝 你的提示词白板：<strong className="font-mono">{keywords || '(无提示词裸考)'}</strong>
+                <div className="border-l-2 border-[var(--border-strong)] pl-3.5 py-0.5 text-xs sm:text-sm text-[var(--ink-secondary)] flex flex-wrap items-baseline gap-1.5">
+                  <FileText
+                    className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0 self-center"
+                    aria-hidden="true"
+                  />
+                  <span>你的提示词白板：</span>
+                  <span className="font-editorial-serif text-[16px] font-medium text-[var(--ink-primary)]">
+                    {keywords || '(无提示词裸考)'}
+                  </span>
                 </div>
               )}
 
-              <div className="space-y-2.5">
+              <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
                 {slotDefinitions.map((slot) => (
                   <SpeakingSlotCard
                     key={slot.key}
@@ -698,20 +800,33 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                 ))}
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div className="space-y-3 pt-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-bold">🎧 录后核对参考思路与地道搭配：</span>
+                  <span className="text-xs sm:text-sm font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                    <Headphones
+                      className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>录后核对参考思路与地道搭配</span>
+                  </span>
                   <button
                     type="button"
                     onClick={() => setShowHiddenNotes((v) => !v)}
-                    className="text-blue-600 dark:text-blue-400 font-semibold"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--brand-text)] hover:underline"
                   >
-                    {showHiddenNotes ? '收起参考思路 ▲' : '展开参考思路与常用搭配 ▼'}
+                    <span>
+                      {showHiddenNotes ? '收起参考思路' : '展开参考思路与常用搭配'}
+                    </span>
+                    {showHiddenNotes ? (
+                      <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    )}
                   </button>
                 </div>
                 {showHiddenNotes && (
-                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
-                    <pre className="whitespace-pre-wrap font-sans text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <div className="border-l-2 border-[var(--brand-text)] pl-4 space-y-3">
+                    <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
                       {currentTopic.hiddenStoryNotes}
                     </pre>
                     <div className="flex flex-wrap gap-2">
@@ -723,11 +838,29 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                             type="button"
                             disabled={added}
                             onClick={() => void handleAddSpeakingColloc(col.phrase, col.zh)}
-                            className={`px-3 py-1 rounded-xl font-semibold ${
-                              added ? 'bg-slate-200 dark:bg-slate-800 text-slate-500' : 'bg-blue-600 text-white'
+                            className={`min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1 transition ${
+                              added
+                                ? 'bg-[var(--surface-inset)] text-[var(--ink-muted)]'
+                                : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
                             }`}
                           >
-                            {added ? `✓ 已收藏: ${col.phrase}` : `+ 收藏: ${col.phrase} (${col.zh})`}
+                            {added ? (
+                              <>
+                                <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                                <span>已收藏: {col.phrase}</span>
+                              </>
+                            ) : (
+                              <>
+                                <Plus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                                <span>
+                                  收藏:{' '}
+                                  <span className="font-editorial-serif text-[15px]">
+                                    {col.phrase}
+                                  </span>{' '}
+                                  ({col.zh})
+                                </span>
+                              </>
+                            )}
                           </button>
                         );
                       })}
@@ -739,9 +872,10 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                     <button
                       type="button"
                       onClick={onCompleteFlow}
-                      className="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold"
+                      className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 transition"
                     >
-                      🎉 完成今日口语产出打卡
+                      <CheckCircle2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                      <span>完成今日口语产出打卡</span>
                     </button>
                   </div>
                 )}

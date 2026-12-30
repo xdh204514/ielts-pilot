@@ -1,5 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Mic, RotateCcw, Square, Zap } from 'lucide-react';
+import {
+  BarChart3,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Lightbulb,
+  Mic,
+  RotateCcw,
+  Square,
+  Zap,
+} from 'lucide-react';
 import {
   buildFlowStepId,
   db,
@@ -20,13 +30,13 @@ const PRESETS: Record<
   { label: string; desc: string; durations: [number, number, number]; labels: [string, string, string] }
 > = {
   ielts_compact: {
-    label: '雅思实战提速档（2m → 90s → 60s）',
+    label: '雅思实战提速档（2m / 90s / 60s）',
     desc: '贴合 Part 2 两分钟上限，三轮压缩到 60 秒核心骨架，显著提升流畅度',
     durations: [120, 90, 60],
     labels: ['第 1 轮（120s 完整展开）', '第 2 轮（90s 去冗余提速）', '第 3 轮（60s 流畅不看稿）'],
   },
   classic_432: {
-    label: '经典 Nation 4-3-2 档（4m → 3m → 2m）',
+    label: '经典 Nation 4-3-2 档（4m / 3m / 2m）',
     desc: 'Paul Nation 经典流畅度训练法：同主题连续 3 轮缩时复述，把停顿率压到最低',
     durations: [240, 180, 120],
     labels: ['第 1 轮（4 分钟充分讲述）', '第 2 轮（3 分钟精炼加速）', '第 3 轮（2 分钟考场定型）'],
@@ -112,7 +122,7 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
         setRoundDurations((prev) => ({ ...prev, [roundNum]: durSec }));
         if (roundNum === 3) {
           playMilestoneChord();
-          onNotify('🎉 4-3-2 三轮提速复述全部完成！查看下方语速与停顿率对比。');
+          onNotify('4-3-2 三轮提速复述全部完成！查看下方语速与停顿率对比。');
         } else {
           playSuccessDing();
           setActiveRound((roundNum + 1) as 2 | 3);
@@ -191,52 +201,54 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
   }, [roundDurations, roundTranscripts, spec]);
 
   return (
-    <div data-fluency-432="true" className="rounded-3xl border border-amber-500/35 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5 text-xs shadow-xs">
-      <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-        <div className="space-y-1">
+    <div data-fluency-432="true" className="surface-card rounded-2xl p-5 sm:p-6 space-y-5 text-xs sm:text-sm">
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
+        <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 font-extrabold inline-flex items-center gap-1">
-              <Zap className="w-3.5 h-3.5" />
+            <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium inline-flex items-center gap-1.5">
+              <Zap className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
               <span>4-3-2 提速复述法</span>
             </span>
-            <span className="font-mono font-bold text-slate-500">
+            <span className="font-mono tabular-nums text-xs font-medium text-[var(--ink-muted)]">
               进度 {completedRoundsCount} / 3 轮
             </span>
           </div>
-          <h3 className="text-base font-extrabold text-slate-900 dark:text-white">{topic.title}</h3>
-          <p className="text-slate-500">{spec.desc}</p>
+          <h3 className="text-base font-semibold text-[var(--ink-primary)]">{topic.title}</h3>
+          <p className="text-xs text-[var(--ink-secondary)]">{spec.desc}</p>
         </div>
 
-        <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
+        <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 gap-1">
           {(['ielts_compact', 'classic_432'] as const).map((pid) => (
             <button
               key={pid}
               type="button"
               disabled={isRecording}
               onClick={() => setPreset(pid)}
-              className={`px-3 py-1.5 rounded-lg font-bold transition ${
+              className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium transition ${
                 preset === pid
-                  ? 'bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-300 shadow-2xs'
-                  : 'text-slate-500'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-[var(--shadow-card)]'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
-              {pid === 'ielts_compact' ? '2m → 90s → 60s' : '4m → 3m → 2m'}
+              {pid === 'ielts_compact' ? '2m / 90s / 60s' : '4m / 3m / 2m'}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Progress Bar */}
-      <div className="space-y-1">
-        <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+      {/* Progress Bar & Cue Card */}
+      <div className="space-y-4">
+        <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
           <div
-            className="h-full bg-amber-500 transition-all"
+            className="h-full bg-[var(--brand-primary)] transition-all"
             style={{ width: `${Math.round((completedRoundsCount / 3) * 100)}%` }}
           />
         </div>
-        <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
-          <div className="font-bold text-slate-800 dark:text-slate-100">{topic.cueCard}</div>
-          <ul className="list-disc pl-5 text-slate-600 dark:text-slate-400 space-y-0.5">
+        <div className="border-l-2 border-[var(--brand-text)] pl-4 space-y-2">
+          <div className="font-editorial-serif text-[17px] leading-[1.68] font-medium text-[var(--ink-primary)]">
+            {topic.cueCard}
+          </div>
+          <ul className="list-disc pl-5 font-editorial-serif text-[15.5px] leading-[1.65] text-[var(--ink-secondary)] space-y-0.5">
             {topic.bullets.map((b, i) => (
               <li key={i}>{b}</li>
             ))}
@@ -245,12 +257,18 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
             <button
               type="button"
               onClick={() => setShowRefKeywords((v) => !v)}
-              className="text-amber-700 dark:text-amber-300 font-bold underline"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--brand-text)] hover:underline"
             >
-              {showRefKeywords ? '隐藏参考关键词 ▲' : '💡 查看参考关键词（默认折叠防透题）'}
+              <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>{showRefKeywords ? '隐藏参考关键词' : '查看参考关键词（默认折叠防透题）'}</span>
+              {showRefKeywords ? (
+                <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              )}
             </button>
             {showRefKeywords && (
-              <div className="mt-1.5 p-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-500/25 font-mono text-amber-900 dark:text-amber-200">
+              <div className="mt-2 border-l-2 border-[var(--status-warning)] pl-3 py-0.5 font-editorial-serif text-[16px] text-[var(--ink-primary)]">
                 {topic.sampleKeywords}
               </div>
             )}
@@ -258,8 +276,8 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
         </div>
       </div>
 
-      {/* 3 Round Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      {/* 3 Round Controls (de-boxed hairline columns) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-[var(--border-hairline)] md:divide-x md:divide-[var(--border-hairline)]">
         {([1, 2, 3] as const).map((r) => {
           const isCurrent = activeRound === r;
           const durTarget = spec.durations[r - 1];
@@ -272,19 +290,17 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
           return (
             <div
               key={r}
-              className={`p-4 rounded-2xl border space-y-3 ${
-                isCurrent && isRecording
-                  ? 'border-2 border-rose-500 bg-rose-50/30 dark:bg-rose-950/10'
-                  : isCurrent
-                    ? 'border-amber-500/50 bg-amber-50/30 dark:bg-amber-950/10'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40'
-              }`}
+              className={`space-y-3 ${r > 1 ? 'md:pl-4 pt-4 md:pt-0 border-t md:border-t-0 border-[var(--border-hairline)]' : ''}`}
             >
-              <div className="flex items-center justify-between">
-                <span className="font-extrabold text-slate-900 dark:text-white">
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`text-xs sm:text-sm font-semibold ${
+                    isCurrent ? 'text-[var(--brand-text)]' : 'text-[var(--ink-primary)]'
+                  }`}
+                >
                   {spec.labels[r - 1]}
                 </span>
-                <span className="font-mono text-[11px] text-slate-500">
+                <span className="font-mono tabular-nums text-xs text-[var(--ink-muted)]">
                   {recordedDur ? `已录 ${recordedDur}s` : `限 ${durTarget}s`}
                 </span>
               </div>
@@ -293,11 +309,13 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
                 <button
                   type="button"
                   onClick={stopRecording}
-                  className={`w-full py-2.5 rounded-xl font-extrabold inline-flex items-center justify-center gap-1.5 animate-pulse ${
-                    isWarning10s ? 'bg-amber-500 text-slate-950' : 'bg-rose-600 text-white'
+                  className={`w-full min-h-[44px] px-4 py-2.5 rounded-[10px] text-sm font-medium inline-flex items-center justify-center gap-1.5 animate-pulse ${
+                    isWarning10s
+                      ? 'bg-[var(--status-warning)] text-white'
+                      : 'bg-[var(--status-danger)] text-white'
                   }`}
                 >
-                  <Square className="w-3.5 h-3.5 fill-current" />
+                  <Square className="w-3.5 h-3.5 stroke-[1.75] fill-current" aria-hidden="true" />
                   <span>
                     停止保存 ({recSeconds}s / {targetSec}s)
                   </span>
@@ -307,9 +325,13 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
                   type="button"
                   disabled={isRecording}
                   onClick={() => void startRoundRecording(r)}
-                  className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-extrabold inline-flex items-center justify-center gap-1.5"
+                  className="w-full min-h-[44px] px-4 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-40 text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition"
                 >
-                  {recordedDur ? <RotateCcw className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
+                  {recordedDur ? (
+                    <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  ) : (
+                    <Mic className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  )}
                   <span>{recordedDur ? `重录第 ${r} 轮` : `开始第 ${r} 轮 (${durTarget}s)`}</span>
                 </button>
               )}
@@ -319,11 +341,12 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
                 value={roundTranscripts[r] || ''}
                 onChange={(e) => void handleSaveRoundTranscript(r, e.target.value)}
                 placeholder={`第 ${r} 轮语音转写 / 手动补充英文复述文本（用于本地测算 WPM 与停顿/填充词率）...`}
-                className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-[11px]"
+                className="w-full p-3 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-canvas)] font-editorial-serif text-[16px] leading-[1.65] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--brand-primary)] transition"
               />
               {hasLatestAudio && (
-                <div className="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold">
-                  ✓ 音频已保存至本地录音库
+                <div className="text-xs text-[var(--status-success)] font-medium inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>音频已保存至本地录音库</span>
                 </div>
               )}
             </div>
@@ -332,46 +355,52 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
       </div>
 
       {/* Deterministic 3-Round Fluency Comparison (speakingMetrics) */}
-      <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-3">
+      <div className="pt-4 border-t border-[var(--border-hairline)] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="font-extrabold text-slate-900 dark:text-white">
-            📊 三轮递减提速客观对比（纯本地确定性指标，不打发音主观分）
+          <div className="text-sm font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+            <BarChart3
+              className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+              aria-hidden="true"
+            />
+            <span>三轮递减提速客观对比（纯本地确定性指标，不打发音主观分）</span>
           </div>
-          <span className="text-blue-700 dark:text-blue-300 font-bold">{comparison.summaryText}</span>
+          <span className="text-xs font-medium text-[var(--brand-text)]">
+            {comparison.summaryText}
+          </span>
         </div>
 
         {comparison.rounds.length > 0 && (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-[11px]">
+            <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                  <th className="py-1.5 pr-3">轮次</th>
-                  <th className="py-1.5 pr-3">实际用时</th>
-                  <th className="py-1.5 pr-3">词数</th>
-                  <th className="py-1.5 pr-3">语速 (WPM)</th>
-                  <th className="py-1.5 pr-3">填充/停顿词率</th>
-                  <th className="py-1.5">高频重复实词</th>
+                <tr className="border-b border-[var(--border-hairline)] text-[var(--ink-muted)]">
+                  <th className="py-2 pr-3 font-medium">轮次</th>
+                  <th className="py-2 pr-3 font-medium">实际用时</th>
+                  <th className="py-2 pr-3 font-medium">词数</th>
+                  <th className="py-2 pr-3 font-medium">语速 (WPM)</th>
+                  <th className="py-2 pr-3 font-medium">填充/停顿词率</th>
+                  <th className="py-2 font-medium">高频重复实词</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70 font-mono">
+              <tbody className="divide-y divide-[var(--border-hairline)] font-mono tabular-nums text-[var(--ink-primary)]">
                 {comparison.rounds.map((row) => (
                   <tr key={row.roundIndex}>
-                    <td className="py-2 pr-3 font-sans font-bold">{row.roundLabel}</td>
-                    <td className="py-2 pr-3">{row.durationSec}s</td>
-                    <td className="py-2 pr-3">{row.metrics.wordCount}</td>
-                    <td className="py-2 pr-3 font-bold text-blue-600 dark:text-blue-400">
+                    <td className="py-2.5 pr-3 font-sans font-medium">{row.roundLabel}</td>
+                    <td className="py-2.5 pr-3">{row.durationSec}s</td>
+                    <td className="py-2.5 pr-3">{row.metrics.wordCount}</td>
+                    <td className="py-2.5 pr-3 font-semibold text-[var(--brand-text)]">
                       {row.metrics.wpm ?? '—'}
                     </td>
-                    <td className="py-2 pr-3">
+                    <td className="py-2.5 pr-3">
                       {row.metrics.fillerTotal} 次（{row.metrics.fillerRatePer100Words} /百词）
                     </td>
-                    <td className="py-2 font-sans">
+                    <td className="py-2.5 font-sans text-[var(--ink-secondary)]">
                       {row.metrics.repeatedContentWords.length > 0
                         ? row.metrics.repeatedContentWords
                             .slice(0, 3)
                             .map((w) => `${w.word}(${w.count})`)
                             .join(', ')
-                        : '无过度重复 ✓'}
+                        : '无过度重复'}
                     </td>
                   </tr>
                 ))}

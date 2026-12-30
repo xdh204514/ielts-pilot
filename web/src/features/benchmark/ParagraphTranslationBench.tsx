@@ -1,10 +1,13 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import {
+  AlertTriangle,
+  ArrowRight,
   BookPlus,
   Check,
   ChevronDown,
   ChevronUp,
   Copy,
+  Link2,
   RotateCcw,
   Sparkles,
   Volume2,
@@ -377,7 +380,7 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
 
   if (!activePrompt) {
     return (
-      <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-500">
+      <div className="surface-card p-6 rounded-2xl text-xs text-[var(--ink-muted)]">
         当前标尺暂无段落汉译英题包。
       </div>
     );
@@ -573,10 +576,10 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
                 type="button"
                 data-translation-prompt-btn={p.translationId}
                 onClick={() => setSelectedPromptId(p.translationId)}
-                className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition ${
+                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   active
-                    ? 'border-blue-600 bg-blue-600 text-white shadow-2xs'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
+                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 题 {idx + 1} · {p.title}
@@ -586,19 +589,19 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
         </div>
       )}
 
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 shadow-xs">
+      <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 font-bold">
+            <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
               {trackId === 'cet6' ? 'CET-6 高阶段落汉译英' : 'CET-4 段落汉译英'}（15 分制五档评分）
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-amber-500/12 text-amber-800 dark:text-amber-300 font-semibold">
+            <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
               {THEME_LABELS[activePrompt.themeCategory]}
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold">
+            <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
               {formatUnifiedTopicLabel(activePrompt.topicTag)}
             </span>
-            <span className="font-mono text-slate-500">
+            <span className="font-mono tabular-nums text-[var(--ink-muted)]">
               原文 {activePrompt.hanziCount} 字 · 建议 {activePrompt.recommendedMinutes} 分钟
             </span>
           </div>
@@ -608,44 +611,44 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
               type="button"
               data-translation-retry="true"
               onClick={handleRetry}
-              className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold inline-flex items-center gap-1"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>清空重译</span>
             </button>
           )}
         </div>
 
-        {/* Source Chinese Paragraph */}
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-          <div className="text-base font-extrabold text-slate-900 dark:text-white">
+        {/* Source Chinese Paragraph (De-Boxed Single-Layer Monograph Section) */}
+        <div className="pb-5 border-b border-[var(--border-hairline)] space-y-2.5">
+          <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
             {activePrompt.title}
-          </div>
+          </h3>
           <p
             data-translation-source-zh="true"
-            className="text-sm sm:text-base leading-8 text-slate-800 dark:text-slate-100 font-medium"
+            className="text-[16px] leading-[1.85] text-[var(--ink-primary)]"
           >
             {activePrompt.sourceParagraphZh}
           </p>
         </div>
 
         {/* Anti-Spoiler Collapsible Vocabulary Scaffold (Defaults to `false`!) */}
-        <div className="space-y-2">
+        <div className="space-y-3">
           <button
             type="button"
             data-toggle-vocab-scaffold="true"
             aria-expanded={showVocabScaffold}
             onClick={() => setShowVocabScaffold((v) => !v)}
-            className="px-3.5 py-2 rounded-xl border border-indigo-500/35 bg-indigo-500/8 text-indigo-700 dark:text-indigo-300 text-xs font-bold inline-flex items-center gap-1.5"
+            className="min-h-[38px] px-3.5 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
           >
             {showVocabScaffold ? (
               <>
-                <ChevronUp className="w-3.5 h-3.5" />
+                <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>收起核心词块支架</span>
               </>
             ) : (
               <>
-                <ChevronDown className="w-3.5 h-3.5" />
+                <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>展开核心词块提示（建议先独立盲译）</span>
               </>
             )}
@@ -654,29 +657,33 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
           {showVocabScaffold && (
             <div
               data-vocab-scaffold-panel="true"
-              className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3.5 rounded-2xl border border-indigo-500/25 bg-indigo-50/50 dark:bg-indigo-950/20 text-xs"
+              className="pt-3 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs"
             >
               {activePrompt.vocabularyScaffold.map((item, idx) => {
                 const enrolled = enrolledKeys.has(`chunk:${item.phrase}`);
                 return (
                   <div
                     key={item.phrase}
-                    className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2"
+                    className="py-2 border-b border-[var(--border-hairline)]/70 flex items-center justify-between gap-2"
                   >
                     <div>
-                      <div className="font-mono font-bold text-slate-900 dark:text-white">
+                      <div className="font-editorial-serif text-[15.5px] font-medium text-[var(--ink-primary)]">
                         {item.phrase}
                       </div>
-                      <div className="text-slate-500">{item.zh}</div>
+                      <div className="text-[var(--ink-muted)]">{item.zh}</div>
                     </div>
                     <button
                       type="button"
                       data-enroll-trans-chunk={idx}
                       disabled={enrolled}
                       onClick={() => void handleEnrollScaffoldChunk(item.phrase, item.zh, idx)}
-                      className="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-blue-500 font-bold shrink-0 inline-flex items-center gap-1 disabled:opacity-60"
+                      className="min-h-[34px] px-2.5 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium shrink-0 inline-flex items-center gap-1 disabled:opacity-60 transition"
                     >
-                      {enrolled ? <Check className="w-3 h-3" /> : <BookPlus className="w-3 h-3" />}
+                      {enrolled ? (
+                        <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      ) : (
+                        <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      )}
                       <span>{enrolled ? '已入库' : '+词伙'}</span>
                     </button>
                   </div>
@@ -687,7 +694,7 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
         </div>
 
         {/* Full-Paragraph English Input Box */}
-        <div className="space-y-2" data-no-lookup="true">
+        <div className="space-y-3" data-no-lookup="true">
           <textarea
             rows={6}
             data-translation-input="true"
@@ -697,20 +704,29 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
             spellCheck={false}
             autoCorrect="off"
             placeholder="请在此输入整段英文译文（包含全部四句信息，系统将自动分句对齐参考译文并执行 15 分制五档诊断）..."
-            className="w-full p-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-serif text-sm sm:text-base leading-7 focus:outline-none focus:border-blue-600 disabled:opacity-75"
+            className="w-full p-4 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-[16px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] disabled:opacity-75"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-mono text-slate-500">当前英文词数：{wordCount} 词</span>
+            <span className="font-mono tabular-nums text-[var(--ink-muted)]">
+              当前英文词数：{wordCount} 词
+            </span>
             {!submitted && (
               <button
                 type="button"
                 data-translation-submit="true"
                 disabled={submitting || !draftText.trim()}
                 onClick={() => void handleSubmit()}
-                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm disabled:opacity-50 transition"
+                className="min-h-[44px] px-6 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm disabled:opacity-50 inline-flex items-center gap-1.5 transition active:scale-[0.99]"
               >
-                {submitting ? '正在分句对齐与 15 分制评阅...' : '提交整段译文 · 获取 15 分制五档精批 →'}
+                <span>
+                  {submitting
+                    ? '正在分句对齐与 15 分制评阅...'
+                    : '提交整段译文 · 获取 15 分制五档精批'}
+                </span>
+                {!submitting && (
+                  <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                )}
               </button>
             )}
           </div>
@@ -736,10 +752,10 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
         );
 
         return (
-          <div data-translation-review="true" className="space-y-4">
-            <div className="p-5 rounded-2xl border border-indigo-500/30 bg-white dark:bg-slate-900 space-y-3.5 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80 dark:border-slate-800">
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+          <div data-translation-review="true" className="space-y-5">
+            <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-hairline)]">
+                <span className="text-sm font-semibold text-[var(--ink-primary)]">
                   双层评阅诊断报告（本地初筛 + 15 分制五档精批）
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
@@ -751,9 +767,9 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
                     <button
                       type="button"
                       onClick={() => void handleCopyPrompt()}
-                      className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold inline-flex items-center gap-1 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                      className="min-h-[34px] px-3 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 transition"
                     >
-                      <Copy className="w-3.5 h-3.5" />
+                      <Copy className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       <span>复制外部精批指令</span>
                     </button>
                   )}
@@ -763,23 +779,23 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
               {/* Upper Layer: <1ms Local Keyword Coverage & Grammar Redline Pre-screen */}
               <div
                 data-translation-local-layer="true"
-                className="p-3 rounded-xl bg-[var(--surface-inset,#f1f5f9)] dark:bg-[var(--surface-inset,rgba(30,41,59,0.52))] flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 text-xs"
               >
-                <span className="font-bold text-slate-700 dark:text-slate-200">
+                <span className="font-medium text-[var(--ink-secondary)]">
                   第 1 层 · &lt;1ms 本地关键词与语法红线初筛
                 </span>
                 <div className="flex flex-wrap items-center gap-2 font-mono tabular-nums">
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
                     分句对齐 {coveredSegmentCount}/{alignedResult.length}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
                     句干命中 {matchedPatternCount}/{totalPatternCount}
                   </span>
                   <span
-                    className={`px-2 py-0.5 rounded-md font-semibold ${
+                    className={`px-2.5 py-0.5 rounded-md font-medium ${
                       totalRedlineCount === 0
-                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                        : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                        ? 'bg-[var(--status-success)]/[0.1] text-[var(--status-success)]'
+                        : 'bg-[var(--status-danger)]/[0.1] text-[var(--status-danger)]'
                     }`}
                   >
                     {totalRedlineCount === 0
@@ -792,57 +808,57 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
               {/* Lower Layer: 15-Pt 5-Tier AI / Hybrid Rubric Evaluation & Minimal Word-level Diff */}
               <div
                 data-translation-ai-layer="true"
-                className="p-3.5 rounded-xl bg-indigo-500/6 dark:bg-indigo-950/25 border border-indigo-500/20 space-y-2.5"
+                className="pt-4 border-t border-[var(--border-hairline)] space-y-3"
               >
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <span
                     data-translation-score15="true"
-                    className="px-3 py-1 rounded-xl bg-indigo-600 text-white font-mono text-base font-extrabold tabular-nums"
+                    className="px-3 py-1 rounded-md bg-[var(--brand-primary)] text-white font-mono text-base font-semibold tabular-nums"
                   >
                     {rubricEval.score15} / 15 分
                   </span>
                   <span
                     data-translation-tier-label="true"
-                    className="font-extrabold text-base text-slate-900 dark:text-white"
+                    className="font-semibold text-base text-[var(--ink-primary)]"
                   >
                     {rubricEval.tierTitleZh}
                   </span>
                   {aiEval && (
-                    <span className="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 font-mono text-[11px] font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs font-medium">
                       第 2 层精批源：{aiEval.sourceLabel}
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-6">
+                <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
                   {rubricEval.tierCommentZh}
                 </p>
 
                 {aiEval?.feedbackZh && (
-                  <p className="text-xs sm:text-sm text-indigo-800 dark:text-indigo-200 font-medium leading-6 whitespace-pre-line">
+                  <div className="border-l-2 border-[var(--brand-text)] pl-4 py-0.5 text-sm text-[var(--ink-primary)] leading-relaxed whitespace-pre-line">
                     句法与表达精批：{aiEval.feedbackZh}
-                  </p>
+                  </div>
                 )}
 
                 {aiEval?.minimalDiff && aiEval.minimalDiff.length > 0 && (
                   <div
                     data-translation-minimal-diff="true"
-                    className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-500/20 space-y-1.5"
+                    className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1.5"
                   >
-                    <div className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                    <div className="text-xs font-medium text-[var(--ink-secondary)]">
                       最小词级 Diff 润色对照（红删绿增）：
                     </div>
-                    <div className="font-serif text-sm leading-relaxed flex flex-wrap gap-1.5">
+                    <div className="font-editorial-serif text-[16px] leading-[1.7] flex flex-wrap gap-1.5">
                       {aiEval.minimalDiff.map((seg, dIdx) => (
                         <span
                           key={`${seg.op}_${dIdx}`}
                           data-translation-diff-op={seg.op}
                           className={
                             seg.op === 'delete'
-                              ? 'px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through'
+                              ? 'px-1.5 py-0.5 rounded-sm bg-[var(--status-danger)]/[0.12] text-[var(--status-danger)] line-through'
                               : seg.op === 'insert'
-                                ? 'px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-semibold underline decoration-emerald-500'
-                                : 'text-slate-800 dark:text-slate-100'
+                                ? 'px-1.5 py-0.5 rounded-sm bg-[var(--status-success)]/[0.12] text-[var(--status-success)] font-medium underline'
+                                : 'text-[var(--ink-primary)]'
                           }
                         >
                           {seg.text}
@@ -856,10 +872,11 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
               {reflowedAtomIds.length > 0 && (
                 <div
                   data-translation-reflow-atoms="true"
-                  className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center gap-1.5 text-xs"
+                  className="border-l-2 border-[var(--status-warning)] pl-4 py-1 flex flex-wrap items-center gap-1.5 text-xs"
                 >
-                  <span className="font-bold text-amber-800 dark:text-amber-300">
-                    🔗 错因已自动回流英语基础工坊（L2 语法/词块补洞）：
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[var(--status-warning)]">
+                    <Link2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>错因已自动回流英语基础工坊（L2 语法/词块补洞）：</span>
                   </span>
                   {reflowedAtomIds.map((aid) =>
                     onOpenClinicAtom ? (
@@ -867,14 +884,15 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
                         key={aid}
                         type="button"
                         onClick={() => onOpenClinicAtom(aid)}
-                        className="px-2.5 py-0.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-900 dark:text-amber-200 font-mono text-[11px] font-bold"
+                        className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-mono text-xs font-medium inline-flex items-center gap-1 transition"
                       >
-                        {aid} →
+                        <span>{aid}</span>
+                        <ArrowRight className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
                       </button>
                     ) : (
                       <span
                         key={aid}
-                        className="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-900 dark:text-amber-200 font-mono text-[11px]"
+                        className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs"
                       >
                         {aid}
                       </span>
@@ -884,9 +902,12 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
               )}
 
               {/* One-click FSRS enrollment for key vocabulary chunks in post-submit summary */}
-              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
-                <div className="text-xs font-extrabold text-slate-700 dark:text-slate-200 flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <div className="pt-4 border-t border-[var(--border-hairline)] space-y-2.5">
+                <div className="text-xs font-semibold text-[var(--ink-primary)] flex items-center gap-1.5">
+                  <Sparkles
+                    className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]"
+                    aria-hidden="true"
+                  />
                   <span>本篇必背核心词伙（一键加入 FSRS 词块库）：</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -899,15 +920,19 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
                         data-post-enroll-trans-chunk={idx}
                         disabled={enrolled}
                         onClick={() => void handleEnrollScaffoldChunk(chunk.phrase, chunk.zh, idx)}
-                        className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
+                        className={`min-h-[38px] px-3 py-1.5 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1.5 transition ${
                           enrolled
-                            ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                            : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-blue-500'
+                            ? 'border-[var(--status-success)]/40 bg-[var(--status-success)]/[0.08] text-[var(--status-success)]'
+                            : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)]'
                         }`}
                       >
-                        {enrolled ? <Check className="w-3.5 h-3.5" /> : <BookPlus className="w-3.5 h-3.5" />}
-                        <span className="font-mono">{chunk.phrase}</span>
-                        <span className="text-slate-500 font-normal">({chunk.zh})</span>
+                        {enrolled ? (
+                          <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        ) : (
+                          <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        )}
+                        <span className="font-editorial-serif text-[15px]">{chunk.phrase}</span>
+                        <span className="text-[var(--ink-muted)]">({chunk.zh})</span>
                       </button>
                     );
                   })}
@@ -917,139 +942,162 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
               {!aiStatus.hasLiveAi && (
                 <div
                   data-translation-unlock-ai-hint="true"
-                  className="pt-2 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300"
+                  className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]"
                 >
-                  <span>当前由离线确定性引擎完成 15 分制初筛，登录免费云账号可免 Key 开启官方 gemini-3-flash 档位精批与最小词级润色。</span>
+                  <span>
+                    当前由离线确定性引擎完成 15 分制初筛，登录免费云账号可免 Key 开启官方 gemini-3-flash 档位精批与最小词级润色。
+                  </span>
                   <button
                     type="button"
                     data-translation-quick-login-btn="true"
                     onClick={() => setQuickAuthOpen(true)}
-                    className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
+                    className="inline-flex items-center gap-1 font-medium text-[var(--ai-accent)] hover:underline shrink-0"
                   >
-                    <Sparkles className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
-                    <span>10 秒原页登录解锁 →</span>
+                    <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>10 秒原页登录解锁</span>
+                    <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   </button>
                 </div>
               )}
             </div>
 
-          {/* Sentence-by-Sentence Alignment Cards */}
-          <div className="space-y-3">
-            {alignedResult.map((item, idx) => {
-              const { segment, userSegmentEn, matchedPatterns, missedPatterns, redlines } = item;
-              const sentEnrolled = enrolledKeys.has(`sent:${segment.segmentId}`);
-              return (
-                <div
-                  key={segment.segmentId}
-                  data-aligned-segment={segment.segmentId}
-                  className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2.5 text-xs"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-extrabold text-slate-900 dark:text-white">
-                      分句 {idx + 1} / {alignedResult.length}：{segment.zh}
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          playPronunciation({
-                            text: segment.referenceEn,
-                            rate: 0.96,
-                            accent: 'en-GB',
-                          })
-                        }
-                        className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1"
-                      >
-                        <Volume2 className="w-3.5 h-3.5" />
-                        <span>朗读</span>
-                      </button>
-                      <button
-                        type="button"
-                        data-enroll-trans-sentence={segment.segmentId}
-                        disabled={sentEnrolled}
-                        onClick={() => void handleEnrollReferenceSentence(segment)}
-                        className={`px-3 py-1 rounded-lg border font-bold inline-flex items-center gap-1 ${
-                          sentEnrolled
-                            ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                            : 'border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-600 hover:text-white'
-                        }`}
-                      >
-                        {sentEnrolled ? (
-                          <>
-                            <Check className="w-3.5 h-3.5" />
-                            <span>已入 FSRS 句库</span>
-                          </>
-                        ) : (
-                          <>
-                            <BookPlus className="w-3.5 h-3.5" />
-                            <span>地道译句入库 FSRS</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1">
-                      <div className="text-[11px] font-bold text-slate-500">你的对应分句</div>
-                      <div className="font-serif text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-                        {userSegmentEn || (
-                          <span className="text-rose-600 font-sans font-bold">
-                            （未检测到对应分句 / 疑似漏译）
-                          </span>
-                        )}
+            {/* De-Boxed Single-Layer Sentence-by-Sentence Alignment Sheet */}
+            <div className="surface-card rounded-2xl p-6 sm:p-8 divide-y divide-[var(--border-hairline)]">
+              {alignedResult.map((item, idx) => {
+                const { segment, userSegmentEn, matchedPatterns, missedPatterns, redlines } = item;
+                const sentEnrolled = enrolledKeys.has(`sent:${segment.segmentId}`);
+                return (
+                  <div
+                    key={segment.segmentId}
+                    data-aligned-segment={segment.segmentId}
+                    className="py-5 first:pt-0 last:pb-0 space-y-3 text-xs"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="text-sm font-semibold text-[var(--ink-primary)]">
+                        分句 {idx + 1} / {alignedResult.length}：{segment.zh}
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            playPronunciation({
+                              text: segment.referenceEn,
+                              rate: 0.96,
+                              accent: 'en-GB',
+                            })
+                          }
+                          className="min-h-[36px] px-2.5 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
+                        >
+                          <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>朗读</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-enroll-trans-sentence={segment.segmentId}
+                          disabled={sentEnrolled}
+                          onClick={() => void handleEnrollReferenceSentence(segment)}
+                          className={`min-h-[36px] px-3 py-1 rounded-[10px] border font-medium inline-flex items-center gap-1.5 transition ${
+                            sentEnrolled
+                              ? 'border-[var(--status-success)]/40 bg-[var(--status-success)]/[0.08] text-[var(--status-success)]'
+                              : 'border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:bg-[var(--brand-primary)] hover:text-white text-[var(--ink-primary)]'
+                          }`}
+                        >
+                          {sentEnrolled ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                              <span>已入 FSRS 句库</span>
+                            </>
+                          ) : (
+                            <>
+                              <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                              <span>地道译句入库 FSRS</span>
+                            </>
+                          )}
+                        </button>
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-500/30 space-y-1">
-                      <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-                        高分参考译句
-                      </div>
-                      <div className="font-serif text-sm font-semibold text-slate-900 dark:text-white leading-relaxed">
-                        {segment.referenceEn}
-                      </div>
-                    </div>
-                  </div>
-
-                  {redlines.length > 0 && (
-                    <div className="p-2.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-500/35 text-rose-700 dark:text-rose-300 font-semibold space-y-1">
-                      {redlines.map((rl) => (
-                        <div key={`${rl.code}:${rl.matchedSpan}`}>
-                          ⚠️ {rl.titleZh}：{rl.messageZh}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="border-l-2 border-[var(--border-strong)] pl-4 py-0.5 space-y-1">
+                        <div className="text-xs font-medium text-[var(--ink-muted)]">
+                          你的对应分句
                         </div>
+                        <div className="font-editorial-serif text-[16px] text-[var(--ink-primary)] leading-[1.7]">
+                          {userSegmentEn || (
+                            <span className="text-[var(--status-danger)] font-sans text-xs font-medium">
+                              （未检测到对应分句 / 疑似漏译）
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="border-l-2 border-[var(--status-success)] pl-4 py-0.5 space-y-1">
+                        <div className="text-xs font-medium text-[var(--status-success)]">
+                          高分参考译句
+                        </div>
+                        <div className="font-editorial-serif text-[16px] text-[var(--ink-primary)] leading-[1.7]">
+                          {segment.referenceEn}
+                        </div>
+                      </div>
+                    </div>
+
+                    {redlines.length > 0 && (
+                      <div className="border-l-2 border-[var(--status-danger)] pl-4 py-1 text-[var(--status-danger)] font-medium space-y-1">
+                        {redlines.map((rl) => (
+                          <div
+                            key={`${rl.code}:${rl.matchedSpan}`}
+                            className="flex items-start gap-1.5"
+                          >
+                            <AlertTriangle
+                              className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-0.5"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              {rl.titleZh}：{rl.messageZh}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-[var(--ink-muted)] font-medium">核心句干结构：</span>
+                      {matchedPatterns.map((p) => (
+                        <span
+                          key={p}
+                          className="px-2 py-0.5 rounded-md bg-[var(--status-success)]/[0.1] text-[var(--status-success)] font-mono text-xs font-medium inline-flex items-center gap-1"
+                        >
+                          <Check className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                          <span>{p}</span>
+                        </span>
+                      ))}
+                      {missedPatterns.map((p) => (
+                        <span
+                          key={p}
+                          className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs"
+                        >
+                          待升级：{p}
+                        </span>
                       ))}
                     </div>
-                  )}
 
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-slate-500 font-bold">核心句干结构：</span>
-                    {matchedPatterns.map((p) => (
-                      <span
-                        key={p}
-                        className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-mono text-[11px] font-bold"
-                      >
-                        ✓ {p}
-                      </span>
-                    ))}
-                    {missedPatterns.map((p) => (
-                      <span
-                        key={p}
-                        className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-mono text-[11px]"
-                      >
-                        待升级：{p}
-                      </span>
-                    ))}
+                    <div className="border-l-2 border-[var(--brand-text)] pl-4 py-0.5 text-[var(--ink-secondary)] leading-relaxed flex items-start gap-1.5">
+                      <Sparkles
+                        className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <strong className="font-medium text-[var(--ink-primary)]">
+                          句干升级建议：
+                        </strong>
+                        {segment.upgradeTipZh}
+                      </div>
+                    </div>
                   </div>
-
-                  <div className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                    <strong>🚀 句干升级建议：</strong>
-                    {segment.upgradeTipZh}
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
         );
       })()}
 

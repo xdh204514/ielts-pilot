@@ -1,5 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Headphones,
+  Scissors,
+  SlidersHorizontal,
+  Target,
+  Volume2,
+  Zap,
+} from 'lucide-react';
 import { AntiCheatKeyboard } from '../components/AntiCheatKeyboard';
 import {
   addOrGetFsrsCard,
@@ -338,27 +350,35 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
     const totalMistakes = Object.values(chapterStats).reduce((s, x) => s + x.mistake, 0);
 
     return (
-      <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden animate-fade-up">
-        <div className="p-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <h2 className="text-base font-extrabold">🎧 听力拼写核心词（{totalScenes} 个场景 · {totalWords} 词）</h2>
-            <p className="text-xs text-slate-500">
+      <div className="max-w-4xl mx-auto surface-card rounded-2xl overflow-hidden animate-fade-up">
+        <div className="p-5 sm:p-6 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <h2 className="text-base font-semibold text-[var(--ink-primary)] inline-flex items-center gap-2">
+              <Headphones
+                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                听力拼写核心词（{totalScenes} 个场景 · {totalWords} 词）
+              </span>
+            </h2>
+            <p className="text-xs text-[var(--ink-secondary)]">
               每组 15 词微闯关，拼错即刻原音纠偏并自动汇入复习曲线
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs">
-            <span className="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold">
+            <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium tabular-nums">
               已掌握 {totalMastered}
             </span>
             {totalMistakes > 0 && (
-              <span className="px-3 py-1 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold">
+              <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--status-warning)] font-medium tabular-nums">
                 错词 {totalMistakes}
               </span>
             )}
           </div>
         </div>
 
-        <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+        <div className="divide-y divide-[var(--border-hairline)]">
           {(chapters || []).map((ch) => {
             const st = chapterStats[ch.chapterId] || { total: ch.itemCount, mastered: 0, mistake: 0 };
             const pct = Math.min(100, Math.round((st.mastered / Math.max(1, st.total)) * 100));
@@ -366,28 +386,36 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
             return (
               <div
                 key={ch.chapterId}
-                className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition"
+                className="px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 hover:bg-[var(--surface-inset)]/50 transition"
               >
-                <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold truncate" title={ch.title}>
+                    <span
+                      className="text-[15px] font-semibold text-[var(--ink-primary)] truncate"
+                      title={ch.title}
+                    >
                       {ch.title}
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-500 shrink-0">
+                    <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-muted)] shrink-0 tabular-nums">
                       {st.total} 词
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 truncate" title={ch.subtitle}>
+                  <p className="text-xs text-[var(--ink-secondary)] truncate" title={ch.subtitle}>
                     {ch.subtitle}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0 text-xs">
                   <div className="hidden sm:flex items-center gap-2 w-28">
-                    <div className="flex-1 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                      <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${pct}%` }} />
+                    <div className="flex-1 h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
+                      <div
+                        className="h-full bg-[var(--brand-primary)] rounded-full"
+                        style={{ width: `${pct}%` }}
+                      />
                     </div>
-                    <span className="font-mono text-[11px] text-slate-400 w-8 text-right">{pct}%</span>
+                    <span className="font-mono text-xs text-[var(--ink-muted)] w-9 text-right tabular-nums">
+                      {pct}%
+                    </span>
                   </div>
 
                   {st.mistake > 0 && (
@@ -402,7 +430,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                         setShowSettlement(false);
                         setViewMode('practice');
                       }}
-                      className="px-2.5 py-1.5 rounded-lg bg-amber-500/12 text-amber-700 dark:text-amber-300 font-bold"
+                      className="min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--status-warning)]/40 bg-[var(--status-warning)]/[0.08] text-[var(--status-warning)] font-medium transition active:scale-[0.99]"
                     >
                       错词 ({st.mistake})
                     </button>
@@ -420,9 +448,10 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                       setShowSettlement(false);
                       setViewMode('practice');
                     }}
-                    className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                    className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
                   >
-                    {st.mastered > 0 ? '继续' : '开练'} →
+                    <span>{st.mastered > 0 ? '继续' : '开练'}</span>
+                    <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -435,7 +464,11 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
 
   // ==================== VIEW 2: QWERTY-LEARNER TACTILE DICTATION STAGE ====================
   if (!currentItem) {
-    return <div className="p-10 text-center text-xs text-slate-500">正在准备本章音频与词条...</div>;
+    return (
+      <div className="p-10 text-center text-xs text-[var(--ink-muted)]">
+        正在准备本章音频与词条...
+      </div>
+    );
   }
 
   if (showSettlement) {
@@ -443,24 +476,37 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
     const avgReflexSec = batchFirstTryOk > 0 ? (batchLatencySum / batchFirstTryOk / 1000).toFixed(2) : '—';
 
     return (
-      <div className="rounded-3xl border border-emerald-500/40 bg-white dark:bg-slate-900 p-8 text-center space-y-5 shadow-sm animate-fade-up">
-        <div className="text-4xl">🎯</div>
-        <div className="text-xl font-extrabold">本组 15 词听写练习完成！</div>
-        <div className="grid grid-cols-3 gap-3 max-w-md mx-auto text-xs">
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950">
-            <div className="text-slate-500">一次听写准确率</div>
-            <div className="text-xl font-extrabold text-emerald-600 mt-1">{accuracy}%</div>
+      <div className="max-w-2xl mx-auto surface-card rounded-2xl p-6 sm:p-8 text-center space-y-6 animate-fade-up">
+        <div className="w-12 h-12 rounded-2xl bg-[var(--surface-inset)] mx-auto flex items-center justify-center">
+          <Target
+            className="w-6 h-6 stroke-[1.75] text-[var(--status-success)]"
+            aria-hidden="true"
+          />
+        </div>
+        <div className="text-xl font-bold text-[var(--ink-primary)]">
+          本组 15 词听写练习完成
+        </div>
+        <div className="grid grid-cols-3 divide-x divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] py-4 max-w-lg mx-auto text-xs">
+          <div className="px-3">
+            <div className="text-[var(--ink-muted)]">一次听写准确率</div>
+            <div className="text-xl font-bold text-[var(--status-success)] mt-1 tabular-nums">
+              {accuracy}%
+            </div>
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950">
-            <div className="text-slate-500">平均首键反应</div>
-            <div className="text-xl font-extrabold text-blue-600 mt-1">{avgReflexSec}s</div>
+          <div className="px-3">
+            <div className="text-[var(--ink-muted)]">平均首键反应</div>
+            <div className="text-xl font-bold text-[var(--ink-primary)] mt-1 tabular-nums">
+              {avgReflexSec}s
+            </div>
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950">
-            <div className="text-slate-500">错词纠偏入库</div>
-            <div className="text-xl font-extrabold text-amber-600 mt-1">{15 - batchFirstTryOk} 词</div>
+          <div className="px-3">
+            <div className="text-[var(--ink-muted)]">错词纠偏入库</div>
+            <div className="text-xl font-bold text-[var(--status-warning)] mt-1 tabular-nums">
+              {15 - batchFirstTryOk} 词
+            </div>
           </div>
         </div>
-        <div className="flex flex-wrap justify-center gap-3 pt-2 text-xs">
+        <div className="flex flex-wrap justify-center gap-3 pt-1 text-sm">
           <button
             type="button"
             onClick={() => {
@@ -470,14 +516,15 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
               setShowSettlement(false);
               setIdx((i) => i + 1);
             }}
-            className="px-5 py-2.5 rounded-2xl bg-blue-600 text-white font-bold"
+            className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
           >
-            继续下一组 15 词 →
+            <span>继续下一组 15 词</span>
+            <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => setViewMode('chapters')}
-            className="px-4 py-2.5 rounded-2xl border border-slate-300 dark:border-slate-700 font-semibold"
+            className="btn-editorial-secondary min-h-[44px] px-4 py-2.5 rounded-[10px] font-medium"
           >
             返回场景地图
           </button>
@@ -485,9 +532,10 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
             <button
               type="button"
               onClick={onAdvanceFlow}
-              className="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold"
+              className="btn-editorial-secondary min-h-[44px] px-5 py-2.5 rounded-[10px] font-medium inline-flex items-center gap-1.5"
             >
-              进入第 3 节双栏阅读 →
+              <span>进入第 3 节双栏阅读</span>
+              <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -512,22 +560,23 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   const hasContext = Boolean(currentItem.contextBefore || currentItem.contextAfter);
 
   return (
-    <div className="space-y-4 animate-fade-up" onClick={focusStageInput}>
+    <div className="max-w-3xl mx-auto space-y-4 animate-fade-up" onClick={focusStageInput}>
       {/* Top Ergonomic Bar */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="surface-card rounded-2xl p-3 sm:px-4 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               setViewMode('chapters');
             }}
-            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold"
+            className="btn-editorial-secondary px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5"
           >
-            ← 章节地图
+            <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>章节地图</span>
           </button>
           <span
-            className="font-bold text-slate-700 dark:text-slate-200 truncate max-w-[220px]"
+            className="font-semibold text-[var(--ink-primary)] truncate max-w-[220px]"
             title={currentItem.chapterTitle}
           >
             {currentItem.chapterTitle}
@@ -535,10 +584,10 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
+          <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1">
             {(
               [
-                ['auto', '📶 三档爬坡'],
+                ['auto', '三档爬坡'],
                 ['follow', '1·跟打'],
                 ['masked', '2·遮盖'],
                 ['blind', '3·纯听写'],
@@ -551,16 +600,21 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                   setMode(mKey);
                   focusStageInput();
                 }}
-                className={`px-2 py-1 rounded-lg font-semibold ${
-                  mode === mKey ? 'bg-blue-600 text-white' : ''
+                className={`px-2.5 py-1 rounded-md font-medium inline-flex items-center gap-1 transition ${
+                  mode === mKey
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                {mLabel}
+                {mKey === 'auto' && (
+                  <SlidersHorizontal className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                )}
+                <span>{mLabel}</span>
               </button>
             ))}
           </div>
 
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
+          <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1">
             {(['en-GB', 'en-AU'] as const).map((ac) => (
               <button
                 key={ac}
@@ -570,16 +624,18 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                   speakCurrent(speed, ac);
                   focusStageInput();
                 }}
-                className={`px-2.5 py-1 rounded-lg font-semibold ${
-                  accent === ac ? 'bg-white dark:bg-slate-900 shadow-2xs' : ''
+                className={`px-2.5 py-1 rounded-md font-medium transition ${
+                  accent === ac
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                {ac === 'en-GB' ? '🇬🇧 英音' : '🇦🇺 澳音'}
+                {ac === 'en-GB' ? 'UK 英音' : 'AU 澳音'}
               </button>
             ))}
           </div>
 
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 font-mono">
+          <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 font-mono tabular-nums">
             {([1.0, 1.2, 1.4] as const).map((sp) => (
               <button
                 key={sp}
@@ -589,8 +645,10 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                   speakCurrent(sp, accent);
                   focusStageInput();
                 }}
-                className={`px-2 py-1 rounded-lg font-bold ${
-                  speed === sp ? 'bg-blue-600 text-white' : ''
+                className={`px-2 py-1 rounded-md font-medium transition ${
+                  speed === sp
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {sp}x
@@ -602,26 +660,28 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
 
       {/* Main Qwerty-Learner Center Stage */}
       <div
-        className={`rounded-3xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 text-center space-y-6 shadow-xs relative ${
-          shakeError ? 'animate-shake border-red-400' : ''
+        className={`surface-card rounded-2xl p-6 sm:p-10 text-center space-y-6 relative ${
+          shakeError ? 'animate-shake border-[var(--status-danger)]' : ''
         }`}
       >
         {/* Top Progress Dots & Reflex Badge */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="flex gap-1">
               {Array.from({ length: 15 }).map((_, i) => (
                 <span
                   key={i}
                   className={`w-2 h-2 rounded-full transition ${
-                    i < batchSolved ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-800'
+                    i < batchSolved ? 'bg-[var(--brand-primary)]' : 'bg-[var(--surface-inset)]'
                   }`}
                 />
               ))}
             </div>
-            <span className="font-mono text-slate-500">本组 {batchSolved}/15</span>
+            <span className="font-mono text-[var(--ink-muted)] tabular-nums">
+              本组 {batchSolved}/15
+            </span>
             <span
-              className="px-2 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-bold text-[11px]"
+              className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium text-xs"
               title={tierMeta.desc}
             >
               {tierMeta.badge}
@@ -629,13 +689,14 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
             </span>
             {lastLatencyMs !== null && (
               <span
-                className={`px-2 py-0.5 rounded-full font-mono text-[11px] ${
+                className={`px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-xs inline-flex items-center gap-1 tabular-nums ${
                   lastLatencyMs <= 2000
-                    ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                    : 'bg-amber-500/10 text-amber-700 dark:text-amber-400'
+                    ? 'text-[var(--status-success)]'
+                    : 'text-[var(--status-warning)]'
                 }`}
               >
-                ⚡ 上词反应 {(lastLatencyMs / 1000).toFixed(2)}s
+                <Zap className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                <span>上词反应 {(lastLatencyMs / 1000).toFixed(2)}s</span>
               </span>
             )}
           </div>
@@ -647,16 +708,18 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                 speakCurrent();
                 focusStageInput();
               }}
-              className="px-3.5 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
             >
-              🔊 重听 (Tab)
+              <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>重听 (Tab)</span>
             </button>
             <button
               type="button"
               onClick={triggerPeek}
-              className="px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium"
+              className="btn-editorial-secondary min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5"
             >
-              👀 提示 (Shift+Tab)
+              <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>提示 (Shift+Tab)</span>
             </button>
           </div>
         </div>
@@ -665,47 +728,50 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
         {hasContext && (
           <div
             data-no-context-ai={!showTargetLetters && !needsRetype ? 'true' : undefined}
-            className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm sm:text-base font-medium leading-relaxed max-w-2xl mx-auto"
+            className="border-l-2 border-[var(--brand-text)] pl-4 py-1.5 text-left max-w-2xl mx-auto space-y-1"
           >
-            <div className="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 mb-1">
+            <div className="text-xs font-mono font-medium text-[var(--ink-muted)]">
               审题字数要求：{currentItem.wordLimit}
             </div>
-            {currentItem.contextBefore}{' '}
-            <span className="px-3 py-0.5 mx-1 rounded border-b-2 border-blue-600 font-mono font-bold text-blue-600 dark:text-blue-400">
-              {typed || '________'}
-            </span>{' '}
-            {currentItem.contextAfter}
+            <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)]">
+              {currentItem.contextBefore}{' '}
+              <span className="px-2.5 py-0.5 mx-1 rounded-md bg-[var(--brand-subtle)] border-b-2 border-[var(--brand-text)] font-sans font-mono text-[15px] font-medium text-[var(--brand-text)]">
+                {typed || '________'}
+              </span>{' '}
+              {currentItem.contextAfter}
+            </div>
           </div>
         )}
 
         {/* Giant Qwerty-Learner Letter-by-Letter Interactive Stage */}
-        <div className="py-4 space-y-3">
+        <div className="py-4 space-y-4">
           {showTargetLetters ? (
-            <div className="flex flex-wrap justify-center gap-1 sm:gap-1.5 font-mono text-3xl sm:text-5xl font-extrabold tracking-wide">
+            <div className="flex flex-wrap justify-center gap-1 sm:gap-1.5 font-mono text-3xl sm:text-5xl font-bold tracking-wide">
               {canonicalTarget.split('').map((ch, cIdx) => {
                 const typedCh = typed[cIdx];
-                let colorCls = 'text-slate-300 dark:text-slate-600 border-slate-200 dark:border-slate-800';
+                let colorCls = 'text-[var(--ink-muted)]/40 border-[var(--border-hairline)]';
                 if (typedCh !== undefined) {
                   if (typedCh.toLowerCase() === ch.toLowerCase()) {
-                    colorCls = 'text-emerald-600 dark:text-emerald-400 border-emerald-500';
+                    colorCls = 'text-[var(--status-success)] border-[var(--status-success)]';
                   } else {
-                    colorCls = 'text-red-600 dark:text-red-400 border-red-500 bg-red-500/10 rounded-lg';
+                    colorCls =
+                      'text-[var(--status-danger)] border-[var(--status-danger)] bg-[var(--status-danger)]/10 rounded-md';
                   }
                 } else if (cIdx === typed.length) {
-                  colorCls = 'text-slate-800 dark:text-slate-100 border-blue-600';
+                  colorCls = 'text-[var(--ink-primary)] border-[var(--brand-text)]';
                 }
                 return (
                   <span
                     key={cIdx}
-                    className={`min-w-[22px] sm:min-w-[34px] pb-1 border-b-4 text-center transition-colors ${colorCls}`}
+                    className={`min-w-[22px] sm:min-w-[34px] pb-1 border-b-2 text-center transition-colors ${colorCls}`}
                   >
-                    {ch === ' ' ? '␣' : ch}
+                    {ch === ' ' ? '·' : ch}
                   </span>
                 );
               })}
             </div>
           ) : (
-            <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 font-mono text-3xl sm:text-5xl font-extrabold">
+            <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 font-mono text-3xl sm:text-5xl font-bold">
               {Array.from({ length: Math.max(canonicalTarget.length, typed.length) }).map((_, cIdx) => {
                 const userCh = typed[cIdx];
                 const isCursor = cIdx === typed.length;
@@ -717,17 +783,17 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                 return (
                   <span
                     key={cIdx}
-                    className={`min-w-[24px] sm:min-w-[36px] h-12 sm:h-16 flex items-center justify-center border-b-4 transition ${
+                    className={`min-w-[24px] sm:min-w-[36px] h-12 sm:h-16 flex items-center justify-center border-b-2 transition ${
                       userCh
-                        ? 'border-blue-600 text-slate-900 dark:text-white'
+                        ? 'border-[var(--brand-text)] text-[var(--ink-primary)]'
                         : isFirstReveal
-                          ? 'border-indigo-400 text-indigo-400/80'
+                          ? 'border-[var(--brand-text)]/60 text-[var(--brand-text)]'
                           : isCursor
-                            ? 'border-blue-500 animate-pulse text-blue-500'
-                            : 'border-slate-200 dark:border-slate-800 text-transparent'
+                            ? 'border-[var(--brand-text)] animate-pulse text-[var(--brand-text)]'
+                            : 'border-[var(--border-strong)] text-transparent'
                     }`}
                   >
-                    {userCh ? (userCh === ' ' ? '␣' : userCh) : isFirstReveal ? canonicalTarget[cIdx] : '_'}
+                    {userCh ? (userCh === ' ' ? '·' : userCh) : isFirstReveal ? canonicalTarget[cIdx] : '_'}
                   </span>
                 );
               })}
@@ -735,15 +801,16 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
           )}
 
           {/* Phonetic & POS / Meaning Clue */}
-          <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 pt-1 space-y-2">
+          <div className="text-xs sm:text-sm text-[var(--ink-secondary)] pt-1 space-y-2.5">
             {showTargetLetters ? (
               <div>
-                <strong className="font-mono">{currentItem.phonetic}</strong> · {currentItem.pos} {currentItem.zh}
+                <strong className="font-mono text-[var(--ink-primary)]">{currentItem.phonetic}</strong> ·{' '}
+                {currentItem.pos} {currentItem.zh}
               </div>
             ) : activeTier === 1 && mode === 'auto' ? (
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <div>
-                  <strong>1档建形</strong> ·{' '}
+                  <strong className="text-[var(--ink-primary)]">1档建形</strong> ·{' '}
                   {isListeningZhSpoilerItem(currentItem)
                     ? `词性 ${currentItem.pos}（数字/金额/日期纯听写，不提前显示中文）`
                     : `${currentItem.pos} ${currentItem.zh}`}{' '}
@@ -756,18 +823,21 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                     setShowFollowLetters((v) => !v);
                     focusStageInput();
                   }}
-                  className="px-3 py-1 rounded-xl border border-indigo-500/35 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-500/15 transition"
+                  className="btn-editorial-secondary px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
                 >
-                  👁️ 显示完整字母（跟打辅助）
+                  <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>显示完整字母（跟打辅助）</span>
                 </button>
               </div>
             ) : showMaskedFirstLetter ? (
               <div>
-                <strong>2档遮盖默写</strong> · 词性 {currentItem.pos} · 首字母已提示 · 共 {canonicalTarget.length} 个字符（听音补全，按 Enter 提交）
+                <strong className="text-[var(--ink-primary)]">2档遮盖默写</strong> · 词性{' '}
+                {currentItem.pos} · 首字母已提示 · 共 {canonicalTarget.length} 个字符（听音补全，按 Enter 提交）
               </div>
             ) : (
               <div>
-                <strong>3档纯听写</strong> · 词性 {currentItem.pos} · 共 {canonicalTarget.length} 个字符（纯听音输入，按 Enter 提交）
+                <strong className="text-[var(--ink-primary)]">3档纯听写</strong> · 词性{' '}
+                {currentItem.pos} · 共 {canonicalTarget.length} 个字符（纯听音输入，按 Enter 提交）
               </div>
             )}
             {activeTier === 1 && mode === 'auto' && showFollowLetters && !needsRetype && (
@@ -779,24 +849,25 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                     setShowFollowLetters(false);
                     focusStageInput();
                   }}
-                  className="px-3 py-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-200"
+                  className="btn-editorial-secondary px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
                 >
-                  🙈 隐藏完整字母
+                  <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>隐藏完整字母</span>
                 </button>
               </div>
             )}
           </div>
         </div>
 
-        {/* Muscle-Memory Error Feedback Banner */}
+        {/* Muscle-Memory Error Feedback Callout (de-boxed scholarly left rule) */}
         {needsRetype && diffFeedback && (
-          <div className="max-w-lg mx-auto p-3.5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-xs space-y-1.5 animate-fade-up">
-            <div className="font-mono font-bold text-sm">
+          <div className="max-w-lg mx-auto border-l-2 border-[var(--status-warning)] pl-4 py-1.5 text-left text-xs space-y-1.5 animate-fade-up">
+            <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
               刚才拼写差异：
               {diffFeedback.segments.map((seg, sIdx) => {
                 if (seg.type === 'eq') {
                   return (
-                    <span key={sIdx} className="text-emerald-600 dark:text-emerald-400">
+                    <span key={sIdx} className="text-[var(--status-success)]">
                       {seg.ch}
                     </span>
                   );
@@ -805,7 +876,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                   return (
                     <span
                       key={sIdx}
-                      className="px-1 mx-0.5 rounded bg-red-500/20 text-red-600 dark:text-red-400 underline font-extrabold"
+                      className="px-1 mx-0.5 rounded-md bg-[var(--status-danger)]/15 text-[var(--status-danger)] underline font-semibold"
                     >
                       [漏:{seg.ch}]
                     </span>
@@ -814,7 +885,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                 return (
                   <span
                     key={sIdx}
-                    className="px-0.5 mx-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 line-through"
+                    className="px-0.5 mx-0.5 rounded-md bg-[var(--status-warning)]/15 text-[var(--status-warning)] line-through"
                   >
                     {seg.ch}
                   </span>
@@ -822,19 +893,23 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
               })}
             </div>
             {retypeSyllables && (
-              <div className="font-mono text-xs text-violet-700 dark:text-violet-300 font-bold">
-                ✂️ 音节切拍参考：{retypeSyllables}
+              <div className="font-mono text-xs text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5">
+                <Scissors className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                <span>音节切拍参考：{retypeSyllables}</span>
               </div>
             )}
-            <div className="font-semibold text-slate-800 dark:text-slate-200">
-              🔊 已重播正确读音（{diffFeedback.reasons.join(' · ')}），请对照上方字母完整敲对一遍继续
+            <div className="font-medium text-[var(--ink-secondary)] flex items-center gap-1.5">
+              <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+              <span>
+                已重播正确读音（{diffFeedback.reasons.join(' · ')}），请对照上方字母完整敲对一遍继续
+              </span>
             </div>
           </div>
         )}
 
         {/* Hidden / Transparent Desktop Keyboard Receiver vs Touch Anti-Cheat Keyboard */}
         {!useSoftKeyboard ? (
-          <div className="max-w-xs mx-auto">
+          <div className="max-w-sm mx-auto">
             <input
               ref={hiddenInputRef}
               type="text"
@@ -857,7 +932,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                 }
               }}
               placeholder="在此输入听到的英文，按 Enter 提交..."
-              className="w-full text-center text-xs py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500 focus:outline-none focus:border-blue-500"
+              className="w-full min-h-[44px] text-center text-sm py-2 px-3.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/60 text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
             />
           </div>
         ) : (
@@ -867,7 +942,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
               onBackspace={() => setTyped((prev) => prev.slice(0, -1))}
               onReplayAudio={() => speakCurrent()}
               onSubmit={() => void handleSubmit()}
-              submitLabel="⏎ 判分"
+              submitLabel="判分"
             />
           </div>
         )}

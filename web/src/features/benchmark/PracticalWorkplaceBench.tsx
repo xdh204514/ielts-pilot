@@ -1,19 +1,31 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  AlertTriangle,
+  ArrowLeftRight,
+  ArrowRight,
+  BookOpen,
   BookPlus,
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Clock,
+  Compass,
   Copy,
   Eye,
   EyeOff,
+  FileText,
+  Headphones,
+  Link2,
+  MessageSquare,
   Mic,
+  Pin,
   Play,
   RotateCcw,
+  Sparkles,
   Square,
+  Target,
   Volume2,
   XCircle,
 } from 'lucide-react';
@@ -252,7 +264,7 @@ const TrackListeningWorkbench: React.FC<{
 
   if (!activePassage) {
     return (
-      <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-500">
+      <div className="surface-card p-6 rounded-2xl text-xs text-[var(--ink-muted)]">
         当前标尺暂无听力实战篇目。
       </div>
     );
@@ -417,10 +429,10 @@ const TrackListeningWorkbench: React.FC<{
                 type="button"
                 data-track-listening-passage-btn={p.passageId}
                 onClick={() => setSelectedId(p.passageId)}
-                className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition ${
+                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   active
-                    ? 'border-blue-600 bg-blue-600 text-white shadow-2xs'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
+                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {idx + 1}. {LISTENING_KIND_LABELS[p.sectionKind]} · {p.title}
@@ -430,22 +442,22 @@ const TrackListeningWorkbench: React.FC<{
         </div>
       )}
 
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
-        <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="surface-card rounded-2xl overflow-hidden">
+        <div className="px-4 sm:px-6 py-3.5 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-blue-600/12 text-blue-700 dark:text-blue-300 font-bold">
+            <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
               {LISTENING_KIND_LABELS[activePassage.sectionKind]}
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold">
+            <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
               {formatUnifiedTopicLabel(activePassage.topicTag)}
             </span>
-            <span className="text-slate-500">{activePassage.synthesisLabel}</span>
+            <span className="text-[var(--ink-muted)]">{activePassage.synthesisLabel}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span
               data-listening-progress="true"
-              className="font-mono font-extrabold text-slate-700 dark:text-slate-200"
+              className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono tabular-nums font-medium text-[var(--ink-primary)]"
             >
               进度 {answeredCount} / {totalQuestions}
             </span>
@@ -454,27 +466,30 @@ const TrackListeningWorkbench: React.FC<{
                 type="button"
                 data-track-listening-retry="true"
                 onClick={handleRetry}
-                className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold inline-flex items-center gap-1"
+                className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>重听重做</span>
               </button>
             )}
           </div>
         </div>
 
-        <div className="h-1.5 bg-slate-100 dark:bg-slate-800">
-          <div className="h-full bg-blue-600 transition-all" style={{ width: `${progressPct}%` }} />
+        <div className="h-1 bg-[var(--surface-inset)]">
+          <div
+            className="h-full bg-[var(--brand-primary)] transition-all"
+            style={{ width: `${progressPct}%` }}
+          />
         </div>
 
-        <div className="p-5 sm:p-6 space-y-5">
-          {/* Audio Player Bar */}
-          <div className="p-4 rounded-2xl border border-blue-500/25 bg-blue-50/40 dark:bg-blue-950/20 flex flex-wrap items-center justify-between gap-3">
-            <div className="space-y-0.5">
-              <div className="text-base font-extrabold text-slate-900 dark:text-white">
+        <div className="p-6 sm:p-8 space-y-6">
+          {/* De-Boxed Audio Transport Header */}
+          <div className="pb-5 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1">
+              <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
                 {activePassage.title}
-              </div>
-              <div className="text-xs text-slate-500">
+              </h3>
+              <div className="text-xs text-[var(--ink-muted)]">
                 {activePassage.subtitle} · 角色：
                 {activePassage.speakers.map((s) => `${s.role}`).join(' / ')}
               </div>
@@ -486,9 +501,9 @@ const TrackListeningWorkbench: React.FC<{
                   type="button"
                   data-track-listening-stop="true"
                   onClick={handleStopAudio}
-                  className="px-4 py-2 rounded-xl bg-rose-600 text-white font-extrabold text-xs inline-flex items-center gap-1.5"
+                  className="min-h-[42px] px-4 py-2 rounded-[10px] bg-[var(--status-danger)] text-white font-medium text-xs inline-flex items-center gap-1.5 transition active:scale-[0.99]"
                 >
-                  <Square className="w-3.5 h-3.5 fill-current" />
+                  <Square className="w-3.5 h-3.5 fill-current stroke-[1.75]" aria-hidden="true" />
                   <span>停止播放</span>
                 </button>
               ) : (
@@ -496,23 +511,25 @@ const TrackListeningWorkbench: React.FC<{
                   type="button"
                   data-track-listening-play="true"
                   onClick={() => void handlePlayPassage()}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs inline-flex items-center gap-1.5"
+                  className="min-h-[42px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-xs inline-flex items-center gap-1.5 transition active:scale-[0.99]"
                 >
-                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <Play className="w-3.5 h-3.5 fill-current stroke-[1.75]" aria-hidden="true" />
                   <span>{submitted ? '复盘重播全文' : '播放盲听录音'}</span>
                 </button>
               )}
 
               {submitted && (
                 <>
-                  <div className="inline-flex rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-0.5 text-xs font-mono font-bold">
+                  <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 text-xs font-mono font-medium">
                     {([0.8, 1.0, 1.2] as const).map((r) => (
                       <button
                         key={r}
                         type="button"
                         onClick={() => setRate(r)}
-                        className={`px-2 py-1 rounded-lg ${
-                          rate === r ? 'bg-blue-600 text-white' : 'text-slate-500'
+                        className={`px-2.5 py-1 rounded-md transition ${
+                          rate === r
+                            ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                            : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                         }`}
                       >
                         {r}x
@@ -524,16 +541,16 @@ const TrackListeningWorkbench: React.FC<{
                     type="button"
                     data-toggle-listening-transcript="true"
                     onClick={() => setShowTranscript((v) => !v)}
-                    className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold inline-flex items-center gap-1"
+                    className="min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 transition"
                   >
                     {showTranscript ? (
                       <>
-                        <EyeOff className="w-3.5 h-3.5" />
+                        <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                         <span>收起听力原文</span>
                       </>
                     ) : (
                       <>
-                        <Eye className="w-3.5 h-3.5" />
+                        <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                         <span>展开分角色精听原文</span>
                       </>
                     )}
@@ -547,48 +564,49 @@ const TrackListeningWorkbench: React.FC<{
           {submitted && showTranscript && (
             <div
               data-listening-transcript-panel="true"
-              className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2.5 text-xs"
+              className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-3 text-xs"
             >
-              <div className="font-extrabold text-slate-700 dark:text-slate-200">
-                🎧 分角色逐句精听原文（点击任意句单独回放）
+              <div className="font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                <Headphones className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+                <span>分角色逐句精听原文（点击任意句单独回放）</span>
               </div>
-              {activePassage.cues.map((cue) => {
-                const speakerMeta = activePassage.speakers.find((s) => s.id === cue.speaker);
-                const isActive = activeCueId === cue.cueId;
-                return (
-                  <div
-                    key={cue.cueId}
-                    className={`p-3 rounded-xl border flex items-start justify-between gap-3 transition ${
-                      isActive
-                        ? 'border-blue-500 bg-blue-50/70 dark:bg-blue-950/30'
-                        : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900'
-                    }`}
-                  >
-                    <div className="space-y-1">
-                      <div className="font-mono text-[11px] font-bold text-blue-600 dark:text-blue-400">
-                        {speakerMeta ? speakerMeta.role : cue.speaker} ({cue.startSec.toFixed(1)}s–
-                        {cue.endSec.toFixed(1)}s)
-                      </div>
-                      <div className="font-serif text-sm text-slate-900 dark:text-white leading-relaxed">
-                        <LookupText text={cue.text} />
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => void handlePlaySingleCue(cue.cueId, cue.text)}
-                      className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 shrink-0 font-bold inline-flex items-center gap-1"
+              <div className="divide-y divide-[var(--border-hairline)]">
+                {activePassage.cues.map((cue) => {
+                  const speakerMeta = activePassage.speakers.find((s) => s.id === cue.speaker);
+                  const isActive = activeCueId === cue.cueId;
+                  return (
+                    <div
+                      key={cue.cueId}
+                      className={`py-3 first:pt-1 last:pb-0 flex items-start justify-between gap-3 transition ${
+                        isActive ? 'bg-[var(--brand-subtle)] px-3 -mx-3 rounded-[10px]' : ''
+                      }`}
                     >
-                      <Volume2 className="w-3.5 h-3.5" />
-                      <span>单句</span>
-                    </button>
-                  </div>
-                );
-              })}
+                      <div className="space-y-1">
+                        <div className="font-mono text-xs font-medium text-[var(--brand-text)]">
+                          {speakerMeta ? speakerMeta.role : cue.speaker} ({cue.startSec.toFixed(1)}s–
+                          {cue.endSec.toFixed(1)}s)
+                        </div>
+                        <div className="font-editorial-serif text-[16px] text-[var(--ink-primary)] leading-[1.7]">
+                          <LookupText text={cue.text} />
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => void handlePlaySingleCue(cue.cueId, cue.text)}
+                        className="min-h-[36px] px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] shrink-0 font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 transition"
+                      >
+                        <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>单句</span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
 
-          {/* Questions List */}
-          <div className="space-y-3.5">
+          {/* De-Boxed Questions List */}
+          <div className="divide-y divide-[var(--border-hairline)]">
             {gradedQuestions.map(({ q, isCorrect, overWordLimit, expectedDisplay, atomIds }, idx) => {
               const shuf = shuffledMap.get(q.questionId);
               const curVal = answers[q.questionId] || '';
@@ -596,20 +614,14 @@ const TrackListeningWorkbench: React.FC<{
                 <div
                   key={q.questionId}
                   data-listening-question={q.questionId}
-                  className={`p-4 rounded-2xl border space-y-2.5 ${
-                    submitted
-                      ? isCorrect
-                        ? 'border-emerald-500/35 bg-emerald-500/5'
-                        : 'border-rose-500/40 bg-rose-500/5'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40'
-                  }`}
+                  className="py-5 first:pt-0 last:pb-0 space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-mono font-extrabold text-blue-600 dark:text-blue-400">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono tabular-nums font-medium text-[var(--ink-secondary)]">
                         Q{idx + 1} / {totalQuestions}
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[10px]">
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium text-xs">
                         {q.qType === 'gap_completion'
                           ? `关键信息补全（限 ≤ ${q.wordLimit || 1} 词）`
                           : '四选一单选'}
@@ -618,31 +630,47 @@ const TrackListeningWorkbench: React.FC<{
 
                     {submitted && (
                       <span
-                        className={`inline-flex items-center gap-1 font-bold ${
+                        className={`inline-flex items-center gap-1 font-medium ${
                           isCorrect
-                            ? 'text-emerald-700 dark:text-emerald-300'
-                            : 'text-rose-600 dark:text-rose-400'
+                            ? 'text-[var(--status-success)]'
+                            : 'text-[var(--status-danger)]'
                         }`}
                       >
                         {isCorrect ? (
-                          <CheckCircle2 className="w-4 h-4" />
+                          <CheckCircle2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                         ) : (
-                          <XCircle className="w-4 h-4" />
+                          <XCircle className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                         )}
                         <span>{isCorrect ? '正确' : '失分'}</span>
                       </span>
                     )}
                   </div>
 
-                  <div className="font-semibold text-slate-900 dark:text-white leading-relaxed">
+                  <div className="font-editorial-serif text-[16px] sm:text-[17px] text-[var(--ink-primary)] leading-[1.65]">
                     {q.prompt}
                   </div>
 
                   {q.qType === 'mcq' && shuf ? (
-                    <div className="space-y-1.5 text-xs">
+                    <div className="space-y-2">
                       {shuf.options.map((optText, oIdx) => {
                         const letter = String.fromCharCode(65 + oIdx);
                         const selected = curVal === String(oIdx);
+                        const isAnswerOpt = submitted && oIdx === shuf.correctIndex;
+                        let rowCls =
+                          'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]';
+                        if (submitted) {
+                          if (isAnswerOpt) {
+                            rowCls =
+                              'border-[var(--status-success)]/50 bg-[var(--status-success)]/[0.06] text-[var(--status-success)]';
+                          } else if (selected) {
+                            rowCls =
+                              'border-[var(--status-danger)]/50 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]';
+                          }
+                        } else if (selected) {
+                          rowCls =
+                            'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]';
+                        }
+
                         return (
                           <button
                             key={oIdx}
@@ -652,20 +680,20 @@ const TrackListeningWorkbench: React.FC<{
                             onClick={() =>
                               setAnswers((prev) => ({ ...prev, [q.questionId]: String(oIdx) }))
                             }
-                            className={`w-full p-2.5 rounded-xl border text-left transition flex items-start gap-2 ${
-                              selected
-                                ? 'border-blue-600 bg-blue-600/10 text-blue-900 dark:text-blue-200 font-bold'
-                                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-400'
-                            }`}
+                            className={`w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] flex items-start gap-3 ${rowCls}`}
                           >
-                            <span className="font-mono font-extrabold shrink-0">{letter}.</span>
-                            <span>{optText}</span>
+                            <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
+                              {letter}
+                            </span>
+                            <span className="font-editorial-serif text-[15px] leading-relaxed">
+                              {optText}
+                            </span>
                           </button>
                         );
                       })}
                     </div>
                   ) : (
-                    <div className="space-y-1" data-no-lookup="true">
+                    <div className="space-y-1.5" data-no-lookup="true">
                       <input
                         type="text"
                         data-listening-gap-input={q.questionId}
@@ -677,45 +705,51 @@ const TrackListeningWorkbench: React.FC<{
                         spellCheck={false}
                         autoCorrect="off"
                         placeholder={`输入听到的原词（不超过 ${q.wordLimit || 1} 个词）...`}
-                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs sm:text-sm"
+                        className="w-full min-h-[44px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-[16px] text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus-visible:ring-[var(--brand-primary)]"
                       />
                       {submitted && overWordLimit && (
-                        <div className="text-[11px] font-bold text-rose-600">
-                          ⚠️ 超出字数限制（限 {q.wordLimit || 1} 词）
+                        <div className="text-xs font-medium text-[var(--status-danger)] inline-flex items-center gap-1.5">
+                          <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>超出字数限制（限 {q.wordLimit || 1} 词）</span>
                         </div>
                       )}
                     </div>
                   )}
 
                   {submitted && (
-                    <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+                    <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2 text-xs">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-bold text-emerald-700 dark:text-emerald-300">
+                        <span className="font-medium text-[var(--status-success)]">
                           标准答案：{expectedDisplay}
                         </span>
                         <button
                           type="button"
                           onClick={() => void handlePlaySingleCue(q.evidenceCueId, q.evidenceQuote)}
-                          className="px-2.5 py-1 rounded-lg border border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1"
+                          className="min-h-[36px] px-3 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
                         >
-                          <Volume2 className="w-3.5 h-3.5" />
+                          <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                           <span>重播证据句录音</span>
                         </button>
                       </div>
-                      <div className="p-2 rounded-lg bg-slate-100/80 dark:bg-slate-900 font-serif text-[11px] text-slate-700 dark:text-slate-300">
+                      <div className="font-editorial-serif text-[15.5px] italic text-[var(--ink-primary)] leading-relaxed">
                         录音证据句：“{q.evidenceQuote}”
                       </div>
-                      <div className="text-indigo-700 dark:text-indigo-300 font-medium">
-                        🎯 听辨与干扰项排雷：{q.distractorNoteZh}
+                      <div className="text-[var(--brand-text)] font-medium flex items-start gap-1.5">
+                        <Target
+                          className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span>听辨与干扰项排雷：{q.distractorNoteZh}</span>
                       </div>
-                      <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+                      <p className="text-[var(--ink-secondary)] leading-relaxed">
                         {q.explanationZh}
                       </p>
 
                       {!isCorrect && atomIds.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[11px] text-amber-700 dark:text-amber-300 font-bold">
-                            🔗 已回流基础补洞：
+                        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                          <span className="inline-flex items-center gap-1 text-xs text-[var(--status-warning)] font-medium">
+                            <Link2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                            <span>已回流基础补洞：</span>
                           </span>
                           {atomIds.map((aid) =>
                             onOpenClinicAtom ? (
@@ -723,14 +757,15 @@ const TrackListeningWorkbench: React.FC<{
                                 key={aid}
                                 type="button"
                                 onClick={() => onOpenClinicAtom(aid)}
-                                className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-200 font-mono text-[10px] font-bold"
+                                className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-mono text-xs font-medium inline-flex items-center gap-1 transition"
                               >
-                                {aid} →
+                                <span>{aid}</span>
+                                <ArrowRight className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
                               </button>
                             ) : (
                               <span
                                 key={aid}
-                                className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-200 font-mono text-[10px]"
+                                className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs"
                               >
                                 {aid}
                               </span>
@@ -746,17 +781,18 @@ const TrackListeningWorkbench: React.FC<{
           </div>
 
           {!submitted && (
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <span className="text-xs text-slate-500">
+            <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs text-[var(--ink-muted)]">
                 考场盲听阶段已隐藏录音文稿与提示，交卷后自动解锁逐句精听与证据回放
               </span>
               <button
                 type="button"
                 data-track-listening-submit="true"
                 onClick={() => void handleSubmit()}
-                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm"
+                className="min-h-[44px] px-6 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm inline-flex items-center gap-1.5 transition active:scale-[0.99]"
               >
-                交卷核对并解锁精听原文 →
+                <span>交卷核对并解锁精听原文</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               </button>
             </div>
           )}
@@ -849,7 +885,7 @@ const TrackWritingWorkbench: React.FC<{
 
   if (!activePrompt) {
     return (
-      <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-500">
+      <div className="surface-card p-6 rounded-2xl text-xs text-[var(--ink-muted)]">
         当前标尺暂无写作实战题目。
       </div>
     );
@@ -1017,10 +1053,10 @@ const TrackWritingWorkbench: React.FC<{
                 type="button"
                 data-track-writing-prompt-btn={p.promptId}
                 onClick={() => setSelectedPromptId(p.promptId)}
-                className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition ${
+                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   active
-                    ? 'border-blue-600 bg-blue-600 text-white shadow-2xs'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
+                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 题 {idx + 1} · {WRITING_TASK_LABELS[p.taskType]} · {p.title}
@@ -1030,16 +1066,16 @@ const TrackWritingWorkbench: React.FC<{
         </div>
       )}
 
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 shadow-xs">
+      <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 font-bold">
+            <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
               {WRITING_TASK_LABELS[activePrompt.taskType]}
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold">
+            <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
               {formatUnifiedTopicLabel(activePrompt.topicTag)}
             </span>
-            <span className="font-mono text-slate-500">
+            <span className="font-mono tabular-nums text-[var(--ink-muted)]">
               要求 {activePrompt.minWords}–{activePrompt.maxWords} 词 · 标尺 {activePrompt.rubricId}
             </span>
           </div>
@@ -1047,30 +1083,30 @@ const TrackWritingWorkbench: React.FC<{
           <button
             type="button"
             onClick={() => setTimerRunning((r) => !r)}
-            className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold inline-flex items-center gap-1"
+            className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono tabular-nums font-medium inline-flex items-center gap-1.5 transition"
           >
-            <Clock className="w-3.5 h-3.5" />
+            <Clock className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>
               {mm}:{ss} {timerRunning ? '暂停计时' : '开启限时'}
             </span>
           </button>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="text-base font-extrabold text-slate-900 dark:text-white">
+        <div className="pb-5 border-b border-[var(--border-hairline)] space-y-3">
+          <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
             {activePrompt.title}
-          </div>
-          <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
+          </h3>
+          <p className="text-[15px] text-[var(--ink-secondary)] leading-relaxed">
             {activePrompt.scenarioZh}
           </p>
-          <p className="font-serif text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+          <p className="font-editorial-serif text-[16px] sm:text-[17px] text-[var(--ink-primary)] leading-[1.75]">
             {activePrompt.promptEn}
           </p>
 
           {sanitizedSvg && (
             <div
               data-writing-visual-svg="true"
-              className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 max-w-xl"
+              className="p-3 rounded-[10px] bg-[var(--surface-inset)]/50 border border-[var(--border-hairline)] max-w-xl"
               dangerouslySetInnerHTML={{ __html: sanitizedSvg }}
             />
           )}
@@ -1083,9 +1119,13 @@ const TrackWritingWorkbench: React.FC<{
             data-toggle-writing-outline="true"
             aria-expanded={showOutline}
             onClick={() => setShowOutline((v) => !v)}
-            className="px-3.5 py-2 rounded-xl border border-indigo-500/35 bg-indigo-500/8 text-indigo-700 dark:text-indigo-300 text-xs font-bold inline-flex items-center gap-1"
+            className="min-h-[38px] px-3.5 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
           >
-            {showOutline ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            {showOutline ? (
+              <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            )}
             <span>{showOutline ? '收起段落结构提纲' : '展开段落结构提纲与避坑提示'}</span>
           </button>
 
@@ -1094,9 +1134,13 @@ const TrackWritingWorkbench: React.FC<{
             data-toggle-writing-collocs="true"
             aria-expanded={showCollocations}
             onClick={() => setShowCollocations((v) => !v)}
-            className="px-3.5 py-2 rounded-xl border border-emerald-500/35 bg-emerald-500/8 text-emerald-700 dark:text-emerald-300 text-xs font-bold inline-flex items-center gap-1"
+            className="min-h-[38px] px-3.5 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
           >
-            {showCollocations ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            {showCollocations ? (
+              <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            )}
             <span>{showCollocations ? '收起高分搭配词伙' : '展开本题高分搭配词伙'}</span>
           </button>
 
@@ -1106,9 +1150,13 @@ const TrackWritingWorkbench: React.FC<{
               data-toggle-writing-model="true"
               aria-expanded={showModelEssay}
               onClick={() => setShowModelEssay((v) => !v)}
-              className="px-3.5 py-2 rounded-xl border border-amber-500/35 bg-amber-500/8 text-amber-800 dark:text-amber-300 text-xs font-bold inline-flex items-center gap-1"
+              className="min-h-[38px] px-3.5 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
             >
-              {showModelEssay ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+              {showModelEssay ? (
+                <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              )}
               <span>{showModelEssay ? '收起参考范文' : '查看高分参考范文与译文'}</span>
             </button>
           )}
@@ -1117,18 +1165,23 @@ const TrackWritingWorkbench: React.FC<{
         {showOutline && (
           <div
             data-writing-outline-panel="true"
-            className="p-4 rounded-2xl border border-indigo-500/25 bg-indigo-50/40 dark:bg-indigo-950/20 space-y-2 text-xs"
+            className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5 text-xs"
           >
-            <div className="font-extrabold text-indigo-800 dark:text-indigo-200">
-              🧭 三段式结构骨架：
+            <div className="font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+              <Compass className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+              <span>三段式结构骨架：</span>
             </div>
-            <ul className="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-200">
+            <ul className="list-disc pl-5 space-y-1 text-[var(--ink-secondary)] leading-relaxed">
               {activePrompt.outlineScaffold.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
-            <div className="pt-1 text-amber-800 dark:text-amber-300 font-semibold">
-              ⚠️ 语域与审题避坑：{activePrompt.pitfallAlertZh}
+            <div className="pt-1 text-[var(--status-warning)] font-medium flex items-start gap-1.5">
+              <AlertTriangle
+                className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <span>语域与审题避坑：{activePrompt.pitfallAlertZh}</span>
             </div>
           </div>
         )}
@@ -1136,28 +1189,32 @@ const TrackWritingWorkbench: React.FC<{
         {showCollocations && (
           <div
             data-writing-collocs-panel="true"
-            className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3.5 rounded-2xl border border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-950/20 text-xs"
+            className="pt-3 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs"
           >
             {activePrompt.collocations.map((c, idx) => {
               const enrolled = enrolledCollocs.has(c.phrase);
               return (
                 <div
                   key={c.phrase}
-                  className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2"
+                  className="py-2 border-b border-[var(--border-hairline)]/70 flex items-center justify-between gap-2"
                 >
                   <div>
-                    <div className="font-mono font-bold text-slate-900 dark:text-white">
+                    <div className="font-editorial-serif text-[15.5px] font-medium text-[var(--ink-primary)]">
                       {c.phrase}
                     </div>
-                    <div className="text-slate-500">{c.zh}</div>
+                    <div className="text-[var(--ink-muted)]">{c.zh}</div>
                   </div>
                   <button
                     type="button"
                     disabled={enrolled}
                     onClick={() => void handleEnrollColloc(c.phrase, c.zh, idx)}
-                    className="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-blue-500 font-bold shrink-0 inline-flex items-center gap-1 disabled:opacity-60"
+                    className="min-h-[34px] px-2.5 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium shrink-0 inline-flex items-center gap-1 disabled:opacity-60 transition"
                   >
-                    {enrolled ? <Check className="w-3 h-3" /> : <BookPlus className="w-3 h-3" />}
+                    {enrolled ? (
+                      <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    ) : (
+                      <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    )}
                     <span>{enrolled ? '已入库' : '+词伙'}</span>
                   </button>
                 </div>
@@ -1167,17 +1224,17 @@ const TrackWritingWorkbench: React.FC<{
         )}
 
         {/* V1 / V2 Revision Switcher & Editor */}
-        <div className="space-y-2" data-no-lookup="true">
+        <div className="space-y-3" data-no-lookup="true">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs font-bold">
+            <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 gap-1 text-xs font-medium">
               <button
                 type="button"
                 data-writing-rev-tab="1"
                 onClick={() => setActiveRevision(1)}
-                className={`px-3 py-1.5 rounded-lg ${
+                className={`px-3 py-1.5 rounded-[10px] transition ${
                   activeRevision === 1
-                    ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                    : 'text-slate-500'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 一稿写作 (V1 · {v1WordCount}词)
@@ -1186,10 +1243,10 @@ const TrackWritingWorkbench: React.FC<{
                 type="button"
                 data-writing-rev-tab="2"
                 onClick={handleStartV2Revision}
-                className={`px-3 py-1.5 rounded-lg ${
+                className={`px-3 py-1.5 rounded-[10px] transition ${
                   activeRevision === 2
-                    ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-2xs'
-                    : 'text-slate-500'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 二稿升格对比 (V2 · {v2WordCount}词)
@@ -1197,10 +1254,10 @@ const TrackWritingWorkbench: React.FC<{
             </div>
 
             <span
-              className={`font-mono text-xs font-bold ${
+              className={`font-mono tabular-nums text-xs font-medium ${
                 wordCount >= activePrompt.minWords && wordCount <= activePrompt.maxWords
-                  ? 'text-emerald-600 dark:text-emerald-400'
-                  : 'text-slate-500'
+                  ? 'text-[var(--status-success)]'
+                  : 'text-[var(--ink-muted)]'
               }`}
             >
               当前词数：{wordCount} / {activePrompt.minWords}–{activePrompt.maxWords} 词
@@ -1215,27 +1272,37 @@ const TrackWritingWorkbench: React.FC<{
             spellCheck={false}
             autoCorrect="off"
             placeholder="在此撰写英文正文，系统自动实时本地保存草稿..."
-            className="w-full p-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-serif text-sm sm:text-base leading-7 focus:outline-none focus:border-blue-600"
+            className="w-full p-4 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-[16px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
           />
 
           {activeRevision === 2 && v1Text.trim() && v2Text.trim() && v1Text.trim() !== v2Text.trim() && (
             <div
               data-writing-v1-v2-diff="true"
-              className="p-3.5 rounded-2xl border border-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-950/20 space-y-1.5 text-xs"
+              className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1.5 text-xs"
             >
-              <div className="font-extrabold text-indigo-800 dark:text-indigo-200">
-                🔄 V1 → V2 逐词修订对照（词数变化：{v2WordCount - v1WordCount >= 0 ? `+${v2WordCount - v1WordCount}` : v2WordCount - v1WordCount} 词）
+              <div className="font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                <ArrowLeftRight
+                  className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]"
+                  aria-hidden="true"
+                />
+                <span>
+                  V1 → V2 逐词修订对照（词数变化：
+                  {v2WordCount - v1WordCount >= 0
+                    ? `+${v2WordCount - v1WordCount}`
+                    : v2WordCount - v1WordCount}{' '}
+                  词）
+                </span>
               </div>
-              <div className="font-serif leading-relaxed">
+              <div className="font-editorial-serif text-[16px] leading-[1.7]">
                 {computeWordMinimalDiff(v1Text.trim(), v2Text.trim()).map((seg, i) => (
                   <span
                     key={i}
                     className={
                       seg.op === 'insert'
-                        ? 'bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 font-semibold px-0.5 rounded mx-0.5'
+                        ? 'bg-[var(--status-success)]/[0.12] text-[var(--status-success)] font-medium px-1 rounded-sm mx-0.5'
                         : seg.op === 'delete'
-                          ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through px-0.5 rounded mx-0.5'
-                          : 'mx-0.5'
+                          ? 'bg-[var(--status-danger)]/[0.12] text-[var(--status-danger)] line-through px-1 rounded-sm mx-0.5'
+                          : 'mx-0.5 text-[var(--ink-primary)]'
                     }
                   >
                     {seg.text}
@@ -1251,13 +1318,18 @@ const TrackWritingWorkbench: React.FC<{
               data-track-writing-submit="true"
               disabled={submitting || !currentText.trim()}
               onClick={() => void handleSubmitWriting()}
-              className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm disabled:opacity-50"
+              className="min-h-[44px] px-6 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm disabled:opacity-50 inline-flex items-center gap-1.5 transition active:scale-[0.99]"
             >
-              {submitting
-                ? '正在评阅草稿...'
-                : activeRevision === 2
-                  ? '提交二稿复评（V1 → V2 提分对比）→'
-                  : '提交批改与句法红线诊断 →'}
+              <span>
+                {submitting
+                  ? '正在评阅草稿...'
+                  : activeRevision === 2
+                    ? '提交二稿复评（V1 → V2 提分对比）'
+                    : '提交批改与句法红线诊断'}
+              </span>
+              {!submitting && (
+                <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
@@ -1267,13 +1339,16 @@ const TrackWritingWorkbench: React.FC<{
       {(submittedOnce || evalResult || fallbackClipboardPrompt) && (
         <div
           data-track-writing-review="true"
-          className="p-5 rounded-2xl border border-blue-500/35 bg-white dark:bg-slate-900 space-y-3 text-xs"
+          className="surface-card rounded-2xl p-6 sm:p-8 space-y-4 text-xs"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="font-extrabold text-sm text-slate-900 dark:text-white">
-              {evalResult
-                ? `📊 评阅结果：${evalResult.overallScoreLabel}（${evalResult.sourceLabel}）`
-                : `📊 本地句法与结构自检报告（词数 ${wordCount} · 命中高分词伙 ${matchedCollocCount} 组）`}
+          <div className="pb-3.5 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
+            <div className="font-semibold text-sm text-[var(--ink-primary)] inline-flex items-center gap-2">
+              <FileText className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+              <span>
+                {evalResult
+                  ? `评阅结果：${evalResult.overallScoreLabel}（${evalResult.sourceLabel}）`
+                  : `本地句法与结构自检报告（词数 ${wordCount} · 命中高分词伙 ${matchedCollocCount} 组）`}
+              </span>
             </div>
             {(evalResult?.clipboardPrompt || fallbackClipboardPrompt) && (
               <button
@@ -1285,53 +1360,61 @@ const TrackWritingWorkbench: React.FC<{
                     onNotify('已复制完整批改指令到剪贴板！');
                   }
                 }}
-                className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 font-bold inline-flex items-center gap-1"
+                className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
               >
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>复制免 Key 深度批改指令</span>
               </button>
             )}
           </div>
 
           {localRedlines.length > 0 ? (
-            <div className="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-500/35 space-y-1 text-rose-700 dark:text-rose-300 font-semibold">
+            <div className="border-l-2 border-[var(--status-danger)] pl-4 py-1 space-y-1 text-[var(--status-danger)] font-medium">
               {localRedlines.map((rl, idx) => (
-                <div key={idx}>
-                  ⚠️ {rl.titleZh}：{rl.messageZh}
+                <div key={idx} className="flex items-start gap-1.5">
+                  <AlertTriangle
+                    className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {rl.titleZh}：{rl.messageZh}
+                  </span>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-500/30 text-emerald-800 dark:text-emerald-200 font-semibold">
-              ✓ 未检出双谓语、There be 动词冲突或主谓不一致硬伤红线。
+            <div className="border-l-2 border-[var(--status-success)] pl-4 py-1 text-[var(--status-success)] font-medium inline-flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+              <span>未检出双谓语、There be 动词冲突或主谓不一致硬伤红线。</span>
             </div>
           )}
 
           {evalResult && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <div className="pt-3 border-t border-[var(--border-hairline)] grid grid-cols-1 md:grid-cols-3 gap-4">
               {evalResult.dimensions.map((d) => (
                 <div
                   key={d.id}
-                  className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1"
+                  className="border-l-2 border-[var(--border-strong)] pl-3.5 space-y-1"
                 >
-                  <div className="flex items-center justify-between font-bold">
+                  <div className="flex items-center justify-between font-semibold text-[var(--ink-primary)]">
                     <span>{d.labelZh}</span>
-                    <span className="font-mono text-blue-600 dark:text-blue-400">
+                    <span className="font-mono text-[var(--brand-text)]">
                       {d.scoreLabel}
                     </span>
                   </div>
-                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{d.comment}</p>
+                  <p className="text-[var(--ink-secondary)] leading-relaxed">{d.comment}</p>
                 </div>
               ))}
             </div>
           )}
 
           {evalResult?.deltaReview && (
-            <div className="p-3.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-500/30 space-y-1">
-              <div className="font-extrabold text-indigo-800 dark:text-indigo-200">
-                🚀 二稿提分复评：{evalResult.deltaReview.scoreDeltaLabel || '已显著优化'}
+            <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
+              <div className="font-semibold text-[var(--brand-text)] inline-flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>二稿提分复评：{evalResult.deltaReview.scoreDeltaLabel || '已显著优化'}</span>
               </div>
-              <p className="text-slate-700 dark:text-slate-200">
+              <p className="text-[var(--ink-secondary)]">
                 {evalResult.deltaReview.improvedSummaryZh}
               </p>
             </div>
@@ -1339,17 +1422,19 @@ const TrackWritingWorkbench: React.FC<{
 
           {evalResult && evalResult.clinicAtomIds.length > 0 && onOpenClinicAtom && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-bold text-amber-700 dark:text-amber-300">
-                🔗 建议回炉基础工坊：
+              <span className="inline-flex items-center gap-1 font-medium text-[var(--status-warning)]">
+                <Link2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>建议回炉基础工坊：</span>
               </span>
               {evalResult.clinicAtomIds.map((aid) => (
                 <button
                   key={aid}
                   type="button"
                   onClick={() => onOpenClinicAtom(aid)}
-                  className="px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-900 dark:text-amber-200 font-mono font-bold"
+                  className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-mono text-xs font-medium inline-flex items-center gap-1 transition"
                 >
-                  {aid} →
+                  <span>{aid}</span>
+                  <ArrowRight className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
                 </button>
               ))}
             </div>
@@ -1360,15 +1445,16 @@ const TrackWritingWorkbench: React.FC<{
       {showModelEssay && (
         <div
           data-writing-model-panel="true"
-          className="p-5 rounded-2xl border border-amber-500/30 bg-amber-50/30 dark:bg-amber-950/15 space-y-3 text-xs"
+          className="surface-card rounded-2xl p-6 sm:p-8 space-y-4 text-xs"
         >
-          <div className="font-extrabold text-sm text-amber-900 dark:text-amber-200">
-            📖 高分参考范文与中文对照
+          <div className="font-semibold text-sm text-[var(--ink-primary)] inline-flex items-center gap-2">
+            <BookOpen className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+            <span>高分参考范文与中文对照</span>
           </div>
-          <div className="font-serif text-sm whitespace-pre-line leading-7 text-slate-900 dark:text-white">
+          <div className="font-editorial-serif text-[16px] sm:text-[17px] whitespace-pre-line leading-[1.75] text-[var(--ink-primary)]">
             <LookupText text={activePrompt.modelEssayEn} />
           </div>
-          <div className="pt-2 border-t border-amber-500/20 whitespace-pre-line leading-6 text-slate-600 dark:text-slate-300">
+          <div className="pt-4 border-t border-[var(--border-hairline)] text-sm whitespace-pre-line leading-relaxed text-[var(--ink-secondary)]">
             {activePrompt.modelEssayZh}
           </div>
         </div>
@@ -1414,7 +1500,7 @@ function renderBenchVerbatimWithFillers(text: string): React.ReactNode {
       <mark
         key={idx}
         data-filler-token="true"
-        className="px-1 py-0.5 mx-0.5 rounded bg-amber-200/80 dark:bg-amber-500/30 text-amber-950 dark:text-amber-100 font-semibold"
+        className="px-1 py-0.5 mx-0.5 rounded-sm bg-[var(--status-warning)]/20 text-[var(--ink-primary)] font-medium"
       >
         {part}
       </mark>
@@ -1529,7 +1615,7 @@ const TrackSpeakingWorkbench: React.FC<{
 
   if (!activePrompt) {
     return (
-      <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-500">
+      <div className="surface-card p-6 rounded-2xl text-xs text-[var(--ink-muted)]">
         当前标尺暂无口语实战话题。
       </div>
     );
@@ -1696,10 +1782,10 @@ const TrackSpeakingWorkbench: React.FC<{
                 type="button"
                 data-track-speaking-prompt-btn={p.speakingId}
                 onClick={() => setSelectedId(p.speakingId)}
-                className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition ${
+                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   active
-                    ? 'border-blue-600 bg-blue-600 text-white shadow-2xs'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
+                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 话题 {idx + 1} · {SPEAKING_TASK_LABELS[p.taskKind]} · {p.title}
@@ -1709,27 +1795,27 @@ const TrackSpeakingWorkbench: React.FC<{
         </div>
       )}
 
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 shadow-xs">
+      <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="px-2.5 py-0.5 rounded-full bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 font-bold">
+          <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
             {SPEAKING_TASK_LABELS[activePrompt.taskKind]}
           </span>
-          <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold">
+          <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
             {formatUnifiedTopicLabel(activePrompt.topicTag)}
           </span>
-          <span className="font-mono text-slate-500">
+          <span className="font-mono tabular-nums text-[var(--ink-muted)]">
             准备 {activePrompt.prepSeconds}s · 开口 {activePrompt.speakSeconds}s
           </span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-          <div className="text-base font-extrabold text-slate-900 dark:text-white">
+        <div className="pb-5 border-b border-[var(--border-hairline)] space-y-2.5">
+          <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
             {activePrompt.title}
-          </div>
-          <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
+          </h3>
+          <p className="text-[15px] text-[var(--ink-secondary)] leading-relaxed">
             {activePrompt.scenarioZh}
           </p>
-          <p className="font-serif text-sm text-slate-900 dark:text-white leading-relaxed">
+          <p className="font-editorial-serif text-[16px] sm:text-[17px] text-[var(--ink-primary)] leading-[1.75]">
             {activePrompt.promptEn}
           </p>
         </div>
@@ -1741,9 +1827,13 @@ const TrackSpeakingWorkbench: React.FC<{
             data-toggle-speaking-structure="true"
             aria-expanded={showStructure}
             onClick={() => setShowStructure((v) => !v)}
-            className="px-3.5 py-2 rounded-xl border border-indigo-500/35 bg-indigo-500/8 text-indigo-700 dark:text-indigo-300 text-xs font-bold inline-flex items-center gap-1"
+            className="min-h-[38px] px-3.5 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
           >
-            {showStructure ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            {showStructure ? (
+              <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            )}
             <span>{showStructure ? '收起表达思路骨架' : '展开表达结构提示'}</span>
           </button>
 
@@ -1752,9 +1842,13 @@ const TrackSpeakingWorkbench: React.FC<{
             data-toggle-speaking-chunks="true"
             aria-expanded={showChunks}
             onClick={() => setShowChunks((v) => !v)}
-            className="px-3.5 py-2 rounded-xl border border-emerald-500/35 bg-emerald-500/8 text-emerald-700 dark:text-emerald-300 text-xs font-bold inline-flex items-center gap-1"
+            className="min-h-[38px] px-3.5 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
           >
-            {showChunks ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            {showChunks ? (
+              <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            )}
             <span>{showChunks ? '收起地道沟通词块' : '展开地道沟通词块'}</span>
           </button>
 
@@ -1764,9 +1858,13 @@ const TrackSpeakingWorkbench: React.FC<{
               data-toggle-speaking-sample="true"
               aria-expanded={showSampleAndFollowUps}
               onClick={() => setShowSampleAndFollowUps((v) => !v)}
-              className="px-3.5 py-2 rounded-xl border border-amber-500/35 bg-amber-500/8 text-amber-800 dark:text-amber-300 text-xs font-bold inline-flex items-center gap-1"
+              className="min-h-[38px] px-3.5 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
             >
-              {showSampleAndFollowUps ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+              {showSampleAndFollowUps ? (
+                <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              )}
               <span>{showSampleAndFollowUps ? '收起追问与高分示范' : '展开追问演练与高分示范'}</span>
             </button>
           )}
@@ -1775,12 +1873,13 @@ const TrackSpeakingWorkbench: React.FC<{
         {showStructure && (
           <div
             data-speaking-structure-panel="true"
-            className="p-4 rounded-2xl border border-indigo-500/25 bg-indigo-50/40 dark:bg-indigo-950/20 space-y-1.5 text-xs"
+            className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1.5 text-xs"
           >
-            <div className="font-extrabold text-indigo-800 dark:text-indigo-200">
-              🎙️ 开口结构三步曲：
+            <div className="font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+              <Mic className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+              <span>开口结构三步曲：</span>
             </div>
-            <ul className="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-200">
+            <ul className="list-disc pl-5 space-y-1 text-[var(--ink-secondary)] leading-relaxed">
               {activePrompt.structureBullets.map((b, i) => (
                 <li key={i}>{b}</li>
               ))}
@@ -1791,28 +1890,32 @@ const TrackSpeakingWorkbench: React.FC<{
         {showChunks && (
           <div
             data-speaking-chunks-panel="true"
-            className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3.5 rounded-2xl border border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-950/20 text-xs"
+            className="pt-3 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs"
           >
             {activePrompt.usefulChunks.map((c, idx) => {
               const enrolled = enrolledChunks.has(c.phrase);
               return (
                 <div
                   key={c.phrase}
-                  className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2"
+                  className="py-2 border-b border-[var(--border-hairline)]/70 flex items-center justify-between gap-2"
                 >
                   <div>
-                    <div className="font-mono font-bold text-slate-900 dark:text-white">
+                    <div className="font-editorial-serif text-[15.5px] font-medium text-[var(--ink-primary)]">
                       {c.phrase}
                     </div>
-                    <div className="text-slate-500">{c.zh}</div>
+                    <div className="text-[var(--ink-muted)]">{c.zh}</div>
                   </div>
                   <button
                     type="button"
                     disabled={enrolled}
                     onClick={() => void handleEnrollChunk(c.phrase, c.zh, idx)}
-                    className="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-blue-500 font-bold shrink-0 inline-flex items-center gap-1 disabled:opacity-60"
+                    className="min-h-[34px] px-2.5 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium shrink-0 inline-flex items-center gap-1 disabled:opacity-60 transition"
                   >
-                    {enrolled ? <Check className="w-3 h-3" /> : <BookPlus className="w-3 h-3" />}
+                    {enrolled ? (
+                      <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    ) : (
+                      <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    )}
                     <span>{enrolled ? '已入库' : '+词块'}</span>
                   </button>
                 </div>
@@ -1821,18 +1924,20 @@ const TrackSpeakingWorkbench: React.FC<{
           </div>
         )}
 
-        {/* Recorder & Live Acoustic VAD Metrics */}
-        <div className="p-4 rounded-2xl border border-blue-500/30 bg-blue-50/30 dark:bg-blue-950/20 space-y-3">
+        {/* De-Boxed Recorder & Live Acoustic VAD Metrics */}
+        <div className="pt-4 border-t border-[var(--border-hairline)] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             {recorder.isRecording ? (
               <button
                 type="button"
                 data-track-speaking-record-btn="true"
                 onClick={() => recorder.stopRecording()}
-                className="px-4 py-2 rounded-xl bg-rose-600 text-white font-extrabold text-xs inline-flex items-center gap-1.5 animate-pulse"
+                className="min-h-[42px] px-4 py-2 rounded-[10px] bg-[var(--status-danger)] text-white font-medium text-xs inline-flex items-center gap-1.5 animate-pulse"
               >
-                <Square className="w-3.5 h-3.5 fill-current" />
-                <span>停止录音（已录 {recorder.elapsedSeconds}s / 剩余 {recorder.remainingSeconds}s）</span>
+                <Square className="w-3.5 h-3.5 fill-current stroke-[1.75]" aria-hidden="true" />
+                <span>
+                  停止录音（已录 {recorder.elapsedSeconds}s / 剩余 {recorder.remainingSeconds}s）
+                </span>
               </button>
             ) : (
               <button
@@ -1844,9 +1949,9 @@ const TrackSpeakingWorkbench: React.FC<{
                     enableSpeechRecognition: true,
                   })
                 }
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs inline-flex items-center gap-1.5"
+                className="min-h-[42px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-xs inline-flex items-center gap-1.5 transition active:scale-[0.99]"
               >
-                <Mic className="w-3.5 h-3.5" />
+                <Mic className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>开始 {activePrompt.speakSeconds}s 实战开口录音</span>
               </button>
             )}
@@ -1854,20 +1959,21 @@ const TrackSpeakingWorkbench: React.FC<{
             {displayVad && (
               <div
                 data-speaking-vad-panel="true"
-                className="flex flex-wrap items-center gap-2 font-mono text-[11px]"
+                className="flex flex-wrap items-center gap-2 font-mono tabular-nums text-xs"
               >
-                <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                  发声 {displayVad.voicedDurationSec.toFixed(1)}s / {displayVad.totalDurationSec.toFixed(1)}s (
+                <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)]">
+                  发声 {displayVad.voicedDurationSec.toFixed(1)}s /{' '}
+                  {displayVad.totalDurationSec.toFixed(1)}s (
                   {Math.round(displayVad.voicedRatio * 100)}%)
                 </span>
-                <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)]">
                   &gt;350ms 停顿 {displayVad.pauseCountOver350Ms} 次
                 </span>
               </div>
             )}
           </div>
 
-          <div className="space-y-1.5" data-no-lookup="true">
+          <div className="space-y-2.5" data-no-lookup="true">
             <textarea
               rows={4}
               data-track-speaking-transcript="true"
@@ -1876,10 +1982,10 @@ const TrackSpeakingWorkbench: React.FC<{
               spellCheck={false}
               autoCorrect="off"
               placeholder="录音期间自动语音转写，也可在此直接补全或输入你的英文口语原话用于词汇与句法精批..."
-              className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-xs leading-6"
+              className="w-full p-3.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-[16px] leading-[1.7] text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
             />
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-mono text-slate-500">
+              <span className="font-mono tabular-nums text-[var(--ink-muted)]">
                 转写词数：{countWritingWords(transcript)} 词 · 本题历史录音 {savedTakes.length} 条
               </span>
               <button
@@ -1887,34 +1993,45 @@ const TrackSpeakingWorkbench: React.FC<{
                 data-track-speaking-submit="true"
                 disabled={evaluating || recorder.isRecording || (!latestVad && !transcript.trim())}
                 onClick={() => void handleEvaluateSpeaking()}
-                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold disabled:opacity-50"
+                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium disabled:opacity-50 inline-flex items-center gap-1.5 transition active:scale-[0.99]"
               >
-                {evaluating ? '正在分析声学与表达...' : '提交口语声学与表达诊断 →'}
+                <span>{evaluating ? '正在分析声学与表达...' : '提交口语声学与表达诊断'}</span>
+                {!evaluating && (
+                  <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                )}
               </button>
             </div>
           </div>
 
           {savedTakes.length > 0 && (
-            <div className="space-y-2 pt-2 border-t border-blue-500/20 text-xs">
-              <div className="font-bold text-slate-700 dark:text-slate-200">
-                🔊 本话题已保存原声回听：
+            <div className="space-y-2.5 pt-3 border-t border-[var(--border-hairline)] text-xs">
+              <div className="font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                <Volume2 className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+                <span>本话题已保存原声回听：</span>
               </div>
-              {savedTakes.slice(0, 2).map((tk) => (
-                <div
-                  key={tk.takeId}
-                  className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5"
-                >
-                  <div className="flex items-center justify-between font-mono text-[11px] text-slate-500">
-                    <span>
-                      {tk.pinned ? '📌 基线起点' : '最近练习'} · {tk.durationSec}s
-                    </span>
-                    {tk.vadMetrics && (
-                      <span>有效发声 {Math.round(tk.vadMetrics.voicedRatio * 100)}%</span>
-                    )}
+              <div className="divide-y divide-[var(--border-hairline)]">
+                {savedTakes.slice(0, 2).map((tk) => (
+                  <div
+                    key={tk.takeId}
+                    className="py-2.5 first:pt-1 last:pb-0 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between font-mono tabular-nums text-xs text-[var(--ink-muted)]">
+                      <span className="inline-flex items-center gap-1">
+                        {tk.pinned && (
+                          <Pin className="w-3 h-3 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+                        )}
+                        <span>
+                          {tk.pinned ? '基线起点' : '最近练习'} · {tk.durationSec}s
+                        </span>
+                      </span>
+                      {tk.vadMetrics && (
+                        <span>有效发声 {Math.round(tk.vadMetrics.voicedRatio * 100)}%</span>
+                      )}
+                    </div>
+                    <SavedTakeAudioPlayer take={tk} />
                   </div>
-                  <SavedTakeAudioPlayer take={tk} />
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           )}
         </div>
@@ -1935,22 +2052,23 @@ const TrackSpeakingWorkbench: React.FC<{
         return (
           <div
             data-track-speaking-review="true"
-            className="p-5 rounded-2xl border border-blue-500/35 bg-white dark:bg-slate-900 space-y-3 text-xs"
+            className="surface-card rounded-2xl p-6 sm:p-8 space-y-4 text-xs"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="pb-3.5 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-extrabold text-sm text-slate-900 dark:text-white">
-                  🎙️ 口语诊断结果（{evalResult.sourceLabel}）
+                <span className="font-semibold text-sm text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                  <Mic className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+                  <span>口语诊断结果（{evalResult.sourceLabel}）</span>
                 </span>
                 {evalResult.overallScoreLabel && (
-                  <span className="px-2 py-0.5 rounded-full bg-blue-600/15 text-blue-700 dark:text-blue-300 font-extrabold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[var(--brand-primary)] text-white font-mono font-medium">
                     {evalResult.overallScoreLabel}
                   </span>
                 )}
                 {evalResult.speakingReview?.pronunciationBand && (
                   <span
                     data-pronunciation-band="true"
-                    className="px-2 py-0.5 rounded-full bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 font-extrabold"
+                    className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium"
                   >
                     发音与语调 ({evalResult.speakingReview.pronunciationBand})
                   </span>
@@ -1965,26 +2083,27 @@ const TrackSpeakingWorkbench: React.FC<{
                       onNotify('已复制口语三维精批指令到剪贴板！');
                     }
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 font-bold inline-flex items-center gap-1"
+                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
                 >
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   <span>复制口语外部精批指令</span>
                 </button>
               )}
             </div>
-            <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
+            <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
               {evalResult.feedbackZh}
             </p>
 
             {evalVerbatim && (
               <div
                 data-verbatim-transcript="true"
-                className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1"
+                className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1.5"
               >
-                <div className="font-bold text-slate-700 dark:text-slate-200">
-                  🎙️ 含语气词逐词转写
+                <div className="font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                  <Mic className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+                  <span>含语气词逐词转写</span>
                 </div>
-                <p className="font-serif text-sm leading-6 text-slate-800 dark:text-slate-100">
+                <p className="font-editorial-serif text-[16px] leading-[1.7] text-[var(--ink-primary)]">
                   {renderBenchVerbatimWithFillers(evalVerbatim)}
                 </p>
               </div>
@@ -1993,19 +2112,23 @@ const TrackSpeakingWorkbench: React.FC<{
             {evalFixes && evalFixes.length > 0 && (
               <div
                 data-pronunciation-fixes="true"
-                className="p-3 rounded-xl bg-indigo-50/40 dark:bg-indigo-950/20 border border-indigo-500/25 space-y-2"
+                className="pt-3 border-t border-[var(--border-hairline)] space-y-2.5"
               >
-                <div className="font-bold text-indigo-700 dark:text-indigo-300">
-                  🔊 发音与重音纠错清单
+                <div className="font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                  <Volume2
+                    className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]"
+                    aria-hidden="true"
+                  />
+                  <span>发音与重音纠错清单</span>
                 </div>
-                <ul className="space-y-1.5">
+                <ul className="divide-y divide-[var(--border-hairline)]">
                   {evalFixes.map((fix, idx) => (
                     <li
                       key={`${fix.wordOrPhrase}-${idx}`}
-                      className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-0.5"
+                      className="py-2.5 first:pt-1 last:pb-0 space-y-1"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono font-extrabold text-slate-900 dark:text-white">
+                        <span className="font-editorial-serif text-[16px] font-semibold text-[var(--ink-primary)]">
                           {fix.wordOrPhrase}
                         </span>
                         <button
@@ -2017,18 +2140,19 @@ const TrackSpeakingWorkbench: React.FC<{
                               accent,
                             })
                           }
-                          className="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-[11px] font-bold hover:border-indigo-500"
+                          className="min-h-[32px] px-2.5 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--ink-primary)] inline-flex items-center gap-1 transition"
                         >
-                          🔊 听读音
+                          <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>听读音</span>
                         </button>
                         {fix.timestampHint && (
-                          <span className="font-mono text-[11px] text-slate-500">
+                          <span className="font-mono text-xs text-[var(--ink-muted)]">
                             @{fix.timestampHint}
                           </span>
                         )}
                       </div>
-                      <div className="text-rose-700 dark:text-rose-300">问题：{fix.issueZh}</div>
-                      <div className="text-emerald-700 dark:text-emerald-300">
+                      <div className="text-[var(--status-danger)]">问题：{fix.issueZh}</div>
+                      <div className="text-[var(--status-success)]">
                         纠音建议：{fix.tipZh}
                       </div>
                     </li>
@@ -2040,21 +2164,25 @@ const TrackSpeakingWorkbench: React.FC<{
             {evalUpgrades.length > 0 && (
               <div
                 data-upgraded-expressions="true"
-                className="p-3 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-500/25 space-y-1.5"
+                className="pt-3 border-t border-[var(--border-hairline)] space-y-2"
               >
-                <div className="font-bold text-emerald-700 dark:text-emerald-300">
-                  ✨ 地道表达升级建议
+                <div className="font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                  <Sparkles
+                    className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]"
+                    aria-hidden="true"
+                  />
+                  <span>地道表达升级建议</span>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {evalUpgrades.map((expr, idx) => (
                     <span
                       key={`${expr.phrase}-${idx}`}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-500/25"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs"
                     >
-                      <span className="font-mono font-bold text-slate-900 dark:text-white">
+                      <span className="font-editorial-serif text-[15px] font-medium text-[var(--ink-primary)]">
                         {expr.phrase}
                       </span>
-                      <span className="text-slate-600 dark:text-slate-300">{expr.zh}</span>
+                      <span className="text-[var(--ink-secondary)]">{expr.zh}</span>
                     </span>
                   ))}
                 </div>
@@ -2063,17 +2191,19 @@ const TrackSpeakingWorkbench: React.FC<{
 
             {evalResult.clinicAtomIds.length > 0 && onOpenClinicAtom && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-bold text-amber-700 dark:text-amber-300">
-                  🔗 建议回炉语音/语流基础项：
+                <span className="inline-flex items-center gap-1 font-medium text-[var(--status-warning)]">
+                  <Link2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>建议回炉语音/语流基础项：</span>
                 </span>
                 {evalResult.clinicAtomIds.map((aid) => (
                   <button
                     key={aid}
                     type="button"
                     onClick={() => onOpenClinicAtom(aid)}
-                    className="px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-900 dark:text-amber-200 font-mono font-bold"
+                    className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-mono text-xs font-medium inline-flex items-center gap-1 transition"
                   >
-                    {aid} →
+                    <span>{aid}</span>
+                    <ArrowRight className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
                   </button>
                 ))}
               </div>
@@ -2085,11 +2215,15 @@ const TrackSpeakingWorkbench: React.FC<{
       {showSampleAndFollowUps && (
         <div
           data-speaking-sample-panel="true"
-          className="p-5 rounded-2xl border border-amber-500/30 bg-amber-50/30 dark:bg-amber-950/15 space-y-3 text-xs"
+          className="surface-card rounded-2xl p-6 sm:p-8 space-y-4 text-xs"
         >
-          <div className="flex items-center justify-between gap-2">
-            <div className="font-extrabold text-sm text-amber-900 dark:text-amber-200">
-              🗣️ 高分口语示范与追问演练
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
+            <div className="font-semibold text-sm text-[var(--ink-primary)] inline-flex items-center gap-2">
+              <MessageSquare
+                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)]"
+                aria-hidden="true"
+              />
+              <span>高分口语示范与追问演练</span>
             </div>
             <button
               type="button"
@@ -2100,25 +2234,29 @@ const TrackSpeakingWorkbench: React.FC<{
                   accent,
                 })
               }
-              className="px-3 py-1.5 rounded-xl border border-amber-500/40 bg-white dark:bg-slate-900 font-bold inline-flex items-center gap-1"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
             >
-              <Volume2 className="w-3.5 h-3.5" />
+              <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>听高分示范朗读</span>
             </button>
           </div>
-          <p className="font-serif text-sm leading-7 text-slate-900 dark:text-white">
+          <p className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)]">
             <LookupText text={activePrompt.sampleResponseEn} />
           </p>
-          <div className="pt-2 border-t border-amber-500/20 space-y-2">
-            <div className="font-bold text-slate-700 dark:text-slate-200">互动追问（Follow-ups）：</div>
-            {activePrompt.followUpQuestions.map((fq, i) => (
-              <div key={i} className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                <div className="font-semibold text-slate-900 dark:text-white">
-                  Q{i + 1}: {fq.questionEn}
+          <div className="pt-4 border-t border-[var(--border-hairline)] space-y-2.5">
+            <div className="font-semibold text-[var(--ink-primary)]">
+              互动追问（Follow-ups）：
+            </div>
+            <div className="divide-y divide-[var(--border-hairline)]">
+              {activePrompt.followUpQuestions.map((fq, i) => (
+                <div key={i} className="py-3 first:pt-1 last:pb-0 space-y-1">
+                  <div className="font-editorial-serif text-[15.5px] font-medium text-[var(--ink-primary)]">
+                    Q{i + 1}: {fq.questionEn}
+                  </div>
+                  <div className="text-[var(--ink-secondary)]">切入角度：{fq.angleHintZh}</div>
                 </div>
-                <div className="text-slate-500">切入角度：{fq.angleHintZh}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       )}
