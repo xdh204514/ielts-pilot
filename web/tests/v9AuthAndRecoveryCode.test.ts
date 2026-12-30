@@ -17,7 +17,7 @@ import {
   type MockCloudflareEnv,
 } from './helpers/mockCloudflareEnv';
 // @ts-expect-error Cloudflare Pages Function JS module
-import { signJwt } from '../functions/_lib/crypto.js';
+import { hashSecretPbkdf2, signJwt, verifySecretPbkdf2 } from '../functions/_lib/crypto.js';
 // @ts-expect-error Cloudflare Pages Function JS module
 import { resetRateLimitsForTests } from '../functions/_lib/http.js';
 
@@ -89,14 +89,20 @@ describe('PR-4.1 — Minimal 3-Table D1 Schema, Option 1 PBKDF2 + 12-Char Recove
     expect(isCloudLoggedIn()).toBe(true);
     expect(getCloudAuthSession()?.user.userId).toBe(reg.user.userId);
 
-    // Verify DB never stores plaintext password or recovery code
+    // Verify DB never stores plaintext password or recovery code, and respects Workers 10ms CPU budget (60k pw + 10k recovery)
     const dbUser = env.DB.raw
       .prepare('SELECT password_hash, recovery_code_hash FROM users WHERE user_id = ?')
       .get(reg.user.userId) as { password_hash: string; recovery_code_hash: string };
-    expect(dbUser.password_hash).toMatch(/^pbkdf2_sha256\$100000\$/);
-    expect(dbUser.recovery_code_hash).toMatch(/^pbkdf2_sha256\$100000\$/);
+    expect(dbUser.password_hash).toMatch(/^pbkdf2_sha256\$60000\$/);
+    expect(dbUser.recovery_code_hash).toMatch(/^pbkdf2_sha256\$10000\$/);
     expect(dbUser.password_hash).not.toContain('StrongPassword123!');
     expect(dbUser.recovery_code_hash).not.toContain(reg.recoveryCodeOnce.replace(/-/g, ''));
+
+    // Backward compatibility: legacy 100,000-iteration PBKDF2 hashes still verify cleanly
+    const legacy100kHash = await hashSecretPbkdf2('LegacyPass123!', 100_000);
+    expect(legacy100kHash).toMatch(/^pbkdf2_sha256\$100000\$/);
+    expect(await verifySecretPbkdf2('LegacyPass123!', legacy100kHash)).toBe(true);
+    expect(await verifySecretPbkdf2('WrongPass123!', legacy100kHash)).toBe(false);
 
     // Duplicate registration (case-insensitive) -> 409
     await expect(

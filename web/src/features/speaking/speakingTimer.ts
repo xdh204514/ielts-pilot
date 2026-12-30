@@ -101,6 +101,8 @@ export async function saveSpeakingTakeWithRetention(params: {
     lastReview: params.lastReview,
   };
 
+  let prunedRemoteMediaIds: string[] = [];
+
   await db.transaction('rw', [db.speakingTakes, db.audioBlobs], async () => {
     await db.audioBlobs.put({
       mediaId: takeId,
@@ -123,10 +125,25 @@ export async function saveSpeakingTakeWithRetention(params: {
 
     const prunedTakes = allSlotTakes.filter((t) => !keepIds.has(t.takeId));
     if (prunedTakes.length > 0) {
+      prunedRemoteMediaIds = prunedTakes
+        .filter((t) => Boolean(t.remoteAudioKey))
+        .map((t) => t.mediaId || t.takeId);
       await db.speakingTakes.bulkDelete(prunedTakes.map((t) => t.takeId));
       await db.audioBlobs.bulkDelete(prunedTakes.map((t) => t.mediaId || t.takeId));
     }
   });
+
+  // Non-blocking cloud R2 maintenance (Guardrails §2.4): upload new recording & reclaim pruned R2 quota
+  void import('../../sync/mediaSync')
+    .then(async (mediaSync) => {
+      if (prunedRemoteMediaIds.length > 0) {
+        await mediaSync.deleteRemoteAudioMediaBatch(prunedRemoteMediaIds);
+      }
+      mediaSync.triggerBackgroundAudioUploadIfLoggedIn();
+    })
+    .catch(() => {
+      // Offline or unauthenticated: local recording already persisted safely
+    });
 
   return newTake;
 }

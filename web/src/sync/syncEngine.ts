@@ -121,6 +121,7 @@ export interface SyncRunResult {
   skipped: number;
   pulled: number;
   serverSeq: number;
+  switchedAccountCleared?: boolean;
 }
 
 export interface SyncStatusSnapshot {
@@ -960,6 +961,64 @@ export async function applyRemoteChangesLocally(changes: readonly PullChangeItem
   });
 }
 
+async function clearLocalUserTablesForAccountSwitch(
+  nextUserId: string,
+  localProfile: UserProfileRecord
+): Promise<void> {
+  await runWithoutOutbox(async () => {
+    await db.transaction(
+      'rw',
+      [
+        db.profile,
+        db.fsrsCards,
+        db.reviewLogs,
+        db.vocabScreening,
+        db.dailyActivityShards,
+        db.dailyActivity,
+        db.itemProgress,
+        db.atomProgress,
+        db.mistakeLedger,
+        db.writingDrafts,
+        db.speakingTakes,
+        db.audioBlobs,
+        db.examAttempts,
+        db.timeMachineSnapshots,
+        db.byocDocuments,
+        db.studyPlans,
+        db.syncOutbox,
+      ],
+      async () => {
+        await Promise.all([
+          db.fsrsCards.clear(),
+          db.reviewLogs.clear(),
+          db.vocabScreening.clear(),
+          db.dailyActivityShards.clear(),
+          db.dailyActivity.clear(),
+          db.itemProgress.clear(),
+          db.atomProgress.clear(),
+          db.mistakeLedger.clear(),
+          db.writingDrafts.clear(),
+          db.speakingTakes.clear(),
+          db.audioBlobs.clear(),
+          db.examAttempts.clear(),
+          db.timeMachineSnapshots.clear(),
+          db.byocDocuments.clear(),
+          db.studyPlans.clear(),
+          db.syncOutbox.clear(),
+        ]);
+
+        const freshProfile = hydrateProfileV9Defaults({
+          userId: nextUserId,
+          deviceId: localProfile.deviceId,
+          importedPacks: localProfile.importedPacks || [],
+          updatedAt: 0,
+        });
+        await db.profile.put(freshProfile);
+      }
+    );
+  });
+}
+
 async function runClaimAndInitialSyncInternal(opts?: SyncRunOptions): Promise<SyncRunResult> {
   const session = getCloudAuthSession();
   if (!session?.token) {
@@ -971,41 +1030,62 @@ async function runClaimAndInitialSyncInternal(opts?: SyncRunOptions): Promise<Sy
 
   const localProfile = await ensureDefaultProfileV8();
   const deviceId = localProfile.deviceId || 'unknown-device';
-  const existingOutbox = await db.syncOutbox.toArray();
-  const preExistingSeqs = existingOutbox
-    .map((r) => r.seq)
-    .filter((s): s is number => typeof s === 'number');
 
-  const activeTables = getActiveSyncTables(session.includeByoc);
-  const mutations: PushMutationItem[] = [];
-  const now = Date.now();
+  // Cross-account contamination guard: ONLY claim & upload local history when local profile is
+  // unclaimed (empty / 'local_default' / 'local-*') or already belongs to the same cloud userId.
+  const prevBoundUserId = (localProfile.userId || '').trim();
+  const isUnclaimedLocal =
+    !prevBoundUserId ||
+    prevBoundUserId === 'local_default' ||
+    prevBoundUserId === 'local-anon' ||
+    prevBoundUserId.startsWith('local_') ||
+    prevBoundUserId.startsWith('local-');
+  const isCrossAccountSwitch =
+    !isUnclaimedLocal && prevBoundUserId !== session.user.userId;
 
-  for (const tableName of activeTables) {
-    const rows = (await getDexieTable(tableName).toArray()) as Array<Record<string, unknown>>;
-    for (const rawRow of rows) {
-      const row =
-        tableName === 'profile'
-          ? { ...rawRow, userId: session.user.userId }
-          : rawRow;
-      const entityKey = extractEntityKey(tableName, undefined, row);
-      if (!entityKey) continue;
-      const updatedAt = extractUpdatedAt(tableName, row, now);
-      const op = determineMutationOp(tableName, row);
-      const revokedAt =
-        op === 'revoke' && typeof row.revokedAt === 'number' ? row.revokedAt : undefined;
-      mutations.push({
-        mutationId: `claim:${deviceId}:${tableName}:${entityKey}:${updatedAt}`,
-        entityTable: tableName,
-        entityKey,
-        op,
-        payload: row,
-        updatedAt,
-        ...(revokedAt !== undefined ? { revokedAt } : {}),
-      });
+  let pushRes = { pushed: 0, accepted: 0, skipped: 0, serverSeq: 0 };
+  let preExistingSeqs: number[] = [];
+
+  if (isCrossAccountSwitch) {
+    await clearLocalUserTablesForAccountSwitch(session.user.userId, localProfile);
+  } else {
+    const existingOutbox = await db.syncOutbox.toArray();
+    preExistingSeqs = existingOutbox
+      .map((r) => r.seq)
+      .filter((s): s is number => typeof s === 'number');
+
+    const activeTables = getActiveSyncTables(session.includeByoc);
+    const mutations: PushMutationItem[] = [];
+    const now = Date.now();
+
+    for (const tableName of activeTables) {
+      const rows = (await getDexieTable(tableName).toArray()) as Array<Record<string, unknown>>;
+      for (const rawRow of rows) {
+        const row =
+          tableName === 'profile'
+            ? { ...rawRow, userId: session.user.userId }
+            : rawRow;
+        const entityKey = extractEntityKey(tableName, undefined, row);
+        if (!entityKey) continue;
+        const updatedAt = extractUpdatedAt(tableName, row, now);
+        const op = determineMutationOp(tableName, row);
+        const revokedAt =
+          op === 'revoke' && typeof row.revokedAt === 'number' ? row.revokedAt : undefined;
+        mutations.push({
+          mutationId: `claim:${deviceId}:${tableName}:${entityKey}:${updatedAt}`,
+          entityTable: tableName,
+          entityKey,
+          op,
+          payload: row,
+          updatedAt,
+          ...(revokedAt !== undefined ? { revokedAt } : {}),
+        });
+      }
     }
+
+    pushRes = await pushMutationBatches(deviceId, mutations, opts);
   }
 
-  const pushRes = await pushMutationBatches(deviceId, mutations, opts);
   const pullRes = await pullAllRemoteChanges(0, opts);
   await applyRemoteChangesLocally(pullRes.changes);
 
@@ -1036,6 +1116,7 @@ async function runClaimAndInitialSyncInternal(opts?: SyncRunOptions): Promise<Sy
     skipped: pushRes.skipped,
     pulled: pullRes.changes.length,
     serverSeq: pullRes.nextCursor,
+    ...(isCrossAccountSwitch ? { switchedAccountCleared: true } : {}),
   };
 }
 
@@ -1182,7 +1263,12 @@ export function claimAndInitialSync(opts?: SyncRunOptions): Promise<SyncRunResul
 export function syncNow(opts?: SyncRunOptions): Promise<SyncRunResult> {
   if (inflightSync) return inflightSync;
   lastSyncError = null;
+  let succeeded = false;
   const run = runSyncNowInternal(opts)
+    .then((res) => {
+      succeeded = true;
+      return res;
+    })
     .catch((err) => {
       lastSyncError = err instanceof Error ? err.message : String(err);
       throw err;
@@ -1190,6 +1276,15 @@ export function syncNow(opts?: SyncRunOptions): Promise<SyncRunResult> {
     .finally(() => {
       inflightSync = null;
       emitSyncStatus();
+      if (succeeded && !opts?.skipMediaSync && isCloudLoggedIn()) {
+        void uploadPendingAudioBlobs({
+          apiBaseUrl: opts?.apiBaseUrl,
+          fetchImpl: opts?.fetchImpl,
+          skipPushAfterUpload: false,
+        }).catch(() => {
+          // Non-blocking background R2 audio roaming
+        });
+      }
     });
   inflightSync = run;
   emitSyncStatus();
@@ -1204,7 +1299,7 @@ function scheduleDebouncedSync(): void {
     debouncedSyncTimer = null;
     if (!autoSyncActive || !isCloudLoggedIn()) return;
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-    void syncNow({ skipMediaSync: true }).catch(() => {
+    void syncNow().catch(() => {
       // Non-blocking background sync
     });
   }, 2500);
@@ -1220,7 +1315,7 @@ export function startAutoSyncLifecycle(): () => void {
   const triggerSync = () => {
     if (!isCloudLoggedIn()) return;
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-    void syncNow({ skipMediaSync: true }).catch(() => {
+    void syncNow().catch(() => {
       // Non-blocking background sync
     });
   };

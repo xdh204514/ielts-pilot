@@ -6,6 +6,7 @@ import {
   JWT_DEFAULT_TTL_SECONDS,
   formatPublicUser,
   generateRecoveryCode,
+  hashRecoveryCodePbkdf2,
   hashSecretPbkdf2,
   normalizeRecoveryCode,
   signJwt,
@@ -120,7 +121,7 @@ export async function onRequestPost(context) {
 
   const [newPasswordHash, newRecoveryCodeHash] = await Promise.all([
     hashSecretPbkdf2(newPassword),
-    hashSecretPbkdf2(normalizedNewCode),
+    hashRecoveryCodePbkdf2(normalizedNewCode),
   ]);
 
   const updated = await env.DB.prepare(

@@ -31,86 +31,107 @@ interface MediaPutResponse {
   audioBytesQuota: number;
 }
 
-export async function uploadPendingAudioBlobs(
+interface MediaDeleteResponse {
+  deleted: boolean;
+  mediaId: string;
+  audioBytesUsed?: number;
+}
+
+let inflightAudioUpload: Promise<MediaUploadResult> | null = null;
+let pendingUploadRequested = false;
+
+async function runUploadPendingAudioBlobs(
   opts?: MediaUploadOptions
 ): Promise<MediaUploadResult> {
   if (!isCloudLoggedIn()) {
     return { uploaded: 0, skipped: 0, failed: 0 };
   }
 
-  const pending = await db.audioBlobs.where('uploadStatus').notEqual('uploaded').toArray();
   let uploaded = 0;
   let skipped = 0;
   let failed = 0;
   let updatedAnyTake = false;
+  const attemptedFailedOrSkipped = new Set<string>();
 
-  for (const rec of pending) {
-    const byteSize = rec.blob?.size ?? rec.byteSize ?? 0;
-    if (!rec.blob || byteSize <= 0 || byteSize > MAX_AUDIO_UPLOAD_BYTES) {
-      skipped += 1;
-      continue;
+  do {
+    pendingUploadRequested = false;
+    const allPending = await db.audioBlobs.where('uploadStatus').notEqual('uploaded').toArray();
+    const pending = allPending.filter((r) => !attemptedFailedOrSkipped.has(r.mediaId));
+    if (pending.length === 0) {
+      break;
     }
 
-    try {
-      const take =
-        (await db.speakingTakes.where('mediaId').equals(rec.mediaId).first()) ??
-        (await db.speakingTakes.get(rec.mediaId));
-      const durationSec = take?.durationSec ?? 0;
-      const contentType = rec.mimeType || rec.blob.type || 'audio/webm';
-
-      const bodyBuffer =
-        typeof rec.blob.arrayBuffer === 'function'
-          ? await rec.blob.arrayBuffer()
-          : rec.blob;
-
-      const res = await cloudAuthedFetch(
-        `/api/v1/media/${encodeURIComponent(rec.mediaId)}`,
-        {
-          method: 'PUT',
-          headers: {
-            'Content-Type': contentType,
-            'X-Audio-Duration-Sec': String(durationSec),
-          },
-          body: bodyBuffer,
-        },
-        opts
-      );
-
-      if (!res.ok) {
-        failed += 1;
-        if (res.status === 401) break;
+    for (const rec of pending) {
+      const byteSize = rec.blob?.size ?? rec.byteSize ?? 0;
+      if (!rec.blob || byteSize <= 0 || byteSize > MAX_AUDIO_UPLOAD_BYTES) {
+        attemptedFailedOrSkipped.add(rec.mediaId);
+        skipped += 1;
         continue;
       }
 
-      const data = (await res.json()) as MediaPutResponse;
-      await db.audioBlobs.update(rec.mediaId, { uploadStatus: 'uploaded' });
+      try {
+        const take =
+          (await db.speakingTakes.where('mediaId').equals(rec.mediaId).first()) ??
+          (await db.speakingTakes.get(rec.mediaId));
+        const durationSec = take?.durationSec ?? 0;
+        const contentType = rec.mimeType || rec.blob.type || 'audio/webm';
 
-      if (typeof data.audioBytesUsed === 'number') {
-        const curSession = getCloudAuthSession();
-        if (curSession) {
-          updateCloudAuthSession({
-            user: {
-              ...curSession.user,
-              audioBytesUsed: data.audioBytesUsed,
+        const bodyBuffer =
+          typeof rec.blob.arrayBuffer === 'function'
+            ? await rec.blob.arrayBuffer()
+            : rec.blob;
+
+        const res = await cloudAuthedFetch(
+          `/api/v1/media/${encodeURIComponent(rec.mediaId)}`,
+          {
+            method: 'PUT',
+            headers: {
+              'Content-Type': contentType,
+              'X-Audio-Duration-Sec': String(durationSec),
             },
-          });
+            body: bodyBuffer,
+          },
+          opts
+        );
+
+        if (!res.ok) {
+          attemptedFailedOrSkipped.add(rec.mediaId);
+          failed += 1;
+          if (res.status === 401) break;
+          continue;
         }
-      }
 
-      if (take) {
-        await db.speakingTakes.update(take.takeId, {
-          remoteAudioKey: data.remoteAudioKey,
-          hasLocalBlob: true,
-          updatedAt: nextMonotonicTimestamp(take.updatedAt),
-        });
-        updatedAnyTake = true;
-      }
+        const data = (await res.json()) as MediaPutResponse;
+        await db.audioBlobs.update(rec.mediaId, { uploadStatus: 'uploaded' });
 
-      uploaded += 1;
-    } catch {
-      failed += 1;
+        if (typeof data.audioBytesUsed === 'number') {
+          const curSession = getCloudAuthSession();
+          if (curSession) {
+            updateCloudAuthSession({
+              user: {
+                ...curSession.user,
+                audioBytesUsed: data.audioBytesUsed,
+              },
+            });
+          }
+        }
+
+        if (take) {
+          await db.speakingTakes.update(take.takeId, {
+            remoteAudioKey: data.remoteAudioKey,
+            hasLocalBlob: true,
+            updatedAt: nextMonotonicTimestamp(take.updatedAt),
+          });
+          updatedAnyTake = true;
+        }
+
+        uploaded += 1;
+      } catch {
+        attemptedFailedOrSkipped.add(rec.mediaId);
+        failed += 1;
+      }
     }
-  }
+  } while (pendingUploadRequested && isCloudLoggedIn());
 
   if (updatedAnyTake && !opts?.skipPushAfterUpload && isCloudLoggedIn()) {
     try {
@@ -126,6 +147,77 @@ export async function uploadPendingAudioBlobs(
   }
 
   return { uploaded, skipped, failed };
+}
+
+export function uploadPendingAudioBlobs(
+  opts?: MediaUploadOptions
+): Promise<MediaUploadResult> {
+  if (inflightAudioUpload) {
+    pendingUploadRequested = true;
+    return inflightAudioUpload;
+  }
+  const run = runUploadPendingAudioBlobs(opts).finally(() => {
+    inflightAudioUpload = null;
+    pendingUploadRequested = false;
+  });
+  inflightAudioUpload = run;
+  return run;
+}
+
+export async function deleteRemoteAudioMedia(
+  mediaId: string,
+  opts?: CloudRequestOptions
+): Promise<boolean> {
+  if (!mediaId || !isCloudLoggedIn()) return false;
+  try {
+    const res = await cloudAuthedFetch(
+      `/api/v1/media/${encodeURIComponent(mediaId)}`,
+      { method: 'DELETE' },
+      opts
+    );
+    if (!res.ok) return false;
+    try {
+      const data = (await res.json()) as MediaDeleteResponse;
+      if (typeof data.audioBytesUsed === 'number') {
+        const curSession = getCloudAuthSession();
+        if (curSession) {
+          updateCloudAuthSession({
+            user: {
+              ...curSession.user,
+              audioBytesUsed: data.audioBytesUsed,
+            },
+          });
+        }
+      }
+    } catch {
+      // Non-JSON delete response is non-fatal
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function deleteRemoteAudioMediaBatch(
+  mediaIds: readonly string[],
+  opts?: CloudRequestOptions
+): Promise<number> {
+  if (!isCloudLoggedIn()) return 0;
+  const uniqueIds = Array.from(new Set(mediaIds.map((id) => (id || '').trim()).filter(Boolean)));
+  let deletedCount = 0;
+  for (const mediaId of uniqueIds) {
+    const ok = await deleteRemoteAudioMedia(mediaId, opts);
+    if (ok) deletedCount += 1;
+  }
+  return deletedCount;
+}
+
+export function triggerBackgroundAudioUploadIfLoggedIn(opts?: MediaUploadOptions): void {
+  if (!isCloudLoggedIn()) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  void uploadPendingAudioBlobs(opts).catch(() => {
+    // Non-blocking background R2 audio upload
+  });
 }
 
 export async function fetchRemoteAudioBlob(

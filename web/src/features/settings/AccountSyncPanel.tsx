@@ -101,7 +101,9 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
       void refreshCloudMe();
       playSuccessDing();
       onNotify(
-        `${successPrefix}已完成双向无损同步（上传 ${syncRes.pushed} 条 · 拉取 ${syncRes.pulled} 条）`
+        syncRes.switchedAccountCleared
+          ? `${successPrefix}检测到切换账号，已隔离旧账号本机数据并拉取云端数据（拉取 ${syncRes.pulled} 条）`
+          : `${successPrefix}已完成双向无损同步（上传 ${syncRes.pushed} 条 · 拉取 ${syncRes.pulled} 条）`
       );
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);

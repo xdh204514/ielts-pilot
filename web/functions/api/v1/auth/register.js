@@ -6,6 +6,7 @@ import {
   constantTimeEqual,
   formatPublicUser,
   generateRecoveryCode,
+  hashRecoveryCodePbkdf2,
   hashSecretPbkdf2,
   normalizeRecoveryCode,
   signJwt,
@@ -122,7 +123,7 @@ export async function onRequestPost(context) {
 
   const [passwordHash, recoveryCodeHash] = await Promise.all([
     hashSecretPbkdf2(password),
-    hashSecretPbkdf2(normalizedRecoveryCode),
+    hashRecoveryCodePbkdf2(normalizedRecoveryCode),
   ]);
 
   try {

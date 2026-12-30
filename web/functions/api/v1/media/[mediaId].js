@@ -211,6 +211,48 @@ export async function onRequestPut(context) {
   );
 }
 
+/**
+ * Normalizes all official Cloudflare R2 `R2Range` shapes:
+ * - `{ offset, length }` (bounded slice / mock)
+ * - `{ offset, end }` (inclusive end)
+ * - `{ offset }` (open-ended `bytes=offset-`)
+ * - `{ suffix }` (tail `bytes=-suffix`)
+ */
+export function normalizeR2Range(rangeObj, totalSize) {
+  if (!rangeObj || typeof rangeObj !== 'object' || !Number.isFinite(totalSize) || totalSize <= 0) {
+    return null;
+  }
+
+  let offset;
+  let length;
+
+  if (typeof rangeObj.suffix === 'number' && Number.isFinite(rangeObj.suffix)) {
+    if (rangeObj.suffix <= 0) return { unsatisfiable: true };
+    length = Math.min(totalSize, Math.floor(rangeObj.suffix));
+    offset = totalSize - length;
+  } else if (typeof rangeObj.offset === 'number' && Number.isFinite(rangeObj.offset)) {
+    offset = Math.floor(rangeObj.offset);
+    if (offset < 0 || offset >= totalSize) return { unsatisfiable: true };
+    if (typeof rangeObj.length === 'number' && Number.isFinite(rangeObj.length)) {
+      if (rangeObj.length <= 0) return { unsatisfiable: true };
+      length = Math.min(totalSize - offset, Math.floor(rangeObj.length));
+    } else if (typeof rangeObj.end === 'number' && Number.isFinite(rangeObj.end)) {
+      const clampedEnd = Math.min(totalSize - 1, Math.floor(rangeObj.end));
+      if (clampedEnd < offset) return { unsatisfiable: true };
+      length = clampedEnd - offset + 1;
+    } else {
+      length = totalSize - offset;
+    }
+  } else {
+    return null;
+  }
+
+  if (length <= 0 || offset < 0 || offset + length > totalSize) {
+    return { unsatisfiable: true };
+  }
+  return { unsatisfiable: false, offset, length, end: offset + length - 1 };
+}
+
 export async function onRequestGet(context) {
   const gate = await authenticateMediaRequest(context);
   if (!gate.ok) return gate.response;
@@ -219,9 +261,32 @@ export async function onRequestGet(context) {
   const { corsOrigin, auth, r2Key } = gate;
   const rangeHeader = request.headers.get('Range');
 
-  const obj = rangeHeader
-    ? await env.USER_AUDIO_BUCKET.get(r2Key, { range: request.headers })
-    : await env.USER_AUDIO_BUCKET.get(r2Key);
+  let obj = null;
+  try {
+    obj = rangeHeader
+      ? await env.USER_AUDIO_BUCKET.get(r2Key, { range: request.headers })
+      : await env.USER_AUDIO_BUCKET.get(r2Key);
+  } catch (err) {
+    // Real Cloudflare R2 throws on unsatisfiable Range requests (e.g. bytes=999999-)
+    if (rangeHeader) {
+      const head = await env.USER_AUDIO_BUCKET.head(r2Key).catch(() => null);
+      if (head) {
+        return new Response(null, {
+          status: 416,
+          headers: buildCorsHeaders(corsOrigin, {
+            'Content-Range': `bytes */${head.size}`,
+            ...(auth.refreshedToken ? { 'X-Auth-Refreshed-Token': auth.refreshedToken } : {}),
+          }),
+        });
+      }
+      return jsonResponse(
+        { error: 'MEDIA_NOT_FOUND', message: 'Audio asset not found' },
+        404,
+        corsOrigin
+      );
+    }
+    throw err;
+  }
 
   if (!obj) {
     return jsonResponse(
@@ -243,32 +308,32 @@ export async function onRequestGet(context) {
     ...(auth.refreshedToken ? { 'X-Auth-Refreshed-Token': auth.refreshedToken } : {}),
   };
 
-  if (rangeHeader && obj.rangeUnsatisfiable) {
-    return new Response(null, {
-      status: 416,
-      headers: buildCorsHeaders(corsOrigin, {
-        'Content-Range': `bytes */${obj.size}`,
-        ...(auth.refreshedToken ? { 'X-Auth-Refreshed-Token': auth.refreshedToken } : {}),
-      }),
-    });
-  }
+  if (rangeHeader) {
+    const normalizedRange = obj.rangeUnsatisfiable
+      ? { unsatisfiable: true }
+      : normalizeR2Range(obj.range, obj.size);
 
-  if (
-    rangeHeader &&
-    obj.range &&
-    typeof obj.range.offset === 'number' &&
-    typeof obj.range.length === 'number'
-  ) {
-    const { offset, length } = obj.range;
-    const end = offset + length - 1;
-    return new Response(obj.body, {
-      status: 206,
-      headers: buildCorsHeaders(corsOrigin, {
-        ...baseHeaders,
-        'Content-Range': `bytes ${offset}-${end}/${obj.size}`,
-        'Content-Length': String(length),
-      }),
-    });
+    if (normalizedRange?.unsatisfiable) {
+      return new Response(null, {
+        status: 416,
+        headers: buildCorsHeaders(corsOrigin, {
+          'Content-Range': `bytes */${obj.size}`,
+          ...(auth.refreshedToken ? { 'X-Auth-Refreshed-Token': auth.refreshedToken } : {}),
+        }),
+      });
+    }
+
+    if (normalizedRange) {
+      const { offset, length, end } = normalizedRange;
+      return new Response(obj.body, {
+        status: 206,
+        headers: buildCorsHeaders(corsOrigin, {
+          ...baseHeaders,
+          'Content-Range': `bytes ${offset}-${end}/${obj.size}`,
+          'Content-Length': String(length),
+        }),
+      });
+    }
   }
 
   return new Response(obj.body, {

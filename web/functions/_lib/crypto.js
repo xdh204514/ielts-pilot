@@ -4,7 +4,10 @@
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder();
 
-export const PBKDF2_ITERATIONS = 100_000;
+export const PBKDF2_PASSWORD_ITERATIONS = 60_000;
+export const PBKDF2_RECOVERY_ITERATIONS = 10_000;
+// Backward-compatible export alias (kept <= 60k so register/recover stay well within Cloudflare Free 10ms CPU limit)
+export const PBKDF2_ITERATIONS = PBKDF2_PASSWORD_ITERATIONS;
 export const PBKDF2_SALT_BYTES = 16;
 export const PBKDF2_HASH_BYTES = 32;
 export const JWT_DEFAULT_TTL_SECONDS = 30 * 86400;
@@ -80,11 +83,24 @@ async function derivePbkdf2(secret, saltBytes, iterations, keyBytes) {
   return new Uint8Array(bits);
 }
 
-export async function hashSecretPbkdf2(secret) {
+export async function hashSecretPbkdf2(secret, iterations = PBKDF2_PASSWORD_ITERATIONS) {
+  const safeIterations =
+    Number.isInteger(iterations) && iterations >= 10_000 && iterations <= 500_000
+      ? iterations
+      : PBKDF2_PASSWORD_ITERATIONS;
   const salt = new Uint8Array(PBKDF2_SALT_BYTES);
   globalThis.crypto.getRandomValues(salt);
-  const derived = await derivePbkdf2(secret, salt, PBKDF2_ITERATIONS, PBKDF2_HASH_BYTES);
-  return `pbkdf2_sha256$${PBKDF2_ITERATIONS}$${toBase64Url(salt)}$${toBase64Url(derived)}`;
+  const derived = await derivePbkdf2(secret, salt, safeIterations, PBKDF2_HASH_BYTES);
+  return `pbkdf2_sha256$${safeIterations}$${toBase64Url(salt)}$${toBase64Url(derived)}`;
+}
+
+/**
+ * 12-char CSPRNG recovery codes drawn from 32 unambiguous symbols carry 32^12 = 2^60 bits of pure entropy.
+ * Using 10,000 PBKDF2 iterations keeps register (70k total) & recover-password (80k total) safely under
+ * Cloudflare Workers Free tier's 10ms CPU budget while remaining 100% compatible with verifySecretPbkdf2.
+ */
+export async function hashRecoveryCodePbkdf2(normalizedCode) {
+  return hashSecretPbkdf2(normalizedCode, PBKDF2_RECOVERY_ITERATIONS);
 }
 
 export async function verifySecretPbkdf2(secret, storedHash) {

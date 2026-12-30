@@ -7,6 +7,7 @@ import {
   hydrateProfileV9Defaults,
 } from '../src/db/db';
 import { replayCardFromLogs } from '../src/engine/fsrsScheduler';
+import { saveSpeakingTakeWithRetention } from '../src/features/speaking/speakingTimer';
 import {
   CLOUD_AUTH_STORAGE_KEY,
   getCloudAuthToken,
@@ -32,6 +33,8 @@ import {
 } from './helpers/mockCloudflareEnv';
 // @ts-expect-error Cloudflare Pages Function JS module
 import { resetRateLimitsForTests } from '../functions/_lib/http.js';
+// @ts-expect-error Cloudflare Pages Function JS module
+import { normalizeR2Range, onRequestGet as mediaOnRequestGet } from '../functions/api/v1/media/[mediaId].js';
 
 interface DeviceSnapshot {
   localStorageRaw: string | null;
@@ -571,5 +574,195 @@ describe('PR-4.1 — Cloud Sync Convergence (Mac ⇄ iPad Offline Edits, Cmd+Z R
       headers: { Authorization: `Bearer ${regB.token}` },
     });
     expect(hijackResp.status).toBe(404);
+  });
+
+  it('5) auto-uploads daily speaking takes to R2 via syncNow/saveSpeakingTakeWithRetention and deletes pruned R2 orphans', async () => {
+    const reg = await registerCloudAccount({
+      account: 'daily_speaker',
+      password: 'Password123!',
+    });
+    installSyncOutboxHooks();
+
+    // Save 3 takes with keepLatest=2: #1 gets auto-pinned, #2 is unpinned, #3 is unpinned.
+    // Then saving #4 with keepLatest=2 prunes #2 (not #1 because pinned!) and MUST delete #2 from R2!
+    const mkBlob = (fill: number) => new Blob([new Uint8Array(32).fill(fill)], { type: 'audio/webm' });
+
+    const t1 = await saveSpeakingTakeWithRetention({
+      topicId: 'topic_daily_r2',
+      slotKey: 'p2',
+      blob: mkBlob(1),
+      mimeType: 'audio/webm',
+      durationSec: 12,
+      keepLatest: 2,
+      recordedAt: 1_798_800_001_000,
+    });
+    const t2 = await saveSpeakingTakeWithRetention({
+      topicId: 'topic_daily_r2',
+      slotKey: 'p2',
+      blob: mkBlob(2),
+      mimeType: 'audio/webm',
+      durationSec: 14,
+      keepLatest: 2,
+      recordedAt: 1_798_800_002_000,
+    });
+    const t3 = await saveSpeakingTakeWithRetention({
+      topicId: 'topic_daily_r2',
+      slotKey: 'p2',
+      blob: mkBlob(3),
+      mimeType: 'audio/webm',
+      durationSec: 16,
+      keepLatest: 2,
+      recordedAt: 1_798_800_003_000,
+    });
+
+    // Wait for background uploads or invoke syncNow() (which now includes media upload by default!)
+    await syncNow();
+    await new Promise((r) => setTimeout(r, 60));
+
+    const key1 = `users/${reg.user.userId}/audio/${t1.mediaId}`;
+    const key2 = `users/${reg.user.userId}/audio/${t2.mediaId}`;
+    const key3 = `users/${reg.user.userId}/audio/${t3.mediaId}`;
+    expect(env.USER_AUDIO_BUCKET.store.has(key1)).toBe(true);
+    expect(env.USER_AUDIO_BUCKET.store.has(key2)).toBe(true);
+    expect(env.USER_AUDIO_BUCKET.store.has(key3)).toBe(true);
+    expect((await db.speakingTakes.get(t2.takeId))?.remoteAudioKey).toBe(key2);
+
+    // Save #4 -> prunes unpinned #2 locally AND fires DELETE /api/v1/media/:t2 to reclaim R2 orphan!
+    const t4 = await saveSpeakingTakeWithRetention({
+      topicId: 'topic_daily_r2',
+      slotKey: 'p2',
+      blob: mkBlob(4),
+      mimeType: 'audio/webm',
+      durationSec: 18,
+      keepLatest: 2,
+      recordedAt: 1_798_800_004_000,
+    });
+    await new Promise((r) => setTimeout(r, 80));
+
+    const key4 = `users/${reg.user.userId}/audio/${t4.mediaId}`;
+    expect(env.USER_AUDIO_BUCKET.store.has(key2)).toBe(false); // R2 orphan reclaimed!
+    expect(env.USER_AUDIO_BUCKET.store.has(key1)).toBe(true); // Pinned baseline preserved
+    expect(env.USER_AUDIO_BUCKET.store.has(key3)).toBe(true);
+    expect(env.USER_AUDIO_BUCKET.store.has(key4)).toBe(true); // Newly recorded take auto-uploaded!
+
+    const userRow = env.DB.raw
+      .prepare('SELECT audio_bytes_used FROM users WHERE user_id = ?')
+      .get(reg.user.userId) as { audio_bytes_used: number };
+    expect(userRow.audio_bytes_used).toBe(96); // 3 * 32 bytes, NOT 4 * 32!
+  });
+
+  it('6) normalizes all official Cloudflare R2 Range shapes and maps thrown R2 range errors to 416', async () => {
+    // Official R2Range shapes: { offset, length }, { offset, end }, { offset }, { suffix }
+    expect(normalizeR2Range({ offset: 0, length: 16 }, 64)).toEqual({
+      unsatisfiable: false,
+      offset: 0,
+      length: 16,
+      end: 15,
+    });
+    expect(normalizeR2Range({ offset: 10, end: 19 }, 64)).toEqual({
+      unsatisfiable: false,
+      offset: 10,
+      length: 10,
+      end: 19,
+    });
+    expect(normalizeR2Range({ offset: 50 }, 64)).toEqual({
+      unsatisfiable: false,
+      offset: 50,
+      length: 14,
+      end: 63,
+    });
+    expect(normalizeR2Range({ suffix: 10 }, 64)).toEqual({
+      unsatisfiable: false,
+      offset: 54,
+      length: 10,
+      end: 63,
+    });
+    expect(normalizeR2Range({ offset: 100 }, 64)).toEqual({ unsatisfiable: true });
+
+    // Real Cloudflare R2 throws an error when Range is unsatisfiable -> handler must catch & return 416!
+    const reg = await registerCloudAccount({
+      account: 'r2_throw_tester',
+      password: 'Password123!',
+    });
+    const throwingR2 = {
+      async get() {
+        throw new Error('The requested range is not satisfiable');
+      },
+      async head() {
+        return { size: 64 };
+      },
+    };
+    const fakeReq = new Request('https://ielts.204514.xyz/api/v1/media/take_range_err', {
+      method: 'GET',
+      headers: {
+        Origin: 'https://ielts.204514.xyz',
+        Authorization: `Bearer ${reg.token}`,
+        Range: 'bytes=9999-10000',
+      },
+    });
+    const resp = await mediaOnRequestGet({
+      request: fakeReq,
+      env: { ...env, USER_AUDIO_BUCKET: throwingR2 },
+      params: { mediaId: 'take_range_err' },
+    });
+    expect(resp.status).toBe(416);
+    expect(resp.headers.get('Content-Range')).toBe('bytes */64');
+  });
+
+  it('7) blocks cross-account local history contamination when switching cloud accounts in the same browser', async () => {
+    const t0 = 1_798_900_000_000;
+    await db.profile.put(
+      hydrateProfileV9Defaults({
+        deviceId: 'shared-mac-browser',
+        importedPacks: [
+          { packId: 'starter_public', packName: 'Starter', version: '9.1.1', importedAt: t0 },
+        ],
+        updatedAt: t0,
+      })
+    );
+    await db.fsrsCards.put(makeSampleCard('vocab:user_a_secret_card', t0));
+    await db.writingDrafts.put({
+      draftId: 'user_a_private_essay',
+      taskType: 'task2',
+      promptTitle: 'User A Essay',
+      content: 'This belongs strictly to User A.',
+      wordCount: 6,
+      updatedAt: t0,
+    });
+
+    // User A logs in & claims local history
+    const regA = await registerCloudAccount({
+      account: 'account_alpha',
+      password: 'Password123!',
+    });
+    await claimAndInitialSync({ skipMediaSync: true });
+    expect((await db.profile.get('singleton'))?.userId).toBe(regA.user.userId);
+
+    // User A logs out -> offline-first keeps User A's local data on disk
+    logoutCloudAccount();
+    expect(await db.fsrsCards.get('vocab:user_a_secret_card')).toBeTruthy();
+
+    // User B registers & logs in on the SAME browser -> MUST NOT push User A's records into User B!
+    const regB = await registerCloudAccount({
+      account: 'account_beta',
+      password: 'Password123!',
+    });
+    const claimB = await claimAndInitialSync({ skipMediaSync: true });
+    expect(claimB.switchedAccountCleared).toBe(true);
+    expect(claimB.pushed).toBe(0);
+
+    // D1 for User B MUST contain 0 records from User A!
+    const userBRows = env.DB.raw
+      .prepare('SELECT COUNT(*) AS cnt FROM sync_entities WHERE user_id = ?')
+      .get(regB.user.userId) as { cnt: number };
+    expect(userBRows.cnt).toBe(0);
+
+    // Local Dexie now cleanly belongs to User B (User A's card/draft cleared; deviceId & importedPacks preserved!)
+    expect(await db.fsrsCards.get('vocab:user_a_secret_card')).toBeUndefined();
+    expect(await db.writingDrafts.get('user_a_private_essay')).toBeUndefined();
+    const profB = await db.profile.get('singleton');
+    expect(profB?.userId).toBe(regB.user.userId);
+    expect(profB?.deviceId).toBe('shared-mac-browser');
+    expect(profB?.importedPacks).toHaveLength(1);
   });
 });
