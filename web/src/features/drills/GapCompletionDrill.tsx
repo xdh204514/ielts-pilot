@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AlertTriangle, ArrowRight, BookOpen, FileText } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
@@ -110,7 +111,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
     return lines.map((line, lIdx) => {
       const parts = line.split(/(\[\d+\])/g);
       return (
-        <div key={lIdx} className="leading-loose">
+        <div key={lIdx} className="leading-[2.15]">
           {parts.map((part, pIdx) => {
             const m = part.match(/^\[(\d+)\]$/);
             if (!m) return <LookupText key={pIdx} text={part} />;
@@ -119,16 +120,19 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
             const wasRight = lockedRight[slotIdx];
             const overLim = overLimitSlots[slotIdx];
 
-            let borderCls = 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900';
+            let borderCls =
+              'bg-[var(--surface-card)] border-[var(--border-strong)] text-[var(--ink-primary)] focus:border-[var(--brand-text)] focus:ring-2 focus:ring-[var(--brand-primary)]/20';
             if (isFinal || status === 'retry') {
               borderCls = wasRight
-                ? 'border-emerald-500 bg-emerald-500/12 text-emerald-800 dark:text-emerald-300 font-extrabold'
-                : 'border-rose-500 bg-rose-500/12 text-rose-700 font-bold';
+                ? 'border-[var(--status-success)]/60 bg-[var(--status-success)]/[0.06] text-[var(--status-success)] font-medium'
+                : 'border-[var(--status-danger)]/60 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]';
             }
 
             return (
-              <span key={pIdx} className="inline-flex items-center gap-1 mx-1 align-middle">
-                <span className="text-[10px] font-mono font-bold text-slate-400">({slotIdx + 1})</span>
+              <span key={pIdx} className="inline-flex flex-wrap items-center gap-1.5 mx-1 align-middle">
+                <span className="text-xs font-sans font-mono font-medium text-[var(--ink-muted)]">
+                  ({slotIdx + 1})
+                </span>
                 <input
                   type="text"
                   value={inputs[slotIdx] || ''}
@@ -146,16 +150,18 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
                       handleSubmit();
                     }
                   }}
-                  className={`w-36 sm:w-44 px-2.5 py-1 rounded-lg border font-mono text-base focus:outline-none focus:border-blue-600 ${borderCls}`}
+                  className={`w-40 sm:w-48 min-h-[42px] px-3 py-1.5 rounded-[10px] border text-[16px] font-editorial-serif focus:outline-none transition ${borderCls}`}
                 />
                 {overLim && (
-                  <span className="text-[11px] font-extrabold text-rose-600">
-                    ⚠️ 超字数在考试中零分
+                  <span className="inline-flex items-center gap-1 font-sans text-xs font-medium text-[var(--status-warning)]">
+                    <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>超字数在考试中零分</span>
                   </span>
                 )}
                 {isFinal && !wasRight && (
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-extrabold">
-                    → {drill.answers[slotIdx]?.[0]}
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--status-success)]/[0.1] text-[var(--status-success)] font-editorial-serif text-[15px] font-medium">
+                    <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>{drill.answers[slotIdx]?.[0]}</span>
                   </span>
                 )}
               </span>
@@ -167,13 +173,13 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
   };
 
   return (
-    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
-      <div className="space-y-2">
+    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+      <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600/12 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
+          <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
             微练 {drillIndex + 1} · {drill.title || VARIANT_LABELS[drill.variant]}
           </span>
-          <span className="px-2.5 py-0.5 rounded-lg bg-rose-500/12 text-rose-700 dark:text-rose-300 font-mono text-xs font-extrabold">
+          <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] border border-[var(--border-hairline)] font-mono text-xs font-medium text-[var(--ink-primary)]">
             字数限制: {drill.wordLimit}
           </span>
         </div>
@@ -190,34 +196,49 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
       </div>
 
       {drill.source === 'reading' && drill.passage && (
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-serif text-xs sm:text-sm leading-relaxed">
+        <div className="pb-5 border-b border-[var(--border-hairline)] font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)]">
           <LookupText text={drill.passage} />
         </div>
       )}
 
-      <div className="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 font-serif text-xs sm:text-sm space-y-2">
+      <div className="font-editorial-serif text-[16.5px] sm:text-[17px] text-[var(--ink-primary)] space-y-3">
         {renderTemplateWithGaps()}
       </div>
 
       {Object.values(overLimitSlots).some(Boolean) && (
-        <div className="p-3 rounded-xl bg-rose-500/12 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 font-bold">
-          🚨 检测到超字数答案：超字数在考试中零分！本题严格要求 <code>{drill.wordLimit}</code>。
+        <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] flex items-start gap-2">
+          <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]" aria-hidden="true" />
+          <span>
+            检测到超字数答案：超字数在考试中零分。本题严格要求{' '}
+            <code className="font-mono font-medium">{drill.wordLimit}</code>。
+          </span>
         </div>
       )}
 
       {isFinal && drill.explanation && (
-        <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
-          💡 <LookupText text={drill.explanation} />
+        <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-text)]">
+            <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>原词定位解析</span>
+          </div>
+          <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <LookupText text={drill.explanation} />
+          </p>
         </div>
       )}
 
       {isFinal && drill.audioScript && (
-        <details className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
-          <summary className="font-bold cursor-pointer">📜 查看本段听力录音原文</summary>
-          <div className="mt-2 space-y-1 font-serif text-slate-600 dark:text-slate-300">
+        <details className="pt-4 border-t border-[var(--border-hairline)]">
+          <summary className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer select-none">
+            <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>查看本段听力录音原文</span>
+          </summary>
+          <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2 font-editorial-serif text-[15.5px] leading-[1.7] text-[var(--ink-primary)]">
             {drill.audioScript.map((line, i) => (
               <p key={i}>
-                <strong className="font-sans">Speaker {line.speaker}:</strong>{' '}
+                <strong className="font-sans text-xs font-mono font-semibold text-[var(--ink-secondary)] mr-2">
+                  Speaker {line.speaker}:
+                </strong>
                 <LookupText text={line.text} />
               </p>
             ))}
@@ -225,13 +246,13 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
         </details>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div>
           {attempts >= 1 && !isFinal && (
             <button
               type="button"
               onClick={handleGiveUp}
-              className="text-xs text-rose-500 hover:underline font-semibold"
+              className="min-h-[40px] px-2 text-xs text-[var(--status-danger)] hover:underline font-medium"
             >
               放弃并揭晓原词答案（排入课末重练）
             </button>
@@ -241,7 +262,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
           <button
             type="button"
             onClick={handleRetry}
-            className="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold"
+            className="min-h-[44px] px-5 py-2 rounded-[10px] border border-[var(--status-warning)]/50 bg-[var(--status-warning)]/[0.08] text-[var(--status-warning)] text-sm font-medium transition active:scale-[0.99]"
           >
             重填错误空位（暂不揭晓答案 · 剩 1 次机会）
           </button>
@@ -251,7 +272,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
               type="button"
               disabled={!allNonEmpty}
               onClick={handleSubmit}
-              className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
+              className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-40 text-white text-sm font-medium transition active:scale-[0.99]"
             >
               {attempts >= 1 ? '提交第二次填写' : '核对字数与拼写'}
             </button>

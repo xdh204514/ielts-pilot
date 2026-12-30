@@ -57,8 +57,8 @@ export const VocabStudioView: React.FC<VocabStudioViewProps> = ({
   ];
 
   return (
-    <div data-foundation-studio="vocab" className="space-y-4">
-      <div className="border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+    <div data-foundation-studio="vocab" className="space-y-5">
+      <div className="border-b border-[var(--border-hairline)] overflow-x-auto">
         <div className="flex items-center gap-1 min-w-max">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
@@ -68,10 +68,10 @@ export const VocabStudioView: React.FC<VocabStudioViewProps> = ({
                 type="button"
                 data-vocab-studio-tab={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3.5 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 -mb-px transition whitespace-nowrap ${
+                className={`min-h-[42px] px-3.5 py-2.5 text-sm font-medium border-b-2 -mb-px transition whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   active
-                    ? 'border-blue-600 text-blue-600 dark:text-blue-400'
-                    : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'border-[var(--brand-primary)] text-[var(--brand-text)]'
+                    : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {tab.label}
@@ -100,13 +100,25 @@ export const VocabStudioView: React.FC<VocabStudioViewProps> = ({
       )}
 
       {activeTab === 'roots' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 45 词根族...</div>}>
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
+              加载 45 词根族...
+            </div>
+          }
+        >
           <RootsWorkshopView onNotify={onNotify} />
         </Suspense>
       )}
 
       {activeTab === 'paraphrase' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载英英同义替换...</div>}>
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
+              加载英英同义替换...
+            </div>
+          }
+        >
           <ParaphraseReflexView onNotify={onNotify} />
         </Suspense>
       )}

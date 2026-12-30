@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AlertTriangle, BookOpen, CheckCircle2, Compass, EyeOff } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
@@ -68,9 +69,9 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
   };
 
   return (
-    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
-      <div className="space-y-2">
-        <span className="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 text-xs font-extrabold">
+    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+      <div className="space-y-3">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · 语法预判 + 语境听写
         </span>
         <DrillAudioBar
@@ -83,27 +84,39 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
       </div>
 
       {drill.grammarTip && (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {!isLocked && (
             <button
               type="button"
               onClick={() => setShowGrammarTip((v) => !v)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-amber-400 transition"
+              className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] transition"
             >
-              {showGrammarTip ? '🙈 隐藏审题预判' : '🧭 查看审题预判提示'}
+              {showGrammarTip ? (
+                <>
+                  <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>隐藏审题预判</span>
+                </>
+              ) : (
+                <>
+                  <Compass className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>查看审题预判提示</span>
+                </>
+              )}
             </button>
           )}
           {(showGrammarTip || isLocked) && (
-            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
-              🧭 <strong>考场先审题预判：</strong>
+            <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed">
+              <strong className="font-semibold text-[var(--ink-primary)]">考场先审题预判：</strong>
               {drill.grammarTip}
             </div>
           )}
         </div>
       )}
 
-      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-serif leading-loose flex flex-wrap items-center gap-2">
-        <span><LookupText text={drill.contextBefore} /></span>
+      <div className="py-3 border-y border-[var(--border-hairline)] font-editorial-serif text-[16.5px] sm:text-[17px] leading-[2.1] text-[var(--ink-primary)] flex flex-wrap items-center gap-2.5">
+        <span>
+          <LookupText text={drill.contextBefore} />
+        </span>
         <input
           type="text"
           value={input}
@@ -123,24 +136,26 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
           autoCapitalize="off"
           spellCheck={false}
           placeholder="听音填入答案词..."
-          className={`px-3 py-1 rounded-xl border-2 font-mono text-base w-44 focus:outline-none ${
+          className={`min-h-[42px] w-48 px-3.5 py-1.5 rounded-[10px] border text-[16px] font-editorial-serif focus:outline-none transition ${
             status === 'solved'
-              ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold'
+              ? 'border-[var(--status-success)]/60 bg-[var(--status-success)]/[0.06] text-[var(--status-success)] font-medium'
               : status === 'retry' || status === 'revealed'
-                ? 'border-rose-500 bg-rose-500/10 text-rose-600'
-                : 'border-blue-500/50 bg-white dark:bg-slate-900 focus:border-blue-600'
+                ? 'border-[var(--status-danger)]/60 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]'
+                : 'bg-[var(--surface-card)] border-[var(--border-strong)] text-[var(--ink-primary)] focus:border-[var(--brand-text)] focus:ring-2 focus:ring-[var(--brand-primary)]/20'
           }`}
         />
-        <span><LookupText text={drill.contextAfter} /></span>
+        <span>
+          <LookupText text={drill.contextAfter} />
+        </span>
       </div>
 
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           {attempts >= 1 && !isLocked && (
             <button
               type="button"
               onClick={handleGiveUp}
-              className="text-xs text-rose-500 hover:underline font-semibold"
+              className="min-h-[40px] px-2 text-xs text-[var(--status-danger)] hover:underline font-medium"
             >
               放弃并查看答案（排入课末重练）
             </button>
@@ -150,28 +165,42 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
           type="button"
           disabled={!input.trim() || isLocked}
           onClick={handleCheck}
-          className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
+          className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-40 text-white text-sm font-medium transition active:scale-[0.99]"
         >
           {attempts >= 1 && !isLocked ? '第二次核对拼写' : '核对拼写'}
         </button>
       </div>
 
       {status === 'retry' && (
-        <div className="p-3 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 font-semibold">
-          ⚠️ 拼写或单复数词尾有误，请结合审题语法线索重听再试一次（暂不揭晓答案）
+        <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] flex items-start gap-2">
+          <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]" aria-hidden="true" />
+          <span>拼写或单复数词尾有误，请结合审题语法线索重听再试一次（暂不揭晓答案）</span>
         </div>
       )}
 
       {status === 'solved' && (
-        <div className="p-3.5 rounded-xl border bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">
-          ✅ 拼写完全准确！标准答案：<LookupText text={drill.answers[0]} />
+        <div className="border-l-2 border-[var(--status-success)] pl-4 py-1 text-sm text-[var(--status-success)] flex items-center gap-2 font-medium">
+          <CheckCircle2 className="w-4 h-4 shrink-0 stroke-[1.75]" aria-hidden="true" />
+          <span>
+            拼写完全准确 · 标准答案：
+            <span className="font-editorial-serif text-base ml-1">
+              <LookupText text={drill.answers[0]} />
+            </span>
+          </span>
         </div>
       )}
 
       {status === 'revealed' && (
-        <div className="p-3.5 rounded-xl border bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-200 text-xs space-y-1.5">
-          <div className="font-extrabold">
-            💡 标准拼写揭晓（已排入课末重练）：<LookupText text={drill.answers[0]} />
+        <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2">
+          <div className="inline-flex flex-wrap items-center gap-1.5 text-sm text-[var(--ink-primary)] font-medium">
+            <BookOpen
+              className="w-4 h-4 shrink-0 stroke-[1.75] text-[var(--brand-text)]"
+              aria-hidden="true"
+            />
+            <span>标准拼写揭晓（已排入课末重练）：</span>
+            <span className="font-editorial-serif text-base font-semibold">
+              <LookupText text={drill.answers[0]} />
+            </span>
           </div>
           {diff && (
             <div className="font-mono text-sm tracking-wide">
@@ -180,10 +209,10 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
                   key={i}
                   className={
                     op.type === 'eq'
-                      ? 'text-emerald-600 dark:text-emerald-400'
+                      ? 'text-[var(--status-success)]'
                       : op.type === 'missing'
-                        ? 'px-0.5 underline decoration-2 text-amber-600 dark:text-amber-300 font-extrabold'
-                        : 'line-through text-rose-500'
+                        ? 'px-0.5 underline decoration-2 text-[var(--status-warning)] font-semibold'
+                        : 'line-through text-[var(--status-danger)]'
                   }
                 >
                   {op.type === 'missing' ? `[漏:${op.ch}]` : op.ch}

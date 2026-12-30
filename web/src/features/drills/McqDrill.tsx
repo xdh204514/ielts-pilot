@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, BookOpen, CheckCircle2, FileText } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
@@ -16,6 +17,8 @@ interface McqDrillProps {
   attemptNumber?: number;
   onResult: (result: DrillResult) => void;
 }
+
+const OPTION_KEYS = 'ABCDEFGHIJKL';
 
 export const McqDrill: React.FC<McqDrillProps> = ({
   drill,
@@ -157,9 +160,9 @@ export const McqDrill: React.FC<McqDrillProps> = ({
   };
 
   return (
-    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
-      <div className="space-y-2">
-        <span className="inline-block px-2.5 py-0.5 rounded-lg bg-blue-600/12 text-blue-700 dark:text-blue-300 text-xs font-extrabold">
+    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+      <div className="space-y-3">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · {drill.title}
         </span>
         {hasAudio && (
@@ -174,46 +177,73 @@ export const McqDrill: React.FC<McqDrillProps> = ({
       </div>
 
       {drill.passage && (
-        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-serif text-xs sm:text-sm leading-relaxed">
-          {drill.passage}
+        <div className="pb-5 border-b border-[var(--border-hairline)] font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)]">
+          <LookupText text={drill.passage} />
         </div>
       )}
 
       {drill.kind === 'mcq_single' ? (
-        <div className="space-y-3 text-xs">
+        <div className="divide-y divide-[var(--border-hairline)]">
           {preparedSingle.map((q, qIdx) => {
             const picked = singleChoices[qIdx];
             const wasRight = singleLockedRight[qIdx];
             const locked = isFinal || status === 'retry' || Boolean(wasRight);
 
             return (
-              <div
-                key={qIdx}
-                className="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/60 space-y-2"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-xs sm:text-sm">
-                    Q{qIdx + 1}. <LookupText text={q.prompt} />
-                  </span>
+              <div key={qIdx} className="py-5 first:pt-0 last:pb-0 space-y-3.5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.65] text-[var(--ink-primary)]">
+                    <span className="font-sans font-mono text-xs font-medium text-[var(--ink-muted)] mr-2">
+                      Q{qIdx + 1}.
+                    </span>
+                    <LookupText text={q.prompt} />
+                  </div>
                   {status === 'retry' && (
-                    <span className={`font-extrabold ${wasRight ? 'text-emerald-600' : 'text-rose-600'}`}>
-                      {wasRight ? '✓ 已锁定' : '✗ 有误（暂不揭晓）'}
+                    <span
+                      className={`inline-flex items-center gap-1 text-xs font-medium shrink-0 ${
+                        wasRight ? 'text-[var(--status-success)]' : 'text-[var(--status-danger)]'
+                      }`}
+                    >
+                      {wasRight ? (
+                        <>
+                          <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>已锁定</span>
+                        </>
+                      ) : (
+                        <>
+                          <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>有误（暂不揭晓）</span>
+                        </>
+                      )}
                     </span>
                   )}
                 </div>
-                <div className="space-y-1.5">
+
+                <div className="space-y-2">
                   {q.displayOptions.map((opt, oIdx) => {
                     const isChosen = picked === oIdx;
                     const isRight = q.displayCorrectIndex === oIdx;
-                    let cls = 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900';
+                    let rowCls =
+                      'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]';
                     if (isFinal) {
-                      if (isRight) cls = 'border-emerald-500 bg-emerald-500/12 text-emerald-800 dark:text-emerald-300 font-bold';
-                      else if (isChosen) cls = 'border-rose-500 bg-rose-500/12 text-rose-700';
+                      if (isRight) {
+                        rowCls =
+                          'border-[var(--status-success)]/50 bg-[var(--status-success)]/[0.06] text-[var(--status-success)]';
+                      } else if (isChosen) {
+                        rowCls =
+                          'border-[var(--status-danger)]/50 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]';
+                      }
                     } else if (status === 'retry') {
-                      if (isChosen && wasRight) cls = 'border-emerald-500 bg-emerald-500/12 text-emerald-800 font-bold';
-                      else if (isChosen) cls = 'border-rose-500 bg-rose-500/12 text-rose-700 font-bold';
+                      if (isChosen && wasRight) {
+                        rowCls =
+                          'border-[var(--status-success)]/50 bg-[var(--status-success)]/[0.06] text-[var(--status-success)]';
+                      } else if (isChosen) {
+                        rowCls =
+                          'border-[var(--status-danger)]/50 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]';
+                      }
                     } else if (isChosen) {
-                      cls = 'border-blue-600 bg-blue-600/10 text-blue-800 dark:text-blue-300 font-bold';
+                      rowCls =
+                        'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]';
                     }
 
                     return (
@@ -226,16 +256,28 @@ export const McqDrill: React.FC<McqDrillProps> = ({
                           playKeyClick();
                           setSingleChoices((prev) => ({ ...prev, [qIdx]: oIdx }));
                         }}
-                        className={`w-full p-2.5 rounded-lg border text-left transition ${cls}`}
+                        className={`w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
                       >
-                        {opt}
+                        <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
+                          {OPTION_KEYS[oIdx] || oIdx + 1}
+                        </span>
+                        <span className="text-[15px] leading-relaxed font-editorial-serif">
+                          {opt}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
+
                 {isFinal && (
-                  <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-slate-700 dark:text-slate-200 leading-relaxed">
-                    💡 <LookupText text={q.explanation} />
+                  <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-text)]">
+                      <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>证据定位解析</span>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      <LookupText text={q.explanation} />
+                    </p>
                   </div>
                 )}
               </div>
@@ -244,26 +286,36 @@ export const McqDrill: React.FC<McqDrillProps> = ({
         </div>
       ) : (
         preparedMulti && (
-          <div className="space-y-2.5 text-xs">
-            <div className="flex items-center justify-between gap-2">
-              <div className="font-bold text-xs sm:text-sm"><LookupText text={drill.prompt} /></div>
-              <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-extrabold shrink-0">
+          <div className="space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.65] text-[var(--ink-primary)]">
+                <LookupText text={drill.prompt} />
+              </div>
+              <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] shrink-0">
                 已选 {multiPicked.length} / {drill.choose} 项
               </span>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               {preparedMulti.options.map((opt, oIdx) => {
                 const isChosen = multiPicked.includes(oIdx);
                 const isRight = preparedMulti.correctSet.has(oIdx);
-                let cls = 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950';
+                let rowCls =
+                  'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]';
                 if (isFinal) {
-                  if (isRight) cls = 'border-emerald-500 bg-emerald-500/12 text-emerald-800 dark:text-emerald-300 font-bold';
-                  else if (isChosen) cls = 'border-rose-500 bg-rose-500/12 text-rose-700';
+                  if (isRight) {
+                    rowCls =
+                      'border-[var(--status-success)]/50 bg-[var(--status-success)]/[0.06] text-[var(--status-success)]';
+                  } else if (isChosen) {
+                    rowCls =
+                      'border-[var(--status-danger)]/50 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]';
+                  }
                 } else if (status === 'retry' && isChosen) {
-                  cls = 'border-amber-500 bg-amber-500/12 text-amber-800 dark:text-amber-300 font-bold';
+                  rowCls =
+                    'border-[var(--status-warning)]/50 bg-[var(--status-warning)]/[0.06] text-[var(--status-warning)]';
                 } else if (isChosen) {
-                  cls = 'border-blue-600 bg-blue-600/10 text-blue-800 dark:text-blue-300 font-bold';
+                  rowCls =
+                    'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]';
                 }
 
                 return (
@@ -279,22 +331,39 @@ export const McqDrill: React.FC<McqDrillProps> = ({
                         return [...prev, oIdx];
                       });
                     }}
-                    className={`w-full p-3 rounded-xl border text-left transition ${cls}`}
+                    className={`w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
                   >
-                    {opt}
+                    <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
+                      {OPTION_KEYS[oIdx] || oIdx + 1}
+                    </span>
+                    <span className="text-[15px] leading-relaxed font-editorial-serif">
+                      {opt}
+                    </span>
                   </button>
                 );
               })}
             </div>
 
             {status === 'retry' && (
-              <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-700 dark:text-rose-300 font-semibold">
-                多选组合未全对（暂不揭晓正确项），请重听对话排除转折否定干扰项！
+              <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] flex items-start gap-2">
+                <AlertTriangle
+                  className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]"
+                  aria-hidden="true"
+                />
+                <span>
+                  多选组合未全对（暂不揭晓正确项），请重听对话排除转折否定干扰项。
+                </span>
               </div>
             )}
             {isFinal && drill.explanation && (
-              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-slate-700 dark:text-slate-200 leading-relaxed">
-                💡 <LookupText text={drill.explanation} />
+              <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-text)]">
+                  <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>证据定位解析</span>
+                </div>
+                <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  <LookupText text={drill.explanation} />
+                </p>
               </div>
             )}
           </div>
@@ -302,12 +371,17 @@ export const McqDrill: React.FC<McqDrillProps> = ({
       )}
 
       {isFinal && drill.audioScript && (
-        <details className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
-          <summary className="font-bold cursor-pointer">📜 查看对话录音原文（核对转折与同义改写）</summary>
-          <div className="mt-2 space-y-1 font-serif text-slate-600 dark:text-slate-300">
+        <details className="pt-4 border-t border-[var(--border-hairline)]">
+          <summary className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer select-none">
+            <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>查看对话录音原文（核对转折与同义改写）</span>
+          </summary>
+          <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2 font-editorial-serif text-[15.5px] leading-[1.7] text-[var(--ink-primary)]">
             {drill.audioScript.map((line, i) => (
               <p key={i}>
-                <strong className="font-sans">Speaker {line.speaker}:</strong>{' '}
+                <strong className="font-sans text-xs font-mono font-semibold text-[var(--ink-secondary)] mr-2">
+                  Speaker {line.speaker}:
+                </strong>
                 <LookupText text={line.text} />
               </p>
             ))}
@@ -315,13 +389,13 @@ export const McqDrill: React.FC<McqDrillProps> = ({
         </details>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div>
           {attempts >= 1 && !isFinal && (
             <button
               type="button"
               onClick={handleGiveUp}
-              className="text-xs text-rose-500 hover:underline font-semibold"
+              className="min-h-[40px] px-2 text-xs font-medium text-[var(--status-danger)] hover:underline"
             >
               放弃并查看解析（排入课末重练）
             </button>
@@ -331,7 +405,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
           <button
             type="button"
             onClick={handleRetry}
-            className="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold"
+            className="min-h-[44px] px-5 py-2 rounded-[10px] border border-[var(--status-warning)]/50 bg-[var(--status-warning)]/[0.08] text-[var(--status-warning)] text-sm font-medium transition active:scale-[0.99]"
           >
             重选错误项（剩 1 次机会）
           </button>
@@ -341,7 +415,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
               type="button"
               disabled={!canSubmit}
               onClick={handleSubmit}
-              className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
+              className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-40 text-white text-sm font-medium transition active:scale-[0.99]"
             >
               {attempts >= 1 ? '提交第二次选择' : '锁定并提交答案'}
             </button>

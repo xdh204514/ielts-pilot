@@ -1,6 +1,18 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowRight, CheckCircle2, Eye, Search, Volume2, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Eye,
+  Layers,
+  Search,
+  Target,
+  Volume2,
+  X,
+  Zap,
+} from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import {
   addOrGetFsrsCard,
@@ -468,16 +480,16 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
   };
 
   return (
-    <div data-vocab-ladder-studio="true" className="space-y-4">
+    <div data-vocab-ladder-studio="true" className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold gap-0.5">
+        <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 text-xs font-medium gap-1">
           <button
             type="button"
             onClick={() => setMode('ladder')}
-            className={`px-3.5 py-1.5 rounded-lg transition ${
+            className={`min-h-[36px] px-3.5 py-1.5 rounded-[10px] transition ${
               mode === 'ladder'
-                ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                : 'text-slate-500'
+                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             分级词表
@@ -485,27 +497,29 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
           <button
             type="button"
             onClick={() => setMode('screener')}
-            className={`px-3.5 py-1.5 rounded-lg transition ${
+            className={`min-h-[36px] px-3.5 py-1.5 rounded-[10px] inline-flex items-center gap-1.5 transition ${
               mode === 'screener'
-                ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                : 'text-slate-500'
+                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            ⚡ 快速筛词
+            <Zap className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>快速筛词</span>
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           {tierCoverageSummary && (
             <span
               data-track-coverage-badge={activeTrackId}
-              className="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-bold"
+              className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5"
             >
-              🎯 {tierCoverageSummary}
+              <Target className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>{tierCoverageSummary}</span>
             </span>
           )}
           {screenedKnownCount > 0 && (
-            <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-mono font-bold text-slate-600 dark:text-slate-300">
+            <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] font-mono tabular-nums font-medium text-[var(--ink-secondary)]">
               已筛过熟词 {screenedKnownCount} 词
             </span>
           )}
@@ -513,10 +527,10 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
             <button
               type="button"
               onClick={onGoDeck}
-              className="px-2.5 py-1 rounded-full bg-blue-600/10 hover:bg-blue-600/15 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1 transition"
+              className="min-h-[34px] px-3 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
             >
               <span>词卡复习本（{enrolledVocabCards.length} 张）</span>
-              <ArrowRight className="w-3 h-3" />
+              <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -525,22 +539,28 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
       {allReadingVocabItems.length > 0 && (
         <div
           data-live-syllabus-coverage={activeTrackId}
-          className="px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-2.5 text-[11px]"
+          className="px-4 py-3 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-2.5 text-xs"
         >
-          <div className="font-bold text-slate-700 dark:text-slate-200">
-            🔗 一词多纲实时折算（零重复建卡）：当前【{liveSyllabusCoverage.byTrack[activeTrackId].syllabusLabelZh}】已掌握{' '}
-            <span className="font-mono text-blue-600 dark:text-blue-400">
-              {liveSyllabusCoverage.byTrack[activeTrackId].masteredCount} /{' '}
-              {liveSyllabusCoverage.byTrack[activeTrackId].totalCoreItems}
-            </span>{' '}
-            （{liveSyllabusCoverage.byTrack[activeTrackId].masteredPct}%）
-            {liveSyllabusCoverage.byTrack[activeTrackId].inProgressFsrsCount > 0 && (
-              <span className="text-slate-500">
-                {' '}· 复习中 +{liveSyllabusCoverage.byTrack[activeTrackId].inProgressFsrsCount}
-              </span>
-            )}
+          <div className="font-medium text-[var(--ink-secondary)] inline-flex flex-wrap items-center gap-1.5">
+            <Layers
+              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+              aria-hidden="true"
+            />
+            <span>
+              一词多纲实时折算：当前【{liveSyllabusCoverage.byTrack[activeTrackId].syllabusLabelZh}】已掌握{' '}
+              <span className="font-mono tabular-nums font-semibold text-[var(--ink-primary)]">
+                {liveSyllabusCoverage.byTrack[activeTrackId].masteredCount} /{' '}
+                {liveSyllabusCoverage.byTrack[activeTrackId].totalCoreItems}
+              </span>{' '}
+              （{liveSyllabusCoverage.byTrack[activeTrackId].masteredPct}%）
+              {liveSyllabusCoverage.byTrack[activeTrackId].inProgressFsrsCount > 0 && (
+                <span className="text-[var(--ink-muted)]">
+                  {' '}· 复习中 +{liveSyllabusCoverage.byTrack[activeTrackId].inProgressFsrsCount}
+                </span>
+              )}
+            </span>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+          <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums text-xs">
             {(['cet4', 'cet6', 'ielts'] as const).map((tid) => {
               const row = liveSyllabusCoverage.byTrack[tid];
               const isCur = tid === activeTrackId;
@@ -549,10 +569,10 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                 <span
                   key={tid}
                   data-syllabus-pill={tid}
-                  className={`px-2 py-0.5 rounded-full border ${
+                  className={`px-2 py-0.5 rounded-md font-medium ${
                     isCur
-                      ? 'border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300 font-extrabold'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-500'
+                      ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                      : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
                   }`}
                 >
                   {shortName} {row.masteredCount}/{row.totalCoreItems} ({row.masteredPct}%)
@@ -566,19 +586,37 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
       {isBacklogOverloaded && (
         <div
           data-vocab-quota-paused="true"
-          className="px-4 py-2.5 rounded-2xl border border-amber-500/40 bg-amber-50/70 dark:bg-amber-950/20 text-xs text-amber-900 dark:text-amber-200 font-semibold"
+          className="border-l-2 border-[var(--status-warning)] pl-4 py-1.5 flex items-start gap-2.5 text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed"
         >
-          ⚠️ 当前复习本逾期积压 {dueTodayCount} 张（超过 {FSRS_BACKLOG_OVERLOAD_THRESHOLD} 张保护线）：今日新卡配额已自动暂停为 0 张，建议优先清空到期复习或仅用「⚡ 快速筛词」跳过熟词。
+          <AlertTriangle
+            className="w-4 h-4 stroke-[1.75] text-[var(--status-warning)] shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
+          <div>
+            当前复习本逾期积压{' '}
+            <span className="font-mono tabular-nums font-medium text-[var(--ink-primary)]">
+              {dueTodayCount}
+            </span>{' '}
+            张（超过 {FSRS_BACKLOG_OVERLOAD_THRESHOLD} 张保护线）：今日新卡配额已自动暂停为 0 张，建议优先清空到期复习或仅用
+            <span className="inline-flex items-center gap-0.5 font-medium text-[var(--ink-primary)] mx-1">
+              <Zap className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>快速筛词</span>
+            </span>
+            跳过熟词。
+          </div>
         </div>
       )}
 
       {recentEnrollBanner && (
         <div
           data-enroll-feedback-banner="true"
-          className="px-4 py-3 rounded-2xl border border-emerald-500/35 bg-emerald-50/80 dark:bg-emerald-950/25 flex flex-wrap items-center justify-between gap-3 text-xs animate-fade-up"
+          className="px-4 py-3 rounded-2xl surface-card border-l-2 border-l-[var(--status-success)] flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm animate-fade-up"
         >
-          <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-200 font-bold">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <div className="flex items-center gap-2 text-[var(--ink-primary)] font-medium">
+            <CheckCircle2
+              className="w-4 h-4 stroke-[1.75] text-[var(--status-success)] shrink-0"
+              aria-hidden="true"
+            />
             <span>{recentEnrollBanner.message}</span>
           </div>
           <div className="flex items-center gap-2">
@@ -586,19 +624,20 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
               <button
                 type="button"
                 onClick={onGoDeck}
-                className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold inline-flex items-center gap-1 transition"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition"
               >
                 <span>去复习本开背</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               </button>
             )}
             <button
               type="button"
               aria-label="关闭提示"
+              title="关闭提示"
               onClick={() => setRecentEnrollBanner(null)}
-              className="p-1 text-emerald-700/70 hover:text-emerald-900 dark:text-emerald-300/70"
+              className="p-1.5 rounded-[10px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -606,7 +645,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
 
       {mode === 'ladder' ? (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {(
               [
                 {
@@ -634,26 +673,30 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                   userSelectedTierRef.current = true;
                   setLadderTier(t.id);
                 }}
-                className={`p-3.5 rounded-2xl border text-left transition ${
+                className={`p-4 rounded-2xl border text-left active:scale-[0.99] transition ${
                   ladderTier === t.id
-                    ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+                    ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
+                    : 'surface-card hover:border-[var(--border-strong)] text-[var(--ink-primary)]'
                 }`}
               >
-                <div className="font-extrabold text-sm">{t.title}</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">{t.sub}</div>
+                <div className="font-semibold text-sm">{t.title}</div>
+                <div className="text-xs text-[var(--ink-secondary)] mt-1">{t.sub}</div>
               </button>
             ))}
           </div>
 
           {ladderTier === 'rehab' && (
-            <div className="p-4 rounded-2xl border border-blue-500/30 bg-blue-50/60 dark:bg-blue-950/25 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="border-l-2 border-[var(--brand-primary)] pl-4 py-2 flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-0.5">
-                <div className="font-extrabold text-blue-800 dark:text-blue-200">
-                  ⚡ 基础层推荐：先用「快速筛词」跳过认识的词，只把不熟的加入复习本
+                <div className="text-sm font-medium text-[var(--ink-primary)] flex items-center gap-1.5">
+                  <Zap
+                    className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>基础层推荐：先用「快速筛词」跳过认识的词，只把不熟的加入复习本</span>
                 </div>
-                <div className="text-slate-600 dark:text-slate-300">
-                  每次 40 词轻松推进；筛过的熟词与复习本里牢记的词分开统计，点错了可按 Z 键撤回。
+                <div className="text-xs text-[var(--ink-secondary)]">
+                  每次 40 词推进；筛过的熟词与复习本里牢记的词分开统计，点错可按 Z 键撤回。
                 </div>
               </div>
               <button
@@ -662,22 +705,23 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                   setScreenerChapterId(tierUnits[0]?.chapterId);
                   setMode('screener');
                 }}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold shrink-0"
+                className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 shrink-0 active:scale-[0.99] transition"
               >
-                立即开始快速筛词 →
+                <span>立即开始快速筛词</span>
+                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               </button>
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 px-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)] px-0.5">
             <span>
-              选词方式：<strong className="text-slate-700 dark:text-slate-200">预览词表</strong>（抽屉勾选任意生词入库）、{' '}
-              <strong className="text-slate-700 dark:text-slate-200">⚡ 先筛再收</strong>（快速跳过熟词）或{' '}
-              <strong className="text-slate-700 dark:text-slate-200">+25 加入复习</strong>（今日建议新卡配额：{effectiveQuota} 张）
+              选词方式：<strong className="font-medium text-[var(--ink-primary)]">预览词表</strong>（勾选生词入库）、{' '}
+              <strong className="font-medium text-[var(--ink-primary)]">先筛再收</strong>（快速跳过熟词）或{' '}
+              <strong className="font-medium text-[var(--ink-primary)]">+25 加入复习</strong>（今日建议新卡配额：{effectiveQuota} 张）
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {tierUnits.map((u) => {
               const unitStats = chapterVocabStats.get(u.chapterId);
               const enrolledCnt = unitStats?.enrolled || 0;
@@ -688,48 +732,54 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                 <div
                   key={u.chapterId}
                   data-vocab-unit-card={u.chapterId}
-                  className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 text-xs"
+                  className="p-4 sm:p-5 rounded-2xl surface-card flex flex-col justify-between gap-3.5"
                 >
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="font-extrabold text-slate-900 dark:text-white line-clamp-1" title={u.title}>
+                      <div
+                        className="text-[15px] font-semibold text-[var(--ink-primary)] line-clamp-1"
+                        title={u.title}
+                      >
                         {u.title}
                       </div>
                       <span
                         data-unit-track-badge={u.chapterId}
-                        className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-bold text-[10px] shrink-0"
+                        className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium text-xs shrink-0"
                       >
                         {cov.label}
                       </span>
                     </div>
-                    <div className="text-slate-500 line-clamp-2" title={u.subtitle}>
+                    <div
+                      className="text-xs text-[var(--ink-secondary)] line-clamp-2 leading-relaxed"
+                      title={u.subtitle}
+                    >
                       {u.subtitle}
                     </div>
-                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-mono">
-                      <span className="text-slate-500">本组 {u.itemCount} 词</span>
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs font-mono tabular-nums">
+                      <span className="text-[var(--ink-muted)]">本组 {u.itemCount} 词</span>
                       {enrolledCnt > 0 && (
                         <span
                           data-unit-enrolled-badge={u.chapterId}
-                          className="px-2 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold"
+                          className="px-2 py-0.5 rounded-md bg-[var(--brand-subtle)] text-[var(--brand-text)] font-medium"
                         >
                           已加入复习 {enrolledCnt}
                         </span>
                       )}
                       {knownCnt > 0 && (
-                        <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
+                        <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
                           已跳过熟词 {knownCnt}
                         </span>
                       )}
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center justify-end gap-1.5">
+                  <div className="flex flex-wrap items-center justify-end gap-1.5 pt-3 border-t border-[var(--border-hairline)] text-xs">
                     <button
                       type="button"
                       data-unit-preview-btn={u.chapterId}
                       onClick={() => setPreviewChapterId(u.chapterId)}
-                      className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-200 font-bold inline-flex items-center gap-1 transition"
+                      className="min-h-[36px] px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1 transition"
                     >
-                      <Eye className="w-3.5 h-3.5" />
+                      <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       <span>预览词表</span>
                     </button>
                     <button
@@ -739,9 +789,10 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                         setScreenerChapterId(u.chapterId);
                         setMode('screener');
                       }}
-                      className="px-2.5 py-1.5 rounded-xl border border-blue-500/40 text-blue-700 dark:text-blue-300 font-bold hover:bg-blue-600/10 transition"
+                      className="min-h-[36px] px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1 transition"
                     >
-                      ⚡ 先筛再收
+                      <Zap className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>先筛再收</span>
                     </button>
                     {!isBacklogOverloaded && (
                       <button
@@ -756,7 +807,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                           setRecentEnrollBanner({ message: msg, added });
                           onNotify(msg);
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                        className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium active:scale-[0.99] transition"
                       >
                         +25 加入复习
                       </button>
@@ -768,7 +819,13 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
           </div>
         </div>
       ) : (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载快速筛词...</div>}>
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
+              加载快速筛词...
+            </div>
+          }
+        >
           <QuickVocabScreener
             tier={ladderTier}
             initialChapterId={screenerChapterId}
@@ -780,44 +837,54 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
 
       {/* Unit Word-List Drawer Preview + Manual Checkbox FSRS Enrollment */}
       {previewChapter && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
           <div
             data-unit-wordlist-drawer={previewChapter.chapterId}
-            className="w-full max-w-xl h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col text-xs"
+            className="w-full max-w-xl h-full bg-[var(--surface-popover)] border-l border-[var(--border-strong)] shadow-[var(--shadow-popover)] flex flex-col text-xs"
           >
-            <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+            <div className="p-4 sm:p-5 border-b border-[var(--border-hairline)] flex items-start justify-between gap-3">
               <div className="space-y-1 min-w-0">
-                <div
-                  className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate"
-                  title={previewChapter.title}
-                >
-                  📋 {previewChapter.title}
+                <div className="flex items-center gap-2 min-w-0">
+                  <BookOpen
+                    className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <h3
+                    className="text-base font-semibold text-[var(--ink-primary)] truncate"
+                    title={previewChapter.title}
+                  >
+                    {previewChapter.title}
+                  </h3>
                 </div>
-                <p className="text-slate-500">
-                  共 {previewItems.length} 词 · 手动勾选需要重点背诵的生词一键加入 FSRS 复习本
+                <p className="text-xs text-[var(--ink-secondary)]">
+                  共 {previewItems.length} 词 · 勾选生词一键加入复习本
                 </p>
               </div>
               <button
                 type="button"
                 data-drawer-close-btn="true"
                 aria-label="关闭词表抽屉"
+                title="关闭词表抽屉"
                 onClick={() => setPreviewChapterId(null)}
-                className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500"
+                className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-950/50">
+            <div className="px-4 py-3 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 bg-[var(--surface-inset)]/50">
               <div className="relative flex-1 min-w-[160px]">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Search
+                  className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
                 <input
                   type="search"
                   data-drawer-word-search="true"
                   value={drawerQuery}
                   onChange={(e) => setDrawerQuery(e.target.value)}
                   placeholder="搜索本单元单词或释义..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                  className="w-full min-h-[38px] pl-8 pr-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--brand-text)] focus:outline-none bg-[var(--surface-card)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
                 />
               </div>
               <div className="flex items-center gap-1.5">
@@ -834,7 +901,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                     }
                     setCheckedItemIds(next);
                   }}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 font-bold"
+                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium transition"
                 >
                   全选未入库
                 </button>
@@ -842,7 +909,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => setCheckedItemIds({})}
-                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 font-bold"
+                    className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium transition"
                   >
                     清空
                   </button>
@@ -850,7 +917,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 px-4">
+            <div className="flex-1 overflow-y-auto divide-y divide-[var(--border-hairline)] px-4">
               {filteredPreviewItems.map((it) => {
                 const isEnrolled =
                   enrolledLookup.itemIds.has(it.itemId) ||
@@ -870,8 +937,8 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                   <label
                     key={it.itemId}
                     data-drawer-word-row={it.word}
-                    className={`py-2.5 flex items-start justify-between gap-3 ${
-                      isEnrolled ? 'opacity-70' : 'cursor-pointer hover:bg-slate-50/70 dark:hover:bg-slate-800/30'
+                    className={`py-3 flex items-start justify-between gap-3 ${
+                      isEnrolled ? 'opacity-70' : 'cursor-pointer hover:bg-[var(--surface-inset)]/50'
                     }`}
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
@@ -886,23 +953,25 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                             [it.itemId]: e.target.checked,
                           }))
                         }
-                        className="mt-1 rounded border-slate-300"
+                        className="mt-1.5 rounded border-[var(--border-strong)]"
                       />
                       <div className="space-y-0.5 min-w-0">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-mono font-extrabold text-sm text-slate-900 dark:text-white">
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <span className="font-editorial-serif font-semibold text-[18px] text-[var(--ink-primary)]">
                             {it.word}
                           </span>
                           {it.phonetic && (
-                            <span className="font-mono text-[11px] text-slate-400">{it.phonetic}</span>
+                            <span className="font-mono text-xs text-[var(--ink-muted)]">
+                              {it.phonetic}
+                            </span>
                           )}
                           {it.pos && (
-                            <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-slate-500">
+                            <span className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-mono text-[var(--ink-secondary)]">
                               {it.pos}
                             </span>
                           )}
                           {matchesActiveTrack && (
-                            <span className="px-1.5 py-0.5 rounded bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium">
                               {activeTrackId === 'cet4'
                                 ? '四级核心'
                                 : activeTrackId === 'cet6'
@@ -911,7 +980,9 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                             </span>
                           )}
                         </div>
-                        <div className="text-slate-600 dark:text-slate-300 leading-snug">{it.zh}</div>
+                        <div className="text-sm text-[var(--ink-secondary)] leading-snug">
+                          {it.zh}
+                        </div>
                       </div>
                     </div>
 
@@ -919,20 +990,21 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                       <button
                         type="button"
                         aria-label={`朗读 ${it.word}`}
+                        title={`朗读 ${it.word}`}
                         onClick={(e) => {
                           e.preventDefault();
                           playPronunciation({ text: it.word, wordOnly: it.word });
                         }}
-                        className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-blue-600"
+                        className="min-h-[34px] min-w-[34px] inline-flex items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:text-[var(--brand-text)] hover:bg-[var(--surface-inset)] transition"
                       >
-                        <Volume2 className="w-3.5 h-3.5" />
+                        <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       </button>
                       {isEnrolled ? (
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">
+                        <span className="px-2 py-0.5 rounded-md bg-[var(--status-success)]/10 text-[var(--status-success)] font-medium text-xs">
                           已在复习本
                         </span>
                       ) : isKnown ? (
-                        <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 font-semibold text-[10px]">
+                        <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-muted)] font-medium text-xs">
                           已标熟词
                         </span>
                       ) : null}
@@ -942,16 +1014,20 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
               })}
             </div>
 
-            <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-white dark:bg-slate-900">
-              <span className="text-slate-500">
-                已勾选 <strong className="font-mono text-slate-900 dark:text-white">{selectedDrawerItems.length}</strong> 个新词
+            <div className="p-4 border-t border-[var(--border-hairline)] flex items-center justify-between gap-3 bg-[var(--surface-popover)]">
+              <span className="text-xs text-[var(--ink-secondary)]">
+                已勾选{' '}
+                <strong className="font-mono tabular-nums text-[var(--ink-primary)]">
+                  {selectedDrawerItems.length}
+                </strong>{' '}
+                个新词
               </span>
               <button
                 type="button"
                 data-drawer-enroll-selected="true"
                 disabled={selectedDrawerItems.length === 0 || enrollingDrawer}
                 onClick={() => void handleEnrollSelectedDrawerWords()}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-extrabold transition"
+                className="min-h-[44px] px-4 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-40 text-white text-sm font-medium active:scale-[0.99] transition"
               >
                 {enrollingDrawer
                   ? '入库中...'

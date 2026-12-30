@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AlertTriangle, CheckCircle2, Info, Mic, Square, Volume2 } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { playPronunciation } from '../../engine/audioEngine';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
@@ -62,7 +63,7 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
       // Pure in-memory transient playback: NEVER write ephemeral shadow-reading takes to IndexedDB!
       playSuccessDing();
       setFinalState('solved');
-      setStatusMessage(`✅ 跟读录音已就绪（${durSec}s，仅内存临时回听，不写入本地数据库）`);
+      setStatusMessage(`跟读录音已就绪（${durSec}s，仅内存临时回听，不写入本地数据库）`);
       onResult({
         correct: true,
         attempts: nextAttempts,
@@ -96,51 +97,65 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
   };
 
   return (
-    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
-      <span className="px-2.5 py-0.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-extrabold inline-block">
-        微练 {drillIndex + 1} · 自然口语短句跟读开口（至少录满 {minRequiredSec}s）
-      </span>
-      <div className="text-xs sm:text-sm font-bold">{drill.zhIdea}</div>
+    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
+      <div>
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+          微练 {drillIndex + 1} · 自然口语短句跟读开口（至少录满 {minRequiredSec}s）
+        </span>
+      </div>
+      <div className="text-[15px] sm:text-[16px] font-medium text-[var(--ink-primary)] leading-relaxed">
+        {drill.zhIdea}
+      </div>
 
-      <div className="space-y-2">
+      <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
         {drill.shortSentences.map((s, idx) => (
           <div
             key={s.en}
-            className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3"
+            className="py-3.5 flex items-center justify-between gap-4"
           >
-            <div className="space-y-0.5">
-              <div className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100">
-                {idx + 1}. <LookupText text={s.en} />
+            <div className="space-y-1 min-w-0">
+              <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.68] text-[var(--ink-primary)]">
+                <span className="font-sans text-xs text-[var(--ink-muted)] mr-1.5">{idx + 1}.</span>
+                <LookupText text={s.en} />
               </div>
-              <div className="text-[11px] text-slate-500">{s.zh}</div>
+              <div className="text-xs text-[var(--ink-secondary)] leading-relaxed">{s.zh}</div>
             </div>
             <button
               type="button"
               onClick={() => playPronunciation({ text: s.en, rate: 0.96, accent: 'en-GB' })}
-              className="px-3 py-1.5 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-bold shrink-0"
+              className="min-h-[42px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 shrink-0 transition"
             >
-              🔊 听示范
+              <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>听示范</span>
             </button>
           </div>
         ))}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => void handleToggleRecord()}
-            className={`px-4 py-2 rounded-xl text-xs font-extrabold transition ${
+            className={`min-h-[44px] px-5 py-2.5 rounded-[10px] text-sm font-medium inline-flex items-center gap-2 transition ${
               recording
                 ? remainingSec <= 3
-                  ? 'bg-amber-500 text-slate-950 animate-pulse'
-                  : 'bg-rose-600 text-white animate-pulse'
-                : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+                  ? 'bg-[var(--status-warning)] text-white animate-pulse'
+                  : 'bg-[var(--status-danger)] text-white animate-pulse'
+                : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
             }`}
           >
-            {recording
-              ? `⏹ 停止录音（剩余 ${remainingSec}s 自动停止）`
-              : `🎙️ 不看稿跟读录 ${targetRecordSec} 秒`}
+            {recording ? (
+              <>
+                <Square className="w-3.5 h-3.5 stroke-[1.75] fill-current" aria-hidden="true" />
+                <span>停止录音（剩余 {remainingSec}s 自动停止）</span>
+              </>
+            ) : (
+              <>
+                <Mic className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                <span>不看稿跟读录 {targetRecordSec} 秒</span>
+              </>
+            )}
           </button>
 
           {finalState !== 'solved' && finalState !== 'self_report' && !recording && (
@@ -159,27 +174,34 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
                   skipped: 'self_report',
                 });
               }}
-              className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300"
+              className="min-h-[44px] px-4 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs sm:text-sm font-medium text-[var(--ink-secondary)] transition"
             >
               不便开麦 · 已出声跟读3遍
             </button>
           )}
         </div>
 
-        {audioBlobUrl && <audio controls src={audioBlobUrl} className="h-8 max-w-[230px]" />}
+        {audioBlobUrl && <audio controls src={audioBlobUrl} className="h-9 max-w-[240px]" />}
       </div>
 
       {statusMessage && (
         <div
-          className={`p-2.5 rounded-xl border text-xs font-semibold ${
+          className={`border-l-2 pl-3.5 py-1 text-sm font-medium flex items-start gap-2 leading-relaxed ${
             finalState === 'solved'
-              ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300'
+              ? 'border-[var(--status-success)] text-[var(--status-success)]'
               : finalState === 'too_short'
-                ? 'bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300'
-                : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                ? 'border-[var(--status-danger)] text-[var(--status-danger)]'
+                : 'border-[var(--border-strong)] text-[var(--ink-secondary)]'
           }`}
         >
-          {statusMessage}
+          {finalState === 'solved' ? (
+            <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+          ) : finalState === 'too_short' ? (
+            <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+          ) : (
+            <Info className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+          )}
+          <span>{statusMessage}</span>
         </div>
       )}
     </div>

@@ -17,7 +17,7 @@ export const SentenceBuilderDrill: React.FC<DrillComponentProps<'dual_mode_sente
       attemptNumber={attemptNumber}
       badge={
         forceKeyboardOnly
-          ? `盲敲巩固 · 脱离语块整句复现`
+          ? '盲敲巩固 · 脱离语块整句复现'
           : `微练 ${drillIndex + 1} · 汉译英双模连词成句`
       }
       zhPrompt={drill.zhPrompt}

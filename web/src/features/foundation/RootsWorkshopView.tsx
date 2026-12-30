@@ -1,6 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookPlus, Check, HelpCircle, Search, Sparkles, Volume2 } from 'lucide-react';
+import {
+  ArrowRight,
+  BookPlus,
+  Check,
+  CheckCircle2,
+  HelpCircle,
+  Layers,
+  RotateCcw,
+  Search,
+  Sparkles,
+  Volume2,
+  XCircle,
+} from 'lucide-react';
 import {
   addOrGetFsrsCard,
   db,
@@ -124,14 +136,14 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
 
   if (loading) {
     return (
-      <div className="p-8 text-center text-xs text-slate-500">
+      <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
         正在按需加载 45 组高透明拉丁/希腊词根家族...
       </div>
     );
   }
   if (!pack || !activeFamily) {
     return (
-      <div className="p-8 text-center text-xs text-slate-500">
+      <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
         词根练习包暂未就绪，请稍后重试。
       </div>
     );
@@ -218,25 +230,31 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="p-4 sm:p-5 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
-          <div className="font-extrabold text-sm flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-indigo-600" />
+          <div className="font-semibold text-base text-[var(--ink-primary)] flex items-center gap-2">
+            <Sparkles
+              className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+              aria-hidden="true"
+            />
             <span>词根记词（{pack.totalFamilies} 个常用词根 · {pack.totalMembers} 个核心派生词）</span>
           </div>
-          <div className="text-slate-500">
-            100% 源自 Wiktionary（CC BY-SA 4.0）真词源与词缀白名单，杜绝伪词根联想。
+          <div className="text-xs text-[var(--ink-secondary)]">
+            源自 Wiktionary 真词源与词缀白名单，杜绝伪词根联想
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Search
+              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜词根或单词..."
-              className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs w-44"
+              className="min-h-[38px] pl-8 pr-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--brand-text)] focus:outline-none bg-[var(--surface-card)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] w-44"
             />
           </div>
           {(['all', 'Latin', 'Greek'] as const).map((o) => (
@@ -244,10 +262,10 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
               key={o}
               type="button"
               onClick={() => setOriginFilter(o)}
-              className={`px-2.5 py-1.5 rounded-xl font-bold transition ${
+              className={`min-h-[36px] px-3 py-1.5 rounded-md font-medium transition ${
                 originFilter === o
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                  : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               {o === 'all' ? '全部' : o === 'Latin' ? '拉丁' : '希腊'}
@@ -258,7 +276,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
         {/* Left Family Rail */}
-        <div className="md:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 max-h-[580px] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="md:col-span-4 rounded-2xl surface-card max-h-[600px] overflow-y-auto divide-y divide-[var(--border-hairline)]">
           {filteredFamilies.map((f) => {
             const active = f.rootId === activeFamily.rootId;
             const prog = atomMap.get(f.atomId);
@@ -267,28 +285,31 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                 key={f.rootId}
                 type="button"
                 onClick={() => setSelectedRootId(f.rootId)}
-                className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 transition ${
+                className={`w-full min-h-[48px] text-left px-4 py-2.5 flex items-center justify-between gap-2 transition ${
                   active
-                    ? 'bg-indigo-600/10 border-l-4 border-l-indigo-600'
-                    : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                    ? 'bg-[var(--brand-subtle)] border-l-2 border-l-[var(--brand-primary)]'
+                    : 'hover:bg-[var(--surface-inset)]/60'
                 }`}
               >
                 <div className="min-w-0">
                   <div
-                    className="font-mono font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white truncate"
+                    className="font-editorial-serif font-semibold text-base text-[var(--ink-primary)] truncate"
                     title={`${f.root} ${f.coreMeaningZh}`}
                   >
                     {f.root}{' '}
-                    <span className="font-sans font-semibold text-slate-500">
+                    <span className="font-sans font-normal text-xs text-[var(--ink-secondary)]">
                       {f.coreMeaningZh}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-xs text-[var(--ink-muted)]">
                     {f.originLang} · {f.members.length} 词
                   </div>
                 </div>
                 {prog?.status === 'mastered' && (
-                  <span className="text-emerald-600 text-xs font-extrabold shrink-0">✓</span>
+                  <Check
+                    className="w-4 h-4 stroke-[1.75] text-[var(--status-success)] shrink-0"
+                    aria-hidden="true"
+                  />
                 )}
               </button>
             );
@@ -297,59 +318,71 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
 
         {/* Right Detail & Breakdown Drills */}
         <div className="md:col-span-8 space-y-4">
-          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
+          <div className="p-5 sm:p-6 rounded-2xl surface-card space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-md bg-indigo-600 text-white font-mono text-xs font-extrabold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] font-editorial-serif text-base font-semibold">
                     {activeFamily.root}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                  <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
                     {activeFamily.originLang}
                   </span>
                 </div>
-                <h3 className="text-lg font-extrabold">{activeFamily.title}</h3>
+                <h3 className="text-lg font-semibold text-[var(--ink-primary)] font-editorial-serif">
+                  {activeFamily.title}
+                </h3>
               </div>
               <button
                 type="button"
                 onClick={() => void handleEnrollRootCard()}
-                className={`px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 transition ${
+                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition ${
                   isRootEnrolled
-                    ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                    : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                    ? 'bg-[var(--status-success)]/10 text-[var(--status-success)]'
+                    : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
                 }`}
               >
-                {isRootEnrolled ? <Check className="w-3.5 h-3.5" /> : <BookPlus className="w-3.5 h-3.5" />}
+                {isRootEnrolled ? (
+                  <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                ) : (
+                  <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                )}
                 <span>{isRootEnrolled ? '词根卡已在复习本' : '加入复习本（词根卡）'}</span>
               </button>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
               {activeFamily.overviewZh}
             </p>
 
-            {/* Transparent Member Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {/* Transparent Member Grid (De-Boxed via Hairline Rows) */}
+            <div className="pt-4 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
               {activeFamily.members.map((m) => (
                 <div
                   key={m.word}
-                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 text-xs"
+                  className="py-2.5 border-b border-[var(--border-hairline)] flex items-center justify-between gap-3"
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex flex-wrap items-baseline gap-2">
                       <button
                         type="button"
                         onClick={() => playPronunciation({ text: m.word, wordOnly: m.word })}
-                        className="font-mono font-extrabold text-slate-900 dark:text-white hover:text-blue-600 inline-flex items-center gap-1"
+                        className="font-editorial-serif font-semibold text-[17px] text-[var(--ink-primary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1.5 transition"
                       >
                         <span>{m.word}</span>
-                        <Volume2 className="w-3 h-3 text-slate-400" />
+                        <Volume2
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]"
+                          aria-hidden="true"
+                        />
                       </button>
-                      <span className="text-[11px] font-mono text-indigo-600 dark:text-indigo-400">
+                      <span className="text-xs font-editorial-serif italic text-[var(--ink-muted)]">
                         {m.formula}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate" title={`${m.pos} ${m.zh}`}>
+                    <div
+                      className="text-xs text-[var(--ink-secondary)] truncate"
+                      title={`${m.pos} ${m.zh}`}
+                    >
                       {m.pos} {m.zh}
                     </div>
                   </div>
@@ -357,7 +390,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                     type="button"
                     disabled={Boolean(enrolledWords[m.word])}
                     onClick={() => void handleEnrollMemberWord(m)}
-                    className="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:border-blue-500 disabled:opacity-50 shrink-0"
+                    className="min-h-[34px] px-2.5 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] disabled:opacity-50 shrink-0 transition"
                   >
                     {enrolledWords[m.word] ? '已入库' : '+ 词卡'}
                   </button>
@@ -368,17 +401,23 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
 
           {/* Interactive Root Breakdown Drills (Anti-Spoiler + Shared Seed + x/y Progress) */}
           {currentDrill && shuffledDrill && (
-            <div className="p-5 rounded-2xl border border-indigo-500/30 bg-white dark:bg-slate-900 space-y-4">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-extrabold text-indigo-700 dark:text-indigo-300">
-                  🧩 构词拆解小测 · 第 {drillIdx + 1} / {activeFamily.drills.length} 题
+            <div className="p-5 sm:p-6 rounded-2xl surface-card space-y-4">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-[var(--ink-secondary)] inline-flex items-center gap-1.5">
+                  <Layers
+                    className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    构词拆解小测 · 第 {drillIdx + 1} / {activeFamily.drills.length} 题
+                  </span>
                 </span>
-                <span className="font-mono text-slate-500">
+                <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono tabular-nums text-[var(--ink-secondary)]">
                   已答 {solvedCount}/{activeFamily.drills.length}（对 {correctCount}）
                 </span>
               </div>
 
-              <div className="text-sm font-bold text-slate-900 dark:text-white leading-relaxed">
+              <div className="text-[15.5px] sm:text-[16px] font-medium text-[var(--ink-primary)] leading-[1.65] font-editorial-serif">
                 {currentDrill.prompt}
               </div>
 
@@ -387,32 +426,37 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowHint((v) => !v)}
-                    className="text-xs font-bold text-amber-700 dark:text-amber-300 inline-flex items-center gap-1 hover:underline"
+                    className="text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1.5 transition"
                   >
-                    <HelpCircle className="w-3.5 h-3.5" />
+                    <HelpCircle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>{showHint ? '隐藏构词提示' : '需要构词方向提示？点此查看'}</span>
                   </button>
                   {showHint && (
-                    <div className="mt-2 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200">
+                    <div className="mt-2 border-l-2 border-[var(--border-strong)] pl-3.5 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed">
                       {currentDrill.hint}
                     </div>
                   )}
                 </div>
               )}
 
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {shuffledDrill.options.map((opt, i) => {
                   const isChosen = selectedOpt === i;
                   const isCorrectOpt = i === shuffledDrill.correctIndex;
-                  let cls =
-                    'border-slate-200 dark:border-slate-700 hover:border-indigo-500 bg-slate-50/70 dark:bg-slate-950';
+                  let rowCls =
+                    'border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]';
+                  let keycapCls = 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]';
                   if (selectedOpt !== null) {
                     if (isCorrectOpt) {
-                      cls = 'border-emerald-500 bg-emerald-500/12 text-emerald-800 dark:text-emerald-200 font-bold';
+                      rowCls =
+                        'border-[var(--status-success)] bg-[var(--status-success)]/[0.08] text-[var(--ink-primary)] font-medium';
+                      keycapCls = 'bg-[var(--status-success)] text-white';
                     } else if (isChosen) {
-                      cls = 'border-rose-500 bg-rose-500/12 text-rose-700 dark:text-rose-300';
+                      rowCls =
+                        'border-[var(--status-danger)] bg-[var(--status-danger)]/[0.08] text-[var(--ink-primary)]';
+                      keycapCls = 'bg-[var(--status-danger)] text-white';
                     } else {
-                      cls = 'border-slate-200 dark:border-slate-800 opacity-50';
+                      rowCls = 'border-[var(--border-hairline)] text-[var(--ink-muted)] opacity-55';
                     }
                   }
                   return (
@@ -421,28 +465,52 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                       type="button"
                       disabled={selectedOpt !== null}
                       onClick={() => void handleSelectOption(i)}
-                      className={`w-full text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}`}
+                      className={`w-full min-h-[46px] text-left px-4 py-3 rounded-[10px] border text-[15px] leading-relaxed font-editorial-serif flex items-center gap-3 active:scale-[0.99] transition ${rowCls}`}
                     >
-                      <span className="font-mono font-bold mr-2">{String.fromCharCode(65 + i)}.</span>
-                      {opt}
+                      <span
+                        className={`relative w-6 h-6 rounded-md font-mono text-xs font-medium inline-flex items-center justify-center shrink-0 ${keycapCls}`}
+                      >
+                        {String.fromCharCode(65 + i)}
+                        <span className="sr-only">. </span>
+                      </span>
+                      <span className="flex-1">{opt}</span>
                     </button>
                   );
                 })}
               </div>
 
               {selectedOpt !== null && (
-                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-2 animate-fade-up">
-                  <div className="font-bold">
-                    {selectedOpt === shuffledDrill.correctIndex ? '✅ 拆解精准！' : '❌ 差一点，看拆解逻辑：'}
+                <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5 animate-fade-up">
+                  <div className="text-sm font-medium text-[var(--ink-primary)] flex items-center gap-1.5">
+                    {selectedOpt === shuffledDrill.correctIndex ? (
+                      <>
+                        <CheckCircle2
+                          className="w-4 h-4 stroke-[1.75] text-[var(--status-success)] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>拆解精准</span>
+                      </>
+                    ) : (
+                      <>
+                        <XCircle
+                          className="w-4 h-4 stroke-[1.75] text-[var(--status-danger)] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>差一点，看拆解逻辑：</span>
+                      </>
+                    )}
                   </div>
-                  <div className="text-slate-600 dark:text-slate-300">{currentDrill.explanation}</div>
+                  <div className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {currentDrill.explanation}
+                  </div>
                   {drillIdx + 1 < activeFamily.drills.length ? (
                     <button
                       type="button"
                       onClick={() => setDrillIdx((v) => v + 1)}
-                      className="px-4 py-1.5 rounded-xl bg-indigo-600 text-white font-extrabold"
+                      className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition"
                     >
-                      下一题 →
+                      <span>下一题</span>
+                      <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     </button>
                   ) : (
                     correctCount < activeFamily.drills.length && (
@@ -456,9 +524,10 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                           setSelectedOpt(null);
                           setDrillScores({});
                         }}
-                        className="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold"
+                        className="min-h-[40px] px-4 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-inset)] hover:bg-[var(--surface-card)] text-[var(--ink-primary)] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition"
                       >
-                        🔄 重新作答本词根小测（全部答对达标）
+                        <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>重新作答本词根小测</span>
                       </button>
                     )
                   )}

@@ -2,13 +2,19 @@ import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
   BookOpen,
   BookmarkPlus,
+  Check,
   CheckCircle2,
   Copy,
   Eye,
+  FileText,
   Lightbulb,
+  MessageSquare,
   Mic,
+  PenLine,
   RotateCcw,
   Send,
   Sparkles,
@@ -60,16 +66,16 @@ export interface SentenceBuilderViewProps {
 
 const TIER_STYLES = {
   hit: {
-    box: 'border-emerald-500/35 bg-emerald-50/75 dark:bg-emerald-950/25 text-emerald-900 dark:text-emerald-200',
-    badge: 'bg-emerald-600 text-white',
+    rule: 'border-[var(--status-success)]/60',
+    badge: 'bg-[var(--status-success)]/12 text-[var(--status-success)]',
   },
   partial: {
-    box: 'border-amber-500/35 bg-amber-50/75 dark:bg-amber-950/25 text-amber-900 dark:text-amber-200',
-    badge: 'bg-amber-600 text-white',
+    rule: 'border-[var(--status-warning)]/60',
+    badge: 'bg-[var(--status-warning)]/12 text-[var(--status-warning)]',
   },
   review: {
-    box: 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200',
-    badge: 'bg-slate-700 text-white',
+    rule: 'border-[var(--border-strong)]',
+    badge: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]',
   },
 } as const;
 
@@ -319,7 +325,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
       });
       onNotify(
         res.created
-          ? `✅ 已收录句型「${currentItem.keySkeleton}」到复习本！`
+          ? `已收录句型「${currentItem.keySkeleton}」到复习本！`
           : `该句型「${currentItem.keySkeleton}」已在复习本中`
       );
     } catch {
@@ -329,7 +335,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
 
   if (loading) {
     return (
-      <div className="p-8 text-center text-xs text-slate-500">
+      <div className="p-8 text-center text-xs text-[var(--ink-muted)]">
         正在加载核心微造句题库...
       </div>
     );
@@ -337,7 +343,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
 
   if (!pack || !activeGroup || !currentItem) {
     return (
-      <div className="p-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
+      <div className="surface-card rounded-2xl p-6 text-center text-xs text-[var(--ink-muted)]">
         微造句数据包暂不可用，请刷新页面重试。
       </div>
     );
@@ -351,17 +357,21 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
   const progressPct = groupItems.length > 0 ? Math.round(((itemIdx + 1) / groupItems.length) * 100) : 0;
 
   return (
-    <div data-sentence-builder-view="true" className="space-y-5">
+    <div data-sentence-builder-view="true" className="max-w-3xl mx-auto space-y-5">
       {/* Group Selector Header */}
-      <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+      <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+              <PenLine
+                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+                aria-hidden="true"
+              />
               <span>
-                ✍️ 核心微造句（{pack.groups.length} 组 · 已掌握 {totalMasteredCount} / 已尝试 {totalAttemptedCount} / 共 {pack.items.length} 句）
+                核心微造句（{pack.groups.length} 组 · 已掌握 {totalMasteredCount} / 已尝试 {totalAttemptedCount} / 共 {pack.items.length} 句）
               </span>
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs sm:text-sm text-[var(--ink-secondary)]">
               先根据中文意图独立写出英文句子，提交后纯本地核对核心骨架，并对比「日常自然版」与「正式书面版」。
             </p>
           </div>
@@ -369,16 +379,16 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
             <button
               type="button"
               onClick={() => onJumpToSpine(currentItem.linkedSpineId!)}
-              className="px-3 py-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/8 text-indigo-700 dark:text-indigo-300 text-xs font-bold inline-flex items-center gap-1 hover:bg-indigo-500/15 transition shrink-0"
+              className="btn-editorial-secondary min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5 shrink-0"
             >
-              <BookOpen className="w-3.5 h-3.5" />
+              <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>看关联骨架课（{currentItem.linkedSpineId}）</span>
             </button>
           )}
         </div>
 
-        {/* 6 Group Pills */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+        {/* Group Pills */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
           {pack.groups.map((g) => {
             const isActive = g.groupId === activeGroup.groupId;
             const gItems = pack.items.filter((it) => it.groupId === g.groupId);
@@ -390,24 +400,24 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                 type="button"
                 data-sb-group-btn={g.groupId}
                 onClick={() => resetForNext(0, g.groupId)}
-                className={`p-3 rounded-xl border text-left transition space-y-1 ${
+                className={`p-3 rounded-[10px] border text-left transition space-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   isActive
-                    ? 'border-blue-600 bg-blue-600/8 text-blue-900 dark:text-blue-100'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                    ? 'border-[var(--brand-text)]/35 bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)]/60 hover:text-[var(--ink-primary)]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-extrabold truncate" title={g.title}>
+                  <span className="font-medium text-[var(--ink-primary)] truncate" title={g.title}>
                     {g.title}
                   </span>
                   <span
                     title={`已掌握 ${gMastered} / 已尝试 ${gAttempted} / 共 ${gItems.length}`}
-                    className="font-mono text-[11px] px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0"
+                    className="font-mono text-xs px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-muted)] shrink-0 tabular-nums"
                   >
                     {gMastered}/{gItems.length}
                   </span>
                 </div>
-                <div className="text-[11px] text-slate-500 line-clamp-1" title={g.subtitle}>
+                <div className="text-xs text-[var(--ink-muted)] line-clamp-1" title={g.subtitle}>
                   {g.subtitle}
                 </div>
               </button>
@@ -417,50 +427,50 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
       </div>
 
       {/* Active Drill Card */}
-      <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
+      <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
         {/* Progress Bar & Meta */}
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono font-extrabold text-blue-600 dark:text-blue-400">
+              <span className="font-mono font-medium text-[var(--brand-text)]">
                 第 {itemIdx + 1} / {groupItems.length} 题
               </span>
-              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono font-medium">
                 {currentItem.level}
               </span>
-              <span className="px-2 py-0.5 rounded-md bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
                 {formatUnifiedTopicLabel(currentItem.topicTag)}
               </span>
-              <span className="text-slate-500">{currentItem.scene}</span>
+              <span className="text-[var(--ink-muted)]">{currentItem.scene}</span>
               {masteredItemIds.has(currentItem.itemId) ? (
-                <span className="text-emerald-600 font-bold inline-flex items-center gap-0.5">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                <span className="text-[var(--status-success)] font-medium inline-flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   <span>已掌握</span>
                 </span>
               ) : attemptedItemIds.has(currentItem.itemId) ? (
-                <span className="text-amber-600 dark:text-amber-400 font-bold inline-flex items-center gap-0.5">
+                <span className="text-[var(--status-warning)] font-medium inline-flex items-center gap-1">
                   <span>已尝试（待巩固）</span>
                 </span>
               ) : null}
             </div>
-            <span className="text-[11px] text-slate-400 font-mono">
+            <span className="text-xs text-[var(--ink-muted)] font-mono tabular-nums">
               本组已掌握 {groupMasteredCount} · 已尝试 {groupAttemptedCount} / {groupItems.length}
             </span>
           </div>
-          <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+          <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
             <div
-              className="h-full bg-blue-600 transition-all duration-300"
+              className="h-full bg-[var(--brand-primary)] transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
         </div>
 
         {/* ONLY default visible Chinese intent */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
-          <div className="text-[11px] font-bold text-slate-400">中文表达意图</div>
+        <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1.5">
+          <div className="text-xs font-medium text-[var(--ink-muted)]">中文表达意图</div>
           <div
             data-sb-zh-prompt="true"
-            className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-relaxed"
+            className="text-lg sm:text-xl font-semibold text-[var(--ink-primary)] leading-relaxed"
           >
             {currentItem.zhPrompt}
           </div>
@@ -468,34 +478,34 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
 
         {/* Opt-In Hint Toggle (Strictly collapsed by default & reset on item switch!) */}
         {!submitted && (
-          <div data-no-lookup="true" className="space-y-2">
+          <div data-no-lookup="true" className="space-y-2.5">
             <button
               type="button"
               data-sb-hint-toggle="true"
               onClick={() => setShowHint((v) => !v)}
-              className="px-3 py-1.5 rounded-xl border border-amber-500/35 bg-amber-500/8 hover:bg-amber-500/15 text-amber-800 dark:text-amber-200 text-xs font-bold inline-flex items-center gap-1.5 transition"
+              className="btn-editorial-secondary min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
             >
-              <Lightbulb className="w-3.5 h-3.5" />
-              <span>{showHint ? '收起核心词提示' : '💡 提示核心词（默认隐藏）'}</span>
+              <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>{showHint ? '收起核心词提示' : '提示核心词（默认隐藏）'}</span>
             </button>
 
             {showHint && (
               <div
                 data-sb-hint-box="true"
-                className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-50/70 dark:bg-amber-950/20 text-xs space-y-2 animate-fade-up"
+                className="border-l-2 border-[var(--status-warning)]/60 pl-4 py-1 text-xs space-y-2 animate-fade-up"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-bold text-amber-900 dark:text-amber-200">核心骨架：</span>
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-amber-400/50 font-mono font-bold text-slate-900 dark:text-white">
+                  <span className="font-medium text-[var(--ink-secondary)]">核心骨架：</span>
+                  <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono font-medium text-[var(--ink-primary)]">
                     {currentItem.keySkeleton}
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-bold text-amber-900 dark:text-amber-200">参考关键词：</span>
+                  <span className="font-medium text-[var(--ink-secondary)]">参考关键词：</span>
                   {currentItem.hintKeywords.map((kw) => (
                     <span
                       key={kw}
-                      className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-slate-700 dark:text-slate-200"
+                      className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-[var(--ink-secondary)]"
                     >
                       {kw}
                     </span>
@@ -507,7 +517,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
         )}
 
         {/* Input Box */}
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           <textarea
             data-sb-input="true"
             rows={2}
@@ -521,44 +531,44 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
               }
             }}
             placeholder="在这里输入你的英文句子（回车提交，Shift+回车换行）..."
-            className="w-full px-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm sm:text-base font-serif text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-75"
+            className="w-full px-4 py-3 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)] placeholder:font-sans placeholder:text-sm placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] disabled:opacity-75"
           />
 
           {!submitted ? (
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               <button
                 type="button"
                 onClick={() => void handleSubmit(true)}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:border-slate-400 inline-flex items-center gap-1.5"
+                className="btn-editorial-secondary min-h-[44px] px-4 py-2 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
               >
-                <Eye className="w-3.5 h-3.5" />
+                <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>直接看双版参考</span>
               </button>
               <button
                 type="button"
                 data-sb-submit-btn="true"
                 onClick={() => void handleSubmit(false)}
-                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 shadow-2xs transition"
+                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                 <span>提交核对核心骨架</span>
               </button>
             </div>
           ) : (
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               <button
                 type="button"
                 onClick={handleRetry}
-                className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold inline-flex items-center gap-1.5 hover:border-blue-500"
+                className="btn-editorial-secondary min-h-[40px] px-3.5 py-2 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>清空重造一次</span>
               </button>
               <div className="flex flex-wrap items-center gap-2">
                 {evalResult && evalResult.tier !== 'hit' && !isEnrolled && (
                   <span
                     data-sb-recommend-enroll="true"
-                    className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-200 text-[11px] font-extrabold"
+                    className="px-2.5 py-1 rounded-md bg-[var(--status-warning)]/12 text-[var(--status-warning)] text-xs font-medium"
                   >
                     推荐沉淀：本题未完全命中骨架
                   </span>
@@ -571,21 +581,25 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                   }
                   disabled={isEnrolled}
                   onClick={() => void handleEnrollFsrs()}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 transition ${
+                  className={`min-h-[40px] px-4 py-2 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5 transition ${
                     isEnrolled
-                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                      ? 'bg-[var(--status-success)]/12 text-[var(--status-success)]'
                       : evalResult && evalResult.tier !== 'hit'
-                        ? 'bg-amber-600 hover:bg-amber-700 text-white ring-2 ring-amber-400/70 shadow-sm'
-                        : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                        ? 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white ring-2 ring-[var(--status-warning)]/50'
+                        : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
                   }`}
                 >
-                  <BookmarkPlus className="w-3.5 h-3.5" />
+                  {isEnrolled ? (
+                    <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  ) : (
+                    <BookmarkPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  )}
                   <span>
                     {isEnrolled
-                      ? '✓ 已收录到复习本'
+                      ? '已收录到复习本'
                       : evalResult && evalResult.tier !== 'hit'
-                        ? '★ 推荐：+ 收录该句型到复习本'
-                        : '+ 收录该句型到复习本'}
+                        ? '推荐：收录该句型到复习本'
+                        : '收录该句型到复习本'}
                   </span>
                 </button>
               </div>
@@ -595,15 +609,20 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
 
         {/* Post-Submission Reveal Area (Strictly hidden before submission!) */}
         {submitted && evalResult && (
-          <div data-sb-reveal-panel="true" className="space-y-4 pt-2 border-t border-slate-100 dark:border-slate-800 animate-fade-up">
+          <div
+            data-sb-reveal-panel="true"
+            className="space-y-5 pt-4 border-t border-[var(--border-hairline)] animate-fade-up"
+          >
             {/* 3-Tier Local Skeleton Feedback */}
-            <div className={`p-4 rounded-2xl border space-y-1.5 text-xs sm:text-sm ${TIER_STYLES[evalResult.tier].box}`}>
+            <div className={`border-l-2 pl-4 py-1 space-y-1.5 ${TIER_STYLES[evalResult.tier].rule}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold ${TIER_STYLES[evalResult.tier].badge}`}>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-md text-xs font-medium ${TIER_STYLES[evalResult.tier].badge}`}
+                  >
                     {evalResult.label}
                   </span>
-                  <span className="font-mono text-xs font-bold">
+                  <span className="font-mono text-xs font-medium text-[var(--ink-primary)]">
                     考察骨架：{currentItem.keySkeleton}
                   </span>
                 </div>
@@ -612,45 +631,47 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                   onClickUnlock={() => setQuickAuthOpen(true)}
                 />
               </div>
-              <p className="text-xs leading-relaxed opacity-95">{evalResult.summary}</p>
+              <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                {evalResult.summary}
+              </p>
             </div>
 
             {/* Layer 1: Deterministic Grammar Redline Alert (Double Predicate / SVA) */}
             {evalResult.redlineIssues && evalResult.redlineIssues.length > 0 && (
               <div
                 data-sb-redline-alert="true"
-                className="p-4 rounded-2xl border border-rose-500/40 bg-rose-50/80 dark:bg-rose-950/25 text-rose-950 dark:text-rose-100 space-y-2.5 text-xs"
+                className="border-l-2 border-[var(--status-danger)]/60 pl-4 py-1 space-y-3 text-xs"
               >
-                <div className="font-extrabold flex items-center gap-1.5 text-rose-700 dark:text-rose-300">
-                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                <div className="font-semibold flex items-center gap-1.5 text-[var(--status-danger)]">
+                  <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
                   <span>第 1 层句法红线拦截（已定位 {evalResult.redlineIssues.length} 处硬伤）</span>
                 </div>
-                <div className="space-y-2">
+                <div className="divide-y divide-[var(--border-hairline)]">
                   {evalResult.redlineIssues.map((iss, idx) => (
                     <div
                       key={`${iss.code}_${idx}`}
-                      className="p-2.5 rounded-xl bg-white/85 dark:bg-slate-900/85 border border-rose-400/30 space-y-1"
+                      className="py-2 first:pt-0 last:pb-0 space-y-1"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-bold">{iss.titleZh}</span>
-                        <code className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-800 dark:text-rose-200 font-mono">
+                        <span className="font-medium text-[var(--ink-primary)]">{iss.titleZh}</span>
+                        <code className="px-1.5 py-0.5 rounded-md bg-[var(--status-danger)]/12 text-[var(--status-danger)] font-mono">
                           {iss.matchedSpan}
                         </code>
                       </div>
-                      <p className="leading-relaxed text-slate-700 dark:text-slate-200">
+                      <p className="leading-relaxed text-[var(--ink-secondary)]">
                         {iss.messageZh}
                       </p>
                     </div>
                   ))}
                 </div>
                 {evalResult.clinicAtomIds && evalResult.clinicAtomIds.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                    <span className="font-bold text-rose-800 dark:text-rose-200">关联修复单元：</span>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span className="font-medium text-[var(--ink-secondary)]">关联修复单元：</span>
                     {evalResult.clinicAtomIds.map((atomId) => (
                       <span
                         key={atomId}
                         data-sb-clinic-atom={atomId}
-                        className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-rose-400/40 font-mono text-[11px] font-bold"
+                        className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-xs font-medium text-[var(--ink-primary)]"
                       >
                         {atomId}
                       </span>
@@ -664,10 +685,10 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
             {(aiEvalLoading || aiEvalResult) && (
               <div
                 data-sb-ai-eval="true"
-                className="p-4 rounded-2xl border border-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-950/20 space-y-2.5 text-xs"
+                className="border-l-2 border-[var(--ai-accent)]/60 pl-4 py-1 space-y-3 text-xs"
               >
                 {aiEvalLoading && !aiEvalResult ? (
-                  <div className="text-slate-500 font-semibold">
+                  <div className="text-[var(--ink-muted)] font-medium">
                     正在运行第 2 层句级最小差异精批...
                   </div>
                 ) : aiEvalResult ? (
@@ -676,12 +697,12 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                       <div className="flex flex-wrap items-center gap-2">
                         <span
                           data-sb-ai-verdict={aiEvalResult.verdict}
-                          className={`px-2.5 py-0.5 rounded-full font-extrabold ${
+                          className={`px-2.5 py-0.5 rounded-md font-medium ${
                             aiEvalResult.verdict === 'pass'
-                              ? 'bg-emerald-600 text-white'
+                              ? 'bg-[var(--status-success)]/12 text-[var(--status-success)]'
                               : aiEvalResult.verdict === 'polish'
-                                ? 'bg-indigo-600 text-white'
-                                : 'bg-rose-600 text-white'
+                                ? 'bg-[var(--ai-accent)]/12 text-[var(--ai-accent)]'
+                                : 'bg-[var(--status-danger)]/12 text-[var(--status-danger)]'
                           }`}
                         >
                           {aiEvalResult.verdict === 'pass'
@@ -690,7 +711,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                               ? '建议润色 (polish)'
                               : '需修句法 (needs_fix)'}
                         </span>
-                        <span className="text-[11px] font-bold text-slate-500">
+                        <span className="text-xs font-medium text-[var(--ink-muted)]">
                           来源：{aiEvalResult.sourceLabel}
                         </span>
                       </div>
@@ -703,46 +724,42 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                             await navigator.clipboard.writeText(aiEvalResult.clipboardPrompt);
                             onNotify('已复制造句精批提示词！可粘贴至外部大模型获取深度润色');
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-indigo-400/40 hover:border-indigo-500 text-indigo-700 dark:text-indigo-300 font-bold inline-flex items-center gap-1"
+                          className="btn-editorial-secondary px-2.5 py-1 rounded-[10px] font-medium inline-flex items-center gap-1.5"
                         >
-                          <Copy className="w-3.5 h-3.5" />
+                          <Copy className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                           <span>复制精批指令去外部 AI</span>
                         </button>
                       )}
                     </div>
 
-                    <p className="leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">
+                    <p className="text-sm leading-relaxed text-[var(--ink-secondary)] whitespace-pre-line">
                       {aiEvalResult.feedbackZh}
                     </p>
 
                     {aiEvalResult.minimalDiff.length > 0 && (
                       <div
                         data-sb-minimal-diff="true"
-                        className={`p-3 rounded-xl bg-white dark:bg-slate-900 border space-y-1.5 ${
-                          aiStatus.hasLiveAi
-                            ? 'border-indigo-500/40 ring-1 ring-indigo-500/20'
-                            : 'border-slate-200 dark:border-slate-800'
-                        }`}
+                        className="pt-2 border-t border-[var(--border-hairline)] space-y-1.5"
                       >
-                        <div className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
-                          <Sparkles className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
+                        <div className="text-xs font-medium text-[var(--ai-accent)] flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                           <span>
                             {aiStatus.hasLiveAi
                               ? 'AI 最小差异润色对照（红删绿增 · 保留原句立意）'
                               : '参考句最小词级差异对照（红删绿增）'}
                           </span>
                         </div>
-                        <div className="font-serif text-sm leading-relaxed flex flex-wrap gap-1.5">
+                        <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] flex flex-wrap gap-1.5">
                           {aiEvalResult.minimalDiff.map((seg, idx) => (
                             <span
                               key={`${seg.op}_${idx}`}
                               data-diff-op={seg.op}
                               className={
                                 seg.op === 'delete'
-                                  ? 'px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through'
+                                  ? 'px-1.5 py-0.5 rounded-md bg-[var(--status-danger)]/12 text-[var(--status-danger)] line-through'
                                   : seg.op === 'insert'
-                                    ? 'px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-semibold underline decoration-emerald-500'
-                                    : 'text-slate-800 dark:text-slate-100'
+                                    ? 'px-1.5 py-0.5 rounded-md bg-[var(--status-success)]/12 text-[var(--status-success)] font-medium underline'
+                                    : 'text-[var(--ink-primary)]'
                               }
                             >
                               {seg.text}
@@ -754,18 +771,14 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
 
                     {aiEvalResult.clinicAtomIds.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                        <span className="text-xs font-medium text-[var(--ink-secondary)]">
                           工坊靶向补洞建议：
                         </span>
                         {aiEvalResult.clinicAtomIds.map((id) => (
                           <span
                             key={id}
                             data-sb-ai-atom={id}
-                            className={`px-2.5 py-0.5 rounded-lg border font-mono text-[11px] font-semibold ${
-                              aiStatus.hasLiveAi
-                                ? 'bg-indigo-500/12 border-indigo-500/35 text-indigo-800 dark:text-indigo-200'
-                                : 'bg-white dark:bg-slate-900 border-indigo-400/35 text-slate-700 dark:text-slate-200'
-                            }`}
+                            className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-xs font-medium text-[var(--ink-primary)]"
                           >
                             {id}
                           </span>
@@ -776,7 +789,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                     {!aiStatus.hasLiveAi && (
                       <div
                         data-sb-unlock-ai-hint="true"
-                        className="pt-2 border-t border-indigo-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300"
+                        className="pt-2 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]"
                       >
                         <span>
                           当前为本地确定性句法红线与参考比对；登录免费云账号可免 Key 解锁官方 AI 结合你原句的最小差异润色。
@@ -785,10 +798,11 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                           type="button"
                           data-sb-quick-login-btn="true"
                           onClick={() => setQuickAuthOpen(true)}
-                          className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
+                          className="inline-flex items-center gap-1.5 font-medium text-[var(--ai-accent)] hover:underline shrink-0"
                         >
-                          <Sparkles className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
-                          <span>10 秒原页登录解锁 →</span>
+                          <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>10 秒原页登录解锁</span>
+                          <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                         </button>
                       </div>
                     )}
@@ -798,51 +812,53 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
             )}
 
             {/* Dual Reference Sentences (Natural + Formal) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-[var(--border-hairline)]">
               <div
                 data-sb-natural-ref="true"
-                className="p-4 rounded-2xl border border-blue-500/25 bg-blue-50/45 dark:bg-blue-950/20 space-y-2"
+                className="border-l-2 border-[var(--brand-text)] pl-4 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-extrabold text-blue-800 dark:text-blue-200">
-                    💬 日常自然版（点词即查）
+                  <span className="font-medium text-[var(--ink-secondary)] inline-flex items-center gap-1.5">
+                    <MessageSquare className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>日常自然版 · 点词即查</span>
                   </span>
                   <button
                     type="button"
                     onClick={() =>
                       playPronunciation({ text: currentItem.naturalRef, rate: 0.96, accent: 'en-GB' })
                     }
-                    className="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-xs font-bold inline-flex items-center gap-1"
+                    className="btn-editorial-secondary px-2.5 py-1 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
                   >
-                    <Volume2 className="w-3.5 h-3.5 text-blue-600" />
+                    <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>朗读</span>
                   </button>
                 </div>
-                <div className="font-serif text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed">
+                <div className="font-editorial-serif text-[16px] sm:text-[17px] text-[var(--ink-primary)] leading-[1.7]">
                   <LookupText text={currentItem.naturalRef} />
                 </div>
               </div>
 
               <div
                 data-sb-formal-ref="true"
-                className="p-4 rounded-2xl border border-indigo-500/25 bg-indigo-50/45 dark:bg-indigo-950/20 space-y-2"
+                className="border-l-2 border-[var(--brand-text)] pl-4 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-extrabold text-indigo-800 dark:text-indigo-200">
-                    📝 正式书面版（点词即查）
+                  <span className="font-medium text-[var(--ink-secondary)] inline-flex items-center gap-1.5">
+                    <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>正式书面版 · 点词即查</span>
                   </span>
                   <button
                     type="button"
                     onClick={() =>
                       playPronunciation({ text: currentItem.formalRef, rate: 0.94, accent: 'en-GB' })
                     }
-                    className="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-xs font-bold inline-flex items-center gap-1"
+                    className="btn-editorial-secondary px-2.5 py-1 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
                   >
-                    <Volume2 className="w-3.5 h-3.5 text-indigo-600" />
+                    <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>朗读</span>
                   </button>
                 </div>
-                <div className="font-serif text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed">
+                <div className="font-editorial-serif text-[16px] sm:text-[17px] text-[var(--ink-primary)] leading-[1.7]">
                   <LookupText text={currentItem.formalRef} />
                 </div>
               </div>
@@ -855,16 +871,16 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                   type="button"
                   data-sb-shadow-toggle="true"
                   onClick={() => setShowShadowRecorder(true)}
-                  className="px-3.5 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50/60 dark:bg-indigo-950/30 hover:border-indigo-400 text-indigo-800 dark:text-indigo-200 text-xs font-bold inline-flex items-center gap-1.5 transition"
+                  className="btn-editorial-secondary min-h-[38px] px-3.5 py-2 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
                 >
-                  <Mic className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                  <span>🎙️ 顺手跟读一遍</span>
+                  <Mic className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>顺手跟读一遍</span>
                 </button>
               ) : (
                 <div data-sb-shadow-panel="true">
                   <Suspense
                     fallback={
-                      <div className="px-3.5 py-2.5 rounded-xl border border-indigo-200/70 dark:border-indigo-800/60 text-xs text-slate-400">
+                      <div className="px-3.5 py-2.5 rounded-[10px] border border-[var(--border-hairline)] text-xs text-[var(--ink-muted)]">
                         正在加载跟读录音器...
                       </div>
                     }
@@ -889,11 +905,14 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
             {/* Pitfall Tip */}
             <div
               data-sb-pitfall-tip="true"
-              className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-950 dark:text-amber-100 leading-relaxed flex items-start gap-2"
+              className="border-l-2 border-[var(--status-warning)]/60 pl-4 py-1 text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed flex items-start gap-2"
             >
-              <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <Lightbulb
+                className="w-4 h-4 stroke-[1.75] text-[var(--status-warning)] shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
               <div>
-                <strong>中式直译避坑：</strong>
+                <strong className="font-semibold text-[var(--ink-primary)]">中式直译避坑：</strong>
                 {currentItem.pitfallTip}
               </div>
             </div>
@@ -916,7 +935,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
         )}
 
         {/* Item Stepper Footer */}
-        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap gap-1">
             {groupItems.map((it, idx) => {
               const active = idx === itemIdx;
@@ -927,14 +946,14 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                   key={it.itemId}
                   type="button"
                   onClick={() => resetForNext(idx)}
-                  className={`w-7 h-7 rounded-lg font-mono font-bold text-[11px] transition ${
+                  className={`w-7 h-7 rounded-md font-mono font-medium text-xs transition ${
                     active
-                      ? 'bg-blue-600 text-white'
+                      ? 'bg-[var(--brand-primary)] text-white'
                       : mastered
-                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                        ? 'bg-[var(--status-success)]/12 text-[var(--status-success)]'
                         : attempted
-                          ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700'
+                          ? 'bg-[var(--status-warning)]/12 text-[var(--status-warning)]'
+                          : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   {idx + 1}
@@ -947,17 +966,19 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
               type="button"
               disabled={itemIdx <= 0}
               onClick={() => resetForNext(itemIdx - 1)}
-              className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 disabled:opacity-40 font-bold"
+              className="btn-editorial-secondary min-h-[44px] px-4 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5"
             >
-              ← 上一题
+              <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>上一题</span>
             </button>
             <button
               type="button"
               disabled={itemIdx >= groupItems.length - 1}
               onClick={() => resetForNext(itemIdx + 1)}
-              className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-extrabold"
+              className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-40 text-white text-sm font-medium inline-flex items-center gap-1.5 transition"
             >
-              下一题 →
+              <span>下一题</span>
+              <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, Check } from 'lucide-react';
 import { playPronunciation } from '../../engine/audioEngine';
 import { shuffleArray } from '../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
@@ -33,30 +34,42 @@ export const ParaphraseDrill: React.FC<DrillComponentProps<'paraphrase_reflex'>>
   const cleanTitle = drill.title || '核心英英同义改写快反配对';
 
   return (
-    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
+    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="px-2.5 py-0.5 rounded-lg bg-amber-500/12 text-amber-700 dark:text-amber-300 text-xs font-extrabold">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · {cleanTitle}
         </span>
-        <span className="text-[11px] font-semibold text-slate-400">
-          配对尝试 {attempts} / {maxAllowedAttempts} 次内达标
+        <span className="text-xs font-medium text-[var(--ink-muted)] tabular-nums inline-flex flex-wrap items-center gap-2">
+          <span>
+            配对尝试 {attempts} / {maxAllowedAttempts} 次内达标
+          </span>
           {allMatched && (
-            <strong
-              className={`ml-2 ${
+            <span
+              className={`inline-flex items-center gap-1 font-medium ${
                 attempts <= maxAllowedAttempts
-                  ? 'text-emerald-600 dark:text-emerald-400'
-                  : 'text-amber-600 dark:text-amber-400'
+                  ? 'text-[var(--status-success)]'
+                  : 'text-[var(--status-warning)]'
               }`}
             >
-              {attempts <= maxAllowedAttempts ? '✓ 精准秒配' : '⚠️ 错配偏多，已排入课末重练'}
-            </strong>
+              {attempts <= maxAllowedAttempts ? (
+                <>
+                  <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>精准秒配</span>
+                </>
+              ) : (
+                <>
+                  <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>错配偏多，已排入课末重练</span>
+                </>
+              )}
+            </span>
           )}
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 text-xs">
-        <div className="space-y-2">
-          <div className="text-[11px] font-bold text-slate-400">1. 点选题干表达</div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[var(--border-hairline)]">
+        <div className="space-y-2.5">
+          <div className="text-xs font-medium text-[var(--ink-muted)]">1. 点选题干表达</div>
           {drill.pairs.map((p, idx) => {
             const done = Boolean(matchedSet[idx]);
             const active = selectedStemIdx === idx;
@@ -70,23 +83,23 @@ export const ParaphraseDrill: React.FC<DrillComponentProps<'paraphrase_reflex'>>
                   setSelectedStemIdx(idx);
                   playPronunciation({ text: p.stem, rate: 1.0, accent: 'en-GB' });
                 }}
-                className={`w-full p-3 rounded-xl border text-left font-serif transition ${
+                className={`w-full min-h-[46px] px-4 py-2.5 rounded-[10px] border text-left transition active:scale-[0.99] ${
                   done
-                    ? 'border-emerald-500/30 bg-emerald-500/8 text-emerald-700 dark:text-emerald-400 opacity-65'
+                    ? 'border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--status-success)] opacity-75'
                     : active
-                      ? 'border-2 border-blue-600 bg-blue-600/10 text-blue-700 dark:text-blue-300 font-extrabold'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 font-semibold'
+                      ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)] font-medium'
+                      : 'border-[var(--border-strong)] bg-[var(--surface-card)] hover:border-[var(--brand-text)] text-[var(--ink-primary)]'
                 }`}
               >
-                <div>{p.stem}</div>
-                {done && <div className="text-[10px] font-sans mt-0.5">{p.zh}</div>}
+                <div className="font-editorial-serif text-[16px] leading-snug">{p.stem}</div>
+                {done && <div className="text-xs font-sans text-[var(--ink-secondary)] mt-1">{p.zh}</div>}
               </button>
             );
           })}
         </div>
 
-        <div className="space-y-2">
-          <div className="text-[11px] font-bold text-slate-400">2. 点选原文 / 音频同义改写</div>
+        <div className="space-y-2.5">
+          <div className="text-xs font-medium text-[var(--ink-muted)]">2. 点选原文 / 音频同义改写</div>
           {rightOrder.map(({ p, origIdx }) => {
             const done = Boolean(matchedSet[origIdx]);
             const wrong = wrongRightIdx === origIdx;
@@ -124,16 +137,21 @@ export const ParaphraseDrill: React.FC<DrillComponentProps<'paraphrase_reflex'>>
                     window.setTimeout(() => setWrongRightIdx(null), 320);
                   }
                 }}
-                className={`w-full p-3 rounded-xl border text-left font-serif transition ${
+                className={`w-full min-h-[46px] px-4 py-2.5 rounded-[10px] border text-left transition active:scale-[0.99] ${
                   done
-                    ? 'border-emerald-500/30 bg-emerald-500/8 text-emerald-700 dark:text-emerald-400 opacity-65'
+                    ? 'border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--status-success)] opacity-75'
                     : wrong
-                      ? 'border-rose-500 bg-rose-500/12 animate-shake'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-indigo-500 font-semibold'
+                      ? 'border-[var(--status-danger)] bg-[var(--surface-inset)] text-[var(--status-danger)] animate-shake'
+                      : 'border-[var(--border-strong)] bg-[var(--surface-card)] hover:border-[var(--brand-text)] text-[var(--ink-primary)]'
                 }`}
               >
-                <div>{p.paraphrase}</div>
-                {done && <div className="text-[10px] font-sans mt-0.5">✓ {p.ruleType}</div>}
+                <div className="font-editorial-serif text-[16px] leading-snug">{p.paraphrase}</div>
+                {done && (
+                  <div className="text-xs font-sans text-[var(--ink-secondary)] mt-1 inline-flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]" aria-hidden="true" />
+                    <span>{p.ruleType}</span>
+                  </div>
+                )}
               </button>
             );
           })}

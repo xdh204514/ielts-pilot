@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ArrowRight, BookOpen, Compass, FileText, MapPin } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
@@ -119,9 +120,9 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
   }
 
   return (
-    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
-      <div className="space-y-2">
-        <span className="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">
+    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+      <div className="space-y-3">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · {drill.title}
         </span>
         <DrillAudioBar
@@ -133,11 +134,14 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
         />
       </div>
 
-      {/* Original Interactive Map Grid (all slot touch targets >= 48px >= 44pt) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="lg:col-span-7 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-          <div className="flex items-center justify-between text-[11px] font-bold text-slate-400">
-            <span>🧭 北 (North ↑) · 原创平面示意图</span>
+      {/* Interactive Map Grid (all slot touch targets >= 52px >= 44pt) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div className="lg:col-span-7 p-4 rounded-[10px] bg-[var(--surface-inset)]/60 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--ink-muted)]">
+            <span className="inline-flex items-center gap-1.5">
+              <Compass className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>北 (North) · 原创平面示意图</span>
+            </span>
             <span>先点右侧待标地点，再点图中字母槽位</span>
           </div>
           <div
@@ -155,7 +159,7 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
                 return (
                   <div
                     key={cellIdx}
-                    className="min-h-[48px] rounded-lg border border-dashed border-slate-200/70 dark:border-slate-800/70 bg-slate-100/40 dark:bg-slate-900/30 flex items-center justify-center text-[10px] text-slate-300 dark:text-slate-700"
+                    className="min-h-[52px] rounded-md border border-dashed border-[var(--border-hairline)] flex items-center justify-center text-xs text-[var(--ink-muted)]/40"
                   >
                     ·
                   </div>
@@ -166,9 +170,14 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
                 return (
                   <div
                     key={cellIdx}
-                    className="min-h-[48px] p-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200/80 dark:bg-slate-800 text-center flex items-center justify-center text-[11px] font-extrabold leading-tight"
+                    title={entry.label}
+                    className="min-h-[52px] px-2 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] text-center flex items-center justify-center gap-1 text-xs font-medium text-[var(--ink-secondary)] leading-tight"
                   >
-                    🏛️ {entry.label}
+                    <MapPin
+                      className="w-3.5 h-3.5 shrink-0 stroke-[1.75] text-[var(--ink-muted)]"
+                      aria-hidden="true"
+                    />
+                    <span>{entry.label}</span>
                   </div>
                 );
               }
@@ -184,17 +193,17 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
                   type="button"
                   disabled={isFinal || status === 'retry'}
                   onClick={() => handleSelectSlot(entry.label)}
-                  className={`min-h-[48px] min-w-[44px] p-1.5 rounded-xl border-2 font-extrabold transition flex flex-col items-center justify-center ${
+                  className={`min-h-[52px] min-w-[44px] p-1.5 rounded-[10px] border font-medium transition flex flex-col items-center justify-center gap-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                     isPickedForActive
-                      ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
+                      ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white shadow-xs'
                       : assignedQIndices.length > 0
-                        ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
-                        : 'border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:border-blue-500'
+                        ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                        : 'border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--brand-text)] hover:bg-[var(--brand-subtle)]/50'
                   }`}
                 >
-                  <span className="text-sm font-mono">[{entry.label}]</span>
+                  <span className="text-sm font-mono font-semibold">[{entry.label}]</span>
                   {assignedQIndices.length > 0 && (
-                    <span className="text-[10px]">
+                    <span className="text-xs font-mono">
                       Q{assignedQIndices.map((i) => i + 1).join(',')}
                     </span>
                   )}
@@ -205,8 +214,8 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
         </div>
 
         {/* Questions list */}
-        <div className="lg:col-span-5 space-y-2 text-xs">
-          <div className="text-[11px] font-bold text-slate-500">
+        <div className="lg:col-span-5 space-y-2.5">
+          <div className="text-xs font-medium text-[var(--ink-muted)]">
             点选下方题目，再点击左侧地图中的字母槽位（如 [A] ~ [{drill.slots[drill.slots.length - 1]?.letter}]）：
           </div>
           {drill.questions.map((q, qIdx) => {
@@ -214,47 +223,65 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
             const isAct = activeQIdx === qIdx && !isFinal && status !== 'retry';
             const wasRight = lockedRight[qIdx];
 
+            let badgeCls = 'bg-[var(--surface-inset)] text-[var(--ink-muted)]';
+            if (isFinal) {
+              badgeCls =
+                chosen === q.answerLetter
+                  ? 'bg-[var(--status-success)]/[0.12] text-[var(--status-success)]'
+                  : 'bg-[var(--status-danger)]/[0.12] text-[var(--status-danger)]';
+            } else if (status === 'retry') {
+              badgeCls = wasRight
+                ? 'bg-[var(--status-success)]/[0.12] text-[var(--status-success)]'
+                : 'bg-[var(--status-danger)]/[0.12] text-[var(--status-danger)]';
+            } else if (chosen) {
+              badgeCls = 'bg-[var(--brand-primary)] text-white';
+            }
+
             return (
               <div
                 key={q.place}
-                className={`p-3 rounded-xl border transition space-y-1.5 ${
+                className={`p-3.5 rounded-[10px] border transition space-y-2 ${
                   isAct
-                    ? 'border-2 border-blue-600 bg-blue-600/8'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950'
+                    ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)]/50'
                 }`}
               >
                 <button
                   type="button"
                   disabled={isFinal || status === 'retry' || Boolean(wasRight)}
                   onClick={() => setActiveQIdx(qIdx)}
-                  className="w-full flex items-center justify-between gap-2 text-left"
+                  className="w-full min-h-[38px] flex items-center justify-between gap-3 text-left"
                 >
-                  <span className="font-extrabold">
-                    Q{qIdx + 1}. {q.place}
+                  <span className="text-[15px] leading-snug">
+                    <span className="font-mono text-xs font-medium text-[var(--ink-muted)] mr-2">
+                      Q{qIdx + 1}.
+                    </span>
+                    <span className="font-editorial-serif font-medium text-[var(--ink-primary)]">
+                      {q.place}
+                    </span>
                   </span>
                   <span
-                    className={`px-2.5 py-1 rounded-lg font-mono font-extrabold ${
-                      isFinal
-                        ? chosen === q.answerLetter
-                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                          : 'bg-rose-500/15 text-rose-600'
-                        : status === 'retry'
-                          ? wasRight
-                            ? 'bg-emerald-500/15 text-emerald-700'
-                            : 'bg-rose-500/15 text-rose-600'
-                          : chosen
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-slate-200 dark:bg-slate-800 text-slate-500'
-                    }`}
+                    className={`px-2.5 py-1 rounded-md font-mono text-xs font-medium inline-flex items-center gap-1 shrink-0 ${badgeCls}`}
                   >
-                    {chosen ? `[${chosen}]` : '待选'}
-                    {isFinal && chosen !== q.answerLetter ? ` → 正解 [${q.answerLetter}]` : ''}
+                    <span>{chosen ? `[${chosen}]` : '待选'}</span>
+                    {isFinal && chosen !== q.answerLetter && (
+                      <>
+                        <ArrowRight className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                        <span>正解 [{q.answerLetter}]</span>
+                      </>
+                    )}
                   </span>
                 </button>
                 {isFinal && q.explanation && (
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed pt-1 border-t border-slate-200/70 dark:border-slate-800">
-                    💡 <LookupText text={q.explanation} />
-                  </p>
+                  <div className="border-l-2 border-[var(--brand-text)] pl-3 py-0.5 space-y-0.5">
+                    <div className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand-text)]">
+                      <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>方位解析</span>
+                    </div>
+                    <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                      <LookupText text={q.explanation} />
+                    </p>
+                  </div>
                 )}
               </div>
             );
@@ -263,12 +290,17 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
       </div>
 
       {isFinal && (
-        <details className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
-          <summary className="font-bold cursor-pointer">📜 查看本段地图导览原文脚本</summary>
-          <div className="mt-2 space-y-1 font-serif text-slate-600 dark:text-slate-300">
+        <details className="pt-4 border-t border-[var(--border-hairline)]">
+          <summary className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer select-none">
+            <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>查看本段地图导览原文脚本</span>
+          </summary>
+          <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2 font-editorial-serif text-[15.5px] leading-[1.7] text-[var(--ink-primary)]">
             {drill.audioScript.map((line, i) => (
               <p key={i}>
-                <strong className="font-sans">Speaker {line.speaker}:</strong>{' '}
+                <strong className="font-sans text-xs font-mono font-semibold text-[var(--ink-secondary)] mr-2">
+                  Speaker {line.speaker}:
+                </strong>
                 <LookupText text={line.text} />
               </p>
             ))}
@@ -276,13 +308,13 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
         </details>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div>
           {attempts >= 1 && !isFinal && (
             <button
               type="button"
               onClick={handleGiveUp}
-              className="text-xs text-rose-500 hover:underline font-semibold"
+              className="min-h-[40px] px-2 text-xs text-[var(--status-danger)] hover:underline font-medium"
             >
               放弃并查看方位解析（排入课末重练）
             </button>
@@ -292,7 +324,7 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
           <button
             type="button"
             onClick={handleRetryWrong}
-            className="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold"
+            className="min-h-[44px] px-5 py-2 rounded-[10px] border border-[var(--status-warning)]/50 bg-[var(--status-warning)]/[0.08] text-[var(--status-warning)] text-sm font-medium transition active:scale-[0.99]"
           >
             重标错误地点（暂不揭晓答案 · 剩 1 次机会）
           </button>
@@ -302,7 +334,7 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
               type="button"
               disabled={!allFilled}
               onClick={handleSubmit}
-              className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
+              className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-40 text-white text-sm font-medium transition active:scale-[0.99]"
             >
               {attempts >= 1 ? '提交第二次地图标注' : '锁定并核对地图方位'}
             </button>

@@ -1,6 +1,13 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowLeft, CheckCircle2, Headphones, Volume2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Headphones,
+  Lightbulb,
+  Scissors,
+  Volume2,
+} from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import {
   buildFlowStepId,
@@ -92,7 +99,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
 
   if (loading) {
     return (
-      <div className="p-8 text-center text-xs text-slate-500">
+      <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
         正在加载辨音与音节规律内容...
       </div>
     );
@@ -100,7 +107,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
 
   if (!pack) {
     return (
-      <div className="p-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
+      <div className="p-6 rounded-2xl surface-card text-center text-sm text-[var(--ink-muted)]">
         辨音数据包尚未加载，请刷新页面重试。
       </div>
     );
@@ -141,15 +148,15 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
       await recordPracticeActivity({ field: 'listeningCount', delta: activeGroup.items.length });
       onNotify(
         isMastered
-          ? `✅ 辨音练习「${activeGroup.contrastLabel}」已达标！（已完成 ${count}/${pack.groups.length} 组）`
-          : `✓ 辨音练习「${activeGroup.contrastLabel}」通过！（已通 ${count}/${masteryTarget} 达标组）`
+          ? `辨音练习「${activeGroup.contrastLabel}」已达标（已完成 ${count}/${pack.groups.length} 组）`
+          : `辨音练习「${activeGroup.contrastLabel}」通过（已通 ${count}/${masteryTarget} 达标组）`
       );
     }
   };
 
   return (
-    <div data-phonetics-clinic="true" className="space-y-4">
-      <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3 text-xs">
+    <div data-phonetics-clinic="true" className="space-y-5">
+      <div className="p-4 sm:p-5 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             {onBack && (
@@ -160,26 +167,31 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                   stopAllAudio();
                   onBack();
                 }}
-                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 inline-flex items-center gap-1 font-bold"
+                className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-primary)] transition"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>返回列表</span>
               </button>
             )}
-            <span className="text-sm font-extrabold flex items-center gap-1.5">
-              <Headphones className="w-4 h-4 text-violet-600" />
+            <h2 className="text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+              <Headphones
+                className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+                aria-hidden="true"
+              />
               <span>{pack.title}</span>
-            </span>
+            </h2>
           </div>
-          <div className="text-slate-500">{pack.subtitle}</div>
+          <p className="text-xs text-[var(--ink-secondary)]">{pack.subtitle}</p>
         </div>
 
-        <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 font-bold gap-0.5">
+        <div className="inline-flex flex-wrap rounded-xl bg-[var(--surface-inset)] p-1 text-xs font-medium gap-1">
           <button
             type="button"
             onClick={() => setSubTab('pairs')}
-            className={`px-3 py-1.5 rounded-lg ${
-              subTab === 'pairs' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+            className={`min-h-[36px] px-3 py-1.5 rounded-[10px] transition ${
+              subTab === 'pairs'
+                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             易混音辨听（{pack.totalGroups} 组）
@@ -187,8 +199,10 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
           <button
             type="button"
             onClick={() => setSubTab('stress')}
-            className={`px-3 py-1.5 rounded-lg ${
-              subTab === 'stress' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+            className={`min-h-[36px] px-3 py-1.5 rounded-[10px] transition ${
+              subTab === 'stress'
+                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             音节拼读与重音规律（{pack.stressCards.length} 条）
@@ -198,8 +212,10 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
               type="button"
               data-phonetics-connected-tab="true"
               onClick={() => setSubTab('connected')}
-              className={`px-3 py-1.5 rounded-lg ${
-                subTab === 'connected' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+              className={`min-h-[36px] px-3 py-1.5 rounded-[10px] transition ${
+                subTab === 'connected'
+                  ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               连读与语流微课（3 卡）
@@ -211,13 +227,16 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
       {subTab === 'pairs' && activeGroup && (
         <div className="space-y-4">
           {/* Progress x / y + Contrast Group Selector */}
-          <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 text-xs">
+          <div className="p-4 sm:p-5 rounded-2xl surface-card space-y-3.5 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="font-extrabold">
-                辨音进度：<span className="font-mono text-blue-600">{groupIdx + 1} / {pack.groups.length}</span>
+              <div className="flex flex-wrap items-center gap-2 font-medium text-[var(--ink-secondary)]">
+                <span>辨音进度</span>
+                <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono tabular-nums text-[var(--ink-primary)]">
+                  {groupIdx + 1} / {pack.groups.length}
+                </span>
                 {solvedCount > 0 && (
-                  <span className="ml-2 text-emerald-600 font-semibold">
-                    （本次已完成 {solvedCount} 组）
+                  <span className="text-[var(--status-success)] font-medium">
+                    已完成 {solvedCount} 组
                   </span>
                 )}
               </div>
@@ -226,7 +245,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                   type="button"
                   disabled={groupIdx <= 0}
                   onClick={() => setGroupIdx((i) => Math.max(0, i - 1))}
-                  className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 font-bold"
+                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] disabled:opacity-40 font-medium transition"
                 >
                   上一组
                 </button>
@@ -234,7 +253,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                   type="button"
                   disabled={groupIdx >= pack.groups.length - 1}
                   onClick={() => setGroupIdx((i) => Math.min(pack.groups.length - 1, i + 1))}
-                  className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 font-bold"
+                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] disabled:opacity-40 font-medium transition"
                 >
                   下一组
                 </button>
@@ -250,15 +269,17 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                     key={g.groupId}
                     type="button"
                     onClick={() => setGroupIdx(idx)}
-                    className={`px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold inline-flex items-center gap-1 transition ${
+                    className={`min-h-[34px] px-2.5 py-1 rounded-md font-mono text-xs font-medium inline-flex items-center gap-1 transition ${
                       active
-                        ? 'bg-violet-600 text-white'
+                        ? 'bg-[var(--brand-primary)] text-white'
                         : done
-                          ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                          ? 'bg-[var(--surface-inset)] text-[var(--status-success)] border border-[var(--status-success)]/30'
+                          : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
-                    {done && <CheckCircle2 className="w-3 h-3" />}
+                    {done && (
+                      <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    )}
                     <span>{g.contrastLabel}</span>
                   </button>
                 );
@@ -289,73 +310,86 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
         const renderRuleCard = (card: V8ClinicPhoneticsPack['stressCards'][number]) => (
           <div
             key={card.cardId}
-            className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3"
+            className="p-5 rounded-2xl surface-card space-y-4"
           >
-            <div className="space-y-1">
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+            <div className="space-y-1.5">
+              <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
                 {card.title}
               </h3>
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
                 {card.ruleSummary}
               </p>
             </div>
 
-            <div className="space-y-2">
+            <div className="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
               {card.examples.map((ex, idx) => (
-                <div
-                  key={idx}
-                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5"
-                >
-                  <div className="grid grid-cols-2 gap-2">
+                <div key={idx} className="pt-3 pb-3 last:pb-0 space-y-2">
+                  <div className="grid grid-cols-2 gap-2.5">
                     <button
                       type="button"
                       onClick={() =>
                         playPronunciation({ text: ex.leftWord, rate: 0.9, accent: 'en-GB' })
                       }
-                      className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-left transition"
+                      className="min-h-[46px] px-3 py-2 rounded-[10px] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-left active:scale-[0.99] transition"
                     >
-                      <div className="flex items-center justify-between gap-1 font-extrabold text-slate-900 dark:text-white">
+                      <div className="flex items-center justify-between gap-1 font-editorial-serif text-[17px] font-semibold text-[var(--ink-primary)]">
                         <span>{ex.leftLabel}</span>
-                        <Volume2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                        <Volume2
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                          aria-hidden="true"
+                        />
                       </div>
-                      <div className="font-mono text-[11px] text-slate-500">{ex.leftIpa}</div>
+                      <div className="font-mono text-xs text-[var(--ink-muted)]">{ex.leftIpa}</div>
                     </button>
                     <button
                       type="button"
                       onClick={() =>
                         playPronunciation({ text: ex.rightWord, rate: 0.9, accent: 'en-GB' })
                       }
-                      className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-left transition"
+                      className="min-h-[46px] px-3 py-2 rounded-[10px] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-left active:scale-[0.99] transition"
                     >
-                      <div className="flex items-center justify-between gap-1 font-extrabold text-slate-900 dark:text-white">
+                      <div className="flex items-center justify-between gap-1 font-editorial-serif text-[17px] font-semibold text-[var(--ink-primary)]">
                         <span>{ex.rightLabel}</span>
-                        <Volume2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                        <Volume2
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                          aria-hidden="true"
+                        />
                       </div>
-                      <div className="font-mono text-[11px] text-slate-500">{ex.rightIpa}</div>
+                      <div className="font-mono text-xs text-[var(--ink-muted)]">{ex.rightIpa}</div>
                     </button>
                   </div>
-                  <div className="text-[11px] text-slate-500">{ex.noteZh}</div>
+                  <div className="text-xs text-[var(--ink-secondary)]">{ex.noteZh}</div>
                 </div>
               ))}
             </div>
 
-            <div className="p-2.5 rounded-xl bg-amber-500/8 border border-amber-500/25 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed">
-              🎯 <strong>实战提醒：</strong>
-              {card.examTip}
+            <div className="border-l-2 border-[var(--brand-text)] pl-3.5 py-0.5 flex items-start gap-2 text-xs text-[var(--ink-secondary)] leading-relaxed">
+              <Lightbulb
+                className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <div>
+                <span className="font-medium text-[var(--ink-primary)]">实战提醒：</span>
+                {card.examTip}
+              </div>
             </div>
           </div>
         );
 
         return (
-          <div data-stress-quick-cards="true" className="space-y-6 text-xs">
+          <div data-stress-quick-cards="true" className="space-y-6">
             {syllablePrincipleCards.length > 0 && (
-              <div className="space-y-3">
-                <div className="p-3.5 rounded-2xl border border-indigo-500/25 bg-indigo-50/60 dark:bg-indigo-950/20 space-y-1">
-                  <div className="text-sm font-extrabold text-indigo-900 dark:text-indigo-200">
-                    ✂️ 听音拼词：{syllablePrincipleCards.length} 条音节底层原理
+              <div className="space-y-3.5">
+                <div className="border-l-2 border-[var(--brand-primary)] pl-4 py-0.5 space-y-1">
+                  <div className="text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+                    <Scissors
+                      className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>听音拼词：{syllablePrincipleCards.length} 条音节底层原理</span>
                   </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300">
-                    先花 3 分钟看懂「怎么按音节拆词、推出拼写」；之后在复习翻面、筛词或听写核对后都会自动显示 <strong>✂️ 音节拆分</strong>，帮你在背词中反复巩固。
+                  <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+                    先掌握按音节拆词与推导拼写的核心规律；后续在复习翻面、筛词或听写核对后都会自动展示音节拆分，在背词中反复印证。
                   </p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -365,9 +399,13 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
             )}
 
             {stressPositionCards.length > 0 && (
-              <div className="space-y-3">
-                <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100 px-0.5">
-                  🎵 读准重音：{stressPositionCards.length} 条多音节重音规律
+              <div className="space-y-3.5">
+                <div className="text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2 px-0.5">
+                  <Volume2
+                    className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>读准重音：{stressPositionCards.length} 条多音节重音规律</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {stressPositionCards.map(renderRuleCard)}
@@ -379,7 +417,13 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
       })()}
 
       {subTab === 'connected' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载连读与语流微课...</div>}>
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
+              加载连读与语流微课...
+            </div>
+          }
+        >
           <GrammarSpinePanel mode="phonetics" onNotify={onNotify} />
         </Suspense>
       )}

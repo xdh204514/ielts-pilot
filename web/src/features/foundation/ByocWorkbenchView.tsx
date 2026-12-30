@@ -1,13 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  Check,
   FileText,
   FolderOpen,
   Headphones,
   Plus,
   Save,
+  Sparkles,
   Trash2,
   Upload,
+  Volume2,
   X,
 } from 'lucide-react';
 import { db, nextMonotonicTimestamp } from '../../db/db';
@@ -225,20 +228,20 @@ export const ByocWorkbenchView: React.FC<ByocWorkbenchViewProps> = ({ onNotify }
       {savedDocs.length > 0 && (
         <div
           data-byoc-saved-docs="true"
-          className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2.5 text-xs"
+          className="surface-card rounded-2xl p-5 space-y-3 text-xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="font-extrabold flex items-center gap-1.5 text-slate-900 dark:text-white">
-              <FolderOpen className="w-4 h-4 text-blue-600" />
-              <span>我的本地精读文档库（{savedDocs.length} 篇 · 持久化于 IndexedDB）</span>
-            </div>
+            <h3 className="text-sm font-semibold flex items-center gap-2 text-[var(--ink-primary)] tabular-nums">
+              <FolderOpen className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+              <span>我的本地精读文档库（{savedDocs.length} 篇）</span>
+            </h3>
             <button
               type="button"
               data-byoc-new-doc="true"
               onClick={handleNewBlankDocument}
-              className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1"
+              className="btn-editorial-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>新建空白导入</span>
             </button>
           </div>
@@ -248,29 +251,33 @@ export const ByocWorkbenchView: React.FC<ByocWorkbenchViewProps> = ({ onNotify }
               return (
                 <div
                   key={doc.docId}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border transition ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border transition ${
                     active
-                      ? 'border-blue-600 bg-blue-600/10 text-blue-800 dark:text-blue-200'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200'
+                      ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--ink-primary)]'
                   }`}
                 >
                   <button
                     type="button"
                     data-byoc-load-doc={doc.docId}
                     onClick={() => handleLoadDocument(doc)}
-                    className="font-bold truncate max-w-[220px] text-left hover:text-blue-600"
+                    className="font-medium inline-flex items-center gap-1.5 max-w-[220px] text-left hover:text-[var(--brand-text)]"
                     title={doc.title}
                   >
-                    📄 {doc.title}
+                    <FileText className="w-3.5 h-3.5 stroke-[1.75] shrink-0 opacity-75" aria-hidden="true" />
+                    <span className="truncate" title={doc.title}>
+                      {doc.title}
+                    </span>
                   </button>
                   <button
                     type="button"
                     data-byoc-delete-doc={doc.docId}
                     aria-label={`删除文档 ${doc.title}`}
+                    title={`删除文档 ${doc.title}`}
                     onClick={() => void handleDeleteDocument(doc)}
-                    className="p-0.5 text-slate-400 hover:text-rose-600"
+                    className="p-0.5 text-[var(--ink-muted)] hover:text-[var(--status-danger)] transition"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   </button>
                 </div>
               );
@@ -279,111 +286,124 @@ export const ByocWorkbenchView: React.FC<ByocWorkbenchViewProps> = ({ onNotify }
         </div>
       )}
 
-      {/* Paste & Persist Workbench Card */}
-      <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5 text-xs">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1">
-            <div className="text-sm sm:text-base font-extrabold flex items-center gap-2">
-              <FileText className="w-4 h-4 text-blue-600" />
-              <span>自由导入工作台（持久化保存 / 本地音频与字幕精听）</span>
+      {/* Single-Layer De-Boxed Paste & Persist Workbench Card */}
+      <div className="surface-card rounded-2xl overflow-hidden divide-y divide-[var(--border-hairline)] text-xs">
+        <div className="p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-1">
+              <h2 className="text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+                <FileText className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+                <span>自由导入工作台</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+                粘贴工作邮件、技术文档、外刊段落或 SRT/VTT 字幕保存到本机语料库；音频通过浏览器内存播放，零上传。
+              </p>
             </div>
-            <p className="text-slate-500 leading-relaxed">
-              粘贴工作邮件、技术文档、外刊段落或 SRT/VTT 字幕，一键保存到本机语料库；音频通过浏览器内存播放，零上传。
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setRawText(SAMPLE_ARTICLE)}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold"
-            >
-              填入技术文章示例
-            </button>
-            <button
-              type="button"
-              onClick={() => setRawText(SAMPLE_SUBTITLE)}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold"
-            >
-              填入字幕示例
-            </button>
-            {rawText && (
+            <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
-                onClick={handleNewBlankDocument}
-                className="px-2.5 py-1.5 rounded-lg border border-rose-500/30 text-rose-600 font-bold"
+                onClick={() => setRawText(SAMPLE_ARTICLE)}
+                className="btn-editorial-secondary px-3 py-1.5 text-xs"
               >
-                清空
+                填入技术文章示例
               </button>
-            )}
+              <button
+                type="button"
+                onClick={() => setRawText(SAMPLE_SUBTITLE)}
+                className="btn-editorial-secondary px-3 py-1.5 text-xs"
+              >
+                填入字幕示例
+              </button>
+              {rawText && (
+                <button
+                  type="button"
+                  onClick={handleNewBlankDocument}
+                  className="btn-editorial-secondary px-3 py-1.5 text-xs text-[var(--status-danger)]"
+                >
+                  清空
+                </button>
+              )}
+            </div>
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
-          <input
-            type="text"
-            data-byoc-doc-title-input="true"
-            value={docTitle}
-            onChange={(e) => setDocTitle(e.target.value)}
-            placeholder="文档标题（可选，留空自动提取首行）..."
-            className="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
-          />
-          <input
-            type="url"
-            data-byoc-doc-url-input="true"
-            value={sourceUrl}
-            onChange={(e) => setSourceUrl(e.target.value)}
-            placeholder="原文来源链接 URL（可选）..."
-            className="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono"
-          />
-          <button
-            type="button"
-            data-byoc-save-doc="true"
-            disabled={!rawText.trim()}
-            onClick={() => void handleSaveDocument()}
-            className="sm:col-span-3 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-extrabold inline-flex items-center justify-center gap-1.5 transition"
-          >
-            <Save className="w-3.5 h-3.5" />
-            <span>{activeDocId ? '更新已存文档' : '保存到文档库'}</span>
-          </button>
-        </div>
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input
+              type="text"
+              data-byoc-doc-title-input="true"
+              value={docTitle}
+              onChange={(e) => setDocTitle(e.target.value)}
+              placeholder="文档标题（可选，留空自动提取首行）..."
+              className="sm:col-span-5 px-3.5 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] text-xs sm:text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
+            />
+            <input
+              type="url"
+              data-byoc-doc-url-input="true"
+              value={sourceUrl}
+              onChange={(e) => setSourceUrl(e.target.value)}
+              placeholder="原文来源链接 URL（可选）..."
+              className="sm:col-span-4 px-3.5 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] text-xs sm:text-sm font-mono text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
+            />
+            <button
+              type="button"
+              data-byoc-save-doc="true"
+              disabled={!rawText.trim()}
+              onClick={() => void handleSaveDocument()}
+              className="btn-editorial-primary sm:col-span-3 px-4 py-2 text-xs inline-flex items-center justify-center gap-1.5"
+            >
+              <Save className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>{activeDocId ? '更新已存文档' : '保存到文档库'}</span>
+            </button>
+          </div>
 
-        <textarea
-          rows={5}
-          data-byoc-rawtext-input="true"
-          value={rawText}
-          onChange={(e) => setRawText(e.target.value)}
-          placeholder="在此粘贴英文文章、工作邮件、论文段落或 SRT/WebVTT 字幕（纯本地离线解析，不上传任何文本）..."
-          className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500"
-        />
+          <textarea
+            rows={5}
+            data-byoc-rawtext-input="true"
+            value={rawText}
+            onChange={(e) => setRawText(e.target.value)}
+            placeholder="在此粘贴英文文章、工作邮件、论文段落或 SRT/WebVTT 字幕（纯本地离线解析，不上传任何文本）..."
+            className="w-full p-4 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] font-editorial-serif text-base sm:text-[17px] leading-[1.72] text-[var(--ink-primary)] placeholder:font-sans placeholder:text-sm placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
+          />
+        </div>
 
         <div
           data-byoc-local-media-zone="true"
-          className="p-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-2.5"
+          className="px-5 sm:px-6 py-3.5 bg-[var(--surface-inset)]/45 flex flex-wrap items-center justify-between gap-3"
         >
-          <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300">
-            <Headphones className="w-4 h-4 text-blue-600 shrink-0" />
-            <span className="font-bold">🎧 挂载本地音频（MP3/M4A/WAV）与字幕（.vtt/.srt）</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-secondary)]">
+            <Headphones className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
+            <span className="font-medium text-[var(--ink-primary)]">
+              挂载本地音频（MP3/M4A/WAV）与字幕（.vtt/.srt）
+            </span>
             {localAudioName && (
               <span
-                className="px-2 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono font-bold truncate max-w-[200px]"
+                className="px-2 py-0.5 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono font-medium inline-flex items-center gap-1.5 max-w-[210px]"
                 title={localAudioName}
               >
-                🎵 {localAudioName}
+                <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0 text-[var(--brand-text)]" aria-hidden="true" />
+                <span className="truncate" title={localAudioName}>
+                  {localAudioName}
+                </span>
               </span>
             )}
             {localSubtitleName && (
               <span
-                className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-mono font-bold truncate max-w-[200px]"
-                title={localSubtitleName}
+                className="px-2 py-0.5 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono font-medium inline-flex items-center gap-1.5 max-w-[220px]"
+                title={`${localSubtitleName}（${localCues.length} 句）`}
               >
-                📝 {localSubtitleName}（{localCues.length} 句）
+                <FileText className="w-3.5 h-3.5 stroke-[1.75] shrink-0 text-[var(--brand-text)]" aria-hidden="true" />
+                <span
+                  className="truncate"
+                  title={`${localSubtitleName}（${localCues.length} 句）`}
+                >
+                  {localSubtitleName}（{localCues.length} 句）
+                </span>
               </span>
             )}
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <label className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold cursor-pointer inline-flex items-center gap-1 transition">
-              <Upload className="w-3 h-3" />
+            <label className="btn-editorial-secondary px-3 py-1.5 text-xs cursor-pointer inline-flex items-center gap-1.5">
+              <Upload className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>选本地音频</span>
               <input
                 type="file"
@@ -392,8 +412,8 @@ export const ByocWorkbenchView: React.FC<ByocWorkbenchViewProps> = ({ onNotify }
                 className="hidden"
               />
             </label>
-            <label className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 font-bold cursor-pointer inline-flex items-center gap-1 transition">
-              <Upload className="w-3 h-3" />
+            <label className="btn-editorial-secondary px-3 py-1.5 text-xs cursor-pointer inline-flex items-center gap-1.5">
+              <Upload className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>选 .vtt / .srt 字幕</span>
               <input
                 type="file"
@@ -407,48 +427,51 @@ export const ByocWorkbenchView: React.FC<ByocWorkbenchViewProps> = ({ onNotify }
                 type="button"
                 onClick={handleClearLocalMedia}
                 title="卸载本地音频并释放内存"
-                className="px-2 py-1.5 rounded-lg border border-rose-500/30 text-rose-600 font-bold inline-flex items-center gap-1"
+                className="btn-editorial-secondary px-2.5 py-1.5 text-xs text-[var(--status-danger)] inline-flex items-center gap-1"
               >
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>卸载</span>
               </button>
             )}
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px]">
+        <div className="px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <span
               data-byoc-origin-badge="original"
-              className="px-2 py-0.5 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold"
+              className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5"
             >
-              📄 原文例句（用户语料直出）
+              <FileText className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+              <span>原文例句（用户语料直出）</span>
             </span>
             <span
               data-byoc-origin-badge="ai"
-              className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-900 dark:text-amber-200 font-bold"
+              className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5"
             >
-              ✨ AI 拓展表达（按需展开）
+              <Sparkles className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ai-accent)] shrink-0" aria-hidden="true" />
+              <span>AI 拓展表达（按需展开）</span>
             </span>
             {analysisMeta.wasSubtitleCleaned && (
-              <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold">
-                ✓ 已自动清理 SRT/VTT 时间轴
+              <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] font-medium inline-flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                <span>已自动清理 SRT/VTT 时间轴</span>
               </span>
             )}
           </div>
 
           {analysisMeta.totalChunks > 1 && (
-            <div className="flex items-center gap-1.5 font-mono">
-              <span className="text-slate-500">大文本自动分片防卡顿：</span>
+            <div className="flex items-center gap-1.5 font-mono tabular-nums">
+              <span className="text-[var(--ink-muted)] font-sans">大文本分片：</span>
               <button
                 type="button"
                 disabled={chunkIndex <= 0}
                 onClick={() => setChunkIndex((i) => Math.max(0, i - 1))}
-                className="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 disabled:opacity-40 font-bold"
+                className="btn-editorial-secondary px-2.5 py-1 text-xs disabled:opacity-40"
               >
                 上片
               </button>
-              <span className="font-bold">
+              <span className="font-medium text-[var(--ink-primary)]">
                 {chunkIndex + 1} / {analysisMeta.totalChunks}
               </span>
               <button
@@ -457,7 +480,7 @@ export const ByocWorkbenchView: React.FC<ByocWorkbenchViewProps> = ({ onNotify }
                 onClick={() =>
                   setChunkIndex((i) => Math.min(analysisMeta.totalChunks - 1, i + 1))
                 }
-                className="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 disabled:opacity-40 font-bold"
+                className="btn-editorial-secondary px-2.5 py-1 text-xs disabled:opacity-40"
               >
                 下片
               </button>

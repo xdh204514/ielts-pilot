@@ -402,7 +402,13 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
 
   return (
     <CourseStudioShell courseId={activeStudio} from={from} onBack={handleBack}>
-      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">正在加载工坊内容...</div>}>
+      <Suspense
+        fallback={
+          <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
+            正在加载工坊内容...
+          </div>
+        }
+      >
         {activeStudio === 'vocab' && (
           <VocabStudioView
             initialSub={effectiveSub}

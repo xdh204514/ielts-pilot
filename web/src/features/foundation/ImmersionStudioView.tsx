@@ -84,8 +84,8 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
   ];
 
   return (
-    <div data-foundation-studio="immersion" className="space-y-4">
-      <div className="border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+    <div data-foundation-studio="immersion" className="space-y-5">
+      <div className="border-b border-[var(--border-hairline)] overflow-x-auto">
         <div className="flex items-center gap-1 min-w-max">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
@@ -99,13 +99,13 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
                   if (tab.id !== 'articles') setActiveArticle(null);
                   setActiveTab(tab.id);
                 }}
-                className={`px-3.5 py-2.5 text-xs sm:text-sm font-bold border-b-2 -mb-px transition whitespace-nowrap inline-flex items-center gap-1.5 tabular-nums ${
+                className={`px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 -mb-px rounded-t-[10px] transition whitespace-nowrap inline-flex items-center gap-1.5 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   active
-                    ? 'border-blue-600 text-blue-600 dark:text-blue-400'
-                    : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'border-[var(--brand-text)] text-[var(--brand-text)]'
+                    : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                <TabIcon className="w-4 h-4 stroke-[1.85] shrink-0" />
+                <TabIcon className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
                 <span>{tab.label}</span>
               </button>
             );
@@ -114,7 +114,7 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
       </div>
 
       {activeTab === 'articles' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载多体裁专栏精读...</div>}>
+        <Suspense fallback={<div className="p-8 text-center text-xs text-[var(--ink-muted)]">加载多体裁专栏精读...</div>}>
           {activeArticle ? (
             <ImmersionArticleReader
               article={activeArticle}
@@ -131,7 +131,7 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
       )}
 
       {activeTab === 'fausa' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载《走遍美国》离线剧场...</div>}>
+        <Suspense fallback={<div className="p-8 text-center text-xs text-[var(--ink-muted)]">加载《走遍美国》离线剧场...</div>}>
           <FamilyAlbumView
             routeActId={activeActId}
             onSelectActRoute={(actId) => onSelectFausaAct(actId)}
@@ -149,7 +149,7 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
       )}
 
       {activeTab === 'byoc' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载自由导入工作台...</div>}>
+        <Suspense fallback={<div className="p-8 text-center text-xs text-[var(--ink-muted)]">加载自由导入工作台...</div>}>
           <ByocWorkbenchView onNotify={onNotify} />
         </Suspense>
       )}

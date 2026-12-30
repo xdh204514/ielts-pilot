@@ -1,11 +1,29 @@
 import React from 'react';
-import { ArrowLeft } from 'lucide-react';
+import {
+  ArrowLeft,
+  BookMarked,
+  BookOpen,
+  Headphones,
+  Layers,
+  PenLine,
+} from 'lucide-react';
 import {
   resolveFoundationStudioTarget,
   type FoundationCourseId,
   type FoundationStudioId,
   type PracticeOriginId,
 } from '../../app/Router';
+
+export const FOUNDATION_STUDIO_ICON_MAP: Record<
+  FoundationStudioId,
+  React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>
+> = {
+  vocab: BookOpen,
+  sound_spelling: Headphones,
+  grammar: Layers,
+  sentences: PenLine,
+  immersion: BookMarked,
+};
 
 export interface FoundationCourseMeta {
   id: FoundationStudioId;
@@ -33,7 +51,7 @@ export const FOUNDATION_STUDIOS: readonly FoundationCourseMeta[] = [
     groupId: 'vocab_group',
     groupIndex: '01',
     groupTitle: '词汇与词块',
-    icon: '📚',
+    icon: 'book-open',
     title: '词汇与词块工坊',
     desc: '分级词梯快筛、单元词表抽屉勾选、语境词块、45 词根族与英英同义替换',
     tag: '4 合 1 词库',
@@ -44,7 +62,7 @@ export const FOUNDATION_STUDIOS: readonly FoundationCourseMeta[] = [
     groupId: 'sound_group',
     groupIndex: '02',
     groupTitle: '语音与拼写',
-    icon: '🎧',
+    icon: 'headphones',
     title: '语音与拼写工坊',
     desc: '14 组易混音与音节重音规律、L1.1 真实语流连读弱读微课与 3 组通用拼写规律',
     tag: '听说拼写底座',
@@ -55,7 +73,7 @@ export const FOUNDATION_STUDIOS: readonly FoundationCourseMeta[] = [
     groupId: 'grammar_group',
     groupIndex: '03',
     groupTitle: '句法与输出',
-    icon: '🧱',
+    icon: 'layers',
     title: '语法骨架与纠错工坊',
     desc: '12 讲句法骨架体系微课深度融合 5 组 35 道中式病句课后通关实战检',
     tag: '骨架 + 实战检',
@@ -66,7 +84,7 @@ export const FOUNDATION_STUDIOS: readonly FoundationCourseMeta[] = [
     groupId: 'grammar_group',
     groupIndex: '04',
     groupTitle: '句法与输出',
-    icon: '✍️',
+    icon: 'pen-line',
     title: '句子工坊',
     desc: '80 句汉译英主动微造句（输出与四六级翻译底座）+ 100 句长难句剥洋葱回译',
     tag: '输入转输出',
@@ -76,7 +94,7 @@ export const FOUNDATION_STUDIOS: readonly FoundationCourseMeta[] = [
     groupId: 'immersion_group',
     groupIndex: '05',
     groupTitle: '真实语境输入',
-    icon: '📖',
+    icon: 'book-marked',
     title: '分级精读与视听馆',
     desc: '多体裁分级专栏精读（含职场沟通与理解核验）、《走遍美国》剧场与 BYOC 语料工作台',
     tag: 'i+1 精读视听',
@@ -148,24 +166,38 @@ export const CourseStudioShell: React.FC<CourseStudioShellProps> = ({
   const resolvedId = meta?.id || courseId;
   const backLabel = from === 'today' ? '返回今天' : '返回英语基础';
   const groupTitle = meta?.groupTitle || '英语基础';
-  const fullTitle = meta ? `${meta.icon} ${meta.title}` : '专注学习';
+  const fullTitle = meta ? meta.title : '专注学习';
+  const StudioIcon = meta ? FOUNDATION_STUDIO_ICON_MAP[meta.id] : null;
 
   return (
     <div data-course-studio-shell={resolvedId} className="space-y-5 animate-fade-up">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[var(--border-hairline)]">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             data-studio-back-btn="true"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 text-xs font-extrabold text-slate-700 dark:text-slate-200 shrink-0 transition"
+            className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--ink-primary)] shrink-0 active:scale-[0.99] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>{backLabel}</span>
           </button>
-          <span className="text-xs text-slate-400 hidden sm:inline shrink-0">{groupTitle} /</span>
+          <span className="text-xs text-[var(--ink-muted)] hidden sm:inline shrink-0">
+            {groupTitle} /
+          </span>
+          {meta && (
+            <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium font-mono tabular-nums hidden sm:inline-flex items-center shrink-0">
+              {meta.groupIndex}
+            </span>
+          )}
+          {StudioIcon && (
+            <StudioIcon
+              className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+              aria-hidden="true"
+            />
+          )}
           <h1
-            className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate"
+            className="text-base sm:text-lg font-bold text-[var(--ink-primary)] truncate"
             title={fullTitle}
           >
             {fullTitle}

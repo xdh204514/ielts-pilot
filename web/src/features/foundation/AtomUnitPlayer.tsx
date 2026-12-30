@@ -5,13 +5,16 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
   HelpCircle,
+  Lightbulb,
+  Scissors,
   Search,
-  Sparkles,
   Stethoscope,
   Volume2,
+  XCircle,
 } from 'lucide-react';
 import { AntiCheatKeyboard } from '../../components/AntiCheatKeyboard';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
@@ -94,7 +97,7 @@ type LoadedClinicAtom =
 
 /**
  * V8.0 3-Step Atomic Clinic Micro-Unit Player (`#/clinic/:atomId`, 5~10 min closed loop):
- *   - Step 1: 1-Screen Wrong ❌ vs Right ✅ Diagram + Controlled Tutor Node ① (`scene="clinic_diagram"`)
+ *   - Step 1: 1-Screen Wrong vs Right Diagram + Controlled Tutor Node 1 (`scene="clinic_diagram"`)
  *             + Card 1 static 50-row irregular verb reference drawer.
  *   - Step 2: 6~8 targeted drills:
  *             * ALL hints/scaffolds strictly hidden by default and reset on item change (Guardrails §1.1);
@@ -262,7 +265,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
 
   if (loading) {
     return (
-      <div className="p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">
+      <div className="max-w-3xl mx-auto surface-card rounded-2xl p-8 text-center text-xs text-[var(--ink-muted)]">
         正在加载专项练习...
       </div>
     );
@@ -270,14 +273,14 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
 
   if (!loaded || !activeDiagram) {
     return (
-      <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 text-center">
-        <div className="text-sm font-bold text-slate-700 dark:text-slate-200">
+      <div className="max-w-3xl mx-auto surface-card rounded-2xl p-6 space-y-3 text-center">
+        <div className="text-sm font-semibold text-[var(--ink-primary)]">
           未找到对应的专项练习（{atomId}）
         </div>
         <button
           type="button"
           onClick={onExit}
-          className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold"
+          className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
         >
           返回列表
         </button>
@@ -423,13 +426,13 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
   return (
     <div className="space-y-5 max-w-3xl mx-auto">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <button
           type="button"
           onClick={onExit}
-          className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold inline-flex items-center gap-1.5 hover:border-blue-500"
+          className="btn-editorial-secondary min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
+          <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
           <span>返回列表</span>
         </button>
 
@@ -437,12 +440,12 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
           {([1, 2, 3] as const).map((s) => (
             <span
               key={s}
-              className={`px-2.5 py-1 rounded-full font-bold ${
+              className={`px-2.5 py-1 rounded-md font-medium ${
                 step === s
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-[var(--brand-primary)] text-white'
                   : step > s
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                    ? 'bg-[var(--status-success)]/12 text-[var(--status-success)]'
+                    : 'bg-[var(--surface-inset)] text-[var(--ink-muted)]'
               }`}
             >
               {s === 1 ? '1. 要点速览' : s === 2 ? '2. 专项练习' : '3. 总结与保存'}
@@ -451,55 +454,57 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
         </div>
       </div>
 
-      {/* Header Banner */}
-      <div className="p-5 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
+      {/* Header Card */}
+      <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded-full bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold inline-flex items-center gap-1">
-            <Stethoscope className="w-3.5 h-3.5" />
+          <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium inline-flex items-center gap-1.5">
+            <Stethoscope className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>{loaded.kind === 'output' ? '常见中式表达纠错' : '听力拼写易错点练习'}</span>
           </span>
           {existingAtomProgress?.status === 'exempt_by_cat' && (
-            <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold">
+            <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium">
               测试已达标 · 自由复习模式（不预设答案）
             </span>
           )}
           {existingAtomProgress?.status === 'mastered' && (
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
+            <span className="px-2.5 py-1 rounded-md bg-[var(--status-success)]/12 text-[var(--status-success)] text-xs font-medium">
               已掌握 · 独立重刷模式
             </span>
           )}
         </div>
-        <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+        <h2 className="text-lg sm:text-xl font-semibold text-[var(--ink-primary)]">
           {activeTitle}
         </h2>
-        {activeSubtitle && <p className="text-xs text-slate-500">{activeSubtitle}</p>}
+        {activeSubtitle && <p className="text-xs sm:text-sm text-[var(--ink-secondary)]">{activeSubtitle}</p>}
       </div>
 
-      {/* STEP 1: 1-Screen Wrong ❌ vs Right ✅ Diagram + Controlled Tutor Node ① */}
+      {/* STEP 1: 1-Screen Wrong vs Right Diagram + Controlled Tutor Node 1 */}
       {step === 1 && (
         <div className="space-y-4 animate-fade-up">
-          <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
-            <div className="text-[11px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/30 border border-blue-500/20 rounded-xl px-3 py-2">
-              第 1 步（约 30 秒）：先扫一眼常见错法与正确写法，本页无需答题；看懂后点右下角蓝按钮开始 {totalStep2Items} 题实战练习。
+          <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+            <div className="border-l-2 border-[var(--brand-text)] pl-3.5 text-xs text-[var(--ink-secondary)] leading-relaxed">
+              第 1 步（约 30 秒）：先扫一眼常见错法与正确写法，本页无需答题；看懂后点击下方主按钮开始 {totalStep2Items} 题实战练习。
             </div>
-            <div className="text-base font-extrabold text-slate-900 dark:text-white">
+            <div className="text-base sm:text-lg font-semibold text-[var(--ink-primary)]">
               {activeDiagram.headline}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-              <div className="p-4 rounded-2xl bg-rose-500/8 border border-rose-500/30 space-y-1.5">
-                <div className="text-xs font-extrabold text-rose-700 dark:text-rose-300">
-                  ❌ 常见错误写法
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-3 border-t border-[var(--border-hairline)]">
+              <div className="border-l-2 border-[var(--status-danger)]/60 pl-3.5 space-y-1.5">
+                <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--status-danger)]">
+                  <XCircle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>常见错误写法</span>
                 </div>
-                <div className="font-serif text-slate-800 dark:text-slate-100 leading-relaxed">
+                <div className="font-editorial-serif text-[16px] sm:text-[17px] text-[var(--ink-primary)] leading-[1.7]">
                   {activeDiagram.wrongExample}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-emerald-500/8 border border-emerald-500/30 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
-                    ✅ 地道精准修正
+              <div className="border-l-2 border-[var(--status-success)]/60 pl-3.5 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--status-success)]">
+                    <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>地道精准修正</span>
                   </span>
                   {extractSpeakableEnglishFromDiagram(activeDiagram.rightExample) && (
                     <button
@@ -512,78 +517,89 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                           accent,
                         })
                       }
-                      className="text-xs font-bold text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1 hover:underline"
+                      className="text-xs font-medium text-[var(--brand-text)] inline-flex items-center gap-1 hover:underline"
                     >
-                      <Volume2 className="w-3.5 h-3.5" />
+                      <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       <span>朗读英文</span>
                     </button>
                   )}
                 </div>
-                <div className="font-serif text-slate-900 dark:text-white leading-relaxed font-medium">
+                <div className="font-editorial-serif text-[16px] sm:text-[17px] text-[var(--ink-primary)] leading-[1.7] font-medium">
                   {activeDiagram.rightExample}
                 </div>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-              💡 <strong>一眼看透：</strong>
-              {activeDiagram.explanation}
+            <div className="pt-4 border-t border-[var(--border-hairline)]">
+              <div className="border-l-2 border-[var(--brand-text)] pl-4 flex items-start gap-2 text-sm text-[var(--ink-secondary)] leading-relaxed">
+                <Lightbulb
+                  className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <div>
+                  <strong className="font-semibold text-[var(--ink-primary)]">一眼看透：</strong>
+                  {activeDiagram.explanation}
+                </div>
+              </div>
             </div>
 
             {/* Card 1 Exclusive: 50 High-Frequency Irregular Verbs Static Reference Drawer */}
             {loaded.kind === 'output' &&
               loaded.card.irregularVerbTable &&
               loaded.card.irregularVerbTable.length > 0 && (
-                <div className="rounded-2xl border border-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-950/20 overflow-hidden">
+                <div className="pt-4 border-t border-[var(--border-hairline)] space-y-3">
                   <button
                     type="button"
                     onClick={() => setShowVerbTable((v) => !v)}
-                    className="w-full px-4 py-3 flex items-center justify-between text-xs font-extrabold text-indigo-800 dark:text-indigo-200"
+                    className="w-full min-h-[42px] px-4 py-2.5 rounded-[10px] bg-[var(--surface-inset)] hover:bg-[var(--surface-inset)]/80 flex items-center justify-between text-xs font-medium text-[var(--ink-primary)] transition"
                   >
-                    <span className="inline-flex items-center gap-1.5">
-                      <BookOpen className="w-4 h-4" />
+                    <span className="inline-flex items-center gap-2">
+                      <BookOpen className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
                       <span>
                         内嵌速查：50 个高频不规则动词表（原形 / 过去式 / 过去分词）
                       </span>
                     </span>
                     {showVerbTable ? (
-                      <ChevronUp className="w-4 h-4" />
+                      <ChevronUp className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                     ) : (
-                      <ChevronDown className="w-4 h-4" />
+                      <ChevronDown className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                     )}
                   </button>
                   {showVerbTable && (
                     <div
                       data-irregular-verb-table="true"
-                      className="px-4 pb-4 space-y-2.5 border-t border-indigo-500/20 pt-3"
+                      className="space-y-3 pt-1"
                     >
                       <div className="relative max-w-xs">
-                        <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                        <Search
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2"
+                          aria-hidden="true"
+                        />
                         <input
                           type="text"
                           value={verbQuery}
                           onChange={(e) => setVerbQuery(e.target.value)}
                           placeholder="快速检索动词（如 rise / spend）..."
-                          className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                          className="w-full pl-8 pr-3 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] text-xs text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
                         />
                       </div>
-                      <div className="max-h-64 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                      <div className="max-h-64 overflow-y-auto rounded-[10px] border border-[var(--border-hairline)]">
                         <table className="w-full text-xs text-left border-collapse">
-                          <thead className="sticky top-0 bg-slate-100 dark:bg-slate-800">
+                          <thead className="sticky top-0 bg-[var(--surface-inset)] text-[var(--ink-secondary)]">
                             <tr>
-                              <th className="px-3 py-2 font-bold">原形</th>
-                              <th className="px-3 py-2 font-bold">过去式</th>
-                              <th className="px-3 py-2 font-bold">过去分词</th>
-                              <th className="px-3 py-2 font-bold">高频义</th>
+                              <th className="px-3 py-2 font-medium">原形</th>
+                              <th className="px-3 py-2 font-medium">过去式</th>
+                              <th className="px-3 py-2 font-medium">过去分词</th>
+                              <th className="px-3 py-2 font-medium">高频义</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
+                          <tbody className="divide-y divide-[var(--border-hairline)] font-mono text-[var(--ink-primary)]">
                             {filteredVerbs.map((v) => (
                               <tr key={v.base}>
-                                <td className="px-3 py-1.5 font-bold">{v.base}</td>
-                                <td className="px-3 py-1.5 text-blue-700 dark:text-blue-300">{v.past}</td>
-                                <td className="px-3 py-1.5 text-emerald-700 dark:text-emerald-300">{v.pp}</td>
-                                <td className="px-3 py-1.5 font-sans text-slate-600 dark:text-slate-300">{v.zh}</td>
+                                <td className="px-3 py-2 font-semibold">{v.base}</td>
+                                <td className="px-3 py-2 text-[var(--brand-text)]">{v.past}</td>
+                                <td className="px-3 py-2 text-[var(--status-success)]">{v.pp}</td>
+                                <td className="px-3 py-2 font-sans text-[var(--ink-secondary)]">{v.zh}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -594,7 +610,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                 </div>
               )}
 
-            {/* Controlled Tutor Node ① (ADR-11): Clinic Step 1 Diagram — collapsed by default, static Q&A first */}
+            {/* Controlled Tutor Node 1 (ADR-11): Clinic Step 1 Diagram — collapsed by default, static Q&A first */}
             <ContextualTutorDrawer
               scene="clinic_diagram"
               contextId={`clinic_diagram:${atomId}`}
@@ -613,9 +629,10 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                   setItemIdx(0);
                   setStep(2);
                 }}
-                className="px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold transition"
+                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
               >
-                看懂了，开始 {totalStep2Items} 题练习 →
+                <span>看懂了，开始 {totalStep2Items} 题练习</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -624,18 +641,18 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
 
       {/* STEP 2: 6~8 Targeted Drills (Strict Anti-Spoiler + ZERO Tutor while solving!) */}
       {step === 2 && (
-        <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5 animate-fade-up">
+        <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5 animate-fade-up">
           {/* Live x / y Progress Bar */}
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-slate-500">
-              <span className="font-mono font-extrabold text-blue-600 dark:text-blue-400">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
+              <span className="font-mono font-medium text-[var(--brand-text)]">
                 第 {itemIdx + 1} / {totalStep2Items} 题
               </span>
-              <span>已答对 {results.filter((r) => r.ok).length} 题</span>
+              <span className="tabular-nums">已答对 {results.filter((r) => r.ok).length} 题</span>
             </div>
-            <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
               <div
-                className="h-full bg-blue-600 transition-all"
+                className="h-full bg-[var(--brand-primary)] transition-all"
                 style={{
                   width: `${totalStep2Items > 0 ? Math.round(((itemIdx + 1) / totalStep2Items) * 100) : 0}%`,
                 }}
@@ -646,14 +663,14 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
           {/* Output Clinic MCQ */}
           {loaded.kind === 'output' && currentOutputQ && shuffledOutputQ && (
             <div className="space-y-4">
-              <div className="text-sm font-extrabold text-slate-900 dark:text-white">
+              <div className="text-[15px] sm:text-base font-medium text-[var(--ink-primary)] leading-relaxed">
                 {currentOutputQ.prompt}
               </div>
 
               {currentOutputQ.sentence && (
                 <div
                   data-no-lookup={selectedOpt === null ? 'true' : undefined}
-                  className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-serif text-base leading-relaxed"
+                  className="border-l-2 border-[var(--brand-text)] pl-4 font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)]"
                 >
                   {currentOutputQ.sentence}
                 </div>
@@ -665,15 +682,15 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowHint((v) => !v)}
-                    className="text-xs font-bold text-amber-700 dark:text-amber-300 inline-flex items-center gap-1 hover:underline"
+                    className="text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1.5 transition"
                   >
-                    <HelpCircle className="w-3.5 h-3.5" />
+                    <HelpCircle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>{showHint ? '隐藏排查提示' : '需要排查线索？点此查看'}</span>
                   </button>
                   {showHint && (
                     <div
                       data-clinic-hint="true"
-                      className="mt-2 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200"
+                      className="mt-2 border-l-2 border-[var(--status-warning)]/60 pl-3.5 py-1 text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed"
                     >
                       {currentOutputQ.hint}
                     </div>
@@ -689,14 +706,19 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                   const isChosen = selectedOpt === idx;
                   const isRight = idx === shuffledOutputQ.correctIndex;
                   let cls =
-                    'border-slate-200 dark:border-slate-700 hover:border-blue-500 bg-slate-50/70 dark:bg-slate-950';
+                    'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/40 text-[var(--ink-primary)]';
+                  let keycapCls = 'bg-[var(--surface-inset)] text-[var(--ink-muted)]';
                   if (selectedOpt !== null) {
                     if (isRight) {
-                      cls = 'border-emerald-500 bg-emerald-500/12 text-emerald-800 dark:text-emerald-200 font-bold';
+                      cls =
+                        'border-[var(--status-success)] bg-[var(--status-success)]/8 text-[var(--ink-primary)] font-medium';
+                      keycapCls = 'bg-[var(--status-success)]/15 text-[var(--status-success)]';
                     } else if (isChosen) {
-                      cls = 'border-rose-500 bg-rose-500/12 text-rose-700 dark:text-rose-300';
+                      cls =
+                        'border-[var(--status-danger)] bg-[var(--status-danger)]/8 text-[var(--ink-primary)] font-medium';
+                      keycapCls = 'bg-[var(--status-danger)]/15 text-[var(--status-danger)]';
                     } else {
-                      cls = 'border-slate-200 dark:border-slate-800 opacity-50';
+                      cls = 'border-[var(--border-hairline)] text-[var(--ink-muted)] opacity-55';
                     }
                   }
                   return (
@@ -705,28 +727,51 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                       type="button"
                       disabled={selectedOpt !== null}
                       onClick={() => void handleSelectOutputOption(idx)}
-                      className={`w-full text-left px-4 py-3 rounded-2xl border text-sm transition ${cls}`}
+                      className={`min-h-[46px] w-full text-left px-4 py-3 rounded-[10px] border text-[15px] leading-[1.6] flex items-center gap-3 transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${cls}`}
                     >
-                      <span className="font-mono font-bold mr-2">{String.fromCharCode(65 + idx)}.</span>
-                      {opt}
+                      <span
+                        className={`w-6 h-6 inline-flex items-center justify-center rounded-md font-mono text-xs font-medium shrink-0 ${keycapCls}`}
+                      >
+                        {String.fromCharCode(65 + idx)}
+                        <span className="sr-only">. </span>
+                      </span>
+                      <span className="font-editorial-serif text-[16px] leading-[1.6] min-w-0 flex-1">
+                        {opt}
+                      </span>
                     </button>
                   );
                 })}
               </div>
 
               {selectedOpt !== null && (
-                <div className="space-y-3 animate-fade-up">
+                <div className="space-y-3 animate-fade-up pt-2 border-t border-[var(--border-hairline)]">
                   <div
-                    className={`p-4 rounded-2xl border text-xs leading-relaxed space-y-1 ${
+                    className={`border-l-2 pl-4 py-1 text-sm leading-relaxed space-y-1.5 ${
                       isOutputWrongRevealed
-                        ? 'bg-rose-500/8 border-rose-500/30'
-                        : 'bg-emerald-500/8 border-emerald-500/30'
+                        ? 'border-[var(--status-danger)]/60'
+                        : 'border-[var(--status-success)]/60'
                     }`}
                   >
-                    <div className="font-extrabold">
-                      {isOutputWrongRevealed ? '❌ 这题做错了，看看解析：' : '✅ 答对了！'}
+                    <div className="inline-flex items-center gap-1.5 text-xs font-medium">
+                      {isOutputWrongRevealed ? (
+                        <>
+                          <XCircle
+                            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-danger)] shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="text-[var(--status-danger)]">这题做错了，看看解析：</span>
+                        </>
+                      ) : (
+                        <>
+                          <CheckCircle2
+                            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)] shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="text-[var(--status-success)]">答对了！</span>
+                        </>
+                      )}
                     </div>
-                    <div className="text-slate-700 dark:text-slate-200">
+                    <div className="text-[var(--ink-secondary)]">
                       {currentOutputQ.explanation}
                     </div>
                   </div>
@@ -755,7 +800,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
           {loaded.kind === 'spelling' && currentSpellItem && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-sm font-extrabold">
+                <div className="text-[15px] font-medium text-[var(--ink-primary)]">
                   听音并在微语境中拼出目标词（{currentSpellItem.wordLimit || 'ONE WORD ONLY'}）
                 </div>
                 <button
@@ -768,34 +813,34 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                       accent,
                     })
                   }
-                  className="px-3.5 py-1.5 rounded-xl bg-blue-600/12 text-blue-700 dark:text-blue-300 text-xs font-extrabold inline-flex items-center gap-1.5"
+                  className="btn-editorial-secondary min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
                 >
-                  <Volume2 className="w-4 h-4" />
+                  <Volume2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                   <span>播放朗读</span>
                 </button>
               </div>
 
               <div
                 data-no-lookup={submittedSpell === null ? 'true' : undefined}
-                className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5"
+                className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2"
               >
-                <div className="font-serif text-base">
+                <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)]">
                   {currentSpellItem.contextBefore}{' '}
-                  <span className="px-2 py-0.5 rounded bg-blue-600/12 font-mono font-bold text-blue-700 dark:text-blue-300">
+                  <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-sm font-medium text-[var(--brand-text)]">
                     ________
                   </span>{' '}
                   {currentSpellItem.contextAfter}
                 </div>
                 {submittedSpell !== null ? (
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-[var(--ink-secondary)]">
                     {currentSpellItem.pos} {currentSpellItem.zh}
                   </div>
                 ) : isListeningZhSpoilerItem(currentSpellItem) ? (
-                  <div data-spell-zh-hidden="true" className="text-[11px] text-slate-400">
+                  <div data-spell-zh-hidden="true" className="text-xs text-[var(--ink-muted)]">
                     纯听音作答（数字 / 金额 / 日期 / 星期类不展示中文提示，防止剧透答案）
                   </div>
                 ) : (
-                  <div className="text-xs text-slate-500 space-y-1">
+                  <div className="text-xs text-[var(--ink-secondary)] space-y-1">
                     {showSpellZhHint ? (
                       <div className="flex flex-wrap items-center gap-2">
                         <span>
@@ -804,7 +849,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                         <button
                           type="button"
                           onClick={() => setShowSpellZhHint(false)}
-                          className="text-[11px] text-slate-400 hover:underline"
+                          className="text-xs text-[var(--ink-muted)] hover:underline"
                         >
                           隐藏中文
                         </button>
@@ -813,7 +858,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowSpellZhHint(true)}
-                        className="text-[11px] font-semibold text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 underline"
+                        className="text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--brand-text)] underline"
                       >
                         词性 {currentSpellItem.pos} · 需要中文词义提示？点此查看
                       </button>
@@ -828,15 +873,15 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowHint((v) => !v)}
-                    className="text-xs font-bold text-amber-700 dark:text-amber-300 inline-flex items-center gap-1 hover:underline"
+                    className="text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1.5 transition"
                   >
-                    <HelpCircle className="w-3.5 h-3.5" />
+                    <HelpCircle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>{showHint ? '隐藏字母骨架' : '需要首字母与长度提示？点此查看'}</span>
                   </button>
                   {showHint && (
                     <div
                       data-clinic-hint="true"
-                      className="mt-2 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-500/30 font-mono text-sm tracking-widest text-amber-900 dark:text-amber-200"
+                      className="mt-2 border-l-2 border-[var(--status-warning)]/60 pl-3.5 py-1 font-mono text-sm tracking-widest text-[var(--ink-primary)]"
                     >
                       {formatMaskedWordHint(currentSpellItem.word)}
                     </div>
@@ -846,7 +891,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
 
               {submittedSpell === null ? (
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     <input
                       type="text"
                       value={typedSpell}
@@ -859,12 +904,12 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                         }
                       }}
                       placeholder="输入完整英文拼写（回车核对）..."
-                      className="flex-1 px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-base"
+                      className="flex-1 min-h-[44px] px-4 py-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-mono text-base text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
                     />
                     <button
                       type="button"
                       onClick={() => void handleSubmitSpelling()}
-                      className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold"
+                      className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
                     >
                       核对
                     </button>
@@ -886,30 +931,47 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                   )}
                 </div>
               ) : (
-                <div className="space-y-3 animate-fade-up">
+                <div className="space-y-3 animate-fade-up pt-2 border-t border-[var(--border-hairline)]">
                   <div
-                    className={`p-4 rounded-2xl border text-xs space-y-1 ${
+                    className={`border-l-2 pl-4 py-1 text-xs space-y-1.5 ${
                       submittedSpell.ok
-                        ? 'bg-emerald-500/8 border-emerald-500/30'
-                        : 'bg-rose-500/8 border-rose-500/30'
+                        ? 'border-[var(--status-success)]/60'
+                        : 'border-[var(--status-danger)]/60'
                     }`}
                   >
-                    <div className="font-extrabold">
-                      {submittedSpell.ok ? '✅ 拼写完全正确！' : '❌ 拼写有误，已记入错词待沉淀：'}
+                    <div className="inline-flex items-center gap-1.5 font-medium">
+                      {submittedSpell.ok ? (
+                        <>
+                          <CheckCircle2
+                            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)] shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="text-[var(--status-success)]">拼写完全正确！</span>
+                        </>
+                      ) : (
+                        <>
+                          <XCircle
+                            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-danger)] shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="text-[var(--status-danger)]">拼写有误，已记入错词待沉淀：</span>
+                        </>
+                      )}
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-sm">
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-sm text-[var(--ink-primary)]">
                       <span>
-                        标准拼写：<strong>{currentSpellItem.word}</strong>
+                        标准拼写：<strong className="font-semibold">{currentSpellItem.word}</strong>
                       </span>
                       {currentSpellItem.phonetic && (
-                        <span className="text-slate-500">{currentSpellItem.phonetic}</span>
+                        <span className="text-[var(--ink-muted)]">{currentSpellItem.phonetic}</span>
                       )}
                       {revealedSpellSyllables && (
                         <span
                           data-clinic-spell-syllables="true"
-                          className="text-xs px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/25 text-violet-700 dark:text-violet-300 font-bold"
+                          className="text-xs px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1"
                         >
-                          ✂️ {revealedSpellSyllables}
+                          <Scissors className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                          <span>{revealedSpellSyllables}</span>
                         </span>
                       )}
                     </div>
@@ -940,9 +1002,10 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
               <button
                 type="button"
                 onClick={() => void handleAdvanceStep2()}
-                className="px-6 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold"
+                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 transition"
               >
-                {itemIdx + 1 < totalStep2Items ? '下一题 →' : '完成练习并保存要点卡 →'}
+                <span>{itemIdx + 1 < totalStep2Items ? '下一题' : '完成练习并保存要点卡'}</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               </button>
             </div>
           )}
@@ -953,15 +1016,15 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
       {step === 3 && settledInfo && (
         <div
           data-clinic-settlement="true"
-          className="p-6 sm:p-8 rounded-3xl border border-emerald-500/35 bg-white dark:bg-slate-900 text-center space-y-5 animate-fade-up"
+          className="surface-card rounded-2xl p-6 sm:p-8 text-center space-y-5 animate-fade-up"
         >
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 mx-auto">
-            <Sparkles className="w-6 h-6" />
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[var(--status-success)]/12 text-[var(--status-success)] mx-auto">
+            <CheckCircle2 className="w-6 h-6 stroke-[1.75]" aria-hidden="true" />
           </div>
-          <div className="space-y-1">
-            <h3 className="text-xl font-extrabold">本节练习完成！</h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              本轮正确率 <strong className="font-mono text-emerald-600">{settledInfo.accuracy}%</strong> ·
+          <div className="space-y-1.5">
+            <h3 className="text-xl font-semibold text-[var(--ink-primary)]">本节练习完成！</h3>
+            <p className="text-sm text-[var(--ink-secondary)]">
+              本轮正确率 <strong className="font-mono font-semibold text-[var(--status-success)]">{settledInfo.accuracy}%</strong> ·
               状态已更新，7 天内不再重复推送同类提醒。
             </p>
           </div>
@@ -971,16 +1034,20 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                 type="button"
                 data-settlement-open-rules="true"
                 onClick={() => onOpenDeck({ mode: 'deck_list', cardType: 'rule' })}
-                className="px-3.5 py-2 rounded-xl bg-indigo-600/12 hover:bg-indigo-600/20 text-indigo-700 dark:text-indigo-300 font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+                className="btn-editorial-secondary min-h-[38px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5"
               >
+                <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]" aria-hidden="true" />
                 <span>
-                  ✓ 已保存 {settledInfo.enrolledRules > 0 ? `${settledInfo.enrolledRules} 张新` : ''}要点巩固卡到复习本 · 去查看
+                  已保存 {settledInfo.enrolledRules > 0 ? `${settledInfo.enrolledRules} 张新` : ''}要点巩固卡到复习本 · 去查看
                 </span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               </button>
             ) : (
-              <span className="px-3 py-1.5 rounded-xl bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 font-bold">
-                ✓ 已保存 {settledInfo.enrolledRules > 0 ? `${settledInfo.enrolledRules} 张新` : ''}要点巩固卡到复习本
+              <span className="px-3 py-1.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]" aria-hidden="true" />
+                <span>
+                  已保存 {settledInfo.enrolledRules > 0 ? `${settledInfo.enrolledRules} 张新` : ''}要点巩固卡到复习本
+                </span>
               </span>
             )}
             {settledInfo.enrolledMissedWords > 0 &&
@@ -989,18 +1056,20 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                   type="button"
                   data-settlement-open-missed="true"
                   onClick={() => onOpenDeck({ mode: 'deck_list', cardType: 'spell' })}
-                  className="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+                  className="btn-editorial-secondary min-h-[38px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5"
                 >
-                  <span>✓ 已将 {settledInfo.enrolledMissedWords} 个错词加入听写拼写复习 · 去查看</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-warning)]" aria-hidden="true" />
+                  <span>已将 {settledInfo.enrolledMissedWords} 个错词加入听写拼写复习 · 去查看</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 </button>
               ) : (
-                <span className="px-3 py-1.5 rounded-xl bg-amber-500/12 text-amber-800 dark:text-amber-300 font-bold">
-                  ✓ 已将 {settledInfo.enrolledMissedWords} 个错词加入听写拼写复习
+                <span className="px-3 py-1.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-warning)]" aria-hidden="true" />
+                  <span>已将 {settledInfo.enrolledMissedWords} 个错词加入听写拼写复习</span>
                 </span>
               ))}
           </div>
-          <div className="flex flex-wrap justify-center gap-2.5 pt-2">
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
             <button
               type="button"
               onClick={() => {
@@ -1009,16 +1078,16 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                 setResults([]);
                 setSettledInfo(null);
               }}
-              className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold"
+              className="btn-editorial-secondary min-h-[44px] px-4 py-2.5 rounded-[10px] text-xs font-medium"
             >
               再刷一轮巩固
             </button>
             <button
               type="button"
               onClick={onExit}
-              className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5"
+              className="min-h-[44px] px-6 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 transition"
             >
-              <Check className="w-4 h-4" />
+              <Check className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               <span>返回列表</span>
             </button>
           </div>

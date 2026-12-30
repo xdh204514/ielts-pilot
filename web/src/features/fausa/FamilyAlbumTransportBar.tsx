@@ -71,28 +71,28 @@ export const FamilyAlbumTransportBar: React.FC<FamilyAlbumTransportBarProps> = (
   onPlaybackRateChange,
 }) => {
   return (
-    <div className="p-4 sm:p-5 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-3.5">
+    <div className="p-4 sm:p-5 border-b border-[var(--border-hairline)] bg-[var(--surface-inset)]/45 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="px-2 py-0.5 rounded-md bg-indigo-600 text-white font-mono font-bold">
+          <span className="px-2 py-0.5 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono font-medium tabular-nums">
             Ep {String(episode.id).padStart(2, '0')} · {act.label}
           </span>
-          <span className="font-bold text-slate-800 dark:text-slate-100">
+          <span className="font-semibold text-[var(--ink-primary)]">
             {episode.title}（{episode.titleCn}）
           </span>
-          <span className="text-slate-400">· 共 {act.lines.length} 句对白</span>
+          <span className="text-[var(--ink-muted)] tabular-nums">· 共 {act.lines.length} 句对白</span>
         </div>
 
         <button
           type="button"
           onClick={onToggleCompleted}
-          className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition ${
+          className={`px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5 border transition ${
             isCompleted
-              ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-              : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-emerald-500'
+              ? 'border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--status-success)]'
+              : 'btn-editorial-secondary'
           }`}
         >
-          <Check className="w-3.5 h-3.5" />
+          <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
           <span>{isCompleted ? '本幕已精听' : '标记已精听'}</span>
         </button>
       </div>
@@ -101,44 +101,53 @@ export const FamilyAlbumTransportBar: React.FC<FamilyAlbumTransportBarProps> = (
         <Tooltip side="top" content="上一句">
           <button
             type="button"
+            aria-label="上一句"
+            title="上一句"
             onClick={onPrevLine}
             disabled={activeLineIdx <= 0}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-35"
+            className="btn-editorial-secondary p-2 disabled:opacity-35"
           >
-            <SkipBack className="w-4 h-4" />
+            <SkipBack className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
           </button>
         </Tooltip>
 
         <button
           type="button"
           onClick={onTogglePlayPause}
-          className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-2xs inline-flex items-center gap-1.5 transition"
+          className="btn-editorial-primary px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5"
         >
-          {playing ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
+          {playing ? (
+            <Pause className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+          ) : (
+            <Play className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+          )}
           <span>{playing ? '暂停' : '播放本幕'}</span>
         </button>
 
         <Tooltip side="top" content="下一句">
           <button
             type="button"
+            aria-label="下一句"
+            title="下一句"
             onClick={onNextLine}
             disabled={activeLineIdx + 1 >= act.lines.length}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-35"
+            className="btn-editorial-secondary p-2 disabled:opacity-35"
           >
-            <SkipForward className="w-4 h-4" />
+            <SkipForward className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
           </button>
         </Tooltip>
 
-        <div className="flex-1 min-w-[160px] flex items-center gap-2 text-xs font-mono text-slate-500">
+        <div className="flex-1 min-w-[160px] flex items-center gap-2 text-xs font-mono tabular-nums text-[var(--ink-muted)]">
           <span>{formatFausaTime(currentTime)}</span>
           <input
             type="range"
             min={0}
             max={Math.max(1, duration)}
             step={0.1}
+            aria-label="本幕播放进度"
             value={Math.min(currentTime, Math.max(1, duration))}
             onChange={(e) => onSeekTime(Number(e.target.value))}
-            className="flex-1 accent-indigo-600 cursor-pointer"
+            className="flex-1 accent-[var(--brand-primary)] cursor-pointer"
           />
           <span>{formatFausaTime(duration)}</span>
         </div>
@@ -147,29 +156,29 @@ export const FamilyAlbumTransportBar: React.FC<FamilyAlbumTransportBarProps> = (
           <button
             type="button"
             onClick={onToggleLoopLine}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition ${
+            className={`px-3 py-1.5 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1.5 transition ${
               loopSingleLine
-                ? 'border-amber-500 bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                : 'btn-editorial-secondary'
             }`}
           >
-            <Repeat className="w-3.5 h-3.5" />
+            <Repeat className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>单句循环</span>
           </button>
         </Tooltip>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-[10px] bg-[var(--surface-inset)] p-1">
           {SUBTITLE_MODES.map((m) => (
             <Tooltip key={m.id} side="bottom" content={m.tip}>
               <button
                 type="button"
                 onClick={() => onSubtitleModeChange(m.id)}
-                className={`px-2.5 py-1 rounded-lg font-semibold transition ${
+                className={`px-2.5 py-1 rounded-[8px] text-xs font-medium transition ${
                   subtitleMode === m.id
-                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold'
-                    : 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {m.label}
@@ -184,10 +193,10 @@ export const FamilyAlbumTransportBar: React.FC<FamilyAlbumTransportBarProps> = (
               key={r}
               type="button"
               onClick={() => onPlaybackRateChange(r)}
-              className={`px-2 py-1 rounded-lg font-mono font-bold transition ${
+              className={`px-2.5 py-1 rounded-[10px] font-mono text-xs font-medium tabular-nums transition ${
                 Math.abs(playbackRate - r) < 0.01
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-500'
+                  ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+                  : 'bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               {r}x
@@ -196,10 +205,10 @@ export const FamilyAlbumTransportBar: React.FC<FamilyAlbumTransportBarProps> = (
           <button
             type="button"
             onClick={onToggleAutoFollow}
-            className={`ml-1 px-2.5 py-1 rounded-lg border font-semibold ${
+            className={`ml-1 px-2.5 py-1 rounded-[10px] border text-xs font-medium transition ${
               autoFollow
-                ? 'border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300'
-                : 'border-slate-200 dark:border-slate-800 text-slate-400'
+                ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-muted)] hover:text-[var(--ink-secondary)]'
             }`}
           >
             自动滚屏
@@ -208,7 +217,7 @@ export const FamilyAlbumTransportBar: React.FC<FamilyAlbumTransportBarProps> = (
       </div>
 
       {(offlineUncached || audioError) && (
-        <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-700 dark:text-rose-300 font-semibold flex flex-wrap items-center justify-between gap-2">
+        <div className="p-3.5 rounded-[10px] bg-[var(--surface-inset)] border border-[var(--status-danger)]/30 text-xs text-[var(--status-danger)] font-medium flex flex-wrap items-center justify-between gap-2">
           <span>
             {offlineUncached
               ? '当前处于离线状态且本幕音频尚未缓存到本机。'
@@ -219,7 +228,7 @@ export const FamilyAlbumTransportBar: React.FC<FamilyAlbumTransportBarProps> = (
               type="button"
               data-fausa-offline-fallback="true"
               onClick={onFallbackToArticles}
-              className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition shrink-0"
+              className="btn-editorial-primary px-3 py-1.5 text-xs shrink-0"
             >
               离线未缓存？一键切换内置专栏精读完成今日输入
             </button>

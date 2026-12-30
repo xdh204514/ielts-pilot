@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AlertTriangle, Check, CheckCircle2, Lightbulb } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
 import type { DrillComponentProps } from './types';
@@ -58,42 +59,47 @@ export const SvoSpotterDrill: React.FC<DrillComponentProps<'svo_spotter'>> = ({
   };
 
   return (
-    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
+    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
       <div className="flex items-center justify-between gap-2">
-        <span className="px-2.5 py-0.5 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-extrabold">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · 句子主干点选
         </span>
         {status === 'solved' && (
-          <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">✓ 已过关</span>
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--status-success)]">
+            <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>已过关</span>
+          </span>
         )}
       </div>
 
-      <div className="text-xs sm:text-sm font-bold">{drill.prompt}</div>
+      <div className="text-[15px] sm:text-[16px] font-medium text-[var(--ink-primary)] leading-relaxed">
+        {drill.prompt}
+      </div>
 
-      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2">
+      <div className="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap gap-2.5">
         {drill.tokens.map((tok, idx) => {
           const picked = pickedIndices.includes(idx);
           const isTarget = targetSet.has(idx);
           let cls =
-            'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100';
+            'border-[var(--border-strong)] bg-[var(--surface-card)] hover:border-[var(--brand-text)] text-[var(--ink-primary)]';
 
           if (isLocked) {
             if (isTarget) {
               cls =
-                'border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-extrabold';
+                'border-[var(--status-success)] bg-[var(--surface-inset)] text-[var(--status-success)] font-medium';
             } else if (picked) {
               cls =
-                'border-rose-500 bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through';
+                'border-[var(--status-danger)] bg-[var(--surface-inset)] text-[var(--status-danger)] line-through';
             }
           } else if (status === 'retry') {
             // 1st wrong submission: mark wrongly picked non-target tokens, NEVER leak unpicked target tokens
             if (picked && !isTarget) {
-              cls = 'border-rose-500 bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through';
+              cls = 'border-[var(--status-danger)] bg-[var(--surface-inset)] text-[var(--status-danger)] line-through';
             } else if (picked) {
-              cls = 'border-blue-600 bg-blue-600 text-white font-bold shadow-xs';
+              cls = 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)] font-medium';
             }
           } else if (picked) {
-            cls = 'border-blue-600 bg-blue-600 text-white font-bold shadow-xs';
+            cls = 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)] font-medium';
           }
 
           return (
@@ -109,7 +115,7 @@ export const SvoSpotterDrill: React.FC<DrillComponentProps<'svo_spotter'>> = ({
                   prev.includes(idx) ? prev.filter((x) => x !== idx) : [...prev, idx]
                 );
               }}
-              className={`px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-serif transition ${cls}`}
+              className={`min-h-[42px] px-3.5 py-2 rounded-[10px] border font-editorial-serif text-[15.5px] transition active:scale-[0.99] ${cls}`}
             >
               {tok}
             </button>
@@ -117,7 +123,7 @@ export const SvoSpotterDrill: React.FC<DrillComponentProps<'svo_spotter'>> = ({
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div className="flex items-center gap-3">
           {!isLocked && (
             <button
@@ -126,7 +132,7 @@ export const SvoSpotterDrill: React.FC<DrillComponentProps<'svo_spotter'>> = ({
                 setPickedIndices([]);
                 if (status === 'retry') setStatus('idle');
               }}
-              className="text-xs text-slate-400 hover:text-slate-600 font-semibold"
+              className="min-h-[40px] px-2 text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] font-medium transition"
             >
               清空重选
             </button>
@@ -135,7 +141,7 @@ export const SvoSpotterDrill: React.FC<DrillComponentProps<'svo_spotter'>> = ({
             <button
               type="button"
               onClick={handleGiveUp}
-              className="text-xs text-rose-500 hover:underline font-semibold"
+              className="min-h-[40px] px-1 text-xs text-[var(--status-danger)] hover:underline font-medium"
             >
               查看主干解析（排入课末重练）
             </button>
@@ -146,28 +152,44 @@ export const SvoSpotterDrill: React.FC<DrillComponentProps<'svo_spotter'>> = ({
           type="button"
           disabled={pickedIndices.length === 0 || isLocked}
           onClick={handleCheck}
-          className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
+          className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium disabled:opacity-45 transition"
         >
           {attempts >= 1 && !isLocked ? '第二次核对主干' : '核对主干'}
         </button>
       </div>
 
       {status === 'retry' && (
-        <div className="p-3 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 font-semibold">
-          ⚠️ 存在多选修饰词或漏选核心主干成分，请调整后再次核对（还剩 1 次机会，暂不揭晓答案）
+        <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] font-medium flex items-start gap-2 leading-relaxed">
+          <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+          <span>存在多选修饰词或漏选核心主干成分，请调整后再次核对（还剩 1 次机会，暂不揭晓答案）</span>
         </div>
       )}
 
       {isLocked && (
         <div
-          className={`p-3.5 rounded-xl border text-xs leading-relaxed ${
+          className={`border-l-2 pl-4 py-1 text-sm leading-relaxed flex items-start gap-2 ${
             status === 'solved'
-              ? 'bg-emerald-500/10 border-emerald-500/25 text-slate-700 dark:text-slate-200'
-              : 'bg-rose-500/10 border-rose-500/25 text-slate-700 dark:text-slate-200'
+              ? 'border-[var(--status-success)] text-[var(--ink-secondary)]'
+              : 'border-[var(--status-danger)] text-[var(--ink-secondary)]'
           }`}
         >
-          <strong>{status === 'solved' ? '🎯 一眼命中脊椎骨！' : '💡 主干揭晓（已排入课末重练）：'}</strong>{' '}
-          <LookupText text={drill.explanation} />
+          {status === 'solved' ? (
+            <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5 text-[var(--status-success)]" aria-hidden="true" />
+          ) : (
+            <Lightbulb className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5 text-[var(--status-danger)]" aria-hidden="true" />
+          )}
+          <div>
+            <span
+              className={`font-medium mr-1.5 ${
+                status === 'solved' ? 'text-[var(--status-success)]' : 'text-[var(--status-danger)]'
+              }`}
+            >
+              {status === 'solved' ? '一眼命中脊椎骨：' : '主干揭晓（已排入课末重练）：'}
+            </span>
+            <span className="font-editorial-serif text-[16px] text-[var(--ink-primary)]">
+              <LookupText text={drill.explanation} />
+            </span>
+          </div>
         </div>
       )}
     </div>

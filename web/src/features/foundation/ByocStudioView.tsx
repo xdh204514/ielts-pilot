@@ -15,8 +15,8 @@ export interface ByocStudioViewProps {
 }
 
 /**
- * V9 Compatibility Wrapper after splitting the 1,668-line `ByocStudioView` monolith into
- * `ImmersionArticleReader.tsx` and `ByocWorkbenchView.tsx`.
+ * V9.4 Editorial Studio Compatibility Wrapper routing between
+ * `ImmersionArticleReader` (graded reading monograph) and `ByocWorkbenchView` (free-import studio).
  */
 export const ByocStudioView: React.FC<ByocStudioViewProps> = ({
   initialArticle = null,

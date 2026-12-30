@@ -1,4 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  BookOpen,
+  CheckCircle2,
+  Compass,
+  EyeOff,
+  FileText,
+  Search,
+} from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
 import { openGlobalWordLookup } from '../../engine/wordLookup';
@@ -15,6 +24,12 @@ function makeRange(a: number, b: number): number[] {
   return Array.from({ length: hi - lo + 1 }, (_, idx) => lo + idx);
 }
 
+const TFNG_OPTIONS: ReadonlyArray<{ value: 'TRUE' | 'FALSE' | 'NOT GIVEN'; keycap: string }> = [
+  { value: 'TRUE', keycap: 'T' },
+  { value: 'FALSE', keycap: 'F' },
+  { value: 'NOT GIVEN', keycap: 'NG' },
+];
+
 export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
   drill,
   drillIndex,
@@ -28,7 +43,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
     [tokens, drill.evidencePhrase]
   );
 
-  // Two-click start->end OR pointer drag selection (B3 #5 & G4)
+  // Two-click start->end OR pointer drag selection
   const [selectedIndices, setSelectedIndices] = useState<number[]>([]);
   const [anchorClickIdx, setAnchorClickIdx] = useState<number | null>(null);
   const dragStartRef = useRef<number | null>(null);
@@ -83,7 +98,6 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
     const nextMisses = evidenceMisses + 1;
     setEvidenceMisses(nextMisses);
     if (nextMisses >= 2) {
-      // B3 #5: After 2 failed evidence selections, system highlights evidence and increments hintsUsed + 1
       setSelectedIndices(targetIndices);
       setEvidenceLocked(true);
       setHintsUsed((h) => h + 1);
@@ -150,36 +164,52 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
   const targetSet = useMemo(() => new Set(targetIndices), [targetIndices]);
 
   return (
-    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
+    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600/10 text-emerald-700 dark:text-emerald-400 text-xs font-extrabold">
-          微练 {drillIndex + 1} · 真题两步法（1. 自主划选证据句 ➔ 2. 逻辑极性判断）
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+          微练 {drillIndex + 1} · 真题两步法（1. 自主划选证据句 / 2. 逻辑极性判断）
         </span>
         {!evidenceLocked && (
-          <span className="text-[11px] text-slate-400">
+          <span className="text-xs text-[var(--ink-muted)]">
             点首词再点尾词（或按住拖选）划出证据
           </span>
         )}
       </div>
 
-      <div className="p-3.5 rounded-xl border border-blue-500/25 bg-blue-600/5 text-xs sm:text-sm font-bold">
-        📝 题干陈述：<LookupText text={drill.statement} />
+      <div className="space-y-1.5">
+        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)]">
+          <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+          <span>题干陈述</span>
+        </div>
+        <p className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.65] text-[var(--ink-primary)]">
+          <LookupText text={drill.statement} />
+        </p>
       </div>
 
       {drill.step1Hint && (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {!evidenceLocked && (
             <button
               type="button"
               onClick={() => setShowStep1Hint((v) => !v)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-amber-400 transition"
+              className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] transition"
             >
-              {showStep1Hint ? '🙈 隐藏定位线索' : '🧭 查看定位线索'}
+              {showStep1Hint ? (
+                <>
+                  <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>隐藏定位线索</span>
+                </>
+              ) : (
+                <>
+                  <Compass className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>查看定位线索</span>
+                </>
+              )}
             </button>
           )}
           {(showStep1Hint || evidenceLocked) && (
-            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
-              🧭 <strong>定位线索：</strong>
+            <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed">
+              <strong className="font-semibold text-[var(--ink-primary)]">定位线索：</strong>
               {drill.step1Hint}
             </div>
           )}
@@ -209,7 +239,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
           dragStartRef.current = null;
         }}
         style={{ touchAction: evidenceLocked ? 'auto' : 'none' }}
-        className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-serif leading-loose select-none flex flex-wrap gap-x-1.5 gap-y-1"
+        className="p-4 sm:p-5 rounded-[10px] bg-[var(--surface-inset)]/60 font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.85] text-[var(--ink-primary)] select-none flex flex-wrap gap-x-1.5 gap-y-1"
       >
         {tokens.map((tok, idx) => {
           const isSel = selectedSet.has(idx);
@@ -248,12 +278,12 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
               }}
               className={`px-1 py-0.5 rounded-md cursor-pointer transition ${
                 showTarget
-                  ? 'bg-emerald-400/35 dark:bg-emerald-500/30 text-slate-900 dark:text-emerald-100 font-bold'
+                  ? 'bg-[var(--status-success)]/20 text-[var(--ink-primary)] font-semibold'
                   : isAnchorStart
-                    ? 'bg-blue-600 text-white font-bold ring-2 ring-blue-400'
+                    ? 'bg-[var(--brand-primary)] text-white font-medium ring-2 ring-[var(--brand-text)]/40'
                     : isSel
-                      ? 'bg-amber-300/75 dark:bg-amber-400/35 text-slate-900 dark:text-amber-100 font-semibold'
-                      : 'hover:bg-slate-200/70 dark:hover:bg-slate-800'
+                      ? 'bg-[var(--brand-subtle)] ring-1 ring-[var(--brand-text)]/40 text-[var(--ink-primary)] font-medium'
+                      : 'hover:bg-[var(--surface-inset)]'
               }`}
             >
               {tok}
@@ -263,13 +293,14 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
       </div>
 
       {evidenceWarn && (
-        <div className="p-2.5 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 font-semibold">
-          💡 {evidenceWarn}
+        <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] flex items-start gap-2">
+          <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]" aria-hidden="true" />
+          <span>{evidenceWarn}</span>
         </div>
       )}
 
       {!evidenceLocked ? (
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             disabled={selectedIndices.length === 0}
@@ -277,7 +308,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
               setSelectedIndices([]);
               setAnchorClickIdx(null);
             }}
-            className="text-xs text-slate-400 hover:text-slate-600 font-semibold disabled:opacity-35"
+            className="min-h-[40px] px-2 text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] font-medium disabled:opacity-40"
           >
             清除划选
           </button>
@@ -285,27 +316,35 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
             type="button"
             disabled={selectedIndices.length === 0}
             onClick={handleConfirmEvidence}
-            className="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold shadow-xs disabled:opacity-40"
+            className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-40 text-white text-sm font-medium inline-flex items-center gap-2 transition active:scale-[0.99]"
           >
-            🔍 第一步：确认锁定原文证据句 ({selectedIndices.length} 词)
+            <Search className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+            <span>第一步：确认锁定原文证据句 ({selectedIndices.length} 词)</span>
           </button>
         </div>
       ) : (
-        <div className="space-y-3">
-          <div className="grid grid-cols-3 gap-2">
-            {(['TRUE', 'FALSE', 'NOT GIVEN'] as const).map((opt) => {
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {TFNG_OPTIONS.map(({ value: opt, keycap }) => {
               const chosen = choice === opt;
               const isAns = drill.answer === opt;
-              let cls = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+              let rowCls =
+                'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]';
 
               if (isJudgeFinal) {
                 if (isAns) {
-                  cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+                  rowCls =
+                    'border-[var(--status-success)]/50 bg-[var(--status-success)]/[0.06] text-[var(--status-success)]';
                 } else if (chosen) {
-                  cls = 'border-rose-500 bg-rose-500/15 text-rose-600';
+                  rowCls =
+                    'border-[var(--status-danger)]/50 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]';
                 }
               } else if (judgeStatus === 'retry' && chosen) {
-                cls = 'border-rose-500 bg-rose-500/15 text-rose-600';
+                rowCls =
+                  'border-[var(--status-danger)]/50 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]';
+              } else if (chosen) {
+                rowCls =
+                  'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]';
               }
 
               return (
@@ -314,22 +353,33 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
                   type="button"
                   disabled={isJudgeFinal || judgeStatus === 'retry'}
                   onClick={() => handleSubmitTfng(opt)}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-extrabold transition ${cls}`}
+                  className={`min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-center gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
                 >
-                  {opt}
+                  <span className="px-1.5 min-w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
+                    {keycap}
+                  </span>
+                  <span className="text-[15px] font-editorial-serif font-medium">{opt}</span>
                 </button>
               );
             })}
           </div>
 
           {judgeStatus === 'retry' && (
-            <div className="p-3 rounded-xl bg-amber-500/12 border border-amber-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
-              <span>⚠️ 逻辑极性判断有误（暂不揭晓答案，请重新比对证据句与题干是“直接矛盾”还是“未提及”）</span>
-              <div className="flex items-center gap-2">
+            <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1.5 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--status-warning)]">
+              <div className="flex items-start gap-2">
+                <AlertTriangle
+                  className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]"
+                  aria-hidden="true"
+                />
+                <span>
+                  逻辑极性判断有误（暂不揭晓答案，请重新比对证据句与题干是“直接矛盾”还是“未提及”）
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={handleGiveUp}
-                  className="text-rose-600 hover:underline font-semibold"
+                  className="min-h-[38px] px-2 text-xs text-[var(--status-danger)] hover:underline font-medium"
                 >
                   查看解析
                 </button>
@@ -338,9 +388,9 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
                   onClick={() => {
                     setChoice(null);
                     setJudgeStatus('idle');
-    setShowStep1Hint(false);
+                    setShowStep1Hint(false);
                   }}
-                  className="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold"
+                  className="min-h-[40px] px-4 py-1.5 rounded-[10px] border border-[var(--status-warning)]/50 bg-[var(--status-warning)]/[0.08] text-[var(--status-warning)] text-xs font-medium transition"
                 >
                   重判一次
                 </button>
@@ -350,18 +400,34 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
 
           {isJudgeFinal && (
             <div
-              className={`p-3.5 rounded-xl border text-xs leading-relaxed ${
+              className={`border-l-2 pl-4 py-1 space-y-1 ${
                 judgeStatus === 'solved'
-                  ? 'bg-emerald-500/10 border-emerald-500/25'
-                  : 'bg-rose-500/10 border-rose-500/25'
+                  ? 'border-[var(--status-success)]'
+                  : 'border-[var(--brand-text)]'
               }`}
             >
-              <strong>
-                {judgeStatus === 'solved'
-                  ? `🎯 逻辑零脑补！正确答案：${drill.answer}`
-                  : `💡 正确答案是 ${drill.answer}（已排入课末重练）：`}
-              </strong>{' '}
-              <LookupText text={drill.explanation} />
+              <div
+                className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+                  judgeStatus === 'solved'
+                    ? 'text-[var(--status-success)]'
+                    : 'text-[var(--brand-text)]'
+                }`}
+              >
+                {judgeStatus === 'solved' ? (
+                  <>
+                    <CheckCircle2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                    <span>逻辑零脑补 · 正确答案：{drill.answer}</span>
+                  </>
+                ) : (
+                  <>
+                    <BookOpen className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                    <span>正确答案是 {drill.answer}（已排入课末重练）</span>
+                  </>
+                )}
+              </div>
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <LookupText text={drill.explanation} />
+              </p>
             </div>
           )}
         </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookMarked, Check, ChevronDown, ChevronUp, Volume2 } from 'lucide-react';
+import { ArrowLeftRight, BookMarked, Check, ChevronDown, ChevronUp, Volume2 } from 'lucide-react';
 import { db, FSRS_MASTERED_STABILITY_DAYS, loadV8ParaphraseBank } from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
 import { formatUnifiedTopicLabel, SEMANTIC_TOKENS } from '../engine/semanticTokens';
@@ -87,81 +87,106 @@ export const TopicPersonalLexiconPanel: React.FC<TopicPersonalLexiconPanelProps>
     <div
       data-topic-lexicon-panel="true"
       data-expanded={expanded ? 'true' : 'false'}
-      className="rounded-2xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/15 overflow-hidden text-xs"
+      className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] overflow-hidden text-xs"
     >
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-emerald-500/8 transition"
+        className="w-full min-h-[46px] px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-[var(--surface-inset)] transition"
       >
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <BookMarked className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          <span className="font-extrabold text-emerald-900 dark:text-emerald-200">
+          <BookMarked className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0" aria-hidden="true" />
+          <span className="text-sm font-medium text-[var(--ink-primary)]">
             调出本主题已学常用搭配与同义表达
           </span>
-          <span className="px-2 py-0.5 rounded-full bg-emerald-600/12 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">
+          <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium text-xs">
             #{topicLabel}
           </span>
           {!expanded && (
-            <span className="text-[11px] text-slate-500">（默认折叠防透题，按需点开）</span>
+            <span className="text-xs text-[var(--ink-muted)]">按需展开</span>
           )}
         </div>
         {expanded ? (
-          <ChevronUp className="w-4 h-4 text-emerald-700 dark:text-emerald-300 shrink-0" />
+          <ChevronUp className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
         ) : (
-          <ChevronDown className="w-4 h-4 text-emerald-700 dark:text-emerald-300 shrink-0" />
+          <ChevronDown className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
         )}
       </button>
 
       {expanded && (
-        <div className="px-3.5 pb-3.5 pt-2 border-t border-emerald-500/20 space-y-3 bg-white/80 dark:bg-slate-900/70">
+        <div className="px-4 pb-4 pt-3.5 border-t border-[var(--border-hairline)] space-y-4 bg-[var(--surface-card)]">
           {/* 1. Enrolled Personal Collocations & Words */}
-          <div className="space-y-1.5">
-            <div className="font-bold text-slate-700 dark:text-slate-200 flex items-center justify-between">
-              <span>🎯 我已收藏的「{topicLabel}」常用搭配与词汇</span>
-              <span className="font-mono text-[10px] text-slate-400">
-                短语 {personalMatches.collocs.length} · 词卡 {personalMatches.words.length}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[var(--ink-primary)]">
+                我已收藏的「{topicLabel}」常用搭配与词汇
               </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${SEMANTIC_TOKENS.collocation.dotCls}`}
+                    aria-hidden="true"
+                  />
+                  <span>{SEMANTIC_TOKENS.collocation.label} {personalMatches.collocs.length}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${SEMANTIC_TOKENS.core_word.dotCls}`}
+                    aria-hidden="true"
+                  />
+                  <span>{SEMANTIC_TOKENS.core_word.label} {personalMatches.words.length}</span>
+                </span>
+              </div>
             </div>
             {personalMatches.collocs.length === 0 && personalMatches.words.length === 0 ? (
-              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-200 dark:border-slate-800 text-slate-500 text-[11px]">
-                你的复习本尚未收录「{topicLabel}」主题短语搭配。可前往「英语基础 → 分级词库」按该主题挑选加入，或先参考下方同义替换表达。
+              <div className="p-3 rounded-[10px] bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs leading-relaxed">
+                你的复习本尚未收录「{topicLabel}」主题短语搭配。可前往「英语基础 / 分级词库」按该主题挑选加入，或先参考下方同义替换表达。
               </div>
             ) : (
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {[...personalMatches.collocs, ...personalMatches.words].map((c) => {
                   const used = Boolean(usedMarks[c.cardId]);
                   const mastered = c.reps > 0 && c.stability >= FSRS_MASTERED_STABILITY_DAYS;
-                  const tokenCls =
+                  const token =
                     c.cardType === 'colloc'
-                      ? SEMANTIC_TOKENS.collocation.badgeCls
-                      : SEMANTIC_TOKENS.core_word.badgeCls;
+                      ? SEMANTIC_TOKENS.collocation
+                      : SEMANTIC_TOKENS.core_word;
                   return (
                     <div
                       key={c.cardId}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition ${
+                      className={`min-h-[42px] inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px] border transition ${
                         used
-                          ? 'bg-emerald-600 text-white border-emerald-600'
-                          : `${tokenCls} bg-white dark:bg-slate-900`
+                          ? 'bg-[var(--brand-subtle)] border-[var(--brand-text)] text-[var(--ink-primary)]'
+                          : `${token.surfaceCls} border-[var(--border-strong)] hover:border-[var(--brand-text)] text-[var(--ink-primary)]`
                       }`}
                     >
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${token.dotCls}`}
+                          aria-hidden="true"
+                        />
+                        <span>{token.label}</span>
+                      </span>
                       <button
                         type="button"
                         onClick={() => playPronunciation({ text: c.snapshot.word, rate: 1.0, accent })}
+                        aria-label={`朗读 ${c.snapshot.word}`}
                         title="点击发音"
-                        className="opacity-75 hover:opacity-100"
+                        className="p-1 rounded-md text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition"
                       >
-                        <Volume2 className="w-3 h-3" />
+                        <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" />
                       </button>
                       <button
                         type="button"
                         onClick={() => toggleUsed(c.cardId)}
-                        className="font-mono font-bold text-left"
+                        className="font-editorial-serif text-[15.5px] font-medium text-left text-[var(--ink-primary)]"
                         title={`${c.snapshot.prompt}${mastered ? '（FSRS 已稳固掌握）' : ''}`}
                       >
                         {c.snapshot.word}
                       </button>
-                      {used && <Check className="w-3 h-3" />}
+                      {used && (
+                        <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+                      )}
                     </div>
                   );
                 })}
@@ -171,36 +196,40 @@ export const TopicPersonalLexiconPanel: React.FC<TopicPersonalLexiconPanelProps>
 
           {/* 2. Matching Paraphrase Expressions */}
           {synonymMatches.length > 0 && (
-            <div className="space-y-1.5">
-              <div className="font-bold text-slate-700 dark:text-slate-200">
-                🔄 同主题 / 学术高分同义替换表达（避免重复用词）：
+            <div className="space-y-2.5 pt-3 border-t border-[var(--border-hairline)]">
+              <div className="text-xs font-semibold text-[var(--ink-primary)] flex items-center gap-1.5">
+                <ArrowLeftRight className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+                <span>同主题学术高分同义替换表达：</span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {synonymMatches.map((p) => {
                   const used = Boolean(usedMarks[p.pairId]);
+                  const pairLabel = `${p.stem} — ${p.paraphrase}`;
                   return (
                     <button
                       key={p.pairId}
                       type="button"
                       onClick={() => toggleUsed(p.pairId)}
-                      className={`p-2 rounded-xl border text-left transition flex items-center justify-between gap-2 ${
+                      className={`min-h-[46px] px-3.5 py-2.5 rounded-[10px] border text-left transition flex items-center justify-between gap-2 active:scale-[0.99] ${
                         used
-                          ? 'border-emerald-500 bg-emerald-500/10'
-                          : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-blue-400'
+                          ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)]'
+                          : 'border-[var(--border-strong)] bg-[var(--surface-card)] hover:border-[var(--brand-text)]'
                       }`}
                     >
-                      <div className="min-w-0">
+                      <div className="min-w-0 space-y-0.5">
                         <div
-                          className="font-mono font-bold text-slate-900 dark:text-white truncate"
-                          title={`${p.stem} ⇄ ${p.paraphrase}`}
+                          className="font-editorial-serif text-[15.5px] font-medium text-[var(--ink-primary)] truncate"
+                          title={pairLabel}
                         >
-                          {p.stem} ⇄ {p.paraphrase}
+                          {pairLabel}
                         </div>
-                        <div className="text-[11px] text-slate-500 truncate" title={p.zh}>
+                        <div className="text-xs text-[var(--ink-muted)] truncate" title={p.zh}>
                           {p.zh}
                         </div>
                       </div>
-                      {used && <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
+                      {used && (
+                        <Check className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
+                      )}
                     </button>
                   );
                 })}

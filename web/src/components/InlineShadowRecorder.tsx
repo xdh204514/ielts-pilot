@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Mic, Play, RotateCcw, Square, Volume2, X } from 'lucide-react';
+import { Mic, Play, RotateCcw, Square, Target, Volume2, X } from 'lucide-react';
 import { registerAudioStopHook, stopAllAudio } from '../engine/audioEngine';
 import {
   DEFAULT_MAX_RECORD_SECONDS,
@@ -105,7 +105,7 @@ export async function extractStressTargets(
 
 /**
  * Pure in-memory, Safari-safe single-sentence shadow recorder.
- * - Minimal 3-step UX: 1) 🔊 听原声  2) 🎙️ 开始跟读 / ⏹ 停止（x s）  3) Side-by-side 🔊 再听原声 + ▶️ 听我的跟读
+ * - Minimal 3-step UX: 1) 听原声  2) 开始跟读 / 停止（x s）  3) Side-by-side 再听原声 + 听我的跟读
  * - ZERO async `onEnded` chained `play()` calls (100% synchronous user-gesture playback for iOS Safari).
  * - Never writes to `speakingTakes` or IndexedDB.
  */
@@ -235,7 +235,7 @@ export const InlineShadowRecorder: React.FC<InlineShadowRecorderProps> = ({
     <div
       data-inline-shadow-recorder="true"
       data-shadow-item-key={itemKey}
-      className="rounded-xl border border-indigo-200/80 dark:border-indigo-800/70 bg-indigo-50/55 dark:bg-indigo-950/30 px-3.5 py-3 space-y-2.5 text-xs"
+      className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] px-4 py-3.5 space-y-3 text-xs"
     >
       {/* Hidden in-DOM audio element keeps play() 100% synchronous inside click gesture on iOS Safari */}
       {audioUrl && (
@@ -261,10 +261,10 @@ export const InlineShadowRecorder: React.FC<InlineShadowRecorderProps> = ({
                 data-shadow-btn="play-ref"
                 onClick={handlePlayReference}
                 disabled={isRecording}
-                className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-slate-800 dark:text-slate-100 font-bold inline-flex items-center gap-1.5 disabled:opacity-45 transition"
+                className="min-h-[42px] px-3.5 py-2 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 disabled:opacity-45 transition"
               >
-                <Volume2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                <span>🔊 听原声</span>
+                <Volume2 className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+                <span>听原声</span>
               </button>
 
               {isSupported && !isRecording && (
@@ -272,10 +272,10 @@ export const InlineShadowRecorder: React.FC<InlineShadowRecorderProps> = ({
                   type="button"
                   data-shadow-btn="start-record"
                   onClick={handleStartRecording}
-                  className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold inline-flex items-center gap-1.5 shadow-2xs transition"
+                  className="min-h-[42px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1.5 transition"
                 >
-                  <Mic className="w-3.5 h-3.5" />
-                  <span>🎙️ 开始跟读</span>
+                  <Mic className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                  <span>开始跟读</span>
                 </button>
               )}
 
@@ -284,46 +284,42 @@ export const InlineShadowRecorder: React.FC<InlineShadowRecorderProps> = ({
                   type="button"
                   data-shadow-btn="stop-record"
                   onClick={stopRecording}
-                  className="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold inline-flex items-center gap-1.5 shadow-2xs animate-pulse"
+                  className="min-h-[42px] px-3.5 py-2 rounded-[10px] bg-[var(--status-danger)] text-white font-medium inline-flex items-center gap-1.5 animate-pulse"
                 >
-                  <Square className="w-3 h-3 fill-current" />
-                  <span>⏹ 停止（{elapsedSeconds} s）</span>
+                  <Square className="w-3.5 h-3.5 stroke-[1.75] fill-current" aria-hidden="true" />
+                  <span>停止（{elapsedSeconds} s）</span>
                 </button>
               )}
             </>
           ) : (
             <>
               {/* Step 3: Side-by-side adjacent buttons for 100% synchronous user-gesture A/B comparison */}
-              <div className="inline-flex flex-wrap items-center gap-1.5" data-shadow-compare-pair="true">
+              <div className="inline-flex flex-wrap items-center gap-2" data-shadow-compare-pair="true">
                 <button
                   type="button"
                   data-shadow-btn="replay-ref"
                   onClick={handlePlayReference}
-                  className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700 hover:border-indigo-500 text-indigo-900 dark:text-indigo-100 font-bold inline-flex items-center gap-1.5 transition"
+                  className="min-h-[42px] px-3.5 py-2 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
                 >
-                  <Volume2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                  <span>🔊 再听原声</span>
+                  <Volume2 className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+                  <span>再听原声</span>
                 </button>
 
                 <button
                   type="button"
                   data-shadow-btn="play-take"
                   onClick={handleTogglePlayTake}
-                  className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 shadow-2xs transition ${
-                    isPlayingTake
-                      ? 'bg-emerald-700 text-white'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                  }`}
+                  className="min-h-[42px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1.5 transition"
                 >
                   {isPlayingTake ? (
                     <>
-                      <Square className="w-3 h-3 fill-current" />
-                      <span>⏹ 停止回放</span>
+                      <Square className="w-3.5 h-3.5 stroke-[1.75] fill-current" aria-hidden="true" />
+                      <span>停止回放</span>
                     </>
                   ) : (
                     <>
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>▶️ 听我的跟读</span>
+                      <Play className="w-4 h-4 stroke-[1.75] fill-current" aria-hidden="true" />
+                      <span>听我的跟读</span>
                     </>
                   )}
                 </button>
@@ -333,13 +329,13 @@ export const InlineShadowRecorder: React.FC<InlineShadowRecorderProps> = ({
                 type="button"
                 data-shadow-btn="rerecord"
                 onClick={handleStartRecording}
-                className="px-2.5 py-1.5 rounded-lg bg-white/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-rose-400 text-slate-600 dark:text-slate-300 font-bold inline-flex items-center gap-1 transition"
+                className="min-h-[42px] px-3 py-2 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
               >
-                <RotateCcw className="w-3 h-3" />
+                <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>重录</span>
               </button>
 
-              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
                 {durationSeconds.toFixed(1)}s · 仅内存临时对比
               </span>
             </>
@@ -352,9 +348,10 @@ export const InlineShadowRecorder: React.FC<InlineShadowRecorderProps> = ({
             data-shadow-btn="close"
             onClick={onClose}
             aria-label="收起跟读录音"
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800 transition"
+            title="收起跟读录音"
+            className="p-1.5 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-card)] transition"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4 stroke-[1.75]" />
           </button>
         )}
       </div>
@@ -363,7 +360,7 @@ export const InlineShadowRecorder: React.FC<InlineShadowRecorderProps> = ({
       {degradedMessage && (
         <div
           data-shadow-degraded="true"
-          className="px-2.5 py-1.5 rounded-lg bg-amber-500/12 border border-amber-500/25 text-amber-900 dark:text-amber-200 text-[11px] font-medium"
+          className="border-l-2 border-[var(--status-warning)] pl-3 py-0.5 text-[var(--status-warning)] text-xs font-medium"
         >
           {degradedMessage}
         </div>
@@ -372,22 +369,25 @@ export const InlineShadowRecorder: React.FC<InlineShadowRecorderProps> = ({
       {/* Row 2: Real data-driven 1-line self-check focus */}
       <div
         data-shadow-focus-line="true"
-        className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed"
+        className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-[var(--ink-secondary)] leading-relaxed"
       >
-        <span className="font-bold text-indigo-700 dark:text-indigo-300 shrink-0">🎯 回听自检：</span>
+        <span className="font-medium text-[var(--ink-primary)] shrink-0 inline-flex items-center gap-1">
+          <Target className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+          <span>回听自检：</span>
+        </span>
         {focusTip && (
-          <span className="px-1.5 py-0.5 rounded bg-white/85 dark:bg-slate-900/80 border border-indigo-200/70 dark:border-indigo-800 font-mono text-indigo-800 dark:text-indigo-200">
+          <span className="px-2 py-0.5 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] font-mono text-[var(--ink-primary)]">
             {focusTip}
           </span>
         )}
         {stressTargets.length > 0 ? (
-          <span className="inline-flex flex-wrap items-center gap-1">
-            <span className="text-slate-500 dark:text-slate-400">本句重音靶子：</span>
+          <span className="inline-flex flex-wrap items-center gap-1.5">
+            <span className="text-[var(--ink-muted)]">本句重音靶子：</span>
             {stressTargets.map((syl) => (
               <span
                 key={syl}
                 data-shadow-stress-target="true"
-                className="px-1.5 py-0.5 rounded bg-indigo-600/10 dark:bg-indigo-400/15 text-indigo-800 dark:text-indigo-200 font-mono font-bold"
+                className="px-2 py-0.5 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-primary)] font-mono font-medium"
               >
                 {syl}
               </span>

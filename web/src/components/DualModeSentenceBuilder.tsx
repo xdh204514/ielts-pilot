@@ -1,4 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  Blocks,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Keyboard,
+  Lightbulb,
+  Lock,
+  Volume2,
+} from 'lucide-react';
 import { playPronunciation } from '../engine/audioEngine';
 import {
   gradeEnglishInput,
@@ -117,7 +128,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
     setRevealed(false);
     setCompletedOk(false);
     resultReportedRef.current = false;
-  }, [fullSentence, attemptNumber]);
+  }, [questionId, fullSentence, attemptNumber]);
 
   const shuffleSeed = `${questionId}:${fullSentence}:att_${attemptNumber}_${localAttemptId}`;
   const poolBlocks = useMemo(() => {
@@ -302,14 +313,14 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
   };
 
   return (
-    <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="px-2.5 py-0.5 rounded-lg bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-extrabold">
+    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
             {badge}
           </span>
           {(pattern || length) && (
-            <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-muted)] tabular-nums">
               {pattern ? `${pattern}` : ''}
               {pattern && length ? ' · ' : ''}
               {length ? `${length} 词` : ''}
@@ -317,30 +328,32 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           {!forceKeyboardOnly && (
-            <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
+            <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1">
               <button
                 type="button"
                 onClick={() => switchMode('chunks')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition ${
                   inputMode === 'chunks'
-                    ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                    : 'text-slate-500'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                🖐️ 语块拼装
+                <Blocks className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>语块拼装</span>
               </button>
               <button
                 type="button"
                 onClick={() => switchMode('keyboard')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition ${
                   inputMode === 'keyboard'
-                    ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                    : 'text-slate-500'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                ⌨️ 整句盲敲
+                <Keyboard className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>整句盲敲</span>
               </button>
             </div>
           )}
@@ -354,44 +367,68 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
               }
             }}
             title={canPlayDemoAudio ? '播放标准示范句' : '请先独立完成拼句（或提交 2 次后解锁示范音频）'}
-            className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-bold text-[11px] disabled:opacity-40 disabled:cursor-not-allowed"
+            className="min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] font-medium text-xs text-[var(--ink-secondary)] inline-flex items-center gap-1.5 disabled:opacity-45 disabled:cursor-not-allowed transition"
           >
-            {canPlayDemoAudio ? '🔊 听示范' : '🔒 先作答后听示范'}
+            {canPlayDemoAudio ? (
+              <>
+                <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>听示范</span>
+              </>
+            ) : (
+              <>
+                <Lock className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>先作答后听示范</span>
+              </>
+            )}
           </button>
         </div>
       </div>
 
       {externalKeyboardDetected && inputMode === 'chunks' && !forceKeyboardOnly && (
-        <div className="px-3 py-1.5 rounded-xl bg-blue-600/8 border border-blue-500/20 flex items-center justify-between text-[11px] text-blue-700 dark:text-blue-300">
-          <span>⌨️ 检测到外接实体键盘，推荐切换至「整句盲敲」强化肌肉记忆</span>
+        <div className="px-3.5 py-2 rounded-[10px] bg-[var(--surface-inset)] flex items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]">
+          <span className="inline-flex items-center gap-1.5">
+            <Keyboard className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+            <span>检测到外接实体键盘，推荐切换至「整句盲敲」强化肌肉记忆</span>
+          </span>
           <button
             type="button"
             onClick={() => switchMode('keyboard')}
-            className="font-extrabold underline ml-2"
+            className="font-medium text-[var(--brand-text)] hover:underline shrink-0"
           >
             立即切换
           </button>
         </div>
       )}
 
-      <div className="space-y-1.5">
-        <div className="text-sm font-extrabold text-slate-900 dark:text-white leading-relaxed">
-          🇨🇳 {zhPrompt}
+      <div className="space-y-2.5">
+        <div className="text-[15.5px] sm:text-[16px] font-medium text-[var(--ink-primary)] leading-[1.65]">
+          {zhPrompt}
         </div>
         {grammarHint && (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {!completedOk && !revealed && (
               <button
                 type="button"
                 onClick={() => setShowGrammarHint((v) => !v)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-blue-400 transition"
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition"
               >
-                {showGrammarHint ? '🙈 隐藏句法线索' : '💡 查看句法线索'}
+                {showGrammarHint ? (
+                  <>
+                    <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>隐藏句法线索</span>
+                  </>
+                ) : (
+                  <>
+                    <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>查看句法线索</span>
+                  </>
+                )}
               </button>
             )}
             {(showGrammarHint || completedOk || revealed) && (
-              <div className="p-2.5 rounded-xl bg-amber-500/8 border border-amber-500/20 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                💡 句法线索：{grammarHint}
+              <div className="border-l-2 border-[var(--border-strong)] pl-3.5 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed flex items-start gap-2">
+                <Lightbulb className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5 text-[var(--ink-secondary)]" aria-hidden="true" />
+                <span>句法线索：{grammarHint}</span>
               </div>
             )}
           </div>
@@ -400,22 +437,22 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
 
       {/* ==================== MODE A: CHUNK ASSEMBLY ==================== */}
       {inputMode === 'chunks' && (
-        <div className="space-y-3">
+        <div className="space-y-4">
           <div
-            className={`min-h-[58px] p-3.5 rounded-2xl border-2 bg-slate-50 dark:bg-slate-950 flex flex-wrap items-center gap-2 transition ${
+            className={`min-h-[64px] p-4 rounded-[10px] border bg-[var(--surface-inset)] flex flex-wrap items-center gap-2 transition ${
               chunkFeedback === 'ok'
-                ? 'border-emerald-500 bg-emerald-500/8'
+                ? 'border-[var(--status-success)]'
                 : chunkFeedback === 'retry' || chunkFeedback === 'revealed'
-                  ? 'border-rose-500/70'
-                  : 'border-dashed border-slate-300 dark:border-slate-700'
+                  ? 'border-[var(--status-danger)]'
+                  : 'border-dashed border-[var(--border-strong)]'
             }`}
           >
             {pickedPoolIndices.length === 0 ? (
-              <span className="text-xs text-slate-400">
+              <span className="text-sm text-[var(--ink-muted)]">
                 按英文语序依次点击下方语块拼出整句（首字母大写与句末标点将在核对后自动补齐）...
               </span>
             ) : completedOk ? (
-              <span className="text-sm sm:text-base font-serif font-bold text-emerald-700 dark:text-emerald-300">
+              <span className="font-editorial-serif text-[17px] leading-[1.7] font-medium text-[var(--status-success)]">
                 {formatDisplaySentence(assembledRaw)}
               </span>
             ) : (
@@ -429,7 +466,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                     setChunkFeedback(null);
                     setPickedPoolIndices((prev) => prev.filter((_, idx) => idx !== slotOrder));
                   }}
-                  className="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-serif font-semibold shadow-2xs hover:bg-rose-600 transition"
+                  className="min-h-[42px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-subtle)] border border-[var(--brand-text)] text-[var(--ink-primary)] font-editorial-serif text-[15.5px] font-medium hover:border-[var(--status-danger)] hover:text-[var(--status-danger)] transition"
                 >
                   {poolBlocks[pIdx]?.text}
                 </button>
@@ -437,7 +474,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5">
             {poolBlocks.map((blk, idx) => {
               const used = pickedPoolIndices.includes(idx);
               return (
@@ -450,10 +487,10 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                     setChunkFeedback(null);
                     setPickedPoolIndices((prev) => [...prev, idx]);
                   }}
-                  className={`px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-serif transition ${
+                  className={`min-h-[42px] px-3.5 py-2 rounded-[10px] border font-editorial-serif text-[15.5px] transition active:scale-[0.99] ${
                     used
-                      ? 'opacity-25 border-slate-200 dark:border-slate-800 scale-95'
-                      : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-blue-500 font-medium'
+                      ? 'opacity-30 border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--ink-muted)]'
+                      : 'border-[var(--border-strong)] bg-[var(--surface-card)] hover:border-[var(--brand-text)] text-[var(--ink-primary)] font-medium'
                   }`}
                 >
                   {blk.text}
@@ -462,15 +499,16 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
               <button
                 type="button"
                 disabled={completedOk || revealed}
                 onClick={handleHintNext}
-                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold text-slate-600 dark:text-slate-300 disabled:opacity-35"
+                className="min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] font-medium text-[var(--ink-secondary)] inline-flex items-center gap-1.5 disabled:opacity-40 transition"
               >
-                💡 提示下一块 ({hintsUsed}/{maxAllowedHints} 免重练额度)
+                <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>提示下一块 ({hintsUsed}/{maxAllowedHints} 免重练额度)</span>
               </button>
               {pickedPoolIndices.length > 0 && !completedOk && !revealed && (
                 <button
@@ -480,7 +518,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                     setChunkFeedback(null);
                     setLocalAttemptId((n) => n + 1);
                   }}
-                  className="text-slate-400 hover:text-slate-600"
+                  className="min-h-[38px] px-2 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] font-medium transition"
                 >
                   清空重排
                 </button>
@@ -489,7 +527,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                 <button
                   type="button"
                   onClick={handleGiveUpReveal}
-                  className="text-rose-500 hover:underline font-semibold"
+                  className="min-h-[38px] px-1 text-[var(--status-danger)] hover:underline font-medium"
                 >
                   查看答案（本课末尾重练）
                 </button>
@@ -500,31 +538,40 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
               type="button"
               disabled={pickedPoolIndices.length === 0 || completedOk || revealed}
               onClick={handleCheckChunks}
-              className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
+              className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium disabled:opacity-45 transition"
             >
               核对整句语序
             </button>
           </div>
 
           {chunkFeedback === 'ok' && (
-            <div className="p-3 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-300 font-bold">
-              ✅ 整句语序准确！{formatDisplaySentence(fullSentence)}
+            <div className="border-l-2 border-[var(--status-success)] pl-4 py-1 text-sm space-y-1">
+              <div className="font-medium text-[var(--status-success)] flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+                <span>整句语序准确！</span>
+              </div>
+              <div className="font-editorial-serif text-[16px] text-[var(--ink-primary)]">
+                {formatDisplaySentence(fullSentence)}
+              </div>
               {hintsUsed > maxAllowedHints && (
-                <span className="block font-normal text-amber-700 dark:text-amber-300 mt-1">
-                  （注：本题使用提示超过 {maxAllowedHints} 次，已自动加入本课末尾无提示巩固队列）
-                </span>
+                <div className="text-xs text-[var(--status-warning)]">
+                  注：本题使用提示超过 {maxAllowedHints} 次，已自动加入本课末尾无提示巩固队列
+                </div>
               )}
             </div>
           )}
           {chunkFeedback === 'retry' && (
-            <div className="p-3 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 font-semibold">
-              ⚠️ 语序或干扰词块有误（还剩 1 次独立修正机会，暂不揭晓答案；点击上方蓝色语块可撤回调整）
+            <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] font-medium flex items-start gap-2 leading-relaxed">
+              <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>语序或干扰词块有误（还剩 1 次独立修正机会，暂不揭晓答案；点击上方已选语块可撤回调整）</span>
             </div>
           )}
           {chunkFeedback === 'revealed' && (
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 space-y-1">
-              <div className="font-bold">标准句已揭晓（本题已排入本课末尾重练队列）：</div>
-              <div className="font-serif text-slate-800 dark:text-slate-100">
+            <div className="border-l-2 border-[var(--status-danger)] pl-4 py-1 text-sm space-y-1">
+              <div className="font-medium text-[var(--status-danger)]">
+                标准句已揭晓（本题已排入本课末尾重练队列）：
+              </div>
+              <div className="font-editorial-serif text-[16px] text-[var(--ink-primary)]">
                 {formatDisplaySentence(fullSentence)}
               </div>
             </div>
@@ -534,15 +581,15 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
 
       {/* ==================== MODE B: EARTHWORM WORD-BY-WORD KEYSTROKE ==================== */}
       {inputMode === 'keyboard' && (
-        <div className="space-y-3">
+        <div className="space-y-4">
           <div
             onClick={() => wordInputRef.current?.focus()}
-            className={`p-4 rounded-2xl border-2 bg-slate-50 dark:bg-slate-950 flex flex-wrap items-baseline gap-x-2.5 gap-y-3 cursor-text ${
+            className={`p-4 sm:p-5 rounded-[10px] border bg-[var(--surface-inset)] flex flex-wrap items-baseline gap-x-2.5 gap-y-3.5 cursor-text transition ${
               completedOk
-                ? 'border-emerald-500 bg-emerald-500/8'
+                ? 'border-[var(--status-success)]'
                 : typingWrongFlash
-                  ? 'border-rose-500 animate-shake'
-                  : 'border-blue-500/50'
+                  ? 'border-[var(--status-danger)] animate-shake'
+                  : 'border-[var(--border-strong)] focus-within:border-[var(--brand-text)]'
             }`}
           >
             {sentenceWords.map((w, idx) => {
@@ -550,7 +597,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                 return (
                   <span
                     key={idx}
-                    className="font-mono text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500/50 pb-0.5"
+                    className="font-editorial-serif text-[17px] font-medium text-[var(--status-success)] border-b border-[var(--status-success)] pb-0.5"
                   >
                     {w}
                   </span>
@@ -606,7 +653,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                         setCurrentTyped(prevWord);
                       }
                     }}
-                    className="font-mono text-sm sm:text-base font-extrabold text-blue-600 dark:text-blue-300 bg-transparent border-b-2 border-blue-600 pb-0.5 focus:outline-none"
+                    className="font-editorial-serif text-[17px] font-medium text-[var(--ink-primary)] bg-transparent border-b-2 border-[var(--brand-text)] pb-0.5 placeholder:font-mono placeholder:text-sm placeholder:text-[var(--ink-muted)] focus:outline-none"
                   />
                 );
               }
@@ -615,7 +662,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
               return (
                 <span
                   key={idx}
-                  className="font-mono text-sm text-slate-300 dark:text-slate-700 border-b-2 border-slate-300 dark:border-slate-700 pb-0.5 select-none"
+                  className="font-mono text-sm text-[var(--ink-muted)] border-b border-[var(--border-strong)] pb-0.5 select-none"
                 >
                   {'_'.repeat(maskedLen)}
                   {trailingPunct}
@@ -624,9 +671,12 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-            <span>⌨️ 敲完每个词按 [Space] 推进 · [Shift+Tab] 提示当前词（失误 {attemptsCount} 次）</span>
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 text-xs text-[var(--ink-muted)]">
+            <span className="inline-flex items-center gap-1.5 tabular-nums">
+              <Keyboard className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+              <span>敲完每个词按 [Space] 推进 · [Shift+Tab] 提示当前词（失误 {attemptsCount} 次）</span>
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
               {!forceKeyboardOnly && !completedOk && !revealed && (
                 <button
                   type="button"
@@ -634,16 +684,26 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                     setShowFirstLetterHint((v) => !v);
                     wordInputRef.current?.focus();
                   }}
-                  className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold"
+                  className="min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5 transition"
                 >
-                  {showFirstLetterHint ? '🙈 隐藏首字母' : '👁️ 显示首字母'}
+                  {showFirstLetterHint ? (
+                    <>
+                      <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>隐藏首字母</span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>显示首字母</span>
+                    </>
+                  )}
                 </button>
               )}
               {!completedOk && !revealed && (
                 <button
                   type="button"
                   onClick={handleGiveUpReveal}
-                  className="text-rose-500 hover:underline font-semibold"
+                  className="min-h-[38px] px-1.5 text-[var(--status-danger)] hover:underline font-medium"
                 >
                   放弃并看答案
                 </button>
@@ -652,9 +712,10 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                 type="button"
                 onClick={handleHintNext}
                 disabled={completedOk || revealed}
-                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold disabled:opacity-35"
+                className="min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5 disabled:opacity-40 transition"
               >
-                💡 提示当前词 ({hintsUsed}/{maxAllowedHints})
+                <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>提示当前词 ({hintsUsed}/{maxAllowedHints})</span>
               </button>
             </div>
           </div>
@@ -662,25 +723,36 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
           {attemptsCount > 0 && !completedOk && !revealed && (wordCursor > 0 || currentTyped.trim().length >= 3) && (
             <LocalGrammarHintsPanel
               compact
-              buttonLabel="🔍 用本地语法提示检查拼写/形态"
+              buttonLabel="用本地语法提示检查拼写/形态"
               text={[...sentenceWords.slice(0, wordCursor), currentTyped.trim()].filter(Boolean).join(' ')}
             />
           )}
 
           {completedOk && (
-            <div className="p-3 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-300 font-bold">
-              🎉 整句盲敲通关！{formatDisplaySentence(fullSentence)}
+            <div className="border-l-2 border-[var(--status-success)] pl-4 py-1 text-sm space-y-1">
+              <div className="font-medium text-[var(--status-success)] flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+                <span>整句盲敲通关！</span>
+              </div>
+              <div className="font-editorial-serif text-[16px] text-[var(--ink-primary)]">
+                {formatDisplaySentence(fullSentence)}
+              </div>
             </div>
           )}
           {revealed && !completedOk && (
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300">
-              标准句已揭晓（已排入本课末尾重练）：<span className="font-serif">{formatDisplaySentence(fullSentence)}</span>
+            <div className="border-l-2 border-[var(--status-danger)] pl-4 py-1 text-sm space-y-1">
+              <div className="font-medium text-[var(--status-danger)]">
+                标准句已揭晓（已排入本课末尾重练）：
+              </div>
+              <div className="font-editorial-serif text-[16px] text-[var(--ink-primary)]">
+                {formatDisplaySentence(fullSentence)}
+              </div>
             </div>
           )}
         </div>
       )}
       {source && source.origin === 'tatoeba' && (
-        <div className="pt-1 border-t border-slate-100 dark:border-slate-800/80 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+        <div className="pt-3 border-t border-[var(--border-hairline)] text-xs text-[var(--ink-muted)] flex flex-wrap items-center justify-between gap-2">
           <span>
             来源：Tatoeba {source.id ? `#${source.id.replace(/^tatoeba:/i, '')}` : ''}
             {source.attribution ? `，${source.attribution}` : ''}（CC BY 2.0 FR）
@@ -690,7 +762,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
               href={source.url}
               target="_blank"
               rel="noreferrer"
-              className="underline hover:text-blue-500"
+              className="underline hover:text-[var(--brand-text)]"
             >
               原始句子链接
             </a>

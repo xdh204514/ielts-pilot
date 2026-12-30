@@ -1,4 +1,5 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowBigUp, Columns2, CornerDownLeft, Delete, Keyboard, Volume2 } from 'lucide-react';
 import { playKeyClick } from '../engine/soundEffects';
 
 interface AntiCheatKeyboardProps {
@@ -22,7 +23,7 @@ const NUM_ROWS = [
 ];
 
 export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
-  ({ onChar, onBackspace, onSubmit, onReplayAudio, submitLabel = '⏎ 确认', initialSplit = false }) => {
+  ({ onChar, onBackspace, onSubmit, onReplayAudio, submitLabel = '确认', initialSplit = false }) => {
     const [shift, setShift] = useState(false);
     const [numLayer, setNumLayer] = useState(false);
     const [splitMode, setSplitMode] = useState(initialSplit);
@@ -62,12 +63,15 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
       if (shift) setShift(false);
     };
 
+    const keyBaseCls =
+      'bg-[var(--surface-card)] border border-[var(--border-strong)] rounded-[10px] text-[var(--ink-primary)] min-h-[44px] font-medium active:bg-[var(--surface-inset)] active:scale-[0.98] transition';
+
     return (
       <div
         data-no-lookup="true"
-        className="no-touch-callout rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/95 dark:bg-slate-900/95 p-2.5 sm:p-3.5 space-y-2 shadow-inner"
+        className="no-touch-callout rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-inset)] p-3 sm:p-3.5 space-y-2"
       >
-        <div className="flex items-center justify-between px-1 text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="flex items-center justify-between px-1 text-xs text-[var(--ink-muted)]">
           <span>纯净拼写键盘 · 无候选词干扰</span>
           <button
             type="button"
@@ -75,9 +79,19 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
               e.preventDefault();
               setSplitMode((s) => !s);
             }}
-            className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 font-medium"
+            className="min-h-[32px] px-2.5 py-1 rounded-md bg-[var(--surface-card)] border border-[var(--border-strong)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 transition"
           >
-            {splitMode ? '👐 双手分体布局' : '⌨️ 标准居中布局'}
+            {splitMode ? (
+              <>
+                <Columns2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>双手分体布局</span>
+              </>
+            ) : (
+              <>
+                <Keyboard className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>标准居中布局</span>
+              </>
+            )}
           </button>
         </div>
 
@@ -94,17 +108,19 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                       {rIdx === 2 && (
                         <button
                           type="button"
+                          aria-label="切换大写"
+                          title="切换大写"
                           onPointerDown={(e) => {
                             e.preventDefault();
                             setShift((s) => !s);
                           }}
-                          className={`px-3 py-3 rounded-xl border text-xs font-bold ${
+                          className={`min-h-[44px] px-3 rounded-[10px] border text-xs font-medium inline-flex items-center justify-center transition ${
                             shift
-                              ? 'bg-blue-600 text-white border-blue-600'
-                              : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700'
+                              ? 'bg-[var(--brand-primary)] text-white border-[var(--brand-primary)]'
+                              : 'bg-[var(--surface-card)] border-[var(--border-strong)] text-[var(--ink-primary)] active:bg-[var(--surface-inset)]'
                           }`}
                         >
-                          ⇧
+                          <ArrowBigUp className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                         </button>
                       )}
                       {leftKeys.map((k) => (
@@ -112,7 +128,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                           key={k}
                           type="button"
                           onPointerDown={(e) => handleKeyTap(e, k)}
-                          className="flex-1 max-w-[54px] min-h-[44px] py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 active:scale-95 active:bg-blue-600 active:text-white text-sm sm:text-base font-mono font-bold transition-transform"
+                          className={`flex-1 max-w-[54px] py-2.5 text-sm sm:text-base font-mono ${keyBaseCls}`}
                         >
                           {shift ? k.toUpperCase() : k}
                         </button>
@@ -125,7 +141,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                           key={k}
                           type="button"
                           onPointerDown={(e) => handleKeyTap(e, k)}
-                          className="flex-1 max-w-[54px] min-h-[44px] py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 active:scale-95 active:bg-blue-600 active:text-white text-sm sm:text-base font-mono font-bold transition-transform"
+                          className={`flex-1 max-w-[54px] py-2.5 text-sm sm:text-base font-mono ${keyBaseCls}`}
                         >
                           {shift ? k.toUpperCase() : k}
                         </button>
@@ -133,13 +149,15 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                       {rIdx === 2 && (
                         <button
                           type="button"
+                          aria-label="退格删除"
+                          title="退格删除"
                           onPointerDown={startBackspaceHold}
                           onPointerUp={stopBackspaceHold}
                           onPointerLeave={stopBackspaceHold}
                           onPointerCancel={stopBackspaceHold}
-                          className="px-3.5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 active:bg-red-600 active:text-white text-xs font-bold"
+                          className={`px-3.5 py-2.5 inline-flex items-center justify-center ${keyBaseCls}`}
                         >
-                          ⌫
+                          <Delete className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                         </button>
                       )}
                     </div>
@@ -152,17 +170,19 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                   {rIdx === 2 && (
                     <button
                       type="button"
+                      aria-label="切换大写"
+                      title="切换大写"
                       onPointerDown={(e) => {
                         e.preventDefault();
                         setShift((s) => !s);
                       }}
-                      className={`px-2.5 sm:px-3.5 py-3 rounded-xl border text-xs font-bold ${
+                      className={`min-h-[44px] px-3 sm:px-3.5 rounded-[10px] border text-xs font-medium inline-flex items-center justify-center transition ${
                         shift
-                          ? 'bg-blue-600 text-white border-blue-600'
-                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700'
+                          ? 'bg-[var(--brand-primary)] text-white border-[var(--brand-primary)]'
+                          : 'bg-[var(--surface-card)] border-[var(--border-strong)] text-[var(--ink-primary)] active:bg-[var(--surface-inset)]'
                       }`}
                     >
-                      ⇧
+                      <ArrowBigUp className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                     </button>
                   )}
                   {row.map((k) => (
@@ -170,7 +190,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                       key={k}
                       type="button"
                       onPointerDown={(e) => handleKeyTap(e, k)}
-                      className="flex-1 max-w-[56px] min-h-[44px] py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 active:scale-95 active:bg-blue-600 active:text-white text-sm sm:text-base font-mono font-bold transition-transform"
+                      className={`flex-1 max-w-[56px] py-2.5 text-sm sm:text-base font-mono ${keyBaseCls}`}
                     >
                       {shift ? k.toUpperCase() : k}
                     </button>
@@ -178,13 +198,15 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                   {rIdx === 2 && (
                     <button
                       type="button"
+                      aria-label="退格删除"
+                      title="退格删除"
                       onPointerDown={startBackspaceHold}
                       onPointerUp={stopBackspaceHold}
                       onPointerLeave={stopBackspaceHold}
                       onPointerCancel={stopBackspaceHold}
-                      className="px-3 sm:px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 active:bg-red-600 active:text-white text-xs font-bold"
+                      className={`px-3 sm:px-4 py-2.5 inline-flex items-center justify-center ${keyBaseCls}`}
                     >
-                      ⌫
+                      <Delete className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                     </button>
                   )}
                 </div>
@@ -202,7 +224,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                       playKeyClick();
                       onChar(ch);
                     }}
-                    className="flex-1 max-w-[56px] py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 active:bg-blue-600 active:text-white text-sm sm:text-base font-mono font-bold"
+                    className={`flex-1 max-w-[56px] py-2.5 text-sm sm:text-base font-mono ${keyBaseCls}`}
                   >
                     {ch}
                   </button>
@@ -210,13 +232,15 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                 {rIdx === 1 && (
                   <button
                     type="button"
+                    aria-label="退格删除"
+                    title="退格删除"
                     onPointerDown={startBackspaceHold}
                     onPointerUp={stopBackspaceHold}
                     onPointerLeave={stopBackspaceHold}
                     onPointerCancel={stopBackspaceHold}
-                    className="px-3.5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 active:bg-red-600 active:text-white text-xs font-bold"
+                    className={`px-3.5 py-2.5 inline-flex items-center justify-center ${keyBaseCls}`}
                   >
-                    ⌫
+                    <Delete className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                   </button>
                 )}
               </div>
@@ -230,7 +254,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
               playKeyClick();
               setNumLayer((n) => !n);
             }}
-            className="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold"
+            className={`px-3 py-2 text-xs ${keyBaseCls}`}
           >
             {numLayer ? 'ABC' : '123'}
           </button>
@@ -241,7 +265,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
               playKeyClick();
               onChar('-');
             }}
-            className="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold"
+            className={`px-3 py-2 text-xs font-mono ${keyBaseCls}`}
           >
             -
           </button>
@@ -252,7 +276,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
               playKeyClick();
               onChar("'");
             }}
-            className="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold"
+            className={`px-3 py-2 text-xs font-mono ${keyBaseCls}`}
           >
             &apos;
           </button>
@@ -263,7 +287,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
               playKeyClick();
               onChar(' ');
             }}
-            className="flex-1 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 active:bg-blue-600 active:text-white text-xs font-semibold"
+            className={`flex-1 py-2 text-xs ${keyBaseCls}`}
           >
             空格
           </button>
@@ -273,9 +297,10 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
               e.preventDefault();
               onReplayAudio();
             }}
-            className="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold"
+            className={`px-3 py-2 text-xs inline-flex items-center justify-center gap-1.5 ${keyBaseCls}`}
           >
-            🔊 重听
+            <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>重听</span>
           </button>
           <button
             type="button"
@@ -283,9 +308,10 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
               e.preventDefault();
               onSubmit();
             }}
-            className="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-xs"
+            className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition"
           >
-            {submitLabel}
+            <CornerDownLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>{submitLabel}</span>
           </button>
         </div>
       </div>

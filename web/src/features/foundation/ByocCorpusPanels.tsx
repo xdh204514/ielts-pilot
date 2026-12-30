@@ -1,8 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  ArrowRight,
+  BookOpen,
   BookPlus,
   Check,
+  Eye,
+  FileText,
+  HelpCircle,
   Layers,
   Pause,
   Play,
@@ -511,7 +516,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
     setDgReport(report);
     if (report.acceptedCount === report.totalBlanks) {
       playSuccessDing();
-      onNotify(`🎉 文章挖空全部还原正确（${report.acceptedCount}/${report.totalBlanks}）！`);
+      onNotify(`文章挖空全部还原正确（${report.acceptedCount}/${report.totalBlanks}）！`);
     } else {
       playErrorThud();
       onNotify(`已完成核对：${report.acceptedCount}/${report.totalBlanks} 正确，漏填词可一键加入复习本！`);
@@ -529,11 +534,11 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
       const outcome = dgReport?.outcomes.find((o) => o.blankIndex === bIdx);
       const borderCls = outcome
         ? outcome.accepted
-          ? 'border-emerald-500 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
-          : 'border-rose-500 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-        : 'border-blue-500/50 bg-white dark:bg-slate-900';
+          ? 'border-[var(--status-success)] bg-[var(--surface-inset)] text-[var(--status-success)]'
+          : 'border-[var(--status-danger)] bg-[var(--surface-inset)] text-[var(--status-danger)]'
+        : 'border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)]';
       nodes.push(
-        <span key={`b_${bIdx}`} className="inline-flex items-baseline gap-1 mx-1">
+        <span key={`b_${bIdx}`} className="inline-flex items-baseline gap-1 mx-1 font-sans">
           <input
             type="text"
             disabled={Boolean(dgReport)}
@@ -541,10 +546,10 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
             onChange={(e) => setDgInputs((prev) => ({ ...prev, [bIdx]: e.target.value }))}
             placeholder={dgShowHints ? formatDictoglossBlankHint(blank.answer) : `#${bIdx + 1}`}
             aria-label={`文章挖空第 ${bIdx + 1} 题`}
-            className={`px-2 py-0.5 rounded-lg border font-mono text-xs w-32 sm:w-36 focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${borderCls}`}
+            className={`px-2.5 py-1 rounded-[10px] border font-mono text-sm w-32 sm:w-36 focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] ${borderCls}`}
           />
           {dgReport && outcome && !outcome.accepted && (
-            <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">
+            <span className="text-xs font-mono font-medium text-[var(--status-success)]">
               ({blank.answer})
             </span>
           )}
@@ -556,7 +561,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
       nodes.push(<span key="t_end">{dgParagraph.text.slice(cursor)}</span>);
     }
     return (
-      <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 leading-8 text-sm">
+      <div className="pt-2 font-editorial-serif text-[17px] leading-[2.1] text-[var(--ink-primary)]">
         {nodes}
       </div>
     );
@@ -572,7 +577,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
       {(activeAudioSrc || activeCues.length > 0) && (
         <div
           data-byoc-audio-player="true"
-          className="p-3.5 sm:p-4 rounded-2xl border border-blue-500/30 bg-blue-50/50 dark:bg-blue-950/20 space-y-2.5 text-xs"
+          className="surface-card rounded-2xl p-4 sm:p-5 space-y-3 text-xs"
         >
           {activeAudioSrc && (
             <audio
@@ -604,9 +609,13 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
               <button
                 type="button"
                 onClick={handleToggleAudioPlay}
-                className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold inline-flex items-center gap-1.5 transition"
+                className="btn-editorial-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5"
               >
-                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                {isPlaying ? (
+                  <Pause className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                ) : (
+                  <Play className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                )}
                 <span>
                   {audioFallbackTts
                     ? '系统朗读当前句'
@@ -620,32 +629,34 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                 <>
                   <button
                     type="button"
+                    aria-label="上一句"
                     title="上一句"
                     onClick={() => handleSeekAndPlayCue(Math.max(0, activeCueIdx - 1))}
-                    className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500"
+                    className="btn-editorial-secondary p-2"
                   >
-                    <SkipBack className="w-3.5 h-3.5" />
+                    <SkipBack className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
+                    aria-label="下一句"
                     title="下一句"
                     onClick={() =>
                       handleSeekAndPlayCue(Math.min(activeCues.length - 1, activeCueIdx + 1))
                     }
-                    className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500"
+                    className="btn-editorial-secondary p-2"
                   >
-                    <SkipForward className="w-3.5 h-3.5" />
+                    <SkipForward className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setLoopSingleCue((v) => !v)}
-                    className={`px-2.5 py-1.5 rounded-lg border font-bold inline-flex items-center gap-1 transition ${
+                    className={`px-3 py-1.5 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1.5 transition ${
                       loopSingleCue
-                        ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                        ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                        : 'btn-editorial-secondary'
                     }`}
                   >
-                    <Repeat className="w-3.5 h-3.5" />
+                    <Repeat className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>{loopSingleCue ? '单句循环中' : '单句循环'}</span>
                   </button>
                 </>
@@ -653,16 +664,16 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] text-slate-500">语速：</span>
+              <span className="text-xs text-[var(--ink-muted)]">语速：</span>
               {SPEED_OPTIONS.map((spd) => (
                 <button
                   key={spd}
                   type="button"
                   onClick={() => setPlaybackRate(spd)}
-                  className={`px-2 py-1 rounded-lg font-mono font-bold text-[11px] transition ${
+                  className={`px-2.5 py-1 rounded-[10px] font-mono font-medium text-xs tabular-nums transition ${
                     playbackRate === spd
-                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                      : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                      ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+                      : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   {spd}x
@@ -672,7 +683,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
           </div>
 
           {activeAudioSrc && !audioFallbackTts && (
-            <div className="flex items-center gap-2.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+            <div className="flex items-center gap-2.5 text-xs font-mono tabular-nums text-[var(--ink-muted)]">
               <span>{formatSecClock(audioCurrentSec)}</span>
               <input
                 type="range"
@@ -688,14 +699,14 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                     audioRef.current.currentTime = next;
                   }
                 }}
-                className="flex-1 accent-blue-600"
+                className="flex-1 accent-[var(--brand-primary)]"
               />
               <span>{formatSecClock(audioDurationSec)}</span>
             </div>
           )}
 
           {audioFallbackTts && (
-            <div className="text-[11px] text-amber-800 dark:text-amber-300 font-semibold">
+            <div className="text-xs text-[var(--status-warning)] font-medium">
               本地音频暂不可用（如离线未缓存），已无缝降级为浏览器系统 TTS 朗读，可照常点句精听。
             </div>
           )}
@@ -705,65 +716,59 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
       {childrenAfterAudio}
 
       {loadingPacks && (
-        <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs text-slate-500 text-center">
+        <div className="surface-card rounded-2xl p-5 text-xs text-[var(--ink-muted)] text-center">
           正在加载本地离线词典与 45 词根轻索引...
         </div>
       )}
 
       {!loadingPacks && analysis.totalWords > 0 && (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
-            <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <div className="text-slate-500">总词数 / 句数</div>
-              <div className="text-lg font-extrabold font-mono mt-0.5">
+          <div className="surface-card rounded-2xl grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)] text-xs">
+            <div className="p-3.5 sm:p-4">
+              <div className="text-[var(--ink-muted)]">总词数 / 句数</div>
+              <div className="text-lg font-semibold font-mono tabular-nums text-[var(--ink-primary)] mt-0.5">
                 {analysis.totalWords}{' '}
-                <span className="text-xs font-normal text-slate-400">/ {analysis.sentenceCount} 句</span>
+                <span className="text-xs font-normal text-[var(--ink-muted)]">/ {analysis.sentenceCount} 句</span>
               </div>
             </div>
-            <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <div className="text-slate-500">个人覆盖率（i+1）</div>
-              <div
-                className={`text-lg font-extrabold font-mono mt-0.5 ${
-                  coverageMeta.tone === 'emerald'
-                    ? 'text-emerald-600'
-                    : coverageMeta.tone === 'slate'
-                      ? 'text-blue-600'
-                      : 'text-amber-600'
-                }`}
-              >
+            <div className="p-3.5 sm:p-4">
+              <div className="text-[var(--ink-muted)]">个人覆盖率（i+1）</div>
+              <div className="text-lg font-semibold font-mono tabular-nums text-[var(--ink-primary)] mt-0.5">
                 {analysis.estimatedCoveragePct}%
               </div>
-              <div className="text-[10px] text-slate-500 truncate" title={coverageMeta.badgeText}>
+              <div className="text-xs text-[var(--ink-secondary)] truncate" title={coverageMeta.badgeText}>
                 {coverageMeta.shortLabel}
               </div>
             </div>
-            <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <div className="text-slate-500">疑似生词</div>
-              <div className="text-lg font-extrabold font-mono text-blue-600 mt-0.5">
+            <div className="p-3.5 sm:p-4">
+              <div className="text-[var(--ink-muted)]">疑似生词</div>
+              <div className="text-lg font-semibold font-mono tabular-nums text-[var(--ink-primary)] mt-0.5">
                 {analysis.unknownWords.length}
               </div>
             </div>
-            <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <div className="text-slate-500">识别到同根词</div>
-              <div className="text-lg font-extrabold font-mono text-indigo-600 mt-0.5">
+            <div className="p-3.5 sm:p-4">
+              <div className="text-[var(--ink-muted)]">识别到同根词</div>
+              <div className="text-lg font-semibold font-mono tabular-nums text-[var(--ink-primary)] mt-0.5">
                 {analysis.rootWords.length}
               </div>
             </div>
-            <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <div className="text-slate-500">长难句标记</div>
-              <div className="text-lg font-extrabold font-mono text-amber-600 mt-0.5">
+            <div className="p-3.5 sm:p-4 col-span-2 sm:col-span-1">
+              <div className="text-[var(--ink-muted)]">长难句标记</div>
+              <div className="text-lg font-semibold font-mono tabular-nums text-[var(--ink-primary)] mt-0.5">
                 {analysis.longSentenceCount}
               </div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold">
+            <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 text-xs font-medium">
               <button
                 type="button"
                 onClick={() => setActiveTab('radar')}
-                className={`px-3 py-1.5 rounded-lg ${
-                  activeTab === 'radar' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+                className={`px-3 py-1.5 rounded-[8px] transition ${
+                  activeTab === 'radar'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 生词与词根透视
@@ -771,8 +776,10 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('syntax')}
-                className={`px-3 py-1.5 rounded-lg ${
-                  activeTab === 'syntax' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+                className={`px-3 py-1.5 rounded-[8px] tabular-nums transition ${
+                  activeTab === 'syntax'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 长难句拆解（{syntaxCandidates.length}）
@@ -783,8 +790,10 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                   if (!dgParagraph) handleGenerateDictogloss();
                   else setActiveTab('dictogloss');
                 }}
-                className={`px-3 py-1.5 rounded-lg ${
-                  activeTab === 'dictogloss' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+                className={`px-3 py-1.5 rounded-[8px] transition ${
+                  activeTab === 'dictogloss'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 文章挖空复原练习
@@ -794,9 +803,9 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
             <button
               type="button"
               onClick={handleGenerateDictogloss}
-              className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5"
+              className="btn-editorial-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5"
             >
-              <Layers className="w-3.5 h-3.5" />
+              <Layers className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>
                 {selectedSentenceIds.length > 0
                   ? `用已选 ${selectedSentenceIds.length} 句生成挖空练习`
@@ -806,17 +815,18 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
           </div>
 
           {activeTab === 'radar' && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              <div className="lg:col-span-7 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <div className="font-extrabold flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px]">
-                      📄 原文例句
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <div className="lg:col-span-7 surface-card rounded-2xl overflow-hidden flex flex-col">
+                <div className="px-5 py-3.5 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="font-medium text-[var(--ink-secondary)] flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                      <FileText className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                      <span>原文逐句对照</span>
                     </span>
-                    <span>勾选 1~5 句生成挖空练或送入长难句拆解（点单词即刻查词）</span>
+                    <span>勾选 1~5 句生成挖空或送入拆解</span>
                   </div>
                 </div>
-                <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
+                <div className="divide-y divide-[var(--border-hairline)] max-h-[460px] overflow-y-auto">
                   {analysis.sentences.map((s) => {
                     const checked = selectedSentenceIds.includes(s.id);
                     const matchedCueIdx = matchSentenceToCueIndex(s, activeCues);
@@ -825,28 +835,26 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                       <div
                         key={s.id}
                         data-byoc-sentence-row={s.index}
-                        className={`p-3 rounded-xl border text-xs sm:text-sm leading-relaxed transition ${
-                          isCueActive
-                            ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/25'
-                            : checked
-                              ? 'border-blue-600 bg-blue-50/60 dark:bg-blue-950/25'
-                              : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50'
+                        className={`px-5 py-3.5 transition ${
+                          isCueActive || checked
+                            ? 'bg-[var(--brand-subtle)] border-l-2 border-[var(--brand-text)]'
+                            : 'hover:bg-[var(--surface-inset)]/60'
                         }`}
                       >
-                        <div className="flex items-start gap-2.5">
+                        <div className="flex items-start gap-3">
                           <input
                             type="checkbox"
                             checked={checked}
                             onChange={() => handleToggleSentence(s.id)}
                             aria-label={`选择第 ${s.index + 1} 句`}
-                            className="mt-1 rounded border-slate-300"
+                            className="mt-1.5 rounded border-[var(--border-strong)] accent-[var(--brand-primary)]"
                           />
-                          <div className="space-y-1.5 flex-1 min-w-0">
-                            <div className="text-slate-800 dark:text-slate-100">
+                          <div className="space-y-2 flex-1 min-w-0">
+                            <div className="font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.74] text-[var(--ink-primary)]">
                               <LookupText text={s.text} sourceLabel={activeSourceLabel} />
                             </div>
-                            <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
-                              <span className="font-mono text-slate-400">
+                            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                              <span className="font-mono tabular-nums text-[var(--ink-muted)]">
                                 #{s.index + 1} · {s.wordCount} 词
                               </span>
                               {matchedCueIdx >= 0 ? (
@@ -854,9 +862,9 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                                   type="button"
                                   data-sentence-cue-jump={matchedCueIdx}
                                   onClick={() => handleSeekAndPlayCue(matchedCueIdx)}
-                                  className="px-1.5 py-0.5 rounded bg-blue-600/10 hover:bg-blue-600/20 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1"
+                                  className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] hover:bg-[var(--brand-subtle)] text-[var(--brand-text)] font-medium inline-flex items-center gap-1 transition tabular-nums"
                                 >
-                                  <Volume2 className="w-3 h-3" />
+                                  <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                                   <span>
                                     点句跳播 ({formatSecClock(activeCues[matchedCueIdx].startSec)})
                                   </span>
@@ -867,9 +875,9 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                                   onClick={() =>
                                     playPronunciation({ text: s.text, rate: playbackRate, accent: 'en-GB' })
                                   }
-                                  className="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold inline-flex items-center gap-1"
+                                  className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1 transition"
                                 >
-                                  <Volume2 className="w-3 h-3" />
+                                  <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                                   <span>朗读</span>
                                 </button>
                               )}
@@ -880,19 +888,31 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                                     setActiveSyntaxSentenceId(s.id);
                                     setActiveTab('syntax');
                                   }}
-                                  className={`px-1.5 py-0.5 rounded border font-bold ${SEMANTIC_TOKENS.syntax_breakdown.badgeCls}`}
+                                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition"
                                 >
-                                  长难句 · 去拆解 →
+                                  <span
+                                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${SEMANTIC_TOKENS.syntax_breakdown.dotCls}`}
+                                    aria-hidden="true"
+                                  />
+                                  <span>{SEMANTIC_TOKENS.syntax_breakdown.label}</span>
+                                  <ArrowRight className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
                                 </button>
                               )}
                               {s.unknownHeadwords.length > 0 && (
-                                <span className={`px-1.5 py-0.5 rounded border ${SEMANTIC_TOKENS.core_word.badgeCls}`}>
-                                  生词 {s.unknownHeadwords.length}
+                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
+                                  <span
+                                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${SEMANTIC_TOKENS.core_word.dotCls}`}
+                                    aria-hidden="true"
+                                  />
+                                  <span>
+                                    {SEMANTIC_TOKENS.core_word.label} {s.unknownHeadwords.length}
+                                  </span>
                                 </span>
                               )}
                               {s.rootHeadwords.length > 0 && (
-                                <span className="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-semibold">
-                                  🧬 词根 {s.rootHeadwords.slice(0, 3).join(', ')}
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                                  <BookOpen className="w-3 h-3 stroke-[1.75] shrink-0" aria-hidden="true" />
+                                  <span>词根 {s.rootHeadwords.slice(0, 3).join(', ')}</span>
                                 </span>
                               )}
                             </div>
@@ -904,46 +924,54 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-extrabold">生词与同根词分析</div>
-                  <button
-                    type="button"
-                    onClick={() => void handleBatchEnrollTop()}
-                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]"
-                  >
-                    + 批量收前 10 生词
-                  </button>
-                </div>
-
-                <div className="flex flex-wrap gap-1">
-                  {(
-                    [
-                      { id: 'all', label: `全部生词 (${analysis.unknownWords.length})` },
-                      { id: 'B1', label: 'B1' },
-                      { id: 'B2', label: 'B2' },
-                      { id: 'C1+', label: 'C1/C2' },
-                      { id: 'roots', label: `🧬 词根 (${analysis.rootWords.length})` },
-                    ] as const
-                  ).map((f) => (
+              <div className="lg:col-span-5 surface-card rounded-2xl overflow-hidden flex flex-col text-xs">
+                <div className="px-5 py-3.5 border-b border-[var(--border-hairline)] space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${SEMANTIC_TOKENS.core_word.dotCls}`}
+                        aria-hidden="true"
+                      />
+                      <span>生词与同根词分析</span>
+                    </div>
                     <button
-                      key={f.id}
                       type="button"
-                      onClick={() => setCefrFilter(f.id)}
-                      className={`px-2 py-1 rounded-lg font-bold text-[11px] ${
-                        cefrFilter === f.id
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-                      }`}
+                      onClick={() => void handleBatchEnrollTop()}
+                      className="btn-editorial-secondary px-2.5 py-1 text-xs"
                     >
-                      {f.label}
+                      批量收前 10 生词
                     </button>
-                  ))}
+                  </div>
+
+                  <div className="flex flex-wrap gap-1">
+                    {(
+                      [
+                        { id: 'all', label: `全部生词 (${analysis.unknownWords.length})` },
+                        { id: 'B1', label: 'B1' },
+                        { id: 'B2', label: 'B2' },
+                        { id: 'C1+', label: 'C1/C2' },
+                        { id: 'roots', label: `词根 (${analysis.rootWords.length})` },
+                      ] as const
+                    ).map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setCefrFilter(f.id)}
+                        className={`px-2.5 py-1 rounded-[10px] font-medium text-xs tabular-nums transition ${
+                          cefrFilter === f.id
+                            ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+                            : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1">
+                <div className="divide-y divide-[var(--border-hairline)] max-h-[420px] overflow-y-auto">
                   {filteredWords.length === 0 ? (
-                    <div className="p-6 text-center text-slate-400">
+                    <div className="p-8 text-center text-[var(--ink-muted)]">
                       当前筛选下没有匹配的生词或词根词。
                     </div>
                   ) : (
@@ -962,20 +990,22 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                         <div
                           key={w.headword}
                           data-byoc-word-row={w.headword}
-                          className="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-1.5"
+                          className="px-5 py-3.5 space-y-1.5"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                              <span className="font-mono font-extrabold text-sm text-slate-900 dark:text-white">
+                              <span className="font-editorial-serif font-semibold text-lg text-[var(--ink-primary)] leading-tight">
                                 {w.headword}
                               </span>
                               {w.cefr && (
-                                <span className="px-1.5 py-0.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono text-[10px] font-bold">
+                                <span className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs font-medium">
                                   {w.cefr}
                                 </span>
                               )}
                               {w.count > 1 && (
-                                <span className="text-[10px] font-mono text-slate-400">×{w.count}</span>
+                                <span className="text-xs font-mono tabular-nums text-[var(--ink-muted)]">
+                                  {w.count} 次
+                                </span>
                               )}
                             </div>
                             <button
@@ -988,20 +1018,28 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                                   : undefined
                               }
                               onClick={() => void handleEnrollByocWord(w)}
-                              className={`px-2 py-1 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 shrink-0 ${
+                              className={`px-2.5 py-1.5 rounded-[10px] font-medium text-xs inline-flex items-center gap-1 shrink-0 transition ${
                                 isDone
-                                  ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                                  ? 'bg-[var(--surface-inset)] text-[var(--status-success)]'
                                   : enrollGuard.ok
-                                    ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                                    : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+                                    ? 'btn-editorial-primary'
+                                    : 'bg-[var(--surface-inset)] text-[var(--ink-muted)] opacity-50 cursor-not-allowed'
                               }`}
                             >
-                              {isDone ? <Check className="w-3 h-3" /> : <BookPlus className="w-3 h-3" />}
-                              <span>{isDone ? '保存原句' : '+ 加入复习'}</span>
+                              {isDone ? (
+                                <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                              ) : (
+                                <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                              )}
+                              <span>{isDone ? '保存原句' : '加入复习'}</span>
                             </button>
                           </div>
-                          <div className="text-slate-600 dark:text-slate-300">
-                            {w.pos && <span className="font-mono font-bold mr-1">{w.pos}</span>}
+                          <div className="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+                            {w.pos && (
+                              <span className="font-mono font-medium text-[var(--ink-muted)] mr-1.5">
+                                {w.pos}
+                              </span>
+                            )}
                             {enrollGuard.ok ? enrollGuard.effectiveZh : w.zh}
                           </div>
                           {needsCustomMeaning && !isDone && (
@@ -1017,14 +1055,14 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                                 }));
                               }}
                               placeholder="补充真实中文释义后即可加入复习本..."
-                              className="w-full px-2.5 py-1 rounded-lg border border-amber-500/40 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                              className="w-full px-3 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
                             />
                           )}
                           {w.rootInfo && (
-                            <div className="text-[11px] text-indigo-700 dark:text-indigo-300 bg-indigo-500/8 rounded-lg px-2 py-1">
-                              🧬 {w.rootInfo.root}（{w.rootInfo.meaningZh}）· {w.rootInfo.formula}
+                            <div className="border-l-2 border-[var(--border-strong)] pl-3 py-0.5 text-xs text-[var(--ink-secondary)]">
+                              词根 {w.rootInfo.root}（{w.rootInfo.meaningZh}）· {w.rootInfo.formula}
                               {w.rootInfo.siblings.length > 0 && (
-                                <span className="text-slate-500 dark:text-slate-400">
+                                <span className="text-[var(--ink-muted)]">
                                   {' '}
                                   · 同根词：{w.rootInfo.siblings.slice(0, 3).join(', ')}
                                 </span>
@@ -1043,13 +1081,19 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
           {activeTab === 'syntax' && (
             <div className="space-y-4">
               {activeSyntaxSentence ? (
-                <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 text-xs sm:text-sm">
+                <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5 text-xs sm:text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[11px] font-bold">
-                        📄 原文例句 · 第 {activeSyntaxSentence.index + 1} 句
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${SEMANTIC_TOKENS.syntax_breakdown.dotCls}`}
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {SEMANTIC_TOKENS.syntax_breakdown.label} · 第 {activeSyntaxSentence.index + 1} 句
+                        </span>
                       </span>
-                      <span className="font-mono text-xs text-slate-400">
+                      <span className="font-mono text-xs tabular-nums text-[var(--ink-muted)]">
                         {activeSyntaxSentence.wordCount} 词
                       </span>
                     </div>
@@ -1059,9 +1103,9 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                         onClick={() =>
                           playPronunciation({ text: activeSyntaxSentence.text, rate: 0.95, accent: 'en-GB' })
                         }
-                        className="px-2.5 py-1 rounded-lg bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-bold inline-flex items-center gap-1"
+                        className="btn-editorial-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                       >
-                        <Volume2 className="w-3.5 h-3.5" />
+                        <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                         <span>朗读原句</span>
                       </button>
                       {syntaxCandidates.length > 1 && (
@@ -1069,7 +1113,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                           aria-label="切换拆解长难句"
                           value={activeSyntaxSentence.id}
                           onChange={(e) => setActiveSyntaxSentenceId(e.target.value)}
-                          className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-bold"
+                          className="px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)]"
                         >
                           {syntaxCandidates.map((s, i) => (
                             <option key={s.id} value={s.id}>
@@ -1081,33 +1125,43 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm sm:text-base leading-relaxed font-medium text-slate-900 dark:text-white">
+                  <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 font-editorial-serif text-[17px] sm:text-[18px] leading-[1.76] text-[var(--ink-primary)]">
                     <LookupText text={activeSyntaxSentence.text} sourceLabel={activeSourceLabel} />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
-                      <div className="font-extrabold text-slate-700 dark:text-slate-200">
-                        本地句法路标（零 AI 确定性识别）
+                  <div className="pt-4 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div className="space-y-2">
+                      <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${SEMANTIC_TOKENS.sentence_pattern.dotCls}`}
+                          aria-hidden="true"
+                        />
+                        <span>本地句法路标</span>
                       </div>
                       {activeSyntaxSentence.clauseMarkers.length > 0 ? (
                         <div className="flex flex-wrap gap-1.5">
                           {activeSyntaxSentence.clauseMarkers.map((mk) => (
                             <span
                               key={mk}
-                              className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-900 dark:text-amber-200 font-mono font-bold"
+                              className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono font-medium"
                             >
                               {mk}
                             </span>
                           ))}
                         </div>
                       ) : (
-                        <div className="text-slate-500">未检测到显性从句连词，可优先抓主语与核心动词。</div>
+                        <div className="text-[var(--ink-muted)]">
+                          未检测到显性从句连词，可优先抓主语与核心动词。
+                        </div>
                       )}
                     </div>
-                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
-                      <div className="font-extrabold text-slate-700 dark:text-slate-200">
-                        句内同根词（Wiktionary 白名单）
+                    <div className="space-y-2">
+                      <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${SEMANTIC_TOKENS.core_word.dotCls}`}
+                          aria-hidden="true"
+                        />
+                        <span>句内同根词</span>
                       </div>
                       {activeSyntaxSentence.rootHeadwords.length > 0 ? (
                         <div className="flex flex-wrap gap-1.5">
@@ -1116,7 +1170,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                             return (
                               <span
                                 key={rw}
-                                className="px-2 py-0.5 rounded bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-mono font-semibold"
+                                className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono font-medium"
                               >
                                 {rw}
                                 {info?.rootInfo ? ` (${info.rootInfo.formula})` : ''}
@@ -1125,18 +1179,20 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                           })}
                         </div>
                       ) : (
-                        <div className="text-slate-500">本句暂未命中 45 族透明拉丁/希腊词根。</div>
+                        <div className="text-[var(--ink-muted)]">
+                          本句暂未命中 45 族透明拉丁/希腊词根。
+                        </div>
                       )}
                     </div>
                   </div>
 
                   <div
                     data-byoc-ai-section="true"
-                    className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2"
+                    className="pt-4 border-t border-[var(--border-hairline)] space-y-2.5"
                   >
-                    <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-300">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>✨ AI 拓展表达与长难句讲解（与上方「原文例句」分开显示）</span>
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)]">
+                      <Sparkles className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ai-accent)] shrink-0" aria-hidden="true" />
+                      <span>AI 拓展表达与长难句讲解（与上方原文例句分开显示）</span>
                     </div>
                     <ContextualTutorDrawer
                       scene="byoc_syntax"
@@ -1161,7 +1217,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
+                <div className="surface-card rounded-2xl p-8 text-center text-xs text-[var(--ink-muted)]">
                   请先粘贴英文语料以识别长难句。
                 </div>
               )}
@@ -1171,14 +1227,18 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
           {activeTab === 'dictogloss' && dgParagraph && (
             <div
               data-byoc-dictogloss="true"
-              className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 text-xs sm:text-sm"
+              className="surface-card rounded-2xl p-5 sm:p-6 space-y-5 text-xs sm:text-sm"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border-hairline)]">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[11px] font-bold">
-                    📄 原文例句 · 文章挖空复原练习
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full shrink-0 ${SEMANTIC_TOKENS.collocation.dotCls}`}
+                      aria-hidden="true"
+                    />
+                    <span>文章挖空复原练习</span>
                   </span>
-                  <span className="font-mono text-xs text-slate-500">
+                  <span className="font-mono text-xs tabular-nums text-[var(--ink-muted)]">
                     共 {dgParagraph.blanks.length} 空
                   </span>
                 </div>
@@ -1188,9 +1248,9 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                     onClick={() =>
                       playPronunciation({ text: dgParagraph.text, rate: 0.95, accent: 'en-GB' })
                     }
-                    className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold inline-flex items-center gap-1"
+                    className="btn-editorial-primary px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                   >
-                    <Volume2 className="w-3.5 h-3.5" />
+                    <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>听整段朗读</span>
                   </button>
                   {!dgReport && (
@@ -1198,25 +1258,27 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                       <button
                         type="button"
                         onClick={() => setDgShowHints((v) => !v)}
-                        className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 font-bold"
+                        className="btn-editorial-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                       >
-                        {dgShowHints ? '隐藏首字母线索' : '💡 查看首字母线索'}
+                        <HelpCircle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>{dgShowHints ? '隐藏首字母线索' : '查看首字母线索'}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setDgShowOriginal((v) => !v)}
-                        className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 font-bold"
+                        className="btn-editorial-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                       >
-                        {dgShowOriginal ? '遮住原文' : '偷看原文'}
+                        <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>{dgShowOriginal ? '遮住原文' : '对照原文'}</span>
                       </button>
                     </>
                   )}
                   <button
                     type="button"
                     onClick={handleGenerateDictogloss}
-                    className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 font-bold inline-flex items-center gap-1"
+                    className="btn-editorial-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
+                    <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>重出挖空</span>
                   </button>
                 </div>
@@ -1225,31 +1287,40 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
               {(dgShowOriginal || Boolean(dgReport)) && (
                 <div
                   data-byoc-dictogloss-original="true"
-                  className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-500/30 text-xs sm:text-sm leading-relaxed"
+                  className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1"
                 >
-                  <div className="text-[11px] font-extrabold text-amber-800 dark:text-amber-200 mb-1">
-                    📄 原文对照
+                  <div className="text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center gap-1.5">
+                    <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>原文对照</span>
                   </div>
-                  <LookupText text={dgParagraph.text} sourceLabel={activeSourceLabel} />
+                  <div className="font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)]">
+                    <LookupText text={dgParagraph.text} sourceLabel={activeSourceLabel} />
+                  </div>
                 </div>
               )}
 
               {renderClozeSegments()}
 
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
                 {!dgReport ? (
                   <button
                     type="button"
                     onClick={handleSubmitDictogloss}
-                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs"
+                    className="btn-editorial-primary px-4 py-2 text-xs sm:text-sm"
                   >
                     提交核对挖空答案
                   </button>
                 ) : (
-                  <div className="space-y-3 w-full">
-                    <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-extrabold text-emerald-800 dark:text-emerald-200">
-                        本次复原得分：{dgReport.acceptedCount} / {dgReport.totalBlanks}（严格区分时态/单复数形态）
+                  <div className="space-y-4 w-full">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                      <span className="font-medium text-[var(--ink-primary)] tabular-nums">
+                        本次复原得分：
+                        <strong className="font-semibold text-[var(--status-success)] ml-1">
+                          {dgReport.acceptedCount} / {dgReport.totalBlanks}
+                        </strong>
+                        <span className="text-xs text-[var(--ink-muted)] ml-2">
+                          （严格区分时态与单复数形态）
+                        </span>
                       </span>
                       <button
                         type="button"
@@ -1259,7 +1330,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                           setDgShowHints(false);
                           setDgShowOriginal(false);
                         }}
-                        className="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold"
+                        className="btn-editorial-secondary px-3 py-1.5 text-xs"
                       >
                         清空重练本段
                       </button>
@@ -1305,17 +1376,19 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                                 playSuccessDing();
                                 onNotify(`已将漏填词「${o.blank.answer}」加入复习本并保存原句！`);
                               }}
-                              className="px-2.5 py-1 rounded-lg border border-rose-500/35 bg-rose-500/8 text-rose-700 dark:text-rose-300 font-bold"
+                              className="btn-editorial-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1"
                             >
-                              + 收录漏填词：{o.blank.answer}
+                              <BookPlus className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-danger)]" aria-hidden="true" />
+                              <span>收录漏填词：{o.blank.answer}</span>
                             </button>
                           ))}
                       </div>
                     )}
 
-                    <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
-                      <div className="text-[11px] font-bold text-amber-800 dark:text-amber-300">
-                        ✨ AI 拓展表达与错词复盘（仅交卷后可用）
+                    <div className="pt-3 border-t border-[var(--border-hairline)] space-y-2">
+                      <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)]">
+                        <Sparkles className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ai-accent)] shrink-0" aria-hidden="true" />
+                        <span>AI 拓展表达与错词复盘（仅交卷后可用）</span>
                       </div>
                       <ContextualTutorDrawer
                         scene="byoc_syntax"

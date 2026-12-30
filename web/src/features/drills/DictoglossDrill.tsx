@@ -25,9 +25,14 @@ export const DictoglossDrill: React.FC<DrillComponentProps<'dictogloss'>> = ({
   };
 
   return (
-    <div className="space-y-3">
-      <div className="text-xs font-bold text-violet-700 dark:text-violet-300">
-        {drill.title || 'Band 7+ 范文挖空复原练习'}
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+          范文复原
+        </span>
+        <div className="text-[15px] sm:text-[16px] font-semibold text-[var(--ink-primary)]">
+          {drill.title || 'Band 7+ 范文挖空复原练习'}
+        </div>
       </div>
       <DictoglossPlayer
         paragraph={drill.paragraph}

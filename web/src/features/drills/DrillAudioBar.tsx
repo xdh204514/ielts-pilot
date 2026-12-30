@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Eye, EyeOff, Headphones, Lock, Play, Repeat, Square } from 'lucide-react';
 import { playDialogueScript, playPronunciation, stopAllAudio } from '../../engine/audioEngine';
 import {
   loadLessonAudioSprite,
@@ -101,7 +102,12 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
     if (audioScript && audioScript.length > 0) {
       playDialogueScript(audioScript, playRate, () => setPlayingAll(false));
     } else if (speakText) {
-      playPronunciation({ text: speakText, rate: playRate, accent: 'en-GB', onEnd: () => setPlayingAll(false) });
+      playPronunciation({
+        text: speakText,
+        rate: playRate,
+        accent: 'en-GB',
+        onEnd: () => setPlayingAll(false),
+      });
     } else {
       setPlayingAll(false);
     }
@@ -128,27 +134,31 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
   };
 
   return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap items-center gap-1.5 text-xs">
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
         {playingAll || activeCueId ? (
           <button
             type="button"
             onClick={handleStop}
-            className="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold"
+            className="min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--status-danger)]/40 bg-[var(--status-danger)]/[0.08] text-[var(--status-danger)] text-[13px] font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
           >
-            ⏹ 停止播放
+            <Square className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>停止播放</span>
           </button>
         ) : (
           <button
             type="button"
             onClick={() => void handlePlayAll()}
-            className="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold"
+            className="min-h-[40px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-[13px] font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
           >
-            ▶ {primaryLabel} ({rate}x)
+            <Play className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>
+              {primaryLabel} ({rate}x)
+            </span>
           </button>
         )}
 
-        <div className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div className="inline-flex items-center p-0.5 rounded-[10px] bg-[var(--surface-inset)] border border-[var(--border-hairline)]">
           {SPEEDS.map((sp) => (
             <button
               key={sp}
@@ -157,10 +167,10 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
                 setRate(sp);
                 if (playingAll) void handlePlayAll(sp);
               }}
-              className={`px-2.5 py-1.5 font-bold transition ${
+              className={`min-h-[34px] px-2.5 py-1 rounded-[8px] font-mono text-xs font-medium transition ${
                 rate === sp
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               {sp}x
@@ -174,25 +184,27 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
               <button
                 type="button"
                 onClick={() => setShowIntensive((v) => !v)}
-                className={`px-2.5 py-1.5 rounded-xl border font-bold transition ${
+                className={`min-h-[40px] px-3 py-1.5 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1.5 transition ${
                   showIntensive
-                    ? 'border-indigo-500 bg-indigo-500/12 text-indigo-700 dark:text-indigo-300'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                    ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)]'
                 }`}
               >
-                🔁 逐句精听 ({drillCues.length} 句)
+                <Repeat className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>逐句精听 ({drillCues.length} 句)</span>
               </button>
             ) : (
               <span
                 data-transcript-locked="true"
                 title="完成本题作答结算后解锁逐句精听与录音原文"
-                className="px-2.5 py-1.5 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-400 dark:text-slate-500 select-none"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-muted)] select-none"
               >
-                🔒 结算后解锁逐句精听与原文
+                <Lock className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>结算后解锁逐句精听与原文</span>
               </span>
             )}
             <span
-              className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400"
+              className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-muted)]"
               title="本课听力由开源离线音频预生成，零外部接口依赖"
             >
               {drillCues.every((c) => c.audioType === 'human')
@@ -204,64 +216,91 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
         )}
       </div>
 
-      {/* Ear2Finger / LiTy-inspired sentence-by-sentence intensive listening panel (strictly locked until allowTranscriptReveal) */}
+      {/* Sentence-by-sentence intensive listening panel (strictly locked until allowTranscriptReveal) */}
       {hasSprite && allowTranscriptReveal && showIntensive && (
-        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+        <div className="pt-3 border-t border-[var(--border-hairline)] space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-bold text-slate-700 dark:text-slate-200">
-              🎧 逐句切分精听（点击单句播放或循环 · 当前语速 {rate}x）
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+              <Headphones
+                className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]"
+                aria-hidden="true"
+              />
+              <span>逐句切分精听（点击单句播放或循环 · 当前语速 {rate}x）</span>
             </span>
             <button
               type="button"
               onClick={() => setShowTranscript((v) => !v)}
-              className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold text-[11px]"
+              className="min-h-[34px] px-2.5 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center gap-1.5 transition"
             >
-              {showTranscript ? '🙈 隐藏原文' : '👁 显示原文'}
+              {showTranscript ? (
+                <>
+                  <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>隐藏原文</span>
+                </>
+              ) : (
+                <>
+                  <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>显示原文</span>
+                </>
+              )}
             </button>
           </div>
-          <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+          <div className="divide-y divide-[var(--border-hairline)] max-h-64 overflow-y-auto pr-1">
             {drillCues.map((cue, idx) => {
               const isAct = activeCueId === cue.cueId;
               const isLooping = loopCueId === cue.cueId;
               return (
                 <div
                   key={cue.cueId}
-                  className={`p-2 rounded-lg border flex items-center justify-between gap-2 transition ${
-                    isAct
-                      ? 'border-blue-500 bg-blue-600/10'
-                      : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900'
+                  className={`py-2.5 px-2 rounded-[8px] flex items-center justify-between gap-3 transition ${
+                    isAct ? 'bg-[var(--brand-subtle)]' : ''
                   }`}
                 >
                   <div className="min-w-0 flex-1">
-                    <span className="font-mono text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mr-2">
+                    <span className="font-mono text-xs font-medium text-[var(--ink-muted)] mr-2.5">
                       #{idx + 1} · {cue.speaker}
                     </span>
-                    <span className="text-slate-700 dark:text-slate-200 font-serif">
-                      {allowTranscriptReveal && showTranscript
-                        ? cue.text
-                        : `（无字幕第 ${idx + 1} 句 · ${(cue.endSec - cue.startSec).toFixed(1)}s）`}
-                    </span>
+                    {allowTranscriptReveal && showTranscript ? (
+                      <span className="text-[15px] leading-relaxed font-editorial-serif text-[var(--ink-primary)]">
+                        {cue.text}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-[var(--ink-muted)]">
+                        （无字幕第 {idx + 1} 句 · {(cue.endSec - cue.startSec).toFixed(1)}s）
+                      </span>
+                    )}
                   </div>
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => void handlePlaySingleCue(cue, false)}
-                      className="px-2 py-1 rounded-md bg-blue-600/12 text-blue-700 dark:text-blue-300 font-bold text-[11px]"
+                      className="min-h-[34px] px-2.5 py-1 rounded-md bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium text-xs inline-flex items-center gap-1 transition"
                     >
-                      ▶ 播放
+                      <Play className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                      <span>播放</span>
                     </button>
                     <button
                       type="button"
                       onClick={() =>
                         isLooping ? handleStop() : void handlePlaySingleCue(cue, true)
                       }
-                      className={`px-2 py-1 rounded-md font-bold text-[11px] ${
+                      className={`min-h-[34px] px-2.5 py-1 rounded-md font-medium text-xs inline-flex items-center gap-1 transition ${
                         isLooping
-                          ? 'bg-indigo-600 text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                          ? 'bg-[var(--brand-primary)] text-white'
+                          : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                       }`}
                     >
-                      {isLooping ? '⏹ 停止循环' : '🔁 循环'}
+                      {isLooping ? (
+                        <>
+                          <Square className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                          <span>停止循环</span>
+                        </>
+                      ) : (
+                        <>
+                          <Repeat className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                          <span>循环</span>
+                        </>
+                      )}
                     </button>
                   </div>
                 </div>

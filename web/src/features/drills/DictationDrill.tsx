@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AlertTriangle, CheckCircle2, Ear, EyeOff, Lightbulb } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
@@ -78,9 +79,9 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
   };
 
   return (
-    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
-      <div className="space-y-2">
-        <span className="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">
+    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
+      <div className="space-y-3">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · 连读语流逐句精听挖空
         </span>
         <DrillAudioBar
@@ -93,26 +94,39 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
       </div>
 
       {drill.phoneticTip && (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {!locked && (
             <button
               type="button"
               onClick={() => setShowPhoneticTip((v) => !v)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-amber-400 transition"
+              className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition"
             >
-              {showPhoneticTip ? '🙈 隐藏听辨要点' : '👂 查看听辨要点'}
+              {showPhoneticTip ? (
+                <>
+                  <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>隐藏听辨要点</span>
+                </>
+              ) : (
+                <>
+                  <Ear className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>查看听辨要点</span>
+                </>
+              )}
             </button>
           )}
           {(showPhoneticTip || locked) && (
-            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
-              👂 <strong>听辨要点：</strong>
-              {drill.phoneticTip}
+            <div className="border-l-2 border-[var(--border-strong)] pl-3.5 py-1 text-sm text-[var(--ink-secondary)] flex items-start gap-2 leading-relaxed">
+              <Ear className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5 text-[var(--ink-secondary)]" aria-hidden="true" />
+              <div>
+                <span className="font-medium text-[var(--ink-primary)]">听辨要点：</span>
+                {drill.phoneticTip}
+              </div>
             </div>
           )}
         </div>
       )}
 
-      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-serif leading-[2.3]">
+      <div className="pt-3 border-t border-[var(--border-hairline)] font-editorial-serif text-[17px] leading-[2.4] text-[var(--ink-primary)]">
         {chunks.map((c, idx) => {
           const m = c.match(/^\[(\d+)\]$/);
           if (!m) return <LookupText key={idx} text={c} />;
@@ -141,25 +155,25 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
               autoCapitalize="off"
               spellCheck={false}
               placeholder={`第${sIdx + 1}空`}
-              className={`mx-1 px-2.5 py-0.5 rounded-lg border-2 font-mono text-base w-32 focus:outline-none ${
+              className={`mx-1.5 px-3 py-1 min-h-[42px] rounded-[10px] border font-editorial-serif text-[16px] w-36 align-baseline placeholder:font-sans placeholder:text-xs placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] transition ${
                 !evaluated
-                  ? 'border-blue-500/50 bg-white dark:bg-slate-900'
+                  ? 'border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] focus:border-[var(--brand-text)]'
                   : slotOk
-                    ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold'
-                    : 'border-rose-500 bg-rose-500/10 text-rose-600'
+                    ? 'border-[var(--status-success)] bg-[var(--surface-inset)] text-[var(--status-success)] font-medium'
+                    : 'border-[var(--status-danger)] bg-[var(--surface-inset)] text-[var(--status-danger)] font-medium'
               }`}
             />
           );
         })}
       </div>
 
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div>
           {attempts >= 1 && !locked && (
             <button
               type="button"
               onClick={handleGiveUp}
-              className="text-xs text-rose-500 hover:underline font-semibold"
+              className="min-h-[40px] px-1 text-xs text-[var(--status-danger)] hover:underline font-medium"
             >
               放弃并查看标准答案（排入课末重练）
             </button>
@@ -169,36 +183,46 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
           type="button"
           disabled={!allFilled || locked}
           onClick={handleCheck}
-          className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
+          className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium disabled:opacity-45 transition"
         >
           {attempts >= 1 && !locked ? '第二次核对答案' : '核对精听答案'}
         </button>
       </div>
 
       {checkedStatus === 'retry' && (
-        <div className="p-3 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 font-semibold">
-          ⚠️ 标红空格拼写或词尾有误，请重听音频修正（还剩 1 次独立提交机会，暂不揭晓答案）
+        <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] font-medium flex items-start gap-2 leading-relaxed">
+          <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+          <span>标红空格拼写或词尾有误，请重听音频修正（还剩 1 次独立提交机会，暂不揭晓答案）</span>
         </div>
       )}
 
       {checkedStatus === 'solved' && (
-        <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs space-y-1">
-          <div className="font-extrabold text-emerald-700 dark:text-emerald-300">
-            ✅ 连贯语流精听全对！
+        <div className="border-l-2 border-[var(--status-success)] pl-4 py-1 space-y-1.5">
+          <div className="text-sm font-medium text-[var(--status-success)] flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+            <span>连贯语流精听全对！</span>
           </div>
-          <div className="font-serif text-slate-600 dark:text-slate-300">
-            原文：<LookupText text={drill.speakText} />
+          <div className="font-editorial-serif text-[16px] leading-relaxed text-[var(--ink-primary)]">
+            <span className="font-sans text-xs text-[var(--ink-muted)] mr-1.5">原文：</span>
+            <LookupText text={drill.speakText} />
           </div>
         </div>
       )}
 
       {checkedStatus === 'revealed' && (
-        <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs space-y-1">
-          <div className="font-extrabold text-rose-700 dark:text-rose-300">
-            💡 标准填词（本题已排入本课末尾重练队列）：<LookupText text={drill.expectedWords.join(' / ')} />
+        <div className="border-l-2 border-[var(--status-danger)] pl-4 py-1 space-y-1.5">
+          <div className="text-sm font-medium text-[var(--status-danger)] flex items-start gap-1.5 leading-relaxed">
+            <Lightbulb className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              标准填词（本题已排入本课末尾重练队列）：
+              <span className="font-editorial-serif text-[16px] text-[var(--ink-primary)] ml-1">
+                <LookupText text={drill.expectedWords.join(' / ')} />
+              </span>
+            </span>
           </div>
-          <div className="font-serif text-slate-600 dark:text-slate-300">
-            原文：<LookupText text={drill.speakText} />
+          <div className="font-editorial-serif text-[16px] leading-relaxed text-[var(--ink-primary)]">
+            <span className="font-sans text-xs text-[var(--ink-muted)] mr-1.5">原文：</span>
+            <LookupText text={drill.speakText} />
           </div>
         </div>
       )}

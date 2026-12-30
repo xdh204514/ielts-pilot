@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
 import { navigateHash } from '../../app/Router';
 import { IELTS_ONLY_SPELLING_ATOMS } from '../../engine/localPlannerL0';
 import type { AtomProgressRecord, ClinicSpellingUnit } from '../../types/v8';
@@ -33,34 +34,38 @@ export const SpellingStudioPanel: React.FC<SpellingStudioPanelProps> = ({
       <div
         key={u.atomId}
         data-spelling-unit-card={u.atomId}
-        className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 text-xs"
+        className="p-5 rounded-2xl surface-card flex flex-col justify-between gap-4"
       >
-        <div className="space-y-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-extrabold text-sm text-slate-900 dark:text-white">
+        <div className="space-y-1.5">
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="font-semibold text-[15px] leading-snug text-[var(--ink-primary)]">
               {u.title}
-            </span>
+            </h3>
             {prog?.status === 'exempt_by_cat' && (
-              <span className="px-2 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-bold text-[10px] shrink-0">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium text-xs shrink-0">
                 测试已达标（可重练）
               </span>
             )}
             {prog?.status === 'mastered' && (
-              <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold text-[10px] shrink-0">
-                已完成
+              <span className="px-2 py-0.5 rounded-md bg-[var(--status-success)]/10 text-[var(--status-success)] font-medium text-xs inline-flex items-center gap-1 shrink-0">
+                <Check className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                <span>已完成</span>
               </span>
             )}
           </div>
-          <p className="text-slate-500 leading-relaxed">{u.subtitle}</p>
+          <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">{u.subtitle}</p>
         </div>
-        <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-          <span className="font-mono text-slate-400">关联 {u.itemCount} 个高频词汇</span>
+        <div className="flex items-center justify-between gap-2 pt-3 border-t border-[var(--border-hairline)]">
+          <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono tabular-nums text-xs font-medium text-[var(--ink-secondary)]">
+            关联 {u.itemCount} 个高频词汇
+          </span>
           <button
             type="button"
             onClick={() => onOpenClinicAtom(u.atomId)}
-            className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+            className="min-h-[40px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
           >
-            开始 5 分钟练习 →
+            <span>开始 5 分钟练习</span>
+            <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -69,24 +74,25 @@ export const SpellingStudioPanel: React.FC<SpellingStudioPanelProps> = ({
 
   return (
     <div data-spelling-studio="true" className="space-y-4">
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <div className="space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--ink-secondary)]">
           <span>
-            聚焦通用英文高频拼写规律（{generalUnits.length} 组：名词复数变形、双写辅音规则、不发音字母与后缀规律），每组含规则图解、听写演练与 FSRS 要点卡沉淀。
+            聚焦通用英文高频拼写规律（{generalUnits.length} 组：名词复数变形、双写辅音规则、不发音字母与后缀规律），含规则图解、听写演练与要点卡沉淀。
           </span>
           {!pureEnglishMode && (
             <button
               type="button"
               data-spelling-go-ielts-s1="true"
               onClick={() => navigateHash('#/benchmark/ielts/listening')}
-              className="text-amber-700 dark:text-amber-300 font-bold hover:underline shrink-0"
+              className="text-xs font-medium text-[var(--brand-text)] hover:underline inline-flex items-center gap-1 shrink-0"
             >
-              雅思听力 S1 填表格式专项（邮编 / 日期 / 金额）已归入雅思实战 →
+              <span>雅思听力 S1 填表格式专项已归入雅思实战</span>
+              <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             </button>
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {generalUnits.map(renderUnitCard)}
         </div>
       </div>

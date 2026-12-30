@@ -397,7 +397,7 @@ describe('V8.4d — Pure In-Memory Safari-Safe Single-Sentence Shadow Recorder',
     expect(mock.getUserMedia).toHaveBeenCalledWith({ audio: true });
     expect(mock.instances).toHaveLength(1);
     expect(mock.instances[0].mimeType).toBe('audio/webm;codecs=opus');
-    expect(host.querySelector('[data-shadow-btn="stop-record"]')?.textContent).toContain('⏹ 停止');
+    expect(host.querySelector('[data-shadow-btn="stop-record"]')?.textContent).toContain('停止');
 
     // Stop recording
     const stopBtn = host.querySelector<HTMLButtonElement>('[data-shadow-btn="stop-record"]');
@@ -415,8 +415,8 @@ describe('V8.4d — Pure In-Memory Safari-Safe Single-Sentence Shadow Recorder',
     // Step 3: side-by-side dual buttons
     const replayRefBtn = host.querySelector<HTMLButtonElement>('[data-shadow-btn="replay-ref"]');
     const playTakeBtn = host.querySelector<HTMLButtonElement>('[data-shadow-btn="play-take"]');
-    expect(replayRefBtn?.textContent).toContain('🔊 再听原声');
-    expect(playTakeBtn?.textContent).toContain('▶️ 听我的跟读');
+    expect(replayRefBtn?.textContent).toContain('再听原声');
+    expect(playTakeBtn?.textContent).toContain('听我的跟读');
 
     // Synchronous user-gesture playback of recorded take
     playSpy.mockClear();
@@ -582,7 +582,7 @@ describe('V8.4d — Pure In-Memory Safari-Safe Single-Sentence Shadow Recorder',
     });
     await flushUi(3);
 
-    // Active line 0 shows "🎙️ 跟读本句"; line 1 does not
+    // Active line 0 shows "跟读本句"; line 1 does not
     const toggle0 = host.querySelector<HTMLButtonElement>('[data-fausa-shadow-toggle="0"]');
     expect(toggle0?.textContent).toContain('跟读本句');
     expect(host.querySelector('[data-fausa-shadow-toggle="1"]')).toBeNull();
@@ -609,7 +609,7 @@ describe('V8.4d — Pure In-Memory Safari-Safe Single-Sentence Shadow Recorder',
     await flushUi(2);
     expect(host.querySelector('[data-shadow-btn="play-take"]')).not.toBeNull();
 
-    // Play reference single segment via "🔊 再听原声"
+    // Play reference single segment via "再听原声"
     pauseSpy.mockClear();
     playSpy.mockClear();
     const replayRefBtn = host.querySelector<HTMLButtonElement>('[data-shadow-btn="replay-ref"]');

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AlertTriangle, CheckCircle2, SearchCheck } from 'lucide-react';
 import {
   checkEnglishWithHarper,
   isHarperLoaded,
@@ -41,54 +42,73 @@ export const LocalGrammarHintsPanel: React.FC<LocalGrammarHintsPanelProps> = ({
   };
 
   return (
-    <div className={compact ? 'space-y-2 text-xs' : 'p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs'}>
+    <div
+      className={
+        compact
+          ? 'space-y-2.5 text-xs'
+          : 'pt-3 border-t border-[var(--border-hairline)] space-y-2.5 text-xs'
+      }
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           disabled={busy || !text.trim()}
           onClick={() => void handleRun()}
-          className="px-3 py-1.5 rounded-lg border border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300 font-bold disabled:opacity-40"
+          className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 disabled:opacity-45 transition"
         >
-          {busy
-            ? '正在加载离线语法引擎（首次约 19 MB）...'
-            : buttonLabel || (isHarperLoaded() ? '🔍 运行本地语法提示 (Harper)' : '🔍 开启本地语法提示（首次加载约 19 MB 离线词典）')}
+          <SearchCheck className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+          <span>
+            {busy
+              ? '正在加载离线语法引擎（首次约 19 MB）...'
+              : buttonLabel ||
+                (isHarperLoaded()
+                  ? '运行本地语法提示 (Harper)'
+                  : '开启本地语法提示（首次加载约 19 MB 离线词典）')}
+          </span>
         </button>
-        <span className="text-[11px] text-slate-500">
+        <span className="text-xs text-[var(--ink-muted)]">
           离线本地检查（Harper Apache-2.0）· 仅标出拼写与基础语法提示，不打分
         </span>
       </div>
 
       {errorMsg && (
-        <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-[11px]">
-          ⚠️ {errorMsg}
+        <div className="border-l-2 border-[var(--status-warning)] pl-3 py-0.5 text-xs text-[var(--status-warning)] flex items-start gap-1.5 leading-relaxed">
+          <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+          <span>{errorMsg}</span>
         </div>
       )}
 
       {checkedOnce && !errorMsg && hints.length === 0 && (
-        <div className="text-emerald-700 dark:text-emerald-300 font-semibold text-[11px]">
-          ✓ 本地语法引擎未发现明显的拼写、单复数或冠词错误（注：复杂句意与论证仍需结合人工/AI 复核）。
+        <div className="border-l-2 border-[var(--status-success)] pl-3 py-0.5 text-xs font-medium text-[var(--status-success)] flex items-start gap-1.5 leading-relaxed">
+          <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+          <span>本地语法引擎未发现明显的拼写、单复数或冠词错误（复杂句意与论证仍需结合人工或 AI 复核）。</span>
         </div>
       )}
 
       {hints.length > 0 && (
-        <div className="space-y-1.5">
-          <div className="font-bold text-slate-700 dark:text-slate-200 text-[11px]">
-            发现 {hints.length} 处可检查的拼写/基础语法提示：
+        <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-0.5 space-y-2">
+          <div className="font-medium text-[var(--ink-primary)] text-xs">
+            发现 {hints.length} 处可检查的拼写与基础语法提示：
           </div>
-          <ul className="space-y-1">
+          <ul className="divide-y divide-[var(--border-hairline)]">
             {hints.map((h) => (
               <li
                 key={h.id}
-                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-baseline gap-1.5"
+                className="py-2 first:pt-0.5 last:pb-0.5 flex flex-wrap items-baseline gap-2"
               >
-                <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-mono font-bold text-[10px]">
+                <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono font-medium text-xs">
                   {h.kind}
                 </span>
-                <span className="font-mono font-bold text-rose-600 dark:text-rose-400">“{h.spanText}”</span>
-                <span className="text-slate-600 dark:text-slate-300">{h.message}</span>
+                <span className="font-editorial-serif text-[15.5px] font-medium text-[var(--status-danger)]">
+                  “{h.spanText}”
+                </span>
+                <span className="text-xs text-[var(--ink-secondary)]">{h.message}</span>
                 {h.suggestions.length > 0 && (
-                  <span className="font-mono text-emerald-700 dark:text-emerald-300 font-bold">
-                    建议：{h.suggestions.join(' / ')}
+                  <span className="text-xs text-[var(--ink-muted)]">
+                    建议：
+                    <span className="font-editorial-serif text-[15.5px] font-medium text-[var(--status-success)] ml-1">
+                      {h.suggestions.join(' / ')}
+                    </span>
                   </span>
                 )}
               </li>

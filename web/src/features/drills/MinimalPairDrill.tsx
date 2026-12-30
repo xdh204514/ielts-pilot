@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AlertTriangle, CheckCircle2, EyeOff, Headphones, Volume2 } from 'lucide-react';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
 import {
   loadLessonAudioSprite,
@@ -121,42 +122,52 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
       : '合成语音（Kokoro）';
 
   return (
-    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
+    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded-lg bg-violet-600/12 text-violet-700 dark:text-violet-300 text-xs font-extrabold">
+          <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
             微练 {drillIndex + 1} · {drill.title}
           </span>
-          <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-500">
+          <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] font-mono text-xs font-medium text-[var(--ink-secondary)]">
             {drill.contrastLabel}
           </span>
         </div>
-        <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-500">
+        <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-muted)]">
           {audioBadge}
         </span>
       </div>
 
       {drill.tip && (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {!isFinal && (
             <button
               type="button"
               onClick={() => setShowTip((v) => !v)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-amber-400 transition"
+              className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] transition"
             >
-              {showTip ? '🙈 隐藏辨音要领' : '👂 查看辨音要领'}
+              {showTip ? (
+                <>
+                  <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>隐藏辨音要领</span>
+                </>
+              ) : (
+                <>
+                  <Headphones className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>查看辨音要领</span>
+                </>
+              )}
             </button>
           )}
           {(showTip || isFinal) && (
-            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
-              👂 <strong>辨音要领：</strong>
+            <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed">
+              <strong className="font-semibold text-[var(--ink-primary)]">辨音要领：</strong>
               {drill.tip}
             </div>
           )}
         </div>
       )}
 
-      <div className="space-y-2.5 text-xs">
+      <div className="divide-y divide-[var(--border-hairline)]">
         {drill.items.map((it, idx) => {
           const picked = picks[idx];
           const wasRight = lockedRight[idx];
@@ -165,17 +176,20 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
           return (
             <div
               key={`${it.wordA}_${it.wordB}_${idx}`}
-              className="p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/60 space-y-2.5"
+              className="py-4 first:pt-0 last:pb-0 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono font-extrabold text-slate-400">#{idx + 1}</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs font-medium text-[var(--ink-muted)]">
+                    #{idx + 1}
+                  </span>
                   <button
                     type="button"
                     onClick={() => void playTargetWord(idx)}
-                    className="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition"
+                    className="min-h-[40px] px-3.5 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
                   >
-                    🔊 听音辨词
+                    <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>听音辨词</span>
                   </button>
                   {isFinal && (
                     <button
@@ -183,20 +197,35 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
                       onClick={() =>
                         void playTargetWord(idx, it.targetSide === 0 ? it.wordB : it.wordA)
                       }
-                      className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-[11px] font-semibold"
+                      className="min-h-[36px] px-3 py-1 rounded-[10px] bg-[var(--surface-inset)] hover:opacity-85 text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center gap-1.5 transition"
                     >
-                      对比读另一词
+                      <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>对比读另一词</span>
                     </button>
                   )}
                 </div>
                 {status === 'retry' && (
-                  <span className={`font-extrabold ${wasRight ? 'text-emerald-600' : 'text-rose-600'}`}>
-                    {wasRight ? '✓ 已锁定' : '✗ 再听一次'}
+                  <span
+                    className={`inline-flex items-center gap-1 text-xs font-medium ${
+                      wasRight ? 'text-[var(--status-success)]' : 'text-[var(--status-danger)]'
+                    }`}
+                  >
+                    {wasRight ? (
+                      <>
+                        <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>已锁定</span>
+                      </>
+                    ) : (
+                      <>
+                        <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>再听一次</span>
+                      </>
+                    )}
                   </span>
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {([0, 1] as const).map((side) => {
                   const word = side === 0 ? it.wordA : it.wordB;
                   const ipa = side === 0 ? it.ipaA : it.ipaB;
@@ -204,21 +233,23 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
                   const isChosen = picked === side;
                   const isRightSide = it.targetSide === side;
 
-                  let cls =
-                    'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500';
+                  let rowCls =
+                    'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]';
                   if (isFinal) {
                     if (isRightSide) {
-                      cls =
-                        'border-emerald-500 bg-emerald-500/12 text-emerald-800 dark:text-emerald-300 font-bold';
+                      rowCls =
+                        'border-[var(--status-success)]/50 bg-[var(--status-success)]/[0.06] text-[var(--status-success)]';
                     } else if (isChosen) {
-                      cls = 'border-rose-500 bg-rose-500/12 text-rose-700';
+                      rowCls =
+                        'border-[var(--status-danger)]/50 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]';
                     }
                   } else if (status === 'retry' && isChosen) {
-                    cls = wasRight
-                      ? 'border-emerald-500 bg-emerald-500/12 text-emerald-800 font-bold'
-                      : 'border-rose-500 bg-rose-500/12 text-rose-700 font-bold';
+                    rowCls = wasRight
+                      ? 'border-[var(--status-success)]/50 bg-[var(--status-success)]/[0.06] text-[var(--status-success)]'
+                      : 'border-[var(--status-danger)]/50 bg-[var(--status-danger)]/[0.06] text-[var(--status-danger)]';
                   } else if (isChosen) {
-                    cls = 'border-2 border-blue-600 bg-blue-600/10 text-blue-800 dark:text-blue-300 font-bold';
+                    rowCls =
+                      'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]';
                   }
 
                   return (
@@ -231,15 +262,20 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
                         playKeyClick();
                         setPicks((prev) => ({ ...prev, [idx]: side }));
                       }}
-                      className={`p-3 rounded-xl border text-left transition space-y-0.5 ${cls}`}
+                      className={`min-h-[56px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
                     >
-                      <div className="text-sm font-extrabold">{word}</div>
-                      <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                        {ipa}
+                      <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
+                        {side === 0 ? 'A' : 'B'}
+                      </span>
+                      <div className="space-y-0.5">
+                        <div className="font-editorial-serif text-[17px] font-semibold leading-snug">
+                          {word}
+                        </div>
+                        <div className="font-mono text-xs text-[var(--ink-muted)]">{ipa}</div>
+                        {isFinal && zh && (
+                          <div className="text-xs text-[var(--ink-secondary)] pt-0.5">{zh}</div>
+                        )}
                       </div>
-                      {isFinal && zh && (
-                        <div className="text-[11px] text-slate-600 dark:text-slate-300">{zh}</div>
-                      )}
                     </button>
                   );
                 })}
@@ -249,13 +285,13 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div>
           {attempts >= 1 && !isFinal && (
             <button
               type="button"
               onClick={handleGiveUp}
-              className="text-xs text-rose-500 hover:underline font-semibold"
+              className="min-h-[40px] px-2 text-xs text-[var(--status-danger)] hover:underline font-medium"
             >
               放弃并查看答案（排入课末重练）
             </button>
@@ -265,7 +301,7 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
           <button
             type="button"
             onClick={handleRetry}
-            className="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold"
+            className="min-h-[44px] px-5 py-2 rounded-[10px] border border-[var(--status-warning)]/50 bg-[var(--status-warning)]/[0.08] text-[var(--status-warning)] text-sm font-medium transition active:scale-[0.99]"
           >
             重选错误组（剩 1 次机会）
           </button>
@@ -275,7 +311,7 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
               type="button"
               disabled={!allPicked}
               onClick={handleSubmit}
-              className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
+              className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-40 text-white text-sm font-medium transition active:scale-[0.99]"
             >
               {attempts >= 1 ? '提交第二次辨音' : '核对最小对立词辨音'}
             </button>

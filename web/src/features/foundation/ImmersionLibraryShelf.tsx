@@ -33,20 +33,10 @@ interface ImmersionLibraryShelfProps {
 
 const CEFR_OPTIONS: ReadonlyArray<'all' | ImmersionCefr> = ['all', 'A2', 'B1', 'B2', 'C1'];
 
-const CEFR_BADGE_CLS: Record<ImmersionCefr, string> = {
-  A2: 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/30',
-  B1: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
-  B2: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
-  C1: 'bg-violet-500/12 text-violet-700 dark:text-violet-300 border-violet-500/30',
-};
-
 const COVERAGE_BADGE_CLS: Record<CoverageBandId, string> = {
-  i_plus_1:
-    'bg-emerald-500/12 text-emerald-800 dark:text-emerald-200 border-emerald-500/35',
-  fluency:
-    'bg-slate-500/12 text-slate-700 dark:text-slate-300 border-slate-400/35',
-  challenge:
-    'bg-amber-500/15 text-amber-800 dark:text-amber-200 border-amber-500/35',
+  i_plus_1: 'bg-[var(--brand-subtle)] text-[var(--brand-text)] border-[var(--border-hairline)]',
+  fluency: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] border-[var(--border-hairline)]',
+  challenge: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] border-[var(--border-hairline)]',
 };
 
 function computeArticleWpm(article: ImmersionArticle): number | null {
@@ -69,13 +59,13 @@ function getArticleStyleTag(
   ) {
     return {
       label: '历史演讲',
-      cls: 'bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-500/30',
+      cls: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] border-[var(--border-hairline)]',
     };
   }
   if (article.genre === 'stories_essays') {
     return {
       label: '文学体裁',
-      cls: 'bg-rose-500/12 text-rose-800 dark:text-rose-300 border-rose-500/30',
+      cls: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] border-[var(--border-hairline)]',
     };
   }
   return null;
@@ -194,22 +184,23 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
 
   if (loading) {
     return (
-      <div className="p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">
-        正在加载 16 篇多体裁分级精读库与个人词汇覆盖率雷达...
+      <div className="surface-card rounded-2xl p-8 text-center text-xs text-[var(--ink-muted)]">
+        正在加载多体裁分级精读库与个人词汇覆盖率雷达...
       </div>
     );
   }
 
   if (!pack || pack.articles.length === 0) {
     return (
-      <div className="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3 text-xs text-slate-500">
+      <div className="surface-card rounded-2xl p-8 text-center space-y-3 text-xs text-[var(--ink-secondary)]">
         <div>精读库数据包暂不可用，可先使用自由导入粘贴英文文章或字幕。</div>
         <button
           type="button"
           onClick={onSwitchToFreeImport}
-          className="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold"
+          className="btn-editorial-primary px-4 py-2 text-xs inline-flex items-center gap-1.5"
         >
-          前往自由导入 →
+          <span>前往自由导入</span>
+          <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
         </button>
       </div>
     );
@@ -218,38 +209,38 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
   return (
     <div data-immersion-library-shelf="true" className="space-y-4">
       {/* Header & 2D Filter Controls */}
-      <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5 text-xs">
+      <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-4 text-xs">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1 max-w-2xl">
-            <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2 tabular-nums">
-              <BookOpen className="w-4 h-4 text-blue-600 shrink-0" />
-              <span>精选多体裁分级精读库（{pack.articles.length} 篇 · 全配句级音频）</span>
-            </div>
-            <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
-              4 大体裁 × 4 档难度（A2–C1），结合你当前词汇基线（<strong className="font-mono text-slate-800 dark:text-slate-200">{baselineCefr}</strong>）与已掌握词汇实时计算每篇文章的个人{' '}
-              <strong className="text-emerald-700 dark:text-emerald-300">i+1 匹配度</strong>；点开即可点句精听、离线双击查词入复习库与挖空复原。
+          <div className="space-y-1.5 max-w-2xl">
+            <h2 className="text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2 tabular-nums">
+              <BookOpen className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
+              <span>精选多体裁分级精读库（{pack.articles.length} 篇）</span>
+            </h2>
+            <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              结合当前词汇基线（<strong className="font-mono font-medium text-[var(--ink-primary)]">{baselineCefr}</strong>）与已掌握词条实时估算每篇文章的{' '}
+              <strong className="font-medium text-[var(--ink-primary)]">i+1 匹配度</strong>；点开即可点句精听、离线双击查词入库与挖空复原。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono tabular-nums font-bold">
+            <span className="px-2.5 py-1.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono tabular-nums font-medium">
               已精读 {completedArticleIds.size} / {pack.articles.length} 篇
             </span>
             <button
               type="button"
               data-immersion-byoc-entry="true"
               onClick={onSwitchToFreeImport}
-              className="px-3.5 py-2 rounded-xl border border-indigo-500/35 bg-indigo-500/10 hover:bg-indigo-500/15 hover:border-indigo-500/60 font-semibold text-indigo-700 dark:text-indigo-300 inline-flex items-center gap-1.5 transition"
+              className="btn-editorial-secondary px-3.5 py-2 text-xs inline-flex items-center gap-1.5"
             >
-              <FilePlus2 className="w-3.5 h-3.5 shrink-0" />
+              <FilePlus2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
               <span>导入我的外刊 / 职场邮件 / 论文精读 (BYOC)</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
             </button>
           </div>
         </div>
 
         {/* Row 1: CEFR Filter */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-bold text-slate-500 mr-1">难度筛选：</span>
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--border-hairline)]">
+          <span className="font-medium text-[var(--ink-muted)] mr-1">难度筛选：</span>
           {CEFR_OPTIONS.map((lvl) => {
             const active = cefrFilter === lvl;
             const isRec = lvl !== 'all' && recommendedCefrs.includes(lvl);
@@ -259,24 +250,22 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
                 type="button"
                 data-immersion-cefr-filter={lvl}
                 onClick={() => setCefrFilter(lvl)}
-                className={`px-2.5 py-1 rounded-full font-bold transition inline-flex items-center gap-1 ${
+                className={`px-3 py-1.5 rounded-[10px] text-xs font-medium transition inline-flex items-center gap-1.5 ${
                   active
-                    ? 'bg-blue-600 text-white'
-                    : isRec
-                      ? 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 border border-emerald-500/35 hover:bg-emerald-500/20'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+                    : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 <span>{lvl === 'all' ? '全部难度' : lvl}</span>
                 {isRec && (
-                  <span
-                    className={`text-[10px] px-1 rounded ${
-                      active
-                        ? 'bg-white/20 text-white'
-                        : 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300'
-                    }`}
-                  >
-                    推荐
+                  <span className="inline-flex items-center gap-1 text-xs opacity-90">
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        active ? 'bg-white' : 'bg-[var(--brand-text)]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>推荐</span>
                   </span>
                 )}
               </button>
@@ -286,15 +275,15 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
 
         {/* Row 2: Genre Filter */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-bold text-slate-500 mr-1">体裁筛选：</span>
+          <span className="font-medium text-[var(--ink-muted)] mr-1">体裁筛选：</span>
           <button
             type="button"
             data-immersion-genre-filter="all"
             onClick={() => setGenreFilter('all')}
-            className={`px-2.5 py-1 rounded-full font-bold transition ${
+            className={`px-3 py-1.5 rounded-[10px] text-xs font-medium transition tabular-nums ${
               genreFilter === 'all'
-                ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+                : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             全部体裁（{pack.articles.length}）
@@ -306,10 +295,10 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
               data-immersion-genre-filter={g.genreId}
               onClick={() => setGenreFilter(g.genreId)}
               title={g.subtitle}
-              className={`px-2.5 py-1 rounded-full font-bold transition ${
+              className={`px-3 py-1.5 rounded-[10px] text-xs font-medium transition ${
                 genreFilter === g.genreId
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+                  : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               {g.title}
@@ -320,68 +309,62 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
 
       {/* Article Matrix Grid */}
       {filtered.length === 0 ? (
-        <div className="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
+        <div className="surface-card rounded-2xl p-8 text-center text-xs text-[var(--ink-muted)]">
           当前筛选条件下没有文章，请切换回「全部难度」或「全部体裁」。
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filtered.map(({ article, wpm, styleTag, coverage, isRecommended, isCompleted }) => (
             <div
               key={article.articleId}
               data-immersion-article-card={article.articleId}
-              className={`p-4 rounded-2xl border bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 text-xs transition hover:border-blue-500/60 ${
-                isRecommended
-                  ? 'border-emerald-500/35 shadow-2xs'
-                  : 'border-slate-200 dark:border-slate-800'
-              }`}
+              className="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4 text-xs transition hover:border-[var(--border-strong)]"
             >
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {/* Top Meta Row */}
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={`px-2 py-0.5 rounded-md border font-mono font-extrabold text-[11px] ${CEFR_BADGE_CLS[article.cefr]}`}
-                    >
+                    <span className="px-2 py-0.5 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono font-medium text-xs">
                       {article.cefr}
                     </span>
-                    <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-[11px]">
+                    <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium text-xs">
                       {genreLabelMap.get(article.genre) || article.genre}
                     </span>
                     {styleTag && (
                       <span
                         data-immersion-style-tag="true"
-                        className={`px-2 py-0.5 rounded-md border font-bold text-[10px] ${styleTag.cls}`}
+                        className={`px-2 py-0.5 rounded-md border font-medium text-xs ${styleTag.cls}`}
                       >
                         {styleTag.label}
                       </span>
                     )}
-                    <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 text-[10px] font-medium">
+                    <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-muted)] text-xs font-medium">
                       {formatUnifiedTopicLabel(article.topicTag)}
                     </span>
                   </div>
                   {isCompleted ? (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">
-                      <CheckCircle2 className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] font-medium text-xs">
+                      <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       <span>已精读</span>
                     </span>
                   ) : isRecommended ? (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold text-[10px]">
-                      <Sparkles className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--brand-subtle)] text-[var(--brand-text)] font-medium text-xs">
+                      <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       <span>契合目标档</span>
                     </span>
                   ) : null}
                 </div>
 
                 {/* Titles & Summary */}
-                <div className="space-y-0.5">
+                <div className="space-y-1">
                   <h3
-                    className="text-sm font-extrabold text-slate-900 dark:text-white leading-snug line-clamp-1"
+                    className="font-editorial-serif text-lg font-semibold text-[var(--ink-primary)] leading-snug line-clamp-1"
                     title={article.title}
                   >
                     {article.title}
                   </h3>
                   <div
-                    className="text-xs font-bold text-slate-600 dark:text-slate-300 line-clamp-1"
+                    className="text-xs sm:text-sm font-medium text-[var(--ink-secondary)] line-clamp-1"
                     title={article.zhTitle}
                   >
                     {article.zhTitle}
@@ -389,22 +372,22 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
                 </div>
 
                 <p
-                  className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-6 line-clamp-2"
+                  className="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed line-clamp-2"
                   title={article.summaryZh}
                 >
                   {article.summaryZh}
                 </p>
 
                 {/* Personal i+1 Coverage Badge */}
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
                   <span
                     data-immersion-coverage-band={coverage.band}
-                    className={`px-2.5 py-0.5 rounded-full border font-bold text-[11px] ${COVERAGE_BADGE_CLS[coverage.band]}`}
+                    className={`px-2 py-0.5 rounded-md border font-medium text-xs ${COVERAGE_BADGE_CLS[coverage.band]}`}
                   >
                     {coverage.badgeText}
                   </span>
                   {coverage.unknownCount > 0 && (
-                    <span className="text-[11px] font-mono text-slate-400">
+                    <span className="text-xs font-mono tabular-nums text-[var(--ink-muted)]">
                       疑似生词 {coverage.unknownCount} 词
                     </span>
                   )}
@@ -412,30 +395,26 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
               </div>
 
               {/* Footer Stats + Launch CTA */}
-              <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-slate-500">
+              <div className="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs text-[var(--ink-muted)] tabular-nums">
                   <span className="font-mono">{article.wordCount} 词</span>
                   {wpm !== null && (
                     <span
                       data-immersion-wpm={wpm}
-                      className={`px-1.5 py-0.5 rounded font-mono font-bold ${
-                        wpm >= 165
-                          ? 'bg-amber-500/12 text-amber-800 dark:text-amber-300'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-                      }`}
+                      className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono font-medium text-xs"
                     >
                       {wpm} WPM
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="w-3 h-3" />
+                    <Clock className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>约 {article.estimatedMinutes} 分钟</span>
                   </span>
                   <span
-                    className="inline-flex items-center gap-1 text-slate-400"
+                    className="inline-flex items-center gap-1 text-[var(--ink-muted)]"
                     title={article.source.attribution || article.source.origin}
                   >
-                    <Volume2 className="w-3 h-3" />
+                    <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>{article.synthesisLabel || '合成语音（Kokoro）'}</span>
                   </span>
                 </div>
@@ -443,9 +422,9 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectArticle(article)}
-                  className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold inline-flex items-center gap-1.5 transition shrink-0"
+                  className="btn-editorial-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5 shrink-0"
                 >
-                  <Headphones className="w-3.5 h-3.5" />
+                  <Headphones className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   <span>{isCompleted ? '重温精读' : '开始精读精听'}</span>
                 </button>
               </div>

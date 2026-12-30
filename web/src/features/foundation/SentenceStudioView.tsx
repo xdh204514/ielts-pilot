@@ -1,4 +1,5 @@
 import React, { Suspense, useEffect, useState } from 'react';
+import { BookOpen, PenLine } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 
 const SentenceBuilderView = lazyWithRetry(() =>
@@ -28,9 +29,9 @@ function resolveSentenceMode(sub?: string): SentenceStudioMode {
 
 /**
  * V9 L2 Unified Studio #4 (`#/foundation/sentences`): 句子工坊
- * Dual-mode toggle:
- *   1. `主动造句（输出与四六级翻译底座）` (`SentenceBuilderView`, 80 micro-sentences with dual-layer grading)
- *   2. `长难句拆解（深度阅读底座）` (`HundredSentencesView`, 100 sentences with back-translation & 1-click FSRS)
+ * Dual-mode monochrome segmented switch:
+ *   1. `主动造句` (`SentenceBuilderView`, 80 micro-sentences with dual-layer grading)
+ *   2. `长难句拆解` (`HundredSentencesView`, 100 sentences with back-translation & 1-click FSRS)
  */
 export const SentenceStudioView: React.FC<SentenceStudioViewProps> = ({
   initialSub,
@@ -47,38 +48,54 @@ export const SentenceStudioView: React.FC<SentenceStudioViewProps> = ({
   }, [initialSub]);
 
   return (
-    <div data-foundation-studio="sentences" className="space-y-4">
-      <div className="border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
-        <div className="flex items-center gap-1 min-w-max">
+    <div data-foundation-studio="sentences" className="space-y-5">
+      <div className="overflow-x-auto">
+        <div
+          className="inline-flex items-center gap-1 rounded-xl bg-[var(--surface-inset)] p-1 min-w-max"
+          role="tablist"
+          aria-label="句子工坊模式"
+        >
           <button
             type="button"
+            role="tab"
+            aria-selected={mode === 'builder'}
             data-sentence-studio-tab="builder"
             onClick={() => setMode('builder')}
-            className={`px-3.5 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 -mb-px transition whitespace-nowrap ${
+            className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
               mode === 'builder'
-                ? 'border-blue-600 text-blue-600 dark:text-blue-400'
-                : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] font-medium shadow-2xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            ✍️ 主动造句（输出与四六级翻译底座）
+            <PenLine className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+            <span>主动造句</span>
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={mode === 's100'}
             data-sentence-studio-tab="s100"
             onClick={() => setMode('s100')}
-            className={`px-3.5 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 -mb-px transition whitespace-nowrap ${
+            className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
               mode === 's100'
-                ? 'border-blue-600 text-blue-600 dark:text-blue-400'
-                : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] font-medium shadow-2xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            🦴 长难句拆解（深度阅读底座）
+            <BookOpen className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+            <span>长难句拆解</span>
           </button>
         </div>
       </div>
 
       {mode === 'builder' ? (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 80 句主动微造句...</div>}>
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-xs text-[var(--ink-muted)]">
+              加载 80 句主动微造句...
+            </div>
+          }
+        >
           <SentenceBuilderView
             initialGroupId={initialBuilderGroupId}
             onJumpToSpine={onJumpToGrammarLesson}
@@ -86,7 +103,13 @@ export const SentenceStudioView: React.FC<SentenceStudioViewProps> = ({
           />
         </Suspense>
       ) : (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 100 句长难句拆解...</div>}>
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-xs text-[var(--ink-muted)]">
+              加载 100 句长难句拆解...
+            </div>
+          }
+        >
           <HundredSentencesView
             initialCategory={initialS100Category}
             initialSpineLessonId={initialLessonId}
