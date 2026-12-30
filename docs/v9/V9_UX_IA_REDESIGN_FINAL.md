@@ -3,6 +3,7 @@
 - **基线版本**：`main`（`v9.2.0`，Commit `d739fe3`）
 - **决策来源**：基于独立盲审方案 A（`ec3c5b1`）、方案 B（`66212ff`）、方案 C（`fb565e2`）的中立交叉评审、`main` 全量源码与单测事实核验、以及生产包体预算实测后的优中选优融合终稿
 - **文档定位**：可直接交付工程排期与逐 PR 编码落地的唯一权威规格说明书（Single Source of Truth）
+- **拍板状态**：**已 100% 定案锁定（零待定项）** —— 主品牌正式锁定为 **`English Pilot`**（中文副标：**`领航英语`**）；一级导航第 4 槽位正式锁定为桌面端 **`复习库`** / 移动端底栏 **`复习`**。
 - **不可妥协的工程红线**：
   1. **主导航严格 ≤ 5 槽位**（从现状「4 Tab + `?` + `⚙️`」实质 6 入口收敛为桌面/移动 100% 对称的 5 槽位），每个核心功能保持**唯一权威入口**；
   2. **`Router.tsx` 100% 向下兼容**：全量保留 V8 / V8.4a / V9.0–V9.2 全部 16 类历史 `#/...` Hash 自动无损重定向与参数透传；
@@ -484,18 +485,44 @@ python3 scripts/check_bundle_budget.py
   - 修改 `web/src/modules/FlowRunnerView.tsx`（删除底部 4 张重复快捷卡、右上角收敛为定制课表抽屉、任务列表升级为「已完成单行折叠 + 当前第 1 项唯一实心主 CTA」焦点流、清理 10 色彩虹标签与多余 Emoji）
   - 修改 `web/src/features/benchmark/BenchmarkArenaHub.tsx`、`web/src/features/foundation/FoundationShelfView.tsx`、`web/src/features/foundation/ImmersionStudioView.tsx`（消除三层导航堆叠、移除重复复习本按钮、增加首次精读双击查词内联提示与 BYOC 书架显性入口）
   - 原地重构 `web/src/features/settings/SystemGuideAboutPanel.tsx`（四幕 2 分钟交互式指南：动态 3 步闭环 + 四标尺互动透视 + **现场真实双击查词沙盒** + 精简 `<FsrsCurveSvg>` 四键推演器 [保留 `?section=fsrs`] + 离线/云端透明对照 + 折叠合规声明）
+  - 版本号同步（Guardrails §3.3）：面向用户的架构升级完成后，同步将 `web/package.json` 与 `web/package-lock.json` 版本号递增至 `9.3.0`
   - 同步更新单测：`web/tests/firstDayExperienceFC.test.ts`，全量验证 `web/tests/v9FiveStudiosRouting.test.ts` 与 `scripts/check_bundle_budget.py`。
 
 ---
 
-## 8. 仅需拍板的 2 项主观产品偏好（附推荐默认值）
+## 8. 已拍板产品定案与总控 Bot / 子 Bot 协同执行协议（Orchestrator Execution Protocol）
 
-除下方 2 项纯品牌与文案偏好外，其余所有信息架构、防透题边界、AI 优先级、包体拆包与单测迁移方案均已按工程与 UX 最优解锁定（若不额外指定，工程直接按 `★ 推荐默认` 执行）：
+### 8.1 已正式拍板锁定的产品定案（零分叉，子 Bot 严禁自行改名）
 
-1. **去单轨化后的最终主品牌命名**：
-   - **★ 推荐默认：`English Pilot`（中文副标：`领航英语`）** —— 最大限度延续老用户对 `Pilot` 与领航罗盘的视觉认知及代码库命名基因，同时自然兼容雅思、四级、六级与日常职场英语四标尺；
-   - *备选 A*：`LingoPilot`（中文副标：`英语领航舱`）；
-   - *备选 B*：中文主标 `领航英语`（英文副标 `English Pilot`）。
-2. **一级导航第 4 槽位的桌面端名称**：
-   - **★ 推荐默认：`复习库`（移动端底栏简写为 `复习`）** —— 准确涵盖其内部「到期复习 + 全量词卡护照 + 错题回流本」三大记忆资产；
-   - *备选*：桌面端叫 `复习错题` 或统一叫 `复习`。
+1. **主品牌与副标**：英文主品牌锁定为 **`English Pilot`**，中文副标锁定为 **`领航英语`**（全量覆盖 `App.tsx` 顶栏、`web/index.html` 启动壳与 `<title>`、动态 `document.title`、`web/vite.config.ts` PWA Manifest、`FirstDayExperience.tsx` 与 `SystemGuideAboutPanel.tsx`）。
+2. **对称五槽位导航文案**：
+   - 桌面顶栏：`今天` · `英语基础` · `{track.navLabelZh}` · `复习库` · `我的`
+   - 移动端底栏：`今天` · `基础` · `{2字标尺短名}` · `复习` · `我的`
+   - 第 4 槽位桌面与移动双端同步展示实时 `dueCount` 蓝色数字胶囊（`=0` 隐藏，`>99` 显示 `99+`）。
+
+### 8.2 总控 Bot 派工编排与子 Bot 文件写锁隔离规范
+
+实现会话采用「总控 Bot 统筹监督 + 子 Bot 分工执行」架构时，**必须严守阶段边界与单文件单写者原则**，杜绝并发覆盖冲突：
+
+1. **工作分支约定**：基于 `docs/v9-ux-ia-redesign-final` 切出统一实现分支 `feat/v9-ux-ia-redesign`，严格按 **PR-1 → PR-2 → PR-3 → PR-4 → PR-5** 顺序生成 **5 个独立、原子、可回溯的 Git Commit**（每完成一个阶段先跑通全量 4 项门禁再 commit 进入下一阶段）。
+2. **阶段内可安全并行派工的独立切面**（文件集合 100% 不重叠时方可并行派给多个子 Bot）：
+   - **PR-1 内并行切面**：Worker A 负责 `index.css` + `index.html` + `vite.config.ts` + 既有 `truncate` `title` 补齐；Worker B 负责 `useAiCapabilityStatus.ts` + `AiEngineBadge.tsx` + `QuickCloudAuthSheet.tsx`。
+   - **PR-2 建议单核心 Worker 串行完成**：因 `Router.tsx`、`App.tsx`、`ReviewHubView.tsx` 与 6 个路由/导航单测强耦合，禁止拆给两个子 Bot 同时改 `App.tsx` 与 `Router.tsx`。
+   - **PR-3 内并行切面**：Worker A 负责 `AccountSyncPanel.tsx` + `AiKeyVaultPanel.tsx` + `aiGateway.ts`（`cloud_first` 优先级）+ `DataBackupPanel.tsx`；Worker B 负责 `SystemSettingsView.tsx`（3 卡分组 + 删纯英语冗余开关）+ `CoachReviewPanel.tsx`；最后由集成 Worker 或总控合并挂载进 `MeHubView.tsx` 并跑通单测。
+   - **PR-4 内并行切面**：Worker A 专属攻坚 `GlobalWordLookupLayer.tsx` 语境 AI 五重防线 + `ReadingView.tsx` / `ListeningView.tsx` / `PassageExamPlayer.tsx` 的 `data-no-context-ai` 标记 + `v84bWordUsageLookup.test.ts`；Worker B 负责 `SpeakingSlotCard.tsx`、`WritingView.tsx`（修复 L417）、`ContextualTutorDrawer.tsx`、`ParagraphTranslationBench.tsx`、`SentenceBuilderView.tsx`、`ExamReflowModal.tsx`。
+   - **PR-5 内并行切面**：Worker A 负责 `FirstDayExperience.tsx` + `Day1MissionStrip.tsx` + `firstDayExperienceFC.test.ts`；Worker B 负责 `FlowRunnerView.tsx` + `BenchmarkArenaHub.tsx` + `FoundationShelfView.tsx` + `ImmersionStudioView.tsx`；Worker C 原地重构 `SystemGuideAboutPanel.tsx`（严禁改文件路径）。
+
+### 8.3 总控 Bot 验收子 Bot 的「十条一票否决红线」（Review Checklist）
+
+总控 Bot 在每个阶段合入子 Bot 代码前，以及全部 5 个阶段完成后提交最终交付前，必须逐条核验：
+
+1. **包体硬红线**：`python3 scripts/check_bundle_budget.py` 全绿——`app-v8-*.js <= 250.0 KB raw / <= 90.0 KB gzip`，**任意单个 `chunk-v8-*.js`（特别盯紧 `198.9 KB` 的 `vendor-react-client`）严格 `<= 200.0 KB raw`**。
+2. **禁裸 `React.lazy`**：全仓搜索无任何 `React.lazy(` 或 `import { lazy } from 'react'`，新增异步组件 100% 使用 `lazyWithRetry()`。
+3. **路由 100% 向下兼容**：第 1.4 节全部 16 类历史 Hash（含 `#/me/deck`、`#/me/mistakes`、`#/settings/{preferences,backup,ai_keys,about}`、`#/ielts/*`、12 个 V8.4a 课程 Hash、`?section=fsrs`）均经单测断言无损重定向。
+4. **查词语境 AI 五重零透题**：`data-no-lookup` 物理禁查、未交卷题干 `data-no-context-ai="true"` 隐藏语境 AI 按钮、零自动发请求（必须点击触发）、切词/关层立即重置防串词、入库仅追加背面 `snapshot.detail`。
+5. **全站零透题守恒**：没有任何练习页、提示条、微助教、首日快筛或指南示例在作答/翻面前提前泄露答案，切题必重置，预览/重练绝不预填已完成态。
+6. **AI 路由优先级正确**：已登录云账号默认 `cloud_first` 走官方 `gemini-3-flash`（`WritingView.tsx:417` 旧 BYOK 静默劫持已修复），未登录/断网 100% 无报错优雅降级本地引擎或剪贴板。
+7. **原生 `<details>` 保 DOM 契约**：首日 Step 1 微调项、个人四维 Token 明细、管理员全站 AI 看板均使用原生 `<details>` 默认折叠，既视觉清爽又 100% 兼容既有单测 DOM 选择器。
+8. **100% 截断防呆与无正则后行断言**：所有新增或改动的 `truncate` / `line-clamp-*` 均配 `title` 或 `<Tooltip>`；全仓 `web/src/` 零正则 lookbehind（`(?<=` / `(?<!`）保障旧版 Safari 兼容。
+9. **11 个既有耦合单测全绿 + 新功能单测补齐**：第 6.2 节列出的 11 个既有单测全部平滑适配通过，且为五槽位路由、`word-context` 防透题、`cloud_first/byok_first` 优先级补齐了回归单测。
+10. **护栏文档与版本号同步**：`AGENTS.md`、`docs/DEVELOPMENT_GUARDRAILS.md` 已按五槽位架构同步更新，`web/package.json` 与 `web/package-lock.json` 版本号已递增至 `9.3.0`。
