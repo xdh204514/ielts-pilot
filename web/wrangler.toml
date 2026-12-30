@@ -22,6 +22,13 @@ migrations_dir = "migrations"
 binding = "USER_AUDIO_BUCKET"
 bucket_name = "ielts-pilot-user-audio"
 
+# US-West (`wnam`) regional Gemini egress proxy Service Binding.
+# Deploy `workers/gemini-us-proxy` FIRST via `./scripts/deploy-gemini-us-proxy.sh`
+# (which automatically uncomments this block and redeploys `main`).
+# [[services]]
+# binding = "GEMINI_US_PROXY"
+# service = "ielts-gemini-us-proxy"
+
 [vars]
 AI_DAILY_HEAVY_LIMIT = "15"
 AI_DAILY_LIGHT_LIMIT = "80"

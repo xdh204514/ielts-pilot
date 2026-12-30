@@ -1,0 +1,21 @@
+# Cloudflare Worker + SQLite Durable Object Regional Egress Proxy (`wnam` -> `enam` -> `weur`)
+# Pins outbound Google Gemini REST API calls (`generativelanguage.googleapis.com`) to
+# US-West (`wnam`) / US-East (`enam`) Cloudflare data centers so domestic China direct-connect
+# and Hong Kong (`HKG`) edge requests never hit HTTP 400 "User location is not supported".
+#
+# Security: `workers_dev = false` disables public internet URLs — only internal Cloudflare
+# Service Bindings (`GEMINI_US_PROXY` on `ielts-pilot` Pages) can invoke this Worker.
+
+name = "ielts-gemini-us-proxy"
+main = "src/index.js"
+compatibility_date = "2025-05-01"
+workers_dev = false
+
+[durable_objects]
+bindings = [
+  { name = "GEMINI_US_EGRESS", class_name = "GeminiUsEgressDO" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GeminiUsEgressDO"]

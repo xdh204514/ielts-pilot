@@ -339,7 +339,12 @@ function isThinkingConfigBadRequest(status, rawOrParsedErr) {
 
 /**
  * Calls the Gemini REST `generateContent` endpoint.
- * Supports optional `env.GEMINI_FETCH_IMPL` or explicit `fetchImpl` for isolated unit tests.
+ * Supports:
+ * 1. `fetchImpl` / `env.GEMINI_FETCH_IMPL` for isolated unit tests;
+ * 2. `env.GEMINI_US_PROXY` Cloudflare Service Binding (routes through US-West `wnam`
+ *    Durable Object so China direct-connect / HKG edge colos never trigger HTTP 400
+ *    "User location is not supported for the API use.");
+ * 3. Optional `env.GEMINI_API_BASE` + `env.GEMINI_PROXY_SECRET` custom gateway override.
  *
  * @param {object} params
  * @param {string} params.apiKey
@@ -375,12 +380,45 @@ export async function callGeminiGenerateContent({
     throw new GeminiUpstreamError(503, 'GEMINI_API_KEY is missing', 'AI_NOT_CONFIGURED');
   }
 
-  const fetcher =
+  const customTestFetcher =
     typeof fetchImpl === 'function'
       ? fetchImpl
       : typeof env?.GEMINI_FETCH_IMPL === 'function'
         ? env.GEMINI_FETCH_IMPL
-        : globalThis.fetch;
+        : null;
+
+  const serviceProxy =
+    !customTestFetcher &&
+    env?.GEMINI_US_PROXY &&
+    typeof env.GEMINI_US_PROXY.fetch === 'function'
+      ? env.GEMINI_US_PROXY
+      : null;
+
+  const rawApiBase =
+    typeof env?.GEMINI_API_BASE === 'string' && env.GEMINI_API_BASE.trim()
+      ? env.GEMINI_API_BASE.trim()
+      : GEMINI_API_BASE;
+  const resolvedApiBase = rawApiBase.replace(/\/+$/, '');
+  const proxySecret =
+    typeof env?.GEMINI_PROXY_SECRET === 'string' ? env.GEMINI_PROXY_SECRET.trim() : '';
+
+  const fetcher = customTestFetcher
+    ? customTestFetcher
+    : serviceProxy
+      ? async (url, init) => {
+          try {
+            return await serviceProxy.fetch(new Request(url, init));
+          } catch (proxyErr) {
+            if (proxyErr && proxyErr.name === 'AbortError') {
+              throw proxyErr;
+            }
+            if (typeof globalThis.fetch === 'function') {
+              return await globalThis.fetch(url, init);
+            }
+            throw proxyErr;
+          }
+        }
+      : globalThis.fetch;
 
   if (typeof fetcher !== 'function') {
     throw new GeminiUpstreamError(500, 'No fetch implementation available', 'GEMINI_FETCH_MISSING');
@@ -392,7 +430,11 @@ export async function callGeminiGenerateContent({
       : GEMINI_TIMEOUT_MS;
 
   const invokeOnce = async (targetModel, resolvedThinkingConfig) => {
-    const endpoint = `${GEMINI_API_BASE}/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+    const endpoint = `${resolvedApiBase}/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+    const reqHeaders = {
+      'Content-Type': 'application/json',
+      ...(proxySecret ? { 'X-Gemini-Proxy-Secret': proxySecret } : {}),
+    };
     const generationConfig = {
       temperature,
       maxOutputTokens,
@@ -434,7 +476,7 @@ export async function callGeminiGenerateContent({
       const fetchPromise = Promise.resolve().then(() =>
         fetcher(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: reqHeaders,
           body: JSON.stringify(payload),
           signal: controller.signal,
         })
