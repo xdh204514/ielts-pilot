@@ -190,10 +190,15 @@ export const TopicPersonalLexiconPanel: React.FC<TopicPersonalLexiconPanelProps>
                       }`}
                     >
                       <div className="min-w-0">
-                        <div className="font-mono font-bold text-slate-900 dark:text-white truncate">
+                        <div
+                          className="font-mono font-bold text-slate-900 dark:text-white truncate"
+                          title={`${p.stem} ⇄ ${p.paraphrase}`}
+                        >
                           {p.stem} ⇄ {p.paraphrase}
                         </div>
-                        <div className="text-[11px] text-slate-500 truncate">{p.zh}</div>
+                        <div className="text-[11px] text-slate-500 truncate" title={p.zh}>
+                          {p.zh}
+                        </div>
                       </div>
                       {used && <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
                     </button>

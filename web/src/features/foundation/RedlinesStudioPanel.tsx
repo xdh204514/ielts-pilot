@@ -80,7 +80,9 @@ export const RedlinesStudioPanel: React.FC<RedlinesStudioPanelProps> = ({
                       </span>
                     ) : null}
                   </div>
-                  <p className="text-[11px] text-slate-500 line-clamp-2">{c.subtitle}</p>
+                  <p className="text-[11px] text-slate-500 line-clamp-2" title={c.subtitle}>
+                    {c.subtitle}
+                  </p>
                 </button>
               );
             })}

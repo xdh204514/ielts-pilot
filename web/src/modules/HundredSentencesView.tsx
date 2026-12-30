@@ -214,7 +214,10 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
       >
         <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200 min-w-0">
           <BookOpen className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-          <span className="truncate">
+          <span
+            className="truncate"
+            title={`关联语法骨架课：第 ${linkedSpine.order} 讲（${linkedSpine.lessonId} · ${linkedSpine.label}）`}
+          >
             关联语法骨架课：<strong className="text-indigo-700 dark:text-indigo-300">第 {linkedSpine.order} 讲（{linkedSpine.lessonId} · {linkedSpine.label}）</strong>
           </span>
         </div>

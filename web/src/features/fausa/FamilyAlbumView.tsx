@@ -262,7 +262,9 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
                   <div className="text-xs sm:text-sm font-serif font-semibold text-slate-800 dark:text-slate-100">
                     <LookupText text={hit.line.en} />
                   </div>
-                  <div className="text-xs text-slate-500 truncate">{hit.line.cn}</div>
+                  <div className="text-xs text-slate-500 truncate" title={hit.line.cn}>
+                    {hit.line.cn}
+                  </div>
                 </button>
               ))}
               {searchHits.length === 0 && (
@@ -286,7 +288,10 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
                         <div className="text-xs font-mono font-bold text-slate-400">
                           EPISODE {String(ep.id).padStart(2, '0')} · {epDoneCount}/3 幕
                         </div>
-                        <div className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">
+                        <div
+                          className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate"
+                          title={`${ep.title} · ${ep.titleCn}`}
+                        >
                           {ep.title} · {ep.titleCn}
                         </div>
                       </div>

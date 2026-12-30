@@ -1,5 +1,6 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { BookOpen, FilePlus2, Film } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { navigateHash } from '../../app/Router';
 import { db } from '../../db/db';
@@ -68,13 +69,18 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
     setActiveTab(resolveImmersionTab(initialSub, activeActId));
   }, [activeActId, initialSub]);
 
-  const tabs: ReadonlyArray<{ id: ImmersionStudioTabId; label: string }> = [
-    { id: 'articles', label: '📖 多体裁专栏精读' },
+  const tabs: ReadonlyArray<{
+    id: ImmersionStudioTabId;
+    Icon: React.ComponentType<{ className?: string }>;
+    label: string;
+  }> = [
+    { id: 'articles', Icon: BookOpen, label: '多体裁专栏精读' },
     {
       id: 'fausa',
-      label: `🎬 《走遍美国》离线剧场 (${fausaDoneCount} / ${fausaTotalActs || FAUSA_TOTAL_ACTS} 幕)`,
+      Icon: Film,
+      label: `《走遍美国》离线剧场 (${fausaDoneCount} / ${fausaTotalActs || FAUSA_TOTAL_ACTS} 幕)`,
     },
-    { id: 'byoc', label: '📝 自由导入工作台 (BYOC)' },
+    { id: 'byoc', Icon: FilePlus2, label: '自由导入工作台 (BYOC)' },
   ];
 
   return (
@@ -83,6 +89,7 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
         <div className="flex items-center gap-1 min-w-max">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
+            const TabIcon = tab.Icon;
             return (
               <button
                 key={tab.id}
@@ -92,13 +99,14 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
                   if (tab.id !== 'articles') setActiveArticle(null);
                   setActiveTab(tab.id);
                 }}
-                className={`px-3.5 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 -mb-px transition whitespace-nowrap ${
+                className={`px-3.5 py-2.5 text-xs sm:text-sm font-bold border-b-2 -mb-px transition whitespace-nowrap inline-flex items-center gap-1.5 tabular-nums ${
                   active
                     ? 'border-blue-600 text-blue-600 dark:text-blue-400'
                     : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
-                {tab.label}
+                <TabIcon className="w-4 h-4 stroke-[1.85] shrink-0" />
+                <span>{tab.label}</span>
               </button>
             );
           })}

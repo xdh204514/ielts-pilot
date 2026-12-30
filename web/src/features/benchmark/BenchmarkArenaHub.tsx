@@ -7,12 +7,16 @@ import {
   ChevronDown,
   ChevronUp,
   Compass,
+  FileText,
+  GitBranch,
   Headphones,
   Languages,
+  Layers,
   Mic,
   PenTool,
   Target,
   Volume2,
+  Zap,
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import {
@@ -518,7 +522,6 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
   onSelectTrack,
   onSelectSkill,
   onOpenStageZero,
-  onOpenCambridgeModal,
   onOpenClinicAtom,
   onOpenFoundationCourse,
   onNotify,
@@ -923,31 +926,35 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
     [track]
   );
 
-  const subModeTabs: Array<{ id: SkillMode; label: string }> =
+  const subModeTabs: Array<{
+    id: SkillMode;
+    Icon: React.ComponentType<{ className?: string }>;
+    label: string;
+  }> =
     skill === 'listening'
       ? [
-          { id: 'course', label: `📘 系统方法课 (${currentLectureCount} 讲)` },
-          { id: 'part34', label: '🎧 Part 3/4 学术精听 (6 篇)' },
-          { id: 'drills', label: `🎯 真题型互动 (${currentDrillCount} 题)` },
-          { id: 'arena', label: '✍️ 语境拼写听写' },
+          { id: 'course', Icon: BookOpen, label: `系统方法课 (${currentLectureCount} 讲)` },
+          { id: 'part34', Icon: Headphones, label: 'Part 3/4 学术精听 (6 篇)' },
+          { id: 'drills', Icon: Target, label: `真题型互动 (${currentDrillCount} 题)` },
+          { id: 'arena', Icon: PenTool, label: '语境拼写听写' },
         ]
       : skill === 'reading'
         ? [
-            { id: 'course', label: `📘 系统方法课 (${currentLectureCount} 讲)` },
-            { id: 'arena', label: '📖 精定位与 450/800 词长文' },
-            { id: 'drills', label: `🎯 真题型互动 (${currentDrillCount} 题)` },
+            { id: 'course', Icon: BookOpen, label: `系统方法课 (${currentLectureCount} 讲)` },
+            { id: 'arena', Icon: FileText, label: '精定位与 450/800 词长文' },
+            { id: 'drills', Icon: Target, label: `真题型互动 (${currentDrillCount} 题)` },
           ]
         : skill === 'writing'
           ? [
-              { id: 'course', label: `📘 系统方法课 (${currentLectureCount} 讲)` },
-              { id: 'arena', label: '✍️ 写作与修改工作台' },
-              { id: 'drills', label: `🎯 真题型互动 (${currentDrillCount} 题)` },
+              { id: 'course', Icon: BookOpen, label: `系统方法课 (${currentLectureCount} 讲)` },
+              { id: 'arena', Icon: PenTool, label: '写作与修改工作台' },
+              { id: 'drills', Icon: Target, label: `真题型互动 (${currentDrillCount} 题)` },
             ]
           : skill === 'speaking'
             ? [
-                { id: 'course', label: `📘 系统方法课 (${currentLectureCount} 讲)` },
-                { id: 'arena', label: '🎙️ 录音室 · 母题树 · 4-3-2' },
-                { id: 'drills', label: `🎯 真题型互动 (${currentDrillCount} 题)` },
+                { id: 'course', Icon: BookOpen, label: `系统方法课 (${currentLectureCount} 讲)` },
+                { id: 'arena', Icon: Mic, label: '录音室 · 母题树 · 4-3-2' },
+                { id: 'drills', Icon: Target, label: `真题型互动 (${currentDrillCount} 题)` },
               ]
             : [];
 
@@ -959,52 +966,80 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
     }
   };
 
+  const dualAxisCapabilityText =
+    track.trackId === 'ielts'
+      ? profile?.catProfile?.estimatedBand
+        ? `底座 ${hydratedProfile.baseCefr} · 估分 ${profile.catProfile.estimatedBand}`
+        : `底座 ${hydratedProfile.baseCefr} · 3 分钟定级校准`
+      : profile?.catProfile?.mode === 'cat_assessed'
+        ? `底座 CEFR ${getCatProfileCefrLabel(profile.catProfile, track.trackId === 'general')} · 重测校准`
+        : `底座 ${hydratedProfile.baseCefr} · 3 分钟摸底校准`;
+
   return (
-    <div data-benchmark-arena-hub={track.trackId} className="space-y-6">
-      {/* Polymorphic Track Header & Switcher (only shown when multi-track navigation callback is wired) */}
-      {onSelectTrack && (
-        <div
-          data-benchmark-track-switcher="true"
-          className="p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3 text-xs"
-        >
-          <div className="space-y-0.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
-                {track.titleZh}
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono font-bold">
-                目标：{track.formatTargetScore(enrolledTarget || '')}
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono">
-                底座 {hydratedProfile.baseCefr}
-              </span>
+    <div data-benchmark-arena-hub={track.trackId} className="space-y-4">
+      {/* Compact Single-Line Dual-Axis Status & Track Switcher Bar */}
+      <div
+        data-benchmark-status-bar={track.trackId}
+        {...(onSelectTrack ? { 'data-benchmark-track-switcher': 'true' } : {})}
+        className="px-4 py-2.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] flex flex-wrap items-center justify-between gap-2.5 text-xs"
+      >
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <span
+            className="text-sm font-extrabold text-slate-900 dark:text-white truncate max-w-[240px] sm:max-w-none"
+            title={track.titleZh}
+          >
+            {track.titleZh}
+          </span>
+          <span className="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono tabular-nums font-semibold shrink-0">
+            目标 {track.formatTargetScore(enrolledTarget || '')}
+          </span>
+          {onSelectTrack && (
+            <div className="inline-flex flex-wrap items-center rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
+              {ALL_TRACK_DESCRIPTORS.map((td) => {
+                const active = td.trackId === track.trackId;
+                return (
+                  <button
+                    key={td.trackId}
+                    type="button"
+                    data-benchmark-track-btn={td.trackId}
+                    data-benchmark-track-pill={td.trackId}
+                    onClick={() => onSelectTrack(td.trackId)}
+                    className={`px-2.5 py-1 rounded-lg font-semibold transition ${
+                      active
+                        ? 'bg-[var(--surface-card)] text-blue-600 dark:text-blue-400 shadow-2xs'
+                        : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    {td.navLabelZh}
+                  </button>
+                );
+              })}
             </div>
-            <p className="text-slate-500">
-              词汇与记忆卡片跨标尺 100% 共享，随时切换实战标尺零重复背词。
-            </p>
-          </div>
-          <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
-            {ALL_TRACK_DESCRIPTORS.map((td) => {
-              const active = td.trackId === track.trackId;
-              return (
-                <button
-                  key={td.trackId}
-                  type="button"
-                  data-benchmark-track-btn={td.trackId}
-                  onClick={() => onSelectTrack(td.trackId)}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition ${
-                    active
-                      ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                      : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                  }`}
-                >
-                  {td.navLabelZh}
-                </button>
-              );
-            })}
-          </div>
+          )}
         </div>
-      )}
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {track.trackId === 'ielts' && (
+            <button
+              type="button"
+              onClick={() => onOpenStageZero('guide')}
+              className="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-[var(--surface-inset)] font-semibold transition"
+            >
+              算分与配分指南
+            </button>
+          )}
+          <button
+            type="button"
+            data-benchmark-capability-badge="true"
+            onClick={() => onOpenStageZero('cat_quiz')}
+            title="点击打开自适应水平测试重新校准能力底座"
+            className="px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/8 hover:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-mono tabular-nums font-semibold inline-flex items-center gap-1.5 transition"
+          >
+            <Compass className="w-3.5 h-3.5 shrink-0" />
+            <span>{dualAxisCapabilityText}</span>
+          </button>
+        </div>
+      </div>
 
       {/* Dynamic Skill Tabs per TrackDescriptor */}
       <div className="border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
@@ -1035,67 +1070,36 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
 
       {/* NON-IELTS TRACKS (general / cet4 / cet6): Live 5-Skill Interactive Workbenches */}
       {track.trackId !== 'ielts' && (
-        <div data-benchmark-track-scaffold={track.trackId} className="space-y-5">
+        <div data-benchmark-track-scaffold={track.trackId} className="space-y-4">
           {skill === 'overview' ? (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-                <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-                  <div className="text-base font-extrabold">🧭 3 分钟自适应能力摸底</div>
-                  <p className="text-slate-500 text-xs leading-relaxed">
-                    自适应评估词汇、句法与听辨水平，已达标的基础训练项会自动豁免跳过，把时间集中在真正薄弱环节。
-                  </p>
-                  <div className="text-xs font-mono text-blue-600 dark:text-blue-400">
-                    当前能力底座：
-                    {profile?.catProfile?.mode === 'cat_assessed'
-                      ? `CEFR ${getCatProfileCefrLabel(profile.catProfile, track.trackId === 'general')}`
-                      : `${hydratedProfile.baseCefr}（尚未测评）`}
-                  </div>
+              <div className="px-4 py-3 rounded-xl bg-[var(--surface-inset)] flex flex-wrap items-center justify-between gap-2.5 text-xs">
+                <div className="flex flex-wrap items-center gap-2 text-slate-600 dark:text-slate-300">
+                  <span>词汇、句法与记忆卡片跨标尺 100% 共享：</span>
                   <button
                     type="button"
-                    onClick={() => onOpenStageZero('cat_quiz')}
-                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
+                    onClick={() => handleOpenFoundationBridge('vocab')}
+                    className="font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 underline-offset-2 hover:underline"
                   >
-                    {profile?.catProfile ? '重新做水平测试' : '开始 3 分钟水平测试'}
+                    词汇与词块工坊
                   </button>
-                </div>
-
-                <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-                  <div className="text-base font-extrabold">🔗 共享英语底座 · 零重复建卡</div>
-                  <p className="text-slate-500 text-xs leading-relaxed">
-                    在「英语基础」掌握的每一个单词、短语词伙、句法骨架与主动微造句，都会直接同步服务于【{track.navLabelZh}】，错因自动跨标尺回流补洞。
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleOpenFoundationBridge('vocab')}
-                      className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-blue-500 text-xs font-bold"
-                    >
-                      打开词汇与词块工坊
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleOpenFoundationBridge('sentences')}
-                      className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-xs font-bold"
-                    >
-                      打开句子工坊（80 句微造句）
-                    </button>
-                  </div>
-                </div>
-
-                <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-                  <div className="text-base font-extrabold">📓 错题与笔记自动拆卡回流</div>
-                  <p className="text-slate-500 text-xs leading-relaxed">
-                    线下做完套卷或积累实战生词后，支持单条录入或粘贴整段错题笔记自动拆卡入库 FSRS，并联动定位英语基础薄弱点。
-                  </p>
+                  <span className="text-slate-300 dark:text-slate-600">·</span>
                   <button
                     type="button"
-                    data-open-exam-reflow-btn={track.trackId}
-                    onClick={onOpenCambridgeModal}
-                    className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-xs font-bold"
+                    onClick={() => handleOpenFoundationBridge('sentences')}
+                    className="font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 underline-offset-2 hover:underline"
                   >
-                    + 录入错题 / 粘贴自动拆卡
+                    句子工坊（80 句微造句）
                   </button>
                 </div>
+                <button
+                  type="button"
+                  data-overview-mistake-reflow-link="true"
+                  onClick={() => navigateHash('#/review/mistakes?action=import')}
+                  className="font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 shrink-0"
+                >
+                  <span>线下套卷错题？去复习库粘贴智能拆卡 →</span>
+                </button>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -1120,36 +1124,44 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     <div
                       key={sp.skillId}
                       data-overview-skill-card={sp.skillId}
-                      className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3"
+                      className="p-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-3"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                            <Icon className="w-4 h-4" />
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
+                            <Icon className="w-4 h-4 stroke-[1.85]" />
                           </span>
-                          <div>
-                            <div className="text-sm sm:text-base font-extrabold">{sp.labelZh}</div>
-                            <div className="text-[11px] text-slate-500 font-mono">
+                          <div className="min-w-0">
+                            <div
+                              className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate"
+                              title={sp.labelZh}
+                            >
+                              {sp.labelZh}
+                            </div>
+                            <div
+                              className="text-[11px] text-slate-500 font-mono tabular-nums truncate"
+                              title={statsSummary}
+                            >
                               {statsSummary}
                             </div>
                           </div>
                         </div>
                       </div>
-                      <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
                         {bridge.summaryZh}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         <button
                           type="button"
                           onClick={() => selectSkillTab(sp.skillId)}
-                          className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                          className="px-3.5 py-1.5 rounded-xl border border-blue-500/40 bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-700 dark:text-blue-300 font-semibold transition"
                         >
                           进入实战工作台 →
                         </button>
                         <button
                           type="button"
                           onClick={() => handleOpenFoundationBridge(bridge.course)}
-                          className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1 transition"
+                          className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500/60 font-semibold inline-flex items-center gap-1 transition"
                         >
                           <span>{bridge.ctaLabel}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -1192,44 +1204,49 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                   {track.trackId !== 'general' && (
                     <div
                       data-cet-reading-subtabs="true"
-                      className="inline-flex flex-wrap rounded-2xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs font-bold"
+                      className="inline-flex flex-wrap items-center rounded-xl bg-[var(--surface-inset)] p-1 gap-1 text-xs font-semibold"
                     >
                       <button
                         type="button"
                         data-reading-subtab="banked_cloze"
                         onClick={() => setCetReadingSubTab('banked_cloze')}
-                        className={`px-3.5 py-2 rounded-xl transition ${
+                        className={`px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 tabular-nums transition ${
                           cetReadingSubTab === 'banked_cloze'
-                            ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                            : 'text-slate-600 dark:text-slate-300'
+                            ? 'bg-[var(--surface-card)] text-blue-600 dark:text-blue-400 shadow-2xs'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
-                        🗂️ 15 选 10 选词填空 ({trackPack.sections.bankedCloze.length})
+                        <Layers className="w-3.5 h-3.5 shrink-0" />
+                        <span>15 选 10 选词填空 ({trackPack.sections.bankedCloze.length})</span>
                       </button>
                       <button
                         type="button"
                         data-reading-subtab="paragraph_matching"
                         onClick={() => setCetReadingSubTab('paragraph_matching')}
-                        className={`px-3.5 py-2 rounded-xl transition ${
+                        className={`px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 tabular-nums transition ${
                           cetReadingSubTab === 'paragraph_matching'
-                            ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                            : 'text-slate-600 dark:text-slate-300'
+                            ? 'bg-[var(--surface-card)] text-blue-600 dark:text-blue-400 shadow-2xs'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
-                        📑 长篇段落匹配 ({trackPack.sections.paragraphMatching.length})
+                        <FileText className="w-3.5 h-3.5 shrink-0" />
+                        <span>长篇段落匹配 ({trackPack.sections.paragraphMatching.length})</span>
                       </button>
                       <button
                         type="button"
                         data-reading-subtab="careful_reading"
                         onClick={() => setCetReadingSubTab('careful_reading')}
-                        className={`px-3.5 py-2 rounded-xl transition ${
+                        className={`px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 tabular-nums transition ${
                           cetReadingSubTab === 'careful_reading'
-                            ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                            : 'text-slate-600 dark:text-slate-300'
+                            ? 'bg-[var(--surface-card)] text-blue-600 dark:text-blue-400 shadow-2xs'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
-                        📖 {track.trackId === 'cet6' ? '深度学术阅读' : '仔细阅读'} (
-                        {trackPack.sections.carefulReading.length})
+                        <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                        <span>
+                          {track.trackId === 'cet6' ? '深度学术阅读' : '仔细阅读'} (
+                          {trackPack.sections.carefulReading.length})
+                        </span>
                       </button>
                     </div>
                   )}
@@ -1284,22 +1301,24 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                       return (
                         <div className="space-y-4">
                           {carefulList.length > 1 && (
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="inline-flex flex-wrap items-center rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
                               {carefulList.map((p, idx) => {
                                 const active = p.passageId === activeCareful.passageId;
+                                const pillLabel = `篇目 ${idx + 1} · ${p.title}`;
                                 return (
                                   <button
                                     key={p.passageId}
                                     type="button"
                                     data-careful-reading-btn={p.passageId}
+                                    title={pillLabel}
                                     onClick={() => setSelectedCarefulReadingId(p.passageId)}
-                                    className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition ${
+                                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold truncate max-w-[260px] transition ${
                                       active
-                                        ? 'border-blue-600 bg-blue-600 text-white shadow-2xs'
-                                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                                        ? 'bg-blue-600 text-white shadow-2xs'
+                                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                                     }`}
                                   >
-                                    篇目 {idx + 1} · {p.title}
+                                    {pillLabel}
                                   </button>
                                 );
                               })}
@@ -1369,86 +1388,49 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
 
       {/* IELTS TRACK: Full 4-Skill Combat Map, Strategy Course, Drills Bank & Long-Form Arenas */}
       {track.trackId === 'ielts' && skill === 'overview' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-              <div className="text-base font-extrabold">🧭 3 分钟四项水平测试</div>
-              <p className="text-slate-500 text-xs leading-relaxed">
-                四项自适应测试（词汇 / 语法 / 听辨 / 逻辑），测完后已达标的基础练习会自动标为已达标，省去重复刷基础。
-              </p>
-              <div className="text-xs font-mono text-blue-600 dark:text-blue-400">
-                当前估分：{profile?.catProfile?.estimatedBand || '尚未测评'}
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenStageZero('cat_quiz')}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
-              >
-                {profile?.catProfile ? '重新做水平测试' : '开始 3 分钟水平测试'}
-              </button>
-            </div>
-
-            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-              <div className="text-base font-extrabold">📖 雅思算分与田忌赛马指南</div>
-              <p className="text-slate-500 text-xs leading-relaxed">
-                1 分钟看懂总分 0.25 进位规律、目标 6.5/7.0/7.5 四科容错配分与常见丢分点。
-              </p>
-              <button
-                type="button"
-                onClick={() => onOpenStageZero('guide')}
-                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-blue-500 text-xs font-bold"
-              >
-                打开算分与配分指南
-              </button>
-            </div>
-
-            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-              <div className="text-base font-extrabold">📓 线下模考错题录入</div>
-              <p className="text-slate-500 text-xs leading-relaxed">
-                线下做完纸笔或机考套题后，30 秒记下错词、短语与错因，自动加入复习本并更新薄弱项提醒。系统内方法课、学术精听与分级阅读用于打通考法与定向补洞；全真 40 题模考冲刺建议配合正版剑桥雅思真题，做完在此录入错因即可自动联动每日补漏。
-              </p>
-              <button
-                type="button"
-                onClick={onOpenCambridgeModal}
-                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-xs font-bold"
-              >
-                + 登记模考错题
-              </button>
-            </div>
-          </div>
-
-          <div data-ielts-overview-map="true" className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="space-y-4">
+          <div data-ielts-overview-map="true" className="space-y-3.5">
+            <div className="px-4 py-3 rounded-xl bg-[var(--surface-inset)] flex flex-wrap items-center justify-between gap-2.5 text-xs">
               <div>
-                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
-                  🗺️ 雅思四科实战地图
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                  雅思四科实战地图
                 </h2>
-                <p className="text-xs text-slate-500">
-                  看懂全貌 → 按阶段学方法（图解+随堂测）→ 趁热做本讲配套真题 → 长篇/口语实战
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  按阶段学方法（图解+随堂测）→ 趁热做本讲配套真题；全真 40 题模考冲刺建议配合正版剑桥雅思真题。
                 </p>
               </div>
+              <button
+                type="button"
+                data-overview-mistake-reflow-link="true"
+                onClick={() => navigateHash('#/review/mistakes?action=import')}
+                className="font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 shrink-0"
+              >
+                <span>线下套卷错题？去复习库粘贴智能拆卡 →</span>
+              </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               {/* Listening Card */}
               <div
                 data-overview-skill-card="listening"
-                className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5"
+                className="p-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-3.5"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     <span className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                      <Headphones className="w-4 h-4" />
+                      <Headphones className="w-4 h-4 stroke-[1.85]" />
                     </span>
                     <div>
-                      <div className="text-sm sm:text-base font-extrabold">听力 · Listening</div>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                        听力 · Listening
+                      </div>
+                      <div className="text-xs text-slate-500">
                         生存排雷 → Part 2–4 全题型 → 学术精听
                       </div>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-[11px] space-y-0.5 shrink-0">
-                    <div className="text-emerald-700 dark:text-emerald-300 font-bold">
+                  <div className="text-right font-mono tabular-nums text-[11px] space-y-0.5 shrink-0">
+                    <div className="text-emerald-700 dark:text-emerald-300 font-semibold">
                       方法课 {overviewSkillStats.listening.guidesDone} / {overviewSkillStats.listening.guidesTotal} 讲
                     </div>
                     <div className="text-slate-500">
@@ -1461,25 +1443,28 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     type="button"
                     data-overview-jump="listening:course"
                     onClick={() => triggerJump({ targetSkill: 'listening', skillMode: 'course' })}
-                    className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-blue-500/40 bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-700 dark:text-blue-300 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    📘 系统方法课
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>系统方法课</span>
                   </button>
                   <button
                     type="button"
                     data-overview-jump="listening:part34"
                     onClick={() => triggerJump({ targetSkill: 'listening', skillMode: 'part34' })}
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500/60 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    🎧 Part 3/4 学术精听
+                    <Headphones className="w-3.5 h-3.5" />
+                    <span>Part 3/4 学术精听</span>
                   </button>
                   <button
                     type="button"
                     data-overview-jump="listening:drills"
                     onClick={() => triggerJump({ targetSkill: 'listening', skillMode: 'drills' })}
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500/60 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    🎯 多题型题库
+                    <Target className="w-3.5 h-3.5" />
+                    <span>多题型题库</span>
                   </button>
                 </div>
               </div>
@@ -1487,22 +1472,24 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
               {/* Reading Card */}
               <div
                 data-overview-skill-card="reading"
-                className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5"
+                className="p-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-3.5"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                      <BookOpen className="w-4 h-4" />
+                      <BookOpen className="w-4 h-4 stroke-[1.85]" />
                     </span>
                     <div>
-                      <div className="text-sm sm:text-base font-extrabold">阅读 · Reading</div>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                        阅读 · Reading
+                      </div>
+                      <div className="text-xs text-slate-500">
                         同义密码 → 八大题型 → 450/800 词长文
                       </div>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-[11px] space-y-0.5 shrink-0">
-                    <div className="text-emerald-700 dark:text-emerald-300 font-bold">
+                  <div className="text-right font-mono tabular-nums text-[11px] space-y-0.5 shrink-0">
+                    <div className="text-emerald-700 dark:text-emerald-300 font-semibold">
                       方法课 {overviewSkillStats.reading.guidesDone} / {overviewSkillStats.reading.guidesTotal} 讲
                     </div>
                     <div className="text-slate-500">
@@ -1515,9 +1502,10 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     type="button"
                     data-overview-jump="reading:course"
                     onClick={() => triggerJump({ targetSkill: 'reading', skillMode: 'course' })}
-                    className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-blue-500/40 bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-700 dark:text-blue-300 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    📘 系统方法课
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>系统方法课</span>
                   </button>
                   <button
                     type="button"
@@ -1529,17 +1517,19 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                         readingTierTab: 'medium_450',
                       })
                     }
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500/60 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    📖 450/800 词分级长文
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>450/800 词分级长文</span>
                   </button>
                   <button
                     type="button"
                     data-overview-jump="reading:drills"
                     onClick={() => triggerJump({ targetSkill: 'reading', skillMode: 'drills' })}
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500/60 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    🎯 真题型题库
+                    <Target className="w-3.5 h-3.5" />
+                    <span>真题型题库</span>
                   </button>
                 </div>
               </div>
@@ -1547,22 +1537,24 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
               {/* Writing Card */}
               <div
                 data-overview-skill-card="writing"
-                className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5"
+                className="p-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-3.5"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     <span className="p-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-                      <PenTool className="w-4 h-4" />
+                      <PenTool className="w-4 h-4 stroke-[1.85]" />
                     </span>
                     <div>
-                      <div className="text-sm sm:text-base font-extrabold">写作 · Writing</div>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                        写作 · Writing
+                      </div>
+                      <div className="text-xs text-slate-500">
                         Task 1 五大图表 → Task 2 因果链 → 写作修改
                       </div>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-[11px] space-y-0.5 shrink-0">
-                    <div className="text-emerald-700 dark:text-emerald-300 font-bold">
+                  <div className="text-right font-mono tabular-nums text-[11px] space-y-0.5 shrink-0">
+                    <div className="text-emerald-700 dark:text-emerald-300 font-semibold">
                       方法课 {overviewSkillStats.writing.guidesDone} / {overviewSkillStats.writing.guidesTotal} 讲
                     </div>
                     <div className="text-slate-500">
@@ -1575,25 +1567,28 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     type="button"
                     data-overview-jump="writing:course"
                     onClick={() => triggerJump({ targetSkill: 'writing', skillMode: 'course' })}
-                    className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-blue-500/40 bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-700 dark:text-blue-300 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    📘 系统方法课
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>系统方法课</span>
                   </button>
                   <button
                     type="button"
                     data-overview-jump="writing:arena"
                     onClick={() => triggerJump({ targetSkill: 'writing', skillMode: 'arena' })}
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500/60 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    ✍️ 写作修改工作台
+                    <PenTool className="w-3.5 h-3.5" />
+                    <span>写作修改工作台</span>
                   </button>
                   <button
                     type="button"
                     data-overview-jump="writing:drills"
                     onClick={() => triggerJump({ targetSkill: 'writing', skillMode: 'drills' })}
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500/60 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    🎯 段落与因果链
+                    <Target className="w-3.5 h-3.5" />
+                    <span>段落与因果链</span>
                   </button>
                 </div>
               </div>
@@ -1601,22 +1596,24 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
               {/* Speaking Card */}
               <div
                 data-overview-skill-card="speaking"
-                className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5"
+                className="p-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-3.5"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     <span className="p-2 rounded-xl bg-amber-500/12 text-amber-600 dark:text-amber-400">
-                      <Mic className="w-4 h-4" />
+                      <Mic className="w-4 h-4 stroke-[1.85]" />
                     </span>
                     <div>
-                      <div className="text-sm sm:text-base font-extrabold">口语 · Speaking</div>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                        口语 · Speaking
+                      </div>
+                      <div className="text-xs text-slate-500">
                         5 讲方法路径 → Part 2 母题串题树 → 4-3-2 提速
                       </div>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-[11px] space-y-0.5 shrink-0">
-                    <div className="text-emerald-700 dark:text-emerald-300 font-bold">
+                  <div className="text-right font-mono tabular-nums text-[11px] space-y-0.5 shrink-0">
+                    <div className="text-emerald-700 dark:text-emerald-300 font-semibold">
                       方法课 {overviewSkillStats.speaking.guidesDone} / {overviewSkillStats.speaking.guidesTotal} 讲
                     </div>
                     <div className="text-slate-500">
@@ -1629,9 +1626,10 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     type="button"
                     data-overview-jump="speaking:course"
                     onClick={() => triggerJump({ targetSkill: 'speaking', skillMode: 'course' })}
-                    className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-blue-500/40 bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-700 dark:text-blue-300 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    📘 系统方法课
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>系统方法课</span>
                   </button>
                   <button
                     type="button"
@@ -1643,9 +1641,10 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                         speakingSubMode: 'mother_tree',
                       })
                     }
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500/60 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    🌳 Part 2 母题串题树
+                    <GitBranch className="w-3.5 h-3.5" />
+                    <span>Part 2 母题串题树</span>
                   </button>
                   <button
                     type="button"
@@ -1657,9 +1656,10 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                         speakingSubMode: 'fluency_432',
                       })
                     }
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-amber-500 font-bold transition"
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-amber-500/60 font-semibold inline-flex items-center gap-1.5 transition"
                   >
-                    ⚡ 4-3-2 提速练
+                    <Zap className="w-3.5 h-3.5" />
+                    <span>4-3-2 提速练</span>
                   </button>
                 </div>
               </div>
@@ -1673,23 +1673,27 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div
               data-ielts-submode-bar={skill}
-              className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold gap-0.5"
+              className="inline-flex flex-wrap items-center rounded-xl bg-[var(--surface-inset)] p-1 text-xs font-semibold gap-1"
             >
-              {subModeTabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  data-ielts-submode-btn={tab.id}
-                  onClick={() => setSkillMode(tab.id)}
-                  className={`px-3.5 py-1.5 rounded-lg transition ${
-                    skillMode === tab.id
-                      ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                      : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+              {subModeTabs.map((tab) => {
+                const SubIcon = tab.Icon;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    data-ielts-submode-btn={tab.id}
+                    onClick={() => setSkillMode(tab.id)}
+                    className={`px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 tabular-nums transition ${
+                      skillMode === tab.id
+                        ? 'bg-[var(--surface-card)] text-blue-600 dark:text-blue-400 shadow-2xs'
+                        : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <SubIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -1737,8 +1741,11 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
             >
               <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div className="space-y-0.5 min-w-0">
-                  <div className="font-extrabold text-slate-900 dark:text-white">
-                    📊 Task 1 图表趋势、地图与流程专属词伙（{task1CollocItems.length || 38} 组 · 已入库 {enrolledTask1Count}）
+                  <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 tabular-nums">
+                    <Layers className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                    <span>
+                      Task 1 图表趋势、地图与流程专属词伙（{task1CollocItems.length || 38} 组 · 已入库 {enrolledTask1Count}）
+                    </span>
                   </div>
                   <div className="text-[11px] text-slate-600 dark:text-slate-300">
                     雅思写作 Task 1 专属数据趋势、峰值对比与工序衔接词伙（默认收起防写前剧透，支持双语真句预览与一键入 FSRS）。
@@ -1995,6 +2002,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     <select
                       id="ielts-drill-lesson-select"
                       data-drill-lesson-select="true"
+                      title="按来源讲筛选配套真题"
                       value={drillLessonFilter}
                       onChange={(e) => {
                         setDrillLessonFilter(e.target.value);
@@ -2006,7 +2014,11 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     >
                       <option value="all">全部来源讲 ({currentDrills.length} 题)</option>
                       {drillLessonOptions.map((opt) => (
-                        <option key={opt.lessonId} value={opt.lessonId}>
+                        <option
+                          key={opt.lessonId}
+                          value={opt.lessonId}
+                          title={`${opt.lessonId} · ${opt.title} (${opt.count} 题)`}
+                        >
                           {opt.lessonId} · {opt.title.slice(0, 18)} ({opt.count} 题)
                         </option>
                       ))}
@@ -2019,8 +2031,9 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     data-drill-lesson-banner={drillLessonFilter}
                     className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-500/25"
                   >
-                    <span className="font-bold text-indigo-800 dark:text-indigo-200">
-                      🎯 正在练习 {drillLessonFilter} 配套真题（共 {filteredDrills.length} 题）
+                    <span className="font-bold text-indigo-800 dark:text-indigo-200 inline-flex items-center gap-1.5 tabular-nums">
+                      <Target className="w-3.5 h-3.5 shrink-0" />
+                      <span>正在练习 {drillLessonFilter} 配套真题（共 {filteredDrills.length} 题）</span>
                     </span>
                     <button
                       type="button"
@@ -2130,7 +2143,10 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     </div>
                   </div>
 
-                  <div ref={drillHostRef}>
+                  <div
+                    ref={drillHostRef}
+                    data-no-context-ai={!drillSolved ? 'true' : undefined}
+                  >
                     <ScaffoldedDrillRenderer
                       key={activeDrill.drillId}
                       drill={activeDrill.drill}

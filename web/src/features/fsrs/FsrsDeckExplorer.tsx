@@ -167,7 +167,10 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-extrabold text-sm text-slate-900 dark:text-white truncate">
+                        <span
+                          className="font-extrabold text-sm text-slate-900 dark:text-white truncate"
+                          title={c.snapshot.word}
+                        >
                           {c.snapshot.word}
                         </span>
                         <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500">
@@ -189,7 +192,14 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
                           </span>
                         )}
                       </div>
-                      <div className="text-slate-600 dark:text-slate-300 line-clamp-1">
+                      <div
+                        className="text-slate-600 dark:text-slate-300 line-clamp-1"
+                        title={
+                          c.snapshot.prompt.trim().toLowerCase() === c.snapshot.word.trim().toLowerCase()
+                            ? c.snapshot.zhHint || c.snapshot.answers[0] || c.snapshot.detail || c.snapshot.prompt
+                            : c.snapshot.prompt
+                        }
+                      >
                         {c.snapshot.prompt.trim().toLowerCase() === c.snapshot.word.trim().toLowerCase()
                           ? c.snapshot.zhHint || c.snapshot.answers[0] || c.snapshot.detail || c.snapshot.prompt
                           : c.snapshot.prompt}

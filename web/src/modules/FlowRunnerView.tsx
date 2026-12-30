@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { Suspense, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   AlertTriangle,
@@ -8,27 +8,26 @@ import {
   Calendar,
   Check,
   Clock,
-  Compass,
   FileText,
   Flame,
   Headphones,
+  Layers,
   Lock,
   Mic,
   PenLine,
   Pin,
-  Play,
   RefreshCw,
   RotateCcw,
   SlidersHorizontal,
   Sparkles,
   Stethoscope,
-  Target,
   Tv,
-  User,
   Volume2,
   VolumeX,
   X,
 } from 'lucide-react';
+import { lazyWithRetry } from '../app/lazyWithRetry';
+import { navigateHash } from '../app/Router';
 import {
   db,
   getStudyDayKey,
@@ -45,6 +44,19 @@ import type {
   StudyPlanRecord,
   UserProfileRecord,
 } from '../types/pack';
+
+interface Day1MissionStripProps {
+  profile?: UserProfileRecord;
+  firstTaskCompleted: boolean;
+  onOpenGuide?: () => void;
+  onOpenQuickAuth?: () => void;
+}
+
+const Day1MissionStrip = lazyWithRetry<React.ComponentType<Day1MissionStripProps>>(() =>
+  import('../features/onboarding/Day1MissionStrip').then((m) => ({
+    default: m.Day1MissionStrip || m.default,
+  }))
+);
 
 interface FlowRunnerViewProps {
   plan: StudyPlanRecord | null;
@@ -69,60 +81,65 @@ interface StepVisualMeta {
   ctaLabel: string;
 }
 
+const NEUTRAL_MODULE_BADGE_CLS =
+  'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+const AI_OUTPUT_MODULE_BADGE_CLS =
+  'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300';
+
 const STEP_VISUAL_META: Record<PlaylistStep['module'], StepVisualMeta> = {
   fsrs: {
-    Icon: Sparkles,
+    Icon: Layers,
     badgeCls: 'bg-blue-500/12 text-blue-700 dark:text-blue-300',
     ctaLabel: '立即复习',
   },
   vocab_screener: {
     Icon: BookOpen,
-    badgeCls: 'bg-sky-500/12 text-sky-700 dark:text-sky-300',
+    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '开始筛词',
   },
   clinic: {
     Icon: Stethoscope,
-    badgeCls: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
+    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '开始专项',
   },
   sentences100: {
     Icon: FileText,
-    badgeCls: 'bg-cyan-500/12 text-cyan-700 dark:text-cyan-300',
+    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '开始拆句',
   },
   sentence_builder: {
     Icon: PenLine,
-    badgeCls: 'bg-violet-500/12 text-violet-700 dark:text-violet-300',
+    badgeCls: AI_OUTPUT_MODULE_BADGE_CLS,
     ctaLabel: '开始造句',
   },
   immersion_library: {
     Icon: BookMarked,
-    badgeCls: 'bg-teal-500/12 text-teal-700 dark:text-teal-300',
+    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '进入精读',
   },
   fausa: {
     Icon: Tv,
-    badgeCls: 'bg-amber-500/12 text-amber-700 dark:text-amber-300',
+    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '进入剧场',
   },
   listening: {
     Icon: Headphones,
-    badgeCls: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300',
+    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '开始听写',
   },
   reading: {
     Icon: BookOpen,
-    badgeCls: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300',
+    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '开始阅读',
   },
   writing: {
     Icon: PenLine,
-    badgeCls: 'bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300',
+    badgeCls: AI_OUTPUT_MODULE_BADGE_CLS,
     ctaLabel: '开始写作',
   },
   speaking: {
     Icon: Mic,
-    badgeCls: 'bg-rose-500/12 text-rose-700 dark:text-rose-300',
+    badgeCls: AI_OUTPUT_MODULE_BADGE_CLS,
     ctaLabel: '开始口语',
   },
   paraphrase: {
@@ -236,11 +253,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   tomorrowDueCount,
   onStartStep,
   onDismissRemediation,
-  onGoFoundation,
-  onGoIelts,
-  onGoMe,
   onRefreshL0Plan,
-  onOpenStageZero,
   onNotify,
 }) => {
   const [poolPanelOpen, setPoolPanelOpen] = useState(false);
@@ -352,7 +365,6 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   const firstUnfinishedIdx = mainSteps.findIndex(
     (s) => !isFlowStepCompleted(s, todayCompletedSteps)
   );
-  const nextStepIdx = firstUnfinishedIdx === -1 ? 0 : firstUnfinishedIdx;
   const progressPct = Math.round((doneStepsCount / Math.max(1, mainSteps.length)) * 100);
 
   const renderPoolRow = (item: PoolModuleItem, disabledByPureMode = false) => {
@@ -370,7 +382,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
               ? 'border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 text-slate-400'
               : isPinned
                 ? 'border-blue-500/45 bg-blue-50/50 dark:bg-blue-950/20'
-                : 'border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900'
+                : 'border-[var(--border-hairline)] bg-[var(--surface-card)]'
         }`}
       >
         <div className="min-w-0 flex-1">
@@ -379,13 +391,14 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
               {item.label}
             </span>
             {item.isOutput && (
-              <span className="px-1.5 py-0.5 rounded bg-violet-500/12 text-violet-700 dark:text-violet-300 text-[10px] font-bold">
+              <span className="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold">
                 主动输出
               </span>
             )}
             {isPinned && (
-              <span className="px-1.5 py-0.5 rounded bg-blue-600/15 text-blue-700 dark:text-blue-300 text-[10px] font-bold">
-                📌 本周主攻
+              <span className="px-1.5 py-0.5 rounded bg-blue-600/15 text-blue-700 dark:text-blue-300 text-[10px] font-bold inline-flex items-center gap-1">
+                <Pin className="w-2.5 h-2.5" />
+                <span>本周主攻</span>
               </span>
             )}
           </div>
@@ -401,7 +414,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             title={isPinned ? '点击取消本周主攻' : '隔天优先排入当日核心整块'}
             className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 transition disabled:opacity-40 disabled:cursor-not-allowed ${
               isPinned
-                ? 'border-blue-600 bg-blue-600 text-white'
+                ? 'border-blue-500/50 bg-blue-600/12 text-blue-700 dark:text-blue-300'
                 : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-500'
             }`}
           >
@@ -429,29 +442,29 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   };
 
   return (
-    <div className="w-full max-w-5xl xl:max-w-6xl mx-auto space-y-5">
+    <div className="w-full max-w-5xl xl:max-w-6xl mx-auto space-y-4">
       {/* Primary Focus Header Card */}
-      <div className="p-6 sm:p-7 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-2xs">
+      <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold">
-                <Clock className="w-3.5 h-3.5" />
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 font-semibold">
+                <Clock className="w-3.5 h-3.5 shrink-0" />
                 <span>今日预计 {totalMinutes} 分钟</span>
               </span>
               <span className="inline-flex items-center gap-1">
-                <Flame className="w-3.5 h-3.5 text-amber-500" />
+                <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 <span>连续 {streakDays} 天</span>
               </span>
-              <span>· 已完成专项 {masteredAtomsCount} 项</span>
+              <span>· 已达标专项 {masteredAtomsCount} 项</span>
               {liveDueCount > 0 && (
-                <span className="text-blue-600 dark:text-blue-400 font-bold">
+                <span className="text-blue-600 dark:text-blue-400 font-semibold">
                   · 到期复习 {liveDueCount} 张{liveDueConceptCount > 0 ? `（含 ${liveDueConceptCount} 巩固卡）` : ''}
                 </span>
               )}
               {daysUntilExam !== null && daysUntilExam > 0 && (
-                <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-bold">
-                  <Calendar className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
+                  <Calendar className="w-3.5 h-3.5 shrink-0" />
                   <span>距目标考期 {daysUntilExam} 天</span>
                 </span>
               )}
@@ -460,75 +473,65 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               {humanizePlannerText(plan.headline)}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
               {humanizePlannerText(plan.summary)}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {!profile?.catProfile && onOpenStageZero && (
-              <button
-                type="button"
-                onClick={() => onOpenStageZero('cat_quiz')}
-                className="px-3.5 py-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                <Compass className="w-3.5 h-3.5" />
-                <span>3 分钟 4D 定级免修</span>
-              </button>
-            )}
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setPoolPanelOpen((v) => !v)}
               aria-expanded={poolPanelOpen}
               data-toggle-content-pool="true"
-              className={`px-3 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
+              className={`px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 transition ${
                 poolPanelOpen || hasCustomPool
                   ? 'border-blue-500/45 bg-blue-600/10 text-blue-700 dark:text-blue-300'
-                  : 'border-slate-200 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-200'
+                  : 'border-slate-200 dark:border-slate-700 hover:border-blue-500/60 text-slate-700 dark:text-slate-200'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>调整今日内容池</span>
+              <span>定制课表</span>
               {hasCustomPool && (
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
               )}
             </button>
-            <button
-              type="button"
-              data-force-rebuild-plan="true"
-              onClick={() => {
-                onRefreshL0Plan();
-                onNotify?.('已重新生成今日清单！');
-              }}
-              className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-xs font-bold inline-flex items-center gap-1.5"
-            >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>重新生成今日清单</span>
-            </button>
           </div>
         </div>
 
-        {/* Collapsible Content Pool Customization Panel (default collapsed) */}
+        {/* Collapsible Content Pool & Schedule Customization Drawer (default collapsed) */}
         {poolPanelOpen && (
           <div
             data-content-pool-panel="true"
-            className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-4"
+            className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-inset)] space-y-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="text-sm font-extrabold text-slate-900 dark:text-white">
-                  调整今日内容池
+                <div className="text-sm font-bold text-slate-900 dark:text-white">
+                  定制今日课表与内容池
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                  按需静音暂不练习的模块，或置顶 1 项「本周主攻」（隔天优先排入核心整块），修改即时生效。
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  按需静音暂不练习的模块，或置顶 1 项「本周主攻」（隔天优先排入核心整块），也可一键重新排课。
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-force-rebuild-plan="true"
+                  onClick={() => {
+                    onRefreshL0Plan();
+                    onNotify?.('已重新生成今日清单！');
+                  }}
+                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-[var(--surface-card)] text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500 inline-flex items-center gap-1 transition"
+                >
+                  <RefreshCw className="w-3 h-3" />
+                  <span>重新生成今日清单</span>
+                </button>
                 <button
                   type="button"
                   disabled={!hasCustomPool || savingPool}
                   onClick={handleResetPoolDefaults}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:border-blue-500 inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-[var(--surface-card)] text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-blue-500 inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed transition"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>一键恢复默认</span>
@@ -545,12 +548,12 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             </div>
 
             {/* Locked FSRS Row */}
-            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-blue-500/25 bg-blue-50/60 dark:bg-blue-950/25 text-xs">
-              <div className="flex items-center gap-2 font-bold text-blue-900 dark:text-blue-200">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-blue-500/10 text-xs">
+              <div className="flex items-center gap-2 font-semibold text-blue-900 dark:text-blue-200">
                 <Lock className="w-3.5 h-3.5 shrink-0" />
                 <span>FSRS 记忆复习</span>
               </div>
-              <span className="px-2 py-0.5 rounded-full bg-blue-600/15 text-blue-700 dark:text-blue-300 text-[11px] font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-blue-600/15 text-blue-700 dark:text-blue-300 text-[11px] font-semibold">
                 核心防线 · 固定开启
               </span>
             </div>
@@ -559,7 +562,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             {missingActiveOutput && (
               <div
                 data-output-guardrail-warning="true"
-                className="flex items-start gap-2 px-3 py-2.5 rounded-xl border border-amber-500/35 bg-amber-50/80 dark:bg-amber-950/25 text-xs text-amber-900 dark:text-amber-200"
+                className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-amber-500/12 text-xs text-amber-900 dark:text-amber-200"
               >
                 <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                 <span>
@@ -571,7 +574,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Foundation 6 */}
               <div className="space-y-2">
-                <div className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+                <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
                   英语基础（6 项）
                 </div>
                 <div className="space-y-1.5">
@@ -579,15 +582,15 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
                 </div>
               </div>
 
-              {/* IELTS 4 */}
+              {/* Active Track 4 */}
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
                     {activeTrack.navLabelZh}（4 项）
                   </span>
                   {isPureEnglish && (
-                    <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">
-                      纯英语模式已开启，需先在系统设置关闭后再启用
+                    <span className="text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                      综合日常标尺下专注通用输入与微造句输出
                     </span>
                   )}
                 </div>
@@ -599,69 +602,111 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
           </div>
         )}
 
-        {/* Progress Bar + Primary CTA */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
+        {/* Single-Line Progress Trajectory Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
           <div className="flex-1 min-w-[200px] space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 tabular-nums">
               <span>今日完成度 {doneStepsCount} / {mainSteps.length}</span>
-              <span className="font-mono font-bold">{progressPct}%</span>
+              <span className="font-mono font-semibold">{progressPct}%</span>
             </div>
-            <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
               <div className="h-full bg-blue-600 transition-all" style={{ width: `${progressPct}%` }} />
             </div>
           </div>
-          {mainSteps[nextStepIdx] && (
-            <button
-              type="button"
-              onClick={() => onStartStep(mainSteps[nextStepIdx], nextStepIdx)}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-xs"
-            >
-              <Play className="w-4 h-4 fill-current" />
-              <span>开始今日主任务</span>
-            </button>
+          {firstUnfinishedIdx === -1 && mainSteps.length > 0 && (
+            <span className="px-3 py-1.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
+              <Check className="w-3.5 h-3.5" />
+              <span>今日主线已全部达成</span>
+            </span>
           )}
         </div>
       </div>
 
-      {/* Main Plan Steps */}
-      <div className="space-y-3">
+      {/* Single-Focus Stream Task List */}
+      <div className="space-y-2.5">
         {mainSteps.map((step, idx) => {
           const done = isFlowStepCompleted(step, todayCompletedSteps);
+          const isFocusStep = !done && idx === firstUnfinishedIdx;
           const visual = STEP_VISUAL_META[step.module] || STEP_VISUAL_META.fsrs;
           const StepIcon = visual.Icon;
+          const cleanTitle = humanizePlannerText(step.title);
+
+          if (done) {
+            return (
+              <div
+                key={step.stepId}
+                data-flow-step-state="done"
+                className="px-4 py-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] flex items-center justify-between gap-3 transition"
+              >
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <span className="w-6 h-6 rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <Check className="w-3.5 h-3.5 stroke-[2.2]" />
+                  </span>
+                  <span
+                    className="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate"
+                    title={cleanTitle}
+                  >
+                    {cleanTitle}
+                  </span>
+                  <span className="text-xs text-slate-400 font-mono tabular-nums shrink-0">
+                    {step.estimatedMinutes} 分钟
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onStartStep(step, idx)}
+                  className="px-2.5 py-1 rounded-lg border border-transparent hover:border-slate-200 dark:hover:border-slate-700 hover:bg-[var(--surface-inset)] text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 inline-flex items-center gap-1 shrink-0 transition"
+                >
+                  <span>再练一遍</span>
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              </div>
+            );
+          }
+
           return (
             <div
               key={step.stepId}
-              className={`p-4 sm:p-5 rounded-2xl border bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-4 transition ${
-                done
-                  ? 'border-emerald-500/35 bg-emerald-500/5'
-                  : 'border-slate-200/90 dark:border-slate-800 hover:border-blue-500/50'
+              data-flow-step-state={isFocusStep ? 'focus' : 'queued'}
+              className={`rounded-2xl bg-[var(--surface-card)] flex flex-wrap items-center justify-between gap-4 transition ${
+                isFocusStep
+                  ? 'p-5 sm:p-6 border border-blue-500/45 shadow-[var(--shadow-focus)]'
+                  : 'p-4 sm:p-5 border border-[var(--border-hairline)] shadow-[var(--shadow-card)]'
               }`}
             >
               <div className="flex items-start gap-3.5 min-w-0 flex-1">
                 <div
-                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 font-mono text-xs font-extrabold ${
-                    done
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
+                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 font-mono tabular-nums text-xs font-bold ${
+                    isFocusStep
+                      ? 'bg-blue-600/12 text-blue-700 dark:text-blue-300'
+                      : 'bg-[var(--surface-inset)] text-slate-500 dark:text-slate-400'
                   }`}
                 >
-                  {done ? <Check className="w-4 h-4" /> : idx + 1}
+                  {idx + 1}
                 </div>
                 <div className="space-y-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2 text-xs tabular-nums">
                     <span
-                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-bold ${visual.badgeCls}`}
+                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-semibold ${
+                        isFocusStep
+                          ? 'bg-blue-500/12 text-blue-700 dark:text-blue-300'
+                          : visual.badgeCls
+                      }`}
                     >
-                      <StepIcon className="w-3.5 h-3.5" />
+                      <StepIcon className="w-3.5 h-3.5 stroke-[1.85]" />
                       <span>{step.badge}</span>
                     </span>
+                    {isFocusStep && (
+                      <span className="text-blue-600 dark:text-blue-400 font-semibold">
+                        当前焦点
+                      </span>
+                    )}
                     <span className="text-slate-400 font-mono">约 {step.estimatedMinutes} 分钟</span>
                   </div>
-                  <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
-                    {humanizePlannerText(step.title)}
+                  <div className="text-base font-bold text-slate-900 dark:text-white">
+                    {cleanTitle}
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
                     {humanizePlannerText(step.description)}
                   </p>
                 </div>
@@ -670,13 +715,13 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
               <button
                 type="button"
                 onClick={() => onStartStep(step, idx)}
-                className={`px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 ${
-                  done
-                    ? 'border border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
-                    : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90'
-                }`}
+                className={
+                  isFocusStep
+                    ? 'px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold inline-flex items-center gap-1.5 shrink-0 shadow-2xs transition'
+                    : 'px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--surface-card)] hover:border-blue-500/50 text-slate-700 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition'
+                }
               >
-                <span>{done ? '再练一遍' : visual.ctaLabel}</span>
+                <span>{visual.ctaLabel}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -684,24 +729,38 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
         })}
       </div>
 
+      {/* 72h Day-1 Exploration Strip (placed strictly below primary task stream) */}
+      <Suspense fallback={null}>
+        <Day1MissionStrip
+          profile={profile}
+          firstTaskCompleted={doneStepsCount >= 1}
+          onOpenGuide={() => navigateHash('#/me/guide')}
+        />
+      </Suspense>
+
       {/* Optional Non-Intrusive Remediation Slot (Max 1 / <= 5m, ADR-07 with 7-day mute) */}
       {remediationStep && (
         <div
           data-remediation-banner="true"
-          className="p-4 rounded-2xl border border-amber-500/35 bg-amber-50/50 dark:bg-amber-950/15 flex flex-wrap items-center justify-between gap-3 text-xs"
+          className="p-4 rounded-2xl border border-dashed border-amber-500/45 bg-amber-50/45 dark:bg-amber-950/15 flex flex-wrap items-center justify-between gap-3 text-xs"
         >
-          <div className="space-y-0.5 flex-1 min-w-[220px]">
-            <div className="font-extrabold text-amber-900 dark:text-amber-200">
-              🩺 {remediationStep.title}（{remediationStep.estimatedMinutes} 分钟 · 可选补漏位）
+          <div className="space-y-1 flex-1 min-w-[220px]">
+            <div className="font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5 tabular-nums">
+              <Stethoscope className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+              <span>
+                {remediationStep.title}（{remediationStep.estimatedMinutes} 分钟 · 可选补漏位）
+              </span>
             </div>
-            <div className="text-slate-600 dark:text-slate-300">{remediationStep.description}</div>
+            <div className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+              {remediationStep.description}
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {onDismissRemediation && (
               <button
                 type="button"
                 onClick={() => onDismissRemediation(remediationStep)}
-                className="px-3 py-2 rounded-xl border border-amber-500/40 text-amber-900 dark:text-amber-200 hover:bg-amber-500/10 font-bold"
+                className="px-3 py-2 rounded-xl border border-amber-500/30 text-amber-900 dark:text-amber-200 hover:bg-amber-500/10 font-semibold transition"
               >
                 暂不需要（7天冷却）
               </button>
@@ -709,9 +768,10 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             <button
               type="button"
               onClick={() => onStartStep(remediationStep, mainSteps.length)}
-              className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
+              className="px-3.5 py-2 rounded-xl border border-amber-600/45 bg-amber-500/15 hover:bg-amber-500/25 text-amber-950 dark:text-amber-100 font-semibold inline-flex items-center gap-1 transition"
             >
-              {remediationStep.module === 'paraphrase' ? '去同义替换网 →' : '顺手扫雷 →'}
+              <span>{remediationStep.module === 'paraphrase' ? '去同义替换网' : '顺手扫雷'}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -719,51 +779,14 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
 
       {/* First-Day Tomorrow Preview Banner */}
       {isWithinFirstDayTomorrowPreviewWindow(profile) && (
-        <div className="p-4 rounded-2xl border border-blue-500/25 bg-blue-600/5 text-xs text-slate-600 dark:text-slate-300">
-          ✨ 明日节奏预告：系统已为你锁定每日 {profile?.dailyMinutes || 30} 分钟防碎片计划，预计明日到期复习{' '}
-          <strong>{tomorrowDueCount ?? liveDueCount}</strong> 张卡。
+        <div className="p-4 rounded-2xl bg-[var(--surface-inset)] text-xs sm:text-sm leading-6 text-slate-600 dark:text-slate-300 flex items-center gap-2 tabular-nums">
+          <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+          <span>
+            明日节奏预告：系统已为你锁定每日 {profile?.dailyMinutes || 30} 分钟防碎片计划，预计明日到期复习{' '}
+            <strong>{tomorrowDueCount ?? liveDueCount}</strong> 张卡。
+          </span>
         </div>
       )}
-
-      {/* Quick Target Portals */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-        <button
-          type="button"
-          onClick={() => onGoFoundation('vocab')}
-          className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 text-left space-y-1 transition"
-        >
-          <BookOpen className="w-4 h-4 text-blue-600" />
-          <div className="font-extrabold">分级词库</div>
-          <div className="text-slate-500">快速筛词与三档词表</div>
-        </button>
-        <button
-          type="button"
-          onClick={() => onGoFoundation('clinic')}
-          className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 text-left space-y-1 transition"
-        >
-          <Stethoscope className="w-4 h-4 text-emerald-600" />
-          <div className="font-extrabold">发音、拼写与语法</div>
-          <div className="text-slate-500">拼写纠错、辨音与长难句</div>
-        </button>
-        <button
-          type="button"
-          onClick={onGoIelts}
-          className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 text-left space-y-1 transition"
-        >
-          <Target className="w-4 h-4 text-indigo-600" />
-          <div className="font-extrabold">{activeTrack.navLabelZh}</div>
-          <div className="text-slate-500">{activeTrack.titleZh}</div>
-        </button>
-        <button
-          type="button"
-          onClick={() => onGoMe('deck')}
-          className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 text-left space-y-1 transition"
-        >
-          <User className="w-4 h-4 text-amber-600" />
-          <div className="font-extrabold">复习本</div>
-          <div className="text-slate-500">已收录词卡与遗忘曲线复习</div>
-        </button>
-      </div>
     </div>
   );
 };

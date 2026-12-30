@@ -274,7 +274,10 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                 }`}
               >
                 <div className="min-w-0">
-                  <div className="font-mono font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white truncate">
+                  <div
+                    className="font-mono font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white truncate"
+                    title={`${f.root} ${f.coreMeaningZh}`}
+                  >
                     {f.root}{' '}
                     <span className="font-sans font-semibold text-slate-500">
                       {f.coreMeaningZh}
@@ -346,7 +349,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                         {m.formula}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="text-[11px] text-slate-500 truncate" title={`${m.pos} ${m.zh}`}>
                       {m.pos} {m.zh}
                     </div>
                   </div>

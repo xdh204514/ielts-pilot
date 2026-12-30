@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   Clock,
+  FilePlus2,
   Headphones,
   Sparkles,
   Volume2,
@@ -218,26 +220,29 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
       {/* Header & 2D Filter Controls */}
       <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5 text-xs">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1">
-            <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-blue-600" />
+          <div className="space-y-1 max-w-2xl">
+            <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2 tabular-nums">
+              <BookOpen className="w-4 h-4 text-blue-600 shrink-0" />
               <span>精选多体裁分级精读库（{pack.articles.length} 篇 · 全配句级音频）</span>
             </div>
-            <p className="text-slate-500 leading-relaxed">
-              4 大体裁 × 4 档难度（A2–C1），结合你当前词汇基线（<strong className="font-mono text-slate-700 dark:text-slate-200">{baselineCefr}</strong>）与已掌握词汇实时计算每篇文章的个人{' '}
-              <strong className="text-emerald-700 dark:text-emerald-300">i+1 匹配度</strong>；点开即可点句精听、离线点词入复习本与挖空复原。
+            <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+              4 大体裁 × 4 档难度（A2–C1），结合你当前词汇基线（<strong className="font-mono text-slate-800 dark:text-slate-200">{baselineCefr}</strong>）与已掌握词汇实时计算每篇文章的个人{' '}
+              <strong className="text-emerald-700 dark:text-emerald-300">i+1 匹配度</strong>；点开即可点句精听、离线双击查词入复习库与挖空复原。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono font-bold">
+            <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono tabular-nums font-bold">
               已精读 {completedArticleIds.size} / {pack.articles.length} 篇
             </span>
             <button
               type="button"
+              data-immersion-byoc-entry="true"
               onClick={onSwitchToFreeImport}
-              className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold text-slate-700 dark:text-slate-200 transition"
+              className="px-3.5 py-2 rounded-xl border border-indigo-500/35 bg-indigo-500/10 hover:bg-indigo-500/15 hover:border-indigo-500/60 font-semibold text-indigo-700 dark:text-indigo-300 inline-flex items-center gap-1.5 transition"
             >
-              粘贴自己的文章 / 本地音频字幕 →
+              <FilePlus2 className="w-3.5 h-3.5 shrink-0" />
+              <span>导入我的外刊 / 职场邮件 / 论文精读 (BYOC)</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </button>
           </div>
         </div>
@@ -383,7 +388,10 @@ export const ImmersionLibraryShelf: React.FC<ImmersionLibraryShelfProps> = ({
                   </div>
                 </div>
 
-                <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">
+                <p
+                  className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-6 line-clamp-2"
+                  title={article.summaryZh}
+                >
                   {article.summaryZh}
                 </p>
 

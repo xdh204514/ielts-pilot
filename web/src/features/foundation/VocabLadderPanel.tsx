@@ -702,7 +702,9 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                         {cov.label}
                       </span>
                     </div>
-                    <div className="text-slate-500 line-clamp-2">{u.subtitle}</div>
+                    <div className="text-slate-500 line-clamp-2" title={u.subtitle}>
+                      {u.subtitle}
+                    </div>
                     <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-mono">
                       <span className="text-slate-500">本组 {u.itemCount} 词</span>
                       {enrolledCnt > 0 && (
@@ -785,7 +787,10 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
           >
             <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
               <div className="space-y-1 min-w-0">
-                <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <div
+                  className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate"
+                  title={previewChapter.title}
+                >
                   📋 {previewChapter.title}
                 </div>
                 <p className="text-slate-500">
