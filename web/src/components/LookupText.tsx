@@ -46,7 +46,7 @@ export const LookupText: React.FC<LookupTextProps> = ({ text, className, sourceL
                     forbidContextAi,
                   });
                 }}
-                className="rounded-xs px-[1px] -mx-[1px] cursor-pointer decoration-slate-400/70 dark:decoration-slate-500/70 decoration-dotted underline-offset-4 hover:underline hover:bg-blue-500/12 hover:text-blue-700 dark:hover:text-blue-300 active:bg-blue-500/20 transition-colors"
+                className="rounded-xs px-[1px] -mx-[1px] cursor-pointer decoration-[var(--brand-text)]/45 decoration-dotted underline-offset-4 hover:underline hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)] active:bg-[var(--brand-subtle)] active:text-[var(--brand-text)] transition-colors"
               >
                 {seg}
               </span>

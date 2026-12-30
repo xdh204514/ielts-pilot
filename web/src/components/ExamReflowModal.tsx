@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Sparkles } from 'lucide-react';
+import { BookMarked, Sparkles, X } from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { AiEngineBadge } from './AiEngineBadge';
 import {
@@ -336,40 +336,47 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
   return (
     <div
       data-exam-reflow-modal={selectedTrackId}
-      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-4 flex items-center justify-center overflow-y-auto animate-fade-up"
+      className="fixed inset-0 z-50 bg-zinc-950/60 backdrop-blur-xs p-4 flex items-center justify-center overflow-y-auto animate-fade-up"
     >
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-2xl text-xs my-auto max-h-[92vh] overflow-y-auto">
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3.5">
+      <div className="bg-[var(--surface-popover)] border border-[var(--border-strong)] rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-[var(--shadow-popover)] text-xs sm:text-sm text-[var(--ink-primary)] my-auto max-h-[92vh] overflow-y-auto">
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
           <div>
-            <div className="text-base font-bold">📓 真题与实战错题跨标尺回流录入</div>
-            <div className="text-slate-500 dark:text-slate-400 mt-0.5">
-              {activeTrackMeta.subtitle} · 自动建立 FSRS 卡片并联动英语基础补洞
+            <div className="text-base sm:text-lg font-semibold text-[var(--ink-primary)] inline-flex items-center gap-2">
+              <BookMarked
+                className="w-4 h-4 stroke-[1.75] shrink-0 text-[var(--brand-text)]"
+                aria-hidden="true"
+              />
+              <span>真题与实战错题跨标尺回流录入</span>
+            </div>
+            <div className="text-xs text-[var(--ink-secondary)] mt-1">
+              {activeTrackMeta.subtitle}
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="关闭错题录入弹窗"
-            className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold"
+            title="关闭错题录入弹窗"
+            className="w-9 h-9 rounded-[10px] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] flex items-center justify-center shrink-0 transition"
           >
-            ✕
+            <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
           </button>
         </div>
 
         {/* 4-Track Switcher + Single / Paste-Split Mode Toggle */}
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
+            <div className="inline-flex flex-wrap rounded-[10px] bg-[var(--surface-inset)] p-1 gap-1 text-xs">
               {TRACK_TABS.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   data-reflow-track-btn={t.id}
                   onClick={() => handleSwitchTrack(t.id)}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition ${
+                  className={`px-3 py-1.5 rounded-md font-medium transition ${
                     selectedTrackId === t.id
-                      ? 'bg-blue-600 text-white shadow-2xs'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-[var(--brand-primary)] text-white shadow-2xs'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   {t.label}
@@ -377,15 +384,15 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
               ))}
             </div>
 
-            <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
+            <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 gap-1 text-xs">
               <button
                 type="button"
                 data-reflow-mode-tab="single"
                 onClick={() => setEntryMode('single')}
-                className={`px-3 py-1.5 rounded-lg font-bold transition ${
+                className={`px-3 py-1.5 rounded-md font-medium transition ${
                   entryMode === 'single'
-                    ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 单条快速录入
@@ -394,37 +401,31 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
                 type="button"
                 data-reflow-mode-tab="paste_split"
                 onClick={() => setEntryMode('paste_split')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition ${
                   entryMode === 'paste_split'
-                    ? 'bg-indigo-600 text-white shadow-2xs'
-                    : 'text-indigo-700 dark:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20'
+                    ? 'bg-[var(--brand-primary)] text-white shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+                <Sparkles className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
                 <span>粘贴笔记自动拆卡</span>
-                <span
-                  className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
-                    entryMode === 'paste_split'
-                      ? 'bg-white/20 text-white'
-                      : 'bg-indigo-600 text-white'
-                  }`}
-                >
-                  推荐
-                </span>
               </button>
             </div>
           </div>
 
           {entryMode === 'single' && (
-            <div className="px-3 py-2 rounded-xl bg-indigo-500/8 dark:bg-indigo-950/30 border border-indigo-500/25 flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-indigo-800 dark:text-indigo-200">
-                <Sparkles className="w-3.5 h-3.5 stroke-[1.85] shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-                <span>粘贴整段错题笔记自动拆卡 · 推荐（官方 AI / 离线秒拆双引擎）</span>
+            <div className="border-l-2 border-[var(--ai-accent)] pl-3.5 py-1 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-secondary)]">
+                <Sparkles
+                  className="w-3.5 h-3.5 stroke-[1.75] shrink-0 text-[var(--ai-accent)]"
+                  aria-hidden="true"
+                />
+                <span>粘贴整段错题笔记自动拆卡（官方 AI / 离线秒拆双引擎）</span>
               </span>
               <button
                 type="button"
                 onClick={() => setEntryMode('paste_split')}
-                className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
+                className="font-medium text-[var(--brand-text)] hover:underline shrink-0"
               >
                 切换至批量拆卡 →
               </button>
@@ -433,33 +434,33 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
         </div>
 
         {/* Source Book & Session Picker */}
-        <div className="space-y-2">
-          <div className="font-semibold text-slate-700 dark:text-slate-300">选择来源套卷与场次</div>
+        <div className="pt-4 border-t border-[var(--border-hairline)] space-y-2 text-xs">
+          <div className="font-semibold text-[var(--ink-secondary)]">选择来源套卷与场次</div>
           <div className="flex flex-wrap gap-1.5">
             {books.map((b) => (
               <button
                 key={b}
                 type="button"
                 onClick={() => setSourceBook(b)}
-                className={`px-3 py-1.5 rounded-xl font-semibold transition ${
+                className={`px-2.5 py-1.5 rounded-md font-medium transition ${
                   sourceBook === b
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                    ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)] ring-1 ring-inset ring-[var(--brand-primary)]/30'
+                    : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {b}
               </button>
             ))}
-            <span className="mx-1 self-center text-slate-300">|</span>
+            <span className="mx-1 self-center text-[var(--border-strong)]">|</span>
             {tests.map((t) => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setSourceTest(t)}
-                className={`px-2.5 py-1.5 rounded-xl font-semibold transition ${
+                className={`px-2.5 py-1.5 rounded-md font-medium transition ${
                   sourceTest === t
-                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                    ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)] ring-1 ring-inset ring-[var(--brand-primary)]/30'
+                    : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {t}
@@ -469,19 +470,22 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
         </div>
 
         {entryMode === 'single' ? (
-          <form onSubmit={handleSaveSingle} className="space-y-4">
+          <form
+            onSubmit={handleSaveSingle}
+            className="pt-4 border-t border-[var(--border-hairline)] space-y-4"
+          >
             <div className="space-y-2">
-              <div className="font-semibold text-slate-700 dark:text-slate-300">失分原因归类</div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <div className="text-xs font-semibold text-[var(--ink-secondary)]">失分原因归类</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {reasonOptions.map((opt, idx) => (
                   <button
                     key={opt.value}
                     type="button"
                     onClick={() => setReasonIdx(idx)}
-                    className={`p-2.5 rounded-xl border text-left font-medium transition ${
+                    className={`min-h-[44px] px-3 py-2.5 rounded-[10px] border text-left text-xs sm:text-[13px] font-medium transition flex items-center ${
                       safeReasonIdx === idx
-                        ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
-                        : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                        ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
+                        : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-secondary)]'
                     }`}
                   >
                     {opt.label}
@@ -492,53 +496,59 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="sm:col-span-2">
-                <label className="block font-semibold mb-1">错词或同义替换词组 *</label>
+                <label className="block text-xs font-medium text-[var(--ink-secondary)] mb-1.5">
+                  错词或同义替换词组 *
+                </label>
                 <input
                   type="text"
                   required
                   value={wordOrPhrase}
                   onChange={(e) => setWordOrPhrase(e.target.value)}
                   placeholder="如 questionnaire 或 take into account"
-                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-sm"
+                  className="w-full min-h-[44px] px-3 py-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-mono text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
                 />
               </div>
               <div>
-                <label className="block font-semibold mb-1">中文词义 *</label>
+                <label className="block text-xs font-medium text-[var(--ink-secondary)] mb-1.5">
+                  中文词义 *
+                </label>
                 <input
                   type="text"
                   required
                   value={zhMeaning}
                   onChange={(e) => setZhMeaning(e.target.value)}
                   placeholder="如 n. 调查问卷"
-                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm"
+                  className="w-full min-h-[44px] px-3 py-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-semibold mb-1">背面防错提醒（选填 · 仅翻面后可见，防正面透题）</label>
+              <label className="block text-xs font-medium text-[var(--ink-secondary)] mb-1.5">
+                背面防错提醒（选填 · 仅翻面后可见，防正面透题）
+              </label>
               <input
                 type="text"
                 value={contextNote}
                 onChange={(e) => setContextNote(e.target.value)}
                 placeholder="例如：注意双写 nn / 原文与 consider 同义替换"
-                className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                className="w-full min-h-[44px] px-3 py-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition"
+              className="w-full min-h-[44px] py-3 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
             >
               收入错题记忆库
             </button>
           </form>
         ) : (
-          <div className="space-y-4">
-            <div className="space-y-2">
+          <div className="pt-4 border-t border-[var(--border-hairline)] space-y-4">
+            <div className="space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <label className="font-semibold text-slate-700 dark:text-slate-300">
-                  粘贴整段错题笔记自动拆卡 · 推荐（官方 AI / 离线秒拆双引擎）
+                <label className="text-xs font-semibold text-[var(--ink-secondary)]">
+                  粘贴整段错题笔记自动拆卡（官方 AI / 离线秒拆双引擎）
                 </label>
                 <div className="flex flex-wrap items-center gap-2">
                   <AiEngineBadge
@@ -548,7 +558,7 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
                   {splitSourceLabel && (
                     <span
                       data-reflow-split-source="true"
-                      className="px-2 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-mono text-[11px] font-bold"
+                      className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs font-medium"
                     >
                       解析源：{splitSourceLabel}
                     </span>
@@ -563,7 +573,7 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
                 placeholder={
                   '每行一条，支持常见笔记格式，例如：\n1. deteriorate - v. 恶化；变坏 (阅读同义替换)\n2. take into account | 考虑到；顾及 | 与 consider 改写\n3. questionnaire: n. 调查问卷 [拼写双写nn]'
                 }
-                className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs leading-relaxed"
+                className="w-full p-3.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-mono text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
               />
               <div className="flex justify-end">
                 <button
@@ -571,9 +581,10 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
                   data-reflow-parse-btn="true"
                   disabled={parsingPaste || !rawPasteText.trim()}
                   onClick={() => void handleParsePastedNotes()}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold disabled:opacity-50 transition"
+                  className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 disabled:opacity-50 transition"
                 >
-                  {parsingPaste ? '正在拆解错题卡片...' : '✨ 智能拆解预览卡片'}
+                  <Sparkles className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+                  <span>{parsingPaste ? '正在拆解错题卡片...' : '智能拆解预览卡片'}</span>
                 </button>
               </div>
             </div>
@@ -581,23 +592,23 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
             {splitCards.length > 0 && (
               <div
                 data-reflow-split-preview="true"
-                className="space-y-2.5 border-t border-slate-200 dark:border-slate-800 pt-3"
+                className="space-y-3 border-t border-[var(--border-hairline)] pt-4"
               >
-                <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 font-bold">
+                <div className="flex items-center justify-between text-xs text-[var(--ink-secondary)] font-semibold">
                   <span>
                     已提取 {splitCards.length} 条卡片（已勾选{' '}
                     {splitCards.filter((c) => c.checked).length} 条 · 备注仅写入卡片背面防透题）
                   </span>
                 </div>
 
-                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] max-h-72 overflow-y-auto pr-1">
                   {splitCards.map((card, idx) => {
                     const hasTagInTrack = reasonOptions.some((r) => r.value === card.errorTag);
                     return (
                       <div
                         key={card.id}
                         data-split-card-row={idx}
-                        className="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 space-y-2"
+                        className="py-3 space-y-2"
                       >
                         <div className="flex flex-wrap items-center gap-2">
                           <input
@@ -611,7 +622,7 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
                                 )
                               )
                             }
-                            className="w-4 h-4 accent-blue-600"
+                            className="w-4 h-4 accent-[#1E3A5F]"
                           />
                           <input
                             type="text"
@@ -625,7 +636,7 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
                               )
                             }
                             placeholder="英文词或词组"
-                            className="flex-1 min-w-[130px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono font-bold"
+                            className="flex-1 min-w-[130px] px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--border-strong)] bg-[var(--surface-card)] font-mono text-sm font-medium text-[var(--ink-primary)]"
                           />
                           <input
                             type="text"
@@ -639,7 +650,7 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
                               )
                             }
                             placeholder="中文释义"
-                            className="flex-1 min-w-[120px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+                            className="flex-1 min-w-[120px] px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--border-strong)] bg-[var(--surface-card)] text-sm text-[var(--ink-primary)]"
                           />
                         </div>
 
@@ -664,7 +675,7 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
                                 )
                               );
                             }}
-                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                            className="px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--border-strong)] bg-[var(--surface-card)] text-xs text-[var(--ink-primary)]"
                           >
                             {reasonOptions.map((opt) => (
                               <option key={opt.value} value={opt.value}>
@@ -688,7 +699,7 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
                               )
                             }
                             placeholder="背面防错备注（选填）"
-                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                            className="px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--border-strong)] bg-[var(--surface-card)] text-xs text-[var(--ink-primary)]"
                           />
                         </div>
                       </div>
@@ -706,7 +717,7 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
                     )
                   }
                   onClick={() => void handleBatchEnroll()}
-                  className="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm disabled:opacity-50 transition"
+                  className="w-full min-h-[44px] py-3 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium disabled:opacity-50 transition"
                 >
                   {savingBatch
                     ? '正在批量入库并回流错因...'

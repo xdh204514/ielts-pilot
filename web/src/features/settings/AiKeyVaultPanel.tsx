@@ -78,35 +78,35 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1 flex-1 min-w-[240px]">
           {!embedded && (
-            <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            <div className="text-[15px] sm:text-base font-semibold text-[var(--ink-primary)]">
               个人大模型 API 密钥配置（高级可选）
             </div>
           )}
-          <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+          <p className="text-sm leading-6 text-[var(--ink-secondary)]">
             不配密钥也完全不影响正常学习、离线查词、离线解析与网页 AI 剪贴板复盘。登录免费云账号即可免 Key 享用官方多模态 AI；若你拥有个人模型密钥或本地 Ollama，也可在下方配置直连。密钥与备份文件物理隔离，绝不会被导出泄露。
           </p>
         </div>
         <AiEngineBadge status={aiStatus} className="shrink-0" />
       </div>
 
-      <div className="p-3.5 rounded-xl bg-[var(--surface-inset)] space-y-2.5">
+      <div className="pt-4 border-t border-[var(--border-hairline)] space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <span className="text-xs font-medium text-[var(--ink-primary)]">
             AI 通道调用优先级策略
           </span>
-          <div className="inline-flex flex-wrap rounded-xl bg-[var(--surface-card)] p-1 border border-[var(--border-hairline)] gap-1">
+          <div className="inline-flex flex-wrap rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
             <button
               type="button"
               data-ai-transport-pref-btn="cloud_first"
               aria-pressed={transportPref === 'cloud_first'}
               onClick={() => setTransportPref('cloud_first')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition ${
                 transportPref === 'cloud_first'
-                  ? 'bg-indigo-600 text-white shadow-2xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
-              <Cloud className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+              <Cloud className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
               <span>官方云端 AI 优先（推荐默认）</span>
             </button>
             <button
@@ -114,34 +114,34 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
               data-ai-transport-pref-btn="byok_first"
               aria-pressed={transportPref === 'byok_first'}
               onClick={() => setTransportPref('byok_first')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition ${
                 transportPref === 'byok_first'
-                  ? 'bg-indigo-600 text-white shadow-2xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
-              <KeyRound className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+              <KeyRound className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
               <span>个人 BYOK 密钥优先</span>
             </button>
           </div>
         </div>
-        <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+        <p className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 text-xs leading-5 text-[var(--ink-secondary)]">
           {transportPref === 'cloud_first'
             ? '已登录时优先走官方 gemini-3-flash 多模态网关（支持口语原声输入），未登录、断网或配额耗尽时自动回退已解锁的个人密钥。'
             : '文本精批与助教优先调用下方已解锁的个人密钥或本地接口（若密钥未解锁仍平滑回退官方云端）；纯文本 BYOK 接口不支持口语原声发音评分，登录云账号时口语录音仍走云端多模态。'}
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-1.5 text-xs">
+      <div className="inline-flex flex-wrap rounded-xl bg-[var(--surface-inset)] p-1 gap-1 text-xs">
         {BYOK_VENDOR_ORDER.map((k) => (
           <button
             key={k}
             type="button"
             onClick={() => handleVendorChange(k)}
-            className={`px-3.5 py-2 rounded-xl font-semibold transition ${
+            className={`min-h-[36px] px-3.5 py-1.5 rounded-[10px] font-medium transition ${
               vault.vendor === k
-                ? 'bg-blue-600 text-white'
-                : 'bg-[var(--surface-inset)] text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
+                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             {VENDOR_PRESETS[k].label}
@@ -151,32 +151,32 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
         <div>
-          <label className="block font-semibold mb-1 text-slate-700 dark:text-slate-200">
+          <label className="block font-medium mb-1 text-[var(--ink-secondary)]">
             接口地址
           </label>
           <input
             type="text"
             value={vault.baseUrl}
             onChange={(e) => handleEndpointMetaChange({ baseUrl: e.target.value })}
-            className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] font-mono text-sm"
+            className="w-full min-h-[40px] px-3 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-mono text-sm text-[var(--ink-primary)] focus:outline-none focus:border-[var(--brand-primary)]"
           />
         </div>
         <div>
-          <label className="block font-semibold mb-1 text-slate-700 dark:text-slate-200">
+          <label className="block font-medium mb-1 text-[var(--ink-secondary)]">
             模型名称
           </label>
           <input
             type="text"
             value={vault.model}
             onChange={(e) => handleEndpointMetaChange({ model: e.target.value })}
-            className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] font-mono text-sm"
+            className="w-full min-h-[40px] px-3 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-mono text-sm text-[var(--ink-primary)] focus:outline-none focus:border-[var(--brand-primary)]"
           />
         </div>
         <div>
-          <label className="block font-semibold mb-1 text-slate-700 dark:text-slate-200">
+          <label className="block font-medium mb-1 text-[var(--ink-secondary)]">
             个人密钥 (API Key){' '}
             {encrypted && (
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+              <span className="text-[var(--ink-muted)] font-normal">
                 {unlocked ? '· 已口令解锁' : '· 已加密待解锁'}
               </span>
             )}
@@ -192,7 +192,7 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
                   : '已加密存储（请先解锁或输入新 Key 重新加密）'
                 : '粘贴密钥...'
             }
-            className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] font-mono text-sm"
+            className="w-full min-h-[40px] px-3 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-mono text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
           />
           {encrypted && newKeyDraft.trim() !== '' && (
             <button
@@ -208,7 +208,7 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
                 notifyAiCapabilityChanged();
                 onNotify('已替换为明文 API Key（建议输入口令重新加密保存）');
               }}
-              className="mt-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+              className="mt-1.5 text-xs font-medium text-[var(--status-warning)] hover:underline"
             >
               不设口令，直接覆盖为明文密钥
             </button>
@@ -216,13 +216,13 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
         </div>
       </div>
 
-      <div className="p-4 rounded-xl bg-[var(--surface-inset)] flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex-1 min-w-[200px]">
-          <div className="font-bold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 stroke-[1.85] text-slate-600 dark:text-slate-300 shrink-0" aria-hidden="true" />
+          <div className="font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+            <Lock className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-secondary)] shrink-0" aria-hidden="true" />
             <span>会话口令加密保险箱（WebCrypto PBKDF2 + AES-GCM）</span>
           </div>
-          <div className="text-slate-500 dark:text-slate-400 mt-0.5 leading-5">
+          <div className="text-[var(--ink-secondary)] mt-0.5 leading-5">
             启用后本地仅存储密文，明文仅驻留当前标签页内存，关闭网页自动重新锁定。
           </div>
         </div>
@@ -232,7 +232,7 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
             value={passphraseInput}
             onChange={(e) => setPassphraseInput(e.target.value)}
             placeholder="输入 ≥4 位会话口令"
-            className="w-40 p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] font-mono text-sm"
+            className="w-44 min-h-[40px] px-3 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-mono text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
           />
           {encrypted && !unlocked && newKeyDraft.trim() === '' ? (
             <button
@@ -249,7 +249,7 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
                   onNotify(err instanceof Error ? err.message : String(err));
                 }
               }}
-              className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition"
+              className="min-h-[40px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium transition"
             >
               解锁本次会话
             </button>
@@ -274,7 +274,7 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
                   onNotify(err instanceof Error ? err.message : String(err));
                 }
               }}
-              className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
+              className="min-h-[40px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium transition"
             >
               用口令加密保存
             </button>
@@ -288,7 +288,7 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
               notifyAiCapabilityChanged();
               onNotify('已清除本地保存的个人模型密钥');
             }}
-            className="px-3 py-2 rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/30 transition"
+            className="min-h-[40px] px-3 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--status-danger)] font-medium transition"
           >
             清除密钥
           </button>

@@ -22,8 +22,7 @@ const WEAKNESS_DIMENSIONS: ReadonlyArray<readonly [string, string]> = [
   ['listening_wordlimit', '填空超出字数限制'],
 ];
 
-const L1_CARD_CLASS =
-  'lg:col-span-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] p-5 sm:p-6 space-y-4';
+const L1_CARD_CLASS = 'lg:col-span-6 surface-card rounded-2xl p-5 sm:p-6 space-y-4';
 
 export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
   onPlanUpdated,
@@ -63,11 +62,11 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
       <section className={L1_CARD_CLASS} data-coach-decay-radar="true">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Target className="w-4 h-4 stroke-[1.85] text-amber-600 dark:text-amber-400 shrink-0" />
+            <h3 className="text-[15px] sm:text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+              <Target className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
               <span>近 30 天薄弱考点衰减统计</span>
             </h3>
-            <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+            <p className="text-sm leading-6 text-[var(--ink-secondary)]">
               按时间衰减自动加权，驱动每日自适应任务清单优先补齐高频短板。
             </p>
           </div>
@@ -78,9 +77,9 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
               onPlanUpdated();
               onNotify('已根据最新薄弱项与课程进度重新生成今日清单！');
             }}
-            className="px-3.5 py-2 rounded-xl border border-[var(--border-strong)] hover:border-blue-500 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5 shrink-0 transition"
+            className="min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs sm:text-sm font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 shrink-0 transition"
           >
-            <RefreshCw className="w-4 h-4 stroke-[1.85]" />
+            <RefreshCw className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             <span>按最新薄弱项刷新今日清单</span>
           </button>
         </div>
@@ -91,14 +90,14 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
             return (
               <div
                 key={k}
-                className="p-3 rounded-xl bg-[var(--surface-inset)] flex items-center justify-between gap-2"
+                className="p-3 rounded-[10px] bg-[var(--surface-inset)] flex items-center justify-between gap-2"
               >
-                <span className="text-slate-700 dark:text-slate-200">{label}</span>
+                <span className="text-[var(--ink-primary)]">{label}</span>
                 <strong
-                  className={`font-mono text-sm font-bold tabular-nums ${
+                  className={`font-mono text-sm font-semibold tabular-nums ${
                     val > 0
-                      ? 'text-amber-600 dark:text-amber-400'
-                      : 'text-slate-400 dark:text-slate-500'
+                      ? 'text-[var(--brand-text)]'
+                      : 'text-[var(--ink-muted)]'
                   }`}
                 >
                   {val}
@@ -112,11 +111,11 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
       {/* Right: Zero-Threshold External Web AI Review & Plan Import */}
       <section className={L1_CARD_CLASS} data-coach-clipboard-relay="true">
         <div className="space-y-1">
-          <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Sparkles className="w-4 h-4 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0" />
+          <h3 className="text-[15px] sm:text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+            <Sparkles className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
             <span>外部网页 AI 复盘与课表导入</span>
           </h3>
-          <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+          <p className="text-sm leading-6 text-[var(--ink-secondary)]">
             零门槛免配置密钥：一键复制近 30 天诊断摘要交给豆包、Kimi 或 DeepSeek 网页版复盘，再将回复粘回此处校验并应用新课表。
           </p>
         </div>
@@ -125,13 +124,13 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
           <button
             type="button"
             onClick={() => void handleCopyDailyPrompt()}
-            className={`px-4 py-2.5 rounded-xl font-semibold inline-flex items-center gap-2 transition ${
+            className={`min-h-[40px] px-4 py-2 rounded-[10px] font-medium inline-flex items-center gap-2 transition ${
               showRelayBox
-                ? 'border border-[var(--border-strong)] hover:border-indigo-500 text-slate-800 dark:text-slate-100'
-                : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs'
+                ? 'border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)]'
+                : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
             }`}
           >
-            <Copy className="w-4 h-4 stroke-[1.85]" />
+            <Copy className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             <span>复制诊断摘要去外部网页 AI 复盘</span>
           </button>
 
@@ -139,7 +138,7 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
             <button
               type="button"
               onClick={() => setShowRelayBox(true)}
-              className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+              className="text-sm font-medium text-[var(--brand-text)] hover:underline"
             >
               粘贴网页 AI 回复 →
             </button>
@@ -153,13 +152,13 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
               value={dirtyPlanText}
               onChange={(e) => setDirtyPlanText(e.target.value)}
               placeholder="将豆包 / Kimi / DeepSeek 的整段回复直接粘贴到这里，系统会自动提取并校验新课表..."
-              className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-inset)] p-3 font-mono text-sm text-slate-900 dark:text-slate-100"
+              className="w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] p-3 font-mono text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
             />
             <div className="flex justify-end gap-2 text-sm">
               <button
                 type="button"
                 onClick={() => setShowRelayBox(false)}
-                className="px-3.5 py-2 rounded-xl border border-[var(--border-strong)] font-semibold text-slate-700 dark:text-slate-200 hover:border-slate-400 transition"
+                className="min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition"
               >
                 收起
               </button>
@@ -167,7 +166,7 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
                 type="button"
                 disabled={!dirtyPlanText.trim()}
                 onClick={() => void handleApplyDirtyPlan()}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold disabled:opacity-40 transition"
+                className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium disabled:opacity-40 transition"
               >
                 校验并应用新课表
               </button>

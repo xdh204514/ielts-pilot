@@ -350,40 +350,40 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
       {recoveryCodeOnce && (
         <div
           data-recovery-code-card="true"
-          className="rounded-2xl border-2 border-amber-500 bg-amber-50 dark:bg-amber-950/30 p-4 space-y-3"
+          className="rounded-xl border-l-2 border-[var(--status-warning)] bg-[var(--surface-inset)] p-4 space-y-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="font-bold text-amber-900 dark:text-amber-200 text-sm sm:text-base inline-flex items-center gap-2">
-              <KeyRound className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+            <div className="font-semibold text-[var(--ink-primary)] text-sm sm:text-base inline-flex items-center gap-2">
+              <KeyRound className="w-4 h-4 stroke-[1.75] text-[var(--status-warning)] shrink-0" aria-hidden="true" />
               <span>请立即保存你的 12 位一次性恢复码</span>
             </div>
             <button
               type="button"
               onClick={() => void handleCopyRecoveryCode()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition"
+              className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-xs transition"
             >
               {recoveryCopied ? (
-                <Check className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+                <Check className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
               ) : (
-                <Copy className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+                <Copy className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
               )}
               <span>{recoveryCopied ? '已复制恢复码' : '复制恢复码'}</span>
             </button>
           </div>
           <div
             data-recovery-code-value="true"
-            className="p-3 rounded-xl bg-[var(--surface-card)] border border-amber-400/60 font-mono text-lg sm:text-xl font-bold tracking-widest text-center text-slate-900 dark:text-white select-all"
+            className="p-3 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] font-mono text-lg sm:text-xl font-semibold tracking-widest text-center text-[var(--ink-primary)] select-all tabular-nums"
           >
             {recoveryCodeOnce}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-amber-800 dark:text-amber-300">
-            <span className="font-semibold">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--status-warning)]">
+            <span className="font-medium">
               此恢复码仅展示一次，忘记密码时唯一凭证，请务必妥善保存！
             </span>
             <button
               type="button"
               onClick={() => setRecoveryCodeOnce(null)}
-              className="underline font-bold hover:text-amber-950 dark:hover:text-amber-100"
+              className="underline font-medium text-[var(--ink-primary)] hover:opacity-80"
             >
               我已保存，关闭卡片
             </button>
@@ -393,16 +393,16 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
-          <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
-            <Cloud className="w-5 h-5 stroke-[1.85] text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true" />
+          <div className="text-[15px] sm:text-base font-semibold text-[var(--ink-primary)] flex flex-wrap items-center gap-2">
+            <Cloud className="w-5 h-5 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
             <span>官方云账号与多模态 AI 矩阵</span>
             {session && (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+              <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-[var(--surface-inset)] text-[var(--ink-secondary)]">
                 {busy || syncStatus.syncing ? '同步中...' : '云同步已开启'}
               </span>
             )}
           </div>
-          <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+          <p className="text-sm leading-6 text-[var(--ink-secondary)]">
             免填 API Key 直连官方多模态 AI 矩阵，并在 Mac、iPad 与手机间无损同步词卡进度及口语录音。
           </p>
         </div>
@@ -413,22 +413,22 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             <div className="p-4 rounded-xl bg-[var(--surface-inset)] space-y-3">
               <div className="space-y-0.5">
-                <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="text-xs font-medium text-[var(--ink-muted)]">
                   当前云账号
                 </div>
                 <div
-                  className="font-bold text-base text-slate-900 dark:text-white truncate"
+                  className="font-semibold text-base text-[var(--ink-primary)] truncate"
                   title={`${session.user.displayName || session.user.account} (${session.user.account})`}
                 >
                   {session.user.displayName || session.user.account}
                 </div>
                 <div
-                  className="font-mono text-xs text-slate-500 dark:text-slate-400 truncate"
+                  className="font-mono text-xs text-[var(--ink-secondary)] truncate"
                   title={session.user.account}
                 >
                   {session.user.account}
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 pt-0.5 tabular-nums">
+                <div className="text-xs text-[var(--ink-muted)] pt-0.5 tabular-nums">
                   最近同步：
                   {session.lastSyncedAt
                     ? new Date(session.lastSyncedAt).toLocaleString()
@@ -438,17 +438,17 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
 
               <div className="pt-2.5 border-t border-[var(--border-hairline)] space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-semibold">
-                    <HardDrive className="w-3.5 h-3.5 stroke-[1.85] text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 text-[var(--ink-secondary)] font-medium">
+                    <HardDrive className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
                     <span>R2 口语录音空间</span>
                   </span>
-                  <span className="font-mono font-semibold tabular-nums text-slate-800 dark:text-slate-100">
+                  <span className="font-mono font-medium tabular-nums text-[var(--ink-primary)]">
                     {formatMb(audioUsedBytes)} MB / {(audioQuotaBytes / (1024 * 1024)).toFixed(0)} MB
                   </span>
                 </div>
-                <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div className="h-1.5 rounded-full bg-[var(--border-hairline)] overflow-hidden">
                   <div
-                    className="h-full bg-blue-600 rounded-full transition-all"
+                    className="h-full bg-[var(--brand-primary)] rounded-full transition-all"
                     style={{ width: `${audioPercent}%` }}
                   />
                 </div>
@@ -457,27 +457,27 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
 
             <div className="p-4 rounded-xl bg-[var(--surface-inset)] space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  <Sparkles className="w-3.5 h-3.5 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-primary)]">
+                  <Sparkles className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
                   <span>官方 AI 今日额度</span>
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">
+                <span className="px-2 py-0.5 rounded-md text-xs font-mono font-medium bg-[var(--surface-card)] text-[var(--ink-secondary)]">
                   gemini-3-flash
                 </span>
               </div>
 
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="text-slate-500 dark:text-slate-400">
+                  <span className="text-[var(--ink-secondary)]">
                     重度精批（口语原声 / 作文 / 翻译）
                   </span>
-                  <span className="font-mono font-semibold tabular-nums text-slate-800 dark:text-slate-100">
+                  <span className="font-mono font-medium tabular-nums text-[var(--ink-primary)]">
                     重度 {heavyUsed} / {heavyLimit}
                   </span>
                 </div>
-                <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div className="h-1.5 rounded-full bg-[var(--border-hairline)] overflow-hidden">
                   <div
-                    className="h-full bg-indigo-600 rounded-full transition-all"
+                    className="h-full bg-[var(--brand-primary)] rounded-full transition-all"
                     style={{ width: `${heavyPercent}%` }}
                   />
                 </div>
@@ -485,16 +485,16 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
 
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="text-slate-500 dark:text-slate-400">
+                  <span className="text-[var(--ink-secondary)]">
                     轻量解析（微助教 / 本句语境 / 拆卡）
                   </span>
-                  <span className="font-mono font-semibold tabular-nums text-slate-800 dark:text-slate-100">
+                  <span className="font-mono font-medium tabular-nums text-[var(--ink-primary)]">
                     轻量 {lightUsed} / {lightLimit}
                   </span>
                 </div>
-                <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div className="h-1.5 rounded-full bg-[var(--border-hairline)] overflow-hidden">
                   <div
-                    className="h-full bg-indigo-500 rounded-full transition-all"
+                    className="h-full bg-[var(--brand-primary)]/75 rounded-full transition-all"
                     style={{ width: `${lightPercent}%` }}
                   />
                 </div>
@@ -506,21 +506,21 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
             data-personal-ai-usage="true"
             className="group rounded-xl bg-[var(--surface-inset)] px-4 py-3 text-xs leading-5"
           >
-            <summary className="list-none flex flex-wrap items-center justify-between gap-2 font-medium text-slate-600 dark:text-slate-300 select-none [&::-webkit-details-marker]:hidden">
+            <summary className="list-none flex flex-wrap items-center justify-between gap-2 font-medium text-[var(--ink-secondary)] select-none [&::-webkit-details-marker]:hidden">
               <span className="tabular-nums">
                 今日消耗{' '}
-                <strong className="font-mono font-semibold text-slate-900 dark:text-white">
+                <strong className="font-mono font-semibold text-[var(--ink-primary)]">
                   {formatTokens(todayTokens)} Tokens
                 </strong>
                 （预估 <span className="font-mono">{formatUsd(todayUsd)} ≈ {formatCnyEst(todayUsd)}</span>）· 查看四维明细
               </span>
               <ChevronDown
-                className="w-4 h-4 stroke-[1.85] text-slate-400 transition-transform group-open:rotate-180 shrink-0"
+                className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
                 aria-hidden="true"
               />
             </summary>
 
-            <div className="mt-2.5 pt-2.5 border-t border-[var(--border-hairline)] space-y-1.5 text-slate-500 dark:text-slate-400 tabular-nums">
+            <div className="mt-2.5 pt-2.5 border-t border-[var(--border-hairline)] space-y-1.5 text-[var(--ink-secondary)] tabular-nums">
               <div
                 data-personal-ai-usage-breakdown="true"
                 className="font-mono flex flex-wrap items-center gap-x-3 gap-y-1"
@@ -546,20 +546,20 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
           {meInfo?.isAdmin === true && (
             <details
               data-admin-ai-dashboard="true"
-              className="group rounded-xl bg-indigo-500/[0.06] dark:bg-indigo-500/10 px-4 py-3 text-xs leading-5"
+              className="group rounded-xl bg-[var(--surface-inset)] px-4 py-3 text-xs leading-5"
             >
               <summary className="list-none flex flex-wrap items-center justify-between gap-2 select-none [&::-webkit-details-marker]:hidden">
                 <div className="flex flex-wrap items-center gap-2 min-w-0">
                   <BarChart3
-                    className="w-4 h-4 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0"
+                    className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="font-bold text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+                  <span className="font-semibold text-xs sm:text-sm text-[var(--ink-primary)]">
                     全站 AI Token 与费用统计看板（管理员专属）
                   </span>
                   {adminUsage && (
-                    <span className="inline-flex flex-wrap items-center gap-1.5 font-mono tabular-nums text-[11px] font-semibold text-indigo-800 dark:text-indigo-200">
-                      <span className="px-2 py-0.5 rounded-full bg-indigo-500/15">
+                    <span className="inline-flex flex-wrap items-center gap-1.5 font-mono tabular-nums text-xs font-medium text-[var(--ink-secondary)]">
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--surface-card)]">
                         {adminUsage.monthKey}
                       </span>
                       <span>
@@ -581,24 +581,24 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                       e.stopPropagation();
                       void refreshAdminUsage(adminUsage?.monthKey);
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-300/80 dark:border-indigo-800 bg-[var(--surface-card)] hover:bg-indigo-50 dark:hover:bg-slate-800 disabled:opacity-50 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 transition"
+                    className="inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-canvas)] disabled:opacity-50 text-xs font-medium text-[var(--ink-primary)] transition"
                   >
                     <RefreshCw
-                      className={`w-3 h-3 stroke-[1.85] shrink-0 ${adminLoading ? 'animate-spin' : ''}`}
+                      className={`w-3.5 h-3.5 stroke-[1.75] shrink-0 ${adminLoading ? 'animate-spin' : ''}`}
                       aria-hidden="true"
                     />
                     <span>{adminLoading ? '刷新中...' : '刷新'}</span>
                   </button>
                   <ChevronDown
-                    className="w-4 h-4 stroke-[1.85] text-indigo-500 transition-transform group-open:rotate-180 shrink-0"
+                    className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
                     aria-hidden="true"
                   />
                 </div>
               </summary>
 
-              <div className="mt-3 pt-3 border-t border-indigo-500/15 space-y-3">
+              <div className="mt-3 pt-3 border-t border-[var(--border-hairline)] space-y-3">
                 {adminError && (
-                  <div className="p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+                  <div className="border-l-2 border-[var(--status-danger)] bg-[var(--surface-card)] pl-3.5 pr-3 py-2.5 rounded-r-[10px] text-[var(--status-danger)] text-xs font-medium">
                     看板加载失败：{adminError}
                   </div>
                 )}
@@ -606,34 +606,34 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                 {adminUsage && (
                   <div className="space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 tabular-nums">
-                      <div className="p-3 rounded-xl bg-[var(--surface-card)] space-y-1">
-                        <div className="text-[11px] text-slate-500 font-semibold">
+                      <div className="p-3 rounded-[10px] bg-[var(--surface-card)] space-y-1">
+                        <div className="text-xs text-[var(--ink-muted)] font-medium">
                           本月总费用 / 熔断预算
                         </div>
-                        <div className="font-mono font-bold text-sm text-slate-900 dark:text-white">
+                        <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
                           {formatUsd(adminUsage.summary.monthEstimatedUsd)} / $
                           {adminUsage.monthlyBudgetUsd}
                         </div>
-                        <div className="text-[11px] font-mono text-slate-500">
+                        <div className="text-xs font-mono text-[var(--ink-secondary)]">
                           ≈ {formatCnyEst(adminUsage.summary.monthEstimatedUsd)}（按{' '}
                           {USD_TO_CNY_EST} 预估折算）
                         </div>
-                        <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div className="h-1.5 rounded-full bg-[var(--border-hairline)] overflow-hidden">
                           <div
-                            className="h-full bg-indigo-600 rounded-full transition-all"
+                            className="h-full bg-[var(--brand-primary)] rounded-full transition-all"
                             style={{ width: `${adminBudgetPercent}%` }}
                           />
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-[var(--surface-card)] space-y-1">
-                        <div className="text-[11px] text-slate-500 font-semibold">
+                      <div className="p-3 rounded-[10px] bg-[var(--surface-card)] space-y-1">
+                        <div className="text-xs text-[var(--ink-muted)] font-medium">
                           本月总 Tokens
                         </div>
-                        <div className="font-mono font-bold text-sm text-slate-900 dark:text-white">
+                        <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
                           {formatTokens(adminUsage.summary.monthTotalTokens)}
                         </div>
-                        <div className="text-[10px] font-mono text-slate-500 leading-relaxed">
+                        <div className="text-xs font-mono text-[var(--ink-secondary)] leading-relaxed">
                           文本 {formatTokens(adminUsage.summary.monthInputTextTokens)} · 音频{' '}
                           {formatTokens(adminUsage.summary.monthInputAudioTokens)} · 输出{' '}
                           {formatTokens(adminUsage.summary.monthOutputTokens)} · 思考{' '}
@@ -641,39 +641,39 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-[var(--surface-card)] space-y-1">
-                        <div className="text-[11px] text-slate-500 font-semibold">
+                      <div className="p-3 rounded-[10px] bg-[var(--surface-card)] space-y-1">
+                        <div className="text-xs text-[var(--ink-muted)] font-medium">
                           本月调用次数 & 活跃用户
                         </div>
-                        <div className="font-mono font-bold text-sm text-slate-900 dark:text-white">
+                        <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
                           重度 {adminUsage.summary.monthHeavyCount} · 轻量{' '}
                           {adminUsage.summary.monthLightCount}
                         </div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-xs text-[var(--ink-secondary)]">
                           本月活跃 {adminUsage.summary.activeAiUsersInMonth} 人 / 总注册{' '}
                           {adminUsage.summary.totalRegisteredUsers} 人
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-[var(--surface-card)] space-y-1">
-                        <div className="text-[11px] text-slate-500 font-semibold">
+                      <div className="p-3 rounded-[10px] bg-[var(--surface-card)] space-y-1">
+                        <div className="text-xs text-[var(--ink-muted)] font-medium">
                           历史累计总花费
                         </div>
-                        <div className="font-mono font-bold text-sm text-slate-900 dark:text-white">
+                        <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
                           {formatUsd(adminUsage.summary.lifetimeEstimatedUsd)} ≈{' '}
                           {formatCnyEst(adminUsage.summary.lifetimeEstimatedUsd)}
                         </div>
-                        <div className="text-[11px] font-mono text-slate-500">
+                        <div className="text-xs font-mono text-[var(--ink-secondary)]">
                           累计 {formatTokens(adminUsage.summary.lifetimeTotalTokens)} Tokens
                         </div>
                       </div>
                     </div>
 
-                    <div className="rounded-xl bg-[var(--surface-card)] overflow-hidden">
-                      <div className="px-3 py-2 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
+                    <div className="rounded-[10px] bg-[var(--surface-card)] overflow-hidden">
+                      <div className="px-3 py-2.5 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
                           <Trophy
-                            className="w-3.5 h-3.5 stroke-[1.85] text-amber-600 dark:text-amber-400 shrink-0"
+                            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0"
                             aria-hidden="true"
                           />
                           <span>用户消耗排行榜（共 {adminUsage.users.length} 人）</span>
@@ -682,7 +682,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                           type="button"
                           data-admin-toggle-daily="true"
                           onClick={() => setAdminShowDaily((prev) => !prev)}
-                          className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                          className="text-xs font-medium text-[var(--brand-text)] hover:underline"
                         >
                           {adminShowDaily
                             ? '收起按日明细'
@@ -691,16 +691,16 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                       </div>
                       <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs tabular-nums">
-                          <thead className="bg-[var(--surface-inset)] text-[11px] text-slate-500">
+                          <thead className="border-b border-[var(--border-hairline)] text-xs text-[var(--ink-muted)]">
                             <tr>
-                              <th className="px-3 py-2 font-semibold">用户</th>
-                              <th className="px-3 py-2 font-semibold">本月次数（重/轻）</th>
-                              <th className="px-3 py-2 font-semibold">本月总 Tokens</th>
-                              <th className="px-3 py-2 font-semibold">本月费用</th>
-                              <th className="px-3 py-2 font-semibold">累计总费用</th>
+                              <th className="px-3 py-2 font-medium">用户</th>
+                              <th className="px-3 py-2 font-medium">本月次数（重/轻）</th>
+                              <th className="px-3 py-2 font-medium">本月总 Tokens</th>
+                              <th className="px-3 py-2 font-medium">本月费用</th>
+                              <th className="px-3 py-2 font-medium">累计总费用</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                          <tbody className="divide-y divide-[var(--border-hairline)]">
                             {adminUsage.users.map((u) => {
                               const safeDisplay = u.displayName || u.account || u.userId;
                               const safeAccount = u.account || u.userId;
@@ -709,27 +709,27 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                                 <tr key={u.userId} data-admin-user-row={u.account}>
                                   <td className="px-3 py-2 max-w-[180px]">
                                     <div
-                                      className="font-bold text-slate-900 dark:text-white truncate"
+                                      className="font-semibold text-[var(--ink-primary)] truncate"
                                       title={`${safeDisplay} (${safeAccount})`}
                                     >
                                       {safeDisplay}
                                     </div>
                                     <div
-                                      className="font-mono text-[11px] text-slate-500 truncate"
+                                      className="font-mono text-xs text-[var(--ink-muted)] truncate"
                                       title={safeAccount}
                                     >
                                       {safeAccount}
                                     </div>
                                   </td>
-                                  <td className="px-3 py-2 font-mono whitespace-nowrap">
+                                  <td className="px-3 py-2 font-mono whitespace-nowrap text-[var(--ink-primary)]">
                                     {u.monthHeavyCount} / {u.monthLightCount}
                                   </td>
                                   <td className="px-3 py-2 font-mono" title={tokenTitle}>
-                                    <div className="font-bold text-slate-800 dark:text-slate-200">
+                                    <div className="font-semibold text-[var(--ink-primary)]">
                                       {formatTokens(u.monthTotalTokens)}
                                     </div>
                                     {u.monthTotalTokens > 0 && (
-                                      <div className="text-[10px] text-slate-500 whitespace-nowrap">
+                                      <div className="text-xs text-[var(--ink-muted)] whitespace-nowrap">
                                         文{formatTokens(u.monthInputTextTokens)} / 音
                                         {formatTokens(u.monthInputAudioTokens)} / 出
                                         {formatTokens(u.monthOutputTokens)} / 思
@@ -738,14 +738,14 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                                     )}
                                   </td>
                                   <td className="px-3 py-2 font-mono whitespace-nowrap">
-                                    <span className="font-bold text-slate-900 dark:text-white">
+                                    <span className="font-semibold text-[var(--ink-primary)]">
                                       {formatUsd(u.monthEstimatedUsd)}
                                     </span>{' '}
-                                    <span className="text-[11px] text-slate-500">
+                                    <span className="text-xs text-[var(--ink-muted)]">
                                       ≈ {formatCnyEst(u.monthEstimatedUsd)}
                                     </span>
                                   </td>
-                                  <td className="px-3 py-2 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                  <td className="px-3 py-2 font-mono whitespace-nowrap text-[var(--ink-secondary)]">
                                     {formatUsd(u.lifetimeEstimatedUsd)}（
                                     {formatTokens(u.lifetimeTotalTokens)}）
                                   </td>
@@ -760,71 +760,71 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                     {adminShowDaily && (
                       <div
                         data-admin-daily-table="true"
-                        className="rounded-xl bg-[var(--surface-card)] overflow-hidden"
+                        className="rounded-[10px] bg-[var(--surface-card)] overflow-hidden"
                       >
-                        <div className="px-3 py-2 border-b border-[var(--border-hairline)] text-xs font-bold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5">
+                        <div className="px-3 py-2.5 border-b border-[var(--border-hairline)] text-xs font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
                           <Calendar
-                            className="w-3.5 h-3.5 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0"
+                            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0"
                             aria-hidden="true"
                           />
                           <span>按日明细（最近 {adminUsage.recentDaily.length} 条）</span>
                         </div>
                         {adminUsage.recentDaily.length === 0 ? (
-                          <div className="p-3 text-xs text-slate-500">暂无按日 AI 调用记录</div>
+                          <div className="p-3 text-xs text-[var(--ink-muted)]">暂无按日 AI 调用记录</div>
                         ) : (
                           <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs tabular-nums">
-                              <thead className="bg-[var(--surface-inset)] text-[11px] text-slate-500">
+                              <thead className="border-b border-[var(--border-hairline)] text-xs text-[var(--ink-muted)]">
                                 <tr>
-                                  <th className="px-3 py-2 font-semibold">学习日</th>
-                                  <th className="px-3 py-2 font-semibold">用户</th>
-                                  <th className="px-3 py-2 font-semibold">次数（重/轻）</th>
-                                  <th className="px-3 py-2 font-semibold">
+                                  <th className="px-3 py-2 font-medium">学习日</th>
+                                  <th className="px-3 py-2 font-medium">用户</th>
+                                  <th className="px-3 py-2 font-medium">次数（重/轻）</th>
+                                  <th className="px-3 py-2 font-medium">
                                     总 Tokens（文/音/出/思）
                                   </th>
-                                  <th className="px-3 py-2 font-semibold">当日费用</th>
+                                  <th className="px-3 py-2 font-medium">当日费用</th>
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                              <tbody className="divide-y divide-[var(--border-hairline)]">
                                 {adminUsage.recentDaily.map((d) => {
                                   const safeDisplay = d.displayName || d.account || d.userId;
                                   const safeAccount = d.account || d.userId;
                                   const dailyTitle = `文本输入 ${formatTokens(d.inputTextTokens)} · 音频输入 ${formatTokens(d.inputAudioTokens)} · 输出 ${formatTokens(d.outputTokens)} · 思考 ${formatTokens(d.thoughtTokens)}`;
                                   return (
                                     <tr key={`${d.dayKey}:${d.userId}`}>
-                                      <td className="px-3 py-2 font-mono whitespace-nowrap">
+                                      <td className="px-3 py-2 font-mono whitespace-nowrap text-[var(--ink-primary)]">
                                         {d.dayKey}
                                       </td>
                                       <td className="px-3 py-2 max-w-[160px]">
                                         <div
-                                          className="font-bold text-slate-900 dark:text-white truncate"
+                                          className="font-semibold text-[var(--ink-primary)] truncate"
                                           title={`${safeDisplay} (${safeAccount})`}
                                         >
                                           {safeDisplay}
                                         </div>
                                         <div
-                                          className="font-mono text-[11px] text-slate-500 truncate"
+                                          className="font-mono text-xs text-[var(--ink-muted)] truncate"
                                           title={safeAccount}
                                         >
                                           {safeAccount}
                                         </div>
                                       </td>
-                                      <td className="px-3 py-2 font-mono whitespace-nowrap">
+                                      <td className="px-3 py-2 font-mono whitespace-nowrap text-[var(--ink-primary)]">
                                         {d.heavyCount} / {d.lightCount}
                                       </td>
                                       <td
-                                        className="px-3 py-2 font-mono whitespace-nowrap"
+                                        className="px-3 py-2 font-mono whitespace-nowrap text-[var(--ink-primary)]"
                                         title={dailyTitle}
                                       >
                                         {formatTokens(d.totalTokens)}{' '}
-                                        <span className="text-[10px] text-slate-500">
+                                        <span className="text-xs text-[var(--ink-muted)]">
                                           ({formatTokens(d.inputTextTokens)}/
                                           {formatTokens(d.inputAudioTokens)}/
                                           {formatTokens(d.outputTokens)}/
                                           {formatTokens(d.thoughtTokens)})
                                         </span>
                                       </td>
-                                      <td className="px-3 py-2 font-mono whitespace-nowrap">
+                                      <td className="px-3 py-2 font-mono whitespace-nowrap text-[var(--ink-secondary)]">
                                         {formatUsd(d.estimatedUsd)} ≈{' '}
                                         {formatCnyEst(d.estimatedUsd)}
                                       </td>
@@ -844,7 +844,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
           )}
 
           {formError && (
-            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+            <div className="border-l-2 border-[var(--status-danger)] bg-[var(--surface-inset)] pl-3.5 pr-3 py-2.5 rounded-r-[10px] text-[var(--status-danger)] text-xs font-medium">
               {formError}
             </div>
           )}
@@ -855,10 +855,10 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                 type="button"
                 disabled={busy || syncStatus.syncing}
                 onClick={() => void handleManualSync()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm transition"
+                className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 text-white font-medium text-sm transition"
               >
                 <RefreshCw
-                  className={`w-4 h-4 stroke-[1.85] shrink-0 ${busy || syncStatus.syncing ? 'animate-spin' : ''}`}
+                  className={`w-4 h-4 stroke-[1.75] shrink-0 ${busy || syncStatus.syncing ? 'animate-spin' : ''}`}
                   aria-hidden="true"
                 />
                 <span>
@@ -866,7 +866,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                 </span>
               </button>
 
-              <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--surface-inset)] cursor-pointer font-semibold text-xs text-slate-700 dark:text-slate-200">
+              <label className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-[10px] bg-[var(--surface-inset)] cursor-pointer font-medium text-xs text-[var(--ink-primary)]">
                 <input
                   type="checkbox"
                   checked={session.includeByoc}
@@ -879,9 +879,9 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm text-slate-600 dark:text-slate-300 transition"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] font-medium text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition"
             >
-              <LogOut className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+              <LogOut className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
               <span>退出登录</span>
             </button>
           </div>
@@ -890,47 +890,47 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
         <div className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm leading-6">
             <div className="p-4 rounded-xl bg-[var(--surface-inset)] space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
+              <div className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink-primary)]">
                 <Sparkles
-                  className="w-4 h-4 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0"
+                  className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
                   aria-hidden="true"
                 />
                 <span>免填 API Key 直享官方 AI</span>
               </div>
-              <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
-                直享官方 <code className="font-mono text-xs px-1 py-0.5 rounded bg-[var(--surface-card)]">gemini-3-flash</code> 多模态 AI 矩阵（每日 15 次重度精批 + 80 次轻量解析）。
+              <p className="text-sm leading-6 text-[var(--ink-secondary)]">
+                直享官方 <code className="font-mono text-xs px-1.5 py-0.5 rounded-md bg-[var(--surface-card)] text-[var(--ink-primary)]">gemini-3-flash</code> 多模态 AI 矩阵（每日 15 次重度精批 + 80 次轻量解析）。
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--surface-inset)] space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
+              <div className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink-primary)]">
                 <Laptop
-                  className="w-4 h-4 stroke-[1.85] text-blue-600 dark:text-blue-400 shrink-0"
+                  className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
                   aria-hidden="true"
                 />
                 <span>多端同步与口语录音漫游</span>
               </div>
-              <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+              <p className="text-sm leading-6 text-[var(--ink-secondary)]">
                 Mac / iPad / 手机无损同步词卡进度、专项记录与 250MB 口语真音频漫游。
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--surface-inset)] space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
+              <div className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink-primary)]">
                 <ShieldCheck
-                  className="w-4 h-4 stroke-[1.85] text-emerald-600 dark:text-emerald-400 shrink-0"
+                  className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
                   aria-hidden="true"
                 />
                 <span>零手机/邮箱强制绑定</span>
               </div>
-              <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+              <p className="text-sm leading-6 text-[var(--ink-secondary)]">
                 用户名 + 密码 + 12 位恢复码即可开通，且不登录也 100% 本地离线免费可用。
               </p>
             </div>
           </div>
 
           <div className="space-y-4">
-            <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1">
+            <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
               {(
                 [
                   { id: 'login', label: '登录' },
@@ -945,10 +945,10 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                     setAuthTab(tab.id);
                     setFormError(null);
                   }}
-                  className={`px-3.5 py-1.5 rounded-lg font-semibold text-xs transition ${
+                  className={`min-h-[36px] px-3.5 py-1.5 rounded-[10px] font-medium text-xs transition ${
                     authTab === tab.id
-                      ? 'bg-[var(--surface-card)] text-slate-900 dark:text-white shadow-2xs'
-                      : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                      ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   {tab.label}
@@ -957,7 +957,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
             </div>
 
             {formError && (
-              <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+              <div className="border-l-2 border-[var(--status-danger)] bg-[var(--surface-inset)] pl-3.5 pr-3 py-2.5 rounded-r-[10px] text-[var(--status-danger)] text-xs font-medium">
                 {formError}
               </div>
             )}
@@ -969,7 +969,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                 className="grid grid-cols-1 sm:grid-cols-2 gap-3"
               >
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     用户名或邮箱
                   </span>
                   <input
@@ -980,11 +980,11 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                     value={account}
                     onChange={(e) => setAccount(e.target.value)}
                     placeholder="例如 learner_alex"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                    className="w-full min-h-[40px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     密码
                   </span>
                   <input
@@ -993,17 +993,17 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="输入密码"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                    className="w-full min-h-[40px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
                   />
                 </label>
                 <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-[var(--ink-muted)]">
                     登录后自动将本机历史记录与云端双向无损合并
                   </span>
                   <button
                     type="submit"
                     disabled={busy}
-                    className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm transition"
+                    className="min-h-[40px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 text-white font-medium text-sm transition"
                   >
                     {busy ? '登录并合并中...' : '登录并开启官方 AI'}
                   </button>
@@ -1018,7 +1018,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                 className="grid grid-cols-1 sm:grid-cols-2 gap-3"
               >
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     用户名或邮箱
                   </span>
                   <input
@@ -1029,11 +1029,11 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                     value={account}
                     onChange={(e) => setAccount(e.target.value)}
                     placeholder="支持英文用户名或邮箱"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                    className="w-full min-h-[40px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     显示昵称（选填）
                   </span>
                   <input
@@ -1041,11 +1041,11 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="例如 Alex"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                    className="w-full min-h-[40px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     设置密码（至少 8 位）
                   </span>
                   <input
@@ -1054,11 +1054,11 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="至少 8 位字符"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                    className="w-full min-h-[40px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     邀请码（选填）
                   </span>
                   <input
@@ -1066,17 +1066,17 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                     value={inviteCode}
                     onChange={(e) => setInviteCode(e.target.value)}
                     placeholder="若站点未开启邀请制可留空"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm font-mono"
+                    className="w-full min-h-[40px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-sm font-mono text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
                   />
                 </label>
                 <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-[var(--ink-muted)]">
                     注册成功后将生成 12 位一次性恢复码，请妥善保存用于找回密码
                   </span>
                   <button
                     type="submit"
                     disabled={busy}
-                    className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm transition"
+                    className="min-h-[40px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 text-white font-medium text-sm transition"
                   >
                     {busy ? '注册中...' : '注册并认领本机进度'}
                   </button>
@@ -1091,7 +1091,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                 className="grid grid-cols-1 sm:grid-cols-2 gap-3"
               >
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     用户名或邮箱
                   </span>
                   <input
@@ -1102,11 +1102,11 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                     value={account}
                     onChange={(e) => setAccount(e.target.value)}
                     placeholder="注册时的用户名或邮箱"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                    className="w-full min-h-[40px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     12 位恢复码
                   </span>
                   <input
@@ -1114,11 +1114,11 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                     value={recoveryCodeInput}
                     onChange={(e) => setRecoveryCodeInput(e.target.value)}
                     placeholder="XXXX-XXXX-XXXX"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm font-mono uppercase"
+                    className="w-full min-h-[40px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-sm font-mono uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
                   />
                 </label>
                 <label className="sm:col-span-2 space-y-1">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     新密码（至少 8 位）
                   </span>
                   <input
@@ -1127,14 +1127,14 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="设置新密码，重置后旧设备登录态将自动失效"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                    className="w-full min-h-[40px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-primary)]"
                   />
                 </label>
                 <div className="sm:col-span-2 flex justify-end pt-1">
                   <button
                     type="submit"
                     disabled={busy}
-                    className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm transition"
+                    className="min-h-[40px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 text-white font-medium text-sm transition"
                   >
                     {busy ? '重置中...' : '使用恢复码重置密码'}
                   </button>
@@ -1145,7 +1145,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
         </div>
       )}
 
-      <div className="pt-2 border-t border-[var(--border-hairline)] text-xs text-slate-500 dark:text-slate-400">
+      <div className="pt-2 border-t border-[var(--border-hairline)] text-xs text-[var(--ink-muted)]">
         未登录或断网时全部课程、词库、语法检查与学习记录依然 100% 本地离线免费可用。
       </div>
     </div>

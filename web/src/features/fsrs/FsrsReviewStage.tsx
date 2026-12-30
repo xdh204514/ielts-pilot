@@ -1,7 +1,22 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Keyboard, PenLine, Volume2 } from 'lucide-react';
-import { navigateHash } from '../../app/Router';
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  FileText,
+  GitBranch,
+  Keyboard,
+  Layers,
+  Lightbulb,
+  MessageSquare,
+  PenLine,
+  RotateCcw,
+  Scissors,
+  Volume2,
+} from 'lucide-react';
+import { buildMeHash, navigateHash } from '../../app/Router';
 import { AntiCheatKeyboard } from '../../components/AntiCheatKeyboard';
 import { LocalGrammarHintsPanel } from '../../components/LocalGrammarHintsPanel';
 import {
@@ -44,7 +59,10 @@ import {
   formatNextDueLabel,
   type VocabDeckOverview,
 } from '../vocab/vocabCatalogHelpers';
-import { CARD_TYPE_LABELS } from './FsrsDeckExplorer';
+import {
+  CARD_TYPE_LABELS,
+  resolveDeckCardSemanticToken,
+} from './FsrsDeckExplorer';
 
 export function canPlayFsrsFrontAudio(params: {
   flipped: boolean;
@@ -89,7 +107,7 @@ function renderHighlightedWordInSentence(sentence: string, targetWord?: string):
     part.toLowerCase() === clean.toLowerCase() ? (
       <mark
         key={`${part}_${idx}`}
-        className="px-1 rounded bg-blue-600/12 text-blue-700 dark:text-blue-300 font-bold"
+        className="px-1 rounded-sm bg-[var(--brand-subtle)] text-[var(--brand-text)] font-semibold"
       >
         {part}
       </mark>
@@ -629,56 +647,94 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
   ]);
 
   const gradePreviews = currentCard && flipped ? previewCardGrades(currentCard) : null;
+  const currentSemanticToken = currentCard
+    ? resolveDeckCardSemanticToken(currentCard)
+    : SEMANTIC_TOKENS.core_word;
+  const hasCjkPrompt = Boolean(
+    currentCard && /[\u4e00-\u9fff]/.test(currentCard.snapshot.prompt)
+  );
 
   return (
-    <div className="space-y-4">
+    <div className="max-w-2xl mx-auto space-y-5">
       {/* Daily New-Card Quota & Backlog Overload Protection Banner */}
       <div
         data-fsrs-quota-banner="true"
         data-fsrs-backlog-overloaded={isBacklogOverloaded ? 'true' : 'false'}
-        className={`px-4 py-2.5 rounded-2xl border text-xs flex flex-wrap items-center justify-between gap-2 ${
+        className={`px-4 py-3 rounded-2xl border text-xs flex flex-wrap items-center justify-between gap-2 ${
           isBacklogOverloaded
-            ? 'border-amber-500/40 bg-amber-50/70 dark:bg-amber-950/20 text-amber-900 dark:text-amber-200'
-            : 'border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300'
+            ? 'border-[var(--status-warning)]/40 bg-[var(--surface-card)] text-[var(--ink-primary)]'
+            : 'border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
         }`}
       >
         {isBacklogOverloaded ? (
-          <div className="font-semibold">
-            ⚠️ 逾期积压 <strong>{deckOverview.dueToday}</strong> 张（超过 {FSRS_BACKLOG_OVERLOAD_THRESHOLD} 张保护线）：今日复习时长已自动扩容，并暂停当日新卡入库建议，请优先消化存量卡片。
+          <div className="inline-flex items-start gap-2 font-medium leading-relaxed">
+            <AlertTriangle
+              className="w-4 h-4 stroke-[1.75] text-[var(--status-warning)] shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+            <span>
+              逾期积压 <strong className="font-semibold">{deckOverview.dueToday}</strong> 张（超过{' '}
+              {FSRS_BACKLOG_OVERLOAD_THRESHOLD} 张保护线）：今日复习时长已自动扩容，并暂停当日新卡入库建议，请优先消化存量卡片。
+            </span>
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
-            <span>
-              📊 今日新卡建议配额：已入库{' '}
-              <strong className="font-mono text-slate-900 dark:text-white">
-                {todayNewCardsEnrolled} / {effectiveNewCardsQuota}
-              </strong>{' '}
-              张
+            <span className="inline-flex items-center gap-1.5">
+              <Layers
+                className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                今日新卡建议配额：已入库{' '}
+                <strong className="font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
+                  {todayNewCardsEnrolled} / {effectiveNewCardsQuota}
+                </strong>{' '}
+                张
+              </span>
             </span>
             {todayNewCardsEnrolled >= effectiveNewCardsQuota && (
-              <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-secondary)] font-medium text-xs">
                 今日配额已满 · 建议先巩固到期卡片
               </span>
             )}
           </div>
         )}
-        <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-400">
-          <Keyboard className="w-3.5 h-3.5" />
-          <span>快捷键：Space 翻面 · 1-4 评分 · Cmd/Ctrl+Z 撤销</span>
+        <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+          <Keyboard className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+          <span>Space 翻面 · 1-4 评分 · Cmd/Ctrl+Z 撤销</span>
         </span>
       </div>
 
       {showBatchSummary ? (
         <div
           data-fsrs-batch-summary="true"
-          className="p-6 sm:p-8 rounded-3xl border border-emerald-500/35 bg-emerald-500/8 text-center space-y-4"
+          className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-9 text-center space-y-4"
         >
-          <div className="text-2xl font-extrabold">🎉 本轮复习完成！</div>
-          <div className="text-sm text-slate-600 dark:text-slate-300">
-            本批共复习 <strong data-fsrs-batch-done="true">{batchDone}</strong> 张，准确提取{' '}
-            <strong data-fsrs-batch-correct="true">{batchCorrect}</strong> 张
+          <CheckCircle2
+            className="w-7 h-7 stroke-[1.75] text-[var(--status-success)] mx-auto"
+            aria-hidden="true"
+          />
+          <div className="text-xl sm:text-2xl font-semibold text-[var(--ink-primary)]">
+            本轮复习完成
           </div>
-          <div className="flex flex-wrap justify-center gap-2.5">
+          <div className="text-sm text-[var(--ink-secondary)]">
+            本批共复习{' '}
+            <strong
+              data-fsrs-batch-done="true"
+              className="font-semibold text-[var(--ink-primary)] tabular-nums"
+            >
+              {batchDone}
+            </strong>{' '}
+            张，准确提取{' '}
+            <strong
+              data-fsrs-batch-correct="true"
+              className="font-semibold text-[var(--ink-primary)] tabular-nums"
+            >
+              {batchCorrect}
+            </strong>{' '}
+            张
+          </div>
+          <div className="flex flex-wrap justify-center gap-2.5 pt-1">
             <button
               type="button"
               onClick={() => {
@@ -688,7 +744,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                 setShowBatchSummary(false);
                 onRefreshNowCutoff(Date.now());
               }}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-bold"
+              className="min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
             >
               继续下一批
             </button>
@@ -697,16 +753,17 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                 type="button"
                 data-fsrs-undo-btn="true"
                 onClick={() => void handleUndo()}
-                className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold"
+                className="min-h-[46px] px-4 py-2.5 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-sm font-medium inline-flex items-center gap-1.5 transition"
               >
-                撤销上一张
+                <RotateCcw className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                <span>撤销上一张</span>
               </button>
             )}
             {onAdvanceFlow && (
               <button
                 type="button"
                 onClick={onAdvanceFlow}
-                className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold"
+                className="min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-sm font-medium transition"
               >
                 返回今日计划
               </button>
@@ -714,24 +771,34 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
           </div>
         </div>
       ) : !currentCard ? (
-        <div className="p-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center space-y-3">
-          <div className="text-3xl">{deckOverview.total === 0 ? '🌱' : '✅'}</div>
-          <div className="text-base font-extrabold">
+        <div className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-9 text-center space-y-3">
+          {deckOverview.total === 0 ? (
+            <BookOpen
+              className="w-7 h-7 stroke-[1.75] text-[var(--ink-muted)] mx-auto"
+              aria-hidden="true"
+            />
+          ) : (
+            <CheckCircle2
+              className="w-7 h-7 stroke-[1.75] text-[var(--status-success)] mx-auto"
+              aria-hidden="true"
+            />
+          )}
+          <div className="text-base sm:text-lg font-semibold text-[var(--ink-primary)]">
             {deckOverview.total === 0
               ? '你的复习本还是空的'
-              : '今日到期卡片已全部清空！'}
+              : '今日到期卡片已全部清空'}
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+          <p className="text-sm text-[var(--ink-secondary)] max-w-md mx-auto leading-relaxed">
             {deckOverview.total === 0
               ? '先去「英语基础 → 词汇与词块工坊」筛选生词加入复习本，或做 1 节拼写与语法纠错练习自动沉淀要点卡。'
               : `下次复习预计在：${formatNextDueLabel(deckOverview.nextDueMs, nowCutoff)}`}
           </p>
-          <div className="flex flex-wrap justify-center gap-2 pt-2">
+          <div className="flex flex-wrap justify-center gap-2.5 pt-2">
             {onGoVocabLadder && !isBacklogOverloaded && (
               <button
                 type="button"
                 onClick={onGoVocabLadder}
-                className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold"
+                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
               >
                 去词汇工坊选词加入
               </button>
@@ -743,7 +810,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                   setPracticeAhead(true);
                   setBatchQueueIds(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold"
+                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-sm font-medium transition"
               >
                 提前加练 10 张（不改原复习期）
               </button>
@@ -758,36 +825,40 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
           onCommitGrade={handleCommitConceptGrade}
         />
       ) : (
-        <div className="rounded-3xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5 shadow-xs">
+        <div className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-9 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`px-2.5 py-1 rounded-full border font-bold ${
-                  currentCard.cardType === 'colloc'
-                    ? SEMANTIC_TOKENS.collocation.badgeCls
-                    : SEMANTIC_TOKENS.core_word.badgeCls
-                }`}
-              >
-                {CARD_TYPE_LABELS[currentCard.cardType] || '词卡'}
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                <span
+                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${currentSemanticToken.dotCls}`}
+                  aria-hidden="true"
+                />
+                <span>{CARD_TYPE_LABELS[currentCard.cardType] || currentSemanticToken.label}</span>
               </span>
-              <span data-fsrs-batch-progress="true" className="text-slate-500">
+              <span
+                data-fsrs-batch-progress="true"
+                className="text-xs text-[var(--ink-muted)] tabular-nums"
+              >
                 本批 {batchDone + 1} / {batchDone + activeQueue.length}
                 {!isUnexpiredAheadCard && deckOverview.dueToday > batchDone + activeQueue.length
                   ? `（今日共 ${deckOverview.dueToday} 张到期，每批 15 张）`
                   : ''}
                 {batchDone > 0 && (
-                  <span data-fsrs-live-correct="true" className="ml-1.5 font-mono">
+                  <span
+                    data-fsrs-live-correct="true"
+                    className="ml-1.5 font-mono text-[var(--ink-secondary)]"
+                  >
                     · 准确 {batchCorrect}/{batchDone}
                   </span>
                 )}
               </span>
               {isTypingStage && effectiveSpellingTier && (
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
+                <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
                   {spellingTierLabel(effectiveSpellingTier).badge}
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {!flipped && currentCard.cardType === 'colloc' && (
                 <button
                   type="button"
@@ -796,13 +867,14 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                     setCollocTypingMode((prev) => !prev);
                     setTyped('');
                   }}
-                  className={`px-2.5 py-1 rounded-lg border text-xs font-bold transition ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[10px] border text-xs font-medium transition ${
                     collocTypingMode
-                      ? 'border-blue-600 bg-blue-600/10 text-blue-700 dark:text-blue-300'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-500'
+                      ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]'
                   }`}
                 >
-                  {collocTypingMode ? '切回脑中回想翻面' : '⌨️ 三阶拼打默写'}
+                  <Keyboard className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>{collocTypingMode ? '切回脑中回想翻面' : '三阶拼打默写'}</span>
                 </button>
               )}
               {undoStack.length > 0 && (
@@ -810,9 +882,10 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                   type="button"
                   data-fsrs-undo-btn="true"
                   onClick={() => void handleUndo()}
-                  className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-blue-500"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] transition"
                 >
-                  撤销上一张
+                  <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>撤销上一张</span>
                 </button>
               )}
               {showFrontSpeakButton && (
@@ -820,9 +893,9 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                   type="button"
                   data-fsrs-speak-btn="true"
                   onClick={speakCurrent}
-                  className="px-3 py-1 rounded-lg bg-blue-600/10 hover:bg-blue-600/15 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1 transition"
+                  className="px-3 py-1.5 rounded-[10px] bg-[var(--surface-inset)] hover:bg-[var(--brand-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1.5 transition"
                 >
-                  <Volume2 className="w-3.5 h-3.5" />
+                  <Volume2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                   <span>
                     {currentCard.cardType === 'colloc' || currentCard.cardType === 'sentence'
                       ? '读表达'
@@ -834,13 +907,19 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
           </div>
 
           {/* Prompt Front Face (Strictly Anti-Spoiler!) */}
-          <div data-no-lookup={!flipped ? 'true' : undefined} className="space-y-3">
+          <div data-no-lookup={!flipped ? 'true' : undefined} className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              <div
+                className={
+                  hasCjkPrompt
+                    ? 'text-2xl sm:text-[28px] font-semibold tracking-tight text-[var(--ink-primary)] leading-snug'
+                    : 'font-editorial-serif text-3xl sm:text-[34px] font-semibold tracking-tight text-[var(--ink-primary)] leading-tight'
+                }
+              >
                 {currentCard.snapshot.prompt}
               </div>
               {!flipped && (
-                <span className="text-[11px] font-semibold text-slate-400">
+                <span className="text-xs font-medium text-[var(--ink-muted)]">
                   {isEnglishPromptCard
                     ? '看英文与例句，在脑中回想中文意思'
                     : isTypingStage
@@ -857,9 +936,9 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
               !isSentenceBuildCard && (
                 <div
                   data-fsrs-context-sentence="true"
-                  className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex items-start justify-between gap-3"
+                  className="border-l-2 border-[var(--border-strong)] pl-4 py-0.5 flex items-start justify-between gap-3"
                 >
-                  <div className="font-serif text-sm text-slate-700 dark:text-slate-200 leading-relaxed min-w-0">
+                  <div className="font-editorial-serif italic text-[17px] leading-relaxed text-[var(--ink-secondary)] min-w-0">
                     {flipped || isEnglishPromptCard
                       ? renderHighlightedWordInSentence(
                           currentCard.snapshot.contextSentence ||
@@ -882,9 +961,9 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                         type="button"
                         data-fsrs-speak-sentence="true"
                         onClick={speakContextSentence}
-                        className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 inline-flex items-center gap-1 shrink-0 transition"
+                        className="px-2.5 py-1.5 rounded-[10px] bg-[var(--surface-inset)] hover:bg-[var(--brand-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1 shrink-0 transition"
                       >
-                        <Volume2 className="w-3 h-3" />
+                        <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                         <span>听例句</span>
                       </button>
                     )}
@@ -895,15 +974,15 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
             {!flipped && isTypingStage && stageScaffold && (
               <div
                 data-fsrs-spelling-stage={stageScaffold.stageCode}
-                className="p-3.5 rounded-xl bg-blue-50/65 dark:bg-blue-950/25 border border-blue-500/25 space-y-1.5"
+                className="px-4 py-3 rounded-[10px] bg-[var(--surface-inset)] space-y-1.5"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                  <span className="font-extrabold text-blue-700 dark:text-blue-300">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-medium text-[var(--ink-secondary)]">
                     {spellingTierLabel(stageScaffold.tier).badge} · 三阶拼写舞台
                   </span>
                   <span
                     data-fsrs-spelling-stage-meta="true"
-                    className="font-mono font-semibold text-slate-600 dark:text-slate-300"
+                    className="font-mono font-medium text-[var(--ink-muted)] tabular-nums"
                   >
                     {stageScaffold.metaText}
                   </span>
@@ -911,7 +990,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                 {stageScaffold.slotsText && (
                   <div
                     data-fsrs-spelling-stage-slots="true"
-                    className="font-mono text-sm sm:text-base font-bold tracking-wider text-slate-900 dark:text-white select-none"
+                    className="font-mono text-sm sm:text-base font-semibold tracking-wider text-[var(--ink-primary)] select-none"
                   >
                     {stageScaffold.slotsText}
                   </div>
@@ -926,31 +1005,33 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowSpellHint((v) => !v)}
-                    className="text-xs font-bold text-amber-700 dark:text-amber-300 underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] underline underline-offset-4 transition"
                   >
-                    {showSpellHint ? '隐藏首字母应急提示' : 'L3 卡壳？点此查看首字母线索'}
+                    <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>{showSpellHint ? '隐藏首字母应急提示' : 'L3 卡壳？点此查看首字母线索'}</span>
                   </button>
                 )}
                 {!isTypingStage && currentCard.snapshot.clozePattern && (
                   <button
                     type="button"
                     onClick={() => setShowClozeHint((v) => !v)}
-                    className="text-xs font-bold text-amber-700 dark:text-amber-300 underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] underline underline-offset-4 transition"
                   >
-                    {showClozeHint ? '隐藏首字母线索' : '需要首字母线索？点此查看'}
+                    <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>{showClozeHint ? '隐藏首字母线索' : '需要首字母线索？点此查看'}</span>
                   </button>
                 )}
               </div>
             )}
 
             {!flipped && showSpellHint && isTypingStage && effectiveSpellingTier === 3 && (
-              <div className="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-500/30 font-mono text-sm tracking-widest text-amber-900 dark:text-amber-200">
+              <div className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 py-1 font-mono text-sm tracking-widest text-[var(--ink-primary)]">
                 {formatMaskedWordHint(currentCard.snapshot.answers[0])}
               </div>
             )}
 
             {!flipped && showClozeHint && !isTypingStage && currentCard.snapshot.clozePattern && (
-              <div className="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-500/30 font-mono text-sm text-amber-900 dark:text-amber-200">
+              <div className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 py-1 font-mono text-sm text-[var(--ink-primary)]">
                 {currentCard.snapshot.clozePattern}
               </div>
             )}
@@ -959,7 +1040,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
           {/* Input / Flip Control */}
           {!flipped ? (
             isTypingStage ? (
-              <div className="space-y-3">
+              <div className="pt-2 border-t border-[var(--border-hairline)] space-y-3">
                 <div className="flex items-center gap-2">
                   <input
                     ref={inputRef}
@@ -979,14 +1060,16 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                       }
                     }}
                     placeholder="凭记忆输入完整拼写（回车校验）..."
-                    className={`flex-1 px-4 py-3 rounded-xl border bg-slate-50 dark:bg-slate-950 font-mono text-base ${
-                      shakeError ? 'border-rose-500 animate-shake' : 'border-slate-300 dark:border-slate-700'
+                    className={`flex-1 min-h-[46px] px-4 py-2.5 rounded-[10px] border bg-[var(--surface-card)] font-mono text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-text)] ${
+                      shakeError
+                        ? 'border-[var(--status-danger)] animate-shake'
+                        : 'border-[var(--border-strong)]'
                     }`}
                   />
                   <button
                     type="button"
                     onClick={() => void handleCheckSpelling()}
-                    className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold"
+                    className="min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
                   >
                     校验
                   </button>
@@ -1004,7 +1087,10 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                 )}
               </div>
             ) : isSentenceBuildCard ? (
-              <div className="space-y-3" data-fsrs-sentence-build-front="true">
+              <div
+                className="pt-2 border-t border-[var(--border-hairline)] space-y-3"
+                data-fsrs-sentence-build-front="true"
+              >
                 <textarea
                   rows={2}
                   data-fsrs-sb-optional-input="true"
@@ -1017,36 +1103,38 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                     }
                   }}
                   placeholder="可选练习：试着输入你的英文造句（回车直接翻面核对，也可留空在脑中回译后自评）..."
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-serif text-sm sm:text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-3 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-base text-[var(--ink-primary)] placeholder:font-sans placeholder:text-sm placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-text)]"
                 />
                 <button
                   type="button"
                   data-fsrs-sb-flip-btn="true"
                   onClick={handleFlipRecall}
-                  className="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm transition"
+                  className="w-full min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
                 >
                   翻面对照双版参考句并自评
                 </button>
               </div>
             ) : (
-              <button
-                type="button"
-                data-fsrs-flip-btn="true"
-                onClick={handleFlipRecall}
-                className="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm transition"
-              >
-                先在脑中提取，点此翻面核对答案
-              </button>
+              <div className="pt-2 border-t border-[var(--border-hairline)]">
+                <button
+                  type="button"
+                  data-fsrs-flip-btn="true"
+                  onClick={handleFlipRecall}
+                  className="w-full min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
+                >
+                  先在脑中提取，点此翻面核对答案
+                </button>
+              </div>
             )
           ) : (
             /* Back Face (Post-Reveal Only: Answer + Root Breakdown + Word Passport Encounters) */
-            <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800 animate-fade-up">
+            <div className="space-y-5 pt-6 border-t border-[var(--border-hairline)] animate-fade-up">
               {isSentenceBuildCard ? (
-                <div data-fsrs-sentence-build-back="true" className="space-y-3">
+                <div data-fsrs-sentence-build-back="true" className="space-y-4">
                   {typed.trim() && (
-                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-1.5">
-                      <div className="font-bold text-slate-500">你的回译练习：</div>
-                      <div className="font-serif text-sm text-slate-900 dark:text-white">
+                    <div className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 space-y-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      <div className="text-xs font-medium text-[var(--ink-muted)]">你的回译练习</div>
+                      <div className="font-editorial-serif text-[17px] text-[var(--ink-primary)]">
                         {typed.trim()}
                       </div>
                       {currentCard.snapshot.requiredPatterns &&
@@ -1061,32 +1149,33 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                               '',
                             keySkeleton: currentCard.snapshot.word,
                           });
-                          const toneCls =
+                          const statusColor =
                             evalRes.tier === 'hit'
-                              ? 'bg-emerald-500/12 text-emerald-800 dark:text-emerald-200 border-emerald-500/30'
+                              ? 'text-[var(--status-success)]'
                               : evalRes.tier === 'partial'
-                                ? 'bg-amber-500/12 text-amber-800 dark:text-amber-200 border-amber-500/30'
-                                : 'bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700';
+                                ? 'text-[var(--status-warning)]'
+                                : 'text-[var(--ink-secondary)]';
                           return (
-                            <div
-                              data-fsrs-sb-eval="true"
-                              className={`p-2.5 rounded-lg border text-xs space-y-0.5 ${toneCls}`}
-                            >
-                              <div className="font-extrabold">
+                            <div data-fsrs-sb-eval="true" className="pt-1 text-xs space-y-0.5">
+                              <div className={`font-semibold ${statusColor}`}>
                                 骨架提示：{evalRes.label}（仅供参考，不限制下方自评）
                               </div>
-                              <div className="opacity-90">{evalRes.summary}</div>
+                              <div className="text-[var(--ink-secondary)]">{evalRes.summary}</div>
                             </div>
                           );
                         })()}
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                    <div className="p-3.5 rounded-xl border border-blue-500/25 bg-blue-50/45 dark:bg-blue-950/20 space-y-1.5">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="border-l-2 border-[var(--brand-text)]/50 pl-3.5 space-y-1.5">
                       <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-extrabold text-blue-800 dark:text-blue-200">
-                          💬 日常自然版 (Natural)
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink-primary)]">
+                          <MessageSquare
+                            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]"
+                            aria-hidden="true"
+                          />
+                          <span>日常自然版 (Natural)</span>
                         </span>
                         <button
                           type="button"
@@ -1097,22 +1186,26 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                               accent: profile?.accent || 'en-GB',
                             })
                           }
-                          className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold inline-flex items-center gap-1"
+                          className="px-2.5 py-1 rounded-[10px] bg-[var(--surface-inset)] hover:bg-[var(--brand-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1 transition"
                         >
-                          <Volume2 className="w-3 h-3 text-blue-600" />
+                          <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                           <span>朗读</span>
                         </button>
                       </div>
-                      <div className="font-serif text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+                      <div className="font-editorial-serif italic text-[17px] leading-relaxed text-[var(--ink-secondary)]">
                         {currentCard.snapshot.answers[0]}
                       </div>
                     </div>
 
                     {currentCard.snapshot.answers[1] && (
-                      <div className="p-3.5 rounded-xl border border-indigo-500/25 bg-indigo-50/45 dark:bg-indigo-950/20 space-y-1.5">
+                      <div className="border-l-2 border-[var(--border-strong)] pl-3.5 space-y-1.5">
                         <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-extrabold text-indigo-800 dark:text-indigo-200">
-                            📝 正式书面版 (Formal)
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink-primary)]">
+                            <FileText
+                              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]"
+                              aria-hidden="true"
+                            />
+                            <span>正式书面版 (Formal)</span>
                           </span>
                           <button
                             type="button"
@@ -1123,49 +1216,52 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                                 accent: profile?.accent || 'en-GB',
                               })
                             }
-                            className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold inline-flex items-center gap-1"
+                            className="px-2.5 py-1 rounded-[10px] bg-[var(--surface-inset)] hover:bg-[var(--brand-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1 transition"
                           >
-                            <Volume2 className="w-3 h-3 text-indigo-600" />
+                            <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                             <span>朗读</span>
                           </button>
                         </div>
-                        <div className="font-serif text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+                        <div className="font-editorial-serif italic text-[17px] leading-relaxed text-[var(--ink-secondary)]">
                           {currentCard.snapshot.answers[1]}
                         </div>
                       </div>
                     )}
                   </div>
 
-                  <div className="text-xs text-slate-600 dark:text-slate-300">
-                    <span className="font-bold">核心骨架：</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">
+                  <div className="text-xs text-[var(--ink-secondary)]">
+                    <span className="font-medium text-[var(--ink-muted)]">核心骨架：</span>
+                    <span className="font-mono font-semibold text-[var(--ink-primary)]">
                       {currentCard.snapshot.word}
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-wrap items-baseline gap-2.5">
-                  <span className="text-2xl font-extrabold font-serif text-slate-900 dark:text-white">
-                    {currentCard.snapshot.answers[0]}
-                  </span>
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-baseline gap-2.5">
+                    <span className="font-editorial-serif text-3xl sm:text-[34px] font-semibold tracking-tight text-[var(--ink-primary)]">
+                      {currentCard.snapshot.answers[0]}
+                    </span>
+                    {currentCard.snapshot.pos && (
+                      <span className="text-xs px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-muted)] font-medium">
+                        {currentCard.snapshot.pos}
+                      </span>
+                    )}
+                    {liveSyllables && (
+                      <span
+                        data-fsrs-syllables-back="true"
+                        title="按音节拆分记忆拼写（大写表示主重读音节）"
+                        className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono font-medium"
+                      >
+                        <Scissors className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                        <span>{liveSyllables}</span>
+                      </span>
+                    )}
+                  </div>
                   {currentCard.snapshot.phonetic && (
-                    <span className="text-sm font-mono text-slate-500">
+                    <div className="text-xs font-mono text-[var(--ink-muted)]">
                       {currentCard.snapshot.phonetic}
-                    </span>
-                  )}
-                  {liveSyllables && (
-                    <span
-                      data-fsrs-syllables-back="true"
-                      title="按音节拆分记忆拼写（大写表示主重读音节）"
-                      className="text-xs px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/25 text-violet-700 dark:text-violet-300 font-mono font-bold"
-                    >
-                      ✂️ {liveSyllables}
-                    </span>
-                  )}
-                  {currentCard.snapshot.pos && (
-                    <span className="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                      {currentCard.snapshot.pos}
-                    </span>
+                    </div>
                   )}
                 </div>
               )}
@@ -1183,7 +1279,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                 return (
                   <div
                     data-fsrs-back-meaning="true"
-                    className="text-sm font-semibold text-slate-700 dark:text-slate-200"
+                    className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 text-sm leading-relaxed text-[var(--ink-secondary)] font-medium"
                   >
                     {extraMeaning}
                   </div>
@@ -1191,9 +1287,9 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
               })()}
 
               {diffResult && !spellOk && (
-                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300">
-                  拼写差异：你输入了 <span className="font-mono font-bold">{typed || '(空)'}</span>，标准拼写为{' '}
-                  <span className="font-mono font-bold">{currentCard.snapshot.answers[0]}</span>
+                <div className="border-l-2 border-[var(--status-danger)] pl-3.5 py-0.5 text-sm leading-relaxed text-[var(--status-danger)]">
+                  拼写差异：你输入了 <span className="font-mono font-semibold">{typed || '(空)'}</span>，标准拼写为{' '}
+                  <span className="font-mono font-semibold">{currentCard.snapshot.answers[0]}</span>
                 </div>
               )}
 
@@ -1201,18 +1297,24 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
               {(currentCard.snapshot.rootFormula || liveRootInfo) && (
                 <div
                   data-fsrs-root-back="true"
-                  className="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-500/25 text-xs space-y-1"
+                  className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 text-sm leading-relaxed text-[var(--ink-secondary)] space-y-1"
                 >
-                  <div className="font-extrabold text-indigo-700 dark:text-indigo-300">
-                    🧬 词根拆解：
-                    {liveRootInfo
-                      ? `${liveRootInfo.root}（${liveRootInfo.meaningZh}）· ${liveRootInfo.formula}`
-                      : currentCard.snapshot.rootFormula}
+                  <div className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-primary)]">
+                    <GitBranch
+                      className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      词根拆解：
+                      {liveRootInfo
+                        ? `${liveRootInfo.root}（${liveRootInfo.meaningZh}）· ${liveRootInfo.formula}`
+                        : currentCard.snapshot.rootFormula}
+                    </span>
                   </div>
                   {((liveRootInfo?.siblings && liveRootInfo.siblings.length > 0) ||
                     (currentCard.snapshot.rootSiblings &&
                       currentCard.snapshot.rootSiblings.length > 0)) && (
-                    <div className="text-slate-600 dark:text-slate-300">
+                    <div className="text-xs text-[var(--ink-muted)]">
                       同根高频词：
                       {(liveRootInfo?.siblings && liveRootInfo.siblings.length > 0
                         ? liveRootInfo.siblings
@@ -1226,13 +1328,17 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
               {/* Multi-context Word Passport encounters + optional mySentence (strictly post-flip) */}
               <div
                 data-fsrs-word-passport="true"
-                className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-2.5"
+                className="pt-4 border-t border-[var(--border-hairline)] text-xs space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                    <span>📖 例句记录</span>
+                  <div className="font-medium text-[var(--ink-primary)] flex items-center gap-1.5">
+                    <BookOpen
+                      className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]"
+                      aria-hidden="true"
+                    />
+                    <span>例句记录</span>
                     {currentCard.snapshot.encounters && currentCard.snapshot.encounters.length > 0 && (
-                      <span className="px-1.5 py-0.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono text-[10px]">
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-muted)] font-mono text-xs tabular-nums">
                         {currentCard.snapshot.encounters.length} / 5 语境
                       </span>
                     )}
@@ -1245,9 +1351,9 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                       }
                       setShowMySentenceEditor((v) => !v);
                     }}
-                    className="px-2.5 py-1 rounded-lg border border-blue-500/35 bg-blue-500/8 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1 hover:bg-blue-500/15 transition"
+                    className="px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5 transition"
                   >
-                    <PenLine className="w-3 h-3" />
+                    <PenLine className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>
                       {showMySentenceEditor
                         ? '收起造句区'
@@ -1259,21 +1365,23 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                 </div>
 
                 {currentCard.snapshot.encounters && currentCard.snapshot.encounters.length > 0 ? (
-                  <div className="space-y-1.5">
+                  <div className="divide-y divide-[var(--border-hairline)]">
                     {currentCard.snapshot.encounters.map((enc, idx) => (
                       <div
                         key={`${enc.addedAt}_${idx}`}
-                        className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 leading-relaxed"
+                        className="py-2 first:pt-0 last:pb-0 leading-relaxed flex flex-wrap items-baseline gap-2"
                       >
-                        <span className="inline-block px-1.5 py-0.5 mr-1.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 font-semibold text-[10px]">
+                        <span className="inline-block px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-muted)] font-medium text-xs shrink-0">
                           {enc.sourceLabel}
                         </span>
-                        <span>{enc.sentence}</span>
+                        <span className="font-editorial-serif italic text-[16px] text-[var(--ink-secondary)]">
+                          {enc.sentence}
+                        </span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="text-[11px] text-slate-500">
+                  <div className="text-xs text-[var(--ink-muted)]">
                     在阅读、听力、词根或导入的文章里查词/收词时，会自动把原句存到这里（最多保留最近 5 条）。
                   </div>
                 )}
@@ -1281,29 +1389,32 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                 {currentCard.snapshot.mySentence && !showMySentenceEditor && (
                   <div
                     data-fsrs-my-sentence="true"
-                    className="p-2.5 rounded-lg bg-emerald-500/8 border border-emerald-500/25 text-slate-700 dark:text-slate-200 space-y-1"
+                    className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 space-y-1"
                   >
-                    <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-                      ✍️ 我的自造例句
+                    <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)]">
+                      <PenLine className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>我的自造例句</span>
                     </div>
-                    <div className="leading-relaxed">{currentCard.snapshot.mySentence}</div>
+                    <div className="font-editorial-serif italic text-[17px] leading-relaxed text-[var(--ink-secondary)]">
+                      {currentCard.snapshot.mySentence}
+                    </div>
                   </div>
                 )}
 
                 {showMySentenceEditor && (
                   <div
                     data-fsrs-my-sentence-editor="true"
-                    className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-blue-500/30 space-y-2.5"
+                    className="pt-2 space-y-2.5"
                   >
                     <textarea
                       rows={2}
                       value={mySentenceDraft}
                       onChange={(e) => setMySentenceDraft(e.target.value)}
                       placeholder={`试着用 "${currentCard.snapshot.word}" 写一句贴合你工作/生活/考试话题的英文例句...`}
-                      className="w-full p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500"
+                      className="w-full p-3 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-base text-[var(--ink-primary)] placeholder:font-sans placeholder:text-xs placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-text)]"
                     />
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-xs text-[var(--ink-muted)]">
                         可选自造句会随本地备份完整导出，翻面前绝不剧透
                       </span>
                       <button
@@ -1323,7 +1434,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                             setSavingMySentence(false);
                           }
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold disabled:opacity-40"
+                        className="px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium transition disabled:opacity-40"
                       >
                         {savingMySentence ? '保存中...' : '保存我的例句'}
                       </button>
@@ -1332,20 +1443,20 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                       key={`review_harper_${currentCard.cardId}`}
                       text={mySentenceDraft}
                       compact
-                      buttonLabel="🔍 Harper 检查我的造句"
+                      buttonLabel="Harper 检查我的造句"
                     />
                   </div>
                 )}
               </div>
 
-              {/* FSRS Grade Buttons */}
+              {/* Calm Monochrome Recall 4-Button Grid (§1.3) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
                 {(
                   [
-                    { r: 1 as const, label: '1 · 忘记 (Again)', cls: 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300' },
-                    { r: 2 as const, label: '2 · 模糊 (Hard)', cls: 'border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300' },
-                    { r: 3 as const, label: '3 · 记得 (Good)', cls: 'border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300' },
-                    { r: 4 as const, label: '4 · 秒答 (Easy)', cls: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' },
+                    { r: 1 as const, label: '忘记 (Again)' },
+                    { r: 2 as const, label: '模糊 (Hard)' },
+                    { r: 3 as const, label: '记得 (Good)' },
+                    { r: 4 as const, label: '秒答 (Easy)' },
                   ]
                 ).map((btn) => {
                   const allowed = allowedRatings.includes(btn.r);
@@ -1357,10 +1468,19 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                       data-fsrs-grade-btn={btn.r}
                       disabled={!allowed}
                       onClick={() => void handleGrade(btn.r)}
-                      className={`p-3 rounded-xl border text-xs font-extrabold transition disabled:opacity-30 ${btn.cls}`}
+                      className="min-h-[52px] px-2 py-2 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] flex flex-col items-center justify-center gap-0.5 transition disabled:opacity-35"
                     >
-                      <div>{btn.label}</div>
-                      {hint && <div className="text-[10px] font-mono opacity-80 mt-0.5">{hint}</div>}
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-primary)]">
+                        <kbd className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
+                          {btn.r}
+                        </kbd>
+                        <span>{btn.label}</span>
+                      </span>
+                      {hint && (
+                        <span className="tabular-nums font-mono text-[11px] sm:text-xs text-[var(--ink-muted)]">
+                          {hint}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -1369,10 +1489,11 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                 <button
                   type="button"
                   data-fsrs-curve-link="true"
-                  onClick={() => navigateHash('#/settings/about?section=fsrs')}
-                  className="text-[11px] text-slate-400 hover:text-blue-600 dark:text-slate-500 dark:hover:text-blue-400 transition"
+                  onClick={() => navigateHash(buildMeHash('guide', { section: 'fsrs' }))}
+                  className="inline-flex items-center gap-1 text-xs text-[var(--ink-muted)] hover:text-[var(--brand-text)] transition"
                 >
-                  这些复习间隔是怎么算出来的？查看 FSRS 遗忘曲线原理 →
+                  <span>这些复习间隔是怎么算出来的？查看 FSRS 遗忘曲线原理</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 </button>
               </div>
             </div>

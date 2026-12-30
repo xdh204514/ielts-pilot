@@ -109,7 +109,7 @@ export interface MeHubViewProps {
 
 const ME_TABS: ReadonlyArray<{
   id: MeTabId;
-  Icon: React.ComponentType<{ className?: string }>;
+  Icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
   label: string;
 }> = [
   { id: 'overview', Icon: BarChart3, label: '成长总览' },
@@ -254,43 +254,58 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
   const showAccountBackupDot = !aiStatus.isCloudLoggedIn && backupOverdue;
 
   return (
-    <div className="space-y-6" data-me-hub-tab={activeTab}>
-      {/* Top 4-Tab Bar (§2.1: zero promo banner, lucide linear icons w-4 h-4 stroke-[1.85], zero system Emoji) */}
-      <div className="border-b border-[var(--border-hairline)] overflow-x-auto">
-        <div className="flex items-center gap-1 min-w-max" role="tablist" aria-label="我的分区导航">
-          {ME_TABS.map((t) => {
-            const active = activeTab === t.id;
-            const TabIcon = t.Icon;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                data-me-tab={t.id}
-                onClick={() => handleSelectTab(t.id)}
-                className={`px-3.5 py-3 text-sm font-bold flex items-center gap-2 border-b-2 -mb-px transition whitespace-nowrap ${
-                  active
-                    ? 'border-blue-600 text-blue-600 dark:text-blue-400'
-                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
-              >
-                <TabIcon className="w-4 h-4 stroke-[1.85] shrink-0" />
-                <span>{t.label}</span>
-                {t.id === 'account' && showAccountBackupDot && (
-                  <span
-                    data-me-account-amber-dot="true"
-                    title="纯离线模式已超过 14 天未导出备份，建议备份或登录云同步"
-                    className="w-2 h-2 rounded-full bg-amber-500 shrink-0"
-                  />
-                )}
-              </button>
-            );
-          })}
+    <div className="space-y-6 animate-fade-up" data-me-hub-tab={activeTab}>
+      {/* Open Editorial Header & Monochrome Segmented 4-Tab Bar */}
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink-primary)]">
+            我的
+          </h1>
+          <p className="text-sm text-[var(--ink-secondary)]">
+            能力护照、云同步与学习偏好
+          </p>
         </div>
-      </div>
 
-      {/* Tab 1 · 成长总览 (#/me/overview, §2.1 Tab 1) */}
+        <div className="overflow-x-auto">
+          <div
+            className="inline-flex items-center gap-1 rounded-xl bg-[var(--surface-inset)] p-1 min-w-max"
+            role="tablist"
+            aria-label="我的分区导航"
+          >
+            {ME_TABS.map((t) => {
+              const active = activeTab === t.id;
+              const TabIcon = t.Icon;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  data-me-tab={t.id}
+                  onClick={() => handleSelectTab(t.id)}
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-[13.5px] font-medium inline-flex items-center gap-2 transition whitespace-nowrap ${
+                    active
+                      ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  <TabIcon className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+                  <span>{t.label}</span>
+                  {t.id === 'account' && showAccountBackupDot && (
+                    <span
+                      data-me-account-amber-dot="true"
+                      title="纯离线模式已超过 14 天未导出备份，建议备份或登录云同步"
+                      className="w-1.5 h-1.5 rounded-full bg-[var(--status-warning)] shrink-0"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </header>
+
+      {/* Tab 1 · 成长总览 (#/me/overview) */}
       {activeTab === 'overview' && (
         <div className="space-y-5">
           {/* 1. Dual-Axis Capability Passport Card */}
@@ -302,21 +317,21 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <Compass
-                    className="w-4 h-4 stroke-[1.85] text-blue-600 dark:text-blue-400 shrink-0"
+                    className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
                     aria-hidden="true"
                   />
-                  <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                  <h2 className="text-base sm:text-lg font-semibold text-[var(--ink-primary)]">
                     双轴能力护照与水平评估
                   </h2>
                 </div>
-                <p className="text-sm leading-6 text-slate-600 dark:text-slate-300 font-medium tabular-nums">
+                <p className="text-sm leading-relaxed text-[var(--ink-secondary)] font-medium tabular-nums">
                   通用底座 {baseCefr} × {activeTrack.navLabelZh}（目标{' '}
                   {activeTrack.formatTargetScore(targetScore)}）
                 </p>
               </div>
               <span
                 data-me-cat-badge={activeTrackId}
-                className="px-3 py-1 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-mono font-bold tabular-nums shrink-0"
+                className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-mono font-medium tabular-nums shrink-0"
               >
                 {activeTrackId !== 'ielts'
                   ? profile?.catProfile
@@ -339,19 +354,17 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                     <div
                       key={dim}
                       data-me-cat-dim={dim}
-                      className={`p-3.5 rounded-xl ${
-                        isWeak
-                          ? 'border border-amber-500/40 bg-amber-500/8'
-                          : 'bg-[var(--surface-inset)]'
+                      className={`p-3.5 rounded-[10px] bg-[var(--surface-inset)] ${
+                        isWeak ? 'border-l-2 border-[var(--brand-primary)]' : ''
                       }`}
                     >
-                      <div className="font-semibold text-slate-800 dark:text-slate-100 flex items-center justify-between gap-2">
+                      <div className="font-medium text-[var(--ink-primary)] flex items-center justify-between gap-2">
                         <span>{DIM_LABELS[dim]}</span>
-                        <span className="font-mono text-xs font-bold tabular-nums">
+                        <span className="font-mono text-xs font-semibold tabular-nums text-[var(--ink-secondary)]">
                           {isUntested ? '未测' : pct}
                         </span>
                       </div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      <div className="text-xs text-[var(--ink-muted)] mt-1">
                         {isUntested
                           ? '未测'
                           : `${LEVEL_NAMES[lv] || 'A2'}${isWeak ? ' · 优先补强' : ''}`}
@@ -361,7 +374,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 })}
               </div>
             ) : (
-              <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                 完成 3 分钟自适应水平测试后可查看各项能力定位，并自动把已掌握的基础单元标记为免修达标。
               </p>
             )}
@@ -371,12 +384,12 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 type="button"
                 data-me-cat-primary-btn="true"
                 onClick={() => onOpenStageZero('cat_quiz')}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shadow-2xs transition"
+                className="min-h-[42px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition"
               >
                 {profile?.catProfile ? (
-                  <RotateCcw className="w-4 h-4 stroke-[1.85]" />
+                  <RotateCcw className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                 ) : (
-                  <Play className="w-4 h-4 stroke-[1.85]" />
+                  <Play className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                 )}
                 <span>3 分钟水平测试 / 重新校准</span>
               </button>
@@ -384,66 +397,69 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 type="button"
                 data-me-monthly-card-btn="true"
                 onClick={() => setShowMonthlyCard(true)}
-                className="px-3.5 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-card)] hover:border-blue-500/50 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition"
+                className="min-h-[42px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition"
               >
-                <ImageIcon className="w-4 h-4 stroke-[1.85]" />
+                <ImageIcon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                 <span>生成本月复盘存图卡</span>
               </button>
             </div>
           </section>
 
-          {/* 2. 4 Core Accumulation Stat Cards (L1 surface cards, tabular-nums, ADR-05 isolated counts) */}
+          {/* 2. 4 Core Accumulation Stat Cards (Monochrome Editorial Authority, ADR-05 isolated counts) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 text-sm">
-            <div className="p-4 sm:p-5 rounded-2xl surface-card space-y-1">
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="p-4 sm:p-5 rounded-2xl surface-card space-y-1.5">
+              <div className="text-xs font-medium text-[var(--ink-muted)]">
                 连续坚持天数
               </div>
-              <div className="text-2xl font-extrabold font-mono tabular-nums text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-                <Flame className="w-5 h-5 stroke-[1.85] shrink-0" />
+              <div className="text-2xl font-bold font-mono tabular-nums text-[var(--ink-primary)] flex items-center gap-1.5">
+                <Flame
+                  className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                  aria-hidden="true"
+                />
                 <span>{streakDays} 天</span>
               </div>
             </div>
-            <div className="p-4 sm:p-5 rounded-2xl surface-card space-y-1">
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="p-4 sm:p-5 rounded-2xl surface-card space-y-1.5">
+              <div className="text-xs font-medium text-[var(--ink-muted)]">
                 已牢记词卡 (≥21天)
               </div>
-              <div className="text-2xl font-extrabold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+              <div className="text-2xl font-bold font-mono tabular-nums text-[var(--ink-primary)]">
                 {masteredFsrsCount}
               </div>
-              <div className="text-xs text-slate-400 tabular-nums">
+              <div className="text-xs text-[var(--ink-muted)] tabular-nums">
                 已入库共 {allCards.length} 张
               </div>
             </div>
-            <div className="p-4 sm:p-5 rounded-2xl surface-card space-y-1">
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="p-4 sm:p-5 rounded-2xl surface-card space-y-1.5">
+              <div className="text-xs font-medium text-[var(--ink-muted)]">
                 已筛过熟词（独立统计）
               </div>
-              <div className="text-2xl font-extrabold font-mono tabular-nums text-slate-800 dark:text-slate-100">
+              <div className="text-2xl font-bold font-mono tabular-nums text-[var(--ink-primary)]">
                 {screenedKnownCount}
               </div>
-              <div className="text-xs text-slate-400">不计入复习库牢记数</div>
+              <div className="text-xs text-[var(--ink-muted)]">不计入复习库牢记数</div>
             </div>
-            <div className="p-4 sm:p-5 rounded-2xl surface-card space-y-1">
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="p-4 sm:p-5 rounded-2xl surface-card space-y-1.5">
+              <div className="text-xs font-medium text-[var(--ink-muted)]">
                 专项已完成 / 已达标
               </div>
-              <div className="text-2xl font-extrabold font-mono tabular-nums text-blue-600 dark:text-blue-400">
+              <div className="text-2xl font-bold font-mono tabular-nums text-[var(--ink-primary)]">
                 {masteredAtomsCount}
               </div>
             </div>
           </div>
 
-          {/* 3. 28-Day Study Heatmap */}
+          {/* 3. 28-Day Study Heatmap (Monochrome Oxford Ink Scale) */}
           <section className="p-5 sm:p-6 rounded-2xl surface-card space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2">
                 <Calendar
-                  className="w-4 h-4 stroke-[1.85] text-emerald-600 dark:text-emerald-400 shrink-0"
+                  className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
                   aria-hidden="true"
                 />
                 <span>近 28 天学习热力图</span>
-              </div>
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+              </h2>
+              <span className="text-xs text-[var(--ink-muted)]">
                 悬停格子查看当日综合活跃度
               </span>
             </div>
@@ -452,17 +468,21 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 const score = activityMap.get(dk) || 0;
                 const cls =
                   score >= 25
-                    ? 'bg-emerald-600'
+                    ? 'bg-[var(--brand-primary)]'
                     : score >= 10
-                      ? 'bg-emerald-500/75'
+                      ? 'bg-[var(--brand-primary)]/70'
                       : score > 0
-                        ? 'bg-emerald-400/45'
+                        ? 'bg-[var(--brand-primary)]/35'
                         : 'bg-[var(--surface-inset)]';
                 return (
                   <div
                     key={dk}
                     title={`${dk}: 活跃度 ${score}`}
-                    className={`h-8 rounded-lg ${cls} ${dk === todayKey ? 'ring-2 ring-blue-500' : ''}`}
+                    className={`h-8 rounded-md ${cls} ${
+                      dk === todayKey
+                        ? 'ring-2 ring-[var(--brand-primary)] ring-offset-1 ring-offset-[var(--surface-card)]'
+                        : ''
+                    }`}
                   />
                 );
               })}
@@ -472,7 +492,9 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
           {/* 4. English Time Machine */}
           <Suspense
             fallback={
-              <div className="p-6 text-center text-sm text-slate-500">加载英语时光机...</div>
+              <div className="p-6 text-center text-sm text-[var(--ink-muted)]">
+                加载英语时光机...
+              </div>
             }
           >
             <TimeMachinePanel profile={profile} onNotify={onNotify} />
@@ -494,13 +516,13 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
         </div>
       )}
 
-      {/* Tab 2 · 云端与 AI (#/me/account, §2.1 Tab 2) */}
+      {/* Tab 2 · 云端与 AI (#/me/account) */}
       {activeTab === 'account' && (
         <div className="max-w-3xl xl:max-w-4xl space-y-5">
           {/* ① Main Stage: Official Cloud Account & Multimodal AI Matrix (expanded by default) */}
           <Suspense
             fallback={
-              <div className="p-8 rounded-2xl surface-card text-center text-sm text-slate-500">
+              <div className="p-8 rounded-2xl surface-card text-center text-sm text-[var(--ink-muted)]">
                 正在加载官方云账号与多模态 AI 面板...
               </div>
             }
@@ -516,10 +538,10 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
             onToggle={(e) => setByokOpen(e.currentTarget.open)}
             className="group rounded-2xl surface-card scroll-mt-6"
           >
-            <summary className="list-none px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-sm font-bold text-slate-800 dark:text-slate-100 select-none [&::-webkit-details-marker]:hidden">
+            <summary className="list-none px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-[var(--ink-primary)] select-none [&::-webkit-details-marker]:hidden">
               <span className="inline-flex items-center gap-2 min-w-0">
                 <KeyRound
-                  className="w-4 h-4 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0"
+                  className="w-4 h-4 stroke-[1.75] text-[var(--ai-accent)] shrink-0"
                   aria-hidden="true"
                 />
                 <span>自定义个人模型密钥（BYOK / 本地 Ollama · 高级可选）</span>
@@ -527,7 +549,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               <span className="inline-flex items-center gap-2.5 shrink-0">
                 <AiEngineBadge status={aiStatus} compact />
                 <ChevronDown
-                  className="w-4 h-4 stroke-[1.85] text-slate-400 transition-transform group-open:rotate-180 shrink-0"
+                  className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
                   aria-hidden="true"
                 />
               </span>
@@ -535,7 +557,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
             <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 border-t border-[var(--border-hairline)]">
               <Suspense
                 fallback={
-                  <div className="py-6 text-center text-sm text-slate-500">
+                  <div className="py-6 text-center text-sm text-[var(--ink-muted)]">
                     正在加载个人密钥保险箱...
                   </div>
                 }
@@ -553,31 +575,31 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
             onToggle={(e) => setBackupOpen(e.currentTarget.open)}
             className="group rounded-2xl surface-card scroll-mt-6"
           >
-            <summary className="list-none px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-sm font-bold text-slate-800 dark:text-slate-100 select-none [&::-webkit-details-marker]:hidden">
+            <summary className="list-none px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-[var(--ink-primary)] select-none [&::-webkit-details-marker]:hidden">
               <span className="inline-flex items-center gap-2 min-w-0">
                 <HardDriveDownload
-                  className="w-4 h-4 stroke-[1.85] text-blue-600 dark:text-blue-400 shrink-0"
+                  className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
                   aria-hidden="true"
                 />
                 <span>本地离线备份、轻量同步码与扩展题包导入</span>
                 {showAccountBackupDot && (
                   <span
                     title="已超过 14 天未导出本地离线备份"
-                    className="px-2 py-0.5 rounded-full bg-amber-500/12 text-amber-700 dark:text-amber-300 text-xs font-semibold"
+                    className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-warning)] text-xs font-medium"
                   >
                     建议备份
                   </span>
                 )}
               </span>
               <ChevronDown
-                className="w-4 h-4 stroke-[1.85] text-slate-400 transition-transform group-open:rotate-180 shrink-0"
+                className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
                 aria-hidden="true"
               />
             </summary>
             <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 border-t border-[var(--border-hairline)]">
               <Suspense
                 fallback={
-                  <div className="py-6 text-center text-sm text-slate-500">
+                  <div className="py-6 text-center text-sm text-[var(--ink-muted)]">
                     正在加载离线备份与恢复面板...
                   </div>
                 }
@@ -589,11 +611,13 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
         </div>
       )}
 
-      {/* Tab 3 · 学习设置 (#/me/preferences, §2.1 Tab 3) */}
+      {/* Tab 3 · 学习设置 (#/me/preferences) */}
       {activeTab === 'preferences' && (
         <Suspense
           fallback={
-            <div className="p-8 text-center text-sm text-slate-500">正在加载学习设置...</div>
+            <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
+              正在加载学习设置...
+            </div>
           }
         >
           <SystemSettingsView
@@ -614,11 +638,13 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
         </Suspense>
       )}
 
-      {/* Tab 4 · 上手指南 (#/me/guide, §2.1 Tab 4) */}
+      {/* Tab 4 · 上手指南 (#/me/guide) */}
       {activeTab === 'guide' && (
         <Suspense
           fallback={
-            <div className="p-8 text-center text-sm text-slate-500">正在加载上手指南...</div>
+            <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
+              正在加载上手指南...
+            </div>
           }
         >
           <SystemGuideAboutPanel section={guideSection} onNotify={onNotify} />

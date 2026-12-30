@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, ChevronUp, PenLine, Search } from 'lucide-react';
 import { LocalGrammarHintsPanel } from '../../components/LocalGrammarHintsPanel';
 import { updateCardMySentence } from '../../db/db';
 import {
   formatUnifiedTopicLabel,
+  SEMANTIC_TOKENS,
   UNIFIED_TOPIC_LIST,
+  type SemanticTokenSpec,
 } from '../../engine/semanticTokens';
 import {
   classifyVocabRowStatus,
@@ -24,6 +26,19 @@ export const CARD_TYPE_LABELS: Record<FsrsCardTypeV8, string> = {
   rule: '语法与拼写要点',
   sentence: '长难句',
 };
+
+export function resolveDeckCardSemanticToken(
+  card: Pick<FsrsCardRecord, 'cardType' | 'snapshot'>
+): SemanticTokenSpec {
+  if (card.cardType === 'colloc') return SEMANTIC_TOKENS.collocation;
+  if (card.cardType === 'rule') return SEMANTIC_TOKENS.sentence_pattern;
+  if (card.cardType === 'sentence') {
+    return card.snapshot.cardKind === 'sentence_build'
+      ? SEMANTIC_TOKENS.sentence_pattern
+      : SEMANTIC_TOKENS.syntax_breakdown;
+  }
+  return SEMANTIC_TOKENS.core_word;
+}
 
 export interface FsrsDeckExplorerProps {
   allCards: FsrsCardRecord[];
@@ -81,42 +96,48 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap gap-1.5 text-xs">
           {(['all', 'vocab', 'spell', 'colloc', 'root', 'rule', 'sentence'] as const).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setTypeFilter(t)}
-              className={`px-3 py-1.5 rounded-xl font-bold transition ${
+              className={`px-2.5 py-1.5 rounded-md font-medium transition ${
                 typeFilter === t
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                  : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               {t === 'all' ? '全部已入库' : CARD_TYPE_LABELS[t]}
             </button>
           ))}
         </div>
-        <input
-          type="search"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="搜索已入库卡片、中文或主题..."
-          className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs w-full sm:w-64"
-        />
+        <div className="relative w-full sm:w-64">
+          <Search
+            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="搜索已入库卡片、中文或主题..."
+            className="min-h-[38px] pl-8 pr-3.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--brand-text)] focus:outline-none bg-[var(--surface-card)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] w-full"
+          />
+        </div>
       </div>
 
       <div data-deck-topic-filter="true" className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-slate-500 font-bold mr-0.5">主题：</span>
+          <span className="text-[var(--ink-muted)] font-medium mr-0.5">主题：</span>
           <button
             type="button"
             onClick={() => setTopicFilter('all')}
-            className={`px-2.5 py-1 rounded-full font-bold transition ${
+            className={`px-2.5 py-1 rounded-md font-medium transition ${
               topicFilter === 'all'
-                ? 'bg-blue-600 text-white'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             全部主题
@@ -126,10 +147,10 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
               key={tag}
               type="button"
               onClick={() => setTopicFilter(tag)}
-              className={`px-2.5 py-1 rounded-full font-bold transition ${
+              className={`px-2.5 py-1 rounded-md font-medium transition ${
                 topicFilter === tag
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                  : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               {formatUnifiedTopicLabel(tag)}
@@ -140,7 +161,7 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
         {matchingCards.length > 0 && (
           <span
             data-deck-pagination="true"
-            className="font-mono text-[11px] text-slate-500 dark:text-slate-400 shrink-0"
+            className="font-mono text-xs tabular-nums text-[var(--ink-muted)] shrink-0"
           >
             已显示 {pagedCards.length} / {matchingCards.length} 张
           </span>
@@ -148,77 +169,92 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
       </div>
 
       {matchingCards.length === 0 ? (
-        <div className="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
+        <div className="surface-card rounded-2xl p-8 text-center text-sm text-[var(--ink-muted)]">
           当前筛选下没有已收录卡片。去「英语基础 → 词汇与词块工坊」挑选并加入复习本。
         </div>
       ) : (
         <>
-          <div data-deck-card-grid="true" className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div
+            data-deck-card-grid="true"
+            className="surface-card rounded-2xl divide-y divide-[var(--border-hairline)] overflow-hidden"
+          >
             {pagedCards.map((c) => {
               const st = classifyVocabRowStatus(c);
               const isExpanded = expandedDeckCardId === c.cardId;
               const encounterCount = c.snapshot.encounters?.length || 0;
+              const semanticToken = resolveDeckCardSemanticToken(c);
+              const meaningSummary =
+                c.snapshot.prompt.trim().toLowerCase() === c.snapshot.word.trim().toLowerCase()
+                  ? c.snapshot.zhHint || c.snapshot.answers[0] || c.snapshot.detail || c.snapshot.prompt
+                  : c.snapshot.prompt;
+              const hasCjkHeadword = /[\u4e00-\u9fff]/.test(c.snapshot.word);
               return (
                 <div
                   key={c.cardId}
                   data-deck-card-row={c.cardId}
-                  className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2.5 text-xs"
+                  className="px-4 sm:px-5 py-3.5 space-y-2.5 text-xs"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
-                          className="font-extrabold text-sm text-slate-900 dark:text-white truncate"
+                          className={`${
+                            hasCjkHeadword
+                              ? 'text-sm sm:text-base font-semibold'
+                              : 'font-editorial-serif text-lg font-semibold'
+                          } text-[var(--ink-primary)] truncate max-w-[260px] sm:max-w-sm`}
                           title={c.snapshot.word}
                         >
                           {c.snapshot.word}
                         </span>
-                        <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500">
-                          {CARD_TYPE_LABELS[c.cardType]}
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${semanticToken.dotCls}`}
+                            aria-hidden="true"
+                          />
+                          <span>{CARD_TYPE_LABELS[c.cardType]}</span>
                         </span>
                         {c.snapshot.topicTag && (
-                          <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">
+                          <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
                             {formatUnifiedTopicLabel(c.snapshot.topicTag)}
                           </span>
                         )}
                         {encounterCount > 0 && (
-                          <span className="px-1.5 py-0.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 text-[10px] font-semibold">
-                            🛂 {encounterCount} 语境
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                            <BookOpen className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                            <span>{encounterCount} 语境</span>
                           </span>
                         )}
                         {c.snapshot.mySentence && (
-                          <span className="px-1.5 py-0.5 rounded bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">
-                            ✍️ 已造句
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                            <PenLine className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                            <span>已造句</span>
                           </span>
                         )}
                       </div>
                       <div
-                        className="text-slate-600 dark:text-slate-300 line-clamp-1"
-                        title={
-                          c.snapshot.prompt.trim().toLowerCase() === c.snapshot.word.trim().toLowerCase()
-                            ? c.snapshot.zhHint || c.snapshot.answers[0] || c.snapshot.detail || c.snapshot.prompt
-                            : c.snapshot.prompt
-                        }
+                        className="text-sm text-[var(--ink-secondary)] line-clamp-1"
+                        title={meaningSummary}
                       >
-                        {c.snapshot.prompt.trim().toLowerCase() === c.snapshot.word.trim().toLowerCase()
-                          ? c.snapshot.zhHint || c.snapshot.answers[0] || c.snapshot.detail || c.snapshot.prompt
-                          : c.snapshot.prompt}
+                        {meaningSummary}
                       </div>
                     </div>
                     <div className="shrink-0 text-right space-y-1">
                       <span
-                        className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium ${
                           st === 'mastered'
-                            ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                            : 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
+                            ? 'text-[var(--status-success)]'
+                            : 'text-[var(--ink-secondary)]'
                         }`}
                       >
-                        {st === 'mastered' && <Check className="w-3 h-3" />}
+                        {st === 'mastered' && (
+                          <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        )}
                         {st === 'mastered'
                           ? `已稳固 (${Math.round(c.stability)}d)`
                           : `复习中 (S=${Math.round(c.stability)}d)`}
                       </span>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-xs text-[var(--ink-muted)] tabular-nums">
                         {c.due <= nowCutoff ? '今日到期' : formatNextDueLabel(c.due, nowCutoff)}
                       </div>
                     </div>
@@ -235,48 +271,64 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
                           setDeckSentenceDraft(c.snapshot.mySentence || '');
                         }
                       }}
-                      className="text-[11px] font-bold text-blue-600 dark:text-blue-400 inline-flex items-center gap-1 hover:underline"
+                      className="text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--brand-text)] inline-flex items-center gap-1 transition"
                     >
                       <span>{isExpanded ? '收起例句记录' : '例句记录 / 造句'}</span>
-                      {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                      {isExpanded ? (
+                        <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      ) : (
+                        <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      )}
                     </button>
                   </div>
 
                   {isExpanded && (
-                    <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                    <div className="pt-3 border-t border-[var(--border-hairline)] space-y-3">
                       {c.snapshot.encounters && c.snapshot.encounters.length > 0 ? (
-                        <div className="space-y-1">
-                          <div className="font-bold text-slate-600 dark:text-slate-300 text-[11px]">
-                            🛂 偶遇语境（{c.snapshot.encounters.length} / 5）
+                        <div className="space-y-1.5">
+                          <div className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-secondary)] text-xs">
+                            <BookOpen
+                              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]"
+                              aria-hidden="true"
+                            />
+                            <span>偶遇语境（{c.snapshot.encounters.length} / 5）</span>
                           </div>
-                          {c.snapshot.encounters.map((enc, idx) => (
-                            <div
-                              key={`${enc.addedAt}_${idx}`}
-                              className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-700 dark:text-slate-200"
-                            >
-                              <span className="font-semibold text-blue-600 dark:text-blue-400">
-                                [{enc.sourceLabel}]
-                              </span>{' '}
-                              {enc.sentence}
-                            </div>
-                          ))}
+                          <div className="border-l-2 border-[var(--border-strong)] pl-3.5 space-y-1.5">
+                            {c.snapshot.encounters.map((enc, idx) => (
+                              <div
+                                key={`${enc.addedAt}_${idx}`}
+                                className="text-xs text-[var(--ink-secondary)] leading-relaxed"
+                              >
+                                <span className="font-medium text-[var(--ink-muted)] mr-1.5">
+                                  [{enc.sourceLabel}]
+                                </span>
+                                <span className="font-editorial-serif italic text-[15px]">
+                                  {enc.sentence}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       ) : (
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-xs text-[var(--ink-muted)]">
                           暂无跨模块偶遇原句记录。
                         </div>
                       )}
 
                       <div className="space-y-2">
-                        <div className="font-bold text-slate-600 dark:text-slate-300 text-[11px]">
-                          ✍️ 顺手造一句（可选）
+                        <div className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-secondary)] text-xs">
+                          <PenLine
+                            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]"
+                            aria-hidden="true"
+                          />
+                          <span>顺手造一句（可选）</span>
                         </div>
                         <textarea
                           rows={2}
                           value={deckSentenceDraft}
                           onChange={(e) => setDeckSentenceDraft(e.target.value)}
                           placeholder={`用 "${c.snapshot.word}" 写一句你自己的英文例句...`}
-                          className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
+                          className="w-full p-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-base text-[var(--ink-primary)] placeholder:font-sans placeholder:text-xs placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-text)]"
                         />
                         <div className="flex justify-end">
                           <button
@@ -291,7 +343,7 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
                                 setSavingDeckSentence(false);
                               }
                             }}
-                            className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] disabled:opacity-40"
+                            className="px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-xs transition disabled:opacity-40"
                           >
                             {savingDeckSentence ? '保存中...' : '保存例句'}
                           </button>
@@ -300,7 +352,7 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
                           key={`deck_harper_${c.cardId}`}
                           text={deckSentenceDraft}
                           compact
-                          buttonLabel="🔍 Harper 检查我的造句"
+                          buttonLabel="Harper 检查我的造句"
                         />
                       </div>
                     </div>
@@ -316,7 +368,7 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
                 type="button"
                 data-deck-load-more="true"
                 onClick={() => setVisibleCount((prev) => prev + DECK_PAGE_SIZE)}
-                className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition"
+                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] transition"
               >
                 加载更多（剩余 {matchingCards.length - visibleCount} 张，每页 +{DECK_PAGE_SIZE}）
               </button>

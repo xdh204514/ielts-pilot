@@ -166,30 +166,30 @@ export const Day1MissionStrip: React.FC<Day1MissionStripProps> = ({
       data-day1-mission-strip="true"
       data-day1-mission-celebrating={allCompleted ? 'true' : undefined}
       aria-label="首日 3 步渐进探索"
-      className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-3 shadow-xs"
+      className="rounded-2xl surface-card p-5 sm:px-6 space-y-3.5"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="w-7 h-7 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 inline-flex items-center justify-center shrink-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="w-7 h-7 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] inline-flex items-center justify-center shrink-0">
             {allCompleted ? (
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             ) : (
-              <Compass className="w-4 h-4" />
+              <Compass className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             )}
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+              <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                 {allCompleted
                   ? '首日 3 步探索已全部解锁！'
                   : '新手 3 步快速熟悉闭环'}
               </h3>
-              <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold tabular-nums">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium tabular-nums">
                 {completedCount} / 3
               </span>
             </div>
             {allCompleted && (
-              <p className="text-xs text-emerald-700 dark:text-emerald-300 mt-0.5">
+              <p className="text-xs text-[var(--status-success)] mt-0.5">
                 你已解锁核心学习、随文查词与指南体系，本探索条将自动收起。
               </p>
             )}
@@ -202,36 +202,36 @@ export const Day1MissionStrip: React.FC<Day1MissionStripProps> = ({
           onClick={handlePermanentDismiss}
           aria-label="关闭首日探索提示"
           title="永久关闭此探索提示"
-          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0"
+          className="p-1.5 rounded-[10px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition shrink-0"
         >
-          <X className="w-4 h-4" />
+          <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
         </button>
       </div>
 
-      <ul className="space-y-2 text-sm leading-6">
+      <ul className="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] text-sm leading-relaxed">
         <li
           data-day1-mission-item="first_task"
           data-completed={goal1Done ? 'true' : 'false'}
-          className="rounded-xl bg-slate-100/75 dark:bg-slate-800/55 px-3 py-2 flex items-center gap-2.5"
+          className="py-2.5 flex items-center gap-2.5"
         >
           <span
             className={`w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 ${
               goal1Done
-                ? 'bg-emerald-600 text-white'
-                : 'text-slate-400 dark:text-slate-500'
+                ? 'bg-[var(--status-success)]/15 text-[var(--status-success)]'
+                : 'text-[var(--ink-muted)]'
             }`}
           >
             {goal1Done ? (
-              <Check className="w-3.5 h-3.5" />
+              <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             ) : (
-              <Circle className="w-4 h-4" />
+              <Circle className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             )}
           </span>
           <span
             className={
               goal1Done
-                ? 'text-slate-500 dark:text-slate-400 line-through'
-                : 'text-slate-800 dark:text-slate-200'
+                ? 'text-[var(--ink-muted)] line-through'
+                : 'text-[var(--ink-primary)]'
             }
           >
             完成今日第 1 个主任务
@@ -241,26 +241,26 @@ export const Day1MissionStrip: React.FC<Day1MissionStripProps> = ({
         <li
           data-day1-mission-item="word_lookup"
           data-completed={goal2Done ? 'true' : 'false'}
-          className="rounded-xl bg-slate-100/75 dark:bg-slate-800/55 px-3 py-2 flex items-center gap-2.5"
+          className="py-2.5 flex items-center gap-2.5"
         >
           <span
             className={`w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 ${
               goal2Done
-                ? 'bg-emerald-600 text-white'
-                : 'text-slate-400 dark:text-slate-500'
+                ? 'bg-[var(--status-success)]/15 text-[var(--status-success)]'
+                : 'text-[var(--ink-muted)]'
             }`}
           >
             {goal2Done ? (
-              <Check className="w-3.5 h-3.5" />
+              <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             ) : (
-              <Circle className="w-4 h-4" />
+              <Circle className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             )}
           </span>
           <span
             className={
               goal2Done
-                ? 'text-slate-500 dark:text-slate-400 line-through'
-                : 'text-slate-800 dark:text-slate-200'
+                ? 'text-[var(--ink-muted)] line-through'
+                : 'text-[var(--ink-primary)]'
             }
           >
             在任意英文词上双击（触屏长按）体验离线查词与语境精解
@@ -270,27 +270,27 @@ export const Day1MissionStrip: React.FC<Day1MissionStripProps> = ({
         <li
           data-day1-mission-item="guide_or_ai"
           data-completed={goal3Done ? 'true' : 'false'}
-          className="rounded-xl bg-slate-100/75 dark:bg-slate-800/55 px-3 py-2 flex flex-wrap items-center justify-between gap-2"
+          className="pt-2.5 flex flex-wrap items-center justify-between gap-2"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <span
               className={`w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 ${
                 goal3Done
-                  ? 'bg-emerald-600 text-white'
-                  : 'text-slate-400 dark:text-slate-500'
+                  ? 'bg-[var(--status-success)]/15 text-[var(--status-success)]'
+                  : 'text-[var(--ink-muted)]'
               }`}
             >
               {goal3Done ? (
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               ) : (
-                <Circle className="w-4 h-4" />
+                <Circle className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               )}
             </span>
             <span
               className={
                 goal3Done
-                  ? 'text-slate-500 dark:text-slate-400 line-through'
-                  : 'text-slate-800 dark:text-slate-200'
+                  ? 'text-[var(--ink-muted)] line-through'
+                  : 'text-[var(--ink-primary)]'
               }
             >
               浏览 2 分钟《上手指南》或连接云端 AI
@@ -298,12 +298,12 @@ export const Day1MissionStrip: React.FC<Day1MissionStripProps> = ({
           </div>
 
           {!goal3Done && (
-            <div className="flex items-center gap-2 pl-7 sm:pl-0 text-xs font-semibold">
+            <div className="flex items-center gap-2 pl-7 sm:pl-0 text-xs font-medium">
               <button
                 type="button"
                 data-day1-open-guide="true"
                 onClick={handleGuideClick}
-                className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-300 transition"
+                className="min-h-[32px] px-2.5 py-1 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] transition"
               >
                 上手指南 →
               </button>
@@ -311,9 +311,12 @@ export const Day1MissionStrip: React.FC<Day1MissionStripProps> = ({
                 type="button"
                 data-day1-open-auth="true"
                 onClick={handleAuthClick}
-                className="px-2.5 py-1 rounded-lg border border-indigo-500/35 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-600/10 inline-flex items-center gap-1 transition"
+                className="min-h-[32px] px-2.5 py-1 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] inline-flex items-center gap-1 transition"
               >
-                <Cloud className="w-3.5 h-3.5" />
+                <Cloud
+                  className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ai-accent)]"
+                  aria-hidden="true"
+                />
                 <span>连接云端 AI</span>
               </button>
             </div>

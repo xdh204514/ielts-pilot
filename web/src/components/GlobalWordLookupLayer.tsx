@@ -8,7 +8,19 @@ import React, {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookPlus, Check, Search, Sparkles, Turtle, Volume2, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  BookOpen,
+  BookPlus,
+  Check,
+  GitBranch,
+  PenLine,
+  Search,
+  Sparkles,
+  Turtle,
+  Volume2,
+  X,
+} from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import {
   addOrGetFsrsCard,
@@ -595,7 +607,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
 
   return createPortal(
     <>
-      {/* Floating Selection Chip ("🔍 查词") when user highlights an English word */}
+      {/* Floating Selection Chip when user highlights an English word */}
       {selectionChip && !activeQuery && (
         <button
           type="button"
@@ -610,9 +622,9 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
               forbidContextAi: selectionChip.forbidContextAi,
             })
           }
-          className="fixed z-[108] px-3 py-1.5 rounded-full bg-slate-900 dark:bg-blue-600 text-white text-xs font-bold shadow-xl inline-flex items-center gap-1.5 animate-fade-up"
+          className="fixed z-[108] px-3 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium shadow-[var(--shadow-popover)] inline-flex items-center gap-1.5 animate-fade-up transition"
         >
-          <Search className="w-3.5 h-3.5" />
+          <Search className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
           <span>查词：{selectionChip.word}</span>
         </button>
       )}
@@ -630,7 +642,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
           }}
           className={`fixed inset-0 ${
             quickAuthOpen ? 'z-[60]' : 'z-[110]'
-          } bg-slate-950/35 sm:bg-slate-950/15 flex items-end sm:block`}
+          } bg-zinc-950/35 sm:bg-zinc-950/15 flex items-end sm:block`}
         >
           <div
             ref={cardRef}
@@ -642,45 +654,50 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                 : undefined
             }
             className={`w-full ${
-              result?.usageInfo ? 'sm:w-[460px]' : 'sm:w-[360px]'
-            } max-h-[86vh] flex flex-col sm:fixed rounded-t-3xl sm:rounded-2xl bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-700 shadow-2xl animate-fade-up overflow-hidden`}
+              result?.usageInfo ? 'sm:w-[460px]' : 'sm:w-[368px]'
+            } max-h-[86vh] flex flex-col sm:fixed rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border-t sm:border border-[var(--border-strong)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] animate-fade-up overflow-hidden`}
           >
-            {/* 1. Word Header: Word + Audio + IPA + Stress + POS/CEFR */}
-            <div className="p-5 pb-3.5 border-b border-slate-100 dark:border-slate-800 space-y-2.5 shrink-0">
-              <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto sm:hidden -mt-1.5 mb-2" />
+            {/* 1. Word Header: Editorial Serif Headword + IPA + POS/CEFR + Audio */}
+            <div className="p-5 pb-3.5 border-b border-[var(--border-hairline)] space-y-3 shrink-0">
+              <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto sm:hidden -mt-1.5 mb-2" />
 
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xl font-extrabold font-mono text-slate-900 dark:text-white">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 space-y-1.5">
+                  <div className="flex flex-wrap items-baseline gap-2.5">
+                    <span className="font-editorial-serif text-[28px] leading-tight font-semibold text-[var(--ink-primary)]">
                       {result ? result.headword : activeQuery.word}
                     </span>
-                    {(result?.pos || result?.cefr) && (
-                      <span className="px-2 py-0.5 rounded-full bg-blue-600/12 text-blue-700 dark:text-blue-300 text-xs font-mono font-bold">
-                        {[result.pos, result.cefr].filter(Boolean).join(' · ')}
+                    {result?.phonetic && (
+                      <span className="text-xs font-mono text-[var(--ink-muted)]">
+                        {result.phonetic}
                       </span>
                     )}
-                    {result?.inflectionNote && (
-                      <span
-                        data-lookup-inflection="true"
-                        className="px-2 py-0.5 rounded-md bg-amber-500/12 text-amber-800 dark:text-amber-300 text-[11px] font-semibold"
-                      >
-                        {activeQuery.word.toLowerCase() !== result.headword.toLowerCase()
-                          ? `${activeQuery.word} → ${result.inflectionNote}`
-                          : result.inflectionNote}
+                    {(result?.pos || result?.cefr) && (
+                      <span className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                        {[result.pos, result.cefr].filter(Boolean).join(' · ')}
                       </span>
                     )}
                   </div>
 
-                  {result && (result.phonetic || result.syllables) && (
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono">
-                      {result.phonetic && <span>{result.phonetic}</span>}
-                      {result.syllables && result.syllables !== result.headword && (
+                  {(result?.inflectionNote ||
+                    (result?.syllables && result.syllables !== result.headword)) && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {result?.syllables && result.syllables !== result.headword && (
                         <span
                           data-lookup-syllables="true"
-                          className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold"
+                          className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)]"
                         >
                           {result.syllables}
+                        </span>
+                      )}
+                      {result?.inflectionNote && (
+                        <span
+                          data-lookup-inflection="true"
+                          className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]"
+                        >
+                          {activeQuery.word.toLowerCase() !== result.headword.toLowerCase()
+                            ? `${activeQuery.word} → ${result.inflectionNote}`
+                            : result.inflectionNote}
                         </span>
                       )}
                     </div>
@@ -691,9 +708,10 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                   type="button"
                   onClick={closeLookupCard}
                   aria-label="关闭查词卡"
-                  className="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+                  title="关闭查词卡"
+                  className="w-8 h-8 rounded-lg hover:bg-[var(--surface-inset)] inline-flex items-center justify-center text-[var(--ink-secondary)] shrink-0 transition"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                 </button>
               </div>
 
@@ -712,13 +730,16 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                       onEnd: () => setPlayingSpeed((cur) => (cur === 'normal' ? null : cur)),
                     });
                   }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition ${
+                  className={`px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5 transition ${
                     playingSpeed === 'normal'
-                      ? 'bg-blue-600 text-white shadow-xs'
-                      : 'bg-blue-600/10 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white'
+                      ? 'bg-[var(--brand-primary)] text-white'
+                      : 'bg-[var(--surface-inset)] hover:bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
                   }`}
                 >
-                  <Volume2 className={`w-3.5 h-3.5 ${playingSpeed === 'normal' ? 'animate-pulse' : ''}`} />
+                  <Volume2
+                    className={`w-3.5 h-3.5 stroke-[1.75] ${playingSpeed === 'normal' ? 'animate-pulse' : ''}`}
+                    aria-hidden="true"
+                  />
                   <span>{playingSpeed === 'normal' ? '正在朗读...' : '正常朗读'}</span>
                 </button>
                 <button
@@ -734,13 +755,16 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                       onEnd: () => setPlayingSpeed((cur) => (cur === 'slow' ? null : cur)),
                     });
                   }}
-                  className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
+                  className={`px-3 py-1.5 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1.5 transition ${
                     playingSpeed === 'slow'
-                      ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
-                      : 'border-slate-200 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-300'
+                      ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
+                      : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
                   }`}
                 >
-                  <Turtle className={`w-3.5 h-3.5 ${playingSpeed === 'slow' ? 'animate-pulse' : ''}`} />
+                  <Turtle
+                    className={`w-3.5 h-3.5 stroke-[1.75] ${playingSpeed === 'slow' ? 'animate-pulse' : ''}`}
+                    aria-hidden="true"
+                  />
                   <span>{playingSpeed === 'slow' ? '慢读中...' : '0.7x 慢读跟读'}</span>
                 </button>
               </div>
@@ -749,40 +773,37 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
             {/* Scrollable Body */}
             <div className="p-5 py-4 overflow-y-auto space-y-3.5 flex-1">
               {loading ? (
-                <div className="py-3 text-xs text-slate-400">正在检索本地离线词典...</div>
+                <div className="py-3 text-xs text-[var(--ink-muted)]">正在检索本地离线词典...</div>
               ) : result ? (
                 <div className="space-y-3.5 text-sm">
-                  {/* Core Definition */}
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 leading-relaxed">
+                  {/* Core Definition (De-boxed Editorial Typography) */}
+                  <div className="leading-relaxed">
                     {result.pos && (
-                      <span className="font-mono font-bold text-blue-600 dark:text-blue-400 mr-2">
+                      <span className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] mr-2">
                         {result.pos}
                       </span>
                     )}
-                    <span className="font-semibold text-slate-800 dark:text-slate-100">
+                    <span className="text-[15px] font-medium text-[var(--ink-primary)]">
                       {result.zh}
                     </span>
                   </div>
 
                   {/* On-Demand Sentence-Context AI Slot (Zero-Spoiler Defense Lines 2–4) */}
                   {canShowContextAi && (
-                    <div className="p-3 rounded-xl bg-[var(--surface-inset,#f1f5f9)] dark:bg-[var(--surface-inset,rgba(30,41,59,0.52))] space-y-2.5">
-                      <div className="text-xs sm:text-sm leading-6 text-slate-700 dark:text-slate-200">
-                        <span className="font-semibold text-slate-500 dark:text-slate-400">
-                          原句：
-                        </span>
-                        <span className="font-academic-serif">“{cleanContextSentence}”</span>
-                      </div>
+                    <div className="pt-3 border-t border-[var(--border-hairline)] space-y-2.5">
+                      <p className="font-editorial-serif italic text-[15.5px] leading-relaxed text-[var(--ink-secondary)] border-l-2 border-[var(--border-strong)] pl-3">
+                        “{cleanContextSentence}”
+                      </p>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <button
                           type="button"
                           data-lookup-ai-context-btn="true"
                           disabled={contextAiState.status === 'loading'}
                           onClick={() => void handleExplainContextAi()}
-                          className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-2xs"
+                          className="px-3 py-1.5 rounded-lg bg-indigo-500/[0.08] hover:bg-indigo-500/[0.14] disabled:opacity-60 text-[var(--ai-accent)] text-xs font-medium inline-flex items-center gap-1.5 transition"
                         >
                           <Sparkles
-                            className={`w-3.5 h-3.5 stroke-[1.85] shrink-0 ${
+                            className={`w-3.5 h-3.5 stroke-[1.75] shrink-0 ${
                               contextAiState.status === 'loading' ? 'animate-spin' : ''
                             }`}
                             aria-hidden="true"
@@ -793,7 +814,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                               : 'AI 解析本句语境义'}
                           </span>
                         </button>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                        <span className="text-xs text-[var(--ink-muted)] tabular-nums">
                           适配 {resolvedBaseCefr} 底座 · 缓存 0 扣费
                         </span>
                       </div>
@@ -801,33 +822,33 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                       {validContextAi && (
                         <div
                           data-lookup-ai-context-card="true"
-                          className="rounded-xl bg-indigo-500/8 dark:bg-indigo-500/15 p-3 space-y-2 text-sm leading-6"
+                          className="rounded-[10px] bg-[var(--surface-inset)] p-3 space-y-2 text-xs leading-relaxed text-[var(--ink-primary)]"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 font-semibold text-indigo-800 dark:text-indigo-200 text-xs sm:text-sm">
+                            <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ai-accent)] text-xs">
                               <Sparkles
-                                className="w-3.5 h-3.5 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0"
+                                className="w-3.5 h-3.5 stroke-[1.75] shrink-0"
                                 aria-hidden="true"
                               />
                               <span>本句语境精解</span>
                             </span>
                             {validContextAi.pos && (
-                              <span className="px-2 py-0.5 rounded-full bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 text-xs font-mono font-semibold">
+                              <span className="px-1.5 py-0.5 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-secondary)] text-xs font-mono font-medium">
                                 {validContextAi.pos}
                               </span>
                             )}
                           </div>
 
-                          <div className="text-slate-800 dark:text-slate-100">
-                            <span className="text-slate-500 dark:text-slate-400 font-semibold">
+                          <div className="text-[var(--ink-primary)]">
+                            <span className="text-[var(--ink-secondary)] font-medium">
                               本句贴切义：
                             </span>
-                            <span className="font-semibold">{validContextAi.contextualZh}</span>
+                            <span className="font-medium">{validContextAi.contextualZh}</span>
                           </div>
 
                           {validContextAi.note && (
-                            <div className="text-xs sm:text-sm leading-6 text-slate-600 dark:text-slate-300">
-                              <span className="font-semibold text-indigo-700 dark:text-indigo-300">
+                            <div className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                              <span className="font-medium text-[var(--ink-primary)]">
                                 搭配点拨：
                               </span>
                               <span>{validContextAi.note}</span>
@@ -835,7 +856,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                           )}
 
                           {!aiStatus.hasLiveAi && (
-                            <div className="pt-2 border-t border-indigo-500/15 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+                            <div className="pt-2 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]">
                               <span>
                                 登录免费云账号可获结合本句的 Gemini 3 Flash 精准一词多义拆解
                               </span>
@@ -843,7 +864,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                                 type="button"
                                 data-lookup-open-quick-auth="true"
                                 onClick={() => setQuickAuthOpen(true)}
-                                className="px-2.5 py-1 rounded-lg bg-indigo-600/12 hover:bg-indigo-600/20 text-indigo-700 dark:text-indigo-300 font-semibold transition shrink-0"
+                                className="px-2.5 py-1 rounded-lg bg-indigo-500/[0.08] hover:bg-indigo-500/[0.14] text-[var(--ai-accent)] font-medium transition shrink-0"
                               >
                                 立即登录
                               </button>
@@ -856,13 +877,16 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
 
                   {/* 2. Grammar & Valency Tags (Rich Usage Index) */}
                   {result.usageInfo && result.usageInfo.grammarTags.length > 0 && (
-                    <div data-usage-grammar="true" className="space-y-1.5 text-xs">
-                      <div className="font-bold text-slate-500 dark:text-slate-400">核心词性与用法</div>
+                    <div
+                      data-usage-grammar="true"
+                      className="pt-3 border-t border-[var(--border-hairline)] space-y-1.5 text-xs"
+                    >
+                      <div className="font-semibold text-[var(--ink-secondary)]">核心词性与用法</div>
                       <div className="flex flex-wrap gap-1.5">
                         {result.usageInfo.grammarTags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-1 rounded-lg bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold"
+                            className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium"
                           >
                             {tag}
                           </span>
@@ -877,15 +901,15 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                       result.usageInfo.spellingNote) && (
                       <div
                         data-usage-forms="true"
-                        className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-2 text-xs"
+                        className="pt-3 border-t border-[var(--border-hairline)] space-y-2 text-xs"
                       >
-                        <div className="font-bold text-slate-500 dark:text-slate-400">词形变化与拼写要点</div>
+                        <div className="font-semibold text-[var(--ink-secondary)]">词形变化与拼写要点</div>
                         {result.usageInfo.forms && result.usageInfo.forms.length > 0 && (
                           <div className="flex flex-wrap gap-x-4 gap-y-1">
                             {result.usageInfo.forms.map((f) => (
                               <span key={`${f.label}:${f.value}`}>
-                                <span className="text-slate-500 dark:text-slate-400">{f.label}：</span>
-                                <strong className="font-mono text-slate-900 dark:text-slate-100">
+                                <span className="text-[var(--ink-muted)]">{f.label}：</span>
+                                <strong className="font-mono font-medium text-[var(--ink-primary)]">
                                   {f.value}
                                 </strong>
                               </span>
@@ -893,8 +917,12 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                           </div>
                         )}
                         {result.usageInfo.spellingNote && (
-                          <div className="pt-1.5 border-t border-slate-200/70 dark:border-slate-800 text-slate-700 dark:text-slate-200 leading-relaxed">
-                            ✏️ {result.usageInfo.spellingNote}
+                          <div className="border-l-2 border-[var(--border-strong)] pl-3 text-[var(--ink-secondary)] leading-relaxed flex items-start gap-1.5">
+                            <PenLine
+                              className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-0.5 text-[var(--ink-muted)]"
+                              aria-hidden="true"
+                            />
+                            <span>{result.usageInfo.spellingNote}</span>
                           </div>
                         )}
                       </div>
@@ -904,18 +932,30 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                   {result.usageInfo?.pitfall && (
                     <div
                       data-usage-pitfall="true"
-                      className="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-500/35 space-y-1.5 text-xs"
+                      className="border-l-2 border-[var(--status-warning)]/60 pl-3 py-0.5 space-y-1.5 text-xs"
                     >
-                      <div className="font-extrabold text-rose-700 dark:text-rose-300">
-                        ⚠️ 中式常见误区
+                      <div className="font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+                        <AlertTriangle
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-warning)] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>中式常见误区</span>
                       </div>
-                      <div className="line-through text-slate-500 dark:text-slate-400 font-serif">
-                        ❌ {result.usageInfo.pitfall.wrong}
+                      <div className="flex items-start gap-1.5 text-[var(--ink-muted)] font-editorial-serif text-[15px]">
+                        <X
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-danger)] shrink-0 mt-1"
+                          aria-hidden="true"
+                        />
+                        <span className="line-through">{result.usageInfo.pitfall.wrong}</span>
                       </div>
-                      <div className="font-bold text-emerald-700 dark:text-emerald-300 font-serif">
-                        ✓ {result.usageInfo.pitfall.right}
+                      <div className="flex items-start gap-1.5 font-medium text-[var(--status-success)] font-editorial-serif text-[15px]">
+                        <Check
+                          className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-1"
+                          aria-hidden="true"
+                        />
+                        <span>{result.usageInfo.pitfall.right}</span>
                       </div>
-                      <p className="text-slate-600 dark:text-slate-300 leading-relaxed pt-0.5">
+                      <p className="text-[var(--ink-secondary)] leading-relaxed pt-0.5">
                         {result.usageInfo.pitfall.noteZh}
                       </p>
                     </div>
@@ -923,8 +963,11 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
 
                   {/* 5. Word Family (MorphyNet) */}
                   {result.usageInfo?.family && result.usageInfo.family.length > 0 && (
-                    <div data-usage-family="true" className="space-y-1.5 text-xs">
-                      <div className="font-bold text-slate-500 dark:text-slate-400">
+                    <div
+                      data-usage-family="true"
+                      className="pt-3 border-t border-[var(--border-hairline)] space-y-1.5 text-xs"
+                    >
+                      <div className="font-semibold text-[var(--ink-secondary)]">
                         同根词族（MorphyNet）
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -939,16 +982,16 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                                 sourceLabel: activeQuery.sourceLabel,
                               })
                             }
-                            className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500 flex items-baseline justify-between gap-2 text-left transition"
+                            className="px-2.5 py-2 rounded-[10px] bg-[var(--surface-inset)] hover:bg-[var(--brand-subtle)] flex items-baseline justify-between gap-2 text-left transition"
                           >
-                            <span className="font-bold font-mono text-slate-900 dark:text-slate-100 shrink-0">
+                            <span className="font-medium font-mono text-[var(--ink-primary)] shrink-0">
                               {f.word}{' '}
-                              <span className="font-normal text-blue-600 dark:text-blue-400">
+                              <span className="font-normal text-[var(--ink-muted)]">
                                 {f.pos}
                               </span>
                             </span>
                             <span
-                              className="text-slate-500 dark:text-slate-400 text-right truncate"
+                              className="text-[var(--ink-secondary)] text-right truncate"
                               title={f.zh || f.word}
                             >
                               {f.zh}
@@ -963,8 +1006,11 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                   {result.usageInfo &&
                     ((result.usageInfo.collocations && result.usageInfo.collocations.length > 0) ||
                       result.usageInfo.example) && (
-                      <div data-usage-collocations="true" className="space-y-2 text-xs">
-                        <div className="font-bold text-slate-500 dark:text-slate-400">
+                      <div
+                        data-usage-collocations="true"
+                        className="pt-3 border-t border-[var(--border-hairline)] space-y-2.5 text-xs"
+                      >
+                        <div className="font-semibold text-[var(--ink-secondary)]">
                           高频搭配与语境例句
                         </div>
                         {result.usageInfo.collocations &&
@@ -973,12 +1019,12 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                               {result.usageInfo.collocations.map((c) => (
                                 <span
                                   key={c.en}
-                                  className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                                  className="px-2 py-1 rounded-md bg-[var(--surface-inset)] inline-flex items-baseline gap-1.5"
                                 >
-                                  <strong className="text-slate-900 dark:text-slate-100">
+                                  <span className="font-editorial-serif italic text-[15.5px] leading-relaxed text-[var(--ink-secondary)]">
                                     {c.en}
-                                  </strong>
-                                  <span className="text-slate-500 dark:text-slate-400 ml-1.5">
+                                  </span>
+                                  <span className="text-[var(--ink-muted)]">
                                     {c.zh}
                                   </span>
                                 </span>
@@ -986,14 +1032,15 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                             </div>
                           )}
                         {result.usageInfo.example && (
-                          <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1">
+                          <div className="border-l-2 border-[var(--border-strong)] pl-3 space-y-1">
                             <div className="flex items-start justify-between gap-2">
-                              <p className="text-xs sm:text-sm font-serif font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                              <p className="font-editorial-serif italic text-[15.5px] leading-relaxed text-[var(--ink-secondary)]">
                                 {result.usageInfo.example.en}
                               </p>
                               <button
                                 type="button"
                                 aria-label="朗读例句"
+                                title="朗读例句"
                                 onClick={() => {
                                   const sentence = result.usageInfo?.example?.en || '';
                                   if (!sentence) return;
@@ -1006,16 +1053,16 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                                       setPlayingSpeed((cur) => (cur === 'example' ? null : cur)),
                                   });
                                 }}
-                                className={`px-2 py-1 rounded-lg border shrink-0 text-xs font-bold inline-flex items-center gap-1 transition ${
+                                className={`w-7 h-7 rounded-lg shrink-0 inline-flex items-center justify-center transition ${
                                   playingSpeed === 'example'
-                                    ? 'border-blue-600 bg-blue-600 text-white'
-                                    : 'border-slate-200 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-300'
+                                    ? 'bg-[var(--brand-primary)] text-white'
+                                    : 'hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
                                 }`}
                               >
-                                <Volume2 className="w-3 h-3" />
+                                <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                               </button>
                             </div>
-                            <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
+                            <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
                               {result.usageInfo.example.zh}
                             </p>
                           </div>
@@ -1024,10 +1071,13 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                     )}
 
                   {result.compoundParts && result.compoundParts.length > 0 && (
-                    <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                    <div className="pt-3 border-t border-[var(--border-hairline)] text-xs text-[var(--ink-secondary)] space-y-1">
                       {result.compoundParts.map((cp) => (
                         <div key={cp.word}>
-                          • <strong className="font-mono">{cp.word}</strong>：{cp.pos} {cp.zh}
+                          <strong className="font-mono font-medium text-[var(--ink-primary)]">
+                            {cp.word}
+                          </strong>
+                          ：{cp.pos} {cp.zh}
                         </div>
                       ))}
                     </div>
@@ -1037,19 +1087,25 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                   {result.rootInfo && (
                     <div
                       data-lookup-root-card="true"
-                      className="text-xs rounded-xl px-3 py-2.5 bg-indigo-500/8 border border-indigo-500/25 space-y-1.5"
+                      className="text-xs rounded-[10px] p-3 bg-[var(--surface-inset)] space-y-2"
                     >
-                      <div className="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center justify-between gap-2">
-                        <span>
-                          🧬 词根 {result.rootInfo.root}（{result.rootInfo.meaningZh}）
+                      <div className="font-semibold text-[var(--ink-primary)] flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5">
+                          <GitBranch
+                            className="w-3.5 h-3.5 stroke-[1.75] shrink-0 text-[var(--ink-secondary)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            词根 {result.rootInfo.root}（{result.rootInfo.meaningZh}）
+                          </span>
                         </span>
-                        <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-indigo-600/12">
+                        <span className="font-mono text-xs px-1.5 py-0.5 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-secondary)] font-medium">
                           {result.rootInfo.formula}
                         </span>
                       </div>
                       {result.rootInfo.siblings.length > 0 && (
                         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                          <span className="text-[11px] text-slate-500">同根词：</span>
+                          <span className="text-xs text-[var(--ink-muted)]">同根词：</span>
                           {result.rootInfo.siblings.map((sib) => (
                             <button
                               key={sib}
@@ -1057,7 +1113,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                               onClick={() =>
                                 openCardForWord({ word: sib, anchorRect: activeQuery.anchorRect })
                               }
-                              className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-indigo-500/25 font-mono text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 hover:border-indigo-500 transition"
+                              className="px-2 py-0.5 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] font-mono text-xs font-medium text-[var(--ink-primary)] transition"
                             >
                               {sib}
                             </button>
@@ -1068,7 +1124,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                   )}
 
                   {result.note && !result.usageInfo?.pitfall && (
-                    <div className="text-xs text-slate-600 dark:text-slate-300 bg-amber-500/8 border border-amber-500/20 rounded-xl px-3 py-2 leading-relaxed">
+                    <div className="text-xs text-[var(--ink-secondary)] border-l-2 border-[var(--status-warning)]/60 pl-3 leading-relaxed">
                       用法提示：{result.note}
                     </div>
                   )}
@@ -1076,14 +1132,15 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                   {existingCard && passportRecordedCount !== null && (
                     <div
                       data-lookup-passport-toast="true"
-                      className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-3 py-2"
+                      className="text-xs font-medium text-[var(--status-success)] border-l-2 border-[var(--status-success)]/60 pl-3 py-0.5 flex items-center gap-1.5"
                     >
-                      📖 已自动保存本次原文例句（共 {passportRecordedCount} / 5 条记录）
+                      <BookOpen className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                      <span>已自动保存本次原文例句（共 {passportRecordedCount} / 5 条记录）</span>
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-500 leading-relaxed">
+                <div className="border-l-2 border-[var(--border-strong)] pl-3 text-xs text-[var(--ink-secondary)] leading-relaxed">
                   该词暂未收录在本地核心词典中（可能是专有名词或特殊缩写），你仍可点击上方按钮听取标准发音。
                 </div>
               )}
@@ -1091,9 +1148,9 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
 
             {/* 7. Sticky Bottom Action Bar */}
             {!loading && result && (
-              <div className="px-5 py-3.5 pb-6 sm:pb-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/90 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+              <div className="px-5 py-3.5 pb-6 sm:pb-3.5 border-t border-[var(--border-hairline)] bg-[var(--surface-popover)] flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
                 <span
-                  className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[190px]"
+                  className="text-xs text-[var(--ink-muted)] truncate max-w-[190px]"
                   title={
                     result.usageInfo?.source
                       ? `离线源：${result.usageInfo.source.origin} (${result.usageInfo.source.license})`
@@ -1111,17 +1168,18 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                 {isMisspellingLookupEntry(result) ? (
                   <span
                     data-lookup-misspelling-guard="true"
-                    className="px-3 py-1.5 rounded-xl bg-amber-500/12 text-amber-800 dark:text-amber-300 text-[11px] font-bold"
+                    className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-inset)] text-[var(--status-warning)] text-xs font-medium inline-flex items-center gap-1.5"
                   >
-                    ⚠️ 错拼提示词条，不可加入复习本
+                    <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                    <span>错拼提示词条，不可加入复习本</span>
                   </span>
                 ) : canAppendContextToExisting ? (
                   <button
                     type="button"
                     onClick={() => void handleAppendContextToExisting()}
-                    className="px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs"
+                    className="px-3.5 py-2 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white"
                   >
-                    <BookPlus className="w-3.5 h-3.5" />
+                    <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>+ 将本句语境义追加入词卡背面</span>
                   </button>
                 ) : (
@@ -1129,20 +1187,20 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                     type="button"
                     disabled={Boolean(existingCard)}
                     onClick={() => void handleEnrollWord()}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition ${
+                    className={`px-3.5 py-2 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition ${
                       existingCard
-                        ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 cursor-default'
-                        : 'bg-blue-600 hover:bg-blue-700 text-white shadow-2xs'
+                        ? 'bg-[var(--surface-inset)] text-[var(--status-success)] cursor-default'
+                        : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
                     }`}
                   >
                     {existingCard ? (
                       <>
-                        <Check className="w-3.5 h-3.5" />
+                        <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                         <span>已收入复习本</span>
                       </>
                     ) : (
                       <>
-                        <BookPlus className="w-3.5 h-3.5" />
+                        <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                         <span>
                           {activeQuery.contextSentence ? '+ 连同当前语境收入复习本' : '+ 收入复习本'}
                         </span>

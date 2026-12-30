@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Clock, History, Mic, PenTool, Square, Trash2 } from 'lucide-react';
+import { AlertTriangle, Check, Clock, History, Lock, Mic, PenTool, Square, Trash2 } from 'lucide-react';
 import {
   db,
   generateUuidV7,
@@ -328,7 +328,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
     setDraftTextSynced('');
     setElapsedSec(0);
     setTimerRunning(false);
-    onNotify('⏳ 阶段对比记录已保存！可在下方并排对比历史进步情况。');
+    onNotify('阶段对比记录已保存！可在下方并排对比历史进步情况。');
   };
 
   const handleDeleteSnapshot = async (id: string) => {
@@ -353,32 +353,32 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
   return (
     <div
       data-time-machine="true"
-      className="p-5 rounded-2xl border border-indigo-500/30 bg-white dark:bg-slate-900 space-y-4 text-xs"
+      className="surface-card rounded-2xl p-5 sm:p-6 space-y-5 text-sm leading-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <History className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
-              ⏳ 阶段进步对比 · 每月 10 分钟独立自测
+            <History className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
+            <h3 className="text-[15px] sm:text-base font-semibold text-[var(--ink-primary)]">
+              阶段进步对比 · 每月 10 分钟独立自测
             </h3>
             <span
               data-time-machine-proficiency-badge={effectiveTrackId}
-              className="px-2.5 py-0.5 rounded-full bg-blue-600/12 text-blue-700 dark:text-blue-300 font-mono text-[11px] font-bold"
+              className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs font-medium tabular-nums"
             >
               {proficiencyBadge}
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-mono text-[10px] font-bold">
+            <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium">
               纯本地确定性指标（非 AI 主观打分）
             </span>
           </div>
-          <p className="text-slate-500">
+          <p className="text-sm leading-6 text-[var(--ink-secondary)]">
             用固定题目不查词典、不看提示独立写/说一段，自动记录用词丰富度、平均句长、高阶词占比、常用搭配与语速停顿，并排对比第 1 天 → 第 30 天 → 第 60 天的真实进步。
           </p>
         </div>
 
         {!activePrompt && (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {trackPrompts.map((p) => (
               <button
                 key={p.promptId}
@@ -392,9 +392,13 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
                   setElapsedSec(0);
                   setTimerRunning(p.mode === 'writing');
                 }}
-                className="px-3 py-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/8 hover:bg-indigo-600 hover:text-white text-indigo-700 dark:text-indigo-300 font-bold inline-flex items-center gap-1 transition"
+                className="min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--brand-primary)] hover:text-white hover:border-[var(--brand-primary)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
               >
-                {p.mode === 'writing' ? <PenTool className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
+                {p.mode === 'writing' ? (
+                  <PenTool className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                ) : (
+                  <Mic className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                )}
                 <span>{p.mode === 'writing' ? '裸写' : '裸说'} · {p.title.split('·')[1]?.trim().split('（')[0] || p.title}</span>
               </button>
             ))}
@@ -407,15 +411,16 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
         <div
           data-time-machine-bare-session="true"
           data-no-lookup="true"
-          className="p-4 rounded-2xl border-2 border-indigo-500/40 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-3"
+          className="pt-4 border-t border-[var(--border-hairline)] space-y-4 text-xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="font-extrabold text-sm text-indigo-900 dark:text-indigo-200">
-              🔒 独立自测进行中：{activePrompt.title}
+            <div className="font-semibold text-sm text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+              <Lock className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
+              <span>独立自测进行中：{activePrompt.title}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-indigo-500/30 font-mono font-extrabold inline-flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" />
+              <span className="px-2.5 py-1.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono text-xs font-medium tabular-nums inline-flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>剩余 {mm}:{ss}</span>
               </span>
               <button
@@ -428,47 +433,50 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
                   setActivePrompt(null);
                   setTimerRunning(false);
                 }}
-                className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
+                className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] font-medium transition"
               >
                 取消
               </button>
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
-            <div className="text-[11px] font-bold text-amber-700 dark:text-amber-300">
-              ⚠️ 自测说明：已关闭词典查词、搭配提示与拼写自动纠错，请直接写出或说出你当前的真实水平。
-            </div>
-            <p className="font-serif text-sm text-slate-900 dark:text-white leading-relaxed select-none">
+          <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-0.5 flex items-start gap-1.5 text-xs text-[var(--ink-secondary)]">
+            <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-warning)] shrink-0 mt-0.5" aria-hidden="true" />
+            <span>自测说明：已关闭词典查词、搭配提示与拼写自动纠错，请直接写出或说出你当前的真实水平。</span>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[var(--surface-inset)] space-y-2">
+            <p className="font-editorial-serif text-[16px] leading-[1.7] text-[var(--ink-primary)] select-none">
               {activePrompt.promptEn}
             </p>
-            <p className="text-slate-500">{activePrompt.instructionsZh}</p>
+            <p className="text-xs leading-5 text-[var(--ink-secondary)]">{activePrompt.instructionsZh}</p>
           </div>
 
           {activePrompt.mode === 'speaking' && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               {isRecording ? (
                 <button
                   type="button"
                   onClick={stopSpeakingRecording}
-                  className="px-4 py-2 rounded-xl bg-rose-600 text-white font-extrabold inline-flex items-center gap-1.5 animate-pulse"
+                  className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[var(--status-danger)] text-white font-medium inline-flex items-center gap-1.5 animate-pulse"
                 >
-                  <Square className="w-3.5 h-3.5 fill-current" />
+                  <Square className="w-3.5 h-3.5 stroke-[1.75] fill-current" aria-hidden="true" />
                   <span>停止裸说录音 ({elapsedSec}s)</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => void startSpeakingBareRecording(activePrompt)}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold inline-flex items-center gap-1.5"
+                  className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1.5 transition"
                 >
-                  <Mic className="w-3.5 h-3.5" />
+                  <Mic className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   <span>{hasPendingAudioTake ? '重新采集原声录音' : '开始 2 分钟原声裸说'}</span>
                 </button>
               )}
               {hasPendingAudioTake && (
-                <span className="text-emerald-700 dark:text-emerald-300 font-bold">
-                  ✓ 原声已在内存就绪，点击下方「封存本次时光机快照」后正式保存并钉住
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--status-success)]">
+                  <Check className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                  <span>原声已在内存就绪，点击下方「封存本次时光机快照」后正式保存并钉住</span>
                 </span>
               )}
             </div>
@@ -492,19 +500,28 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
                 ? '在此直接裸写英文正文（不查词、不看范文）...'
                 : '录音期间自动转写，或录后在此手动补全/听写你的口语原话以计算语速与停顿率...'
             }
-            className="w-full p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-xs sm:text-sm leading-6 focus:outline-none focus:border-indigo-500 disabled:opacity-65 disabled:cursor-not-allowed"
+            className="w-full p-3.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] font-editorial-serif text-[16px] leading-[1.7] focus:outline-none focus:border-[var(--brand-primary)] disabled:opacity-65 disabled:cursor-not-allowed"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-slate-500">
-              {isTimeUp ? '⏰ 倒计时已归零（输入已锁定） · ' : ''}当前词数：{(draftText.trim().match(/[A-Za-z]+/g) || []).length} 词 · 已用 {elapsedSec}s
+            <span className="inline-flex flex-wrap items-center gap-1.5 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+              {isTimeUp && (
+                <span className="inline-flex items-center gap-1 text-[var(--status-warning)]">
+                  <Clock className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                  <span>倒计时已归零（输入已锁定） ·</span>
+                </span>
+              )}
+              <span>
+                当前词数：{(draftText.trim().match(/[A-Za-z]+/g) || []).length} 词 · 已用 {elapsedSec}s
+              </span>
             </span>
             <button
               type="button"
               onClick={() => void handleSaveSnapshot()}
-              className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
             >
-              ⏳ 封存本次时光机快照
+              <History className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+              <span>封存本次时光机快照</span>
             </button>
           </div>
         </div>
@@ -512,178 +529,180 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
 
       {/* Historical Comparison Bar (Strictly hidden during active bare-test session!) */}
       {!activePrompt && (
-      <div className="space-y-3" data-time-machine-history="true">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 font-bold">
-            <button
-              type="button"
-              onClick={() => {
-                setCompareMode('writing');
-                setSelectedIds([]);
-              }}
-              className={`px-3 py-1.5 rounded-lg ${
-                compareMode === 'writing'
-                  ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-2xs'
-                  : 'text-slate-500'
-              }`}
-            >
-              裸写快照 ({snapshots.filter((s) => s.mode === 'writing').length})
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setCompareMode('speaking');
-                setSelectedIds([]);
-              }}
-              className={`px-3 py-1.5 rounded-lg ${
-                compareMode === 'speaking'
-                  ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-2xs'
-                  : 'text-slate-500'
-              }`}
-            >
-              裸说快照 ({snapshots.filter((s) => s.mode === 'speaking').length})
-            </button>
-          </div>
-
-          {overallDelta && (
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold">
-              <span className="px-2 py-0.5 rounded bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
-                Root-TTR {overallDelta.rootTtrDelta >= 0 ? `+${overallDelta.rootTtrDelta}` : overallDelta.rootTtrDelta}
-              </span>
-              <span className="px-2 py-0.5 rounded bg-blue-500/12 text-blue-700 dark:text-blue-300">
-                均句长 {overallDelta.avgSentenceLengthDelta >= 0 ? `+${overallDelta.avgSentenceLengthDelta}` : overallDelta.avgSentenceLengthDelta} 词
-              </span>
-              <span className="px-2 py-0.5 rounded bg-violet-500/12 text-violet-700 dark:text-violet-300">
-                B2–C1 {overallDelta.b2c1RatioDeltaPct >= 0 ? `+${overallDelta.b2c1RatioDeltaPct}%` : `${overallDelta.b2c1RatioDeltaPct}%`}
-              </span>
-              {overallDelta.wpmDelta !== null && (
-                <span className="px-2 py-0.5 rounded bg-amber-500/12 text-amber-800 dark:text-amber-300">
-                  语速 {overallDelta.wpmDelta >= 0 ? `+${overallDelta.wpmDelta}` : overallDelta.wpmDelta} WPM
-                </span>
-              )}
+        <div className="pt-4 border-t border-[var(--border-hairline)] space-y-4 text-xs" data-time-machine-history="true">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setCompareMode('writing');
+                  setSelectedIds([]);
+                }}
+                className={`min-h-[34px] px-3 py-1.5 rounded-[10px] font-medium transition ${
+                  compareMode === 'writing'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                裸写快照 ({snapshots.filter((s) => s.mode === 'writing').length})
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCompareMode('speaking');
+                  setSelectedIds([]);
+                }}
+                className={`min-h-[34px] px-3 py-1.5 rounded-[10px] font-medium transition ${
+                  compareMode === 'speaking'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                裸说快照 ({snapshots.filter((s) => s.mode === 'speaking').length})
+              </button>
             </div>
-          )}
-        </div>
 
-        {modeSnapshots.length === 0 ? (
-          <div className="p-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-slate-500">
-            还没有{compareMode === 'writing' ? '写作' : '口语'}初始记录。点击上方题目完成你的 <strong>第 1 次</strong> 独立自测，30 天和 60 天后再回来并排看进步！
+            {overallDelta && (
+              <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs font-medium tabular-nums">
+                <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)]">
+                  Root-TTR {overallDelta.rootTtrDelta >= 0 ? `+${overallDelta.rootTtrDelta}` : overallDelta.rootTtrDelta}
+                </span>
+                <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)]">
+                  均句长 {overallDelta.avgSentenceLengthDelta >= 0 ? `+${overallDelta.avgSentenceLengthDelta}` : overallDelta.avgSentenceLengthDelta} 词
+                </span>
+                <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)]">
+                  B2–C1 {overallDelta.b2c1RatioDeltaPct >= 0 ? `+${overallDelta.b2c1RatioDeltaPct}%` : `${overallDelta.b2c1RatioDeltaPct}%`}
+                </span>
+                {overallDelta.wpmDelta !== null && (
+                  <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)]">
+                    语速 {overallDelta.wpmDelta >= 0 ? `+${overallDelta.wpmDelta}` : overallDelta.wpmDelta} WPM
+                  </span>
+                )}
+              </div>
+            )}
           </div>
-        ) : (
-          <>
-            {modeSnapshots.length > 3 && (
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span className="text-slate-500 font-bold">选择最多 3 条并排对比：</span>
-                {modeSnapshots.map((s) => {
-                  const picked = comparedSnapshots.some((c) => c.snapshotId === s.snapshotId);
+
+          {modeSnapshots.length === 0 ? (
+            <div className="p-6 rounded-xl bg-[var(--surface-inset)] text-center text-xs leading-6 text-[var(--ink-secondary)]">
+              还没有{compareMode === 'writing' ? '写作' : '口语'}初始记录。点击上方题目完成你的 <strong className="font-semibold text-[var(--ink-primary)]">第 1 次</strong> 独立自测，30 天和 60 天后再回来并排看进步！
+            </div>
+          ) : (
+            <>
+              {modeSnapshots.length > 3 && (
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className="text-[var(--ink-secondary)] font-medium">选择最多 3 条并排对比：</span>
+                  {modeSnapshots.map((s) => {
+                    const picked = comparedSnapshots.some((c) => c.snapshotId === s.snapshotId);
+                    return (
+                      <button
+                        key={s.snapshotId}
+                        type="button"
+                        onClick={() => toggleSelectForCompare(s.snapshotId)}
+                        className={`px-2.5 py-1 rounded-md font-mono text-xs font-medium transition ${
+                          picked
+                            ? 'bg-[var(--brand-primary)] text-white'
+                            : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                        }`}
+                      >
+                        {formatTimeMachineDayLabel(s.createdAt, baselineTs)} ({new Date(s.createdAt).toLocaleDateString()})
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {comparedSnapshots.map((snap) => {
+                  const dayLabel = formatTimeMachineDayLabel(snap.createdAt, baselineTs);
+                  const take = snap.audioTakeId ? takesById.get(snap.audioTakeId) : undefined;
                   return (
-                    <button
-                      key={s.snapshotId}
-                      type="button"
-                      onClick={() => toggleSelectForCompare(s.snapshotId)}
-                      className={`px-2 py-0.5 rounded-lg border font-mono ${
-                        picked
-                          ? 'bg-indigo-600 text-white border-indigo-600'
-                          : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
-                      }`}
+                    <div
+                      key={snap.snapshotId}
+                      className="p-4 rounded-xl bg-[var(--surface-inset)] flex flex-col justify-between gap-3"
                     >
-                      {formatTimeMachineDayLabel(s.createdAt, baselineTs)} ({new Date(s.createdAt).toLocaleDateString()})
-                    </button>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="px-2 py-0.5 rounded-md bg-[var(--brand-subtle)] text-[var(--brand-text)] font-mono font-medium text-xs tabular-nums">
+                              {dayLabel}
+                            </span>
+                            <span className="text-xs text-[var(--ink-muted)] font-mono tabular-nums">
+                              {new Date(snap.createdAt).toLocaleDateString()}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => void handleDeleteSnapshot(snap.snapshotId)}
+                            aria-label="删除该条快照"
+                            title="删除该条快照"
+                            className="p-1.5 rounded-[10px] text-[var(--ink-muted)] hover:text-[var(--status-danger)] hover:bg-[var(--surface-card)] transition"
+                          >
+                            <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          </button>
+                        </div>
+
+                        <div className="font-semibold text-sm text-[var(--ink-primary)] line-clamp-1" title={snap.promptTitle}>
+                          {snap.promptTitle}
+                        </div>
+
+                        {/* Deterministic Local Metrics Grid (De-boxed hairline layout) */}
+                        <div className="grid grid-cols-2 gap-x-3 gap-y-2 py-2.5 border-y border-[var(--border-hairline)] text-xs tabular-nums">
+                          <div>
+                            <div className="text-xs text-[var(--ink-muted)]">词汇多样性 (Root-TTR)</div>
+                            <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
+                              {(snap.metrics.rootTtr ?? 0).toFixed(2)}{' '}
+                              <span className="text-xs font-normal text-[var(--ink-muted)]">({snap.metrics.wordCount}词)</span>
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-xs text-[var(--ink-muted)]">平均句长</div>
+                            <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
+                              {snap.metrics.avgSentenceLength} 词/句
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-xs text-[var(--ink-muted)]">B2–C1 词占比</div>
+                            <div className="font-mono font-semibold text-sm text-[var(--brand-text)]">
+                              {(snap.metrics.b2c1Ratio * 100).toFixed(1)}%
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-xs text-[var(--ink-muted)]">目标搭配命中</div>
+                            <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
+                              {snap.metrics.targetCollocHits} 组
+                            </div>
+                          </div>
+                          {snap.mode === 'speaking' && (
+                            <>
+                              <div>
+                                <div className="text-xs text-[var(--ink-muted)]">语速 (WPM)</div>
+                                <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
+                                  {snap.metrics.wpm ?? '—'}
+                                </div>
+                              </div>
+                              <div>
+                                <div className="text-xs text-[var(--ink-muted)]">停顿/填充词率</div>
+                                <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
+                                  {snap.metrics.fillerRatePer100Words} /百词
+                                </div>
+                              </div>
+                            </>
+                          )}
+                        </div>
+
+                        {take && <AudioClipPlayer take={take} />}
+
+                        <div className="border-l-2 border-[var(--brand-text)]/40 pl-3 font-editorial-serif text-[16px] leading-[1.68] text-[var(--ink-primary)] max-h-40 overflow-y-auto whitespace-pre-wrap">
+                          {snap.rawText}
+                        </div>
+                      </div>
+                    </div>
                   );
                 })}
               </div>
-            )}
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              {comparedSnapshots.map((snap) => {
-                const dayLabel = formatTimeMachineDayLabel(snap.createdAt, baselineTs);
-                const take = snap.audioTakeId ? takesById.get(snap.audioTakeId) : undefined;
-                return (
-                  <div
-                    key={snap.snapshotId}
-                    className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 flex flex-col justify-between gap-3"
-                  >
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5">
-                          <span className="px-2 py-0.5 rounded-full bg-indigo-600 text-white font-mono font-extrabold text-[11px]">
-                            {dayLabel}
-                          </span>
-                          <span className="text-[11px] text-slate-400 font-mono">
-                            {new Date(snap.createdAt).toLocaleDateString()}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => void handleDeleteSnapshot(snap.snapshotId)}
-                          title="删除该条快照"
-                          className="p-1 text-slate-400 hover:text-rose-600"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      <div className="font-bold text-slate-800 dark:text-slate-100 line-clamp-1" title={snap.promptTitle}>
-                        {snap.promptTitle}
-                      </div>
-
-                      {/* Deterministic Local Metrics Grid */}
-                      <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
-                        <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                          <div className="text-slate-400 font-sans text-[10px]">词汇多样性 (Root-TTR)</div>
-                          <div className="font-extrabold text-slate-900 dark:text-white">
-                            {(snap.metrics.rootTtr ?? 0).toFixed(2)} <span className="text-[10px] font-normal text-slate-400">({snap.metrics.wordCount}词)</span>
-                          </div>
-                        </div>
-                        <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                          <div className="text-slate-400 font-sans text-[10px]">平均句长</div>
-                          <div className="font-extrabold text-slate-900 dark:text-white">
-                            {snap.metrics.avgSentenceLength} 词/句
-                          </div>
-                        </div>
-                        <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                          <div className="text-slate-400 font-sans text-[10px]">B2–C1 词占比</div>
-                          <div className="font-extrabold text-violet-700 dark:text-violet-300">
-                            {(snap.metrics.b2c1Ratio * 100).toFixed(1)}%
-                          </div>
-                        </div>
-                        <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                          <div className="text-slate-400 font-sans text-[10px]">目标搭配命中</div>
-                          <div className="font-extrabold text-emerald-700 dark:text-emerald-300">
-                            {snap.metrics.targetCollocHits} 组
-                          </div>
-                        </div>
-                        {snap.mode === 'speaking' && (
-                          <>
-                            <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                              <div className="text-slate-400 font-sans text-[10px]">语速 (WPM)</div>
-                              <div className="font-extrabold text-blue-600 dark:text-blue-400">
-                                {snap.metrics.wpm ?? '—'}
-                              </div>
-                            </div>
-                            <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                              <div className="text-slate-400 font-sans text-[10px]">停顿/填充词率</div>
-                              <div className="font-extrabold text-amber-700 dark:text-amber-300">
-                                {snap.metrics.fillerRatePer100Words} /百词
-                              </div>
-                            </div>
-                          </>
-                        )}
-                      </div>
-
-                      {take && <AudioClipPlayer take={take} />}
-
-                      <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 font-serif text-[11px] text-slate-700 dark:text-slate-300 max-h-36 overflow-y-auto whitespace-pre-wrap leading-relaxed">
-                        {snap.rawText}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </>
-        )}
-      </div>
+            </>
+          )}
+        </div>
       )}
     </div>
   );

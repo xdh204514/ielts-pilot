@@ -32,28 +32,24 @@ const WORD_DIFFICULTY_OPTIONS: ReadonlyArray<{
   label: string;
   exampleWord: string;
   difficultyLabel: string;
-  difficultyTone: string;
 }> = [
   {
     id: 'hard',
     label: '总忘难词',
     exampleWord: 'ubiquitous',
     difficultyLabel: '高难度 D',
-    difficultyTone: 'text-amber-700 dark:text-amber-300',
   },
   {
     id: 'easy',
     label: '秒答熟词',
     exampleWord: 'environment',
     difficultyLabel: '低难度 D',
-    difficultyTone: 'text-emerald-700 dark:text-emerald-300',
   },
   {
     id: 'normal',
     label: '普通新词',
     exampleWord: 'sustain',
     difficultyLabel: '中等难度 D',
-    difficultyTone: 'text-blue-700 dark:text-blue-300',
   },
 ];
 
@@ -350,32 +346,30 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
     [wordMode, compareMode, fsrsSchedule.reviewDays.length, baselineSchedule.reviewDays.length, baseMinR]
   );
 
-  const baselineStrokeCls =
-    compareMode === 'none'
-      ? 'stroke-slate-400 dark:stroke-slate-500'
-      : 'stroke-rose-500/85 dark:stroke-rose-400/85';
+  const baselineStrokeColor =
+    compareMode === 'none' ? 'var(--ink-muted)' : 'var(--status-danger)';
 
   return (
     <div
       data-fsrs-curve-svg="true"
       data-fsrs-static-svg="true"
-      className={`rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-950/85 ${
+      className={`rounded-2xl bg-[var(--surface-inset)] ${
         compact ? 'p-3 space-y-2.5' : 'p-4 sm:p-5 space-y-3.5'
       }`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-bold text-slate-500 dark:text-slate-400 mr-0.5">切换词卡：</span>
-          <div className="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-900 p-0.5 gap-0.5">
+          <span className="font-medium text-[var(--ink-secondary)] mr-0.5">切换词卡：</span>
+          <div className="inline-flex rounded-xl bg-[var(--surface-canvas)] p-1 gap-1">
             {WORD_DIFFICULTY_OPTIONS.map((opt) => (
               <button
                 key={opt.id}
                 type="button"
                 onClick={() => setWordMode(opt.id)}
-                className={`px-2.5 py-1 rounded-lg font-bold transition ${
+                className={`min-h-[32px] px-2.5 py-1 rounded-[10px] font-medium transition ${
                   wordMode === opt.id
-                    ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-2xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {opt.label}
@@ -385,17 +379,17 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-bold text-slate-500 dark:text-slate-400 mr-0.5">对比：</span>
-          <div className="inline-flex flex-wrap rounded-xl bg-slate-200/70 dark:bg-slate-900 p-0.5 gap-0.5">
+          <span className="font-medium text-[var(--ink-secondary)] mr-0.5">对比：</span>
+          <div className="inline-flex flex-wrap rounded-xl bg-[var(--surface-canvas)] p-1 gap-1">
             {COMPARE_BASELINE_OPTIONS.map((opt) => (
               <button
                 key={opt.id}
                 type="button"
                 onClick={() => setCompareMode(opt.id)}
-                className={`px-2.5 py-1 rounded-lg font-bold transition ${
+                className={`min-h-[32px] px-2.5 py-1 rounded-[10px] font-medium transition ${
                   compareMode === opt.id
-                    ? 'bg-white dark:bg-slate-800 text-rose-600 dark:text-rose-400 shadow-2xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {opt.label}
@@ -408,35 +402,35 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
       {!compact && (
         <div
           data-fsrs-dsr-hud="true"
-          className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-[11px] sm:text-xs"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-[var(--surface-card)] text-xs tabular-nums"
         >
           <div className="space-y-0.5">
-            <div className="text-slate-400 dark:text-slate-500">当前模拟词卡 · 难度 D</div>
-            <div className="font-extrabold flex flex-wrap items-baseline gap-1.5">
-              <span className="font-mono text-slate-900 dark:text-white">{wordMeta.exampleWord}</span>
-              <span className={`text-[10px] sm:text-[11px] ${wordMeta.difficultyTone}`}>
+            <div className="text-[var(--ink-muted)]">当前模拟词卡 · 难度 D</div>
+            <div className="font-semibold flex flex-wrap items-baseline gap-1.5">
+              <span className="font-editorial-serif text-[16px] text-[var(--ink-primary)]">{wordMeta.exampleWord}</span>
+              <span className="text-xs font-medium text-[var(--ink-secondary)]">
                 {wordMeta.difficultyLabel}
               </span>
             </div>
           </div>
-          <div className="space-y-0.5 border-l border-slate-100 dark:border-slate-800 pl-2.5">
-            <div className="text-slate-400 dark:text-slate-500">记忆稳定度 S（第 {inspectDay} 天）</div>
-            <div className="font-mono font-extrabold text-blue-600 dark:text-blue-400">
+          <div className="space-y-0.5 sm:border-l sm:border-[var(--border-hairline)] sm:pl-3">
+            <div className="text-[var(--ink-muted)]">记忆稳定度 S（第 {inspectDay} 天）</div>
+            <div className="font-mono font-semibold text-[var(--brand-text)]">
               {activeStabilityAtDay} 天
-              <span className="font-sans font-normal text-[10px] text-slate-400 ml-1">
+              <span className="font-sans font-normal text-xs text-[var(--ink-muted)] ml-1">
                 (越复越长)
               </span>
             </div>
           </div>
-          <div className="space-y-0.5 border-l border-slate-100 dark:border-slate-800 pl-2.5">
-            <div className="text-slate-400 dark:text-slate-500">第 {inspectDay} 天记住概率 R</div>
-            <div className="font-mono font-extrabold flex flex-wrap items-baseline gap-1.5">
-              <span className="text-emerald-600 dark:text-emerald-400">FSRS {fsrsRAtDay}%</span>
+          <div className="space-y-0.5 sm:border-l sm:border-[var(--border-hairline)] sm:pl-3">
+            <div className="text-[var(--ink-muted)]">第 {inspectDay} 天记住概率 R</div>
+            <div className="font-mono font-semibold flex flex-wrap items-baseline gap-1.5">
+              <span className="text-[var(--brand-text)]">FSRS {fsrsRAtDay}%</span>
               <span
-                className={`text-[10px] sm:text-[11px] ${
+                className={`text-xs ${
                   baseRAtDay < 70
-                    ? 'text-rose-600 dark:text-rose-400'
-                    : 'text-slate-400 dark:text-slate-500'
+                    ? 'text-[var(--status-danger)]'
+                    : 'text-[var(--ink-muted)]'
                 }`}
               >
                 vs {baseRAtDay}%
@@ -446,43 +440,35 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 font-bold text-blue-700 dark:text-blue-300">
-            <span className="w-4 h-0.5 rounded-full bg-gradient-to-r from-blue-600 to-emerald-500 inline-block" />
+          <span className="inline-flex items-center gap-1.5 font-medium text-[var(--brand-text)]">
+            <span className="w-4 h-0.5 rounded-full bg-[var(--brand-text)] inline-block" />
             <span>本系统 FSRS（{fsrsSchedule.reviewDays.length} 次）</span>
           </span>
           <span
-            className={`inline-flex items-center gap-1.5 font-semibold ${
+            className={`inline-flex items-center gap-1.5 font-medium ${
               compareMode === 'none'
-                ? 'text-slate-500 dark:text-slate-400'
-                : 'text-rose-600 dark:text-rose-400'
+                ? 'text-[var(--ink-muted)]'
+                : 'text-[var(--ink-secondary)]'
             }`}
           >
             <span
               className={`w-4 border-t-2 border-dashed inline-block ${
                 compareMode === 'none'
-                  ? 'border-slate-400 dark:border-slate-500'
-                  : 'border-rose-500 dark:border-rose-400'
+                  ? 'border-[var(--ink-muted)]'
+                  : 'border-[var(--status-danger)]/75'
               }`}
             />
             <span>{compareMeta.legendLabel}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 font-medium text-amber-700 dark:text-amber-300">
-            <span className="w-4 border-t border-dashed border-amber-500 inline-block" />
+          <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-secondary)]">
+            <span className="w-4 border-t border-dashed border-[var(--status-warning)] inline-block" />
             <span>90% 触发线</span>
           </span>
         </div>
 
-        <span
-          className={`px-2.5 py-0.5 rounded-full font-bold text-[11px] ${
-            takeaway.tone === 'amber'
-              ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
-              : takeaway.tone === 'blue'
-                ? 'bg-blue-600/12 text-blue-700 dark:text-blue-300'
-                : 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-          }`}
-        >
+        <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-card)] text-[var(--brand-text)] font-medium text-xs">
           {takeaway.badge}
         </span>
       </div>
@@ -495,12 +481,12 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
       >
         <defs>
           <linearGradient id={`${gradId}-stroke`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#2563eb" />
-            <stop offset="100%" stopColor="#10b981" />
+            <stop offset="0%" style={{ stopColor: 'var(--brand-primary)' }} />
+            <stop offset="100%" style={{ stopColor: 'var(--brand-text)' }} />
           </linearGradient>
           <linearGradient id={`${gradId}-fill`} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0.01" />
+            <stop offset="0%" style={{ stopColor: 'var(--brand-text)', stopOpacity: 0.16 }} />
+            <stop offset="100%" style={{ stopColor: 'var(--brand-text)', stopOpacity: 0.01 }} />
           </linearGradient>
         </defs>
 
@@ -509,7 +495,8 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           y={PLOT_Y_70}
           width={PLOT_WIDTH}
           height={PLOT_BOTTOM - PLOT_Y_70}
-          className="fill-rose-500/[0.04] dark:fill-rose-500/[0.07]"
+          fill="var(--status-danger)"
+          fillOpacity="0.04"
         />
 
         <line
@@ -517,7 +504,8 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           y1={PLOT_TOP}
           x2={PLOT_RIGHT}
           y2={PLOT_TOP}
-          className="stroke-slate-200 dark:stroke-slate-800"
+          stroke="var(--border-strong)"
+          strokeOpacity="0.65"
           strokeWidth="1"
         />
         <line
@@ -525,7 +513,8 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           y1={PLOT_Y_70}
           x2={PLOT_RIGHT}
           y2={PLOT_Y_70}
-          className="stroke-slate-200/80 dark:stroke-slate-800/80"
+          stroke="var(--border-strong)"
+          strokeOpacity="0.65"
           strokeWidth="1"
           strokeDasharray="3 4"
         />
@@ -534,7 +523,8 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           y1={retentionToY(40)}
           x2={PLOT_RIGHT}
           y2={retentionToY(40)}
-          className="stroke-slate-200/60 dark:stroke-slate-800/60"
+          stroke="var(--border-strong)"
+          strokeOpacity="0.5"
           strokeWidth="1"
           strokeDasharray="3 4"
         />
@@ -544,21 +534,24 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           y1={PLOT_Y_90}
           x2={PLOT_RIGHT}
           y2={PLOT_Y_90}
-          className="stroke-amber-500/85 dark:stroke-amber-400/80"
+          stroke="var(--status-warning)"
+          strokeOpacity="0.75"
           strokeWidth="1.5"
           strokeDasharray="5 4"
         />
         <text
           x={PLOT_RIGHT + 6}
           y={PLOT_Y_90 + 4}
-          className="fill-amber-700 dark:fill-amber-300 text-[10px] font-bold"
+          fill="var(--status-warning)"
+          className="text-xs font-medium"
         >
           90% 线
         </text>
         <text
           x={PLOT_RIGHT + 6}
           y={PLOT_Y_70 + 18}
-          className="fill-rose-500/75 dark:fill-rose-400/75 text-[10px] font-semibold"
+          fill="var(--ink-muted)"
+          className="text-xs font-medium"
         >
           易忘险区
         </text>
@@ -568,7 +561,7 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           y1={PLOT_TOP - 6}
           x2={PLOT_LEFT}
           y2={PLOT_BOTTOM}
-          className="stroke-slate-300 dark:stroke-slate-700"
+          stroke="var(--border-strong)"
           strokeWidth="1.5"
         />
         <line
@@ -576,23 +569,24 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           y1={PLOT_BOTTOM}
           x2={PLOT_RIGHT}
           y2={PLOT_BOTTOM}
-          className="stroke-slate-300 dark:stroke-slate-700"
+          stroke="var(--border-strong)"
           strokeWidth="1.5"
         />
 
         {[
-          { pct: 100, y: PLOT_TOP + 4, cls: 'fill-slate-500 dark:fill-slate-400' },
-          { pct: 90, y: PLOT_Y_90 + 4, cls: 'fill-amber-600 dark:fill-amber-400 font-bold' },
-          { pct: 70, y: PLOT_Y_70 + 4, cls: 'fill-slate-400 dark:fill-slate-500' },
-          { pct: 40, y: retentionToY(40) + 4, cls: 'fill-slate-400 dark:fill-slate-500' },
-          { pct: 0, y: PLOT_BOTTOM + 3, cls: 'fill-slate-400 dark:fill-slate-500' },
+          { pct: 100, y: PLOT_TOP + 4, fill: 'var(--ink-secondary)', weight: 'font-normal' },
+          { pct: 90, y: PLOT_Y_90 + 4, fill: 'var(--status-warning)', weight: 'font-semibold' },
+          { pct: 70, y: PLOT_Y_70 + 4, fill: 'var(--ink-muted)', weight: 'font-normal' },
+          { pct: 40, y: retentionToY(40) + 4, fill: 'var(--ink-muted)', weight: 'font-normal' },
+          { pct: 0, y: PLOT_BOTTOM + 3, fill: 'var(--ink-muted)', weight: 'font-normal' },
         ].map((tick) => (
           <text
             key={tick.pct}
             x={PLOT_LEFT - 8}
             y={tick.y}
             textAnchor="end"
-            className={`${tick.cls} text-[10.5px] font-mono`}
+            fill={tick.fill}
+            className={`text-xs font-mono ${tick.weight}`}
           >
             {tick.pct}%
           </text>
@@ -604,8 +598,9 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           <path
             d={fullBasePath}
             fill="none"
-            className={baselineStrokeCls}
-            strokeWidth="2.2"
+            stroke={baselineStrokeColor}
+            strokeOpacity="0.72"
+            strokeWidth="2"
             strokeDasharray="6 4"
             strokeLinecap="round"
           />
@@ -620,15 +615,17 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
                 y1={PLOT_Y_90}
                 x2={x}
                 y2={PLOT_TOP}
-                className="stroke-emerald-500 dark:stroke-emerald-400"
-                strokeWidth="1.8"
+                stroke="var(--brand-text)"
+                strokeOpacity="0.55"
+                strokeWidth="1.6"
                 strokeDasharray="2.5 2.5"
               />
               <circle
                 cx={x}
                 cy={PLOT_Y_90}
                 r="4.2"
-                className="fill-blue-600 dark:fill-blue-400 stroke-white dark:stroke-slate-950"
+                fill="var(--brand-text)"
+                stroke="var(--surface-card)"
                 strokeWidth="1.8"
               />
             </g>
@@ -640,7 +637,7 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
             d={fullFsrsPath}
             fill="none"
             stroke={`url(#${gradId}-stroke)`}
-            strokeWidth="3"
+            strokeWidth="2.75"
             strokeLinecap="round"
           />
         )}
@@ -648,23 +645,25 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
         {fsrsSchedule.segments.map((seg, idx) => {
           const spanDays = seg.endDay - seg.startDay;
           const segWidthPx = (spanDays / MAX_DAY) * PLOT_WIDTH;
-          if (segWidthPx < 92) return null;
+          if (segWidthPx < 112) return null;
           const midX = dayToX((seg.startDay + seg.endDay) / 2);
           return (
             <g key={`gap-${idx}`}>
               <rect
-                x={midX - 46}
-                y={PLOT_TOP - 17}
-                width="92"
-                height="16"
-                rx="8"
-                className="fill-emerald-500/12 dark:fill-emerald-400/15"
+                x={midX - 56}
+                y={PLOT_TOP - 19}
+                width="112"
+                height="18"
+                rx="5"
+                fill="var(--surface-card)"
+                stroke="var(--border-hairline)"
               />
               <text
                 x={midX}
                 y={PLOT_TOP - 6}
                 textAnchor="middle"
-                className="fill-emerald-700 dark:fill-emerald-300 text-[10px] font-bold"
+                fill="var(--brand-text)"
+                className="text-xs font-medium"
               >
                 S={seg.stability}天 免打扰
               </text>
@@ -681,14 +680,15 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
                 y1={PLOT_BOTTOM}
                 x2={x}
                 y2={PLOT_BOTTOM + 4}
-                className="stroke-slate-300 dark:stroke-slate-700"
+                stroke="var(--border-strong)"
                 strokeWidth="1.2"
               />
               <text
                 x={x}
-                y={PLOT_BOTTOM + 16}
+                y={PLOT_BOTTOM + 17}
                 textAnchor="middle"
-                className="fill-slate-500 dark:fill-slate-400 text-[10px] font-mono font-semibold"
+                fill="var(--ink-muted)"
+                className="text-xs font-mono font-medium"
               >
                 {d === 0 ? '初学' : `${d}天`}
               </text>
@@ -698,21 +698,19 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
 
         <text
           x={PLOT_LEFT}
-          y="231"
-          className="fill-slate-500 dark:fill-slate-400 text-[10.5px] font-bold"
+          y="232"
+          fill="var(--ink-secondary)"
+          className="text-xs font-medium"
         >
           同一 30 天内实际复习次数对比（每 1 个圆点 = 复习 1 次）
         </text>
 
         <text
           x={PLOT_LEFT - 8}
-          y="254"
+          y="255"
           textAnchor="end"
-          className={`${
-            compareMode === 'none'
-              ? 'fill-slate-500 dark:fill-slate-400'
-              : 'fill-rose-600 dark:fill-rose-400'
-          } text-[11px] font-bold`}
+          fill="var(--ink-secondary)"
+          className="text-xs font-medium"
         >
           {compareMeta.trackLabel}
         </text>
@@ -721,15 +719,16 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           y="242"
           width={PLOT_WIDTH}
           height="18"
-          rx="9"
-          className="fill-slate-200/70 dark:fill-slate-800/80"
+          rx="6"
+          fill="var(--surface-card)"
         />
         {baselineSchedule.reviewDays.length === 0 ? (
           <text
             x={PLOT_LEFT + PLOT_WIDTH / 2}
-            y="254"
+            y="255"
             textAnchor="middle"
-            className="fill-slate-400 dark:fill-slate-500 text-[10px] font-medium"
+            fill="var(--ink-muted)"
+            className="text-xs font-medium"
           >
             全程 0 次复习（记忆持续下滑）
           </text>
@@ -740,27 +739,26 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
               cx={dayToX(d)}
               cy="251"
               r="4.2"
-              className="fill-rose-500 dark:fill-rose-400"
+              fill="var(--status-danger)"
+              fillOpacity="0.72"
             />
           ))
         )}
         <text
           x={PLOT_RIGHT + 8}
-          y="254"
-          className={`${
-            compareMode === 'none'
-              ? 'fill-slate-500 dark:fill-slate-400'
-              : 'fill-rose-600 dark:fill-rose-400'
-          } text-[11px] font-mono font-extrabold`}
+          y="255"
+          fill="var(--ink-secondary)"
+          className="text-xs font-mono font-semibold"
         >
           共 {baselineSchedule.reviewDays.length} 次
         </text>
 
         <text
           x={PLOT_LEFT - 8}
-          y="285"
+          y="286"
           textAnchor="end"
-          className="fill-blue-700 dark:fill-blue-300 text-[11px] font-bold"
+          fill="var(--brand-text)"
+          className="text-xs font-semibold"
         >
           FSRS
         </text>
@@ -769,32 +767,34 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
           y="273"
           width={PLOT_WIDTH}
           height="18"
-          rx="9"
-          className="fill-blue-600/10 dark:fill-blue-500/15"
+          rx="6"
+          fill="var(--brand-subtle)"
         />
         {fsrsSchedule.reviewDays.map((d) => (
           <circle
             key={`fsrs-dot-${d}`}
             cx={dayToX(d)}
             cy="282"
-            r="4.8"
-            className="fill-emerald-500 dark:fill-emerald-400 stroke-white dark:stroke-slate-950"
+            r="4.6"
+            fill="var(--brand-text)"
+            stroke="var(--surface-card)"
             strokeWidth="1.5"
           />
         ))}
         <text
           x={PLOT_RIGHT + 8}
-          y="285"
-          className="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-mono font-extrabold"
+          y="286"
+          fill="var(--brand-text)"
+          className="text-xs font-mono font-semibold"
         >
           共 {fsrsSchedule.reviewDays.length} 次
         </text>
       </svg>
 
-      <div className="pt-1 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2">
+      <div className="pt-2 border-t border-[var(--border-hairline)] space-y-2">
         {!compact && (
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
-            <span className="font-mono font-bold text-slate-700 dark:text-slate-200 shrink-0">
+            <span className="font-mono font-medium text-[var(--ink-primary)] shrink-0 tabular-nums">
               定点查看：第 {inspectDay} 天
             </span>
             <input
@@ -805,15 +805,15 @@ export const FsrsCurveSvg: React.FC<FsrsCurveSvgProps> = ({ compact = false }) =
               step={1}
               value={inspectDay}
               onChange={(e) => setInspectDay(Number(e.target.value))}
-              className="flex-1 min-w-[140px] accent-blue-600 cursor-pointer"
+              className="flex-1 min-w-[140px] accent-[var(--brand-primary)] cursor-pointer"
             />
-            <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-300 font-bold">
+            <span className="text-xs font-mono text-[var(--brand-text)] font-semibold tabular-nums">
               FSRS {fsrsRAtDay}% vs {compareMeta.trackLabel} {baseRAtDay}%
             </span>
           </div>
         )}
-        <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-          <strong className="text-slate-900 dark:text-white">核心结论：</strong>
+        <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+          <strong className="font-semibold text-[var(--ink-primary)]">核心结论：</strong>
           {takeaway.summary}
         </p>
       </div>

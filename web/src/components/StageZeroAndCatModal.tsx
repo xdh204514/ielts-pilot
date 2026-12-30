@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { BookOpen, Check, Compass, Target, X } from 'lucide-react';
 import {
   advanceCatSession,
   buildDirectStartCatProfileV8,
@@ -59,14 +60,14 @@ const RadarChartSvg: React.FC<{
     .join(' ');
 
   return (
-    <svg viewBox="0 0 260 238" className="w-full max-w-[270px] mx-auto select-none">
+    <svg viewBox="-14 0 288 242" className="w-full max-w-[276px] mx-auto select-none">
       {[0.33, 0.66, 1].map((ring) => (
         <polygon
           key={ring}
           points={axes.map((a) => `${cx + a.dx * rMax * ring},${cy + a.dy * rMax * ring}`).join(' ')}
           fill="none"
           stroke="currentColor"
-          className="text-slate-200 dark:text-slate-700"
+          className="text-[var(--border-strong)]"
           strokeWidth="1"
         />
       ))}
@@ -78,14 +79,14 @@ const RadarChartSvg: React.FC<{
           x2={cx + a.dx * rMax}
           y2={cy + a.dy * rMax}
           stroke="currentColor"
-          className="text-slate-200 dark:text-slate-700"
+          className="text-[var(--border-strong)]"
           strokeWidth="1"
         />
       ))}
       <polygon
         points={polyPoints}
-        className="fill-blue-600/20 stroke-blue-600 dark:fill-blue-400/25 dark:stroke-blue-400"
-        strokeWidth="2.5"
+        className="fill-[#1E3A5F]/15 stroke-[#1E3A5F] dark:fill-[#93B4F8]/20 dark:stroke-[#93B4F8]"
+        strokeWidth="2"
       />
       {axes.map((a) => {
         const isUntested = untestedSet.has(a.key);
@@ -96,18 +97,18 @@ const RadarChartSvg: React.FC<{
             <circle
               cx={cx + a.dx * rMax * ratio}
               cy={cy + a.dy * rMax * ratio}
-              r="4.5"
+              r="4"
               className={
                 isUntested
-                  ? 'fill-slate-400 dark:fill-slate-600'
-                  : 'fill-blue-600 dark:fill-blue-400'
+                  ? 'fill-[var(--ink-muted)]'
+                  : 'fill-[#1E3A5F] dark:fill-[#93B4F8]'
               }
             />
             <text
               x={a.lx}
               y={a.ly}
               textAnchor="middle"
-              className="fill-slate-700 dark:fill-slate-200 text-[10px] font-bold"
+              className="fill-[var(--ink-primary)] text-xs font-medium"
             >
               {a.label} {isUntested ? '未测' : val}
             </text>
@@ -221,44 +222,66 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="w-full max-w-3xl rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden my-auto">
-        <div className="px-5 sm:px-7 py-4 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-          <div>
-            <div className="text-xs font-bold text-blue-600 dark:text-blue-400">
-              {mode === 'guide'
-                ? '📖 雅思算分与田忌赛马配分指南'
-                : mode === 'cat_quiz'
-                  ? pureEnglishMode
-                    ? `🧭 三项英语定级 · 第 ${catProgress.current} / ${catProgress.totalLabel} 题`
-                    : `🧭 四项水平测试 · 第 ${catProgress.current} / ${catProgress.totalLabel} 题`
-                  : pureEnglishMode
-                    ? '🎯 三项英语定级结果与学习建议'
-                    : '🎯 四项水平测试结果与学习建议'}
-            </div>
+    <div className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+      <div className="w-full max-w-3xl rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] text-[var(--ink-primary)] shadow-[var(--shadow-popover)] overflow-hidden my-auto">
+        <div className="px-5 sm:px-7 py-4 border-b border-[var(--border-hairline)] flex items-center justify-between gap-3">
+          <div className="text-sm sm:text-base font-semibold text-[var(--ink-primary)] inline-flex items-center gap-2">
+            {mode === 'guide' ? (
+              <>
+                <BookOpen
+                  className="w-4 h-4 stroke-[1.75] shrink-0 text-[var(--brand-text)]"
+                  aria-hidden="true"
+                />
+                <span>雅思算分与田忌赛马配分指南</span>
+              </>
+            ) : mode === 'cat_quiz' ? (
+              <>
+                <Compass
+                  className="w-4 h-4 stroke-[1.75] shrink-0 text-[var(--brand-text)]"
+                  aria-hidden="true"
+                />
+                <span>
+                  {pureEnglishMode
+                    ? `三项英语定级 · 第 ${catProgress.current} / ${catProgress.totalLabel} 题`
+                    : `四项水平测试 · 第 ${catProgress.current} / ${catProgress.totalLabel} 题`}
+                </span>
+              </>
+            ) : (
+              <>
+                <Target
+                  className="w-4 h-4 stroke-[1.75] shrink-0 text-[var(--brand-text)]"
+                  aria-hidden="true"
+                />
+                <span>
+                  {pureEnglishMode ? '三项英语定级结果与学习建议' : '四项水平测试结果与学习建议'}
+                </span>
+              </>
+            )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center font-bold text-xs"
+            aria-label="关闭测评弹窗"
+            title="关闭测评弹窗"
+            className="w-9 h-9 rounded-[10px] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] flex items-center justify-center shrink-0 transition"
           >
-            ✕
+            <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
           </button>
         </div>
 
         <div className="p-5 sm:p-7 space-y-5 max-h-[78vh] overflow-y-auto text-xs sm:text-sm">
           {mode === 'guide' && stageZeroGuide && (
-            <div className="space-y-4">
-              <div className="flex flex-wrap gap-1.5 text-xs">
+            <div className="space-y-5">
+              <div className="inline-flex flex-wrap gap-1 p-1 rounded-[10px] bg-[var(--surface-inset)] text-xs">
                 {(['四科题型与时间', '0.25 进位与提分策略', '常见丢分点'] as const).map((lbl, idx) => (
                   <button
                     key={lbl}
                     type="button"
                     onClick={() => setGuideStep(idx as 0 | 1 | 2)}
-                    className={`px-3 py-1.5 rounded-xl font-bold ${
+                    className={`px-3 py-1.5 rounded-md font-medium transition ${
                       guideStep === idx
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                        ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
                     {lbl}
@@ -267,38 +290,52 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
               </div>
 
               {guideStep === 0 && (
-                <div className="grid sm:grid-cols-2 gap-3">
+                <div className="grid sm:grid-cols-2 gap-x-6 divide-y sm:divide-y-0 border-y border-[var(--border-hairline)]">
                   {stageZeroGuide.examFormatCards.map((c) => (
                     <div
                       key={c.skill}
-                      className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-1"
+                      className="py-3.5 border-b last:border-b-0 sm:odd:border-r sm:odd:pr-6 sm:border-[var(--border-hairline)] space-y-1"
                     >
-                      <div className="font-extrabold">{c.skill} · {c.duration}</div>
-                      <div className="text-xs text-slate-500">{c.questions}</div>
-                      <div className="text-xs text-slate-700 dark:text-slate-200 pt-1">{c.coreRule}</div>
+                      <div className="font-semibold text-[var(--ink-primary)]">
+                        {c.skill} · {c.duration}
+                      </div>
+                      <div className="text-xs text-[var(--ink-muted)]">{c.questions}</div>
+                      <div className="text-xs sm:text-sm text-[var(--ink-secondary)] pt-0.5 leading-relaxed">
+                        {c.coreRule}
+                      </div>
                     </div>
                   ))}
                 </div>
               )}
 
               {guideStep === 1 && (
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <div className="flex flex-wrap gap-2">
                     {stageZeroGuide.roundingRules.map((r) => (
-                      <div key={r.avgRange} className="px-3 py-2 rounded-xl bg-blue-600/8 border border-blue-500/20 text-xs">
-                        <strong className="font-mono">{r.avgRange} → {r.finalBand}</strong>：{r.tip}
+                      <div
+                        key={r.avgRange}
+                        className="px-3 py-2 rounded-[10px] bg-[var(--surface-inset)] text-xs text-[var(--ink-secondary)]"
+                      >
+                        <strong className="font-mono font-semibold text-[var(--ink-primary)]">
+                          {r.avgRange} → {r.finalBand}
+                        </strong>
+                        ：{r.tip}
                       </div>
                     ))}
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-xs">选择目标分数：</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-medium text-xs text-[var(--ink-secondary)]">
+                      选择目标分数：
+                    </span>
                     {(['6.0', '6.5', '7.0', '7.5'] as const).map((b) => (
                       <button
                         key={b}
                         type="button"
                         onClick={() => setTargetBand(b)}
-                        className={`px-3 py-1 rounded-lg font-mono font-bold text-xs ${
-                          targetBand === b ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800'
+                        className={`px-3 py-1.5 rounded-md font-mono font-medium text-xs transition ${
+                          targetBand === b
+                            ? 'bg-[var(--brand-primary)] text-white'
+                            : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                         }`}
                       >
                         {b}
@@ -306,39 +343,50 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                     ))}
                   </div>
                   {activeStrategy && (
-                    <div className="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/8 space-y-2 text-xs">
-                      <div className="font-extrabold text-emerald-800 dark:text-emerald-200">
+                    <div className="border-l-2 border-[var(--brand-primary)] pl-4 py-1 space-y-2.5 text-xs">
+                      <div className="font-semibold text-[var(--ink-primary)]">
                         {activeStrategy.targetLabel}（均分需求 {activeStrategy.requiredAvg}）
                       </div>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-1.5">
                         {activeStrategy.recommendedCombo.map((c) => (
                           <span
                             key={c.skill}
-                            className="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-900 border border-emerald-500/20 font-mono"
+                            className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono font-medium"
                           >
                             {c.skill} {c.band} ({c.rawTarget})
                           </span>
                         ))}
                       </div>
-                      <div className="text-slate-600 dark:text-slate-300">{activeStrategy.whyItWorks}</div>
+                      <div className="text-[var(--ink-secondary)] leading-relaxed">
+                        {activeStrategy.whyItWorks}
+                      </div>
                     </div>
                   )}
                 </div>
               )}
 
               {guideStep === 2 && (
-                <div className="space-y-2">
+                <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
                   {stageZeroGuide.pitfalls.map((p, i) => (
-                    <div key={i} className="p-3.5 rounded-xl bg-rose-500/6 border border-rose-500/20 text-xs space-y-1">
-                      <div className="font-bold text-rose-700 dark:text-rose-300">❌ {p.badTitle}</div>
-                      <div className="text-slate-600 dark:text-slate-300">{p.whyFail}</div>
-                      <div className="text-slate-700 dark:text-slate-200 font-semibold">✅ {p.ourFix}</div>
+                    <div key={i} className="py-3.5 text-xs space-y-1.5">
+                      <div className="font-semibold text-[var(--status-danger)] flex items-start gap-1.5">
+                        <X className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{p.badTitle}</span>
+                      </div>
+                      <div className="text-[var(--ink-secondary)] pl-5 leading-relaxed">{p.whyFail}</div>
+                      <div className="text-[var(--ink-primary)] font-medium flex items-start gap-1.5">
+                        <Check
+                          className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-0.5 text-[var(--status-success)]"
+                          aria-hidden="true"
+                        />
+                        <span>{p.ourFix}</span>
+                      </div>
                     </div>
                   ))}
                 </div>
               )}
 
-              <div className="flex flex-wrap justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2.5 pt-2">
                 <button
                   type="button"
                   disabled={applying}
@@ -351,7 +399,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                       setApplying(false);
                     }
                   }}
-                  className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold"
+                  className="min-h-[44px] px-4 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs sm:text-sm font-medium transition"
                 >
                   跳过测评，直接从基础层起步
                 </button>
@@ -361,7 +409,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                     setCatState(createInitialCatSession(undefined, activeDimensions));
                     setMode('cat_quiz');
                   }}
-                  className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold"
+                  className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium transition"
                 >
                   {pureEnglishMode ? '开始 3 分钟三项英语定级 →' : '开始 3 分钟四项水平测试 →'}
                 </button>
@@ -382,25 +430,25 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
           )}
 
           {mode === 'result' && generatedProfile && (
-            <div className="space-y-4">
-              <div className="grid sm:grid-cols-2 gap-4 items-center">
+            <div className="space-y-5">
+              <div className="grid sm:grid-cols-2 gap-5 items-center">
                 <RadarChartSvg
                   scores={generatedProfile.dimScores}
                   untestedDimensions={generatedProfile.untestedDimensions}
                 />
-                <div className="space-y-2.5">
-                  <div className="text-lg font-extrabold">
+                <div className="space-y-3">
+                  <div className="text-lg font-semibold text-[var(--ink-primary)]">
                     {pureEnglishMode ? (
                       <>
                         当前综合等级：{' '}
-                        <span className="text-blue-600 font-mono">
+                        <span className="text-[var(--brand-text)] font-mono">
                           CEFR {getCatProfileCefrLabel(generatedProfile, true)}
                         </span>
                       </>
                     ) : (
                       <>
                         综合估分：{' '}
-                        <span className="text-blue-600 font-mono">
+                        <span className="text-[var(--brand-text)] font-mono">
                           {generatedProfile.estimatedBand}（CEFR{' '}
                           {getCatProfileCefrLabel(generatedProfile, false)}）
                         </span>
@@ -415,28 +463,45 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                       return (
                         <div
                           key={dim}
-                          className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex items-center justify-between gap-1"
+                          className="px-3 py-2 rounded-[10px] bg-[var(--surface-inset)] flex items-center justify-between gap-2"
                         >
-                          <span className="text-[11px] text-slate-500 truncate" title={DIMENSION_LABELS[dim]}>
+                          <span
+                            className="text-xs text-[var(--ink-secondary)] truncate"
+                            title={DIMENSION_LABELS[dim]}
+                          >
                             {DIMENSION_LABELS[dim]}
                           </span>
-                          <span className="font-mono font-extrabold text-slate-900 dark:text-white shrink-0">
+                          <span className="font-mono font-semibold text-[var(--ink-primary)] shrink-0">
                             {isUntested ? '未测' : cefrLevelToTier(generatedProfile.dimLevels[dim])}
                           </span>
                         </div>
                       );
                     })}
                   </div>
-                  <div className="text-xs text-slate-600 dark:text-slate-300">
-                    优先补强维度：<strong>{DIMENSION_LABELS[generatedProfile.weakestDimension]}</strong>
+                  <div className="text-xs text-[var(--ink-secondary)]">
+                    优先补强维度：
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      {DIMENSION_LABELS[generatedProfile.weakestDimension]}
+                    </strong>
                   </div>
-                  <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-800 dark:text-indigo-200">
-                    🎯 已达标的 <strong>{generatedProfile.exemptedAtomIds.length}</strong> 项基础专项练习将自动标记为{' '}
-                    <strong>测试已达标</strong>（仍可随时手动重练，不占用「今天」学习计划）。
+                  <div className="border-l-2 border-[var(--brand-primary)] pl-3.5 py-1 text-xs text-[var(--ink-secondary)] flex items-start gap-2 leading-relaxed">
+                    <Target
+                      className="w-4 h-4 stroke-[1.75] shrink-0 text-[var(--brand-text)] mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      已达标的{' '}
+                      <strong className="font-semibold text-[var(--ink-primary)]">
+                        {generatedProfile.exemptedAtomIds.length}
+                      </strong>{' '}
+                      项基础专项练习将自动标记为{' '}
+                      <strong className="font-semibold text-[var(--ink-primary)]">测试已达标</strong>
+                      （仍可随时手动重练，不占用「今天」学习计划）。
+                    </div>
                   </div>
                 </div>
               </div>
-              <div className="flex justify-end">
+              <div className="flex justify-end pt-2 border-t border-[var(--border-hairline)]">
                 <button
                   type="button"
                   disabled={applying}
@@ -449,7 +514,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                       setApplying(false);
                     }
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs"
+                  className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 text-white font-medium text-xs sm:text-sm transition"
                 >
                   保存测试结果并应用计划 →
                 </button>

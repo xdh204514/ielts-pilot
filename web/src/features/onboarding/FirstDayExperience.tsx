@@ -524,17 +524,20 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 py-8 px-4 flex flex-col items-center justify-center">
+    <div className="min-h-screen bg-[var(--surface-canvas)] text-[var(--ink-primary)] py-8 px-4 flex flex-col items-center justify-center">
       <div className="w-full max-w-2xl space-y-5">
         <div className="flex items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 font-extrabold text-base">
-            <Compass className="w-5 h-5 text-blue-600 shrink-0" />
+          <div className="inline-flex items-center gap-2 font-semibold text-[15px] tracking-tight text-[var(--ink-primary)]">
+            <Compass
+              className="w-[18px] h-[18px] stroke-[1.75] text-[var(--brand-text)] shrink-0"
+              aria-hidden="true"
+            />
             <span>English Pilot · 领航英语</span>
           </div>
           <button
             type="button"
             onClick={() => void handleSkipAll()}
-            className="text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 underline transition"
+            className="text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline transition"
           >
             跳过引导
           </button>
@@ -542,29 +545,29 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
         {/* Step 1: 15s Direction & Rhythm Selector */}
         {stage === 'welcome' && (
-          <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs animate-fade-up">
+          <div className="rounded-2xl surface-card p-6 sm:p-8 space-y-6 animate-fade-up">
             <div className="space-y-2.5">
-              <span className="inline-block px-3 py-1 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-bold">
+              <span className="inline-block px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] text-xs font-medium">
                 第 1 步 · 15 秒选定方向与节奏
               </span>
-              <h1 className="text-xl sm:text-2xl font-extrabold">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink-primary)]">
                 选择你的学习方向与每日专注时长
               </h1>
               <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs">
-                <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">
+                <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
                   四标尺共享词库：换考不重背
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">
+                <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
                   防透题动态抗遗忘：只复快忘的词
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">
+                <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium">
                   离线免费可用：登录免 Key 享 AI 考官
                 </span>
                 <button
                   type="button"
                   data-onboarding-guide-trigger="true"
                   onClick={() => setShowGuideModal(true)}
-                  className="px-2 py-1 text-blue-600 dark:text-blue-400 hover:underline font-semibold transition"
+                  className="px-2 py-1 text-[var(--brand-text)] hover:underline font-medium transition"
                 >
                   30 秒了解学习原理 →
                 </button>
@@ -573,7 +576,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
             {/* 1. Learning Direction (4 Tracks) */}
             <div className="space-y-2">
-              <div className="text-sm font-bold text-slate-800 dark:text-slate-200">
+              <div className="text-sm font-semibold text-[var(--ink-primary)]">
                 1. 选学习方向（词库与记忆进度跨标尺 100% 共享）
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-sm">
@@ -587,15 +590,15 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                       type="button"
                       data-onboarding-track-btn={td.trackId}
                       onClick={() => handleSelectTrack(td.trackId)}
-                      className={`p-3.5 rounded-2xl border text-left transition ${
+                      className={`p-3.5 rounded-[10px] border text-left transition ${
                         selected
-                          ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
-                          : 'border-slate-200 dark:border-slate-800 hover:border-blue-400'
+                          ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
+                          : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]'
                       }`}
                     >
-                      <div className="font-bold">{td.navLabelZh}</div>
+                      <div className="font-semibold">{td.navLabelZh}</div>
                       <div
-                        className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1"
+                        className="text-xs text-[var(--ink-secondary)] mt-0.5 line-clamp-1"
                         title={subtitle}
                       >
                         {subtitle}
@@ -608,8 +611,11 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
             {/* 2. Daily Focus Duration */}
             <div className="space-y-2">
-              <div className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-blue-600" />
+              <div className="text-sm font-semibold text-[var(--ink-primary)] flex items-center gap-1.5">
+                <Clock
+                  className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)]"
+                  aria-hidden="true"
+                />
                 <span>2. 选每日专注时长（整块排课防碎片）</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-sm">
@@ -621,15 +627,15 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                       type="button"
                       data-onboarding-minutes-btn={m}
                       onClick={() => setDailyMinutes(m)}
-                      className={`py-2.5 px-3 rounded-xl border font-bold tabular-nums transition flex items-center justify-center gap-1.5 ${
+                      className={`min-h-[44px] py-2.5 px-3 rounded-[10px] border font-medium tabular-nums transition flex items-center justify-center gap-1.5 ${
                         selected
-                          ? 'border-blue-600 bg-blue-600/10 text-blue-800 dark:text-blue-200'
-                          : 'border-slate-200 dark:border-slate-800 hover:border-blue-400'
+                          ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                          : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]'
                       }`}
                     >
                       <span>{m} 分钟</span>
                       {m === 30 && (
-                        <span className="px-1.5 py-0.5 rounded bg-blue-600/15 text-blue-700 dark:text-blue-300 text-[10px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] text-xs font-medium">
                           推荐
                         </span>
                       )}
@@ -642,16 +648,19 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
             {/* Optional Fine-Tuning inside Native <details> (keeps DOM nodes mounted for contract safety) */}
             <details
               data-onboarding-advanced-details="true"
-              className="group rounded-2xl bg-slate-100/75 dark:bg-slate-800/55 px-4 py-3"
+              className="group rounded-[10px] bg-[var(--surface-inset)] px-4 py-3"
             >
-              <summary className="cursor-pointer list-none flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 select-none">
+              <summary className="cursor-pointer list-none flex items-center justify-between gap-2 text-xs sm:text-sm font-medium text-[var(--ink-primary)] select-none [&::-webkit-details-marker]:hidden">
                 <span>微调目标分、考期与提醒时间（可选，已按推荐设好）</span>
-                <ChevronDown className="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 shrink-0" />
+                <ChevronDown
+                  className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
+                  aria-hidden="true"
+                />
               </summary>
 
               <div className="pt-4 space-y-4">
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <div className="text-xs font-medium text-[var(--ink-secondary)]">
                     目标档位（随时可在「我的 → 学习设置」修改）
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
@@ -659,20 +668,21 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                       const cleanLabel = stripOnboardingJargon(opt.label);
                       const cleanDesc = stripOnboardingJargon(opt.desc);
                       const cleanValue = stripOnboardingJargon(opt.value);
+                      const selected = targetScoreLabel === opt.value;
                       return (
                         <button
                           key={cleanValue}
                           type="button"
                           data-onboarding-target-btn={cleanValue}
                           onClick={() => setTargetScoreLabel(opt.value)}
-                          className={`p-3 rounded-xl border bg-white dark:bg-slate-900 text-left transition ${
-                            targetScoreLabel === opt.value
-                              ? 'border-blue-600 text-blue-800 dark:text-blue-200'
-                              : 'border-slate-200 dark:border-slate-700'
+                          className={`p-3 rounded-[10px] border bg-[var(--surface-card)] text-left transition ${
+                            selected
+                              ? 'border-[var(--brand-primary)] text-[var(--brand-text)]'
+                              : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-primary)]'
                           }`}
                         >
-                          <div className="font-bold tabular-nums">{cleanLabel}</div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                          <div className="font-semibold tabular-nums">{cleanLabel}</div>
+                          <div className="text-xs text-[var(--ink-secondary)] mt-1">
                             {cleanDesc}
                           </div>
                         </button>
@@ -689,26 +699,26 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                 >
                   {activeTrack.hasExamCountdown && (
                     <label data-onboarding-exam-date="true" className="space-y-1">
-                      <span className="font-semibold text-slate-700 dark:text-slate-200">
+                      <span className="font-medium text-[var(--ink-primary)]">
                         目标考试日期（可选）
                       </span>
                       <input
                         type="date"
                         value={examDate}
                         onChange={(e) => setExamDate(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 tabular-nums"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] tabular-nums"
                       />
                     </label>
                   )}
                   <label data-onboarding-reminder-time="true" className="space-y-1">
-                    <span className="font-semibold text-slate-700 dark:text-slate-200">
+                    <span className="font-medium text-[var(--ink-primary)]">
                       每日提醒时间（全标尺通用）
                     </span>
                     <input
                       type="time"
                       value={reminderTime}
                       onChange={(e) => setReminderTime(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 tabular-nums"
+                      className="w-full min-h-[42px] px-3 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] tabular-nums"
                     />
                   </label>
                 </div>
@@ -719,10 +729,10 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
               type="button"
               data-onboarding-confirm-welcome="true"
               onClick={() => void handleConfirmWelcome()}
-              className="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition inline-flex items-center justify-center gap-1.5"
+              className="w-full min-h-[46px] py-3 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm active:scale-[0.99] transition inline-flex items-center justify-center gap-1.5"
             >
               <span>下一步：确定英语起点</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             </button>
           </div>
         )}
@@ -731,26 +741,26 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
         {stage === 'placement' && (
           <div className="space-y-4 animate-fade-up">
             {!showCatRunner ? (
-              <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs">
+              <div className="rounded-2xl surface-card p-6 sm:p-8 space-y-6">
                 <div className="space-y-2">
-                  <span className="inline-block px-3 py-1 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-bold">
+                  <span className="inline-block px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] text-xs font-medium">
                     第 2 步 · 确定英语基础起点
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-extrabold">
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink-primary)]">
                     3 分钟精准摸底，或 5 秒自选基础起点
                   </h2>
-                  <p className="text-sm leading-6 text-slate-600 dark:text-slate-400">
+                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                     无论选哪种方式，已掌握的基础知识点都会自动免修，后续随时可在「我的 → 成长总览」重新测试校准。
                   </p>
                 </div>
 
                 {/* Primary Channel: 3-Minute Adaptive CAT */}
-                <div className="rounded-2xl bg-slate-100/75 dark:bg-slate-800/55 p-5 space-y-3">
+                <div className="rounded-[10px] bg-[var(--surface-inset)] p-5 space-y-3.5">
                   <div className="space-y-1">
-                    <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                    <div className="text-sm font-semibold text-[var(--ink-primary)]">
                       精准摸底通道（约 3 分钟 · 9~16 道自适应题）
                     </div>
-                    <p className="text-xs sm:text-sm leading-6 text-slate-600 dark:text-slate-400">
+                    <p className="text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)]">
                       按词汇、句法、听辨实时调整难度，定位薄弱环节并自动跳过已掌握的基础练习。
                     </p>
                   </div>
@@ -759,7 +769,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                     data-onboarding-start-cat="true"
                     disabled={startingCat}
                     onClick={() => void handleStartAdaptiveCat()}
-                    className="w-full py-3.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition disabled:opacity-50"
+                    className="w-full min-h-[46px] py-3 px-4 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm active:scale-[0.99] transition disabled:opacity-50"
                   >
                     开始 3 分钟自适应水平测试（推荐 · 自动免修已掌握基础）
                   </button>
@@ -767,7 +777,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
                 {/* Secondary Fast-Track Channel: 4 Plain-Language Self-Start Capsules */}
                 <div className="space-y-3">
-                  <div className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                  <div className="text-sm font-semibold text-[var(--ink-primary)]">
                     我清楚自己的基础，选个起点直接开始
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -777,13 +787,16 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                         type="button"
                         data-onboarding-self-start={opt.baseCefr}
                         onClick={() => void handleSelectSelfStart(opt)}
-                        className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-left transition space-y-1"
+                        className="p-3.5 rounded-[10px] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-left transition space-y-1"
                       >
-                        <div className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center justify-between gap-2">
+                        <div className="text-sm font-semibold text-[var(--ink-primary)] flex items-center justify-between gap-2">
                           <span>{opt.label}</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                          <ArrowRight
+                            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                            aria-hidden="true"
+                          />
                         </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400">
+                        <div className="text-xs text-[var(--ink-secondary)]">
                           {opt.desc}
                         </div>
                       </button>
@@ -810,8 +823,8 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                   />
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-2.5">
-                  <div className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <div className="rounded-2xl surface-card p-4 sm:p-5 space-y-2.5">
+                  <div className="text-xs font-medium text-[var(--ink-secondary)]">
                     不想做完测试？也可以直接选个起点开始：
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -821,7 +834,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                         type="button"
                         data-onboarding-self-start={opt.baseCefr}
                         onClick={() => void handleSelectSelfStart(opt)}
-                        className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-xs font-semibold text-slate-700 dark:text-slate-200 transition"
+                        className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] transition"
                       >
                         {opt.label}
                       </button>
@@ -835,40 +848,47 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
         {/* Step 3: 60s Zero-Spoiler 10-Word Quick Screener */}
         {stage === 'first_try' && !profile.firstDayTrialDone && currentWord && (
-          <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5 shadow-xs animate-fade-up">
+          <div className="rounded-2xl surface-card p-6 sm:p-8 space-y-5 animate-fade-up">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="px-3 py-1 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold">
+              <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] font-medium">
                 第 3 步 · 60 秒 10 词极速首胜
               </span>
 
               <div className="flex items-center gap-2">
                 <div
                   data-onboarding-review-counter="true"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold tabular-nums"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium tabular-nums"
                 >
-                  <Layers className="w-3.5 h-3.5 text-blue-600" />
+                  <Layers
+                    className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]"
+                    aria-hidden="true"
+                  />
                   <span>复习库词卡 {forgotCnt}</span>
                   {plusOneVisible && (
                     <span
                       key={plusOneSeq}
                       data-onboarding-review-plus-one="true"
-                      className="px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold tabular-nums animate-bounce"
+                      className="px-1.5 py-0.5 rounded-full bg-[var(--brand-primary)] text-white text-xs leading-none font-medium tabular-nums animate-bounce"
                     >
                       +1
                     </span>
                   )}
                 </div>
-                <span className="font-mono font-bold text-slate-500 tabular-nums">
+                <span className="font-mono font-medium text-[var(--ink-muted)] tabular-nums">
                   {wordIdx + 1} / {sampleWords.length}
                 </span>
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-slate-100/75 dark:bg-slate-800/55 text-center space-y-3">
-              <div className="text-3xl font-extrabold">{currentWord.word}</div>
-              <div className="flex items-center justify-center gap-2 text-sm text-slate-500">
+            <div className="p-6 sm:p-8 rounded-[10px] bg-[var(--surface-inset)] text-center space-y-3">
+              <div className="text-3xl sm:text-[34px] font-semibold tracking-tight font-editorial-serif text-[var(--ink-primary)]">
+                {currentWord.word}
+              </div>
+              <div className="flex items-center justify-center gap-2.5 text-sm text-[var(--ink-secondary)]">
                 {currentWord.phonetic && (
-                  <span className="font-mono">{currentWord.phonetic}</span>
+                  <span className="font-mono text-xs text-[var(--ink-muted)]">
+                    {currentWord.phonetic}
+                  </span>
                 )}
                 <button
                   type="button"
@@ -879,27 +899,27 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                       accent: 'en-GB',
                     })
                   }
-                  className="px-2.5 py-1 rounded-lg bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-bold inline-flex items-center gap-1"
+                  className="min-h-[32px] px-2.5 py-1 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
                 >
-                  <Volume2 className="w-3.5 h-3.5" />
+                  <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   <span>发音</span>
                 </button>
               </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">
+              <div className="text-xs text-[var(--ink-muted)]">
                 中文释义默认遮挡（防透题），凭第一反应判定即可
               </div>
             </div>
 
             {flashPrev && (
-              <div className="px-3.5 py-2.5 rounded-xl bg-amber-500/10 flex items-center justify-between gap-2 text-xs">
+              <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1.5 flex items-center justify-between gap-3 text-xs text-[var(--ink-secondary)]">
                 <span>
-                  上一词 <strong>{flashPrev.word}</strong>：{flashPrev.zh}
+                  上一词 <strong className="text-[var(--ink-primary)] font-editorial-serif text-sm">{flashPrev.word}</strong>：{flashPrev.zh}
                 </span>
                 <button
                   type="button"
                   data-onboarding-undo-known="true"
                   onClick={() => void handleUndoFlashPrev()}
-                  className="px-2.5 py-1 rounded-lg border border-amber-600/40 text-amber-800 dark:text-amber-200 hover:bg-amber-500/15 font-bold shrink-0 transition"
+                  className="min-h-[34px] px-2.5 py-1 rounded-[10px] border border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium shrink-0 transition"
                 >
                   记错了，撤回入库
                 </button>
@@ -911,7 +931,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                 type="button"
                 data-onboarding-word-forgot="true"
                 onClick={() => void handleScreenDecision('forgot')}
-                className="py-3.5 rounded-2xl border border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/18 text-amber-900 dark:text-amber-200 font-bold text-sm transition"
+                className="min-h-[46px] py-3 px-4 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium text-sm active:scale-[0.99] transition"
               >
                 忘了 / 模糊（收进复习库）
               </button>
@@ -919,7 +939,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                 type="button"
                 data-onboarding-word-known="true"
                 onClick={() => void handleScreenDecision('known')}
-                className="py-3.5 rounded-2xl border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/18 text-emerald-900 dark:text-emerald-200 font-bold text-sm transition"
+                className="min-h-[46px] py-3 px-4 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm active:scale-[0.99] transition"
               >
                 认识（直接跳过）
               </button>
@@ -929,41 +949,41 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
         {/* Step 4: Daily 3-Step Loop Anchor Card (Strictly Zero Jargon) */}
         {stage === 'first_try' && profile.firstDayTrialDone && (
-          <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs animate-fade-up">
+          <div className="rounded-2xl surface-card p-6 sm:p-8 space-y-6 animate-fade-up">
             <div className="text-center space-y-2">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 mx-auto">
-                <Sparkles className="w-6 h-6" />
+              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[var(--brand-subtle)] text-[var(--brand-text)] mx-auto">
+                <Sparkles className="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
               </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink-primary)]">
                 首日启动完成！你已经迈出最关键的一步
               </h2>
-              <p className="text-sm leading-6 text-slate-600 dark:text-slate-300 tabular-nums">
-                刚刚已筛除熟词 <strong>{knownCnt}</strong> 个 · 已收入复习库待巩固{' '}
-                <strong>{forgotCnt}</strong> 个（明日预计待复习{' '}
-                <strong>{tomorrowDueCount}</strong> 张词卡）
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)] tabular-nums">
+                刚刚已筛除熟词 <strong className="text-[var(--ink-primary)]">{knownCnt}</strong> 个 · 已收入复习库待巩固{' '}
+                <strong className="text-[var(--ink-primary)]">{forgotCnt}</strong> 个（明日预计待复习{' '}
+                <strong className="text-[var(--ink-primary)]">{tomorrowDueCount}</strong> 张词卡）
               </p>
             </div>
 
-            <div className="rounded-2xl bg-slate-100/75 dark:bg-slate-800/55 p-4 sm:p-5 space-y-3">
-              <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
+            <div className="rounded-[10px] bg-[var(--surface-inset)] p-4 sm:p-5 space-y-3">
+              <div className="text-sm font-semibold text-[var(--ink-primary)]">
                 以后每天只需这 3 步
               </div>
-              <ol className="space-y-2.5 text-sm leading-6 text-slate-700 dark:text-slate-200">
+              <ol className="space-y-2.5 text-sm leading-relaxed text-[var(--ink-primary)]">
                 <li className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 rounded-lg bg-blue-600/12 text-blue-700 dark:text-blue-300 inline-flex items-center justify-center shrink-0 mt-0.5">
-                    <Layers className="w-3.5 h-3.5" />
+                  <span className="w-6 h-6 rounded-md bg-[var(--surface-card)] text-[var(--brand-text)] inline-flex items-center justify-center shrink-0 mt-0.5">
+                    <Layers className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   </span>
                   <span>1. 先去「复习库」清空到期词卡（3~5 分钟）</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 rounded-lg bg-blue-600/12 text-blue-700 dark:text-blue-300 inline-flex items-center justify-center shrink-0 mt-0.5">
-                    <ListChecks className="w-3.5 h-3.5" />
+                  <span className="w-6 h-6 rounded-md bg-[var(--surface-card)] text-[var(--brand-text)] inline-flex items-center justify-center shrink-0 mt-0.5">
+                    <ListChecks className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   </span>
                   <span>2. 在「今天」完成 1 个整块主任务（≥15 分钟）</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 rounded-lg bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 inline-flex items-center justify-center shrink-0 mt-0.5">
-                    <Sparkles className="w-3.5 h-3.5" />
+                  <span className="w-6 h-6 rounded-md bg-[var(--surface-card)] text-[var(--ai-accent)] inline-flex items-center justify-center shrink-0 mt-0.5">
+                    <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   </span>
                   <span>3. 阅读随时双击查词，练完口语/写作唤起 AI 精批</span>
                 </li>
@@ -975,7 +995,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                 type="button"
                 data-onboarding-enter-today="true"
                 onClick={() => void handleEnterToday()}
-                className="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition"
+                className="w-full min-h-[46px] py-3 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium active:scale-[0.99] transition"
               >
                 开启今日学习 →
               </button>
@@ -985,17 +1005,23 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                   type="button"
                   data-onboarding-open-quick-auth="true"
                   onClick={() => setShowQuickAuth(true)}
-                  className="px-3.5 py-2.5 rounded-xl border border-indigo-500/35 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600/8 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition"
+                  className="min-h-[42px] px-3.5 py-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition"
                 >
-                  <Cloud className="w-4 h-4 shrink-0" />
+                  <Cloud
+                    className="w-4 h-4 stroke-[1.75] text-[var(--ai-accent)] shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>10 秒登录云账号（开启多端同步与免 Key 官方 AI）</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleAddCalendar()}
-                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition"
+                  className="min-h-[42px] px-3.5 py-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition"
                 >
-                  <Calendar className="w-4 h-4 shrink-0" />
+                  <Calendar
+                    className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>添加日历提醒 (.ics)</span>
                 </button>
               </div>
@@ -1012,18 +1038,18 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
           aria-label="30 秒了解学习原理"
           data-onboarding-guide-modal="true"
           onClick={() => setShowGuideModal(false)}
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-4 flex items-center justify-center"
+          className="fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-xs p-4 flex items-center justify-center"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5 shadow-2xl animate-fade-up"
+            className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl surface-popover p-5 sm:p-6 space-y-5 animate-fade-up"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-0.5">
-                <div className="text-xs font-bold text-blue-600 dark:text-blue-400">
+                <div className="text-xs font-medium text-[var(--brand-text)]">
                   English Pilot 学习原理速览
                 </div>
-                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--ink-primary)]">
                   五槽位学习闭环 + 动态抗遗忘曲线
                 </h2>
               </div>
@@ -1031,9 +1057,10 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                 type="button"
                 onClick={() => setShowGuideModal(false)}
                 aria-label="关闭学习原理弹窗"
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                title="关闭学习原理弹窗"
+                className="p-1.5 rounded-[10px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               </button>
             </div>
 
@@ -1044,31 +1071,26 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                     Icon: ListChecks,
                     name: '今天',
                     desc: '按目标与专注时长生成每日整块排课，不做碎片打卡。',
-                    cls: 'bg-blue-600/10 text-blue-700 dark:text-blue-300',
                   },
                   {
                     Icon: BookOpen,
                     name: '英语基础',
                     desc: '五大跨标尺共享工坊：词汇词块、语音拼写、语法骨架、造句与分级精读。',
-                    cls: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
                   },
                   {
                     Icon: Target,
                     name: activeTrack.navLabelZh,
                     desc: '当前标尺分科实战训练，错因自动回流到底座补洞。',
-                    cls: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300',
                   },
                   {
                     Icon: Layers,
                     name: '复习库',
                     desc: '一键直达待复习词卡、全量词卡护照检索与错题拆卡回流。',
-                    cls: 'bg-amber-500/12 text-amber-800 dark:text-amber-300',
                   },
                   {
                     Icon: CircleUserRound,
                     name: '我的',
                     desc: '能力护照总览、免费云同步与官方 AI 通道、偏好设置与上手指南。',
-                    cls: 'bg-slate-500/12 text-slate-700 dark:text-slate-300',
                   },
                 ] as const
               ).map((item) => {
@@ -1076,18 +1098,16 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                 return (
                   <div
                     key={item.name}
-                    className="p-3 rounded-2xl bg-slate-100/75 dark:bg-slate-800/55 flex items-start gap-2.5"
+                    className="p-3.5 rounded-[10px] bg-[var(--surface-inset)] flex items-start gap-2.5"
                   >
-                    <span
-                      className={`w-7 h-7 rounded-lg inline-flex items-center justify-center shrink-0 ${item.cls}`}
-                    >
-                      <Icon className="w-3.5 h-3.5" />
+                    <span className="w-7 h-7 rounded-md bg-[var(--surface-card)] text-[var(--brand-text)] inline-flex items-center justify-center shrink-0">
+                      <Icon className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     </span>
                     <div className="space-y-0.5">
-                      <div className="font-bold text-slate-900 dark:text-white">
+                      <div className="font-semibold text-[var(--ink-primary)]">
                         {item.name}
                       </div>
-                      <div className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <div className="text-xs text-[var(--ink-secondary)] leading-relaxed">
                         {item.desc}
                       </div>
                     </div>
@@ -1098,27 +1118,27 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
             <div className="space-y-2">
               <FsrsCurveSvg compact />
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed tabular-nums">
+              <p className="text-xs text-[var(--ink-secondary)] leading-relaxed tabular-nums">
                 系统为每张词卡独立追踪难度与稳定度，只在记忆快跌破 90% 临界线时才推给你复习；每次成功回忆后，间隔自动按{' '}
-                <strong>1天 → 4天 → 12天 → 30天</strong> 稳步拉长。
+                <strong className="text-[var(--ink-primary)]">1天 → 4天 → 12天 → 30天</strong> 稳步拉长。
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600 dark:text-slate-300">
-              <div className="p-3 rounded-xl bg-slate-100/75 dark:bg-slate-800/55">
-                <strong className="text-slate-900 dark:text-white block mb-0.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-[var(--ink-secondary)]">
+              <div className="p-3 rounded-[10px] bg-[var(--surface-inset)]">
+                <strong className="text-[var(--ink-primary)] font-semibold block mb-0.5">
                   防透题主动回忆
                 </strong>
                 释义、词根与拼写提示默认隐藏，先回忆再核对，真记住不假会。
               </div>
-              <div className="p-3 rounded-xl bg-slate-100/75 dark:bg-slate-800/55">
-                <strong className="text-slate-900 dark:text-white block mb-0.5">
+              <div className="p-3 rounded-[10px] bg-[var(--surface-inset)]">
+                <strong className="text-[var(--ink-primary)] font-semibold block mb-0.5">
                   整块跨天轮换
                 </strong>
                 每次专注 ≥15 分钟，30 分钟档跨天整块轮换，防止无效打卡。
               </div>
-              <div className="p-3 rounded-xl bg-slate-100/75 dark:bg-slate-800/55">
-                <strong className="text-slate-900 dark:text-white block mb-0.5">
+              <div className="p-3 rounded-[10px] bg-[var(--surface-inset)]">
+                <strong className="text-[var(--ink-primary)] font-semibold block mb-0.5">
                   离线免费 + 云端 AI
                 </strong>
                 不登录 100% 本地可用；登录免费云账号免 Key 解锁多模态 AI 精批。
@@ -1129,7 +1149,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
               <button
                 type="button"
                 onClick={() => setShowGuideModal(false)}
-                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition"
+                className="min-h-[42px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium active:scale-[0.99] transition"
               >
                 我知道了，继续设定 →
               </button>

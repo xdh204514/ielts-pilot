@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Square, Volume2 } from 'lucide-react';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
 import {
   DIMENSION_LABELS,
@@ -133,54 +134,58 @@ export const CatPlacementRunner: React.FC<CatPlacementRunnerProps> = ({
   };
 
   return (
-    <div className="space-y-4" data-cat-question-id={question.questionId} data-no-lookup="true">
+    <div className="space-y-5" data-cat-question-id={question.questionId} data-no-lookup="true">
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs text-slate-500">
-          <span className="font-bold text-indigo-600 dark:text-indigo-400">
+        <div className="flex items-center justify-between text-xs">
+          <span className="font-medium text-[var(--brand-text)]">
             维度 {progress.dimNumber}/{progress.dimTotal} · {DIMENSION_LABELS[question.dimension]}
           </span>
-          <span className="font-mono font-bold">
+          <span className="font-mono font-medium text-[var(--ink-muted)] tabular-nums">
             第 {progress.current} / {progress.totalLabel} 题
           </span>
         </div>
-        <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+        <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
           <div
-            className="h-full bg-blue-600 transition-all"
+            className="h-full bg-[var(--brand-primary)] transition-all"
             style={{ width: `${progress.percent}%` }}
           />
         </div>
       </div>
 
-      <div className="space-y-2.5">
-        <h3 className="text-base sm:text-lg font-extrabold leading-snug">{question.prompt}</h3>
+      <div className="space-y-3">
+        <h3 className="text-[16.5px] sm:text-[17.5px] font-semibold leading-relaxed text-[var(--ink-primary)] font-editorial-serif">
+          {question.prompt}
+        </h3>
         {question.subText && (
           <div
             data-cat-subtext="true"
-            className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-serif text-sm sm:text-base whitespace-pre-line"
+            className="border-l-2 border-[var(--brand-primary)] pl-4 py-1.5 font-serif font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.72] text-[var(--ink-primary)] whitespace-pre-line"
           >
             {question.subText}
           </div>
         )}
         {hasAudio && (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             {playingAudio ? (
               <button
                 type="button"
                 onClick={handleStopAudio}
-                className="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold"
+                className="min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--status-danger)]/40 bg-[var(--status-danger)]/10 text-[var(--status-danger)] text-xs font-medium inline-flex items-center gap-1.5 transition"
               >
-                ⏹ 停止播放录音
+                <Square className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>停止播放录音</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => void handlePlayAudio()}
-                className="px-3.5 py-2 rounded-xl bg-blue-600/12 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-600/20 transition"
+                className="min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-inset)] hover:bg-[var(--surface-card)] text-[var(--brand-text)] text-xs font-medium inline-flex items-center gap-1.5 transition"
               >
-                🔊 播放原音录音（可重播）
+                <Volume2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                <span>播放原音录音（可重播）</span>
               </button>
             )}
-            <span className="text-[11px] text-slate-400">
+            <span className="text-xs text-[var(--ink-muted)]">
               盲听防透题：作答期间不展示录音台词原文
             </span>
           </div>
@@ -188,22 +193,38 @@ export const CatPlacementRunner: React.FC<CatPlacementRunnerProps> = ({
       </div>
 
       {question.kind === 'choice' && preparedChoices ? (
-        <div className="space-y-2">
-          {preparedChoices.displayOptions.map((opt, idx) => (
-            <button
-              key={idx}
-              type="button"
-              disabled={disabled}
-              onClick={() => setSelectedChoice(idx)}
-              className={`w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm transition ${
-                selectedChoice === idx
-                  ? 'border-blue-600 bg-blue-600/10 font-bold'
-                  : 'border-slate-200 dark:border-slate-800 hover:border-blue-400'
-              }`}
-            >
-              {opt}
-            </button>
-          ))}
+        <div className="space-y-2.5">
+          {preparedChoices.displayOptions.map((opt, idx) => {
+            const isSelected = selectedChoice === idx;
+            const keycap =
+              idx === preparedChoices.unsureDisplayIndex
+                ? '?'
+                : String.fromCharCode(65 + idx);
+            return (
+              <button
+                key={idx}
+                type="button"
+                disabled={disabled}
+                onClick={() => setSelectedChoice(idx)}
+                className={`w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left text-[15px] leading-relaxed font-editorial-serif flex items-center gap-3 active:scale-[0.99] transition ${
+                  isSelected
+                    ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--ink-primary)] font-medium'
+                    : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  data-keycap={keycap}
+                  className={`w-6 h-6 rounded-md font-mono text-xs font-medium inline-flex items-center justify-center shrink-0 before:content-[attr(data-keycap)] ${
+                    isSelected
+                      ? 'bg-[var(--brand-primary)] text-white'
+                      : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                  }`}
+                />
+                <span>{opt}</span>
+              </button>
+            );
+          })}
           <div className="flex items-center justify-between pt-2">
             {onSkipRemaining ? (
               <button
@@ -213,7 +234,7 @@ export const CatPlacementRunner: React.FC<CatPlacementRunnerProps> = ({
                   handleStopAudio();
                   void onSkipRemaining();
                 }}
-                className="text-xs text-slate-400 hover:text-slate-600 underline"
+                className="text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline transition"
               >
                 跳过剩余题目
               </button>
@@ -224,7 +245,7 @@ export const CatPlacementRunner: React.FC<CatPlacementRunnerProps> = ({
               type="button"
               disabled={disabled || selectedChoice === null}
               onClick={() => handleCommit(false)}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-extrabold disabled:opacity-40"
+              className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium active:scale-[0.99] transition disabled:opacity-40"
             >
               {submitChoiceLabel}
             </button>
@@ -245,7 +266,7 @@ export const CatPlacementRunner: React.FC<CatPlacementRunnerProps> = ({
             autoCapitalize="off"
             spellCheck={false}
             placeholder="听音输入英文拼写（回车提交）..."
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-sm"
+            className="w-full min-h-[46px] px-4 py-3 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] font-mono text-[15px]"
           />
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-3">
@@ -253,7 +274,7 @@ export const CatPlacementRunner: React.FC<CatPlacementRunnerProps> = ({
                 type="button"
                 disabled={disabled}
                 onClick={() => handleCommit(true)}
-                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold"
+                className="min-h-[42px] px-4 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium transition"
               >
                 不确定 / 没听清
               </button>
@@ -265,7 +286,7 @@ export const CatPlacementRunner: React.FC<CatPlacementRunnerProps> = ({
                     handleStopAudio();
                     void onSkipRemaining();
                   }}
-                  className="text-xs text-slate-400 hover:text-slate-600 underline"
+                  className="text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline transition"
                 >
                   跳过剩余题目
                 </button>
@@ -275,7 +296,7 @@ export const CatPlacementRunner: React.FC<CatPlacementRunnerProps> = ({
               type="button"
               disabled={disabled || !typedSpell.trim()}
               onClick={() => handleCommit(false)}
-              className="px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
+              className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium active:scale-[0.99] transition disabled:opacity-40"
             >
               提交拼写 →
             </button>
@@ -285,10 +306,10 @@ export const CatPlacementRunner: React.FC<CatPlacementRunnerProps> = ({
 
       {feedback && (
         <div
-          className={`p-3 rounded-xl text-xs font-bold ${
+          className={`border-l-2 pl-3.5 py-2 text-xs font-medium ${
             feedback.ok
-              ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-              : 'bg-amber-500/12 text-amber-800 dark:text-amber-300'
+              ? 'border-[var(--status-success)] text-[var(--status-success)]'
+              : 'border-[var(--status-warning)] text-[var(--status-warning)]'
           }`}
         >
           {feedback.msg}

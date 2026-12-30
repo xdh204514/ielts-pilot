@@ -76,75 +76,61 @@ interface FlowRunnerViewProps {
 }
 
 interface StepVisualMeta {
-  Icon: React.ComponentType<{ className?: string }>;
-  badgeCls: string;
+  Icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+  isAiOutput?: boolean;
   ctaLabel: string;
 }
-
-const NEUTRAL_MODULE_BADGE_CLS =
-  'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
-const AI_OUTPUT_MODULE_BADGE_CLS =
-  'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300';
 
 const STEP_VISUAL_META: Record<PlaylistStep['module'], StepVisualMeta> = {
   fsrs: {
     Icon: Layers,
-    badgeCls: 'bg-blue-500/12 text-blue-700 dark:text-blue-300',
     ctaLabel: '立即复习',
   },
   vocab_screener: {
     Icon: BookOpen,
-    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '开始筛词',
   },
   clinic: {
     Icon: Stethoscope,
-    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '开始专项',
   },
   sentences100: {
     Icon: FileText,
-    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '开始拆句',
   },
   sentence_builder: {
     Icon: PenLine,
-    badgeCls: AI_OUTPUT_MODULE_BADGE_CLS,
+    isAiOutput: true,
     ctaLabel: '开始造句',
   },
   immersion_library: {
     Icon: BookMarked,
-    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '进入精读',
   },
   fausa: {
     Icon: Tv,
-    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '进入剧场',
   },
   listening: {
     Icon: Headphones,
-    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '开始听写',
   },
   reading: {
     Icon: BookOpen,
-    badgeCls: NEUTRAL_MODULE_BADGE_CLS,
     ctaLabel: '开始阅读',
   },
   writing: {
     Icon: PenLine,
-    badgeCls: AI_OUTPUT_MODULE_BADGE_CLS,
+    isAiOutput: true,
     ctaLabel: '开始写作',
   },
   speaking: {
     Icon: Mic,
-    badgeCls: AI_OUTPUT_MODULE_BADGE_CLS,
+    isAiOutput: true,
     ctaLabel: '开始口语',
   },
   paraphrase: {
     Icon: Sparkles,
-    badgeCls: 'bg-amber-500/12 text-amber-700 dark:text-amber-300',
     ctaLabel: '立即开始',
   },
 };
@@ -353,7 +339,11 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   };
 
   if (!plan) {
-    return <div className="p-12 text-center text-sm text-slate-500">正在生成今日整块学习清单...</div>;
+    return (
+      <div className="p-12 text-center text-sm text-[var(--ink-muted)]">
+        正在生成今日整块学习清单...
+      </div>
+    );
   }
 
   const mainSteps = plan.playlist.filter((s) => !s.isRemediation);
@@ -367,6 +357,18 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   );
   const progressPct = Math.round((doneStepsCount / Math.max(1, mainSteps.length)) * 100);
 
+  const indexedMainSteps = mainSteps.map((step, idx) => ({
+    step,
+    idx,
+    done: isFlowStepCompleted(step, todayCompletedSteps),
+  }));
+  const focusEntry =
+    firstUnfinishedIdx >= 0 ? indexedMainSteps[firstUnfinishedIdx] : null;
+  const agendaEntries =
+    firstUnfinishedIdx >= 0
+      ? indexedMainSteps.filter((_, i) => i !== firstUnfinishedIdx)
+      : indexedMainSteps;
+
   const renderPoolRow = (item: PoolModuleItem, disabledByPureMode = false) => {
     const isMuted = mutedSet.has(item.id);
     const isPinned = pinnedModule === item.id && !isMuted && !disabledByPureMode;
@@ -375,34 +377,38 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
       <div
         key={item.id}
         data-pool-module={item.id}
-        className={`flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border text-xs transition ${
+        className={`flex flex-wrap items-center justify-between gap-3 py-3 text-xs transition ${
           disabledByPureMode
-            ? 'border-slate-200/70 dark:border-slate-800/70 bg-slate-50/70 dark:bg-slate-900/40 opacity-55'
+            ? 'opacity-50'
             : isMuted
-              ? 'border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 text-slate-400'
-              : isPinned
-                ? 'border-blue-500/45 bg-blue-50/50 dark:bg-blue-950/20'
-                : 'border-[var(--border-hairline)] bg-[var(--surface-card)]'
+              ? 'text-[var(--ink-muted)]'
+              : 'text-[var(--ink-primary)]'
         }`}
       >
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-1.5 font-bold text-slate-800 dark:text-slate-100">
-            <span className={isMuted && !disabledByPureMode ? 'line-through text-slate-400' : ''}>
+        <div className="min-w-0 flex-1 space-y-0.5">
+          <div className="flex flex-wrap items-center gap-1.5 font-medium text-[var(--ink-primary)]">
+            <span
+              className={
+                isMuted && !disabledByPureMode
+                  ? 'line-through text-[var(--ink-muted)]'
+                  : ''
+              }
+            >
               {item.label}
             </span>
             {item.isOutput && (
-              <span className="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium">
                 主动输出
               </span>
             )}
             {isPinned && (
-              <span className="px-1.5 py-0.5 rounded bg-blue-600/15 text-blue-700 dark:text-blue-300 text-[10px] font-bold inline-flex items-center gap-1">
-                <Pin className="w-2.5 h-2.5" />
+              <span className="px-2 py-0.5 rounded-md bg-[var(--brand-subtle)] text-[var(--brand-text)] text-xs font-medium inline-flex items-center gap-1">
+                <Pin className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
                 <span>本周主攻</span>
               </span>
             )}
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{item.desc}</div>
+          <div className="text-xs text-[var(--ink-secondary)]">{item.desc}</div>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
@@ -412,13 +418,13 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             onClick={() => handleTogglePin(item.id)}
             aria-pressed={isPinned}
             title={isPinned ? '点击取消本周主攻' : '隔天优先排入当日核心整块'}
-            className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 transition disabled:opacity-40 disabled:cursor-not-allowed ${
+            className={`min-h-[34px] px-2.5 py-1.5 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1 transition disabled:opacity-40 disabled:cursor-not-allowed ${
               isPinned
-                ? 'border-blue-500/50 bg-blue-600/12 text-blue-700 dark:text-blue-300'
-                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-500'
+                ? 'border-[var(--brand-primary)]/40 bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                : 'border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]'
             }`}
           >
-            <Pin className="w-3 h-3" />
+            <Pin className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
             <span>{isPinned ? '已设主攻' : '设为本周主攻'}</span>
           </button>
 
@@ -427,13 +433,17 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             disabled={disabledByPureMode || savingPool}
             onClick={() => handleToggleMute(item.id)}
             aria-pressed={!isMuted}
-            className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 transition disabled:opacity-40 disabled:cursor-not-allowed ${
+            className={`min-h-[34px] px-2.5 py-1.5 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1 transition disabled:opacity-40 disabled:cursor-not-allowed ${
               isMuted
-                ? 'border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500'
-                : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15'
+                ? 'border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--ink-muted)]'
+                : 'border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]'
             }`}
           >
-            {isMuted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
+            {isMuted ? (
+              <VolumeX className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+            ) : (
+              <Volume2 className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+            )}
             <span>{isMuted ? '已静音' : '已开启'}</span>
           </button>
         </div>
@@ -441,39 +451,54 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
     );
   };
 
+  const focusVisual = focusEntry
+    ? STEP_VISUAL_META[focusEntry.step.module] || STEP_VISUAL_META.fsrs
+    : null;
+  const FocusStepIcon = focusVisual ? focusVisual.Icon : Layers;
+  const focusCleanTitle = focusEntry ? humanizePlannerText(focusEntry.step.title) : '';
+
   return (
-    <div className="w-full max-w-5xl xl:max-w-6xl mx-auto space-y-4">
-      {/* Primary Focus Header Card */}
-      <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-4">
+    <div className="w-full max-w-3xl lg:max-w-4xl mx-auto space-y-7 animate-fade-up">
+      {/* Open-Paper Editorial Masthead (Zero Boxed Banner) */}
+      <header className="space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 font-semibold">
-                <Clock className="w-3.5 h-3.5 shrink-0" />
+          <div className="space-y-1.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
                 <span>今日预计 {totalMinutes} 分钟</span>
               </span>
+              <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1">
-                <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <Flame className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
                 <span>连续 {streakDays} 天</span>
               </span>
-              <span>· 已达标专项 {masteredAtomsCount} 项</span>
+              <span aria-hidden="true">·</span>
+              <span>已达标专项 {masteredAtomsCount} 项</span>
               {liveDueCount > 0 && (
-                <span className="text-blue-600 dark:text-blue-400 font-semibold">
-                  · 到期复习 {liveDueCount} 张{liveDueConceptCount > 0 ? `（含 ${liveDueConceptCount} 巩固卡）` : ''}
-                </span>
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-[var(--brand-text)]">
+                    到期复习 {liveDueCount} 张
+                    {liveDueConceptCount > 0 ? `（含 ${liveDueConceptCount} 巩固卡）` : ''}
+                  </span>
+                </>
               )}
               {daysUntilExam !== null && daysUntilExam > 0 && (
-                <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
-                  <Calendar className="w-3.5 h-3.5 shrink-0" />
-                  <span>距目标考期 {daysUntilExam} 天</span>
-                </span>
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                    <span>距目标考期 {daysUntilExam} 天</span>
+                  </span>
+                </>
               )}
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink-primary)]">
               {humanizePlannerText(plan.headline)}
             </h1>
-            <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+            <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
               {humanizePlannerText(plan.summary)}
             </p>
           </div>
@@ -484,250 +509,322 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
               onClick={() => setPoolPanelOpen((v) => !v)}
               aria-expanded={poolPanelOpen}
               data-toggle-content-pool="true"
-              className={`px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 transition ${
+              className={`min-h-[38px] px-3.5 py-2 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition ${
                 poolPanelOpen || hasCustomPool
-                  ? 'border-blue-500/45 bg-blue-600/10 text-blue-700 dark:text-blue-300'
-                  : 'border-slate-200 dark:border-slate-700 hover:border-blue-500/60 text-slate-700 dark:text-slate-200'
+                  ? 'border-[var(--brand-primary)]/40 bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                  : 'border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)]'
               }`}
             >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <SlidersHorizontal className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>定制课表</span>
               {hasCustomPool && (
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-primary)] dark:bg-[var(--brand-text)]" />
               )}
             </button>
           </div>
         </div>
 
-        {/* Collapsible Content Pool & Schedule Customization Drawer (default collapsed) */}
-        {poolPanelOpen && (
-          <div
-            data-content-pool-panel="true"
-            className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-inset)] space-y-4"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div className="text-sm font-bold text-slate-900 dark:text-white">
-                  定制今日课表与内容池
-                </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  按需静音暂不练习的模块，或置顶 1 项「本周主攻」（隔天优先排入核心整块），也可一键重新排课。
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  data-force-rebuild-plan="true"
-                  onClick={() => {
-                    onRefreshL0Plan();
-                    onNotify?.('已重新生成今日清单！');
-                  }}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-[var(--surface-card)] text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500 inline-flex items-center gap-1 transition"
-                >
-                  <RefreshCw className="w-3 h-3" />
-                  <span>重新生成今日清单</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={!hasCustomPool || savingPool}
-                  onClick={handleResetPoolDefaults}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-[var(--surface-card)] text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-blue-500 inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed transition"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>一键恢复默认</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPoolPanelOpen(false)}
-                  aria-label="收起内容池面板"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 dark:hover:bg-slate-800"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Locked FSRS Row */}
-            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-blue-500/10 text-xs">
-              <div className="flex items-center gap-2 font-semibold text-blue-900 dark:text-blue-200">
-                <Lock className="w-3.5 h-3.5 shrink-0" />
-                <span>FSRS 记忆复习</span>
-              </div>
-              <span className="px-2 py-0.5 rounded-full bg-blue-600/15 text-blue-700 dark:text-blue-300 text-[11px] font-semibold">
-                核心防线 · 固定开启
-              </span>
-            </div>
-
-            {/* Gentle Output Guardrail (Non-Blocking) */}
-            {missingActiveOutput && (
-              <div
-                data-output-guardrail-warning="true"
-                className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-amber-500/12 text-xs text-amber-900 dark:text-amber-200"
-              >
-                <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                <span>
-                  当前计划缺少主动输出训练，建议至少保留 1 项（如核心微造句）避免哑巴英语
-                </span>
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {/* Foundation 6 */}
-              <div className="space-y-2">
-                <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                  英语基础（6 项）
-                </div>
-                <div className="space-y-1.5">
-                  {FOUNDATION_POOL_ITEMS.map((item) => renderPoolRow(item, false))}
-                </div>
-              </div>
-
-              {/* Active Track 4 */}
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                    {activeTrack.navLabelZh}（4 项）
-                  </span>
-                  {isPureEnglish && (
-                    <span className="text-[11px] font-medium text-amber-700 dark:text-amber-300">
-                      综合日常标尺下专注通用输入与微造句输出
-                    </span>
-                  )}
-                </div>
-                <div className="space-y-1.5">
-                  {trackPoolItems.map((item) => renderPoolRow(item, isPureEnglish))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Single-Line Progress Trajectory Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-          <div className="flex-1 min-w-[200px] space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-              <span>今日完成度 {doneStepsCount} / {mainSteps.length}</span>
-              <span className="font-mono font-semibold">{progressPct}%</span>
-            </div>
-            <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
-              <div className="h-full bg-blue-600 transition-all" style={{ width: `${progressPct}%` }} />
-            </div>
-          </div>
-          {firstUnfinishedIdx === -1 && mainSteps.length > 0 && (
-            <span className="px-3 py-1.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
-              <Check className="w-3.5 h-3.5" />
-              <span>今日主线已全部达成</span>
+        {/* Hairline Open-Paper Progress Trajectory */}
+        <div className="space-y-1.5 pt-1">
+          <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+            <span>
+              今日完成度 {doneStepsCount} / {mainSteps.length}
             </span>
-          )}
-        </div>
-      </div>
-
-      {/* Single-Focus Stream Task List */}
-      <div className="space-y-2.5">
-        {mainSteps.map((step, idx) => {
-          const done = isFlowStepCompleted(step, todayCompletedSteps);
-          const isFocusStep = !done && idx === firstUnfinishedIdx;
-          const visual = STEP_VISUAL_META[step.module] || STEP_VISUAL_META.fsrs;
-          const StepIcon = visual.Icon;
-          const cleanTitle = humanizePlannerText(step.title);
-
-          if (done) {
-            return (
-              <div
-                key={step.stepId}
-                data-flow-step-state="done"
-                className="px-4 py-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] flex items-center justify-between gap-3 transition"
-              >
-                <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <span className="w-6 h-6 rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                    <Check className="w-3.5 h-3.5 stroke-[2.2]" />
-                  </span>
-                  <span
-                    className="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate"
-                    title={cleanTitle}
-                  >
-                    {cleanTitle}
-                  </span>
-                  <span className="text-xs text-slate-400 font-mono tabular-nums shrink-0">
-                    {step.estimatedMinutes} 分钟
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onStartStep(step, idx)}
-                  className="px-2.5 py-1 rounded-lg border border-transparent hover:border-slate-200 dark:hover:border-slate-700 hover:bg-[var(--surface-inset)] text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 inline-flex items-center gap-1 shrink-0 transition"
-                >
-                  <span>再练一遍</span>
-                  <ArrowRight className="w-3 h-3" />
-                </button>
-              </div>
-            );
-          }
-
-          return (
+            <span className="font-mono">{progressPct}%</span>
+          </div>
+          <div className="h-1 rounded-full bg-[var(--surface-inset)] overflow-hidden">
             <div
-              key={step.stepId}
-              data-flow-step-state={isFocusStep ? 'focus' : 'queued'}
-              className={`rounded-2xl bg-[var(--surface-card)] flex flex-wrap items-center justify-between gap-4 transition ${
-                isFocusStep
-                  ? 'p-5 sm:p-6 border border-blue-500/45 shadow-[var(--shadow-focus)]'
-                  : 'p-4 sm:p-5 border border-[var(--border-hairline)] shadow-[var(--shadow-card)]'
-              }`}
-            >
-              <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                <div
-                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 font-mono tabular-nums text-xs font-bold ${
-                    isFocusStep
-                      ? 'bg-blue-600/12 text-blue-700 dark:text-blue-300'
-                      : 'bg-[var(--surface-inset)] text-slate-500 dark:text-slate-400'
-                  }`}
-                >
-                  {idx + 1}
-                </div>
-                <div className="space-y-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs tabular-nums">
-                    <span
-                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-semibold ${
-                        isFocusStep
-                          ? 'bg-blue-500/12 text-blue-700 dark:text-blue-300'
-                          : visual.badgeCls
-                      }`}
-                    >
-                      <StepIcon className="w-3.5 h-3.5 stroke-[1.85]" />
-                      <span>{step.badge}</span>
-                    </span>
-                    {isFocusStep && (
-                      <span className="text-blue-600 dark:text-blue-400 font-semibold">
-                        当前焦点
-                      </span>
-                    )}
-                    <span className="text-slate-400 font-mono">约 {step.estimatedMinutes} 分钟</span>
-                  </div>
-                  <div className="text-base font-bold text-slate-900 dark:text-white">
-                    {cleanTitle}
-                  </div>
-                  <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
-                    {humanizePlannerText(step.description)}
-                  </p>
-                </div>
-              </div>
+              className="h-full bg-[var(--brand-primary)] transition-all"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        </div>
+      </header>
 
+      {/* Collapsible Content Pool & Schedule Customization Drawer (Single-Layer Card) */}
+      {poolPanelOpen && (
+        <section
+          data-content-pool-panel="true"
+          className="p-5 sm:p-6 rounded-2xl surface-card space-y-5"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-0.5">
+              <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+                定制今日课表与内容池
+              </h2>
+              <p className="text-xs text-[var(--ink-secondary)]">
+                按需静音暂不练习的模块，或置顶 1 项「本周主攻」（隔天优先排入核心整块），也可一键重新排课。
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => onStartStep(step, idx)}
-                className={
-                  isFocusStep
-                    ? 'px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold inline-flex items-center gap-1.5 shrink-0 shadow-2xs transition'
-                    : 'px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--surface-card)] hover:border-blue-500/50 text-slate-700 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition'
-                }
+                data-force-rebuild-plan="true"
+                onClick={() => {
+                  onRefreshL0Plan();
+                  onNotify?.('已重新生成今日清单！');
+                }}
+                className="min-h-[34px] px-3 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 transition"
               >
-                <span>{visual.ctaLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <RefreshCw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>重新生成今日清单</span>
+              </button>
+              <button
+                type="button"
+                disabled={!hasCustomPool || savingPool}
+                onClick={handleResetPoolDefaults}
+                className="min-h-[34px] px-3 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition"
+              >
+                <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>一键恢复默认</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setPoolPanelOpen(false)}
+                aria-label="收起内容池面板"
+                title="收起内容池面板"
+                className="p-1.5 rounded-[10px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition"
+              >
+                <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               </button>
             </div>
-          );
-        })}
-      </div>
+          </div>
+
+          {/* Locked FSRS Row */}
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-[10px] bg-[var(--surface-inset)] text-xs">
+            <div className="flex items-center gap-2 font-medium text-[var(--ink-primary)]">
+              <Lock className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
+              <span>FSRS 记忆复习</span>
+            </div>
+            <span className="px-2 py-0.5 rounded-md bg-[var(--surface-card)] text-[var(--ink-secondary)] text-xs font-medium">
+              核心防线 · 固定开启
+            </span>
+          </div>
+
+          {/* Gentle Output Guardrail (Non-Blocking) */}
+          {missingActiveOutput && (
+            <div
+              data-output-guardrail-warning="true"
+              className="flex items-start gap-2 border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-xs text-[var(--ink-secondary)]"
+            >
+              <AlertTriangle
+                className="w-4 h-4 stroke-[1.75] text-[var(--status-warning)] shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <span>
+                当前计划缺少主动输出训练，建议至少保留 1 项（如核心微造句）避免哑巴英语
+              </span>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Foundation 6 */}
+            <div className="space-y-2">
+              <div className="text-xs font-semibold text-[var(--ink-secondary)]">
+                英语基础（6 项）
+              </div>
+              <div className="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
+                {FOUNDATION_POOL_ITEMS.map((item) => renderPoolRow(item, false))}
+              </div>
+            </div>
+
+            {/* Active Track 4 */}
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className="text-xs font-semibold text-[var(--ink-secondary)]">
+                  {activeTrack.navLabelZh}（4 项）
+                </span>
+                {isPureEnglish && (
+                  <span className="text-xs font-medium text-[var(--ink-muted)]">
+                    综合日常标尺下专注通用输入与微造句输出
+                  </span>
+                )}
+              </div>
+              <div className="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
+                {trackPoolItems.map((item) => renderPoolRow(item, isPureEnglish))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Single-Layer Hero Focus Card */}
+      {focusEntry && focusVisual ? (
+        <section
+          data-flow-step-state="focus"
+          className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-8 space-y-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-[var(--brand-text)]">
+                {String(focusEntry.idx + 1).padStart(2, '0')}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <FocusStepIcon
+                  className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]"
+                  aria-hidden="true"
+                />
+                <span>{focusEntry.step.badge}</span>
+              </span>
+              {focusVisual.isAiOutput && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-500/[0.08] text-[var(--ai-accent)]">
+                  <Sparkles className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                  <span>主动输出</span>
+                </span>
+              )}
+            </div>
+            <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
+              约 {focusEntry.step.estimatedMinutes} 分钟
+            </span>
+          </div>
+
+          <div className="space-y-2 max-w-2xl">
+            <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--ink-primary)]">
+              {focusCleanTitle}
+            </h2>
+            <p className="text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+              {humanizePlannerText(focusEntry.step.description)}
+            </p>
+          </div>
+
+          <div className="pt-1 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onStartStep(focusEntry.step, focusEntry.idx)}
+              className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 active:scale-[0.99] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2"
+            >
+              <span>{focusVisual.ctaLabel}</span>
+              <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+            </button>
+            <span className="text-xs text-[var(--ink-muted)]">
+              当前焦点 · 整块专注推进
+            </span>
+          </div>
+        </section>
+      ) : (
+        mainSteps.length > 0 && (
+          <section className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--status-success)]">
+                <Check className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                <span>今日主线已全部达成</span>
+              </div>
+              <p className="text-sm text-[var(--ink-secondary)]">
+                已完成今日全部 {mainSteps.length} 项整块安排，可按需在下方列表中回看或再练一遍。
+              </p>
+            </div>
+          </section>
+        )
+      )}
+
+      {/* De-Boxed Hairline Subsequent Agenda List (Zero Card-in-Card Nesting) */}
+      {agendaEntries.length > 0 && (
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-[var(--ink-secondary)]">
+              {focusEntry
+                ? doneStepsCount > 0
+                  ? '今日其余安排'
+                  : '后续安排'
+                : '今日已完成清单'}
+            </h2>
+            <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+              共 {agendaEntries.length} 项
+            </span>
+          </div>
+
+          <div className="surface-card rounded-2xl divide-y divide-[var(--border-hairline)]">
+            {agendaEntries.map(({ step, idx, done }) => {
+              const visual = STEP_VISUAL_META[step.module] || STEP_VISUAL_META.fsrs;
+              const StepIcon = visual.Icon;
+              const cleanTitle = humanizePlannerText(step.title);
+
+              if (done) {
+                return (
+                  <div
+                    key={step.stepId}
+                    data-flow-step-state="done"
+                    className="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
+                      <span className="w-6 h-6 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] inline-flex items-center justify-center shrink-0">
+                        <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      </span>
+                      <span
+                        className="text-[15px] font-medium text-[var(--ink-secondary)] truncate"
+                        title={cleanTitle}
+                      >
+                        {cleanTitle}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <span className="text-xs text-[var(--ink-muted)] font-mono tabular-nums">
+                        {step.estimatedMinutes} 分钟
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onStartStep(step, idx)}
+                        className="min-h-[38px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 active:scale-[0.99] transition"
+                      >
+                        <span>再练一遍</span>
+                        <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <div
+                  key={step.stepId}
+                  data-flow-step-state="queued"
+                  className="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+                      <span className="font-mono">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <StepIcon className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>{step.badge}</span>
+                      </span>
+                      {visual.isAiOutput && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-500/[0.08] text-[var(--ai-accent)]">
+                          <Sparkles className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                          <span>主动输出</span>
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[15.5px] font-semibold text-[var(--ink-primary)]">
+                      {cleanTitle}
+                    </div>
+                    <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {humanizePlannerText(step.description)}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+                      {step.estimatedMinutes} 分钟
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onStartStep(step, idx)}
+                      className="min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 active:scale-[0.99] transition"
+                    >
+                      <span>{visual.ctaLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* 72h Day-1 Exploration Strip (placed strictly below primary task stream) */}
       <Suspense fallback={null}>
@@ -740,18 +837,21 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
 
       {/* Optional Non-Intrusive Remediation Slot (Max 1 / <= 5m, ADR-07 with 7-day mute) */}
       {remediationStep && (
-        <div
+        <section
           data-remediation-banner="true"
-          className="p-4 rounded-2xl border border-dashed border-amber-500/45 bg-amber-50/45 dark:bg-amber-950/15 flex flex-wrap items-center justify-between gap-3 text-xs"
+          className="p-5 sm:px-6 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-4 text-xs"
         >
           <div className="space-y-1 flex-1 min-w-[220px]">
-            <div className="font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5 tabular-nums">
-              <Stethoscope className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-              <span>
-                {remediationStep.title}（{remediationStep.estimatedMinutes} 分钟 · 可选补漏位）
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium tabular-nums inline-flex items-center gap-1">
+                <Stethoscope className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>可选补漏 · {remediationStep.estimatedMinutes} 分钟</span>
+              </span>
+              <span className="text-sm font-semibold text-[var(--ink-primary)]">
+                {remediationStep.title}
               </span>
             </div>
-            <div className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+            <div className="text-sm leading-relaxed text-[var(--ink-secondary)]">
               {remediationStep.description}
             </div>
           </div>
@@ -760,7 +860,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
               <button
                 type="button"
                 onClick={() => onDismissRemediation(remediationStep)}
-                className="px-3 py-2 rounded-xl border border-amber-500/30 text-amber-900 dark:text-amber-200 hover:bg-amber-500/10 font-semibold transition"
+                className="min-h-[38px] px-3 py-2 rounded-[10px] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] font-medium transition"
               >
                 暂不需要（7天冷却）
               </button>
@@ -768,22 +868,28 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             <button
               type="button"
               onClick={() => onStartStep(remediationStep, mainSteps.length)}
-              className="px-3.5 py-2 rounded-xl border border-amber-600/45 bg-amber-500/15 hover:bg-amber-500/25 text-amber-950 dark:text-amber-100 font-semibold inline-flex items-center gap-1 transition"
+              className="min-h-[38px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
             >
               <span>{remediationStep.module === 'paraphrase' ? '去同义替换网' : '顺手扫雷'}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             </button>
           </div>
-        </div>
+        </section>
       )}
 
       {/* First-Day Tomorrow Preview Banner */}
       {isWithinFirstDayTomorrowPreviewWindow(profile) && (
-        <div className="p-4 rounded-2xl bg-[var(--surface-inset)] text-xs sm:text-sm leading-6 text-slate-600 dark:text-slate-300 flex items-center gap-2 tabular-nums">
-          <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+        <div className="p-4 sm:px-5 rounded-2xl bg-[var(--surface-inset)] text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)] flex items-center gap-2.5 tabular-nums">
+          <Sparkles
+            className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+            aria-hidden="true"
+          />
           <span>
             明日节奏预告：系统已为你锁定每日 {profile?.dailyMinutes || 30} 分钟防碎片计划，预计明日到期复习{' '}
-            <strong>{tomorrowDueCount ?? liveDueCount}</strong> 张卡。
+            <strong className="text-[var(--ink-primary)]">
+              {tomorrowDueCount ?? liveDueCount}
+            </strong>{' '}
+            张卡。
           </span>
         </div>
       )}

@@ -101,20 +101,20 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
     return (
       <div
         data-placement-result-card="true"
-        className="rounded-3xl border border-emerald-500/35 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5 shadow-xs animate-fade-up"
+        className="rounded-2xl surface-card p-6 sm:p-8 space-y-5 animate-fade-up"
       >
         <div className="space-y-1.5">
-          <span className="px-3 py-1 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+          <span className="inline-block px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] text-xs font-medium">
             {pureEnglishMode ? '三项英语基础定级完成' : '四项水平定级完成'}
           </span>
-          <h2 className="text-xl sm:text-2xl font-extrabold">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink-primary)]">
             {pureEnglishMode
               ? `当前综合等级：CEFR ${overallCefr}`
               : `当前综合估分：${completedProfile.estimatedBand}（CEFR ${overallCefr}）`}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)]">
             薄弱维提示：
-            <strong className="text-slate-900 dark:text-white">
+            <strong className="text-[var(--ink-primary)] font-semibold">
               {DIMENSION_LABELS[completedProfile.weakestDimension]}
             </strong>
             （系统将在首周排课中优先往前加权巩固，并自动跳过已达标的 {completedProfile.exemptedAtomIds.length} 项基础练习）。
@@ -128,19 +128,19 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
             return (
               <div
                 key={dim}
-                className={`p-3 rounded-2xl border space-y-1 ${
-                  isWeak
-                    ? 'border-amber-500/45 bg-amber-50/70 dark:bg-amber-950/20'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50'
+                className={`p-3.5 rounded-[10px] bg-[var(--surface-inset)] space-y-1 ${
+                  isWeak ? 'border-l-2 border-[var(--brand-primary)]' : ''
                 }`}
               >
-                <div className="text-[11px] text-slate-500">{DIMENSION_LABELS[dim]}</div>
+                <div className="text-xs text-[var(--ink-secondary)]">
+                  {DIMENSION_LABELS[dim]}
+                </div>
                 <div className="flex items-center justify-between gap-1">
-                  <span className="font-mono text-base font-extrabold text-slate-900 dark:text-white">
+                  <span className="font-mono text-base font-bold text-[var(--ink-primary)]">
                     {tier}
                   </span>
                   {isWeak && (
-                    <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-200 text-[10px] font-bold">
+                    <span className="px-1.5 py-0.5 rounded-md bg-[var(--brand-subtle)] text-[var(--brand-text)] text-xs font-medium">
                       优先巩固
                     </span>
                   )}
@@ -151,7 +151,7 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
         </div>
 
         {untested.length > 0 && (
-          <div className="text-[11px] text-slate-500">
+          <div className="text-xs text-[var(--ink-muted)]">
             未测维度：{untested.map((d) => DIMENSION_LABELS[d]).join('、')}（未计入综合均值，可随时在设置中补测）。
           </div>
         )}
@@ -160,7 +160,7 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
           <button
             type="button"
             onClick={() => void onCompletePlacement(completedProfile)}
-            className="px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold transition"
+            className="min-h-[44px] px-6 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium active:scale-[0.99] transition"
           >
             应用定级并进入 10 词快筛体验 →
           </button>
@@ -171,17 +171,17 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
 
   if (!quizActive) {
     return (
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs animate-fade-up">
+      <div className="rounded-2xl surface-card p-6 sm:p-8 space-y-6 animate-fade-up">
         <div className="space-y-2">
-          <span className="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+          <span className="inline-block px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] text-xs font-medium">
             {pureEnglishMode ? '第 2 步 · 3 分钟三项英语定级（可选）' : '第 2 步 · 3 分钟四项水平测试（可选）'}
           </span>
-          <h2 className="text-xl sm:text-2xl font-extrabold">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink-primary)]">
             {pureEnglishMode
               ? '测一下当前词汇 / 句法 / 听辨水平，已达标项直接跳过'
               : '测一下当前四项水平，已达标的基础项直接跳过'}
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
             {pureEnglishMode
               ? '底子较薄或想直接体验可点左侧跳过；若已有一定英语基础，花 3 分钟做 9~12 道自适应题（自动跳过语篇逻辑维），测出国际通用 CEFR 等级并将已掌握基础项标为达标。'
               : '底子较薄或想直接体验可点左侧跳过；若已有一定英语基础，花 3 分钟做 12~16 道自适应题，即可把已掌握的基础项自动标为已达标。'}
@@ -192,12 +192,12 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
           <button
             type="button"
             onClick={() => void onSkipPlacement()}
-            className="p-5 rounded-2xl border-2 border-blue-600 bg-blue-50/60 dark:bg-blue-950/30 text-left space-y-1.5 hover:bg-blue-50 transition"
+            className="p-5 rounded-[10px] border border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-left space-y-1.5 hover:opacity-95 transition"
           >
-            <div className="text-base font-extrabold text-blue-700 dark:text-blue-300">
+            <div className="text-base font-semibold text-[var(--brand-text)]">
               跳过定级，直接起步 →
             </div>
-            <div className="text-xs text-slate-600 dark:text-slate-400">
+            <div className="text-xs text-[var(--ink-secondary)]">
               立刻体验 10 词快速筛选 + 3 分钟专项练习
             </div>
           </button>
@@ -210,12 +210,12 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
               setCatState(createInitialCatSession(undefined, activeDimensions));
               setQuizActive(true);
             }}
-            className="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-left space-y-1.5 transition disabled:opacity-40"
+            className="p-5 rounded-[10px] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-left space-y-1.5 transition disabled:opacity-40"
           >
-            <div className="text-base font-extrabold text-slate-900 dark:text-white">
+            <div className="text-base font-semibold text-[var(--ink-primary)]">
               {pureEnglishMode ? '开始三项英语定级（约 3 分钟）' : '开始四项水平测试（约 3 分钟）'}
             </div>
-            <div className="text-xs text-slate-600 dark:text-slate-400">
+            <div className="text-xs text-[var(--ink-secondary)]">
               {pureEnglishMode
                 ? '精准评估词汇 / 句法 / 听辨（未测维度不伪造均值），达标项自动免修'
                 : '精准评估词汇 / 句法 / 听辨 / 逻辑，达标项自动免修'}
@@ -229,7 +229,7 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
   if (!currentCatQ) return null;
 
   return (
-    <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5 shadow-xs animate-fade-up">
+    <div className="rounded-2xl surface-card p-6 sm:p-8 space-y-5 animate-fade-up">
       <CatPlacementRunner
         question={currentCatQ}
         catState={catState}
