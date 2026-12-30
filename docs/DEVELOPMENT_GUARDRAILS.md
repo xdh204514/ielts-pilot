@@ -1,11 +1,11 @@
 # IELTS Pilot 工程与交互避坑指南（Development Guardrails）
 
-> 本文档沉淀自 **IELTS Pilot（雅思领航舱）V1 → V7.7.2** 历次真实迭代与真机（Mac / iPad Safari / PWA）测试中踩过的坑。
+> 本文档沉淀自 **IELTS Pilot（雅思领航舱）V1 → V9.4** 历次真实迭代与真机（Mac / iPad Safari / PWA）测试中踩过的坑。
 > **任何新功能设计、前端交互改造、内容生成或重构开工前，必须先逐条核对本文档，避免重复犯错。**
 
 ---
 
-## 一、防透题与练习交互铁律（Anti-Spoiler & Practice UX）
+## 一、防透题、练习交互与 Editorial Studio 视觉铁律（Practice UX & Design System）
 
 ### 1.1 所有提示、线索、解析与辅助拼写一律「默认隐藏，用户主动点开」
 - **踩过的坑**：
@@ -49,6 +49,13 @@
 - **硬性规则**：
   - 播放触发尽量保持在点击事件同步调用链内，切换步骤/题目时及时调用 `stopAllAudio()` 防止串音。
   - 任何 `truncate` / `line-clamp-*` 截断的课程名、题目标题、进度标签，必须配 `Tooltip` 或 `title` 悬浮显示全称。
+
+### 1.6 Editorial Studio 视觉与排版设计系统铁律（V9.4 `MASTER.md`）
+- **权威规范源**：所有新增与重构 UI 界面必须严格遵循 [`design-system/english-pilot/MASTER.md`](../design-system/english-pilot/MASTER.md)（若 `design-system/english-pilot/pages/` 下存在页面级覆写规范则优先适用），并由 [`web/tests/v94EditorialStudioContract.test.ts`](../web/tests/v94EditorialStudioContract.test.ts) 通过 TypeScript AST 静态门禁锁死：
+  1. **纸墨色温与单色克制纪律**：全局画布统一采用暖石纸浅色（`--surface-canvas: #F8F7F4`）与黑曜石深色（`--surface-canvas: #111214`），全站唯一主 CTA 实底与激活主色锁定牛津深海墨蓝（浅色 `#1E3A5F` / 深色实底 `#2B4F81`、文字 `#93B4F8`），明暗双态正文对比度均须 `>= 4.5:1`。常驻顶栏状态（连续天数、云端已同步、标尺快切胶囊、工坊序号）全面退回中性 `--surface-inset` 去彩；`SEMANTIC_TOKENS` 严守 **`6px` 语义微圆点法则**（卡片保持纯净 `--surface-card`，严禁四色浅底整卡染色，仅用 `6px` 实心圆点区分四类知识）；FSRS 背面评分四键取消红黄蓝绿糖果色块，保持克制单色卡片质感。
+  2. **100% 离线双字体体系与字号/字重纪律**：内置本地 SIL OFL 1.1 开源字体 `Crimson Pro` WOFF2（`web/src/assets/fonts/crimson-pro-latin*.woff2`，`font-display: swap`），**严禁引入任何外部 Google Fonts CDN 请求**（`fonts.googleapis.com` / `fonts.gstatic.com`）。英文阅读正文统一 `17px`（`leading-[1.75]`）衬线体，词卡与查词卡主词头 `28px–34px` 衬线体；做题题干与选项统一 `15px–16px` + 触控行高 `min-h-[44px]` + 前置 `6px` 圆角键帽（`A/B/C/D`）；说明标签严守 **`12px`（`text-xs`）硬下限**；常规导航、按钮、标签统一降噪为 `font-medium (500)`，禁用泛滥 `font-extrabold` 与冗长括号说明书副标。
+  3. **视口自适应单/双栏铁律**：一屏可完整容纳的短练习、词卡及短篇阅读（原文 `<= 180` 词且单题）统一走 `max-w-3xl` 居中单流书页（Centered Monograph），不硬拆空旷窄栏；长篇多段阅读、段落信息匹配、选词填空等跨屏对照题型在桌面宽屏（`lg: >= 1024px`）启用 `lg:grid-cols-12` 的 **`7:5` 左文右题独立滚动双栏台**（`lg:col-span-7` 原文 + `lg:col-span-5` 题组），移动端自然回退单流。
+  4. **单层去套娃几何、三级圆角、零功能性 Emoji 与移动端安全区**：单一视觉模块最多 1 层 `.surface-card`，内部严禁多层描边套娃框，解析与录音原文统一采用学术左竖线（`border-l-2`）或 `1px` 发丝分割线；严守 `16px / 10px / 6px` 三级圆角（淘汰泛滥 `rounded-full` 胶囊，仅纯数字角标与 `6px` 状态点保留圆形）；全站业务与渲染代码**功能性 Emoji 100% 清零**（统一 `lucide-react` `stroke-[1.75]`）；移动端固定底栏必须具备 `pb-[env(safe-area-inset-bottom)]` 安全区留白，全局保留 `@media (prefers-reduced-motion: reduce)` 动效降级保护。
 
 ---
 
@@ -131,9 +138,10 @@
 - [ ] **防透题**：所有新交互页/题型的提示、线索、骨架、拼写辅助默认关闭，切题重置；无语境句泄露目标词；预览/复习态不预填答案。
 - [ ] **数据与判分**：检查题库样本的所有字段均已渲染；随机洗牌与判分使用同一 seed；多题流程有 `x / y` 进度。
 - [ ] **状态隔离**：体验/预览不污染主线进度；共享表聚合按前缀过滤；老用户档案缺失新字段时不崩不回退引导。
-- [ ] **懒加载与异常**：所有新增懒加载均用 `lazyWithRetry()`；非核心副作用 `try/catch` 不阻塞主流程。
+- [ ] **懒加载与异常**：所有新增懒加载均用 `lazyWithRetry()`；零 JS 正则 lookbehind（`(?<=` / `(?<!`）；非核心副作用 `try/catch` 不阻塞主流程。
+- [ ] **Editorial Studio 视觉与 AST 契约**：遵循 [`design-system/english-pilot/MASTER.md`](../design-system/english-pilot/MASTER.md)；业务渲染零功能性 Emoji、零外部字体 CDN、单层去套娃与自适应单/双栏合规、所有 `truncate` / `line-clamp-*` 100% 具备 `title` 或 `<Tooltip>`（`v94EditorialStudioContract.test.ts` 全绿）。
 - [ ] **单测覆盖**：为新逻辑与修复的 Bug 补齐 Vitest / Python 回归单测。
-- [ ] **版本号**：面向用户发版时已更新 `web/package.json` 版本号。
+- [ ] **版本号**：面向用户发版时已同步更新 `web/package.json` 与 `web/package-lock.json` 版本号。
 
 ### 一键全量校验命令
 
