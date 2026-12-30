@@ -697,7 +697,7 @@ export async function buildOrUpdateDailyPlan(
 
   const makeStepForModule = (mod: PlanConfigurableModuleId, mins: number): PlaylistStep => {
     const withPinnedBadge = (badge: string) =>
-      activePinnedModule === mod ? `${badge} · 📌 本周主攻` : badge;
+      activePinnedModule === mod ? `${badge} · 本周主攻` : badge;
 
     switch (mod) {
       case 'vocab_screener':

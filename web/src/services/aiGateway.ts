@@ -1155,7 +1155,7 @@ export function formatCloudFallbackNotice(err: unknown): string {
   if (reason.length > 180) {
     reason = `${reason.slice(0, 177)}...`;
   }
-  return `⚠️ 云端 AI 暂未调通（${reason}），已自动回退本地诊断：`;
+  return `云端 AI 暂未调通（${reason}），已自动回退本地诊断：`;
 }
 
 function applyLoggedInFallbackText(text: string, err: unknown): string {
@@ -1165,7 +1165,7 @@ function applyLoggedInFallbackText(text: string, err: unknown): string {
     .replace(/未启用直连\s*API\s*Key[，,。；;]?\s*/gi, '')
     .replace(/且未配置直连密钥/g, '')
     .trim();
-  if (cleaned.startsWith('⚠️ 云端 AI 暂未调通')) {
+  if (cleaned.startsWith('云端 AI 暂未调通')) {
     return cleaned;
   }
   return cleaned ? `${notice}${cleaned}` : notice.replace(/：$/, '。');

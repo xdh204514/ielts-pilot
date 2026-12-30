@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { Download, Smartphone, X } from 'lucide-react';
 import {
   applyValidatedBackupV8,
   db,
@@ -51,13 +52,15 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
   if (isStandalone) {
     if (hasRealProgress || dismissed) return null;
     return (
-      <div className="bg-blue-600/10 border-b border-blue-500/25 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
-        <span>
-          📥 <strong>刚从 Safari 添加到主屏幕？</strong> 若你在浏览器中已有学习进度或录音，可一键从完整备份文件恢复：
+      <div className="bg-[var(--surface-card)] border-b border-[var(--border-hairline)] px-4 sm:px-6 py-2.5 text-xs text-[var(--ink-secondary)] flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex flex-wrap items-center gap-1.5 leading-relaxed">
+          <Download className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
+          <strong className="font-semibold text-[var(--ink-primary)]">刚从 Safari 添加到主屏幕？</strong>
+          <span>若你在浏览器中已有学习进度或录音，可一键从完整备份文件恢复：</span>
         </span>
         <div className="flex items-center gap-2">
-          <label className="px-3 py-1 rounded-lg bg-blue-600 text-white font-extrabold cursor-pointer">
-            从备份文件恢复
+          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium cursor-pointer transition">
+            <span>从备份文件恢复</span>
             <input
               type="file"
               accept=".json,application/json"
@@ -83,6 +86,8 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
           </label>
           <button
             type="button"
+            aria-label="关闭备份恢复提示"
+            title="关闭（14 天内不再提示）"
             onClick={() => {
               try {
                 localStorage.setItem(SNOOZE_KEY, String(Date.now() + SNOOZE_DURATION_MS));
@@ -91,9 +96,9 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
               }
               setDismissed(true);
             }}
-            className="px-2 py-1 text-slate-500"
+            className="p-1.5 rounded-[10px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition"
           >
-            ✕
+            <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -160,48 +165,57 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
   };
 
   return (
-    <div className="bg-amber-500/15 border-b border-amber-500/30 px-4 py-2.5 text-xs space-y-2">
+    <div className="bg-[var(--surface-card)] border-b border-[var(--border-hairline)] px-4 sm:px-6 py-2.5 text-xs text-[var(--ink-secondary)] space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="leading-relaxed">
-          <strong className="text-amber-700 dark:text-amber-400">📲 建议添加到主屏幕全屏练习：</strong>
-          <span>
-            点击浏览器分享按钮选择 <strong>添加到主屏幕</strong> 解锁全屏与防清缓存保护。
-            {hasRealProgress
-              ? ' 检测到你在浏览器中已有学习进度，因 iOS 存储隔离且同步码不含录音，强烈建议先导出「完整备份文件」搬家！'
-              : '（浏览器与主屏图标存储相互独立，随时可用完整备份文件迁移）。'}
-          </span>
+        <div className="leading-relaxed flex items-start gap-1.5">
+          <Smartphone className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0 mt-0.5" aria-hidden="true" />
+          <div>
+            <strong className="font-semibold text-[var(--ink-primary)]">建议添加到主屏幕全屏练习：</strong>
+            <span>
+              点击浏览器分享按钮选择 <strong className="font-medium text-[var(--ink-primary)]">添加到主屏幕</strong> 解锁全屏与防清缓存保护。
+              {hasRealProgress
+                ? ' 检测到你在浏览器中已有学习进度，因 iOS 存储隔离且同步码不含录音，强烈建议先导出「完整备份文件」搬家！'
+                : '（浏览器与主屏图标存储相互独立，随时可用完整备份文件迁移）。'}
+            </span>
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-1.5 shrink-0">
           {hasRealProgress && (
             <button
               type="button"
               onClick={() => void handleExportFullFile()}
-              className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium transition"
             >
-              💾 导出完整备份（含录音）
+              <Download className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+              <span>导出完整备份（含录音）</span>
             </button>
           )}
           <button
             type="button"
             onClick={() => void handleCopyCode()}
-            className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold"
+            className={
+              hasRealProgress
+                ? 'px-3 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium transition'
+                : 'px-3 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium transition'
+            }
           >
             复制同步码
           </button>
           <button
             type="button"
             onClick={() => setShowPasteBox((v) => !v)}
-            className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-medium"
+            className="px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium transition"
           >
             粘贴恢复
           </button>
           <button
             type="button"
             onClick={handleSnoozeDismiss}
+            aria-label="关闭添加到主屏幕提示"
             title="关闭（14 天内不再提示）"
-            className="px-2 py-1 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+            className="p-1.5 rounded-[10px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition"
           >
-            ✕
+            <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -213,12 +227,12 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
             value={pasteVal}
             onChange={(e) => setPasteVal(e.target.value)}
             placeholder="粘贴跨设备轻量同步码..."
-            className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono text-base"
+            className="flex-1 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-1.5 font-mono text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
           />
           <button
             type="button"
             onClick={() => void handleRestoreCode()}
-            className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold"
+            className="px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium transition"
           >
             确认恢复
           </button>

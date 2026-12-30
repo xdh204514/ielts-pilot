@@ -108,8 +108,8 @@ export default defineConfig({
         scope: './',
         display: 'standalone',
         orientation: 'any',
-        background_color: '#0b1120',
-        theme_color: '#2563eb',
+        background_color: '#F8F7F4',
+        theme_color: '#1E3A5F',
         icons: [
           {
             src: 'icons/icon-192.png',
@@ -140,7 +140,7 @@ export default defineConfig({
       workbox: {
         // Keep atomic precache ultra-lean (app shell + V8 manifest);
         // large data/dictionary/vocabulary packs use StaleWhileRevalidate runtimeCaching below!
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}', 'packs/v8/manifest.json'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webmanifest}', 'packs/v8/manifest.json'],
         globIgnores: ['**/404.html', '**/wasm/**', '**/audio/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,

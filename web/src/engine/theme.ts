@@ -4,15 +4,17 @@ export type ThemeMode = 'light' | 'dark' | 'system';
 
 export const THEME_STORAGE_KEY = 'ielts_theme_mode';
 
+export type ThemeIconId = 'sun' | 'moon' | 'monitor';
+
 export const THEME_OPTIONS: ReadonlyArray<{
   id: ThemeMode;
-  icon: string;
+  iconId: ThemeIconId;
   label: string;
   shortLabel: string;
 }> = [
-  { id: 'light', icon: '☀️', label: '白天', shortLabel: '白天' },
-  { id: 'dark', icon: '🌙', label: '黑夜', shortLabel: '黑夜' },
-  { id: 'system', icon: '🖥️', label: '跟随系统', shortLabel: '跟随' },
+  { id: 'light', iconId: 'sun', label: '白天', shortLabel: '白天' },
+  { id: 'dark', iconId: 'moon', label: '黑夜', shortLabel: '黑夜' },
+  { id: 'system', iconId: 'monitor', label: '跟随系统', shortLabel: '跟随' },
 ];
 
 export function normalizeThemeMode(raw: string | null | undefined): ThemeMode {
@@ -60,7 +62,7 @@ export function applyThemeModeToDocument(mode: ThemeMode): boolean {
     root.style.colorScheme = isDark ? 'dark' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', isDark ? '#020617' : '#f8fafc');
+      meta.setAttribute('content', isDark ? '#111214' : '#F8F7F4');
     }
   }
   return isDark;

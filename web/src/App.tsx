@@ -662,9 +662,9 @@ export const App: React.FC = () => {
     notify(
       catProfile.mode === 'cat_assessed'
         ? activeTrackId !== 'ielts'
-          ? `🎯 水平测试已生效（CEFR ${getCatProfileCefrLabel(catProfile, activeTrackId === 'general' || Boolean(profile?.pureEnglishMode))}），${exempted.length} 项基础练习已标记达标`
-          : `🎯 水平测试已生效（估分 ${catProfile.estimatedBand}），${exempted.length} 项基础练习已标记达标`
-        : '🌱 已切换为基础起步路线'
+          ? `水平测试已生效（CEFR ${getCatProfileCefrLabel(catProfile, activeTrackId === 'general' || Boolean(profile?.pureEnglishMode))}），${exempted.length} 项基础练习已标记达标`
+          : `水平测试已生效（估分 ${catProfile.estimatedBand}），${exempted.length} 项基础练习已标记达标`
+        : '已切换为基础起步路线'
     );
   };
 
@@ -820,13 +820,13 @@ export const App: React.FC = () => {
 
   if (booting) {
     return (
-      <div className="h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
+      <div className="h-screen bg-[var(--surface-canvas)] text-[var(--ink-primary)] flex items-center justify-center p-6">
         <div className="text-center space-y-2.5">
-          <div className="inline-flex items-center gap-2 text-xl font-extrabold">
-            <Compass className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+          <div className="inline-flex items-center gap-2 text-xl font-semibold tracking-tight">
+            <Compass className="w-6 h-6 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
             <span>English Pilot</span>
           </div>
-          <div className="text-sm text-slate-400">正在加载英语底座与多标尺实战本地数据包...</div>
+          <div className="text-sm text-[var(--ink-muted)]">正在加载英语底座与多标尺实战本地数据包...</div>
         </div>
       </div>
     );
@@ -834,14 +834,14 @@ export const App: React.FC = () => {
 
   if (bootError) {
     return (
-      <div className="h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
-        <div className="max-w-md rounded-2xl border border-red-500/40 bg-white dark:bg-slate-900 p-6 space-y-3 text-xs">
-          <div className="text-base font-bold text-red-600">资源加载遇到问题</div>
-          <p className="text-slate-600 dark:text-slate-300">{bootError}</p>
+      <div className="h-screen bg-[var(--surface-canvas)] text-[var(--ink-primary)] flex items-center justify-center p-6">
+        <div className="max-w-md rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 shadow-[var(--shadow-card)] space-y-3 text-xs">
+          <div className="text-base font-semibold text-[var(--status-danger)]">资源加载遇到问题</div>
+          <p className="text-[var(--ink-secondary)] leading-relaxed">{bootError}</p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold"
+            className="px-4 py-2 min-h-[40px] rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium transition"
           >
             重新加载
           </button>
@@ -855,7 +855,7 @@ export const App: React.FC = () => {
     return (
       <Suspense
         fallback={
-          <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-xs text-slate-500">
+          <div className="min-h-screen flex items-center justify-center bg-[var(--surface-canvas)] text-xs text-[var(--ink-muted)]">
             正在准备首日体验...
           </div>
         }
@@ -870,7 +870,7 @@ export const App: React.FC = () => {
           onNotify={notify}
         />
         {toastMsg && (
-          <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-2.5 text-xs shadow-xl">
+          <div className="fixed top-4 right-4 z-50 max-w-sm rounded-[10px] bg-[var(--ink-primary)] text-[var(--surface-canvas)] px-4 py-2.5 text-xs font-medium shadow-[var(--shadow-popover)]">
             {toastMsg}
           </div>
         )}
@@ -926,10 +926,13 @@ export const App: React.FC = () => {
     themeMode === 'light' ? Sun : themeMode === 'dark' ? Moon : Monitor;
 
   return (
-    <div className="h-screen overflow-hidden bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="h-screen overflow-hidden bg-[var(--surface-canvas)] text-[var(--ink-primary)] flex flex-col">
       {swUpdateAvailable && (
-        <div className="bg-blue-600 text-white px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 shrink-0">
-          <span className="font-bold">✨ 新版本可用！题库或功能已更新（你的本地进度与录音不会受影响）</span>
+        <div className="bg-[var(--brand-primary)] text-[var(--brand-on-primary)] px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <Sparkles className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+            <span>新版本可用！题库或功能已更新（你的本地进度与录音不会受影响）</span>
+          </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -938,14 +941,14 @@ export const App: React.FC = () => {
                 if (win.__IELTS_APPLY_SW_UPDATE__) void win.__IELTS_APPLY_SW_UPDATE__();
                 else window.location.reload();
               }}
-              className="px-3 py-1 rounded-lg bg-white text-blue-700 font-extrabold"
+              className="px-3 py-1 rounded-[10px] bg-[var(--surface-card)] text-[var(--ink-primary)] font-medium hover:opacity-90 transition"
             >
               点击刷新升级
             </button>
             <button
               type="button"
               onClick={() => setSwUpdateAvailable(false)}
-              className="px-2 py-1 text-blue-100 hover:text-white"
+              className="px-2 py-1 rounded-[10px] font-medium opacity-85 hover:opacity-100 transition"
             >
               稍后
             </button>
@@ -965,14 +968,14 @@ export const App: React.FC = () => {
       )}
 
       {/* Top Desktop Header / Immersive Bar */}
-      <header className="h-14 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm px-4 flex items-center justify-between gap-3 shrink-0">
+      <header className="h-14 border-b border-[var(--border-hairline)] bg-[var(--surface-canvas)]/92 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
         {isImmersiveShell ? (
           <button
             type="button"
             onClick={() => navigateHash(resolveImmersiveBackHash(route, activeTrackId))}
-            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold inline-flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-[10px] bg-[var(--surface-inset)] hover:opacity-90 text-xs font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 transition"
           >
-            <ArrowLeft className="w-4 h-4 stroke-[1.85]" />
+            <ArrowLeft className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             <span>返回</span>
           </button>
         ) : (
@@ -981,10 +984,10 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigateHash('#/today')}
-                className="inline-flex items-center gap-2 font-extrabold text-sm sm:text-base shrink-0"
+                className="inline-flex items-center gap-2 font-semibold text-[15px] tracking-tight text-[var(--ink-primary)] shrink-0"
                 title="English Pilot — 领航英语"
               >
-                <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+                <Compass className="w-[18px] h-[18px] stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
                 <span>English Pilot</span>
               </button>
 
@@ -997,17 +1000,17 @@ export const App: React.FC = () => {
                   aria-expanded={trackMenuOpen}
                   onClick={() => setTrackMenuOpen((v) => !v)}
                   title={`当前实战标尺：${activeTrack.navLabelZh}（点击一键切换）`}
-                  className="px-2.5 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-blue-500/40 text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 tabular-nums transition"
+                  className="px-2.5 py-1 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center gap-1 tabular-nums transition"
                 >
                   <span>{activeTrackPillText}</span>
-                  <ChevronDown className="w-3.5 h-3.5 stroke-[1.85] text-slate-400" />
+                  <ChevronDown className="w-3 h-3 stroke-[1.75] text-[var(--ink-muted)]" aria-hidden="true" />
                 </button>
 
                 {trackMenuOpen && (
                   <div
                     role="menu"
                     data-header-track-popover="true"
-                    className="absolute left-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-popover)] p-2 shadow-[var(--shadow-popover)] space-y-1"
+                    className="absolute left-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] p-2 shadow-[var(--shadow-popover)] space-y-1"
                   >
                     {TRACK_SWITCHER_ORDER.map((tid) => {
                       const desc = getTrackDescriptor(tid);
@@ -1023,23 +1026,23 @@ export const App: React.FC = () => {
                           aria-checked={selected}
                           data-header-track-option={tid}
                           onClick={() => void handleQuickSwitchTrack(tid)}
-                          className={`w-full px-3 py-2 rounded-xl text-left text-xs font-bold flex items-center justify-between gap-2 transition ${
+                          className={`w-full px-3 py-2 rounded-[10px] text-left text-xs font-medium flex items-center justify-between gap-2 transition ${
                             selected
-                              ? 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
-                              : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                              ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                              : 'text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]'
                           }`}
                         >
                           <span>{desc.navLabelZh}</span>
-                          <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400 tabular-nums">
+                          <span className="inline-flex items-center gap-1.5 text-[var(--ink-muted)] tabular-nums">
                             <span>目标 {formatTrackPillScore(tid, scoreRaw)}</span>
                             {selected && (
-                              <Check className="w-3.5 h-3.5 stroke-[2] text-blue-600 dark:text-blue-400" />
+                              <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
                             )}
                           </span>
                         </button>
                       );
                     })}
-                    <div className="mt-1 px-2.5 py-2 rounded-xl bg-[var(--surface-inset)] text-[11px] leading-4 text-slate-500 dark:text-slate-400">
+                    <div className="mt-1 px-2.5 py-2 rounded-[10px] bg-[var(--surface-inset)] text-xs leading-4 text-[var(--ink-muted)]">
                       词库与记忆进度跨标尺 100% 共享
                     </div>
                   </div>
@@ -1057,18 +1060,18 @@ export const App: React.FC = () => {
                       type="button"
                       data-top-nav-tab={dest.id}
                       onClick={() => navigateHash(dest.hash)}
-                      className={`relative px-3 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition whitespace-nowrap ${
+                      className={`relative px-3 py-1.5 rounded-[10px] text-[13.5px] font-medium inline-flex items-center gap-1.5 transition whitespace-nowrap ${
                         active
-                          ? 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
-                          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]'
                       }`}
                     >
-                      <Icon className="w-4 h-4 stroke-[1.85]" />
+                      <Icon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                       <span>{dest.label}</span>
                       {dest.id === 'review' && dueCount > 0 && (
                         <span
                           data-nav-due-badge="true"
-                          className="px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] leading-none font-bold tabular-nums"
+                          className="px-1.5 py-0.5 rounded-full bg-[var(--brand-primary)] text-white text-[11px] leading-none font-medium tabular-nums"
                         >
                           {dueBadgeText}
                         </span>
@@ -1076,7 +1079,7 @@ export const App: React.FC = () => {
                       {dest.id === 'me' && showMeAmberDot && (
                         <span
                           data-nav-me-amber-dot="true"
-                          className="w-2 h-2 rounded-full bg-amber-500 shrink-0"
+                          className="w-1.5 h-1.5 rounded-full bg-[var(--status-warning)] shrink-0"
                           title={meAmberDotTitle}
                         />
                       )}
@@ -1091,9 +1094,9 @@ export const App: React.FC = () => {
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <span
             title={`连续坚持学习 ${liveStreakDays} 天`}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-bold tabular-nums"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium tabular-nums"
           >
-            <Flame className="w-3.5 h-3.5 stroke-[1.85]" />
+            <Flame className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]" aria-hidden="true" />
             <span>{liveStreakDays}d</span>
           </span>
 
@@ -1109,20 +1112,14 @@ export const App: React.FC = () => {
                     ? meAmberDotTitle
                     : '云同步与官方 AI 已激活（点击管理云端账号与配额）'
               }
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition ${
-                isCloudAuthExpired
-                  ? 'bg-amber-500/12 text-amber-700 dark:text-amber-300'
-                  : !isOnline
-                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-                    : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15'
-              }`}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] hover:border-[var(--border-strong)] border border-transparent text-xs font-medium text-[var(--ink-secondary)] transition"
             >
               {!isOnline ? (
-                <CloudOff className="w-3.5 h-3.5 stroke-[1.85]" />
+                <CloudOff className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]" aria-hidden="true" />
               ) : syncState.syncing ? (
-                <RefreshCw className="w-3.5 h-3.5 stroke-[1.85] animate-spin" />
+                <RefreshCw className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] animate-spin" aria-hidden="true" />
               ) : (
-                <Cloud className="w-3.5 h-3.5 stroke-[1.85]" />
+                <Cloud className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]" aria-hidden="true" />
               )}
               <span>
                 {!isOnline
@@ -1131,6 +1128,12 @@ export const App: React.FC = () => {
                     ? '凭证待更新'
                     : '已同步'}
               </span>
+              {isOnline && isCloudAuthExpired && (
+                <span
+                  className="w-1.5 h-1.5 rounded-full bg-[var(--status-warning)] shrink-0"
+                  aria-hidden="true"
+                />
+              )}
             </button>
           ) : (
             <button
@@ -1138,9 +1141,9 @@ export const App: React.FC = () => {
               data-header-cloud-pill="true"
               onClick={() => setQuickAuthOpen(true)}
               title="当前本地离线免费可用；点击原页登录即可免 Key 解锁官方 AI 与多端同步"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-indigo-500/25 bg-indigo-500/8 hover:bg-indigo-500/14 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ai-accent)] text-xs font-medium transition"
             >
-              <Sparkles className="w-3.5 h-3.5 stroke-[1.85]" />
+              <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span className="hidden sm:inline">本地离线 · 登录享 AI</span>
               <span className="sm:hidden">登录享 AI</span>
             </button>
@@ -1152,9 +1155,9 @@ export const App: React.FC = () => {
               data-header-theme-toggle="true"
               onClick={handleCycleThemeMode}
               aria-label={`切换外观主题（当前：${currentThemeMeta.label}）`}
-              className="p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="p-2 rounded-[10px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition"
             >
-              <ThemeCycleIcon className="w-4 h-4 stroke-[1.85]" />
+              <ThemeCycleIcon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             </button>
           </Tooltip>
         </div>
@@ -1165,7 +1168,7 @@ export const App: React.FC = () => {
         <div className="w-full max-w-6xl mx-auto pb-20 md:pb-8">
           <Suspense
             fallback={
-              <div className="p-12 text-center text-xs text-slate-400">正在加载学习模块...</div>
+              <div className="p-12 text-center text-xs text-[var(--ink-muted)]">正在加载学习模块...</div>
             }
           >
             {route.top === 'today' && (
@@ -1386,7 +1389,7 @@ export const App: React.FC = () => {
       {!isImmersiveShell && (
         <nav
           data-mobile-bottom-nav="true"
-          className="md:hidden h-14 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 grid grid-cols-5 shrink-0"
+          className="md:hidden h-14 pb-[env(safe-area-inset-bottom)] box-content border-t border-[var(--border-hairline)] bg-[var(--surface-canvas)]/95 backdrop-blur-md grid grid-cols-5 shrink-0"
         >
           {topDestinations.map((dest) => {
             const active = activeTopTab === dest.id;
@@ -1397,16 +1400,16 @@ export const App: React.FC = () => {
                 type="button"
                 data-mobile-nav-tab={dest.id}
                 onClick={() => navigateHash(dest.hash)}
-                className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[11px] font-bold ${
-                  active ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500'
+                className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[11px] font-medium transition ${
+                  active ? 'text-[var(--brand-text)]' : 'text-[var(--ink-muted)]'
                 }`}
               >
                 <span className="relative inline-flex items-center justify-center">
-                  <Icon className="w-4 h-4 stroke-[1.85]" />
+                  <Icon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                   {dest.id === 'review' && dueCount > 0 && (
                     <span
                       data-nav-due-badge="true"
-                      className="absolute -top-1.5 -right-4 px-1 min-w-[16px] h-4 inline-flex items-center justify-center rounded-full bg-blue-600 text-white text-[10px] leading-none font-bold tabular-nums"
+                      className="absolute -top-1.5 -right-4 px-1 min-w-[16px] h-4 inline-flex items-center justify-center rounded-full bg-[var(--brand-primary)] text-white text-[10px] leading-none font-medium tabular-nums"
                     >
                       {dueBadgeText}
                     </span>
@@ -1414,7 +1417,7 @@ export const App: React.FC = () => {
                   {dest.id === 'me' && showMeAmberDot && (
                     <span
                       data-nav-me-amber-dot="true"
-                      className="absolute -top-0.5 -right-1.5 w-2 h-2 rounded-full bg-amber-500"
+                      className="absolute -top-0.5 -right-1.5 w-1.5 h-1.5 rounded-full bg-[var(--status-warning)]"
                       title={meAmberDotTitle}
                     />
                   )}
@@ -1471,7 +1474,7 @@ export const App: React.FC = () => {
       )}
 
       {toastMsg && (
-        <div className="fixed top-16 right-4 z-50 max-w-sm rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-2.5 text-xs shadow-xl animate-fade-up">
+        <div className="fixed top-16 right-4 z-50 max-w-sm rounded-[10px] bg-[var(--ink-primary)] text-[var(--surface-canvas)] px-4 py-2.5 text-xs font-medium shadow-[var(--shadow-popover)] animate-fade-up">
           {toastMsg}
         </div>
       )}

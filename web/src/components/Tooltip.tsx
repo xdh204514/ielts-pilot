@@ -158,7 +158,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
               left: coords ? `${coords.left}px` : '-9999px',
               opacity: coords ? 1 : 0,
             }}
-            className={`fixed z-[100] pointer-events-none ${maxWidthClass} rounded-xl bg-slate-900/96 dark:bg-slate-800/98 text-white border border-slate-700/70 px-3 py-2 text-xs leading-relaxed shadow-xl backdrop-blur-xs transition-opacity duration-100`}
+            className={`fixed z-[100] pointer-events-none ${maxWidthClass} rounded-lg bg-[#18181B] dark:bg-[#27272A] text-[#F4F4F5] border border-white/10 px-3 py-1.5 text-xs font-medium leading-relaxed shadow-[var(--shadow-popover)] transition-opacity duration-100`}
           >
             {content}
           </div>,

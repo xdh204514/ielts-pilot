@@ -52,15 +52,15 @@ export const AiEngineBadge: React.FC<AiEngineBadgeProps> = ({
     fullTitle = '当前为本地离线引擎，登录免费云账号免 Key 享官方 AI';
   }
 
-  const cls = `inline-flex items-center gap-1.5 max-w-full rounded-full border px-2.5 py-0.5 text-xs font-semibold leading-5 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25 transition-colors ${
+  const cls = `inline-flex items-center gap-1.5 max-w-full rounded-md border border-[var(--border-hairline)] px-2.5 py-0.5 text-xs font-medium leading-5 bg-[var(--surface-inset)] text-[var(--ai-accent)] transition-colors ${
     actionable
-      ? 'hover:bg-indigo-500/20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50'
+      ? 'hover:border-[var(--border-strong)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2'
       : ''
   } ${className}`.trim();
 
   const inner = (
     <>
-      <Sparkles className="w-3.5 h-3.5 stroke-[1.85] shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+      <Sparkles className="w-3.5 h-3.5 stroke-[1.75] shrink-0 text-[var(--ai-accent)]" aria-hidden="true" />
       <span className="truncate" title={fullTitle}>
         {label}
       </span>

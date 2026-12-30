@@ -770,7 +770,7 @@ describe('PR-4.2 — Gemini Multimodal Gateway, Dual-Switch Anti-Abuse, Edge Cac
         maxPauseMs: 410,
       },
     });
-    expect(fallbackSpeak.feedbackZh).toContain('⚠️ 云端 AI 暂未调通');
+    expect(fallbackSpeak.feedbackZh).toContain('云端 AI 暂未调通');
     expect(fallbackSpeak.feedbackZh).toContain('User location is not supported');
     expect(fallbackSpeak.feedbackZh).not.toContain('当前未启用直连密钥');
 

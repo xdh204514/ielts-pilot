@@ -196,25 +196,25 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
       <div
         aria-hidden="true"
         onClick={handleDismiss}
-        className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 bg-black/45 backdrop-blur-[2px] transition-opacity"
       />
 
-      <div className="relative z-10 w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover,#ffffff)] dark:bg-[var(--surface-popover,#161f33)] border border-slate-200/80 dark:border-slate-800 shadow-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 space-y-4 text-slate-900 dark:text-slate-100">
+      <div className="relative z-10 w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border border-[var(--border-strong)] shadow-[var(--shadow-popover)] p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 space-y-4 text-[var(--ink-primary)]">
         <div className="flex items-start justify-between gap-3">
-          <div className="space-y-1 min-w-0">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 px-2.5 py-0.5 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+          <div className="space-y-1.5 min-w-0">
+            <div className="inline-flex items-center gap-1.5 rounded-md bg-[var(--surface-inset)] text-[var(--ai-accent)] border border-[var(--border-hairline)] px-2 py-0.5 text-xs font-medium">
+              <Sparkles className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
               <span>官方云端 AI · 原页零丢稿直连</span>
             </div>
             <h2
               id="quick-cloud-auth-sheet-title"
-              className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white"
+              className="text-base sm:text-lg font-semibold tracking-tight text-[var(--ink-primary)]"
             >
               {recoveryCodeOnce
                 ? '请保存你的一次性 12 位恢复码'
                 : '连接云账号，免 Key 开启官方 AI'}
             </h2>
-            <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+            <p className="text-sm leading-6 text-[var(--ink-secondary)]">
               {contextHint || '登录后留在当前练习页即刻生效，已有草稿、录音与查词状态 100% 保留。'}
             </p>
           </div>
@@ -226,9 +226,9 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
               disabled={busy}
               aria-label="关闭云账号登录浮层"
               title="关闭（稍后也可继续使用本地离线功能）"
-              className="p-1.5 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800 transition-colors disabled:opacity-50 shrink-0"
+              className="p-2 rounded-[10px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition-colors disabled:opacity-50 shrink-0"
             >
-              <X className="w-5 h-5 stroke-[1.85]" aria-hidden="true" />
+              <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -238,20 +238,21 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
             data-quick-auth-recovery-step="true"
             className="space-y-4"
           >
-            <div className="rounded-xl bg-amber-500/10 dark:bg-amber-500/15 p-4 space-y-3">
-              <div className="flex items-center gap-2 text-sm font-semibold text-amber-900 dark:text-amber-200">
-                <KeyRound className="w-4 h-4 stroke-[1.85] shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <div className="border-l-2 border-[var(--status-warning)] pl-3.5 space-y-1">
+              <div className="flex items-center gap-1.5 text-sm font-medium text-[var(--ink-primary)]">
+                <KeyRound className="w-4 h-4 stroke-[1.75] shrink-0 text-[var(--status-warning)]" aria-hidden="true" />
                 <span>由于零手机/邮箱绑定，此恢复码仅展示这一次</span>
               </div>
-              <div
-                data-recovery-code-value="true"
-                className="rounded-xl bg-white dark:bg-slate-950 px-4 py-3 font-mono text-lg sm:text-xl font-bold tracking-widest text-center text-slate-900 dark:text-white select-all tabular-nums"
-              >
-                {recoveryCodeOnce}
-              </div>
-              <p className="text-xs leading-5 text-amber-800 dark:text-amber-300">
+              <p className="text-xs leading-5 text-[var(--ink-secondary)]">
                 忘记密码时它是找回账号的唯一凭证，建议立即复制存入备忘录或密码管理器。
               </p>
+            </div>
+
+            <div
+              data-recovery-code-value="true"
+              className="rounded-[10px] bg-[var(--surface-inset)] border border-[var(--border-hairline)] px-4 py-3 font-mono text-lg sm:text-xl font-semibold tracking-widest text-center text-[var(--ink-primary)] select-all tabular-nums"
+            >
+              {recoveryCodeOnce}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2.5">
@@ -259,16 +260,16 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                 type="button"
                 data-quick-auth-copy-recovery="true"
                 onClick={() => void handleCopyRecoveryCode()}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold text-slate-800 dark:text-slate-100 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-sm font-medium text-[var(--ink-primary)] transition-colors"
               >
                 {recoveryCopied ? (
                   <>
-                    <Check className="w-4 h-4 stroke-[1.85] text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                    <Check className="w-4 h-4 stroke-[1.75] text-[var(--status-success)]" aria-hidden="true" />
                     <span>已复制恢复码</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4 stroke-[1.85]" aria-hidden="true" />
+                    <Copy className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
                     <span>一键复制恢复码</span>
                   </>
                 )}
@@ -278,7 +279,7 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                 type="button"
                 data-quick-auth-recovery-confirm="true"
                 onClick={handleConfirmRecoverySaved}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors shadow-xs"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition-colors"
               >
                 <span>我已妥善保存，继续当前任务</span>
               </button>
@@ -286,26 +287,26 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
           </div>
         ) : (
           <>
-            <div className="rounded-xl bg-[var(--surface-inset,#f1f5f9)] dark:bg-[var(--surface-inset,rgba(30,41,59,0.52))] p-3.5 space-y-2 text-sm leading-6">
+            <div className="border-y border-[var(--border-hairline)] py-3 space-y-2 text-xs sm:text-[13px] leading-5 text-[var(--ink-secondary)]">
               <div className="flex items-start gap-2.5">
-                <Sparkles className="w-4 h-4 stroke-[1.85] shrink-0 mt-1 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                <Sparkles className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5 text-[var(--ai-accent)]" aria-hidden="true" />
                 <span>
-                  <strong className="font-semibold text-slate-900 dark:text-white">免填 API Key 直享官方 gemini-3-flash</strong>
-                  <span className="text-slate-600 dark:text-slate-300">（每日 <span className="tabular-nums">15</span> 次精批 + <span className="tabular-nums">80</span> 次轻解析）</span>
+                  <strong className="font-medium text-[var(--ink-primary)]">免填 API Key 直享官方 gemini-3-flash</strong>
+                  <span>（每日 <span className="tabular-nums">15</span> 次精批 + <span className="tabular-nums">80</span> 次轻解析）</span>
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
-                <Cloud className="w-4 h-4 stroke-[1.85] shrink-0 mt-1 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                <Cloud className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5 text-[var(--ink-muted)]" aria-hidden="true" />
                 <span>
-                  <strong className="font-semibold text-slate-900 dark:text-white">跨设备无损同步与 <span className="tabular-nums">250MB</span> 录音漫游</strong>
-                  <span className="text-slate-600 dark:text-slate-300">（本机进度自动双向合并）</span>
+                  <strong className="font-medium text-[var(--ink-primary)]">跨设备无损同步与 <span className="tabular-nums">250MB</span> 录音漫游</strong>
+                  <span>（本机进度自动双向合并）</span>
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
-                <ShieldCheck className="w-4 h-4 stroke-[1.85] shrink-0 mt-1 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <ShieldCheck className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5 text-[var(--ink-muted)]" aria-hidden="true" />
                 <span>
-                  <strong className="font-semibold text-slate-900 dark:text-white">无需手机或邮箱</strong>
-                  <span className="text-slate-600 dark:text-slate-300">（不登录也 <span className="tabular-nums">100%</span> 本地离线免费可用）</span>
+                  <strong className="font-medium text-[var(--ink-primary)]">无需手机或邮箱</strong>
+                  <span>（不登录也 <span className="tabular-nums">100%</span> 本地离线免费可用）</span>
                 </span>
               </div>
             </div>
@@ -313,7 +314,7 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
             <div
               role="tablist"
               aria-label="登录或注册切换"
-              className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--surface-inset,#f1f5f9)] dark:bg-[var(--surface-inset,rgba(30,41,59,0.52))] p-1"
+              className="grid grid-cols-2 gap-1 rounded-[10px] bg-[var(--surface-inset)] p-1"
             >
               <button
                 type="button"
@@ -321,10 +322,10 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                 aria-selected={tab === 'login'}
                 data-quick-auth-tab="login"
                 onClick={() => switchTab('login')}
-                className={`rounded-lg py-2 px-3 text-sm font-semibold transition-colors ${
+                className={`rounded-md min-h-[38px] py-1.5 px-3 text-sm font-medium transition-colors ${
                   tab === 'login'
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 登录已有账号
@@ -335,10 +336,10 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                 aria-selected={tab === 'register'}
                 data-quick-auth-tab="register"
                 onClick={() => switchTab('register')}
-                className={`rounded-lg py-2 px-3 text-sm font-semibold transition-colors ${
+                className={`rounded-md min-h-[38px] py-1.5 px-3 text-sm font-medium transition-colors ${
                   tab === 'register'
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 10 秒免绑定注册
@@ -349,7 +350,7 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
               <div
                 role="alert"
                 data-quick-auth-error="true"
-                className="rounded-xl bg-rose-500/10 text-rose-700 dark:text-rose-300 px-3.5 py-2.5 text-sm leading-5 font-medium"
+                className="border-l-2 border-[var(--status-danger)] pl-3 py-1 text-sm leading-5 font-medium text-[var(--status-danger)]"
               >
                 {formError}
               </div>
@@ -362,7 +363,7 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                 className="space-y-3"
               >
                 <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     用户名或邮箱
                   </span>
                   <input
@@ -375,12 +376,12 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                     value={account}
                     onChange={(e) => setAccount(e.target.value)}
                     placeholder="输入注册用户名或邮箱"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
                   />
                 </label>
 
                 <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     密码
                   </span>
                   <input
@@ -389,7 +390,7 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="输入账号密码"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
                   />
                 </label>
 
@@ -397,9 +398,9 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                   type="submit"
                   disabled={busy}
                   data-quick-auth-submit="login"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white py-2.5 px-4 text-sm font-semibold transition-colors shadow-xs"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 text-white py-2.5 px-4 text-sm font-medium transition-colors"
                 >
-                  <Sparkles className="w-4 h-4 stroke-[1.85]" aria-hidden="true" />
+                  <Sparkles className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                   <span>{busy ? '正在连接云端 AI...' : '登录并立即启用官方 AI'}</span>
                 </button>
               </form>
@@ -410,7 +411,7 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                 className="space-y-3"
               >
                 <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     设置用户名或邮箱
                   </span>
                   <input
@@ -423,12 +424,12 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                     value={account}
                     onChange={(e) => setAccount(e.target.value)}
                     placeholder="支持任意英文用户名或邮箱"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
                   />
                 </label>
 
                 <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
                     设置密码（至少 8 位）
                   </span>
                   <input
@@ -437,17 +438,17 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="至少 8 位字符"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
                   />
                 </label>
 
-                <details className="rounded-xl bg-[var(--surface-inset,#f1f5f9)] dark:bg-[var(--surface-inset,rgba(30,41,59,0.52))] px-3.5 py-2.5">
-                  <summary className="cursor-pointer select-none text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <details className="border-t border-[var(--border-hairline)] pt-2">
+                  <summary className="cursor-pointer select-none text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] py-1">
                     昵称与邀请码（选填）
                   </summary>
                   <div className="pt-2.5 space-y-2.5">
                     <label className="block space-y-1">
-                      <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                      <span className="text-xs font-medium text-[var(--ink-secondary)]">
                         显示昵称（选填）
                       </span>
                       <input
@@ -455,11 +456,11 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                         value={displayName}
                         onChange={(e) => setDisplayName(e.target.value)}
                         placeholder="例如 Alex"
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                        className="w-full min-h-[42px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                      <span className="text-xs font-medium text-[var(--ink-secondary)]">
                         邀请码（选填，未开启邀请制可留空）
                       </span>
                       <input
@@ -467,7 +468,7 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                         value={inviteCode}
                         onChange={(e) => setInviteCode(e.target.value)}
                         placeholder="选填邀请码"
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-base font-mono text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                        className="w-full min-h-[42px] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-base font-mono text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]"
                       />
                     </label>
                   </div>
@@ -477,9 +478,9 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
                   type="submit"
                   disabled={busy}
                   data-quick-auth-submit="register"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white py-2.5 px-4 text-sm font-semibold transition-colors shadow-xs"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 text-white py-2.5 px-4 text-sm font-medium transition-colors"
                 >
-                  <Sparkles className="w-4 h-4 stroke-[1.85]" aria-hidden="true" />
+                  <Sparkles className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                   <span>{busy ? '正在创建云账号...' : '10 秒注册并解锁官方 AI'}</span>
                 </button>
               </form>

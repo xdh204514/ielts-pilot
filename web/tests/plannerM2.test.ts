@@ -444,7 +444,7 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
       forceRebuild: true,
     });
     expect(evenDayPlan.playlist[1].module).toBe('sentence_builder');
-    expect(evenDayPlan.playlist[1].badge).toContain('📌 本周主攻');
+    expect(evenDayPlan.playlist[1].badge).toContain('本周主攻');
 
     const oddDayPlan = await buildOrUpdateDailyPlan(undefined, {
       manifest,
@@ -581,7 +581,7 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
     });
     const pinDay0 = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-02' });
     expect(pinDay0.playlist[1].module).toBe('sentence_builder');
-    expect(pinDay0.playlist[1].badge).toContain('📌 本周主攻');
+    expect(pinDay0.playlist[1].badge).toContain('本周主攻');
 
     const pinDay1 = await buildOrUpdateDailyPlan(undefined, { manifest, dayKey: '2026-12-03' });
     expect(pinDay1.playlist[1].module).not.toBe('sentence_builder');
