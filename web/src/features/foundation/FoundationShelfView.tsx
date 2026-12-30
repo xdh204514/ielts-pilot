@@ -69,7 +69,10 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
             上次学到 · 五大通用英语底座工坊（跨雅思 / 四六级 / 综合实战 100% 共享记忆库）
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+            <h1
+              className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate"
+              title={resumeStudio.title}
+            >
               {resumeStudio.icon} {resumeStudio.title}
             </h1>
             {resumeMetric?.metaText && (
@@ -109,7 +112,10 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
             <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
               五大通用英语工坊
             </h2>
-            <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline truncate">
+            <span
+              className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline truncate"
+              title="去考试专属噪音 · 从词块、语音、句法骨架到句子输出与分级精读一气呵成"
+            >
               去考试专属噪音 · 从词块、语音、句法骨架到句子输出与分级精读一气呵成
             </span>
           </div>
@@ -166,7 +172,10 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
 
                 <div className="space-y-1.5 pt-3 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="text-slate-500 dark:text-slate-400 font-mono truncate">
+                    <span
+                      className="text-slate-500 dark:text-slate-400 font-mono truncate"
+                      title={metric?.metaText || '随时开始'}
+                    >
                       {metric?.metaText || '随时开始'}
                     </span>
                     <span className="font-extrabold text-blue-600 dark:text-blue-400 shrink-0">

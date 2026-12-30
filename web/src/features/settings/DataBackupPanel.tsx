@@ -218,7 +218,9 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
                 key={pk.packId}
                 className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between"
               >
-                <span className="font-semibold truncate">{pk.packName}</span>
+                <span className="font-semibold truncate" title={pk.packName}>
+                  {pk.packName}
+                </span>
                 <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-bold shrink-0">
                   v{pk.version}
                 </span>
@@ -435,7 +437,10 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
                     key={t.takeId}
                     className="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50"
                   >
-                    <span className="flex items-center gap-2 truncate">
+                    <span
+                      className="flex items-center gap-2 truncate"
+                      title={`${t.topicId} ${t.slotKey} (${t.durationSec}s)${t.pinned ? ' 📌起点' : ''}`}
+                    >
                       <input
                         type="checkbox"
                         checked={checked}

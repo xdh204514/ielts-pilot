@@ -3,16 +3,53 @@
 
 :root {
   color-scheme: light;
+  --surface-canvas: #f6f8fb;
+  --surface-card: #ffffff;
+  --surface-inset: #f1f5f9;
+  --surface-popover: #ffffff;
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+  --shadow-focus: 0 6px 20px -4px rgba(37, 99, 235, 0.14);
+  --shadow-popover: 0 12px 32px -4px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
 }
 
 :root.dark {
   color-scheme: dark;
+  --surface-canvas: #070b14;
+  --surface-card: #0f1624;
+  --surface-inset: rgba(30, 41, 59, 0.52);
+  --surface-popover: #161f33;
+  --border-hairline: rgba(248, 250, 252, 0.08);
+  --border-strong: rgba(248, 250, 252, 0.15);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-focus: 0 8px 24px -4px rgba(59, 130, 246, 0.24);
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55);
 }
 
 body {
   margin: 0;
+  background-color: var(--surface-canvas);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .surface-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-card);
+  }
+
+  .surface-inset {
+    background-color: var(--surface-inset);
+  }
+
+  .surface-popover {
+    background-color: var(--surface-popover);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-popover);
+  }
 }
 
 /* G1: Prevent double-tap zoom on interactive controls while allowing pinch-to-zoom on page */

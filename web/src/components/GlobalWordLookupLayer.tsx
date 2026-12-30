@@ -645,7 +645,10 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                                 {f.pos}
                               </span>
                             </span>
-                            <span className="text-slate-500 dark:text-slate-400 text-right truncate">
+                            <span
+                              className="text-slate-500 dark:text-slate-400 text-right truncate"
+                              title={f.zh || f.word}
+                            >
                               {f.zh}
                             </span>
                           </button>
@@ -787,7 +790,16 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
             {/* 7. Sticky Bottom Action Bar */}
             {!loading && result && (
               <div className="px-5 py-3.5 pb-6 sm:pb-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/90 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[190px]">
+                <span
+                  className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[190px]"
+                  title={
+                    result.usageInfo?.source
+                      ? `离线源：${result.usageInfo.source.origin} (${result.usageInfo.source.license})`
+                      : result.usageInfo
+                        ? '离线源：Kaikki/MorphyNet (CC-BY-SA-4.0)'
+                        : '离线核心词典'
+                  }
+                >
                   {result.usageInfo?.source
                     ? `离线源：${result.usageInfo.source.origin} (${result.usageInfo.source.license})`
                     : result.usageInfo

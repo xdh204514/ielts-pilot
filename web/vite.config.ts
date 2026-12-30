@@ -101,9 +101,9 @@ export default defineConfig({
       registerType: 'prompt',
       includeManifestIcons: false,
       manifest: {
-        name: 'IELTS Pilot — 英语基础与雅思学习',
-        short_name: 'IELTS Pilot',
-        description: '离线优先的英语基础提升与雅思听说读写练习工具',
+        name: 'English Pilot — 领航英语',
+        short_name: 'English Pilot',
+        description: '离线优先的多标尺英语底座与实战训练平台（雅思 / 四六级 / 综合实用）',
         start_url: './',
         scope: './',
         display: 'standalone',
