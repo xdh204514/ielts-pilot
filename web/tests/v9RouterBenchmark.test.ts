@@ -7,11 +7,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/App';
 import {
   buildBenchmarkHash,
+  buildDeckHash,
+  buildMeHash,
+  buildReviewHash,
   navigateHash,
+  normalizeAppHash,
   parseHashRoute,
   useHashRoute,
 } from '../src/app/Router';
-import { db, hydrateProfileV9Defaults } from '../src/db/db';
+import { addOrGetFsrsCard, db, hydrateProfileV9Defaults } from '../src/db/db';
 import { BenchmarkArenaHub } from '../src/features/benchmark/BenchmarkArenaHub';
 import { IeltsHubView } from '../src/features/ielts/IeltsHubView';
 import { FirstDayExperience } from '../src/features/onboarding/FirstDayExperience';
@@ -298,13 +302,16 @@ describe('PR-2.1 — Dual-Axis Multi-Track Profile, Polymorphic Benchmark Router
     await flushUi(10);
 
     const expectedLabels = [
-      { trackId: 'ielts' as const, label: '雅思实战' },
-      { trackId: 'cet4' as const, label: '四级实战' },
-      { trackId: 'cet6' as const, label: '六级实战' },
-      { trackId: 'general' as const, label: '综合实战' },
+      { trackId: 'ielts' as const, label: '雅思实战', mobileLabel: '雅思' },
+      { trackId: 'cet4' as const, label: '四级实战', mobileLabel: '四级' },
+      { trackId: 'cet6' as const, label: '六级实战', mobileLabel: '六级' },
+      { trackId: 'general' as const, label: '综合实战', mobileLabel: '综合' },
     ];
 
-    for (const { trackId, label } of expectedLabels) {
+    // Before due cards exist: dueCount === 0, so no due badge is shown
+    expect(host!.querySelector('[data-nav-due-badge="true"]')).toBeNull();
+
+    for (const { trackId, label, mobileLabel } of expectedLabels) {
       await act(async () => {
         await db.profile.update('singleton', {
           activeTrackId: trackId,
@@ -315,12 +322,58 @@ describe('PR-2.1 — Dual-Axis Multi-Track Profile, Polymorphic Benchmark Router
 
       const desktopTabs = host!.querySelectorAll('[data-top-nav-tab]');
       const mobileTabs = host!.querySelectorAll('[data-mobile-nav-tab]');
-      // Strictly 4 top-level business tabs (+ settings icon = 4+1, ZERO 5th business tab!)
-      expect(desktopTabs.length).toBe(4);
-      expect(mobileTabs.length).toBe(4);
+      // V9 Symmetric 5-Slot Primary Navigation (Today / Foundation / Dynamic Track / Review Hub / Me)
+      expect(desktopTabs.length).toBe(5);
+      expect(mobileTabs.length).toBe(5);
+      expect(desktopTabs[0]?.textContent).toContain('今天');
+      expect(mobileTabs[0]?.textContent).toContain('今天');
+      expect(desktopTabs[1]?.textContent).toContain('英语基础');
+      expect(mobileTabs[1]?.textContent).toContain('基础');
       expect(desktopTabs[2]?.textContent).toContain(label);
-      expect(mobileTabs[2]?.textContent).toContain(label);
+      expect(mobileTabs[2]?.textContent).toContain(mobileLabel);
+      expect(desktopTabs[3]?.textContent).toContain('复习库');
+      expect(mobileTabs[3]?.textContent).toContain('复习');
+      expect(desktopTabs[4]?.textContent).toContain('我的');
+      expect(mobileTabs[4]?.textContent).toContain('我的');
     }
+
+    // Seed 2 due FSRS cards -> both desktop slot #4 and mobile slot #4 display synchronized dueCount badge!
+    await act(async () => {
+      await addOrGetFsrsCard({
+        itemId: 'voc:due_1',
+        source: '词汇工坊',
+        cardType: 'vocab',
+        dueOffsetMs: -5_000,
+        snapshot: {
+          word: 'resilient',
+          cardKind: 'reading_synonym',
+          prompt: 'adj. 有韧性的',
+          answers: ['resilient'],
+        },
+      });
+      await addOrGetFsrsCard({
+        itemId: 'voc:due_2',
+        source: '词汇工坊',
+        cardType: 'vocab',
+        dueOffsetMs: -2_000,
+        snapshot: {
+          word: 'coherent',
+          cardKind: 'reading_synonym',
+          prompt: 'adj. 连贯的',
+          answers: ['coherent'],
+        },
+      });
+    });
+    await flushUi(6);
+
+    const desktopReviewBadge = host!
+      .querySelector('[data-top-nav-tab="review"]')
+      ?.querySelector('[data-nav-due-badge="true"]');
+    const mobileReviewBadge = host!
+      .querySelector('[data-mobile-nav-tab="review"]')
+      ?.querySelector('[data-nav-due-badge="true"]');
+    expect(desktopReviewBadge?.textContent).toBe('2');
+    expect(mobileReviewBadge?.textContent).toBe('2');
 
     // Verify clicking slot #3 navigates to canonical #/benchmark/general/overview
     const slot3Btn = host!.querySelector('[data-top-nav-tab="benchmark"]') as HTMLButtonElement;
@@ -407,5 +460,224 @@ describe('PR-2.1 — Dual-Axis Multi-Track Profile, Polymorphic Benchmark Router
         expect(host!.querySelector('[data-settings-exam-date]')).not.toBeNull();
       }
     }
+  });
+
+  it('6) losslessly parses and normalizes all 16 V8 / V8.4a / V9 hash classes with full query parameter passthrough (§1.4)', () => {
+    // 1. Empty, `#/`, and unknown invalid hashes -> `#/today`
+    for (const invalid of ['', '#', '#/', '#/nonexistent', '#/explore/foo']) {
+      expect(normalizeAppHash(invalid)).toBe('#/today');
+      expect(parseHashRoute(invalid)).toEqual({ top: 'today' });
+    }
+
+    // 2. `#/today`
+    expect(normalizeAppHash('#/today')).toBe('#/today');
+    expect(parseHashRoute('#/today')).toEqual({ top: 'today' });
+
+    // 3. `#/foundation` & 5 canonical studios
+    expect(normalizeAppHash('#/foundation')).toBe('#/foundation');
+    expect(parseHashRoute('#/foundation')).toMatchObject({
+      top: 'foundation',
+      studio: undefined,
+    });
+    for (const studio of [
+      'vocab',
+      'sound_spelling',
+      'grammar',
+      'sentences',
+      'immersion',
+    ] as const) {
+      const h = `#/foundation/${studio}?sub=test_sub`;
+      expect(normalizeAppHash(h)).toBe(h);
+      expect(parseHashRoute(h)).toMatchObject({ top: 'foundation', studio, course: studio });
+    }
+
+    // 4. All 12 V8.4a legacy course IDs & `#/foundation/clinic?sub=...`
+    const legacyCourseMap: ReadonlyArray<[string, string]> = [
+      ['#/foundation/vocab_ladder', '#/foundation/vocab?sub=ladder'],
+      ['#/foundation/roots_workshop', '#/foundation/vocab?sub=roots'],
+      ['#/foundation/collocations', '#/foundation/vocab?sub=chunks'],
+      ['#/foundation/phonetics', '#/foundation/sound_spelling?sub=phonetics'],
+      ['#/foundation/spelling', '#/foundation/sound_spelling?sub=spelling'],
+      ['#/foundation/spine?lesson=L1.2', '#/foundation/grammar?sub=spine&lesson=L1.2'],
+      ['#/foundation/redlines', '#/foundation/grammar?sub=checkpoints'],
+      ['#/foundation/builder', '#/foundation/sentences?sub=builder'],
+      ['#/foundation/s100', '#/foundation/sentences?sub=s100'],
+      ['#/foundation/fausa/ep01_act1', '#/foundation/immersion/ep01_act1?sub=fausa'],
+      ['#/foundation/byoc', '#/foundation/immersion?sub=byoc'],
+      ['#/foundation/vault', '#/foundation/immersion?sub=articles'],
+      ['#/foundation/clinic?sub=spine&lesson=L2.1', '#/foundation/grammar?sub=spine&lesson=L2.1'],
+    ];
+    for (const [legacyHash, canonicalHash] of legacyCourseMap) {
+      expect(normalizeAppHash(legacyHash)).toBe(canonicalHash);
+      expect(parseHashRoute(legacyHash)).toEqual(parseHashRoute(canonicalHash));
+    }
+
+    // 5. Legacy `#/ielts` & `#/ielts/:skill?drillId=...`
+    expect(normalizeAppHash('#/ielts')).toBe('#/benchmark/ielts/overview');
+    expect(normalizeAppHash('#/ielts/reading?drillId=rd_cam18')).toBe(
+      '#/benchmark/ielts/reading?drillId=rd_cam18'
+    );
+    expect(parseHashRoute('#/ielts/reading?drillId=rd_cam18')).toEqual({
+      top: 'benchmark',
+      trackId: 'ielts',
+      skill: 'reading',
+      drillId: 'rd_cam18',
+    });
+
+    // 6. Canonical `#/benchmark/:trackId/:skill?drillId=...`
+    expect(normalizeAppHash('#/benchmark/cet4/translation?drillId=cet4_tr_01')).toBe(
+      '#/benchmark/cet4/translation?drillId=cet4_tr_01'
+    );
+    expect(parseHashRoute('#/benchmark/cet4/translation?drillId=cet4_tr_01')).toEqual({
+      top: 'benchmark',
+      trackId: 'cet4',
+      skill: 'translation',
+      drillId: 'cet4_tr_01',
+    });
+
+    // 7. `#/review` & `#/review/due?from=...&type=...`
+    expect(normalizeAppHash('#/review')).toBe('#/review/due');
+    expect(parseHashRoute('#/review')).toEqual({ top: 'review', section: 'due' });
+    expect(normalizeAppHash('#/review/due?from=today&type=vocab')).toBe(
+      '#/review/due?from=today&type=vocab'
+    );
+    expect(parseHashRoute('#/review/due?from=today&type=vocab')).toEqual({
+      top: 'review',
+      section: 'due',
+      from: 'today',
+      cardType: 'vocab',
+    });
+
+    // 8. `#/review/cards?type=...`
+    expect(buildReviewHash('cards', { cardType: 'rule' })).toBe('#/review/cards?type=rule');
+    expect(normalizeAppHash('#/review/cards?type=rule')).toBe('#/review/cards?type=rule');
+    expect(parseHashRoute('#/review/cards?type=rule')).toEqual({
+      top: 'review',
+      section: 'cards',
+      cardType: 'rule',
+    });
+
+    // 9. `#/review/mistakes?from=...&action=import`
+    expect(
+      buildReviewHash('mistakes', { from: 'review', action: 'import' })
+    ).toBe('#/review/mistakes?from=review&action=import');
+    expect(normalizeAppHash('#/review/mistakes?from=review&action=import')).toBe(
+      '#/review/mistakes?from=review&action=import'
+    );
+    expect(parseHashRoute('#/review/mistakes?from=review&action=import')).toEqual({
+      top: 'review',
+      section: 'mistakes',
+      from: 'review',
+      action: 'import',
+    });
+
+    // 10. `#/me/deck` & `#/me/deck?mode=review&from=...&type=...` -> `#/review/due?...`
+    expect(normalizeAppHash('#/me/deck')).toBe('#/review/due');
+    expect(parseHashRoute('#/me/deck')).toEqual({ top: 'review', section: 'due' });
+    expect(normalizeAppHash('#/me/deck?mode=review&from=today&type=spell')).toBe(
+      '#/review/due?from=today&type=spell'
+    );
+    expect(parseHashRoute('#/me/deck?mode=review&from=today&type=spell')).toEqual({
+      top: 'review',
+      section: 'due',
+      from: 'today',
+      cardType: 'spell',
+    });
+
+    // 11. `#/me/deck?mode=deck_list&type=...` -> `#/review/cards?type=...`
+    expect(buildDeckHash({ mode: 'deck_list', cardType: 'colloc' })).toBe(
+      '#/review/cards?type=colloc'
+    );
+    expect(normalizeAppHash('#/me/deck?mode=deck_list&type=colloc')).toBe(
+      '#/review/cards?type=colloc'
+    );
+    expect(parseHashRoute('#/me/deck?mode=deck_list&type=colloc')).toEqual({
+      top: 'review',
+      section: 'cards',
+      cardType: 'colloc',
+    });
+
+    // 12. `#/practice/fsrs?from=...` -> `#/review/due?from=...`
+    expect(normalizeAppHash('#/practice/fsrs?from=today')).toBe('#/review/due?from=today');
+    expect(parseHashRoute('#/practice/fsrs?from=today')).toEqual({
+      top: 'review',
+      section: 'due',
+      from: 'today',
+    });
+
+    // 13. `#/me/mistakes?from=...` (with optional `&action=import`) -> `#/review/mistakes?...`
+    expect(normalizeAppHash('#/me/mistakes?from=today')).toBe('#/review/mistakes?from=today');
+    expect(parseHashRoute('#/me/mistakes?from=today')).toEqual({
+      top: 'review',
+      section: 'mistakes',
+      from: 'today',
+    });
+    expect(normalizeAppHash('#/me/mistakes?from=me&action=import')).toBe(
+      '#/review/mistakes?from=me&action=import'
+    );
+    expect(parseHashRoute('#/me/mistakes?from=me&action=import')).toEqual({
+      top: 'review',
+      section: 'mistakes',
+      from: 'me',
+      action: 'import',
+    });
+
+    // 14. `#/me`, `#/me/overview`, `#/me/unknown`, and canonical `#/me/{account,preferences,guide}`
+    expect(normalizeAppHash('#/me')).toBe('#/me/overview');
+    expect(normalizeAppHash('#/me/overview')).toBe('#/me/overview');
+    expect(normalizeAppHash('#/me/unknown')).toBe('#/me/overview');
+    expect(parseHashRoute('#/me')).toEqual({ top: 'me', tab: 'overview' });
+    expect(parseHashRoute('#/me/unknown')).toEqual({ top: 'me', tab: 'overview' });
+    expect(buildMeHash('account', { focus: 'byok' })).toBe('#/me/account?focus=byok');
+    expect(parseHashRoute('#/me/account?focus=byok')).toEqual({
+      top: 'me',
+      tab: 'account',
+      focus: 'byok',
+    });
+    expect(parseHashRoute('#/me/preferences?section=audio')).toEqual({
+      top: 'me',
+      tab: 'preferences',
+      section: 'audio',
+    });
+    expect(parseHashRoute('#/me/guide?section=fsrs')).toEqual({
+      top: 'me',
+      tab: 'guide',
+      section: 'fsrs',
+    });
+
+    // 15. `#/settings`, `#/settings/preferences`, `#/settings/unknown?section=...` -> `#/me/preferences`
+    expect(normalizeAppHash('#/settings')).toBe('#/me/preferences');
+    expect(normalizeAppHash('#/settings/preferences')).toBe('#/me/preferences');
+    expect(parseHashRoute('#/settings')).toEqual({ top: 'me', tab: 'preferences' });
+    expect(normalizeAppHash('#/settings/unknown?section=fsrs')).toBe(
+      '#/me/preferences?section=fsrs'
+    );
+    expect(parseHashRoute('#/settings/unknown?section=fsrs')).toEqual({
+      top: 'me',
+      tab: 'preferences',
+      section: 'fsrs',
+    });
+
+    // 16. `#/settings/backup`, `#/settings/ai_keys`, `#/settings/about(?section=fsrs)`
+    expect(normalizeAppHash('#/settings/backup')).toBe('#/me/account?focus=backup');
+    expect(parseHashRoute('#/settings/backup')).toEqual({
+      top: 'me',
+      tab: 'account',
+      focus: 'backup',
+    });
+    expect(normalizeAppHash('#/settings/ai_keys')).toBe('#/me/account?focus=byok');
+    expect(parseHashRoute('#/settings/ai_keys')).toEqual({
+      top: 'me',
+      tab: 'account',
+      focus: 'byok',
+    });
+    expect(normalizeAppHash('#/settings/about')).toBe('#/me/guide');
+    expect(parseHashRoute('#/settings/about')).toEqual({ top: 'me', tab: 'guide' });
+    expect(normalizeAppHash('#/settings/about?section=fsrs')).toBe('#/me/guide?section=fsrs');
+    expect(parseHashRoute('#/settings/about?section=fsrs')).toEqual({
+      top: 'me',
+      tab: 'guide',
+      section: 'fsrs',
+    });
   });
 });

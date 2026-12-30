@@ -12,7 +12,7 @@ import {
 import { extractRevisionCandidates } from '../src/engine/writingRevisionLoop';
 import { WritingRevisionDiffGroup } from '../src/features/writing/WritingRevisionDiffGroup';
 import { WritingRevisionLoopPanel } from '../src/features/writing/WritingRevisionLoopPanel';
-import { MeHubView } from '../src/modules/MeHubView';
+import { ReviewHubView } from '../src/modules/ReviewHubView';
 import { WritingView } from '../src/modules/WritingView';
 
 async function flushUi(rounds = 5): Promise<void> {
@@ -313,27 +313,20 @@ describe('PR-1.5b — Harper WorkerLinter Hardening, Untrimmed Offsets, Auto-Che
     expect(groupEl!.textContent).toContain('professionals');
     expect(groupEl!.textContent).toContain('逐句改写记录');
 
-    // Verify mounted in MeHubView 'mistakes' tab ("我的档案 → 错题本")
+    // Verify mounted in ReviewHubView 'mistakes' tab ("复习库 → 错题与回流")
     await act(async () => {
       root!.render(
-        React.createElement(MeHubView, {
+        React.createElement(ReviewHubView, {
           section: 'mistakes',
-          onSelectSection: () => {},
-          onGoVocabLadder: () => {},
-          streakDays: 3,
           useSoftKeyboard: false,
-          onOpenStageZero: () => {},
-          onOpenCambridgeModal: () => {},
-          onGoAiKeySettings: () => {},
-          onPlanUpdated: () => {},
           onNotify: () => {},
         })
       );
     });
     await flushUi(6);
-    const meMistakesDiff = host.querySelector('[data-writing-revision-diff-group="true"]');
-    expect(meMistakesDiff).not.toBeNull();
-    expect(meMistakesDiff!.textContent).toContain('远程办公与城市交通');
+    const reviewMistakesDiff = host.querySelector('[data-writing-revision-diff-group="true"]');
+    expect(reviewMistakesDiff).not.toBeNull();
+    expect(reviewMistakesDiff!.textContent).toContain('远程办公与城市交通');
 
     // Verify mounted in WritingView 'archive' history comparison ("写作历史对比")
     await db.writingItems.put({

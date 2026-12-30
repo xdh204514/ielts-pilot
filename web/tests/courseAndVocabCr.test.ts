@@ -73,25 +73,26 @@ describe('V8 Fixed 4+1 Routes, Unified Vocab Deck Reservoir & Naming Hygiene', (
       drillId: undefined,
     });
     expect(parseHashRoute('#/me/deck?from=today')).toEqual({
-      top: 'me',
-      section: 'deck',
+      top: 'review',
+      section: 'due',
       from: 'today',
     });
     expect(parseHashRoute('#/settings/backup')).toEqual({
-      top: 'settings',
-      tab: 'backup',
+      top: 'me',
+      tab: 'account',
+      focus: 'backup',
     });
     expect(parseHashRoute('#/settings/about')).toEqual({
-      top: 'settings',
-      tab: 'about',
+      top: 'me',
+      tab: 'guide',
     });
     expect(parseHashRoute('#/settings/about?section=fsrs')).toEqual({
-      top: 'settings',
-      tab: 'about',
+      top: 'me',
+      tab: 'guide',
       section: 'fsrs',
     });
     expect(parseHashRoute('#/settings/unknown?section=fsrs')).toEqual({
-      top: 'settings',
+      top: 'me',
       tab: 'preferences',
       section: 'fsrs',
     });

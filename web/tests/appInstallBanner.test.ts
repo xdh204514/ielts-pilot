@@ -201,6 +201,7 @@ describe('<App /> iPad Install Banner Suppression & V8 Backup Overdue Guard', ()
     expect(container.textContent).toContain('今天');
     expect(container.textContent).toContain('英语基础');
     expect(container.textContent).toContain('雅思实战');
-    expect(container.textContent).toContain('我的档案');
+    expect(container.textContent).toContain('复习库');
+    expect(container.textContent).toContain('我的');
   });
 });

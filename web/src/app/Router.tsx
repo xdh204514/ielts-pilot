@@ -38,6 +38,10 @@ export type FoundationCourseId = FoundationStudioId | LegacyFoundationCourseId;
 export type PhoneticsSubTabId = 'pairs' | 'stress' | 'connected';
 export type IeltsSkillTabId = 'overview' | 'listening' | 'reading' | 'writing' | 'speaking';
 export type BenchmarkSkillTabId = 'overview' | SkillSlotId;
+export type ReviewSectionId = 'due' | 'cards' | 'mistakes';
+export type MeTabId = 'overview' | 'account' | 'preferences' | 'guide';
+export type MeAccountFocusId = 'backup' | 'byok';
+/** Transitional aliases retained for PR-2 -> PR-3 smooth migration */
 export type MeSectionId = 'overview' | 'deck' | 'mistakes';
 export type SettingsTabId = 'preferences' | 'backup' | 'ai_keys' | 'about';
 
@@ -50,7 +54,7 @@ export type PracticeModuleId =
   | 'paraphrase'
   | 'sentences100';
 
-export type PracticeOriginId = 'today' | 'foundation' | 'ielts' | 'benchmark' | 'me';
+export type PracticeOriginId = 'today' | 'foundation' | 'ielts' | 'benchmark' | 'review' | 'me';
 
 export type DeckCardTypeParam = 'all' | 'vocab' | 'spell' | 'colloc' | 'root' | 'rule' | 'sentence';
 
@@ -74,13 +78,18 @@ export type AppRoute =
       drillId?: string;
     }
   | {
-      top: 'me';
-      section: MeSectionId;
+      top: 'review';
+      section: ReviewSectionId;
       from?: PracticeOriginId;
-      deckMode?: 'review' | 'deck_list';
       cardType?: DeckCardTypeParam;
+      action?: 'import';
     }
-  | { top: 'settings'; tab: SettingsTabId; section?: string }
+  | {
+      top: 'me';
+      tab: MeTabId;
+      focus?: MeAccountFocusId;
+      section?: string;
+    }
   | {
       top: 'clinic';
       atomId: string;
@@ -143,7 +152,9 @@ const VALID_BENCHMARK_SKILLS = new Set<BenchmarkSkillTabId>([
   'translation',
   'speaking',
 ]);
-const VALID_ME_SECTIONS = new Set<MeSectionId>(['overview', 'deck', 'mistakes']);
+const VALID_REVIEW_SECTIONS = new Set<ReviewSectionId>(['due', 'cards', 'mistakes']);
+const VALID_ME_TABS = new Set<MeTabId>(['overview', 'account', 'preferences', 'guide']);
+const VALID_ME_ACCOUNT_FOCUSES = new Set<MeAccountFocusId>(['backup', 'byok']);
 const VALID_SETTINGS_TABS = new Set<SettingsTabId>(['preferences', 'backup', 'ai_keys', 'about']);
 const VALID_PRACTICE_MODULES = new Set<PracticeModuleId>([
   'fsrs',
@@ -165,6 +176,7 @@ function parseOrigin(raw: string | null): PracticeOriginId | undefined {
     raw === 'foundation' ||
     raw === 'ielts' ||
     raw === 'benchmark' ||
+    raw === 'review' ||
     raw === 'me'
   ) {
     return raw;
@@ -409,17 +421,51 @@ const VALID_DECK_CARD_TYPES = new Set<DeckCardTypeParam>([
   'sentence',
 ]);
 
+export function buildReviewHash(
+  section: ReviewSectionId = 'due',
+  params?: {
+    from?: PracticeOriginId;
+    cardType?: DeckCardTypeParam;
+    action?: 'import';
+  }
+): string {
+  const qs = new URLSearchParams();
+  if (params?.from) qs.set('from', params.from);
+  if (params?.cardType) qs.set('type', params.cardType);
+  if (params?.action) qs.set('action', params.action);
+  const qStr = qs.toString();
+  return `#/review/${section}${qStr ? `?${qStr}` : ''}`;
+}
+
+export function buildMeHash(
+  tab: MeTabId = 'overview',
+  params?: {
+    focus?: MeAccountFocusId;
+    section?: string;
+  }
+): string {
+  const qs = new URLSearchParams();
+  if (params?.focus) qs.set('focus', params.focus);
+  if (params?.section) qs.set('section', params.section);
+  const qStr = qs.toString();
+  return `#/me/${tab}${qStr ? `?${qStr}` : ''}`;
+}
+
 export function buildDeckHash(params?: {
   from?: PracticeOriginId;
   mode?: 'review' | 'deck_list';
   cardType?: DeckCardTypeParam;
 }): string {
-  const qs = new URLSearchParams();
-  if (params?.from) qs.set('from', params.from);
-  if (params?.mode) qs.set('mode', params.mode);
-  if (params?.cardType) qs.set('type', params.cardType);
-  const qStr = qs.toString();
-  return `#/me/deck${qStr ? `?${qStr}` : ''}`;
+  if (params?.mode === 'deck_list') {
+    return buildReviewHash('cards', {
+      from: params.from,
+      cardType: params.cardType,
+    });
+  }
+  return buildReviewHash('due', {
+    from: params?.from,
+    cardType: params?.cardType,
+  });
 }
 
 export function spineAtomIdToLessonId(atomId: string): string | undefined {
@@ -534,6 +580,47 @@ export function buildPracticeHash(params: {
   return `#/practice/${params.module}${qStr ? `?${qStr}` : ''}`;
 }
 
+function makeReviewRoute(
+  section: ReviewSectionId,
+  opts?: {
+    from?: PracticeOriginId;
+    cardType?: DeckCardTypeParam;
+    action?: 'import';
+  }
+): Extract<AppRoute, { top: 'review' }> {
+  return {
+    top: 'review',
+    section,
+    ...(opts?.from ? { from: opts.from } : {}),
+    ...(opts?.cardType ? { cardType: opts.cardType } : {}),
+    ...(opts?.action ? { action: opts.action } : {}),
+  };
+}
+
+function makeMeRoute(
+  tab: MeTabId,
+  opts?: {
+    focus?: MeAccountFocusId;
+    section?: string;
+  }
+): Extract<AppRoute, { top: 'me' }> {
+  return {
+    top: 'me',
+    tab,
+    ...(opts?.focus ? { focus: opts.focus } : {}),
+    ...(opts?.section ? { section: opts.section } : {}),
+  };
+}
+
+function parseCardTypeParam(params: URLSearchParams): DeckCardTypeParam | undefined {
+  const typeRaw = params.get('type') as DeckCardTypeParam | null;
+  return typeRaw && VALID_DECK_CARD_TYPES.has(typeRaw) ? typeRaw : undefined;
+}
+
+function parseReviewActionParam(params: URLSearchParams): 'import' | undefined {
+  return params.get('action') === 'import' ? 'import' : undefined;
+}
+
 export function parseHashRoute(rawHash: string): AppRoute {
   const cleaned = (rawHash || '').replace(/^#\/?/, '').trim();
   if (!cleaned) return { top: 'today' };
@@ -614,29 +701,77 @@ export function parseHashRoute(rawHash: string): AppRoute {
     return { top: 'benchmark', trackId: 'ielts', skill, drillId };
   }
 
-  if (head === 'me') {
-    const section: MeSectionId =
-      segs[1] && VALID_ME_SECTIONS.has(segs[1] as MeSectionId)
-        ? (segs[1] as MeSectionId)
-        : 'overview';
-    const modeRaw = params.get('mode');
-    const deckMode: 'review' | 'deck_list' | undefined =
-      section === 'deck' && (modeRaw === 'review' || modeRaw === 'deck_list')
-        ? modeRaw
-        : undefined;
-    const typeRaw = params.get('type') as DeckCardTypeParam | null;
-    const cardType: DeckCardTypeParam | undefined =
-      section === 'deck' && typeRaw && VALID_DECK_CARD_TYPES.has(typeRaw) ? typeRaw : undefined;
-    return { top: 'me', section, from: parseOrigin(params.get('from')), deckMode, cardType };
+  if (head === 'review') {
+    const section: ReviewSectionId =
+      segs[1] && VALID_REVIEW_SECTIONS.has(segs[1] as ReviewSectionId)
+        ? (segs[1] as ReviewSectionId)
+        : 'due';
+    const from = parseOrigin(params.get('from'));
+    if (section === 'mistakes') {
+      return makeReviewRoute('mistakes', {
+        from,
+        action: parseReviewActionParam(params),
+      });
+    }
+    return makeReviewRoute(section, {
+      from,
+      cardType: parseCardTypeParam(params),
+    });
   }
 
+  if (head === 'me') {
+    const from = parseOrigin(params.get('from'));
+    // Legacy V8/V9.0-9.2 `#/me/deck` lossless migration to Review Hub (`due` vs `cards`)
+    if (segs[1] === 'deck') {
+      const targetSection: ReviewSectionId =
+        params.get('mode') === 'deck_list' ? 'cards' : 'due';
+      return makeReviewRoute(targetSection, {
+        from,
+        cardType: parseCardTypeParam(params),
+      });
+    }
+    // Legacy `#/me/mistakes` lossless migration to `#/review/mistakes`
+    if (segs[1] === 'mistakes') {
+      return makeReviewRoute('mistakes', {
+        from,
+        action: parseReviewActionParam(params),
+      });
+    }
+    const tab: MeTabId =
+      segs[1] && VALID_ME_TABS.has(segs[1] as MeTabId)
+        ? (segs[1] as MeTabId)
+        : 'overview';
+    const focusRaw = params.get('focus');
+    const focus: MeAccountFocusId | undefined =
+      tab === 'account' &&
+      focusRaw &&
+      VALID_ME_ACCOUNT_FOCUSES.has(focusRaw as MeAccountFocusId)
+        ? (focusRaw as MeAccountFocusId)
+        : undefined;
+    const section =
+      tab === 'preferences' || tab === 'guide'
+        ? params.get('section') || undefined
+        : undefined;
+    return makeMeRoute(tab, { focus, section });
+  }
+
+  // Legacy `#/settings/*` lossless migration into V9 `top: 'me'` tabs
   if (head === 'settings') {
-    const tab: SettingsTabId =
+    const legacyTab: SettingsTabId =
       segs[1] && VALID_SETTINGS_TABS.has(segs[1] as SettingsTabId)
         ? (segs[1] as SettingsTabId)
         : 'preferences';
     const section = params.get('section') || undefined;
-    return section ? { top: 'settings', tab, section } : { top: 'settings', tab };
+    if (legacyTab === 'backup') {
+      return makeMeRoute('account', { focus: 'backup' });
+    }
+    if (legacyTab === 'ai_keys') {
+      return makeMeRoute('account', { focus: 'byok' });
+    }
+    if (legacyTab === 'about') {
+      return makeMeRoute('guide', { section });
+    }
+    return makeMeRoute('preferences', { section });
   }
 
   if (head === 'clinic' && segs[1]) {
@@ -704,7 +839,10 @@ export function parseHashRoute(rawHash: string): AppRoute {
     const mod = segs[1] as PracticeModuleId;
     const from = parseOrigin(params.get('from'));
     if (mod === 'fsrs') {
-      return { top: 'me', section: 'deck', from };
+      return makeReviewRoute('due', {
+        from,
+        cardType: parseCardTypeParam(params),
+      });
     }
     const idsRaw = params.get('ids');
     const itemIds = idsRaw
@@ -745,27 +883,102 @@ function isLegacyFoundationHash(rawHash: string): boolean {
   );
 }
 
-function normalizeAppHash(rawHash: string): string {
-  const withHash = rawHash.startsWith('#') ? rawHash : `#/${rawHash.replace(/^\/+/, '')}`;
+export function normalizeAppHash(rawHash: string): string {
+  const trimmed = (rawHash || '').trim();
+  if (!trimmed || trimmed === '#' || trimmed === '#/') {
+    return '#/today';
+  }
+  const withHash = trimmed.startsWith('#')
+    ? trimmed.startsWith('#/')
+      ? trimmed
+      : `#/${trimmed.slice(1).replace(/^\/+/, '')}`
+    : `#/${trimmed.replace(/^\/+/, '')}`;
+
+  const cleaned = withHash.replace(/^#\/?/, '').trim();
+  if (!cleaned) return '#/today';
+
+  const [pathPart] = cleaned.split('?');
+  const segs = pathPart.split('/').filter(Boolean);
+  const head = segs[0];
+
+  if (head === 'today') {
+    return '#/today';
+  }
+
+  if (head === 'foundation') {
+    if (!segs[1]) return withHash;
+    if (isLegacyFoundationHash(withHash)) {
+      const parsed = parseHashRoute(withHash);
+      if (parsed.top === 'foundation' && parsed.studio) {
+        return buildFoundationCourseHash(parsed.studio, {
+          sub: parsed.sub,
+          lesson: parsed.lesson,
+          ptab: parsed.ptab,
+          actId: parsed.actId,
+          from: parsed.from,
+        });
+      }
+      return '#/foundation';
+    }
+    return withHash;
+  }
+
   if (isLegacyIeltsHash(withHash)) {
     const parsed = parseHashRoute(withHash);
     if (parsed.top === 'benchmark') {
       return buildBenchmarkHash(parsed.trackId, parsed.skill, { drillId: parsed.drillId });
     }
   }
-  if (isLegacyFoundationHash(withHash)) {
+
+  if (head === 'benchmark') {
+    if (
+      isValidBenchmarkTrackId(segs[1]) &&
+      segs[2] &&
+      VALID_BENCHMARK_SKILLS.has(segs[2] as BenchmarkSkillTabId)
+    ) {
+      return withHash;
+    }
     const parsed = parseHashRoute(withHash);
-    if (parsed.top === 'foundation' && parsed.studio) {
-      return buildFoundationCourseHash(parsed.studio, {
-        sub: parsed.sub,
-        lesson: parsed.lesson,
-        ptab: parsed.ptab,
-        actId: parsed.actId,
+    if (parsed.top === 'benchmark') {
+      return buildBenchmarkHash(parsed.trackId, parsed.skill, { drillId: parsed.drillId });
+    }
+  }
+
+  if (head === 'review' || head === 'me' || head === 'settings') {
+    const parsed = parseHashRoute(withHash);
+    if (parsed.top === 'review') {
+      return buildReviewHash(parsed.section, {
         from: parsed.from,
+        cardType: parsed.cardType,
+        action: parsed.action,
+      });
+    }
+    if (parsed.top === 'me') {
+      return buildMeHash(parsed.tab, {
+        focus: parsed.focus,
+        section: parsed.section,
       });
     }
   }
-  return withHash;
+
+  if (head === 'clinic' && segs[1]) {
+    return withHash;
+  }
+
+  if (head === 'practice' && segs[1] && VALID_PRACTICE_MODULES.has(segs[1] as PracticeModuleId)) {
+    if (segs[1] === 'fsrs') {
+      const parsed = parseHashRoute(withHash);
+      if (parsed.top === 'review') {
+        return buildReviewHash(parsed.section, {
+          from: parsed.from,
+          cardType: parsed.cardType,
+        });
+      }
+    }
+    return withHash;
+  }
+
+  return '#/today';
 }
 
 export function navigateHash(nextHash: string): void {

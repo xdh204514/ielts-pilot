@@ -254,7 +254,8 @@ describe('V9 PR-2.3 — Non-Blocking Instant Cold Start, Idle Pack Prewarmer, Sa
     expect(container.textContent).toContain('今天');
     expect(container.textContent).toContain('英语基础');
     expect(container.textContent).toContain('雅思实战');
-    expect(container.textContent).toContain('我的档案');
+    expect(container.textContent).toContain('复习库');
+    expect(container.textContent).toContain('我的');
 
     // Now let slow starter_public.json finish in background -> DB populates without UI disruption
     await act(async () => {

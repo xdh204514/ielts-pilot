@@ -534,14 +534,17 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
   });
 
   it('V8.2.4 Clinic & Dictation: hides numeric Chinese spoiler before submit, hides Chinese-mixed Step 1 TTS, and deep-links Step 3 settlement pills into filtered deck', async () => {
-    // 1. Router deck deep-link round-trip
+    // 1. Router deck deep-link round-trip (V9 canonical Review Hub + legacy `#/me/deck` backward compat)
     const ruleHash = buildDeckHash({ mode: 'deck_list', cardType: 'rule' });
-    expect(ruleHash).toBe('#/me/deck?mode=deck_list&type=rule');
+    expect(ruleHash).toBe('#/review/cards?type=rule');
     expect(parseHashRoute(ruleHash)).toEqual({
-      top: 'me',
-      section: 'deck',
-      from: undefined,
-      deckMode: 'deck_list',
+      top: 'review',
+      section: 'cards',
+      cardType: 'rule',
+    });
+    expect(parseHashRoute('#/me/deck?mode=deck_list&type=rule')).toEqual({
+      top: 'review',
+      section: 'cards',
       cardType: 'rule',
     });
 

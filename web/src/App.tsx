@@ -3,13 +3,21 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowLeft,
   BookOpen,
+  Check,
+  ChevronDown,
+  CircleUserRound,
+  Cloud,
+  CloudOff,
   Compass,
   Flame,
-  HelpCircle,
+  Layers,
   ListChecks,
-  Settings,
+  Monitor,
+  Moon,
+  RefreshCw,
+  Sparkles,
+  Sun,
   Target,
-  User,
 } from 'lucide-react';
 import { lazyWithRetry } from './app/lazyWithRetry';
 import {
@@ -17,9 +25,12 @@ import {
   buildClinicHash,
   buildDeckHash,
   buildFoundationCourseHash,
+  buildMeHash,
   buildPracticeHash,
+  buildReviewHash,
   navigateHash,
   useHashRoute,
+  type AppRoute,
   type BenchmarkSkillTabId,
   type FoundationCourseId,
   type FoundationTabId,
@@ -48,6 +59,7 @@ import {
 } from './db/db';
 import {
   buildDualAxisProfilePatch,
+  DEFAULT_TRACK_TARGET_SCORES,
   getTrackDescriptor,
 } from './tracks/registry';
 import { stopAllAudio } from './engine/audioEngine';
@@ -62,8 +74,12 @@ import { scheduleIdlePackPrewarm } from './engine/packPrewarmer';
 import { playMilestoneChord, setSoundEnabled } from './engine/soundEffects';
 import { computeStreakDays } from './engine/streak';
 import { THEME_OPTIONS, useThemeMode, type ThemeMode } from './engine/theme';
-import { APP_BUILD_SUMMARY, APP_VERSION_TAG } from './engine/version';
-import type { PlaylistStep, StudyPlanRecord, UserProfileRecord } from './types/pack';
+import type {
+  BenchmarkTrackId,
+  PlaylistStep,
+  StudyPlanRecord,
+  UserProfileRecord,
+} from './types/pack';
 import type { CatProfileV8, V8Manifest } from './types/v8';
 
 // All route/feature views strictly use lazyWithRetry() (Guardrails §3.1)
@@ -84,6 +100,9 @@ const BenchmarkArenaHub = lazyWithRetry(() =>
   import('./features/benchmark/BenchmarkArenaHub').then((m) => ({
     default: m.BenchmarkArenaHub,
   }))
+);
+const ReviewHubView = lazyWithRetry(() =>
+  import('./modules/ReviewHubView').then((m) => ({ default: m.ReviewHubView }))
 );
 const MeHubView = lazyWithRetry(() =>
   import('./modules/MeHubView').then((m) => ({ default: m.MeHubView }))
@@ -132,6 +151,95 @@ const IpadInstallBanner = lazyWithRetry(() =>
     default: m.IpadInstallBanner,
   }))
 );
+const QuickCloudAuthSheet = lazyWithRetry(() =>
+  import('./components/QuickCloudAuthSheet').then((m) => ({
+    default: m.QuickCloudAuthSheet,
+  }))
+);
+
+const CLOUD_AUTH_STORAGE_KEY = 'ielts_pilot_cloud_auth_v9';
+
+const TRACK_SHORT_LABELS: Readonly<Record<BenchmarkTrackId, string>> = {
+  ielts: '雅思',
+  cet4: '四级',
+  cet6: '六级',
+  general: '综合',
+};
+
+const TRACK_SWITCHER_ORDER: readonly BenchmarkTrackId[] = [
+  'ielts',
+  'cet4',
+  'cet6',
+  'general',
+];
+
+function formatTrackPillScore(trackId: BenchmarkTrackId, rawScore: string): string {
+  const clean = rawScore.trim();
+  if ((trackId === 'cet4' || trackId === 'cet6') && /^\d+$/.test(clean)) {
+    return `${clean}+`;
+  }
+  return clean;
+}
+
+interface LiteCloudSessionSnap {
+  loggedIn: boolean;
+  lastSyncedAt?: number;
+}
+
+function readLiteCloudSessionSnap(): LiteCloudSessionSnap {
+  if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') {
+    return { loggedIn: false };
+  }
+  try {
+    const raw = localStorage.getItem(CLOUD_AUTH_STORAGE_KEY);
+    if (!raw) return { loggedIn: false };
+    const parsed = JSON.parse(raw) as { token?: unknown; lastSyncedAt?: unknown };
+    if (typeof parsed?.token === 'string' && parsed.token.trim().length > 0) {
+      return {
+        loggedIn: true,
+        lastSyncedAt:
+          typeof parsed.lastSyncedAt === 'number' && Number.isFinite(parsed.lastSyncedAt)
+            ? parsed.lastSyncedAt
+            : undefined,
+      };
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return { loggedIn: false };
+}
+
+function resolveImmersiveBackHash(route: AppRoute, activeTrackId: BenchmarkTrackId): string {
+  if (route.top === 'clinic') {
+    if (route.from === 'today') return '#/today';
+    if (route.from === 'ielts' || route.from === 'benchmark') {
+      return buildBenchmarkHash(activeTrackId, route.ieltsSkill || 'overview');
+    }
+    if (route.from === 'me' || route.from === 'review') {
+      return '#/review/mistakes';
+    }
+    if (route.atomId.startsWith('atom:clinic:spell_')) {
+      return '#/foundation/sound_spelling?sub=spelling';
+    }
+    if (route.atomId.startsWith('atom:clinic:out_')) {
+      return '#/foundation/grammar?sub=checkpoints';
+    }
+    return '#/foundation';
+  }
+  if (route.top === 'practice') {
+    if (route.from === 'ielts' || route.from === 'benchmark') {
+      return buildBenchmarkHash(activeTrackId, 'overview');
+    }
+    if (route.from === 'me' || route.from === 'review') {
+      return '#/review/mistakes';
+    }
+    if (route.from === 'foundation') {
+      return '#/foundation/sentences';
+    }
+    return '#/today';
+  }
+  return '#/today';
+}
 
 function detectTouchTablet(): boolean {
   if (typeof window === 'undefined') return false;
@@ -147,8 +255,8 @@ function detectStandalonePwa(): boolean {
   return Boolean(nav.standalone) || window.matchMedia('(display-mode: standalone)').matches;
 }
 
-// Fixed 4+1 Top Navigation (strictly 4 business tabs; slot #3 dynamically displays track.navLabelZh!)
-function buildTopDestinations(activeTrackId: 'general' | 'ielts' | 'cet4' | 'cet6') {
+// V9 Symmetric 5-Slot Primary Navigation (Desktop top bar === Mobile bottom bar)
+function buildTopDestinations(activeTrackId: BenchmarkTrackId) {
   const track = getTrackDescriptor(activeTrackId);
   return [
     {
@@ -164,24 +272,32 @@ function buildTopDestinations(activeTrackId: 'general' | 'ielts' | 'cet4' | 'cet
       hash: '#/foundation',
       Icon: BookOpen,
       label: '英语基础',
-      mobileLabel: '英语基础',
-      hint: '分级词库、发音拼写与语法、真实语境输入',
+      mobileLabel: '基础',
+      hint: '五大跨标尺共享底座工坊（词汇词块、语音拼写、语法、造句、精读）',
     },
     {
       id: 'benchmark' as const,
       hash: buildBenchmarkHash(track.trackId, 'overview'),
       Icon: Target,
       label: track.navLabelZh,
-      mobileLabel: track.navLabelZh,
-      hint: `${track.titleZh}（水平测试与分科实战）`,
+      mobileLabel: TRACK_SHORT_LABELS[track.trackId],
+      hint: `${track.titleZh}（分科真题实战工作台）`,
+    },
+    {
+      id: 'review' as const,
+      hash: '#/review/due',
+      Icon: Layers,
+      label: '复习库',
+      mobileLabel: '复习',
+      hint: '到期复习、词卡与护照、错题与回流',
     },
     {
       id: 'me' as const,
       hash: '#/me/overview',
-      Icon: User,
-      label: '我的档案',
-      mobileLabel: '我的档案',
-      hint: '学习总览、复习本与错题本',
+      Icon: CircleUserRound,
+      label: '我的',
+      mobileLabel: '我的',
+      hint: '成长总览、云端与 AI、学习设置与上手指南',
     },
   ];
 }
@@ -201,6 +317,19 @@ export const App: React.FC = () => {
     mode: 'guide' | 'cat_quiz';
   }>({ open: false, mode: 'guide' });
   const [cambridgeOpen, setCambridgeOpen] = useState(false);
+  const [quickAuthOpen, setQuickAuthOpen] = useState(false);
+  const [trackMenuOpen, setTrackMenuOpen] = useState(false);
+  const trackMenuRef = useRef<HTMLDivElement | null>(null);
+  const [cloudSnap, setCloudSnap] = useState<LiteCloudSessionSnap>(() =>
+    readLiteCloudSessionSnap()
+  );
+  const [syncState, setSyncState] = useState<{ syncing: boolean; lastError: string | null }>({
+    syncing: false,
+    lastError: null,
+  });
+  const [isOnline, setIsOnline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine !== false : true
+  );
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const isTouchDevice = useMemo(() => detectTouchTablet(), []);
@@ -354,30 +483,110 @@ export const App: React.FC = () => {
     };
   }, [booting, manifest, activeTrackId]);
 
-  // Non-blocking lazy cloud sync bootstrap after first paint when logged in (keeps app-v8 entry lean)
+  // Sync document.title dynamically with active benchmark track (§1.1 & §8.1)
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = `English Pilot · ${activeTrack.navLabelZh}`;
+    }
+  }, [activeTrack.navLabelZh]);
+
+  // Track online/offline & cross-tab storage updates for Cloud Status Pill
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    const onStorage = (ev: StorageEvent) => {
+      if (!ev.key || ev.key === CLOUD_AUTH_STORAGE_KEY) {
+        setCloudSnap(readLiteCloudSessionSnap());
+      }
+    };
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+
+  // Dismiss Track Pill popover on outside click, Escape, or route change
+  useEffect(() => {
+    setTrackMenuOpen(false);
+  }, [route]);
+
+  useEffect(() => {
+    if (!trackMenuOpen) return;
+    const onPointerDown = (ev: MouseEvent) => {
+      if (trackMenuRef.current && !trackMenuRef.current.contains(ev.target as Node)) {
+        setTrackMenuOpen(false);
+      }
+    };
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') {
+        setTrackMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [trackMenuOpen]);
+
+  // Non-blocking lazy cloud auth + sync status subscription & bootstrap after first paint
+  // Strictly avoids static imports of authClient/syncEngine to protect app-v8 bundle budget
   useEffect(() => {
     if (booting) return;
     let cancelled = false;
+    let unsubAuth: (() => void) | null = null;
+    let unsubSync: (() => void) | null = null;
     let stopAutoSync: (() => void) | null = null;
-    try {
-      if (
-        typeof localStorage === 'undefined' ||
-        !localStorage.getItem('ielts_pilot_cloud_auth_v9')
-      ) {
-        return;
-      }
-    } catch {
-      return;
-    }
+    const initiallyLoggedIn = readLiteCloudSessionSnap().loggedIn;
+
+    void import('./sync/authClient')
+      .then((authMod) => {
+        if (cancelled) return;
+        const cur = authMod.getCloudAuthSession();
+        setCloudSnap(
+          cur?.token ? { loggedIn: true, lastSyncedAt: cur.lastSyncedAt } : { loggedIn: false }
+        );
+        unsubAuth = authMod.subscribeCloudAuth((nextSession) => {
+          setCloudSnap(
+            nextSession?.token
+              ? { loggedIn: true, lastSyncedAt: nextSession.lastSyncedAt }
+              : { loggedIn: false }
+          );
+          if (nextSession?.token) {
+            setSyncState((prev) => ({ ...prev, lastError: null }));
+          }
+        });
+      })
+      .catch(() => {
+        // Non-blocking lazy chunk load
+      });
 
     void import('./sync/syncEngine')
-      .then((mod) => {
+      .then((syncMod) => {
         if (cancelled) return;
-        mod.installSyncOutboxHooks();
-        stopAutoSync = mod.startAutoSyncLifecycle();
-        void mod.syncNow().catch(() => {
-          // Non-blocking background cloud sync (Guardrails §2.4)
+        const curSnap = syncMod.getSyncStatusSnapshot();
+        setSyncState({ syncing: curSnap.syncing, lastError: curSnap.lastError || null });
+        unsubSync = syncMod.subscribeSyncStatus((st) => {
+          setSyncState({ syncing: st.syncing, lastError: st.lastError || null });
+          if (st.lastSyncedAt !== undefined) {
+            setCloudSnap((prev) =>
+              prev.loggedIn ? { ...prev, lastSyncedAt: st.lastSyncedAt } : prev
+            );
+          }
         });
+        if (initiallyLoggedIn) {
+          syncMod.installSyncOutboxHooks();
+          stopAutoSync = syncMod.startAutoSyncLifecycle();
+          void syncMod.syncNow().catch(() => {
+            // Non-blocking background cloud sync (Guardrails §2.4)
+          });
+        }
       })
       .catch(() => {
         // Non-blocking lazy chunk load
@@ -385,6 +594,8 @@ export const App: React.FC = () => {
 
     return () => {
       cancelled = true;
+      unsubAuth?.();
+      unsubSync?.();
       stopAutoSync?.();
     };
   }, [booting]);
@@ -542,20 +753,25 @@ export const App: React.FC = () => {
       setActiveFlowStepId(null);
     } else if (route.top === 'practice') {
       await markFlowStepDone(buildFlowStepId(route.module));
-    } else if (route.top === 'me' && route.section === 'deck') {
+    } else if (route.top === 'review' && route.section === 'due') {
       await markFlowStepDone(buildFlowStepId('fsrs'));
     }
     playMilestoneChord();
     const backHash =
-      route.top === 'practice' && (route.from === 'ielts' || route.from === 'benchmark')
-        ? buildBenchmarkHash(activeTrackId, 'overview')
-        : route.top === 'practice' && route.from === 'foundation'
-          ? '#/foundation/sentences'
-          : route.top === 'clinic' && route.from === 'foundation'
-            ? '#/foundation/grammar'
-            : '#/today';
+      (route.top === 'practice' || route.top === 'clinic') &&
+      (route.from === 'me' || route.from === 'review')
+        ? '#/review/mistakes'
+        : route.top === 'practice' && (route.from === 'ielts' || route.from === 'benchmark')
+          ? buildBenchmarkHash(activeTrackId, 'overview')
+          : route.top === 'practice' && route.from === 'foundation'
+            ? '#/foundation/sentences'
+            : route.top === 'clinic' && (route.from === 'ielts' || route.from === 'benchmark')
+              ? buildBenchmarkHash(activeTrackId, route.ieltsSkill || 'overview')
+              : route.top === 'clinic' && route.from === 'foundation'
+                ? '#/foundation/grammar'
+                : '#/today';
     navigateHash(backHash);
-    notify('✅ 本项训练已完成！');
+    notify('本项训练已完成！');
   };
 
   const hasExistingProgress = allDailyActivities.length > 0 || totalFsrsCardsCount > 0;
@@ -582,14 +798,31 @@ export const App: React.FC = () => {
     }
   }, [firstDaySuppression.isCompleted, profile?.onboardingStage]);
 
-  // §8.2 #5: Migrated backupOverdue trigger (replaces removed `completedLessonSet.size >= 1`)
+  // V9 §2.1 Tab 2: Cloud-synced users within 7d NEVER trigger false backupOverdue;
+  // only pure-offline unauthenticated active profiles > 14 days without local export trigger amber reminder
+  const recentlyCloudSynced =
+    cloudSnap.loggedIn &&
+    Boolean(cloudSnap.lastSyncedAt) &&
+    Date.now() - (cloudSnap.lastSyncedAt || 0) <= 7 * 86_400_000;
+
   const backupOverdue = Boolean(
-    firstDaySuppression.allowBackupReminder &&
+    !recentlyCloudSynced &&
+      !cloudSnap.loggedIn &&
+      firstDaySuppression.allowBackupReminder &&
       profile &&
       !profile.backupReminderDisabled &&
       (allDailyActivities.length >= 1 || totalFsrsCardsCount >= 1) &&
-      Date.now() - (profile.lastBackupExportedAt || 0) > 7 * 24 * 3600 * 1000
+      Date.now() - (profile.lastBackupExportedAt || 0) > 14 * 86_400_000
   );
+
+  const isCloudAuthExpired = Boolean(
+    syncState.lastError &&
+      /401|UNAUTHORIZED|TOKEN_|凭证|过期|失效|重新登录/i.test(syncState.lastError)
+  );
+  const showMeAmberDot = isCloudAuthExpired || (!cloudSnap.loggedIn && backupOverdue);
+  const meAmberDotTitle = isCloudAuthExpired
+    ? '云端登录凭证已失效，请前往「我的 → 云端与 AI」重新登录'
+    : '纯离线模式已超过 14 天未导出备份，建议前往「我的 → 云端与 AI」备份或登录同步';
 
   if (booting) {
     return (
@@ -597,7 +830,7 @@ export const App: React.FC = () => {
         <div className="text-center space-y-2.5">
           <div className="inline-flex items-center gap-2 text-xl font-extrabold">
             <Compass className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-            <span>IELTS Pilot {APP_VERSION_TAG}</span>
+            <span>English Pilot</span>
           </div>
           <div className="text-sm text-slate-400">正在加载英语底座与多标尺实战本地数据包...</div>
         </div>
@@ -664,6 +897,40 @@ export const App: React.FC = () => {
     notify(`已切换外观主题：${meta.label}`);
   };
 
+  const handleCycleThemeMode = () => {
+    const order: readonly ThemeMode[] = ['light', 'dark', 'system'];
+    const idx = order.indexOf(themeMode);
+    const next = order[(idx + 1) % order.length] || 'system';
+    handleSelectThemeMode(next);
+  };
+
+  const handleQuickSwitchTrack = async (nextTrackId: BenchmarkTrackId) => {
+    setTrackMenuOpen(false);
+    if (nextTrackId === activeTrackId) return;
+    const patch = buildDualAxisProfilePatch({
+      current: profile,
+      activeTrackId: nextTrackId,
+    });
+    await db.profile.update('singleton', patch);
+    await refreshPlan(true, undefined, true);
+    if (route.top === 'benchmark') {
+      navigateHash(buildBenchmarkHash(nextTrackId, 'overview'));
+    }
+    notify(`已切换实战标尺：${getTrackDescriptor(nextTrackId).navLabelZh}`);
+  };
+
+  const activeTargetScoreRaw =
+    hydratedProfile.enrolledTracks?.[activeTrackId]?.targetScoreLabel ||
+    DEFAULT_TRACK_TARGET_SCORES[activeTrackId];
+  const activeTrackPillText = `${TRACK_SHORT_LABELS[activeTrackId]} · ${formatTrackPillScore(
+    activeTrackId,
+    activeTargetScoreRaw
+  )}`;
+  const dueBadgeText = dueCount > 99 ? '99+' : String(dueCount);
+  const currentThemeMeta = THEME_OPTIONS.find((o) => o.id === themeMode) || THEME_OPTIONS[2];
+  const ThemeCycleIcon =
+    themeMode === 'light' ? Sun : themeMode === 'dark' ? Moon : Monitor;
+
   return (
     <div className="h-screen overflow-hidden bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
       {swUpdateAvailable && (
@@ -708,44 +975,83 @@ export const App: React.FC = () => {
         {isImmersiveShell ? (
           <button
             type="button"
-            onClick={() =>
-              navigateHash(
-                route.top === 'clinic'
-                  ? route.from === 'today'
-                    ? '#/today'
-                    : route.from === 'ielts' || route.from === 'benchmark'
-                      ? buildBenchmarkHash(activeTrackId, route.ieltsSkill || 'overview')
-                      : route.from === 'me'
-                        ? '#/me/mistakes'
-                        : route.atomId.startsWith('atom:clinic:spell_')
-                          ? '#/foundation/sound_spelling?sub=spelling'
-                          : route.atomId.startsWith('atom:clinic:out_')
-                            ? '#/foundation/grammar?sub=checkpoints'
-                            : '#/foundation'
-                  : route.from === 'ielts' || route.from === 'benchmark'
-                    ? buildBenchmarkHash(activeTrackId, 'overview')
-                    : '#/today'
-              )
-            }
+            onClick={() => navigateHash(resolveImmersiveBackHash(route, activeTrackId))}
             className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold inline-flex items-center gap-1.5"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 stroke-[1.85]" />
             <span>返回</span>
           </button>
         ) : (
-          <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={() => navigateHash('#/today')}
-              className="inline-flex items-center gap-2 font-extrabold text-sm sm:text-base"
-              title={APP_BUILD_SUMMARY}
-            >
-              <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-              <span>IELTS Pilot</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-600/10 text-blue-600 dark:text-blue-400">
-                {APP_VERSION_TAG}
-              </span>
-            </button>
+          <div className="flex items-center gap-3 lg:gap-5 min-w-0">
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => navigateHash('#/today')}
+                className="inline-flex items-center gap-2 font-extrabold text-sm sm:text-base shrink-0"
+                title="English Pilot — 领航英语"
+              >
+                <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+                <span>English Pilot</span>
+              </button>
+
+              {/* Dynamic Track Quick-Switcher Pill (§1.1) */}
+              <div ref={trackMenuRef} className="relative">
+                <button
+                  type="button"
+                  data-header-track-pill="true"
+                  aria-haspopup="menu"
+                  aria-expanded={trackMenuOpen}
+                  onClick={() => setTrackMenuOpen((v) => !v)}
+                  title={`当前实战标尺：${activeTrack.navLabelZh}（点击一键切换）`}
+                  className="px-2.5 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-blue-500/40 text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 tabular-nums transition"
+                >
+                  <span>{activeTrackPillText}</span>
+                  <ChevronDown className="w-3.5 h-3.5 stroke-[1.85] text-slate-400" />
+                </button>
+
+                {trackMenuOpen && (
+                  <div
+                    role="menu"
+                    data-header-track-popover="true"
+                    className="absolute left-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-popover)] p-2 shadow-[var(--shadow-popover)] space-y-1"
+                  >
+                    {TRACK_SWITCHER_ORDER.map((tid) => {
+                      const desc = getTrackDescriptor(tid);
+                      const scoreRaw =
+                        hydratedProfile.enrolledTracks?.[tid]?.targetScoreLabel ||
+                        DEFAULT_TRACK_TARGET_SCORES[tid];
+                      const selected = tid === activeTrackId;
+                      return (
+                        <button
+                          key={tid}
+                          type="button"
+                          role="menuitemradio"
+                          aria-checked={selected}
+                          data-header-track-option={tid}
+                          onClick={() => void handleQuickSwitchTrack(tid)}
+                          className={`w-full px-3 py-2 rounded-xl text-left text-xs font-bold flex items-center justify-between gap-2 transition ${
+                            selected
+                              ? 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
+                              : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          }`}
+                        >
+                          <span>{desc.navLabelZh}</span>
+                          <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400 tabular-nums">
+                            <span>目标 {formatTrackPillScore(tid, scoreRaw)}</span>
+                            {selected && (
+                              <Check className="w-3.5 h-3.5 stroke-[2] text-blue-600 dark:text-blue-400" />
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
+                    <div className="mt-1 px-2.5 py-2 rounded-xl bg-[var(--surface-inset)] text-[11px] leading-4 text-slate-500 dark:text-slate-400">
+                      词库与记忆进度跨标尺 100% 共享
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
 
             <nav data-desktop-top-nav="true" className="hidden md:flex items-center gap-1">
               {topDestinations.map((dest) => {
@@ -757,18 +1063,28 @@ export const App: React.FC = () => {
                       type="button"
                       data-top-nav-tab={dest.id}
                       onClick={() => navigateHash(dest.hash)}
-                      className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition ${
+                      className={`relative px-3 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition whitespace-nowrap ${
                         active
                           ? 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
                           : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="w-4 h-4 stroke-[1.85]" />
                       <span>{dest.label}</span>
-                      {dest.id === 'me' && dueCount > 0 && (
-                        <span className="px-1.5 py-0.2 rounded-full bg-blue-600 text-white text-[10px] font-mono">
-                          {dueCount}
+                      {dest.id === 'review' && dueCount > 0 && (
+                        <span
+                          data-nav-due-badge="true"
+                          className="px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] leading-none font-bold tabular-nums"
+                        >
+                          {dueBadgeText}
                         </span>
+                      )}
+                      {dest.id === 'me' && showMeAmberDot && (
+                        <span
+                          data-nav-me-amber-dot="true"
+                          className="w-2 h-2 rounded-full bg-amber-500 shrink-0"
+                          title={meAmberDotTitle}
+                        />
                       )}
                     </button>
                   </Tooltip>
@@ -778,43 +1094,75 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        <div className="flex items-center gap-2">
-          <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-mono font-bold">
-            <Flame className="w-3.5 h-3.5" />
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <span
+            title={`连续坚持学习 ${liveStreakDays} 天`}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-bold tabular-nums"
+          >
+            <Flame className="w-3.5 h-3.5 stroke-[1.85]" />
             <span>{liveStreakDays}d</span>
           </span>
-          <Tooltip content="使用指南与遗忘曲线原理" side="bottom">
+
+          {cloudSnap.loggedIn ? (
             <button
               type="button"
-              onClick={() => navigateHash('#/settings/about')}
-              aria-label="使用指南与原理"
-              className={`relative p-2 rounded-xl transition ${
-                route.top === 'settings' && route.tab === 'about'
-                  ? 'bg-blue-600/10 text-blue-600 dark:text-blue-400'
-                  : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
+              data-header-cloud-pill="true"
+              onClick={() => navigateHash(buildMeHash('account'))}
+              title={
+                !isOnline
+                  ? '当前离线，学习记录已安全暂存本地，联网后自动同步'
+                  : isCloudAuthExpired
+                    ? meAmberDotTitle
+                    : '云同步与官方 AI 已激活（点击管理云端账号与配额）'
+              }
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition ${
+                isCloudAuthExpired
+                  ? 'bg-amber-500/12 text-amber-700 dark:text-amber-300'
+                  : !isOnline
+                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                    : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15'
               }`}
             >
-              <HelpCircle className="w-4 h-4" />
+              {!isOnline ? (
+                <CloudOff className="w-3.5 h-3.5 stroke-[1.85]" />
+              ) : syncState.syncing ? (
+                <RefreshCw className="w-3.5 h-3.5 stroke-[1.85] animate-spin" />
+              ) : (
+                <Cloud className="w-3.5 h-3.5 stroke-[1.85]" />
+              )}
+              <span>
+                {!isOnline
+                  ? '离线暂存'
+                  : isCloudAuthExpired
+                    ? '凭证待更新'
+                    : '已同步'}
+              </span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              data-header-cloud-pill="true"
+              onClick={() => setQuickAuthOpen(true)}
+              title="当前本地离线免费可用；点击原页登录即可免 Key 解锁官方 AI 与多端同步"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-indigo-500/25 bg-indigo-500/8 hover:bg-indigo-500/14 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition"
+            >
+              <Sparkles className="w-3.5 h-3.5 stroke-[1.85]" />
+              <span className="hidden sm:inline">本地离线 · 登录享 AI</span>
+              <span className="sm:hidden">登录享 AI</span>
+            </button>
+          )}
+
+          <Tooltip content={`外观主题：${currentThemeMeta.label}（点击切换）`} side="bottom">
+            <button
+              type="button"
+              data-header-theme-toggle="true"
+              onClick={handleCycleThemeMode}
+              aria-label={`切换外观主题（当前：${currentThemeMeta.label}）`}
+              className="p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            >
+              <ThemeCycleIcon className="w-4 h-4 stroke-[1.85]" />
             </button>
           </Tooltip>
-          <button
-            type="button"
-            onClick={() => navigateHash('#/settings/preferences')}
-            aria-label="系统设置"
-            className={`relative p-2 rounded-xl transition ${
-              route.top === 'settings' && route.tab !== 'about'
-                ? 'bg-blue-600/10 text-blue-600 dark:text-blue-400'
-                : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
-            }`}
-          >
-            <Settings className="w-4 h-4" />
-            {backupOverdue && activeTopTab !== 'settings' && (
-              <span
-                className="absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500"
-                title="已超过 7 天未备份，建议前往导出"
-              />
-            )}
-          </button>
         </div>
       </header>
 
@@ -838,7 +1186,15 @@ export const App: React.FC = () => {
                 onDismissRemediation={(step) => void handleDismissRemediation(step)}
                 onGoFoundation={(tab) => navigateHash(tab ? `#/foundation/${tab}` : '#/foundation')}
                 onGoIelts={() => navigateHash(buildBenchmarkHash(activeTrack.trackId, 'overview'))}
-                onGoMe={(sec = 'overview') => navigateHash(`#/me/${sec}`)}
+                onGoMe={(sec = 'overview') =>
+                  navigateHash(
+                    sec === 'deck'
+                      ? buildReviewHash('due')
+                      : sec === 'mistakes'
+                        ? buildReviewHash('mistakes')
+                        : buildMeHash('overview')
+                  )
+                }
                 onRefreshL0Plan={() => void refreshPlan(true, undefined, true)}
                 onOpenStageZero={(m) => setStageZeroModal({ open: true, mode: m })}
                 onNotify={notify}
@@ -870,7 +1226,7 @@ export const App: React.FC = () => {
                       : buildFoundationCourseHash('immersion', { sub: 'fausa' })
                   )
                 }
-                onGoDeck={() => navigateHash('#/me/deck')}
+                onGoDeck={() => navigateHash(buildReviewHash('due'))}
                 onNotify={notify}
               />
             )}
@@ -915,14 +1271,43 @@ export const App: React.FC = () => {
               />
             )}
 
-            {route.top === 'me' && (
-              <MeHubView
+            {route.top === 'review' && (
+              <ReviewHubView
                 section={route.section}
-                initialDeckMode={route.deckMode}
-                initialDeckCardType={route.cardType}
-                onSelectSection={(sec: MeSectionId) => navigateHash(`#/me/${sec}`)}
+                initialCardType={route.cardType}
+                action={route.action}
+                activeTrackId={activeTrackId}
+                liveDueCount={dueCount}
+                profile={profile}
+                useSoftKeyboard={useSoftKeyboard}
+                onSelectSection={(sec) => navigateHash(buildReviewHash(sec))}
+                onClearAction={() =>
+                  navigateHash(buildReviewHash(route.section, { from: route.from }))
+                }
+                onOpenCambridgeModal={() => setCambridgeOpen(true)}
                 onGoVocabLadder={() => navigateHash('#/foundation/vocab')}
-                onOpenClinicAtom={(atomId) => navigateHash(buildClinicHash(atomId, 'me'))}
+                onOpenClinicAtom={(atomId) => navigateHash(buildClinicHash(atomId, 'review'))}
+                onOpenParaphraseBank={() => navigateHash('#/foundation/vocab?sub=paraphrase')}
+                onAdvanceFlow={() => void handleCompleteActivePractice()}
+                onPlanUpdated={() => void refreshPlan(true)}
+                onNotify={notify}
+              />
+            )}
+
+            {route.top === 'me' && route.tab === 'overview' && (
+              <MeHubView
+                section="overview"
+                onSelectSection={(sec: MeSectionId) =>
+                  navigateHash(
+                    sec === 'deck'
+                      ? buildReviewHash('due')
+                      : sec === 'mistakes'
+                        ? buildReviewHash('mistakes')
+                        : buildMeHash('overview')
+                  )
+                }
+                onGoVocabLadder={() => navigateHash('#/foundation/vocab')}
+                onOpenClinicAtom={(atomId) => navigateHash(buildClinicHash(atomId, 'review'))}
                 onOpenParaphraseBank={() => navigateHash('#/foundation/vocab?sub=paraphrase')}
                 onAdvanceFlow={() => void handleCompleteActivePractice()}
                 profile={profile}
@@ -930,17 +1315,35 @@ export const App: React.FC = () => {
                 useSoftKeyboard={useSoftKeyboard}
                 onOpenStageZero={(m) => setStageZeroModal({ open: true, mode: m })}
                 onOpenCambridgeModal={() => setCambridgeOpen(true)}
-                onGoAiKeySettings={() => navigateHash('#/settings/ai_keys')}
+                onGoAiKeySettings={() => navigateHash(buildMeHash('account', { focus: 'byok' }))}
                 onPlanUpdated={() => void refreshPlan(true)}
                 onNotify={notify}
               />
             )}
 
-            {route.top === 'settings' && (
+            {route.top === 'me' && route.tab !== 'overview' && (
               <SystemSettingsView
-                tab={route.tab}
+                tab={
+                  route.tab === 'account'
+                    ? route.focus === 'byok'
+                      ? 'ai_keys'
+                      : 'backup'
+                    : route.tab === 'guide'
+                      ? 'about'
+                      : 'preferences'
+                }
                 section={route.section}
-                onSelectTab={(t: SettingsTabId) => navigateHash(`#/settings/${t}`)}
+                onSelectTab={(t: SettingsTabId) =>
+                  navigateHash(
+                    t === 'backup'
+                      ? buildMeHash('account', { focus: 'backup' })
+                      : t === 'ai_keys'
+                        ? buildMeHash('account', { focus: 'byok' })
+                        : t === 'about'
+                          ? buildMeHash('guide')
+                          : buildMeHash('preferences')
+                  )
+                }
                 profile={profile}
                 themeMode={themeMode}
                 onThemeModeChange={handleSelectThemeMode}
@@ -967,19 +1370,7 @@ export const App: React.FC = () => {
                 }}
                 onExit={() => {
                   void refreshPlan(true);
-                  navigateHash(
-                    route.from === 'today'
-                      ? '#/today'
-                      : route.from === 'ielts' || route.from === 'benchmark'
-                        ? buildBenchmarkHash(activeTrackId, route.ieltsSkill || 'overview')
-                        : route.from === 'me'
-                          ? '#/me/mistakes'
-                          : route.atomId.startsWith('atom:clinic:spell_')
-                            ? '#/foundation/sound_spelling?sub=spelling'
-                            : route.atomId.startsWith('atom:clinic:out_')
-                              ? '#/foundation/grammar?sub=checkpoints'
-                              : '#/foundation'
-                  );
+                  navigateHash(resolveImmersiveBackHash(route, activeTrackId));
                 }}
                 onNotify={notify}
               />
@@ -1039,11 +1430,11 @@ export const App: React.FC = () => {
         </div>
       </main>
 
-      {/* Mobile Bottom 4-Tab Bar */}
+      {/* Mobile Bottom Symmetric 5-Tab Bar */}
       {!isImmersiveShell && (
         <nav
           data-mobile-bottom-nav="true"
-          className="md:hidden h-14 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 grid grid-cols-4 shrink-0"
+          className="md:hidden h-14 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 grid grid-cols-5 shrink-0"
         >
           {topDestinations.map((dest) => {
             const active = activeTopTab === dest.id;
@@ -1054,11 +1445,28 @@ export const App: React.FC = () => {
                 type="button"
                 data-mobile-nav-tab={dest.id}
                 onClick={() => navigateHash(dest.hash)}
-                className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${
+                className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[11px] font-bold ${
                   active ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <span className="relative inline-flex items-center justify-center">
+                  <Icon className="w-4 h-4 stroke-[1.85]" />
+                  {dest.id === 'review' && dueCount > 0 && (
+                    <span
+                      data-nav-due-badge="true"
+                      className="absolute -top-1.5 -right-4 px-1 min-w-[16px] h-4 inline-flex items-center justify-center rounded-full bg-blue-600 text-white text-[10px] leading-none font-bold tabular-nums"
+                    >
+                      {dueBadgeText}
+                    </span>
+                  )}
+                  {dest.id === 'me' && showMeAmberDot && (
+                    <span
+                      data-nav-me-amber-dot="true"
+                      className="absolute -top-0.5 -right-1.5 w-2 h-2 rounded-full bg-amber-500"
+                      title={meAmberDotTitle}
+                    />
+                  )}
+                </span>
                 <span>{dest.mobileLabel}</span>
               </button>
             );
@@ -1070,6 +1478,17 @@ export const App: React.FC = () => {
       <Suspense fallback={null}>
         <GlobalWordLookupLayer accent={profile?.accent || 'en-GB'} onNotify={notify} />
       </Suspense>
+
+      {/* In-Place Zero-Navigation Quick Cloud Auth Sheet */}
+      {quickAuthOpen && (
+        <Suspense fallback={null}>
+          <QuickCloudAuthSheet
+            open={quickAuthOpen}
+            onClose={() => setQuickAuthOpen(false)}
+            onNotify={notify}
+          />
+        </Suspense>
+      )}
 
       {/* Modals */}
       {stageZeroModal.open && manifest && (
