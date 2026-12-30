@@ -21,9 +21,14 @@ interface BrowserViewTransition {
 let inFlightVt: BrowserViewTransition | null = null;
 let vtEpoch = 0;
 
+function isTestRuntime(): boolean {
+  if (import.meta.env.MODE === 'test') return true;
+  return typeof globalThis !== 'undefined' && '__vitest_worker__' in globalThis;
+}
+
 export function supportsNativeViewTransition(): boolean {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
-  if ((import.meta as { env?: { VITEST?: boolean } }).env?.VITEST) return false;
+  if (isTestRuntime()) return false;
   return typeof (document as Document & { startViewTransition?: unknown }).startViewTransition === 'function';
 }
 
@@ -217,7 +222,7 @@ export function useDelayedPresence(
   open: boolean,
   exitMs = 230
 ): { mounted: boolean; active: boolean } {
-  const isVitest = Boolean((import.meta as { env?: { VITEST?: boolean } }).env?.VITEST);
+  const isVitest = isTestRuntime();
   const [mounted, setMounted] = useState(open);
   const [active, setActive] = useState(open);
 

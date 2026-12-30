@@ -620,39 +620,52 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
           <aside
             aria-label={`${meta.name}章节目录`}
             aria-hidden={sidebarCollapsed ? 'true' : undefined}
-            className={`surface-card rounded-2xl p-3.5 flex flex-col md:sticky md:top-4 md:max-h-[calc(100vh-7.5rem)] space-y-3.5 md:w-[248px] lg:w-[272px] md:transition-[opacity,transform] md:duration-[210ms] md:ease-[var(--ease-out)] ${
+            className={`surface-card rounded-2xl p-3.5 flex flex-col md:sticky md:top-4 md:max-h-[calc(100vh-7.5rem)] space-y-3 md:w-[248px] lg:w-[272px] md:transition-[opacity,transform] md:duration-[210ms] md:ease-[var(--ease-out)] ${
               sidebarCollapsed
                 ? 'md:opacity-0 md:-translate-x-4 md:pointer-events-none'
                 : 'md:opacity-100 md:translate-x-0'
             }`}
           >
-        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-hairline)] shrink-0">
-          <div className="min-w-0 flex items-center gap-2">
-            <BookOpen
-              className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
-              aria-hidden="true"
-            />
-            <span className="text-sm font-semibold text-[var(--ink-primary)]">
-              {meta.name}
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span
-              data-strategy-progress-badge="true"
-              className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-mono font-medium tabular-nums"
-            >
-              已学 {completedCount} / {allLectures.length} 讲
-            </span>
+        <div className="pb-2.5 border-b border-[var(--border-hairline)] shrink-0 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0 flex items-center gap-2">
+              <BookOpen
+                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+                aria-hidden="true"
+              />
+              <span
+                className="text-sm font-semibold text-[var(--ink-primary)] whitespace-nowrap truncate"
+                title={meta.name}
+              >
+                {meta.name}
+              </span>
+            </div>
             <Tooltip content="收起目录专注阅读" side="top">
               <button
                 type="button"
                 aria-label="收起课程目录"
                 onClick={() => setSidebarCollapsed(true)}
-                className="hidden md:inline-flex p-1.5 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition-colors"
+                className="hidden md:inline-flex p-1.5 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition-colors shrink-0"
               >
                 <PanelLeftClose className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               </button>
             </Tooltip>
+          </div>
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span
+              data-strategy-progress-badge="true"
+              className="text-[var(--ink-muted)] font-mono font-medium tabular-nums"
+            >
+              已学 {completedCount} / {allLectures.length} 讲
+            </span>
+            <div className="flex-1 max-w-[110px] h-1 rounded-full bg-[var(--surface-inset)] overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[var(--brand-primary)] transition-[width] duration-300 ease-[var(--ease-out)]"
+                style={{
+                  width: `${allLectures.length > 0 ? Math.round((completedCount / allLectures.length) * 100) : 0}%`,
+                }}
+              />
+            </div>
           </div>
         </div>
 
@@ -899,7 +912,10 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                 </div>
               )}
 
-              <HydraulicCollapse open={Boolean(showZhTranslation && activeCard.visualExample.zhTranslation)}>
+              <HydraulicCollapse
+                key={activeCard.guideId}
+                open={Boolean(showZhTranslation && activeCard.visualExample.zhTranslation)}
+              >
                 <div
                   data-strategy-zh-content="true"
                   className="text-[14.5px] leading-relaxed text-[var(--ink-secondary)] pt-2 border-t border-[var(--border-hairline)]"
@@ -1010,7 +1026,7 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
                 })}
               </div>
 
-              <HydraulicCollapse open={selectedOpt !== null}>
+              <HydraulicCollapse key={`qc_${activeCard.guideId}`} open={selectedOpt !== null}>
                 {selectedOpt !== null && (
                   <div
                     data-strategy-quickcheck-why="true"
