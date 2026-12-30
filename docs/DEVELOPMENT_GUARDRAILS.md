@@ -1,7 +1,7 @@
 # English Pilot 工程与交互避坑指南（Development Guardrails）
 
-> 本文档沉淀自 **English Pilot（领航英语，覆盖通用/雅思/托福/四六级四轨，原 IELTS Pilot）V1 → V9.3** 历次真实迭代与真机（Mac / iPad Safari / PWA）测试中踩过的坑。
-> **任何新功能设计、前端交互改造、AI/云同步接入、内容生成或重构开工前，必须先逐条核对本文档，避免重复犯错。**
+> 本文档沉淀自 **English Pilot（领航英语，覆盖综合实用 / 雅思 / 四级 / 六级四标尺，原 IELTS Pilot）V1 → V9.4** 历次真实迭代与真机（Mac / iPad Safari / PWA）测试中踩过的坑。
+> **任何新功能设计、前端交互改造、AI/云同步接入、内容生成或重构开工前，必须先逐条核对本文档；涉及界面样式、色温 Token、排版、图标或版式改动时，须同时遵循 [`design-system/english-pilot/MASTER.md`](../design-system/english-pilot/MASTER.md)。**
 
 ---
 
@@ -33,7 +33,7 @@
   - `<LookupText />` 单击查词在组件内直接调用 `openGlobalWordLookup()`，会**绕过** `GlobalWordLookupLayer.tsx` 的全局 `dblclick` 监听；若只在全局层做 DOM 属性拦截，单击 `<LookupText />` 仍会漏出语境 AI 按钮。
 - **硬性规则**：
   1. 凡拼写类 / 词伙类卡片在未翻面（`!flipped`）时渲染 `contextSentence`，**必须经由 `maskAnswerInContextSentence()` 统一遮罩目标词与所有可接受答案**，翻面后再还原完整原句。
-  2. 纯词汇/拼写测验继续使用 `data-no-lookup="true"` 物理封锁查词；允许交卷前查词的题干与选项区**必须标记 `data-no-context-ai={!isRevealed ? 'true' : undefined}`**，且 **`LookupText.tsx`（单击）与 `GlobalWordLookupLayer.tsx`（双击/长按/选区）双路径均须向上检查 `.closest('[data-no-context-ai="true"]')`**，未揭晓前彻底隐藏「✨ AI 解析本句语境义」入口。
+  2. 纯词汇/拼写测验继续使用 `data-no-lookup="true"` 物理封锁查词；允许交卷前查词的题干与选项区**必须标记 `data-no-context-ai={!isRevealed ? 'true' : undefined}`**，且 **`LookupText.tsx`（单击）与 `GlobalWordLookupLayer.tsx`（双击/长按/选区）双路径均须向上检查 `.closest('[data-no-context-ai="true"]')`**，未揭晓前彻底隐藏「解析本句语境」AI 入口。
   3. 查词语境 AI（`/api/v1/ai/word-context`）**严禁打开查词卡即自动发请求**，必须由用户显式点击触发，并通过动态 `import('../services/aiGateway')` 按需加载。
   4. 切词或关闭查词浮层时，必须立即递增请求序号（如 `contextReqIdRef`）并清空上一词的语境 AI 状态，防止慢请求竞态串词。
   5. 点击「收入复习库」时，AI 语境义与搭配点拨**仅允许追加至 FSRS 词卡背面 `snapshot.detail`（`[本句语境]`）**，严禁写入词卡正面提示区。
@@ -48,15 +48,18 @@
   2. 凡「先洗牌展示、后按种子判分」的函数，**展示与判分必须共享同一个 `sessionSeed` / `attemptSeed`**，并写单测断言选中正确选项后 100% 判对。
   3. 一切多题测试/流程组件必须显示清晰的 **`x / y` 进度与进度条**（自适应题库如 CAT 使用 `getCatSessionProgress()` 显示区间并在收敛时自动收紧）。
 
-### 1.5 音频播放、Safari 正则兼容、三层视觉表面与微交互细节
+### 1.5 音频播放、Safari 正则兼容与 Editorial Studio 视觉排版铁律
 - **踩过的坑**：
   - iPad Safari 对非同步用户手势触发的音频播放拦截极严，导致点击「听例句朗读」无声；旧版 iOS / iPadOS Safari 遇到 JS 正则后行断言（lookbehind）会直接解析失败白屏。
-  - 宽屏外接显示器下容器 `max-w` 过窄造成两侧大面积留白；长标题截断后没有 Hover Tooltip 看不到全名；单屏同时堆叠多个实心主按钮和裸露的 `FSRS` / `CEFR` 术语劝退零基础用户。
-- **硬性规则**：
-  - 播放触发尽量保持在点击事件同步调用链内，切换步骤/题目时及时调用 `stopAllAudio()` 防止串音。
-  - **`web/src/` 全仓严禁使用正则后行断言（`(?<=` 或 `(?<!`）**，统一改用捕获组或前后缀切分保证 Safari 100% 兼容。
-  - **任何 `truncate` / `line-clamp-*` 截断的元素**，必须 100% 配 `<Tooltip>` 或原生 `title` 悬浮显示完整文本。
-  - 视觉层级统一复用 `web/src/index.css` 的 `--surface-canvas` / `--surface-card` / `--surface-inset`（及 `--surface-popover`）语义变量，单屏聚焦单一高饱和主操作按钮（Primary CTA），面向新用户的首日完成页避免裸露 `FSRS` / `CEFR` 等英文缩写行话。
+  - `App.tsx` 最外层根容器曾硬编码 `bg-slate-50/50 dark:bg-slate-950`，直接覆盖 `index.css` 的 `--surface-canvas`；顶栏同屏堆叠琥珀/翠绿/紫靛/电光蓝多种浅色胶囊，以及 `SEMANTIC_TOKENS` 将整张卡片染成彩色浅底，造成明显的“彩虹糖丸 / AI 模板塑料感”。
+  - 深层刷题器（如 `McqDrill.tsx`）把英文题干和选项塞进 `12px (text-xs)` 容器并连套 3~4 层描边盒，选项高度不足 `38px`，且混用 `💡 / 📜 / 🔥 / 🔊` 等功能性 Emoji 导致跨系统渲染风格撕裂。
+  - 长标题截断后缺少 Tooltip 看不到全名；短语料被硬拆成半空双栏，而长篇阅读单栏又迫使用户上下往返滚屏找原文；首日完成页裸露 `FSRS` / `CEFR` 缩写劝退零基础用户。
+- **硬性规则**（完整参数以 `design-system/english-pilot/MASTER.md` 为唯一权威源）：
+  1. **音频与 Safari 兼容**：播放触发尽量保持在点击事件同步调用链内，切换步骤/题目时及时调用 `stopAllAudio()` 防止串音；**`web/src/` 全仓严禁使用正则后行断言（`(?<=` 或 `(?<!`）**，统一改用捕获组或前后缀切分。
+  2. **暖纸/黑曜石表面与单色克制**：全站背景、卡片与强调色统一绑定 `web/src/index.css` 的 `--surface-canvas/card/inset/popover`、`--ink-primary/secondary/muted` 与唯一主色 `--brand-primary`（牛津深海墨蓝，明暗双态正文对比度 `>= 4.5:1`，根容器禁写死 `bg-slate-*` 覆盖画布）；顶栏常驻指标（连学天数、已同步、标尺胶囊）保持中性底色，红/绿/琥珀语义色仅用于答题正误与异常告警；`SEMANTIC_TOKENS` 四类知识卡保持纯净卡底，**仅用 `6px` 语义圆点（`dotCls`）+ 中性文字区分**，单屏仅保留单一高权重主操作按钮（Primary CTA）。
+  3. **离线双字体体系、阅读字号下限与去套娃几何**：英文阅读篇章、英文题干、词卡/查词主词头与经典例句挂载本地离线 SIL OFL 1.1 `Crimson Pro` 衬线栈（**严禁引入 `fonts.googleapis.com` 等境外字体 CDN**）；做题题干与选项字号 `>= 15px`、最小触控行高 `>= 44px`（配 `A/B/C/D` 键帽微标），常规控件字重使用 `font-medium (500)` 替代满屏 `font-bold/extrabold`；严格执行**单层卡片去套娃**（单模块最多一层 `.surface-card`，内部用留白、`1px` 发丝分割线与 `border-l-2` 左竖线解析替代多层描边框）与 **`16px` 外卡 / `10px` 控件 / `6px` 标签**三级圆角。
+  4. **视口自适应单/双栏法则**：一屏可完整容纳的短语料（`<= ~180` 词）、单题练习（`drills/*`）、今日主台与 FSRS 词卡采用 **`max-w-3xl` 居中单流书页**；一屏放不下的长篇多段阅读 + 多题对照场景（如 `PassageExamPlayer`、`ParagraphMatchingPlayer`、`BankedClozePlayer`、长篇 `ReadingView`）在桌面宽屏（`lg: >= 1024px`）启用 **`7:5` 左文右题独立滚动双栏台**（`lg:grid-cols-12`，窄屏自动回退上下单流）。
+  5. **零功能性 Emoji、截断防呆与移动端安全区**：全站 UI 禁用 Emoji 充当结构图标或按钮前缀，100% 统一为 `lucide-react` 矢量图标（`stroke-[1.75]`，装饰图标加 `aria-hidden="true"`，纯图标按钮配 `aria-label`）；**任何 `truncate` / `line-clamp-*` 元素**必须 100% 配 `<Tooltip>` 或原生 `title`；移动端固定底栏必须带 `pb-[env(safe-area-inset-bottom)]`，动效遵守 `prefers-reduced-motion`；面向新用户的首日完成页避免裸露 `FSRS` / `CEFR` 等英文缩写行话。
 
 ---
 
@@ -143,7 +146,7 @@
 
 ### 4.2 宽松判分边界与上游许可证核查
 - **宽松判分**（如范文复原/拼写核对）：只容忍字母层面的轻微笔误，**严禁容忍时态/单复数形态错误或数字差异**（如 `13` vs `30`、`2015` vs `2016`）。
-- **许可证红线**：合入任何外部词库、例句或音频前，必须先核查其上游许可证与本项目代码（MIT）/ 内容（CC BY-SA 4.0）兼容，并登记至 `ATTRIBUTION.md` 与 `docs/v7/provenance_report.md`。
+- **许可证红线**：合入任何外部词库、例句、字体或音频前，必须先核查其上游许可证与本项目代码（MIT）/ 内容（CC BY-SA 4.0）/ 本地字体（SIL OFL 1.1）兼容，并保留授权文件或登记至 `ATTRIBUTION.md` 与 `docs/v7/provenance_report.md`。
 
 ---
 
@@ -154,7 +157,8 @@
 - [ ] **防透题**：所有新交互页/题型的提示、线索、骨架、拼写辅助默认关闭，切题重置；翻面前经 `maskAnswerInContextSentence()` 遮罩目标词；未揭晓题干/选项双路径（`LookupText` + `GlobalWordLookupLayer`）生效 `data-no-context-ai="true"`，AI 语境笔记仅写 FSRS 背面 `snapshot.detail`；预览/复习态不预填答案。
 - [ ] **数据与判分**：检查题库样本的所有字段均已渲染；随机洗牌与判分使用同一 seed；多题流程有 `x / y` 进度。
 - [ ] **导航、AI 路由与状态隔离**：严守对称 5 槽位一级导航与历史 Hash 无损重定向；AI 能力统一走 `useAiCapabilityStatus`（默认 `cloud_first` + 原页 `QuickCloudAuthSheet`），无虚构后端接口；体验/预览不污染主线进度；次级带 `data-*` 契约面板用原生 `<details>` 折叠；老档案平滑迁移。
-- [ ] **懒加载、包体与 Safari 兼容**：新增懒加载 100% 用 `lazyWithRetry()`；`App.tsx` 无重服务顶层静态导入，`vendor-react-client` 分包未膨胀；`web/src/` 零正则 lookbehind（`(?<=` / `(?<!`）；所有 `truncate` / `line-clamp-*` 100% 配 `title` 或 `<Tooltip>`；非核心副作用 `try/catch` 不阻塞主流程。
+- [ ] **Editorial Studio 视觉、排版与无障碍**：表面与强调色绑定 `--surface-*` / `--brand-primary`（明暗对比度 `>= 4.5:1`，`SEMANTIC_TOKENS` 使用纯净卡底 + `6px` 语义圆点）；英文语料挂载本地离线 `Crimson Pro` 衬线栈（零境外字体 CDN）；做题区 `>= 15px` / `>= 44px` 且单层去套娃；短语料居中单流、长篇多题阅读 `lg:` `7:5` 独立滚动双栏；全站零功能性 UI Emoji（统一 `lucide-react`）；移动端底栏含 `safe-area-inset-bottom`，所有 `truncate` / `line-clamp-*` 100% 配 `title` 或 `<Tooltip>`。
+- [ ] **懒加载、包体与 Safari 兼容**：新增懒加载 100% 用 `lazyWithRetry()`；`App.tsx` 无重服务顶层静态导入，`vendor-react-client` 分包未膨胀；`web/src/` 零正则 lookbehind（`(?<=` / `(?<!`）；非核心副作用 `try/catch` 不阻塞主流程。
 - [ ] **单测覆盖与干净工作区**：为新逻辑与修复的 Bug 补齐 Vitest / Python 回归单测；若手动运行过 `test_pipeline.py`，确认已还原 `review_cache.json` 时间戳污染。
 - [ ] **版本号**：面向用户发版时已同步更新 `web/package.json` 与 `web/package-lock.json` 版本号。
 
