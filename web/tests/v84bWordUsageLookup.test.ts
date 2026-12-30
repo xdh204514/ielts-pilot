@@ -13,6 +13,9 @@ import {
   canEnrollByocWordToFsrs,
 } from '../src/engine/byocEngine';
 import {
+  WORD_LOOKUP_USED_EVENT,
+  WORD_LOOKUP_USED_STORAGE_KEY,
+  hasEverUsedWordLookup,
   injectLookupDictForTests,
   injectRootLookupIndexForTests,
   injectWordUsageIndexForTests,
@@ -25,6 +28,7 @@ import {
   type LookupDictPack,
 } from '../src/engine/wordLookup';
 import { ByocStudioView } from '../src/features/foundation/ByocStudioView';
+import { aiGateway, type AiWordInContextResult } from '../src/services/aiGateway';
 import {
   V8ManifestSchema,
   V8RootLookupIndexSchema,
@@ -475,5 +479,400 @@ describe('V8.4b Rich Word Usage Index & GlobalWordLookupLayer', () => {
       .first();
     expect(enrolledOov).toBeDefined();
     expect(enrolledOov?.snapshot.zhHint).toBe('神经可塑峰值');
+  });
+
+  it('triggers explainWordInContext strictly on explicit button click (zero auto-fetch) and opens QuickCloudAuthSheet without closing lookup card', async () => {
+    localStorage.removeItem(WORD_LOOKUP_USED_STORAGE_KEY);
+    expect(hasEverUsedWordLookup()).toBe(false);
+    const usedEvents: number[] = [];
+    const onLookupUsed = () => usedEvents.push(Date.now());
+    window.addEventListener(WORD_LOOKUP_USED_EVENT, onLookupUsed);
+
+    const dict = readJson<LookupDictPack>(path.join(PACKS_DIR, 'lookup_dict.json'));
+    const usage = readJson<V8WordUsageIndexPack>(path.join(V8_DIR, 'word_usage_index.json'));
+    injectLookupDictForTests(dict);
+    injectRootLookupIndexForTests({ packId: 'test', version: '1', families: {}, entries: {} });
+    injectWordUsageIndexForTests(usage);
+
+    const explainSpy = vi.spyOn(aiGateway, 'explainWordInContext').mockResolvedValue({
+      pos: 'vi.',
+      contextualZh: '（事故或突发事件）发生',
+      note: 'occur 为不及物动词，不可用于被动语态 was occurred',
+    });
+
+    const onNotify = vi.fn();
+    root = createRoot(container);
+    await act(async () => {
+      root!.render(React.createElement(GlobalWordLookupLayer, { onNotify, baseCefr: 'B1' }));
+    });
+
+    // Short sentence (< 12 chars) -> context AI button must NOT render
+    await act(async () => {
+      openGlobalWordLookup('occurred', null, {
+        contextSentence: 'It occurs.',
+      });
+      await new Promise((r) => setTimeout(r, 25));
+    });
+    expect(hasEverUsedWordLookup()).toBe(true);
+    expect(usedEvents.length).toBeGreaterThanOrEqual(1);
+    expect(document.body.querySelector('[data-lookup-ai-context-btn="true"]')).toBeNull();
+    expect(explainSpy).not.toHaveBeenCalled();
+
+    // Valid >= 12-char sentence -> button renders, but ZERO automatic request on open!
+    const sentence = 'The traffic accident occurred near the central station yesterday.';
+    await act(async () => {
+      openGlobalWordLookup('occurred', null, {
+        contextSentence: sentence,
+        sourceLabel: '分级精读',
+      });
+      await new Promise((r) => setTimeout(r, 30));
+    });
+
+    const aiBtn = document.body.querySelector(
+      '[data-lookup-ai-context-btn="true"]'
+    ) as HTMLButtonElement | null;
+    expect(aiBtn).not.toBeNull();
+    expect(document.body.querySelector('[data-lookup-ai-context-card="true"]')).toBeNull();
+    expect(explainSpy).toHaveBeenCalledTimes(0);
+
+    // Explicit click triggers dynamic import + explainWordInContext
+    await act(async () => {
+      aiBtn!.click();
+      await new Promise((r) => setTimeout(r, 40));
+    });
+
+    expect(explainSpy).toHaveBeenCalledTimes(1);
+    expect(explainSpy).toHaveBeenCalledWith({
+      word: 'occur',
+      sentence,
+      baseCefr: 'B1',
+    });
+
+    const contextCard = document.body.querySelector('[data-lookup-ai-context-card="true"]');
+    expect(contextCard).not.toBeNull();
+    expect(contextCard?.textContent).toContain('vi.');
+    expect(contextCard?.textContent).toContain('（事故或突发事件）发生');
+    expect(contextCard?.textContent).toContain('不可用于被动语态 was occurred');
+
+    // Unauthenticated gentle prompt + in-place QuickCloudAuthSheet without closing lookup card
+    const quickAuthBtn = contextCard?.querySelector(
+      '[data-lookup-open-quick-auth="true"]'
+    ) as HTMLButtonElement | null;
+    expect(quickAuthBtn).not.toBeNull();
+    await act(async () => {
+      quickAuthBtn!.click();
+      await new Promise((r) => setTimeout(r, 50));
+    });
+
+    const authSheet = document.body.querySelector(
+      '[data-quick-cloud-auth-sheet="true"]'
+    ) as HTMLElement | null;
+    expect(authSheet).not.toBeNull();
+    // Clicking inside QuickCloudAuthSheet must NOT dismiss the word lookup card
+    await act(async () => {
+      authSheet!.click();
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    expect(document.body.querySelector('[data-word-lookup-card="true"]')).not.toBeNull();
+
+    window.removeEventListener(WORD_LOOKUP_USED_EVENT, onLookupUsed);
+  });
+
+  it('hides context AI button inside data-no-context-ai="true" for both LookupText click and dblclick, and unlocks after attribute removal', async () => {
+    const dict = readJson<LookupDictPack>(path.join(PACKS_DIR, 'lookup_dict.json'));
+    const usage = readJson<V8WordUsageIndexPack>(path.join(V8_DIR, 'word_usage_index.json'));
+    injectLookupDictForTests(dict);
+    injectRootLookupIndexForTests({ packId: 'test', version: '1', families: {}, entries: {} });
+    injectWordUsageIndexForTests(usage);
+
+    const explainSpy = vi.spyOn(aiGateway, 'explainWordInContext');
+    const onNotify = vi.fn();
+    const stemSentence = 'Researchers suggest that early urban planning reduces traffic congestion.';
+
+    const Harness: React.FC<{ revealed: boolean }> = ({ revealed }) =>
+      React.createElement(
+        'div',
+        null,
+        React.createElement(GlobalWordLookupLayer, { onNotify }),
+        React.createElement(
+          'div',
+          {
+            id: 'quiz-stem-zone',
+            'data-no-context-ai': !revealed ? 'true' : undefined,
+          },
+          React.createElement(LookupText, { text: stemSentence }),
+          React.createElement('p', { id: 'raw-dblclick-stem' }, stemSentence)
+        )
+      );
+
+    root = createRoot(container);
+    await act(async () => {
+      root!.render(React.createElement(Harness, { revealed: false }));
+    });
+
+    // 1. Before submission (revealed = false): LookupText click shows offline definition, but context AI button is strictly null
+    const lookupSpan = container.querySelector(
+      '#quiz-stem-zone [data-lookup-word="suggest"]'
+    ) as HTMLElement;
+    expect(lookupSpan).not.toBeNull();
+    await act(async () => {
+      lookupSpan.click();
+      await new Promise((r) => setTimeout(r, 30));
+    });
+
+    const cardFromClick = document.body.querySelector('[data-word-lookup-card="true"]');
+    expect(cardFromClick).not.toBeNull();
+    expect(cardFromClick?.textContent).toContain('suggest');
+    expect(cardFromClick?.textContent).toContain(dict.entries.suggest.zh);
+    expect(document.body.querySelector('[data-lookup-ai-context-btn="true"]')).toBeNull();
+
+    // Close card before testing dblclick
+    const closeBtn = cardFromClick?.querySelector(
+      'button[aria-label="关闭查词卡"]'
+    ) as HTMLButtonElement;
+    await act(async () => {
+      closeBtn.click();
+      await new Promise((r) => setTimeout(r, 15));
+    });
+    expect(document.body.querySelector('[data-word-lookup-card="true"]')).toBeNull();
+
+    // 2. Before submission (revealed = false): global dblclick inside data-no-context-ai="true" also hides context AI button
+    const rawPara = container.querySelector('#raw-dblclick-stem') as HTMLElement;
+    const textNode = rawPara.firstChild!;
+    const sel = window.getSelection()!;
+    sel.removeAllRanges();
+    const range = document.createRange();
+    const startIdx = stemSentence.indexOf('suggest');
+    range.setStart(textNode, startIdx);
+    range.setEnd(textNode, startIdx + 'suggest'.length);
+    sel.addRange(range);
+
+    await act(async () => {
+      rawPara.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 30));
+    });
+
+    const cardFromDblClick = document.body.querySelector('[data-word-lookup-card="true"]');
+    expect(cardFromDblClick).not.toBeNull();
+    expect(cardFromDblClick?.textContent).toContain('suggest');
+    expect(document.body.querySelector('[data-lookup-ai-context-btn="true"]')).toBeNull();
+    expect(explainSpy).not.toHaveBeenCalled();
+
+    // 3. Simulate quiz submission / reveal -> data-no-context-ai removed -> context AI button immediately visible!
+    await act(async () => {
+      root!.render(React.createElement(Harness, { revealed: true }));
+      await new Promise((r) => setTimeout(r, 15));
+    });
+    const unlockedSpan = container.querySelector(
+      '#quiz-stem-zone [data-lookup-word="suggest"]'
+    ) as HTMLElement;
+    await act(async () => {
+      unlockedSpan.click();
+      await new Promise((r) => setTimeout(r, 30));
+    });
+    expect(document.body.querySelector('[data-lookup-ai-context-btn="true"]')).not.toBeNull();
+
+    // Static architecture guardrails across lookup & quiz player sources
+    const layerSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/components/GlobalWordLookupLayer.tsx'),
+      'utf-8'
+    );
+    expect(layerSrc).not.toMatch(/^\s*import\s+.*aiGateway/m);
+    expect(layerSrc).toContain("import('../services/aiGateway')");
+    expect(layerSrc).toContain('lazyWithRetry(');
+    expect(layerSrc).not.toContain('React.lazy');
+
+    const readingSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/modules/ReadingView.tsx'),
+      'utf-8'
+    );
+    const listeningSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/modules/ListeningView.tsx'),
+      'utf-8'
+    );
+    const passageExamSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/features/reading/PassageExamPlayer.tsx'),
+      'utf-8'
+    );
+    const paraMatchingSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/features/benchmark/ParagraphMatchingPlayer.tsx'),
+      'utf-8'
+    );
+    expect(readingSrc).toContain("data-no-context-ai={!settlement ? 'true' : undefined}");
+    expect(listeningSrc).toContain(
+      "data-no-context-ai={!showTargetLetters && !needsRetype ? 'true' : undefined}"
+    );
+    expect(passageExamSrc).toContain("data-no-context-ai={!submission ? 'true' : undefined}");
+    expect(paraMatchingSrc).toContain("data-no-context-ai={!submitted ? 'true' : undefined}");
+  });
+
+  it('discards stale in-flight explainWordInContext promises on rapid word switch or card close without cross-word bleed', async () => {
+    const dict = readJson<LookupDictPack>(path.join(PACKS_DIR, 'lookup_dict.json'));
+    const usage = readJson<V8WordUsageIndexPack>(path.join(V8_DIR, 'word_usage_index.json'));
+    injectLookupDictForTests(dict);
+    injectRootLookupIndexForTests({ packId: 'test', version: '1', families: {}, entries: {} });
+    injectWordUsageIndexForTests(usage);
+
+    let resolveFirst!: (val: AiWordInContextResult) => void;
+    let resolveSecond!: (val: AiWordInContextResult) => void;
+    vi.spyOn(aiGateway, 'explainWordInContext')
+      .mockImplementationOnce(
+        () =>
+          new Promise<AiWordInContextResult>((resolve) => {
+            resolveFirst = resolve;
+          })
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise<AiWordInContextResult>((resolve) => {
+            resolveSecond = resolve;
+          })
+      );
+
+    const onNotify = vi.fn();
+    root = createRoot(container);
+    await act(async () => {
+      root!.render(React.createElement(GlobalWordLookupLayer, { onNotify }));
+    });
+
+    // 1. Open first word ('occur') and click context AI -> pending Promise #1
+    await act(async () => {
+      openGlobalWordLookup('occurred', null, {
+        contextSentence: 'The unexpected power outage occurred during the final rehearsal.',
+      });
+      await new Promise((r) => setTimeout(r, 30));
+    });
+    const btn1 = document.body.querySelector(
+      '[data-lookup-ai-context-btn="true"]'
+    ) as HTMLButtonElement;
+    expect(btn1).not.toBeNull();
+    await act(async () => {
+      btn1.click();
+      await new Promise((r) => setTimeout(r, 20));
+    });
+
+    // 2. Rapidly switch to second word ('suggest') BEFORE Promise #1 resolves
+    await act(async () => {
+      openGlobalWordLookup('suggest', null, {
+        contextSentence: 'Recent clinical trials suggest a strong link between sleep and memory.',
+      });
+      await new Promise((r) => setTimeout(r, 30));
+    });
+    // Panel must immediately reset to idle
+    expect(document.body.querySelector('[data-lookup-ai-context-card="true"]')).toBeNull();
+
+    // Resolve stale Promise #1 for 'occur' -> MUST be discarded and never bleed into 'suggest' card!
+    await act(async () => {
+      resolveFirst({
+        pos: 'vi.',
+        contextualZh: '【旧词串词污染：突然发生】',
+        note: '旧词回调备注不应出现',
+      });
+      await new Promise((r) => setTimeout(r, 30));
+    });
+    expect(document.body.querySelector('[data-lookup-ai-context-card="true"]')).toBeNull();
+    expect(document.body.textContent).not.toContain('旧词串词污染');
+
+    // 3. Click context AI on 'suggest' (Promise #2), then close card before it resolves
+    const btn2 = document.body.querySelector(
+      '[data-lookup-ai-context-btn="true"]'
+    ) as HTMLButtonElement;
+    expect(btn2).not.toBeNull();
+    await act(async () => {
+      btn2.click();
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    const closeBtn = document.body.querySelector(
+      'button[aria-label="关闭查词卡"]'
+    ) as HTMLButtonElement;
+    await act(async () => {
+      closeBtn.click();
+      resolveSecond({
+        pos: 'vt.',
+        contextualZh: '【关层后滞后回调：表明】',
+        note: '关层后不应残留',
+      });
+      await new Promise((r) => setTimeout(r, 30));
+    });
+    expect(document.body.querySelector('[data-word-lookup-card="true"]')).toBeNull();
+
+    // Re-open 'suggest' -> must start fresh in idle state with zero leftover card
+    await act(async () => {
+      openGlobalWordLookup('suggest', null, {
+        contextSentence: 'Recent clinical trials suggest a strong link between sleep and memory.',
+      });
+      await new Promise((r) => setTimeout(r, 30));
+    });
+    expect(document.body.querySelector('[data-lookup-ai-context-card="true"]')).toBeNull();
+    expect(document.body.textContent).not.toContain('关层后滞后回调');
+  });
+
+  it('persists [本句语境] explanation exclusively into FSRS back-of-card snapshot.detail and never leaks into front snapshot.prompt', async () => {
+    const dict = readJson<LookupDictPack>(path.join(PACKS_DIR, 'lookup_dict.json'));
+    const usage = readJson<V8WordUsageIndexPack>(path.join(V8_DIR, 'word_usage_index.json'));
+    injectLookupDictForTests(dict);
+    injectRootLookupIndexForTests({ packId: 'test', version: '1', families: {}, entries: {} });
+    injectWordUsageIndexForTests(usage);
+
+    vi.spyOn(aiGateway, 'explainWordInContext').mockResolvedValue({
+      pos: 'vt.',
+      contextualZh: '兼顾；顺应（多元诉求）',
+      note: '此处非提供住宿，accommodate diverse needs 表顺应不同需求',
+    });
+
+    const onNotify = vi.fn();
+    root = createRoot(container);
+    await act(async () => {
+      root!.render(React.createElement(GlobalWordLookupLayer, { onNotify }));
+    });
+
+    const targetWord = dict.entries.accommodate ? 'accommodate' : 'suggest';
+    const sentence =
+      targetWord === 'accommodate'
+        ? 'The new urban plan aims to accommodate diverse community needs.'
+        : 'The new urban survey tends to suggest diverse community needs.';
+
+    await act(async () => {
+      openGlobalWordLookup(targetWord, null, {
+        contextSentence: sentence,
+        sourceLabel: '雅思阅读',
+      });
+      await new Promise((r) => setTimeout(r, 30));
+    });
+
+    const aiBtn = document.body.querySelector(
+      '[data-lookup-ai-context-btn="true"]'
+    ) as HTMLButtonElement;
+    expect(aiBtn).not.toBeNull();
+    await act(async () => {
+      aiBtn.click();
+      await new Promise((r) => setTimeout(r, 40));
+    });
+    expect(document.body.querySelector('[data-lookup-ai-context-card="true"]')).not.toBeNull();
+
+    // Enroll into FSRS deck
+    const enrollBtn = Array.from(
+      document.body.querySelectorAll('[data-word-lookup-card="true"] button')
+    ).find((b) => b.textContent?.includes('收入复习本')) as HTMLButtonElement | undefined;
+    expect(enrollBtn).toBeDefined();
+    await act(async () => {
+      enrollBtn!.click();
+      await new Promise((r) => setTimeout(r, 40));
+    });
+
+    const saved = await db.fsrsCards
+      .where('[cardType+itemId]')
+      .equals(['vocab', `lookup_vocab:${targetWord}`])
+      .first();
+    expect(saved).toBeDefined();
+    // Back of card (`snapshot.detail`) MUST contain `[本句语境]` with pos, contextualZh, and note
+    expect(saved?.snapshot.detail).toContain(
+      '[本句语境] vt. 兼顾；顺应（多元诉求）（此处非提供住宿，accommodate diverse needs 表顺应不同需求）'
+    );
+    // Front of card (`snapshot.prompt`) MUST strictly remain the bare word with zero spoilers
+    expect(saved?.snapshot.prompt).toBe(targetWord);
+    expect(saved?.snapshot.prompt).not.toContain('兼顾；顺应');
+    expect(saved?.snapshot.prompt).not.toContain('此处非提供住宿');
+    expect(saved?.snapshot.prompt).not.toContain('[本句语境]');
   });
 });

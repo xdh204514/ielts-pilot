@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import {
   BookPlus,
   Check,
@@ -9,6 +9,8 @@ import {
   Sparkles,
   Volume2,
 } from 'lucide-react';
+import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { AiEngineBadge } from '../../components/AiEngineBadge';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -29,14 +31,22 @@ import {
 } from '../../engine/sentenceBuilderEngine';
 import { playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
 import { countWritingWords } from '../../engine/writingCheck';
+import { useAiCapabilityStatus } from '../../hooks/useAiCapabilityStatus';
 import {
   aiGateway,
   compileFlexibleTargetPattern,
+  syncAiGatewayTransportWithAuth,
   type AiSentenceEvalResult,
 } from '../../services/aiGateway';
 import { getTrackDescriptor } from '../../tracks/registry';
 import type { ErrorTag } from '../../types/pack';
 import type { TrackTranslationPrompt, TrackTranslationSegment } from '../../types/v8';
+
+const QuickCloudAuthSheet = lazyWithRetry(() =>
+  import('../../components/QuickCloudAuthSheet').then((m) => ({
+    default: m.QuickCloudAuthSheet,
+  }))
+);
 
 export interface ParagraphTranslationBenchProps {
   trackId: 'cet4' | 'cet6';
@@ -349,6 +359,9 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
   const [aiEval, setAiEval] = useState<AiSentenceEvalResult | null>(null);
   const [reflowedAtomIds, setReflowedAtomIds] = useState<string[]>([]);
   const [enrolledKeys, setEnrolledKeys] = useState<Set<string>>(() => new Set());
+  const [quickAuthOpen, setQuickAuthOpen] = useState(false);
+
+  const aiStatus = useAiCapabilityStatus();
 
   useEffect(() => {
     setShowVocabScaffold(false);
@@ -359,6 +372,7 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
     setAiEval(null);
     setReflowedAtomIds([]);
     setEnrolledKeys(new Set());
+    setQuickAuthOpen(false);
   }, [activePrompt?.translationId]);
 
   if (!activePrompt) {
@@ -704,15 +718,86 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
       </div>
 
       {/* Post-Submission 15-Point 5-Tier Score + Reflow + Sentence-by-Sentence Alignment */}
-      {submitted && rubricEval && alignedResult && (
-        <div data-translation-review="true" className="space-y-4">
-          <div className="p-5 rounded-2xl border border-blue-500/35 bg-white dark:bg-slate-900 space-y-3 shadow-xs">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="space-y-1">
+      {submitted && rubricEval && alignedResult && (() => {
+        const coveredSegmentCount = alignedResult.filter(
+          (s) => countWritingWords(s.userSegmentEn) >= 4
+        ).length;
+        const totalPatternCount = alignedResult.reduce(
+          (acc, s) => acc + s.segment.keyPatterns.length,
+          0
+        );
+        const matchedPatternCount = alignedResult.reduce(
+          (acc, s) => acc + s.matchedPatterns.length,
+          0
+        );
+        const totalRedlineCount = alignedResult.reduce(
+          (acc, s) => acc + s.redlines.length,
+          0
+        );
+
+        return (
+          <div data-translation-review="true" className="space-y-4">
+            <div className="p-5 rounded-2xl border border-indigo-500/30 bg-white dark:bg-slate-900 space-y-3.5 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80 dark:border-slate-800">
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  双层评阅诊断报告（本地初筛 + 15 分制五档精批）
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <AiEngineBadge
+                    status={aiStatus}
+                    onClickUnlock={() => setQuickAuthOpen(true)}
+                  />
+                  {aiEval?.clipboardPrompt && (
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyPrompt()}
+                      className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold inline-flex items-center gap-1 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>复制外部精批指令</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Upper Layer: <1ms Local Keyword Coverage & Grammar Redline Pre-screen */}
+              <div
+                data-translation-local-layer="true"
+                className="p-3 rounded-xl bg-[var(--surface-inset,#f1f5f9)] dark:bg-[var(--surface-inset,rgba(30,41,59,0.52))] flex flex-wrap items-center justify-between gap-2 text-xs"
+              >
+                <span className="font-bold text-slate-700 dark:text-slate-200">
+                  第 1 层 · &lt;1ms 本地关键词与语法红线初筛
+                </span>
+                <div className="flex flex-wrap items-center gap-2 font-mono tabular-nums">
+                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold">
+                    分句对齐 {coveredSegmentCount}/{alignedResult.length}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold">
+                    句干命中 {matchedPatternCount}/{totalPatternCount}
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 rounded-md font-semibold ${
+                      totalRedlineCount === 0
+                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                    }`}
+                  >
+                    {totalRedlineCount === 0
+                      ? '0 处句法红线'
+                      : `拦截 ${totalRedlineCount} 处句法红线`}
+                  </span>
+                </div>
+              </div>
+
+              {/* Lower Layer: 15-Pt 5-Tier AI / Hybrid Rubric Evaluation & Minimal Word-level Diff */}
+              <div
+                data-translation-ai-layer="true"
+                className="p-3.5 rounded-xl bg-indigo-500/6 dark:bg-indigo-950/25 border border-indigo-500/20 space-y-2.5"
+              >
                 <div className="flex flex-wrap items-center gap-2">
                   <span
                     data-translation-score15="true"
-                    className="px-3 py-1 rounded-xl bg-blue-600 text-white font-mono text-base font-extrabold"
+                    className="px-3 py-1 rounded-xl bg-indigo-600 text-white font-mono text-base font-extrabold tabular-nums"
                   >
                     {rubricEval.score15} / 15 分
                   </span>
@@ -723,94 +808,130 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
                     {rubricEval.tierTitleZh}
                   </span>
                   {aiEval && (
-                    <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px]">
-                      诊断源：{aiEval.sourceLabel}
+                    <span className="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 font-mono text-[11px] font-semibold">
+                      第 2 层精批源：{aiEval.sourceLabel}
                     </span>
                   )}
                 </div>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-6">
                   {rubricEval.tierCommentZh}
                 </p>
+
                 {aiEval?.feedbackZh && (
-                  <p className="text-xs text-indigo-700 dark:text-indigo-300 font-medium whitespace-pre-line">
-                    💡 句法与表达点评：{aiEval.feedbackZh}
+                  <p className="text-xs sm:text-sm text-indigo-800 dark:text-indigo-200 font-medium leading-6 whitespace-pre-line">
+                    句法与表达精批：{aiEval.feedbackZh}
                   </p>
                 )}
-              </div>
 
-              {aiEval?.clipboardPrompt && (
-                <button
-                  type="button"
-                  onClick={() => void handleCopyPrompt()}
-                  className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold inline-flex items-center gap-1"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>复制外部精批指令</span>
-                </button>
-              )}
-            </div>
-
-            {reflowedAtomIds.length > 0 && (
-              <div
-                data-translation-reflow-atoms="true"
-                className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center gap-1.5 text-xs"
-              >
-                <span className="font-bold text-amber-800 dark:text-amber-300">
-                  🔗 错因已自动回流英语基础工坊（L2 语法/词块补洞）：
-                </span>
-                {reflowedAtomIds.map((aid) =>
-                  onOpenClinicAtom ? (
-                    <button
-                      key={aid}
-                      type="button"
-                      onClick={() => onOpenClinicAtom(aid)}
-                      className="px-2.5 py-0.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-900 dark:text-amber-200 font-mono text-[11px] font-bold"
-                    >
-                      {aid} →
-                    </button>
-                  ) : (
-                    <span
-                      key={aid}
-                      className="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-900 dark:text-amber-200 font-mono text-[11px]"
-                    >
-                      {aid}
-                    </span>
-                  )
+                {aiEval?.minimalDiff && aiEval.minimalDiff.length > 0 && (
+                  <div
+                    data-translation-minimal-diff="true"
+                    className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-500/20 space-y-1.5"
+                  >
+                    <div className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                      最小词级 Diff 润色对照（红删绿增）：
+                    </div>
+                    <div className="font-serif text-sm leading-relaxed flex flex-wrap gap-1.5">
+                      {aiEval.minimalDiff.map((seg, dIdx) => (
+                        <span
+                          key={`${seg.op}_${dIdx}`}
+                          data-translation-diff-op={seg.op}
+                          className={
+                            seg.op === 'delete'
+                              ? 'px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through'
+                              : seg.op === 'insert'
+                                ? 'px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-semibold underline decoration-emerald-500'
+                                : 'text-slate-800 dark:text-slate-100'
+                          }
+                        >
+                          {seg.text}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
-            )}
 
-            {/* One-click FSRS enrollment for key vocabulary chunks in post-submit summary */}
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
-              <div className="text-xs font-extrabold text-slate-700 dark:text-slate-200 flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-                <span>本篇必背核心词伙（一键加入 FSRS 词块库）：</span>
+              {reflowedAtomIds.length > 0 && (
+                <div
+                  data-translation-reflow-atoms="true"
+                  className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center gap-1.5 text-xs"
+                >
+                  <span className="font-bold text-amber-800 dark:text-amber-300">
+                    🔗 错因已自动回流英语基础工坊（L2 语法/词块补洞）：
+                  </span>
+                  {reflowedAtomIds.map((aid) =>
+                    onOpenClinicAtom ? (
+                      <button
+                        key={aid}
+                        type="button"
+                        onClick={() => onOpenClinicAtom(aid)}
+                        className="px-2.5 py-0.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-900 dark:text-amber-200 font-mono text-[11px] font-bold"
+                      >
+                        {aid} →
+                      </button>
+                    ) : (
+                      <span
+                        key={aid}
+                        className="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-900 dark:text-amber-200 font-mono text-[11px]"
+                      >
+                        {aid}
+                      </span>
+                    )
+                  )}
+                </div>
+              )}
+
+              {/* One-click FSRS enrollment for key vocabulary chunks in post-submit summary */}
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                <div className="text-xs font-extrabold text-slate-700 dark:text-slate-200 flex items-center gap-1">
+                  <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                  <span>本篇必背核心词伙（一键加入 FSRS 词块库）：</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {activePrompt.vocabularyScaffold.map((chunk, idx) => {
+                    const enrolled = enrolledKeys.has(`chunk:${chunk.phrase}`);
+                    return (
+                      <button
+                        key={chunk.phrase}
+                        type="button"
+                        data-post-enroll-trans-chunk={idx}
+                        disabled={enrolled}
+                        onClick={() => void handleEnrollScaffoldChunk(chunk.phrase, chunk.zh, idx)}
+                        className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
+                          enrolled
+                            ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                            : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-blue-500'
+                        }`}
+                      >
+                        {enrolled ? <Check className="w-3.5 h-3.5" /> : <BookPlus className="w-3.5 h-3.5" />}
+                        <span className="font-mono">{chunk.phrase}</span>
+                        <span className="text-slate-500 font-normal">({chunk.zh})</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {activePrompt.vocabularyScaffold.map((chunk, idx) => {
-                  const enrolled = enrolledKeys.has(`chunk:${chunk.phrase}`);
-                  return (
-                    <button
-                      key={chunk.phrase}
-                      type="button"
-                      data-post-enroll-trans-chunk={idx}
-                      disabled={enrolled}
-                      onClick={() => void handleEnrollScaffoldChunk(chunk.phrase, chunk.zh, idx)}
-                      className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
-                        enrolled
-                          ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                          : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-blue-500'
-                      }`}
-                    >
-                      {enrolled ? <Check className="w-3.5 h-3.5" /> : <BookPlus className="w-3.5 h-3.5" />}
-                      <span className="font-mono">{chunk.phrase}</span>
-                      <span className="text-slate-500 font-normal">({chunk.zh})</span>
-                    </button>
-                  );
-                })}
-              </div>
+
+              {!aiStatus.hasLiveAi && (
+                <div
+                  data-translation-unlock-ai-hint="true"
+                  className="pt-2 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300"
+                >
+                  <span>当前由离线确定性引擎完成 15 分制初筛，登录免费云账号可免 Key 开启官方 gemini-3-flash 档位精批与最小词级润色。</span>
+                  <button
+                    type="button"
+                    data-translation-quick-login-btn="true"
+                    onClick={() => setQuickAuthOpen(true)}
+                    className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
+                    <span>10 秒原页登录解锁 →</span>
+                  </button>
+                </div>
+              )}
             </div>
-          </div>
 
           {/* Sentence-by-Sentence Alignment Cards */}
           <div className="space-y-3">
@@ -929,6 +1050,21 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
             })}
           </div>
         </div>
+        );
+      })()}
+
+      {quickAuthOpen && (
+        <Suspense fallback={null}>
+          <QuickCloudAuthSheet
+            open={quickAuthOpen}
+            onClose={() => setQuickAuthOpen(false)}
+            onNotify={onNotify}
+            onAuthenticated={() => {
+              syncAiGatewayTransportWithAuth();
+            }}
+            contextHint="登录后本篇译文与分句诊断结果原页完整保留，可立即启用官方 15 分制五档 AI 精批。"
+          />
+        </Suspense>
       )}
     </div>
   );

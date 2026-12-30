@@ -354,7 +354,10 @@ export const ParagraphMatchingPlayer: React.FC<ParagraphMatchingPlayerProps> = (
               </div>
             )}
 
-            <div className="space-y-3">
+            <div
+              data-no-context-ai={!submitted ? 'true' : undefined}
+              className="space-y-3"
+            >
               {gradedStatements.map(({ st, picked, expected, isCorrect, atomIds }) => {
                 const isHighlighted = highlightedStatementId === st.statementId;
                 return (

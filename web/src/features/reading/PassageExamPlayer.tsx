@@ -842,7 +842,10 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
 
           {/* Headings Reference Box for Full 800w Passages with passage-wide List of Headings */}
           {passage.headingsBank && passage.headingsBank.length > 0 && (
-            <div className="p-3.5 rounded-2xl border border-indigo-500/25 bg-indigo-50/50 dark:bg-indigo-950/20 space-y-1.5 text-xs">
+            <div
+              data-no-context-ai={!submission ? 'true' : undefined}
+              className="p-3.5 rounded-2xl border border-indigo-500/25 bg-indigo-50/50 dark:bg-indigo-950/20 space-y-1.5 text-xs"
+            >
               <div className="font-extrabold text-indigo-800 dark:text-indigo-200">
                 📑 段落主旨备选标题池（List of Headings · 含干扰项）：
               </div>
@@ -860,7 +863,10 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
           )}
 
           {/* Question Cards */}
-          <div className="space-y-3.5">
+          <div
+            data-no-context-ai={!submission ? 'true' : undefined}
+            className="space-y-3.5"
+          >
             {normalizedQuestions.map((q, qIdx) => {
               const outcome = submission?.outcomes[qIdx];
               const isFocused = focusedReviewQid === q.questionId;

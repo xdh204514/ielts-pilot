@@ -1,6 +1,8 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { ArrowRight, ClipboardList, Cloud, Sparkles } from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
+import { AiEngineBadge } from '../components/AiEngineBadge';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -19,30 +21,39 @@ import { runLocalWritingCheck } from '../engine/writingCheck';
 import { DictoglossPlayer } from '../features/writing/DictoglossPlayer';
 import { WritingRevisionLoopPanel } from '../features/writing/WritingRevisionLoopPanel';
 import { getWritingRevisionPairs } from '../engine/writingRevisionLoop';
-
-const WritingRevisionDiffGroup = lazyWithRetry(() =>
-  import('../features/writing/WritingRevisionDiffGroup').then((m) => ({
-    default: m.WritingRevisionDiffGroup,
-  }))
-);
+import {
+  getAiCapabilityStatusSnapshot,
+  useAiCapabilityStatus,
+} from '../hooks/useAiCapabilityStatus';
 import {
   buildEssayReviewPromptForClipboard,
-  isByokConfigured,
   parseDirtyEssayReviewText,
   runDirectApiEssayReview,
 } from '../providers/aiCoach';
 import {
   aiGateway,
+  syncAiGatewayTransportWithAuth,
   TutorFallbackRequiredError,
   type AiWritingEvalResult,
 } from '../services/aiGateway';
-import { isCloudAuthenticated } from '../sync/authClient';
 import {
   AiEssayReviewSchema,
   type AiEssayReview,
   type WritingDraftRecord,
   type WritingItem,
 } from '../types/pack';
+
+const WritingRevisionDiffGroup = lazyWithRetry(() =>
+  import('../features/writing/WritingRevisionDiffGroup').then((m) => ({
+    default: m.WritingRevisionDiffGroup,
+  }))
+);
+
+const QuickCloudAuthSheet = lazyWithRetry(() =>
+  import('../components/QuickCloudAuthSheet').then((m) => ({
+    default: m.QuickCloudAuthSheet,
+  }))
+);
 
 const WRITING_ARCHETYPE_LABELS: Record<string, string> = {
   transport_trends: '折线图',
@@ -164,9 +175,13 @@ export const WritingView: React.FC<WritingViewProps> = ({
   const [review, setReview] = useState<AiEssayReview | null>(null);
   const [reviewLoading, setReviewLoading] = useState(false);
   const [showClipboardDrawer, setShowClipboardDrawer] = useState(false);
+  const [quickAuthOpen, setQuickAuthOpen] = useState(false);
   const [dirtyReviewInput, setDirtyReviewInput] = useState('');
   const [addedCollocs, setAddedCollocs] = useState<Record<string, boolean>>({});
   const [revisionLoopOpen, setRevisionLoopOpen] = useState(false);
+  const revisionLoopAnchorRef = useRef<HTMLDivElement | null>(null);
+
+  const aiStatus = useAiCapabilityStatus();
 
   const [secondsLeft, setSecondsLeft] = useState(taskType === 'task1' ? 1200 : 2400);
   const [timerRunning, setTimerRunning] = useState(false);
@@ -290,6 +305,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
     setShowScaffold(false);
     setShowCollocations(false);
     setRevisionLoopOpen(false);
+    setQuickAuthOpen(false);
   }, [taskType, currentPrompt?.itemId]);
 
   useEffect(() => {
@@ -414,51 +430,71 @@ export const WritingView: React.FC<WritingViewProps> = ({
       onNotify('请先写一段英文正文再提交考官批改');
       return;
     }
-    const useByok = isByokConfigured();
-    const useCloud = !useByok && isCloudAuthenticated();
-    if (!useByok && !useCloud) {
+    const cap = getAiCapabilityStatusSnapshot();
+    if (!cap.hasLiveAi) {
       setShowClipboardDrawer(true);
-      onNotify('默认使用免 Key 网页 AI 辅助批改（已打开复制粘贴面板）');
+      onNotify(
+        cap.effectiveEngine === 'byok_locked'
+          ? '个人密钥待解锁：可 10 秒登录云账号免 Key 一键精批，或使用下方网页 AI 辅助批改'
+          : '默认使用免 Key 网页 AI 辅助批改（或 10 秒原页登录云账号一键考官精批）'
+      );
       return;
     }
+
+    const evaluateViaGateway = async (): Promise<boolean> => {
+      const res = await aiGateway.evaluateWriting({
+        trackId: 'ielts',
+        rubricId: 'ielts_band9_v1',
+        taskType: currentPrompt.taskType,
+        promptText: currentPrompt.prompt,
+        visualSummary: currentPrompt.trTrapAlert,
+        draftText: essayText,
+      });
+      const resolvedReview = resolveIeltsEssayReviewFromGateway(res);
+      if (resolvedReview) {
+        await persistReview(resolvedReview);
+        setShowClipboardDrawer(false);
+        playSuccessDing();
+        onNotify(
+          res.feedbackZh
+            ? `${res.feedbackZh}（预估总分 Band ${resolvedReview.overallBand}）`
+            : `四维考官精批完成（预估总分 Band ${resolvedReview.overallBand}）`
+        );
+        return true;
+      }
+      setShowClipboardDrawer(true);
+      onNotify(
+        res.feedbackZh || '云端暂未返回完整四维评分结构，已打开免 Key 网页 AI 批改面板'
+      );
+      return false;
+    };
+
     setReviewLoading(true);
     try {
-      if (useCloud) {
-        const res = await aiGateway.evaluateWriting({
-          trackId: 'ielts',
-          rubricId: 'ielts_band9_v1',
-          taskType: currentPrompt.taskType,
-          promptText: currentPrompt.prompt,
-          visualSummary: currentPrompt.trTrapAlert,
-          draftText: essayText,
-        });
-        const resolvedReview = resolveIeltsEssayReviewFromGateway(res);
-        if (resolvedReview) {
-          await persistReview(resolvedReview);
-          playSuccessDing();
-          onNotify(
-            res.feedbackZh
-              ? `${res.feedbackZh}（预估总分 Band ${resolvedReview.overallBand}）`
-              : `四维考官精批完成（预估总分 Band ${resolvedReview.overallBand}）`
-          );
-        } else {
-          setShowClipboardDrawer(true);
-          onNotify(
-            res.feedbackZh || '云端暂未返回完整四维评分结构，已打开免 Key 网页 AI 批改面板'
-          );
-        }
+      if (cap.effectiveEngine === 'cloud_official') {
+        await evaluateViaGateway();
         return;
       }
 
-      const res = await runDirectApiEssayReview({
-        taskType: currentPrompt.taskType,
-        promptText: currentPrompt.prompt,
-        trTrapAlert: currentPrompt.trTrapAlert,
-        essayText,
-      });
-      await persistReview(res);
-      playSuccessDing();
-      onNotify(`四维考官精批完成（预估总分 Band ${res.overallBand}）`);
+      // cap.effectiveEngine === 'byok_unlocked'
+      try {
+        const res = await runDirectApiEssayReview({
+          taskType: currentPrompt.taskType,
+          promptText: currentPrompt.prompt,
+          trTrapAlert: currentPrompt.trTrapAlert,
+          essayText,
+        });
+        await persistReview(res);
+        setShowClipboardDrawer(false);
+        playSuccessDing();
+        onNotify(`四维考官精批完成（预估总分 Band ${res.overallBand}）`);
+      } catch (byokErr) {
+        if (cap.isCloudLoggedIn) {
+          await evaluateViaGateway();
+          return;
+        }
+        throw byokErr;
+      }
     } catch (err) {
       if (err instanceof TutorFallbackRequiredError) {
         setShowClipboardDrawer(true);
@@ -655,8 +691,12 @@ export const WritingView: React.FC<WritingViewProps> = ({
                       <span className="text-slate-400 text-xs">草稿 · {d.wordCount} 词</span>
                     )}
                   </div>
-                  <div className="text-sm font-bold">{d.promptTitle}</div>
-                  <p className="text-slate-500 line-clamp-2 font-mono text-xs">{d.content}</p>
+                  <div className="text-sm font-bold truncate" title={d.promptTitle}>
+                    {d.promptTitle}
+                  </div>
+                  <p className="text-slate-500 line-clamp-2 font-mono text-xs" title={d.content}>
+                    {d.content}
+                  </p>
                 </button>
               ))}
             </div>
@@ -736,110 +776,9 @@ export const WritingView: React.FC<WritingViewProps> = ({
           )}
         </div>
       ) : (
-        <div className="lg:flex-1 lg:min-h-0 lg:flex lg:flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
-          {/* Topic Pill Strip & Exam Timer */}
-          <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shrink-0">
-            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-              {promptsByType.map((p, i) => (
-                <Tooltip
-                  key={p.itemId}
-                  side="bottom"
-                  maxWidthClass="max-w-sm"
-                  content={
-                    <div className="space-y-0.5">
-                      <div className="font-bold">
-                        题 {i + 1} · {p.title}
-                      </div>
-                      <div className="text-slate-300 line-clamp-2">{p.prompt}</div>
-                    </div>
-                  }
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedIdx(i)}
-                    className={`px-3 py-1.5 rounded-xl font-bold transition ${
-                      i === selectedIdx
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400'
-                    }`}
-                  >
-                    题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.archetypeTag || p.topicTag] || p.topicTag}
-                  </button>
-                </Tooltip>
-              ))}
-              <Tooltip side="bottom" maxWidthClass="max-w-md" content={currentPrompt.title}>
-                <span className="ml-1 font-bold text-slate-700 dark:text-slate-200 truncate max-w-[220px] sm:max-w-md xl:max-w-xl cursor-default">
-                  {currentPrompt.title}
-                </span>
-              </Tooltip>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setTimerRunning((r) => !r)}
-                className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono font-bold"
-              >
-                ⏱️ {mm}:{ss} {timerRunning ? '暂停' : '开始计时'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowScaffold((s) => !s)}
-                className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
-              >
-                💡 审题提示: {showScaffold ? '开' : '关'}
-              </button>
-              <button
-                type="button"
-                disabled={reviewLoading}
-                onClick={() => void handleApiReview()}
-                className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold"
-              >
-                {reviewLoading ? '批改中...' : '✨ 考官四维精批'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowClipboardDrawer((v) => !v)}
-                className="px-2.5 py-1.5 rounded-xl border border-blue-500/40 text-blue-600 dark:text-blue-400 font-semibold"
-              >
-                网页 AI 批改
-              </button>
-            </div>
-          </div>
-
-          {showClipboardDrawer && (
-            <div className="p-4 bg-blue-50/60 dark:bg-blue-950/20 border-b border-slate-200 dark:border-slate-800 space-y-2.5 text-xs sm:text-sm shrink-0">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-bold">使用任意免费网页 AI 批改（复制指令发给豆包 / Kimi / ChatGPT，再粘贴结果即可）</span>
-                <button
-                  type="button"
-                  onClick={() => void handleCopyExaminerPrompt()}
-                  className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold"
-                >
-                  1. 复制本文批改指令
-                </button>
-              </div>
-              <textarea
-                rows={4}
-                value={dirtyReviewInput}
-                onChange={(e) => setDirtyReviewInput(e.target.value)}
-                placeholder="2. 将 AI 回复的内容完整粘贴到这里..."
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 font-mono text-xs"
-              />
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => void handleApplyDirtyReview()}
-                  className="px-4 py-1.5 rounded-lg bg-emerald-600 text-white font-bold"
-                >
-                  生成四维评分报告
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* 1:1 Independent Viewport-Scroll Split Pane */}
-          <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
+        <div className="lg:flex-1 lg:min-h-0 flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
+          {/* 1:1 Independent Viewport-Scroll Split Pane (order-3 visually below header/drawer, DOM-first so chart SVG precedes toolbar icons) */}
+          <div className="order-3 lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
             <div className="lg:col-span-5 lg:h-full lg:overflow-y-auto p-5 space-y-4 text-sm">
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
                 <div className="font-academic-serif font-bold text-[15px] sm:text-base leading-relaxed">
@@ -1052,40 +991,87 @@ export const WritingView: React.FC<WritingViewProps> = ({
               </div>
 
               {wordCount >= 40 && (
-                <WritingRevisionLoopPanel
-                  promptId={currentPrompt.itemId}
-                  taskType={currentPrompt.taskType}
-                  promptTitle={currentPrompt.title}
-                  essayText={essayText}
-                  lessonId={activeLessonId}
-                  aiReview={review}
-                  onOpenChange={setRevisionLoopOpen}
-                  onSettled={(v2Content) => {
-                    cancelOrFlushPendingAutosave(false);
-                    const draftKey = activeLessonId
-                      ? `${currentPrompt.itemId}:${activeLessonId}`
-                      : currentPrompt.itemId;
-                    void db.writingDrafts.get(draftKey).then((latest) => {
-                      if (latest) {
-                        loadedDraftMetaRef.current = {
-                          draftId: latest.draftId,
-                          revision: latest.revision,
-                          parentDraftId: latest.parentDraftId,
-                          revisions: latest.revisions,
-                          trackId: latest.trackId,
-                          paragraphSubtype: latest.paragraphSubtype,
-                        };
-                      }
-                    });
-                    setEssayText(v2Content);
-                    setSaveStatus('一稿 (v1) 与二稿 (v2) 已存档');
-                  }}
-                  onNotify={onNotify}
-                />
+                <div
+                  ref={revisionLoopAnchorRef}
+                  className={
+                    review && !revisionLoopOpen
+                      ? 'rounded-2xl ring-2 ring-indigo-500/50 transition-shadow'
+                      : undefined
+                  }
+                >
+                  <WritingRevisionLoopPanel
+                    promptId={currentPrompt.itemId}
+                    taskType={currentPrompt.taskType}
+                    promptTitle={currentPrompt.title}
+                    essayText={essayText}
+                    lessonId={activeLessonId}
+                    aiReview={review}
+                    onOpenChange={setRevisionLoopOpen}
+                    onSettled={(v2Content) => {
+                      cancelOrFlushPendingAutosave(false);
+                      const draftKey = activeLessonId
+                        ? `${currentPrompt.itemId}:${activeLessonId}`
+                        : currentPrompt.itemId;
+                      void db.writingDrafts.get(draftKey).then((latest) => {
+                        if (latest) {
+                          loadedDraftMetaRef.current = {
+                            draftId: latest.draftId,
+                            revision: latest.revision,
+                            parentDraftId: latest.parentDraftId,
+                            revisions: latest.revisions,
+                            trackId: latest.trackId,
+                            paragraphSubtype: latest.paragraphSubtype,
+                          };
+                        }
+                      });
+                      setEssayText(v2Content);
+                      setSaveStatus('一稿 (v1) 与二稿 (v2) 已存档');
+                    }}
+                    onNotify={onNotify}
+                  />
+                </div>
               )}
 
               {review && (
                 <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 space-y-3 text-xs sm:text-sm">
+                  {!revisionLoopOpen && (
+                    <div
+                      data-writing-recommend-revision="true"
+                      className="p-3 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-2.5"
+                    >
+                      <div className="space-y-0.5">
+                        <div className="font-bold text-indigo-900 dark:text-indigo-200">
+                          推荐下一步：趁热进入二稿逐句改写对比（锁定初稿 v1，沉淀修改稿 v2）
+                        </div>
+                        <div className="text-xs text-indigo-700 dark:text-indigo-300">
+                          结合考官四维建议逐句打磨薄弱句，改完自动存入复习库「一二稿并排差异档案」。
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        data-writing-jump-revision-btn="true"
+                        onClick={() => {
+                          if (wordCount < 40) {
+                            onNotify('请先写满 40 词正文即可开启二稿逐句改写对比');
+                            return;
+                          }
+                          revisionLoopAnchorRef.current?.scrollIntoView?.({
+                            behavior: 'smooth',
+                            block: 'nearest',
+                          });
+                          const startBtn = Array.from(
+                            revisionLoopAnchorRef.current?.querySelectorAll('button') || []
+                          ).find((b) => b.textContent?.includes('开始二稿修改'));
+                          startBtn?.click();
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors shrink-0"
+                      >
+                        <span>进入二稿逐句改写对比</span>
+                        <ArrowRight className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
+                      </button>
+                    </div>
+                  )}
+
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400">
                       四项写作评分参考 · 预估总分 Band {review.overallBand}
@@ -1153,7 +1139,180 @@ export const WritingView: React.FC<WritingViewProps> = ({
               )}
             </div>
           </div>
+
+          {/* Topic Pill Strip & Exam Timer (order-1 visually pinned at top of desk card) */}
+          <div className="order-1 px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shrink-0">
+            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+              {promptsByType.map((p, i) => (
+                <Tooltip
+                  key={p.itemId}
+                  side="bottom"
+                  maxWidthClass="max-w-sm"
+                  content={
+                    <div className="space-y-0.5">
+                      <div className="font-bold">
+                        题 {i + 1} · {p.title}
+                      </div>
+                      <div className="text-slate-300 line-clamp-2" title={p.prompt}>
+                        {p.prompt}
+                      </div>
+                    </div>
+                  }
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIdx(i)}
+                    className={`px-3 py-1.5 rounded-xl font-bold transition ${
+                      i === selectedIdx
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400'
+                    }`}
+                  >
+                    题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.archetypeTag || p.topicTag] || p.topicTag}
+                  </button>
+                </Tooltip>
+              ))}
+              <Tooltip side="bottom" maxWidthClass="max-w-md" content={currentPrompt.title}>
+                <span
+                  title={currentPrompt.title}
+                  className="ml-1 font-bold text-slate-700 dark:text-slate-200 truncate max-w-[220px] sm:max-w-md xl:max-w-xl cursor-default"
+                >
+                  {currentPrompt.title}
+                </span>
+              </Tooltip>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setTimerRunning((r) => !r)}
+                className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono font-bold tabular-nums"
+              >
+                ⏱️ {mm}:{ss} {timerRunning ? '暂停' : '开始计时'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowScaffold((s) => !s)}
+                className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+              >
+                💡 审题提示: {showScaffold ? '开' : '关'}
+              </button>
+              <button
+                type="button"
+                data-writing-primary-ai-btn="true"
+                disabled={reviewLoading}
+                onClick={() => void handleApiReview()}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold transition-colors shadow-2xs"
+              >
+                <Sparkles className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+                <span>{reviewLoading ? 'AI 考官四维精批中...' : 'AI 考官四维精批'}</span>
+              </button>
+              <AiEngineBadge
+                status={aiStatus}
+                compact
+                onClickUnlock={() => setQuickAuthOpen(true)}
+              />
+              <button
+                type="button"
+                data-writing-clipboard-toggle="true"
+                onClick={() => setShowClipboardDrawer((v) => !v)}
+                title="打开免 Key 网页 AI 剪贴板批改辅助面板"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium transition-colors"
+              >
+                <ClipboardList className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+                <span>剪贴板辅助</span>
+              </button>
+            </div>
+          </div>
+
+          {showClipboardDrawer && (
+            <div className="order-2 p-4 bg-indigo-50/55 dark:bg-indigo-950/20 border-b border-slate-200 dark:border-slate-800 space-y-3 text-xs sm:text-sm shrink-0">
+              {!aiStatus.hasLiveAi ? (
+                <div
+                  data-writing-quick-auth-banner="true"
+                  className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-500/25 flex flex-wrap items-center justify-between gap-2.5"
+                >
+                  <div className="space-y-0.5">
+                    <div className="font-bold text-slate-900 dark:text-white">
+                      原页零丢稿连接官方 AI 考官（每日享 15 次免费四维精批）
+                    </div>
+                    <div className="text-xs text-slate-600 dark:text-slate-300">
+                      登录后当前草稿 100% 保留并可直接一键精批；不想登录也可继续使用下方网页 AI 复制粘贴。
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-writing-quick-auth-btn="true"
+                    onClick={() => setQuickAuthOpen(true)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition-colors shrink-0"
+                  >
+                    <Cloud className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+                    <span>10 秒原页登录云账号 · 免 Key 一键考官精批</span>
+                  </button>
+                </div>
+              ) : (
+                <div
+                  data-writing-live-ai-ready="true"
+                  className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-500/25 flex flex-wrap items-center justify-between gap-2.5"
+                >
+                  <span className="font-semibold text-indigo-800 dark:text-indigo-200">
+                    已就绪（{aiStatus.badgeLabel}）· 当前草稿完整保留，可直接一键发起考官四维精批：
+                  </span>
+                  <button
+                    type="button"
+                    disabled={reviewLoading}
+                    onClick={() => void handleApiReview()}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-semibold transition-colors"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
+                    <span>立即一键发起考官精批</span>
+                  </button>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-bold">使用任意免费网页 AI 批改（复制指令发给豆包 / Kimi / ChatGPT，再粘贴结果即可）</span>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyExaminerPrompt()}
+                  className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold"
+                >
+                  1. 复制本文批改指令
+                </button>
+              </div>
+              <textarea
+                rows={4}
+                value={dirtyReviewInput}
+                onChange={(e) => setDirtyReviewInput(e.target.value)}
+                placeholder="2. 将 AI 回复的内容完整粘贴到这里..."
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 font-mono text-xs"
+              />
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => void handleApplyDirtyReview()}
+                  className="px-4 py-1.5 rounded-lg bg-emerald-600 text-white font-bold"
+                >
+                  生成四维评分报告
+                </button>
+              </div>
+            </div>
+          )}
         </div>
+      )}
+
+      {quickAuthOpen && (
+        <Suspense fallback={null}>
+          <QuickCloudAuthSheet
+            open={quickAuthOpen}
+            onClose={() => setQuickAuthOpen(false)}
+            onNotify={onNotify}
+            onAuthenticated={() => {
+              syncAiGatewayTransportWithAuth();
+            }}
+            contextHint="登录后当前作文草稿 100% 原页保留，可立即免 Key 发起官方 gemini-3-flash 四维考官精批。"
+          />
+        </Suspense>
       )}
     </div>
   );

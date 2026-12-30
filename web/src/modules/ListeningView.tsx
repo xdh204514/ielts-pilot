@@ -370,12 +370,16 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
               >
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold truncate">{ch.title}</span>
+                    <span className="text-sm font-bold truncate" title={ch.title}>
+                      {ch.title}
+                    </span>
                     <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-500 shrink-0">
                       {st.total} 词
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 truncate">{ch.subtitle}</p>
+                  <p className="text-xs text-slate-500 truncate" title={ch.subtitle}>
+                    {ch.subtitle}
+                  </p>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0 text-xs">
@@ -522,7 +526,10 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
           >
             ← 章节地图
           </button>
-          <span className="font-bold text-slate-700 dark:text-slate-200 truncate max-w-[220px]">
+          <span
+            className="font-bold text-slate-700 dark:text-slate-200 truncate max-w-[220px]"
+            title={currentItem.chapterTitle}
+          >
             {currentItem.chapterTitle}
           </span>
         </div>
@@ -656,7 +663,10 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
 
         {/* Context Sentence Cloze Card (if present) */}
         {hasContext && (
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm sm:text-base font-medium leading-relaxed max-w-2xl mx-auto">
+          <div
+            data-no-context-ai={!showTargetLetters && !needsRetype ? 'true' : undefined}
+            className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm sm:text-base font-medium leading-relaxed max-w-2xl mx-auto"
+          >
             <div className="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 mb-1">
               审题字数要求：{currentItem.wordLimit}
             </div>

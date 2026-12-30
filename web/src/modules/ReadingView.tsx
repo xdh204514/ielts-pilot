@@ -15,7 +15,7 @@ import {
 } from '../db/db';
 import { formatUnifiedTopicLabel } from '../engine/semanticTokens';
 import { playErrorThud, playSuccessDing } from '../engine/soundEffects';
-import { openGlobalWordLookup } from '../engine/wordLookup';
+import { extractSentenceContainingWord, openGlobalWordLookup } from '../engine/wordLookup';
 import {
   classifyTfngMistakeTags,
   mergeUnifiedReadingPassages,
@@ -493,10 +493,16 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
                     #{String(pIdx + 1).padStart(2, '0')}
                   </span>
                   <div className="min-w-0">
-                    <div className="text-sm font-bold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                    <div
+                      className="text-sm font-bold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400"
+                      title={p.topic.split('·')[0].trim()}
+                    >
                       {p.topic.split('·')[0].trim()}
                     </div>
-                    <div className="text-xs text-slate-500 truncate font-academic-serif mt-0.5">
+                    <div
+                      className="text-xs text-slate-500 truncate font-academic-serif mt-0.5"
+                      title={p.statement}
+                    >
                       {p.statement}
                     </div>
                   </div>
@@ -641,7 +647,9 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
                   onPointerEnter={() => handleTokenPointerEnter(wIdx)}
                   onDoubleClick={(e) => {
                     e.stopPropagation();
-                    openGlobalWordLookup(tok, e.currentTarget.getBoundingClientRect());
+                    openGlobalWordLookup(tok, e.currentTarget.getBoundingClientRect(), {
+                      contextSentence: extractSentenceContainingWord(item.tokens.join(' '), tok),
+                    });
                   }}
                   className={tokenCls}
                 >
@@ -670,11 +678,17 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-academic-serif text-base font-bold leading-relaxed">
+            <div
+              data-no-context-ai={!settlement ? 'true' : undefined}
+              className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-academic-serif text-base font-bold leading-relaxed"
+            >
               {(idx % filtered.length) + 1}. <LookupText text={item.statement} />
             </div>
 
-            <div className="space-y-2 text-sm">
+            <div
+              data-no-context-ai={!settlement ? 'true' : undefined}
+              className="space-y-2 text-sm"
+            >
               {(['TRUE', 'FALSE', 'NOT GIVEN'] as const).map((opt) => {
                 const picked = settlement?.choice === opt;
                 const isAnswer = settlement && item.answer === opt;

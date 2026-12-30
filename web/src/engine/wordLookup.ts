@@ -51,6 +51,42 @@ export interface GlobalWordLookupPayload {
   contextSentence?: string;
   /** Human-readable module/source tag (e.g. '阅读工坊', 'BYOC 个人语料') */
   sourceLabel?: string;
+  /** Hide AI sentence-context explanation in unrevealed quiz stems/options to prevent whole-stem translation spoilers */
+  forbidContextAi?: boolean;
+}
+
+export const WORD_LOOKUP_USED_STORAGE_KEY = 'ielts_word_lookup_used_v9';
+export const WORD_LOOKUP_USED_EVENT = 'ielts-word-lookup-used';
+
+let memoryWordLookupUsedFallback = false;
+
+export function hasEverUsedWordLookup(): boolean {
+  if (typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function') {
+    try {
+      return localStorage.getItem(WORD_LOOKUP_USED_STORAGE_KEY) === '1';
+    } catch {
+      return memoryWordLookupUsedFallback;
+    }
+  }
+  return memoryWordLookupUsedFallback;
+}
+
+export function markWordLookupUsed(): void {
+  memoryWordLookupUsedFallback = true;
+  if (typeof localStorage !== 'undefined' && typeof localStorage.setItem === 'function') {
+    try {
+      localStorage.setItem(WORD_LOOKUP_USED_STORAGE_KEY, '1');
+    } catch {
+      // Retain in-memory fallback if storage is unavailable
+    }
+  }
+  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+    try {
+      window.dispatchEvent(new CustomEvent(WORD_LOOKUP_USED_EVENT));
+    } catch {
+      // Ignore environments without CustomEvent support
+    }
+  }
 }
 
 type LookupOpenListener = (payload: GlobalWordLookupPayload) => void;
@@ -142,7 +178,7 @@ export function inferLookupSourceLabelFromContext(
 export function openGlobalWordLookup(
   rawWord: string,
   rect?: DOMRect | GlobalWordLookupPayload['anchorRect'] | null,
-  meta?: { contextSentence?: string; sourceLabel?: string }
+  meta?: { contextSentence?: string; sourceLabel?: string; forbidContextAi?: boolean }
 ): void {
   const cleaned = sanitizeLookupToken(rawWord);
   if (!cleaned) return;
@@ -162,6 +198,7 @@ export function openGlobalWordLookup(
       anchorRect,
       contextSentence: meta?.contextSentence,
       sourceLabel: meta?.sourceLabel,
+      forbidContextAi: meta?.forbidContextAi,
     });
   }
 }

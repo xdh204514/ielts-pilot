@@ -15,6 +15,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { AiEngineBadge } from '../../components/AiEngineBadge';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
 import {
@@ -34,10 +35,20 @@ import {
   evaluateSentenceBuilderInput,
   type SentenceBuilderEvalResult,
 } from '../../engine/sentenceBuilderEngine';
-import { aiGateway, type AiSentenceEvalResult } from '../../services/aiGateway';
+import { useAiCapabilityStatus } from '../../hooks/useAiCapabilityStatus';
+import {
+  aiGateway,
+  syncAiGatewayTransportWithAuth,
+  type AiSentenceEvalResult,
+} from '../../services/aiGateway';
 import type { V8SentenceBuilderPack } from '../../types/v8';
 
 const InlineShadowRecorder = lazyWithRetry(() => import('../../components/InlineShadowRecorder'));
+const QuickCloudAuthSheet = lazyWithRetry(() =>
+  import('../../components/QuickCloudAuthSheet').then((m) => ({
+    default: m.QuickCloudAuthSheet,
+  }))
+);
 
 export interface SentenceBuilderViewProps {
   /** Optional pre-injected pack (used by unit tests) */
@@ -89,8 +100,11 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
   const [aiEvalResult, setAiEvalResult] = useState<AiSentenceEvalResult | null>(null);
   const [aiEvalLoading, setAiEvalLoading] = useState(false);
   const [showShadowRecorder, setShowShadowRecorder] = useState(false);
+  const [quickAuthOpen, setQuickAuthOpen] = useState(false);
   const sessionPracticedIdsRef = useRef<Set<string>>(new Set());
   const evalReqSeqRef = useRef(0);
+
+  const aiStatus = useAiCapabilityStatus();
 
   const rawProfile = useLiveQuery(() => db.profile.get('singleton'), []);
   const activeTrackId = hydrateProfileV9Defaults(rawProfile).activeTrackId || 'ielts';
@@ -138,6 +152,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
       setAiEvalResult(null);
       setAiEvalLoading(false);
       setShowShadowRecorder(false);
+      setQuickAuthOpen(false);
       evalReqSeqRef.current += 1;
     }
   }, [initialGroupId, pack]);
@@ -188,6 +203,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
     setAiEvalResult(null);
     setAiEvalLoading(false);
     setShowShadowRecorder(false);
+    setQuickAuthOpen(false);
   };
 
   const handleSubmit = async (giveUp = false) => {
@@ -582,13 +598,19 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
           <div data-sb-reveal-panel="true" className="space-y-4 pt-2 border-t border-slate-100 dark:border-slate-800 animate-fade-up">
             {/* 3-Tier Local Skeleton Feedback */}
             <div className={`p-4 rounded-2xl border space-y-1.5 text-xs sm:text-sm ${TIER_STYLES[evalResult.tier].box}`}>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold ${TIER_STYLES[evalResult.tier].badge}`}>
-                  {evalResult.label}
-                </span>
-                <span className="font-mono text-xs font-bold">
-                  考察骨架：{currentItem.keySkeleton}
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold ${TIER_STYLES[evalResult.tier].badge}`}>
+                    {evalResult.label}
+                  </span>
+                  <span className="font-mono text-xs font-bold">
+                    考察骨架：{currentItem.keySkeleton}
+                  </span>
+                </div>
+                <AiEngineBadge
+                  status={aiStatus}
+                  onClickUnlock={() => setQuickAuthOpen(true)}
+                />
               </div>
               <p className="text-xs leading-relaxed opacity-95">{evalResult.summary}</p>
             </div>
@@ -696,38 +718,78 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                     {aiEvalResult.minimalDiff.length > 0 && (
                       <div
                         data-sb-minimal-diff="true"
-                        className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-serif text-sm leading-relaxed flex flex-wrap gap-1.5"
+                        className={`p-3 rounded-xl bg-white dark:bg-slate-900 border space-y-1.5 ${
+                          aiStatus.hasLiveAi
+                            ? 'border-indigo-500/40 ring-1 ring-indigo-500/20'
+                            : 'border-slate-200 dark:border-slate-800'
+                        }`}
                       >
-                        {aiEvalResult.minimalDiff.map((seg, idx) => (
-                          <span
-                            key={`${seg.op}_${idx}`}
-                            data-diff-op={seg.op}
-                            className={
-                              seg.op === 'delete'
-                                ? 'px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through'
-                                : seg.op === 'insert'
-                                  ? 'px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-semibold underline decoration-emerald-500'
-                                  : 'text-slate-800 dark:text-slate-100'
-                            }
-                          >
-                            {seg.text}
+                        <div className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
+                          <Sparkles className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
+                          <span>
+                            {aiStatus.hasLiveAi
+                              ? 'AI 最小差异润色对照（红删绿增 · 保留原句立意）'
+                              : '参考句最小词级差异对照（红删绿增）'}
                           </span>
-                        ))}
+                        </div>
+                        <div className="font-serif text-sm leading-relaxed flex flex-wrap gap-1.5">
+                          {aiEvalResult.minimalDiff.map((seg, idx) => (
+                            <span
+                              key={`${seg.op}_${idx}`}
+                              data-diff-op={seg.op}
+                              className={
+                                seg.op === 'delete'
+                                  ? 'px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through'
+                                  : seg.op === 'insert'
+                                    ? 'px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-semibold underline decoration-emerald-500'
+                                    : 'text-slate-800 dark:text-slate-100'
+                              }
+                            >
+                              {seg.text}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     )}
 
                     {aiEvalResult.clinicAtomIds.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-[11px] font-bold text-slate-500">诊断建议复习：</span>
+                        <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                          工坊靶向补洞建议：
+                        </span>
                         {aiEvalResult.clinicAtomIds.map((id) => (
                           <span
                             key={id}
                             data-sb-ai-atom={id}
-                            className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-indigo-400/35 font-mono text-[11px]"
+                            className={`px-2.5 py-0.5 rounded-lg border font-mono text-[11px] font-semibold ${
+                              aiStatus.hasLiveAi
+                                ? 'bg-indigo-500/12 border-indigo-500/35 text-indigo-800 dark:text-indigo-200'
+                                : 'bg-white dark:bg-slate-900 border-indigo-400/35 text-slate-700 dark:text-slate-200'
+                            }`}
                           >
                             {id}
                           </span>
                         ))}
+                      </div>
+                    )}
+
+                    {!aiStatus.hasLiveAi && (
+                      <div
+                        data-sb-unlock-ai-hint="true"
+                        className="pt-2 border-t border-indigo-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300"
+                      >
+                        <span>
+                          当前为本地确定性句法红线与参考比对；登录免费云账号可免 Key 解锁官方 AI 结合你原句的最小差异润色。
+                        </span>
+                        <button
+                          type="button"
+                          data-sb-quick-login-btn="true"
+                          onClick={() => setQuickAuthOpen(true)}
+                          className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
+                        >
+                          <Sparkles className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
+                          <span>10 秒原页登录解锁 →</span>
+                        </button>
                       </div>
                     )}
                   </>
@@ -900,6 +962,20 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
           </div>
         </div>
       </div>
+
+      {quickAuthOpen && (
+        <Suspense fallback={null}>
+          <QuickCloudAuthSheet
+            open={quickAuthOpen}
+            onClose={() => setQuickAuthOpen(false)}
+            onNotify={onNotify}
+            onAuthenticated={() => {
+              syncAiGatewayTransportWithAuth();
+            }}
+            contextHint="登录后留在当前微造句题不丢输入，开启官方 gemini-3-flash 句级最小差异精批。"
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

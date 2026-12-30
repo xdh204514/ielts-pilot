@@ -1,5 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { Sparkles } from 'lucide-react';
+import { lazyWithRetry } from '../app/lazyWithRetry';
+import { AiEngineBadge } from './AiEngineBadge';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -8,13 +11,21 @@ import {
   recordMistakeEvent,
 } from '../db/db';
 import { buildOrUpdateDailyPlan } from '../engine/localPlannerL0';
-import { aiGateway } from '../services/aiGateway';
+import { useAiCapabilityStatus } from '../hooks/useAiCapabilityStatus';
+import { aiGateway, syncAiGatewayTransportWithAuth } from '../services/aiGateway';
 import { getTrackDescriptor } from '../tracks/registry';
 import type { BenchmarkTrackId, ErrorTag } from '../types/pack';
+
+const QuickCloudAuthSheet = lazyWithRetry(() =>
+  import('./QuickCloudAuthSheet').then((m) => ({
+    default: m.QuickCloudAuthSheet,
+  }))
+);
 
 export interface ExamReflowModalProps {
   open: boolean;
   activeTrackId?: BenchmarkTrackId;
+  initialMode?: 'single' | 'paste_split';
   onClose: () => void;
   onSuccess: (msg: string) => void;
 }
@@ -171,6 +182,7 @@ async function persistReflowEntry(params: {
 export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
   open,
   activeTrackId,
+  initialMode,
   onClose,
   onSuccess,
 }) => {
@@ -184,10 +196,13 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
   }, [activeTrackId, liveProfile]);
 
   const [selectedTrackId, setSelectedTrackId] = useState<BenchmarkTrackId>(resolvedDefaultTrack);
-  const [entryMode, setEntryMode] = useState<'single' | 'paste_split'>('single');
+  const [entryMode, setEntryMode] = useState<'single' | 'paste_split'>(initialMode ?? 'single');
+  const [quickAuthOpen, setQuickAuthOpen] = useState(false);
   const [sourceBook, setSourceBook] = useState<string>(TRACK_SOURCE_BOOKS[resolvedDefaultTrack][0]);
   const [sourceTest, setSourceTest] = useState<string>(TRACK_SOURCE_TESTS[resolvedDefaultTrack][0]);
   const [reasonIdx, setReasonIdx] = useState(0);
+
+  const aiStatus = useAiCapabilityStatus();
 
   // Single-entry state
   const [wordOrPhrase, setWordOrPhrase] = useState('');
@@ -204,10 +219,12 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
   useEffect(() => {
     if (!open) return;
     setSelectedTrackId(resolvedDefaultTrack);
+    setEntryMode(initialMode ?? 'single');
+    setQuickAuthOpen(false);
     setSourceBook(TRACK_SOURCE_BOOKS[resolvedDefaultTrack][0]);
     setSourceTest(TRACK_SOURCE_TESTS[resolvedDefaultTrack][0]);
     setReasonIdx(0);
-  }, [open, resolvedDefaultTrack]);
+  }, [open, resolvedDefaultTrack, initialMode]);
 
   if (!open) return null;
 
@@ -340,51 +357,79 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
         </div>
 
         {/* 4-Track Switcher + Single / Paste-Split Mode Toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
-            {TRACK_TABS.map((t) => (
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
+              {TRACK_TABS.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  data-reflow-track-btn={t.id}
+                  onClick={() => handleSwitchTrack(t.id)}
+                  className={`px-3 py-1.5 rounded-lg font-bold transition ${
+                    selectedTrackId === t.id
+                      ? 'bg-blue-600 text-white shadow-2xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
               <button
-                key={t.id}
                 type="button"
-                data-reflow-track-btn={t.id}
-                onClick={() => handleSwitchTrack(t.id)}
+                data-reflow-mode-tab="single"
+                onClick={() => setEntryMode('single')}
                 className={`px-3 py-1.5 rounded-lg font-bold transition ${
-                  selectedTrackId === t.id
-                    ? 'bg-blue-600 text-white shadow-2xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  entryMode === 'single'
+                    ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
-                {t.label}
+                单条快速录入
               </button>
-            ))}
+              <button
+                type="button"
+                data-reflow-mode-tab="paste_split"
+                onClick={() => setEntryMode('paste_split')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition ${
+                  entryMode === 'paste_split'
+                    ? 'bg-indigo-600 text-white shadow-2xs'
+                    : 'text-indigo-700 dark:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+                <span>粘贴笔记自动拆卡</span>
+                <span
+                  className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
+                    entryMode === 'paste_split'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-indigo-600 text-white'
+                  }`}
+                >
+                  推荐
+                </span>
+              </button>
+            </div>
           </div>
 
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
-            <button
-              type="button"
-              data-reflow-mode-tab="single"
-              onClick={() => setEntryMode('single')}
-              className={`px-3 py-1.5 rounded-lg font-bold transition ${
-                entryMode === 'single'
-                  ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                  : 'text-slate-500'
-              }`}
-            >
-              ✏️ 单条快速录入
-            </button>
-            <button
-              type="button"
-              data-reflow-mode-tab="paste_split"
-              onClick={() => setEntryMode('paste_split')}
-              className={`px-3 py-1.5 rounded-lg font-bold transition ${
-                entryMode === 'paste_split'
-                  ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs'
-                  : 'text-slate-500'
-              }`}
-            >
-              ✨ 粘贴文本自动拆卡
-            </button>
-          </div>
+          {entryMode === 'single' && (
+            <div className="px-3 py-2 rounded-xl bg-indigo-500/8 dark:bg-indigo-950/30 border border-indigo-500/25 flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-indigo-800 dark:text-indigo-200">
+                <Sparkles className="w-3.5 h-3.5 stroke-[1.85] shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                <span>粘贴整段错题笔记自动拆卡 · 推荐（官方 AI / 离线秒拆双引擎）</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setEntryMode('paste_split')}
+                className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
+              >
+                切换至批量拆卡 →
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Source Book & Session Picker */}
@@ -490,19 +535,25 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
           </form>
         ) : (
           <div className="space-y-4">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="font-semibold text-slate-700 dark:text-slate-300">
-                  粘贴错题笔记 / 中英生词行（支持 AI 智能拆卡 + 离线确定性秒拆兜底）
+                  粘贴整段错题笔记自动拆卡 · 推荐（官方 AI / 离线秒拆双引擎）
                 </label>
-                {splitSourceLabel && (
-                  <span
-                    data-reflow-split-source="true"
-                    className="px-2 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-mono text-[11px] font-bold"
-                  >
-                    解析源：{splitSourceLabel}
-                  </span>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  <AiEngineBadge
+                    status={aiStatus}
+                    onClickUnlock={() => setQuickAuthOpen(true)}
+                  />
+                  {splitSourceLabel && (
+                    <span
+                      data-reflow-split-source="true"
+                      className="px-2 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-mono text-[11px] font-bold"
+                    >
+                      解析源：{splitSourceLabel}
+                    </span>
+                  )}
+                </div>
               </div>
               <textarea
                 rows={5}
@@ -668,6 +719,19 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
           </div>
         )}
       </div>
+
+      {quickAuthOpen && (
+        <Suspense fallback={null}>
+          <QuickCloudAuthSheet
+            open={quickAuthOpen}
+            onClose={() => setQuickAuthOpen(false)}
+            onAuthenticated={() => {
+              syncAiGatewayTransportWithAuth();
+            }}
+            contextHint="登录后粘贴任意非格式化的真题总结或错题段落，即可调用官方 gemini-3-flash 自动识别错因并批量拆卡。"
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

@@ -1,8 +1,21 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, {
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookPlus, Check, Search, Turtle, Volume2, X } from 'lucide-react';
-import { addOrGetFsrsCard, appendWordEncounter, db } from '../db/db';
+import { BookPlus, Check, Search, Sparkles, Turtle, Volume2, X } from 'lucide-react';
+import { lazyWithRetry } from '../app/lazyWithRetry';
+import {
+  addOrGetFsrsCard,
+  appendWordEncounter,
+  db,
+  inferBaseCefrFromLegacyProfile,
+} from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
 import { playSuccessDing } from '../engine/soundEffects';
 import {
@@ -10,14 +23,47 @@ import {
   inferLookupSourceLabelFromContext,
   isMisspellingLookupEntry,
   lookupEnglishWord,
+  markWordLookupUsed,
   sanitizeLookupToken,
   subscribeGlobalWordLookup,
   type GlobalWordLookupPayload,
   type WordLookupResult,
 } from '../engine/wordLookup';
+import { useAiCapabilityStatus } from '../hooks/useAiCapabilityStatus';
+import type { BaseCefrLevel } from '../types/pack';
+
+const QuickCloudAuthSheet = lazyWithRetry(() =>
+  import('./QuickCloudAuthSheet').then((m) => ({
+    default: m.QuickCloudAuthSheet,
+  }))
+);
+
+interface WordContextAiData {
+  pos: string;
+  contextualZh: string;
+  note: string;
+}
+
+type WordContextAiState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | {
+      status: 'done';
+      word: string;
+      sentence: string;
+      data: WordContextAiData;
+    };
+
+function formatContextAiBackNote(data: WordContextAiData): string {
+  const pos = data.pos.trim();
+  const contextualZh = data.contextualZh.trim();
+  const note = data.note.trim();
+  return `[本句语境] ${pos ? `${pos} ` : ''}${contextualZh}${note ? `（${note}）` : ''}`;
+}
 
 interface GlobalWordLookupLayerProps {
   accent?: 'en-GB' | 'en-US' | 'en-AU';
+  baseCefr?: BaseCefrLevel;
   onNotify: (msg: string) => void;
   onCardEnrolled?: () => void;
 }
@@ -30,6 +76,17 @@ function isInsideForbiddenLookupZone(node: Node | null): boolean {
     if (tag === 'INPUT' || tag === 'TEXTAREA' || el.isContentEditable) return true;
     if (el.getAttribute('data-no-lookup') === 'true') return true;
     if (el.getAttribute('data-word-lookup-card') === 'true') return true;
+    if (el.getAttribute('data-quick-cloud-auth-sheet') === 'true') return true;
+    el = el.parentElement;
+  }
+  return false;
+}
+
+function isInsideForbiddenContextAiZone(node: Node | null): boolean {
+  let el: HTMLElement | null =
+    node instanceof HTMLElement ? node : node?.parentElement || null;
+  while (el) {
+    if (el.getAttribute('data-no-context-ai') === 'true') return true;
     el = el.parentElement;
   }
   return false;
@@ -38,15 +95,16 @@ function isInsideForbiddenLookupZone(node: Node | null): boolean {
 function extractContextMetaFromNode(
   node: Node | null,
   word: string
-): { contextSentence?: string; sourceLabel: string } {
+): { contextSentence?: string; sourceLabel: string; forbidContextAi: boolean } {
   const el = node instanceof HTMLElement ? node : node?.parentElement || null;
   const sourceLabel = inferLookupSourceLabelFromContext(el);
+  const forbidContextAi = isInsideForbiddenContextAiZone(node);
   const block = el?.closest('p, li, blockquote, td, article, section, [data-lookup-block="true"], div') as
     | HTMLElement
     | null;
   const rawText = block?.textContent || el?.textContent || '';
   const contextSentence = extractSentenceContainingWord(rawText, word);
-  return { contextSentence, sourceLabel };
+  return { contextSentence, sourceLabel, forbidContextAi };
 }
 
 function extractWordAtPoint(clientX: number, clientY: number): {
@@ -54,6 +112,7 @@ function extractWordAtPoint(clientX: number, clientY: number): {
   rect: DOMRect | null;
   contextSentence?: string;
   sourceLabel?: string;
+  forbidContextAi?: boolean;
 } | null {
   if (typeof document === 'undefined') return null;
   const hit = document.elementFromPoint(clientX, clientY) as HTMLElement | null;
@@ -113,6 +172,7 @@ function extractWordAtPoint(clientX: number, clientY: number): {
 
 export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   accent = 'en-GB',
+  baseCefr: baseCefrProp,
   onNotify,
   onCardEnrolled,
 }) => {
@@ -127,14 +187,30 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     rect: DOMRect;
     contextSentence?: string;
     sourceLabel?: string;
+    forbidContextAi?: boolean;
   } | null>(null);
   const [popoverPos, setPopoverPos] = useState<{ top: number; left: number } | null>(null);
   const [passportRecordedCount, setPassportRecordedCount] = useState<number | null>(null);
+  const [contextAiState, setContextAiState] = useState<WordContextAiState>({ status: 'idle' });
+  const [quickAuthOpen, setQuickAuthOpen] = useState(false);
 
   const cardRef = useRef<HTMLDivElement | null>(null);
   const longPressTimerRef = useRef<number | null>(null);
   const pressOriginRef = useRef<{ x: number; y: number } | null>(null);
   const lastRecordedKeyRef = useRef<string>('');
+  const lookupReqIdRef = useRef<number>(0);
+  const contextReqIdRef = useRef<number>(0);
+
+  const aiStatus = useAiCapabilityStatus();
+  const profileRow = useLiveQuery(() => db.profile.get('singleton'), []);
+  const resolvedBaseCefr: BaseCefrLevel =
+    baseCefrProp || inferBaseCefrFromLegacyProfile(profileRow);
+
+  const closeLookupCard = useCallback(() => {
+    contextReqIdRef.current += 1;
+    setContextAiState({ status: 'idle' });
+    setActiveQuery(null);
+  }, []);
 
   const targetItemId = result ? `lookup_vocab:${result.headword}` : '';
   const existingCard = useLiveQuery(
@@ -190,18 +266,31 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     };
   }, [existingCard?.cardId, activeQuery?.contextSentence, activeQuery?.sourceLabel]);
 
+  useEffect(() => {
+    contextReqIdRef.current += 1;
+    setContextAiState({ status: 'idle' });
+  }, [activeQuery?.word, activeQuery?.contextSentence, activeQuery?.forbidContextAi]);
+
   const openCardForWord = useCallback((payload: GlobalWordLookupPayload) => {
+    markWordLookupUsed();
+    contextReqIdRef.current += 1;
+    setContextAiState({ status: 'idle' });
     setSelectionChip(null);
     setPlayingSpeed(null);
     setPassportRecordedCount(null);
     setActiveQuery(payload);
     setLoading(true);
+    const reqId = ++lookupReqIdRef.current;
     void lookupEnglishWord(payload.word)
       .then((res) => {
-        setResult(res);
+        if (lookupReqIdRef.current === reqId) {
+          setResult(res);
+        }
       })
       .finally(() => {
-        setLoading(false);
+        if (lookupReqIdRef.current === reqId) {
+          setLoading(false);
+        }
       });
   }, []);
 
@@ -225,18 +314,25 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       if (clean && clean.length >= 2) {
         const range = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
         const meta = extractContextMetaFromNode(e.target as Node | null, clean);
+        const forbidContextAi =
+          meta.forbidContextAi || isInsideForbiddenContextAiZone(sel?.anchorNode || null);
         openCardForWord({
           word: clean,
           anchorRect: range ? range.getBoundingClientRect() : null,
           contextSentence: meta.contextSentence,
           sourceLabel: meta.sourceLabel,
+          forbidContextAi,
         });
       }
     };
 
     const onPointerDown = (e: PointerEvent) => {
       const target = e.target as Node | null;
-      if (target instanceof HTMLElement && target.closest('[data-word-lookup-card="true"]')) {
+      if (
+        target instanceof HTMLElement &&
+        (target.closest('[data-word-lookup-card="true"]') ||
+          target.closest('[data-quick-cloud-auth-sheet="true"]'))
+      ) {
         return;
       }
       setSelectionChip(null);
@@ -252,6 +348,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
               anchorRect: hit.rect,
               contextSentence: hit.contextSentence,
               sourceLabel: hit.sourceLabel,
+              forbidContextAi: hit.forbidContextAi,
             });
           }
         }, 460);
@@ -279,6 +376,8 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
         const rect = sel.getRangeAt(0).getBoundingClientRect();
         if (rect.width === 0 && rect.height === 0) return;
         const meta = extractContextMetaFromNode(sel.anchorNode, clean);
+        const forbidContextAi =
+          meta.forbidContextAi || isInsideForbiddenContextAiZone(sel.focusNode);
         setSelectionChip({
           word: clean,
           top: Math.max(12, rect.top - 40),
@@ -286,13 +385,17 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
           rect,
           contextSentence: meta.contextSentence,
           sourceLabel: meta.sourceLabel,
+          forbidContextAi,
         });
       }, 40);
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setActiveQuery(null);
+        if (document.querySelector('[data-quick-cloud-auth-sheet="true"]')) {
+          return;
+        }
+        closeLookupCard();
         setSelectionChip(null);
       }
     };
@@ -311,7 +414,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       document.removeEventListener('pointerup', onPointerUp, true);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [openCardForWord]);
+  }, [closeLookupCard, openCardForWord]);
 
   useLayoutEffect(() => {
     if (!activeQuery || !cardRef.current) return;
@@ -342,7 +445,92 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       Math.max(pad, vw - cRect.width - pad)
     );
     setPopoverPos({ top, left });
-  }, [activeQuery, result, loading]);
+  }, [activeQuery, result, loading, contextAiState.status]);
+
+  const cleanContextSentence = (activeQuery?.contextSentence || '').trim();
+  const canShowContextAi = Boolean(
+    result &&
+      !isMisspellingLookupEntry(result) &&
+      !activeQuery?.forbidContextAi &&
+      cleanContextSentence.length >= 12
+  );
+  const validContextAi =
+    result &&
+    contextAiState.status === 'done' &&
+    contextAiState.word === result.headword &&
+    contextAiState.sentence === cleanContextSentence
+      ? contextAiState.data
+      : null;
+  const contextAiBackNote = validContextAi ? formatContextAiBackNote(validContextAi) : '';
+  const existingHasContextNote = Boolean(
+    existingCard &&
+      contextAiBackNote &&
+      (existingCard.snapshot.detail || '').includes(contextAiBackNote)
+  );
+  const canAppendContextToExisting = Boolean(
+    existingCard && contextAiBackNote && !existingHasContextNote
+  );
+
+  const handleExplainContextAi = useCallback(async () => {
+    if (!result || isMisspellingLookupEntry(result)) return;
+    if (activeQuery?.forbidContextAi) return;
+    const sentence = (activeQuery?.contextSentence || '').trim();
+    if (sentence.length < 12) return;
+
+    const reqId = ++contextReqIdRef.current;
+    const expectedWord = result.headword;
+    setContextAiState({ status: 'loading' });
+
+    try {
+      const { aiGateway } = await import('../services/aiGateway');
+      if (contextReqIdRef.current !== reqId) return;
+      const explained = await aiGateway.explainWordInContext({
+        word: expectedWord,
+        sentence,
+        baseCefr: resolvedBaseCefr,
+      });
+      if (contextReqIdRef.current !== reqId) return;
+      setContextAiState({
+        status: 'done',
+        word: expectedWord,
+        sentence,
+        data: {
+          pos: (explained.pos || result.pos || '').trim(),
+          contextualZh: (explained.contextualZh || result.zh || '').trim(),
+          note: (explained.note || '').trim(),
+        },
+      });
+    } catch {
+      if (contextReqIdRef.current !== reqId) return;
+      setContextAiState({
+        status: 'done',
+        word: expectedWord,
+        sentence,
+        data: {
+          pos: (result.pos || '').trim(),
+          contextualZh: (result.zh || '').trim(),
+          note: (result.note || result.inflectionNote || '').trim(),
+        },
+      });
+    }
+  }, [activeQuery?.contextSentence, activeQuery?.forbidContextAi, resolvedBaseCefr, result]);
+
+  const handleAppendContextToExisting = async () => {
+    if (!existingCard || !contextAiBackNote) return;
+    const prevDetail = (existingCard.snapshot.detail || '').trim();
+    if (prevDetail.includes(contextAiBackNote)) return;
+    const nextDetail = prevDetail ? `${prevDetail}\n${contextAiBackNote}` : contextAiBackNote;
+    await db.fsrsCards.put({
+      ...existingCard,
+      updatedAt: Date.now(),
+      snapshot: {
+        ...existingCard.snapshot,
+        detail: nextDetail,
+      },
+    });
+    playSuccessDing();
+    onNotify(`已将「${result?.headword || existingCard.snapshot.word}」本句语境精解追加入词卡背面`);
+  };
 
   const handleEnrollWord = async () => {
     if (!result || isMisspellingLookupEntry(result)) return;
@@ -352,6 +540,10 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     const contextSentence = activeQuery?.contextSentence?.trim() || usage?.example?.en || undefined;
     const enrichedTip =
       result.note || usage?.spellingNote || usage?.pitfall?.noteZh || undefined;
+    const baseDetail = `${result.pos ? `${result.pos} ` : ''}${result.zh}${enrichedTip ? ` · ${enrichedTip}` : ''}`;
+    const backOnlyDetail = contextAiBackNote
+      ? `${baseDetail}\n${contextAiBackNote}`
+      : baseDetail;
     const res = await addOrGetFsrsCard({
       source: resolvedSource,
       itemId: targetItemId,
@@ -373,12 +565,23 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
         rootSiblings:
           result.rootInfo?.siblings ||
           (usage?.family && usage.family.length > 0 ? usage.family.map((f) => f.word) : undefined),
-        detail: `${result.pos ? `${result.pos} ` : ''}${result.zh}${enrichedTip ? ` · ${enrichedTip}` : ''}`,
+        detail: backOnlyDetail,
       },
       encounter: contextSentence
         ? { sourceLabel: resolvedSource, sentence: contextSentence }
         : undefined,
     });
+    if (!res.created && contextAiBackNote && !(res.card.snapshot.detail || '').includes(contextAiBackNote)) {
+      const prevDetail = (res.card.snapshot.detail || baseDetail).trim();
+      await db.fsrsCards.put({
+        ...res.card,
+        updatedAt: Date.now(),
+        snapshot: {
+          ...res.card.snapshot,
+          detail: `${prevDetail}\n${contextAiBackNote}`,
+        },
+      });
+    }
     playSuccessDing();
     onCardEnrolled?.();
     onNotify(
@@ -404,6 +607,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
               anchorRect: selectionChip.rect,
               contextSentence: selectionChip.contextSentence,
               sourceLabel: selectionChip.sourceLabel,
+              forbidContextAi: selectionChip.forbidContextAi,
             })
           }
           className="fixed z-[108] px-3 py-1.5 rounded-full bg-slate-900 dark:bg-blue-600 text-white text-xs font-bold shadow-xl inline-flex items-center gap-1.5 animate-fade-up"
@@ -417,8 +621,16 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       {activeQuery && (
         <div
           data-word-lookup-card="true"
-          onClick={() => setActiveQuery(null)}
-          className="fixed inset-0 z-[110] bg-slate-950/35 sm:bg-slate-950/15 flex items-end sm:block"
+          onClick={(e) => {
+            const target = e.target as HTMLElement | null;
+            if (quickAuthOpen || target?.closest?.('[data-quick-cloud-auth-sheet="true"]')) {
+              return;
+            }
+            closeLookupCard();
+          }}
+          className={`fixed inset-0 ${
+            quickAuthOpen ? 'z-[60]' : 'z-[110]'
+          } bg-slate-950/35 sm:bg-slate-950/15 flex items-end sm:block`}
         >
           <div
             ref={cardRef}
@@ -477,7 +689,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
 
                 <button
                   type="button"
-                  onClick={() => setActiveQuery(null)}
+                  onClick={closeLookupCard}
                   aria-label="关闭查词卡"
                   className="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
                 >
@@ -551,6 +763,96 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                       {result.zh}
                     </span>
                   </div>
+
+                  {/* On-Demand Sentence-Context AI Slot (Zero-Spoiler Defense Lines 2–4) */}
+                  {canShowContextAi && (
+                    <div className="p-3 rounded-xl bg-[var(--surface-inset,#f1f5f9)] dark:bg-[var(--surface-inset,rgba(30,41,59,0.52))] space-y-2.5">
+                      <div className="text-xs sm:text-sm leading-6 text-slate-700 dark:text-slate-200">
+                        <span className="font-semibold text-slate-500 dark:text-slate-400">
+                          原句：
+                        </span>
+                        <span className="font-academic-serif">“{cleanContextSentence}”</span>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          data-lookup-ai-context-btn="true"
+                          disabled={contextAiState.status === 'loading'}
+                          onClick={() => void handleExplainContextAi()}
+                          className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-2xs"
+                        >
+                          <Sparkles
+                            className={`w-3.5 h-3.5 stroke-[1.85] shrink-0 ${
+                              contextAiState.status === 'loading' ? 'animate-spin' : ''
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span>
+                            {contextAiState.status === 'loading'
+                              ? '正在解析本句语境义...'
+                              : 'AI 解析本句语境义'}
+                          </span>
+                        </button>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                          适配 {resolvedBaseCefr} 底座 · 缓存 0 扣费
+                        </span>
+                      </div>
+
+                      {validContextAi && (
+                        <div
+                          data-lookup-ai-context-card="true"
+                          className="rounded-xl bg-indigo-500/8 dark:bg-indigo-500/15 p-3 space-y-2 text-sm leading-6"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 font-semibold text-indigo-800 dark:text-indigo-200 text-xs sm:text-sm">
+                              <Sparkles
+                                className="w-3.5 h-3.5 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>本句语境精解</span>
+                            </span>
+                            {validContextAi.pos && (
+                              <span className="px-2 py-0.5 rounded-full bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 text-xs font-mono font-semibold">
+                                {validContextAi.pos}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="text-slate-800 dark:text-slate-100">
+                            <span className="text-slate-500 dark:text-slate-400 font-semibold">
+                              本句贴切义：
+                            </span>
+                            <span className="font-semibold">{validContextAi.contextualZh}</span>
+                          </div>
+
+                          {validContextAi.note && (
+                            <div className="text-xs sm:text-sm leading-6 text-slate-600 dark:text-slate-300">
+                              <span className="font-semibold text-indigo-700 dark:text-indigo-300">
+                                搭配点拨：
+                              </span>
+                              <span>{validContextAi.note}</span>
+                            </div>
+                          )}
+
+                          {!aiStatus.hasLiveAi && (
+                            <div className="pt-2 border-t border-indigo-500/15 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+                              <span>
+                                登录免费云账号可获结合本句的 Gemini 3 Flash 精准一词多义拆解
+                              </span>
+                              <button
+                                type="button"
+                                data-lookup-open-quick-auth="true"
+                                onClick={() => setQuickAuthOpen(true)}
+                                className="px-2.5 py-1 rounded-lg bg-indigo-600/12 hover:bg-indigo-600/20 text-indigo-700 dark:text-indigo-300 font-semibold transition shrink-0"
+                              >
+                                立即登录
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {/* 2. Grammar & Valency Tags (Rich Usage Index) */}
                   {result.usageInfo && result.usageInfo.grammarTags.length > 0 && (
@@ -813,6 +1115,15 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                   >
                     ⚠️ 错拼提示词条，不可加入复习本
                   </span>
+                ) : canAppendContextToExisting ? (
+                  <button
+                    type="button"
+                    onClick={() => void handleAppendContextToExisting()}
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs"
+                  >
+                    <BookPlus className="w-3.5 h-3.5" />
+                    <span>+ 将本句语境义追加入词卡背面</span>
+                  </button>
                 ) : (
                   <button
                     type="button"
@@ -843,6 +1154,23 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
             )}
           </div>
         </div>
+      )}
+
+      {quickAuthOpen && (
+        <Suspense fallback={null}>
+          <QuickCloudAuthSheet
+            open={quickAuthOpen}
+            onClose={() => setQuickAuthOpen(false)}
+            onNotify={onNotify}
+            contextHint="登录后留在当前查词卡即刻生效，自动获取结合本句的 Gemini 3 Flash 精准一词多义拆解。"
+            onAuthenticated={() => {
+              setQuickAuthOpen(false);
+              if (activeQuery && result && !activeQuery.forbidContextAi) {
+                void handleExplainContextAi();
+              }
+            }}
+          />
+        </Suspense>
       )}
     </>,
     document.body

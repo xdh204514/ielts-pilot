@@ -34,12 +34,16 @@ export const LookupText: React.FC<LookupTextProps> = ({ text, className, sourceL
                 onClick={(e) => {
                   if (e.currentTarget.closest('[data-no-lookup="true"]')) return;
                   e.stopPropagation();
+                  const forbidContextAi = Boolean(
+                    e.currentTarget.closest('[data-no-context-ai="true"]')
+                  );
                   const contextSentence = extractSentenceContainingWord(text, clean);
                   const resolvedSource =
                     sourceLabel || inferLookupSourceLabelFromContext(e.currentTarget);
                   openGlobalWordLookup(clean, e.currentTarget.getBoundingClientRect(), {
                     contextSentence,
                     sourceLabel: resolvedSource,
+                    forbidContextAi,
                   });
                 }}
                 className="rounded-xs px-[1px] -mx-[1px] cursor-pointer decoration-slate-400/70 dark:decoration-slate-500/70 decoration-dotted underline-offset-4 hover:underline hover:bg-blue-500/12 hover:text-blue-700 dark:hover:text-blue-300 active:bg-blue-500/20 transition-colors"

@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ChevronDown,
   ChevronUp,
+  Cloud,
   Copy,
   HelpCircle,
   MessageCircleQuestion,
@@ -10,17 +11,27 @@ import {
   Sparkles,
   Volume2,
 } from 'lucide-react';
+import { lazyWithRetry } from '../app/lazyWithRetry';
 import { db, hydrateProfileV9Defaults } from '../db/db';
+import { AiEngineBadge } from './AiEngineBadge';
 import { LookupText } from './LookupText';
 import { playPronunciation } from '../engine/audioEngine';
+import { useAiCapabilityStatus } from '../hooks/useAiCapabilityStatus';
 import {
   aiGateway,
   buildTutorClipboardPromptForGateway,
   getAiGatewayVaultStatus,
+  syncAiGatewayTransportWithAuth,
   TutorFallbackRequiredError,
   type AiContextualTutorRequest,
 } from '../services/aiGateway';
 import type { BaseCefrLevel, BenchmarkTrackId } from '../types/pack';
+
+const QuickCloudAuthSheet = lazyWithRetry(() =>
+  import('./QuickCloudAuthSheet').then((m) => ({
+    default: m.QuickCloudAuthSheet,
+  }))
+);
 
 export type ContextualTutorScene =
   | 'clinic_diagram'
@@ -138,6 +149,9 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
   const [asking, setAsking] = useState(false);
   const [turns, setTurns] = useState<EphemeralTurn[]>([]);
   const [fallbackState, setFallbackState] = useState<TutorFallbackState>(null);
+  const [quickAuthOpen, setQuickAuthOpen] = useState(false);
+
+  const aiStatus = useAiCapabilityStatus();
 
   // Destroy ephemeral conversation & collapse drawer immediately on item/context switch
   useEffect(() => {
@@ -146,6 +160,7 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
     setAsking(false);
     setTurns([]);
     setFallbackState(null);
+    setQuickAuthOpen(false);
   }, [contextId]);
 
   const turnsRemaining = Math.max(0, safeMaxTurns - turns.length);
@@ -362,12 +377,19 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
           {/* 2. Bounded Ephemeral Grounded Follow-up (Max 1~2 turns, destroyed on contextId change) */}
           <div className="pt-3 border-t border-amber-500/20 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5">
-                <MessageCircleQuestion className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                <span>
-                  针对当前要点追问助教（剩 {turnsRemaining} / {safeMaxTurns} 轮，切题即销毁）
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-bold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5">
+                  <MessageCircleQuestion className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <span>
+                    针对当前要点追问助教（剩 {turnsRemaining} / {safeMaxTurns} 轮，切题即销毁）
+                  </span>
                 </span>
-              </span>
+                <AiEngineBadge
+                  status={aiStatus}
+                  compact
+                  onClickUnlock={() => setQuickAuthOpen(true)}
+                />
+              </div>
               <button
                 type="button"
                 onClick={() => void handleCopyForExternalAi()}
@@ -480,40 +502,79 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
             {fallbackState?.kind === 'vault_locked' && (
               <div
                 data-tutor-error="vault_locked"
-                className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/70 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/70 space-y-2.5 text-xs"
               >
-                <span className="text-slate-700 dark:text-slate-200">
-                  检测到已保存口令加密 API Key，但本次会话尚未解锁（请前往「系统设置 → 个人大模型 API 密钥配置」输入会话口令解锁直答），或一键复制完整上下文去外部 AI 秒答：
-                </span>
-                <button
-                  type="button"
-                  onClick={() => void handleCopyForExternalAi()}
-                  className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold shrink-0"
-                >
-                  一键复制讲义与问题
-                </button>
+                <p className="text-slate-700 dark:text-slate-200 leading-5">
+                  检测到已保存口令加密 API Key，但本次会话尚未解锁（可前往「我的 → 云端与 AI」输入会话口令解锁），也可直接原页登录云账号免 Key 使用官方助教：
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setQuickAuthOpen(true)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition-colors"
+                  >
+                    <Cloud className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
+                    <span>10 秒登录云账号 · 免 Key 直享官方助教</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyForExternalAi()}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 font-semibold"
+                  >
+                    <Copy className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
+                    <span>一键复制讲义与问题去外部 AI</span>
+                  </button>
+                </div>
               </div>
             )}
 
             {fallbackState?.kind === 'unconfigured' && (
               <div
                 data-tutor-error="unconfigured"
-                className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-500/25 space-y-2.5 text-xs"
               >
-                <span className="text-slate-600 dark:text-slate-300">
-                  当前未连上在线免费助教且尚未配置个人 API Key（可在「系统设置 → 个人大模型 API 密钥配置」填入百炼 / DeepSeek / 硅基流动 Key 解锁直答），或一键复制完整上下文去外部 AI 秒答：
-                </span>
-                <button
-                  type="button"
-                  onClick={() => void handleCopyForExternalAi()}
-                  className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold shrink-0"
-                >
-                  一键复制讲义与问题
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    data-tutor-quick-login-btn="true"
+                    onClick={() => setQuickAuthOpen(true)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition-colors shadow-2xs"
+                  >
+                    <Cloud className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+                    <span>10 秒登录云账号 · 免 Key 直享官方助教</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-tutor-copy-external-btn="true"
+                    onClick={() => void handleCopyForExternalAi()}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold transition-colors"
+                  >
+                    <Copy className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+                    <span>一键复制讲义与问题去外部 AI</span>
+                  </button>
+                </div>
+                <p className="text-slate-600 dark:text-slate-300 leading-5">
+                  当前未登录云端助教且尚未配置个人 API Key（云账号享每日 80 次免费助教解析，也可前往「我的 → 云端与 AI」配置个人密钥）。
+                </p>
               </div>
             )}
           </div>
         </div>
+      )}
+
+      {quickAuthOpen && (
+        <Suspense fallback={null}>
+          <QuickCloudAuthSheet
+            open={quickAuthOpen}
+            onClose={() => setQuickAuthOpen(false)}
+            onNotify={onNotify}
+            onAuthenticated={() => {
+              syncAiGatewayTransportWithAuth();
+              setFallbackState(null);
+            }}
+            contextHint="登录后留在当前解析处即刻生效（每日享 80 次免费随堂微助教白话精讲）。"
+          />
+        </Suspense>
       )}
     </div>
   );
