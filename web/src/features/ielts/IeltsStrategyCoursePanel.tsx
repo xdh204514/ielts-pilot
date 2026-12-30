@@ -818,8 +818,8 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
           </FluidGliderTrack>
         </div>
 
-        {/* Gliding Active Card Content */}
-        <div key={activeCardKey} className="space-y-6 animate-stage-glide">
+        {/* Active Card Content (animated cleanly via scoped ViewTransition on data-vt-target="card") */}
+        <div className="space-y-6">
           {/* Focal Headline (22px-24px Bold) & Spacious 16px Explanation */}
           <div className="space-y-3">
             <h3 className="text-[21px] sm:text-[24px] font-bold tracking-tight text-[var(--ink-primary)] leading-[1.36]">

@@ -423,10 +423,13 @@ html[data-vt-scope="card"] [data-vt-target="card"] {
   view-transition-name: active-stage;
 }
 
-html[data-vt-running="true"] .animate-fade-up,
-html[data-vt-running="true"] .animate-stage-glide,
-html[data-vt-running="true"] .vt-fallback-enter {
-  animation: none !important;
+/* On View-Transition-capable browsers, static suppression on direct stage children
+ * prevents double-fade during VT capture WITHOUT ever toggling on/off (which would replay keyframes!). */
+@supports (view-transition-name: none) {
+  [data-vt-target] > .animate-fade-up,
+  [data-vt-target] > .animate-stage-glide {
+    animation: none;
+  }
 }
 
 @keyframes vt-fallback-rise {

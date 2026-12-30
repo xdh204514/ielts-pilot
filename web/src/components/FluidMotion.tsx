@@ -21,6 +21,12 @@ interface BrowserViewTransition {
 let inFlightVt: BrowserViewTransition | null = null;
 let vtEpoch = 0;
 
+export function supportsNativeViewTransition(): boolean {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return false;
+  if ((import.meta as { env?: { VITEST?: boolean } }).env?.VITEST) return false;
+  return typeof (document as Document & { startViewTransition?: unknown }).startViewTransition === 'function';
+}
+
 /**
  * Runs a scoped, directional native View Transition on `[data-vt-target="<scope>"]`
  * while keeping top navs, sliding pills, and sidebars 100% live & unfrozen.
@@ -31,14 +37,13 @@ export function runScopedViewTransition(
   dir: FluidTransitionDirection,
   updateFn: () => void
 ): void {
-  if (typeof window === 'undefined' || typeof document === 'undefined') {
+  if (!supportsNativeViewTransition()) {
     updateFn();
     return;
   }
-  const isVitest = Boolean((import.meta as { env?: { VITEST?: boolean } }).env?.VITEST);
   const startVt = (
     document as Document & {
-      startViewTransition?: (cb: () => void) => BrowserViewTransition;
+      startViewTransition: (cb: () => void) => BrowserViewTransition;
     }
   ).startViewTransition;
   const reduced =
@@ -46,7 +51,7 @@ export function runScopedViewTransition(
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const targetExists = Boolean(document.querySelector(`[data-vt-target="${scope}"]`));
 
-  if (isVitest || reduced || typeof startVt !== 'function' || !targetExists) {
+  if (reduced || !targetExists) {
     updateFn();
     return;
   }
@@ -64,7 +69,6 @@ export function runScopedViewTransition(
   const myEpoch = ++vtEpoch;
   html.setAttribute('data-vt-scope', scope);
   html.setAttribute('data-vt-dir', dir);
-  html.setAttribute('data-vt-running', 'true');
 
   try {
     const vt = startVt.call(document, () => {
@@ -82,13 +86,11 @@ export function runScopedViewTransition(
         if (vtEpoch === myEpoch) {
           html.removeAttribute('data-vt-scope');
           html.removeAttribute('data-vt-dir');
-          html.removeAttribute('data-vt-running');
         }
       });
   } catch {
     html.removeAttribute('data-vt-scope');
     html.removeAttribute('data-vt-dir');
-    html.removeAttribute('data-vt-running');
     updateFn();
   }
 }
@@ -100,8 +102,10 @@ export interface FluidStageProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Marks a swapped view region for scoped View Transitions and provides a smooth
- * CSS entrance fallback when Suspense resolves asynchronously or on older browsers.
+ * Marks a swapped view region for scoped View Transitions.
+ * On View-Transition-capable browsers, renders a stable single container with zero
+ * inner keyframe wrappers (avoiding post-VT replay or redundant subtree remounts).
+ * On legacy browsers without View Transitions, plays `.vt-fallback-enter` per stageKey.
  */
 export const FluidStage: React.FC<FluidStageProps> = ({
   target,
@@ -110,6 +114,14 @@ export const FluidStage: React.FC<FluidStageProps> = ({
   children,
   ...rest
 }) => {
+  const hasVt = supportsNativeViewTransition();
+  if (hasVt) {
+    return (
+      <div data-vt-target={target} className={className} {...rest}>
+        {children}
+      </div>
+    );
+  }
   return (
     <div data-vt-target={target} className={className} {...rest}>
       <div key={stageKey} className="vt-fallback-enter">
