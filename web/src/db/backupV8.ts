@@ -1,6 +1,8 @@
+import Dexie from 'dexie';
 import { jsonrepair } from 'jsonrepair';
 import { z } from 'zod';
 import { setCachedTtsSourceMode } from '../engine/ttsProviders';
+import { getCloudAuthSession } from '../sync/authClient';
 import { ExternalResourceBookmarkSchema } from '../types/curriculum';
 import type {
   AudioBlobRecord,
@@ -44,6 +46,7 @@ import {
   aggregateDailyActivityForDay,
   db,
   hydrateProfileV9Defaults,
+  markTransactionSuppressed,
   nextMonotonicTimestamp,
   normalizeFsrsHeadword,
   repairCardSnapshotCloze,
@@ -498,10 +501,18 @@ export async function applyValidatedBackupV8(
     ],
     async () => {
       const curProfile = await db.profile.get('singleton');
+      const sessionUserId = getCloudAuthSession()?.user.userId?.trim();
+      const curBoundUserId = curProfile?.userId?.trim();
+      const effectiveUserId =
+        sessionUserId ||
+        (curBoundUserId && !curBoundUserId.startsWith('local')
+          ? curBoundUserId
+          : 'local_default');
       const listeningRows = await db.listeningItems.toArray();
       const listeningMap = new Map(listeningRows.map((i) => [i.itemId, i]));
 
       if (mode === 'replace') {
+        markTransactionSuppressed(Dexie.currentTransaction);
         await Promise.all([
           db.fsrsCards.clear(),
           db.reviewLogs.clear(),
@@ -520,12 +531,13 @@ export async function applyValidatedBackupV8(
           db.resourceBookmarks.clear(),
           db.timeMachineSnapshots.clear(),
           db.studyPlans.clear(),
-          db.syncOutbox.clear(),
         ]);
+        await db.syncOutbox.clear();
 
         const nextProfile = hydrateProfileV9Defaults(
           {
             ...snap.profile,
+            userId: effectiveUserId,
             deviceId: curProfile?.deviceId || snap.profile?.deviceId,
             importedPacks: curProfile?.importedPacks?.length
               ? curProfile.importedPacks
@@ -643,6 +655,7 @@ export async function applyValidatedBackupV8(
             {
               ...(curProfile || {}),
               ...snap.profile,
+              userId: effectiveUserId,
               deviceId: curProfile?.deviceId || snap.profile.deviceId,
               importedPacks: curProfile?.importedPacks?.length
                 ? curProfile.importedPacks

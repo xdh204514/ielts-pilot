@@ -95,6 +95,33 @@ function sqlReturnsRows(sql: string): boolean {
   return /^(SELECT|PRAGMA|WITH)\b/i.test(trimmed) || /\bRETURNING\b/i.test(trimmed);
 }
 
+/**
+ * Cloudflare D1 `.bind(a, b, c)` binds positional arguments to `?1, ?2, ?3` (1-based) as well as `?`,
+ * whereas Node's `node:sqlite` treats `?1` as a named key unless normalized to `?`.
+ */
+function normalizeD1PositionalQuery(
+  sql: string,
+  boundParams: SQLInputValue[]
+): { sql: string; params: SQLInputValue[] } {
+  if (!/\?\d+/.test(sql)) {
+    return { sql, params: boundParams };
+  }
+  const expanded: SQLInputValue[] = [];
+  let autoIdx = 0;
+  const normalizedSql = sql.replace(/\?(\d+)?/g, (_m, numStr?: string) => {
+    if (numStr) {
+      const idx = Number.parseInt(numStr, 10) - 1;
+      expanded.push(idx >= 0 && idx < boundParams.length ? boundParams[idx] : null);
+      autoIdx = Math.max(autoIdx, idx + 1);
+    } else {
+      expanded.push(autoIdx < boundParams.length ? boundParams[autoIdx] : null);
+      autoIdx += 1;
+    }
+    return '?';
+  });
+  return { sql: normalizedSql, params: expanded };
+}
+
 export function createMockD1Database(
   migrationSqlPaths: string[] = [DEFAULT_MIGRATION_PATH]
 ): MockD1Database {
@@ -114,8 +141,9 @@ export function createMockD1Database(
       return makeStatement(sql, params.map(toSqlParam));
     },
     async first<T = Record<string, unknown>>(col?: string): Promise<T | null> {
-      const stmt = sqlite.prepare(sql);
-      const row = stmt.get(...boundParams) as Record<string, unknown> | undefined;
+      const q = normalizeD1PositionalQuery(sql, boundParams);
+      const stmt = sqlite.prepare(q.sql);
+      const row = stmt.get(...q.params) as Record<string, unknown> | undefined;
       if (!row) return null;
       if (typeof col === 'string') {
         return (row[col] ?? null) as T | null;
@@ -123,8 +151,9 @@ export function createMockD1Database(
       return row as T;
     },
     async all<T = Record<string, unknown>>(): Promise<MockD1Result<T>> {
-      const stmt = sqlite.prepare(sql);
-      const rows = stmt.all(...boundParams) as T[];
+      const q = normalizeD1PositionalQuery(sql, boundParams);
+      const stmt = sqlite.prepare(q.sql);
+      const rows = stmt.all(...q.params) as T[];
       return {
         results: rows,
         success: true,
@@ -132,16 +161,17 @@ export function createMockD1Database(
       };
     },
     async run(): Promise<MockD1Result<Record<string, unknown>>> {
-      const stmt = sqlite.prepare(sql);
-      if (sqlReturnsRows(sql)) {
-        const rows = stmt.all(...boundParams) as Record<string, unknown>[];
+      const q = normalizeD1PositionalQuery(sql, boundParams);
+      const stmt = sqlite.prepare(q.sql);
+      if (sqlReturnsRows(q.sql)) {
+        const rows = stmt.all(...q.params) as Record<string, unknown>[];
         return {
           results: rows,
           success: true,
           meta: { changes: rows.length, last_row_id: 0 },
         };
       }
-      const res = stmt.run(...boundParams);
+      const res = stmt.run(...q.params);
       return {
         results: [],
         success: true,
@@ -165,16 +195,36 @@ export function createMockD1Database(
       sqlite.exec('BEGIN');
       try {
         for (const s of statements) {
-          if (sqlReturnsRows(s.sql)) {
-            results.push(await s.all<T>());
+          const q = normalizeD1PositionalQuery(s.sql, s.boundParams);
+          const stmt = sqlite.prepare(q.sql);
+          if (sqlReturnsRows(q.sql)) {
+            const rows = stmt.all(...q.params) as T[];
+            const isReadOnly = /^(SELECT|PRAGMA)\b/i.test(q.sql.trim());
+            results.push({
+              results: rows,
+              success: true,
+              meta: { changes: isReadOnly ? 0 : rows.length, last_row_id: 0 },
+            });
           } else {
-            results.push((await s.run()) as unknown as MockD1Result<T>);
+            const res = stmt.run(...q.params);
+            results.push({
+              results: [],
+              success: true,
+              meta: {
+                changes: Number(res.changes || 0),
+                last_row_id: Number(res.lastInsertRowid || 0),
+              },
+            });
           }
         }
         sqlite.exec('COMMIT');
         return results;
       } catch (err) {
-        sqlite.exec('ROLLBACK');
+        try {
+          sqlite.exec('ROLLBACK');
+        } catch {
+          // ignore if SQLite already rolled back
+        }
         throw err;
       }
     },
@@ -246,9 +296,10 @@ export interface MockR2Bucket {
   head(key: string): Promise<MockR2ObjectHead | null>;
   get(key: string, options?: MockR2GetOptions): Promise<MockR2ObjectBody | null>;
   delete(keys: string | string[]): Promise<void>;
-  list(options?: { prefix?: string; limit?: number }): Promise<{
+  list(options?: { prefix?: string; limit?: number; cursor?: string }): Promise<{
     objects: MockR2ObjectHead[];
     truncated: boolean;
+    cursor?: string;
   }>;
 }
 
@@ -449,6 +500,7 @@ export function createMockR2Bucket(): MockR2Bucket {
     async list(options) {
       const prefix = options?.prefix ?? '';
       const limit = options?.limit ?? 1000;
+      const startIndex = options?.cursor ? Math.max(0, Number.parseInt(options.cursor, 10) || 0) : 0;
       const matched: MockR2ObjectHead[] = [];
       for (const [k, entry] of store) {
         if (prefix && !k.startsWith(prefix)) continue;
@@ -462,10 +514,12 @@ export function createMockR2Bucket(): MockR2Bucket {
         });
       }
       matched.sort((a, b) => a.key.localeCompare(b.key));
-      const truncated = matched.length > limit;
+      const nextIndex = startIndex + limit;
+      const truncated = nextIndex < matched.length;
       return {
-        objects: truncated ? matched.slice(0, limit) : matched,
+        objects: matched.slice(startIndex, nextIndex),
         truncated,
+        ...(truncated ? { cursor: String(nextIndex) } : {}),
       };
     },
   };

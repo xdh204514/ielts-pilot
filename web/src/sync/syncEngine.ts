@@ -4,6 +4,8 @@ import {
   db,
   ensureDefaultProfileV8,
   hydrateProfileV9Defaults,
+  isTransactionSuppressed,
+  markTransactionSuppressed,
   normalizeFsrsHeadword,
   repairCardSnapshotCloze,
 } from '../db/db';
@@ -18,14 +20,27 @@ import type {
   UserProfileRecord,
   WritingDraftRecord,
 } from '../types/pack';
-import type {
-  AtomProgressRecord,
-  ByocDocumentRecord,
-  DailyActivityShardRecord,
-  ExamAttemptRecord,
-  SyncOutboxRecord,
-  TimeMachineSnapshotRecord,
-  VocabScreeningRecord,
+import {
+  AtomProgressRecordSchema,
+  ByocDocumentRecordSchema,
+  DailyActivityShardRecordSchema,
+  ExamAttemptRecordSchema,
+  FsrsCardRecordSchema,
+  ItemProgressRecordSchema,
+  MistakeEventRecordSchema,
+  ReviewLogRecordSchema,
+  SpeakingTakeRecordSchema,
+  TimeMachineSnapshotRecordSchema,
+  UserProfileRecordSchema,
+  VocabScreeningRecordSchema,
+  WritingDraftRecordSchema,
+  type AtomProgressRecord,
+  type ByocDocumentRecord,
+  type DailyActivityShardRecord,
+  type ExamAttemptRecord,
+  type SyncOutboxRecord,
+  type TimeMachineSnapshotRecord,
+  type VocabScreeningRecord,
 } from '../types/v8';
 import {
   CloudAuthError,
@@ -64,7 +79,21 @@ const ALL_SYNC_TABLES: readonly SyncEntityTableName[] = [
   ...SYNC_OPTIONAL_TABLES,
 ];
 
+export { isTransactionSuppressed, markTransactionSuppressed };
+
 const SYNC_TABLE_SET = new Set<string>(ALL_SYNC_TABLES);
+const TABLES_WITH_UPDATED_AT = new Set<SyncEntityTableName>([
+  'profile',
+  'fsrsCards',
+  'vocabScreening',
+  'dailyActivityShards',
+  'itemProgress',
+  'atomProgress',
+  'writingDrafts',
+  'speakingTakes',
+  'examAttempts',
+  'byocDocuments',
+]);
 const PUSH_BATCH_SIZE = 100;
 const PULL_PAGE_LIMIT = 500;
 const MAX_PULL_PAGES = 200;
@@ -133,7 +162,7 @@ export interface SyncStatusSnapshot {
 type SyncStatusListener = (status: SyncStatusSnapshot) => void;
 
 let hooksInstalled = false;
-let isApplyingRemoteChanges = false;
+let syncOutboxSuppressionDepth = 0;
 let inflightSync: Promise<SyncRunResult> | null = null;
 let autoSyncActive = false;
 let autoSyncCleanup: (() => void) | null = null;
@@ -175,14 +204,25 @@ export function subscribeSyncStatus(listener: SyncStatusListener): () => void {
   };
 }
 
+function isOutboxSuppressedForContext(transaction?: Transaction | null): boolean {
+  if (isTransactionSuppressed(transaction)) return true;
+  const activeTx = transaction ?? Dexie.currentTransaction;
+  if (!activeTx && syncOutboxSuppressionDepth > 0) return true;
+  return false;
+}
+
 export async function runWithoutOutbox<T>(fn: () => Promise<T>): Promise<T> {
-  const prev = isApplyingRemoteChanges;
-  isApplyingRemoteChanges = true;
-  try {
-    return await fn();
-  } finally {
-    isApplyingRemoteChanges = prev;
+  if (Dexie.currentTransaction) {
+    markTransactionSuppressed(Dexie.currentTransaction);
   }
+  syncOutboxSuppressionDepth += 1;
+  let promise: Promise<T>;
+  try {
+    promise = fn();
+  } finally {
+    syncOutboxSuppressionDepth -= 1;
+  }
+  return await promise;
 }
 
 export function encodeShardEntityKey(dayKey: string, deviceId: string): string {
@@ -368,8 +408,11 @@ export async function flushPendingOutboxWrites(): Promise<void> {
   await Promise.allSettled(Array.from(pendingOutboxWrites));
 }
 
-function shouldTrackTableMutation(tableName: SyncEntityTableName): boolean {
-  if (isApplyingRemoteChanges) return false;
+function shouldTrackTableMutation(
+  tableName: SyncEntityTableName,
+  transaction?: Transaction | null
+): boolean {
+  if (isOutboxSuppressedForContext(transaction)) return false;
   const session = getCloudAuthSession();
   if (!session?.token) return false;
   if (tableName === 'byocDocuments' && session.includeByoc === false) return false;
@@ -401,7 +444,7 @@ export function installSyncOutboxHooks(): void {
       obj: Record<string, unknown>,
       transaction: Transaction
     ) => {
-      if (!shouldTrackTableMutation(tableName)) return;
+      if (!shouldTrackTableMutation(tableName, transaction)) return;
       const entityKey = extractEntityKey(tableName, primKey, obj);
       if (!entityKey) return;
       scheduleOutboxEnqueue(
@@ -422,10 +465,30 @@ export function installSyncOutboxHooks(): void {
       obj: Record<string, unknown>,
       transaction: Transaction
     ) => {
-      if (!shouldTrackTableMutation(tableName)) return;
-      const merged = applyModifications(obj, modifications as Record<string, unknown>);
+      if (isOutboxSuppressedForContext(transaction)) return;
+      const modRecord = (modifications ?? {}) as Record<string, unknown>;
+      let additionalMods: Record<string, unknown> | undefined;
+      if (
+        TABLES_WITH_UPDATED_AT.has(tableName) &&
+        Object.keys(modRecord).length > 0 &&
+        !Object.prototype.hasOwnProperty.call(modRecord, 'updatedAt')
+      ) {
+        const prevUpdatedAt = Number((obj as { updatedAt?: unknown })?.updatedAt || 0);
+        const bumpedTs = Math.max(
+          Date.now(),
+          (Number.isFinite(prevUpdatedAt) ? prevUpdatedAt : 0) + 1
+        );
+        additionalMods = { updatedAt: bumpedTs };
+      }
+
+      if (!shouldTrackTableMutation(tableName, transaction)) {
+        return additionalMods;
+      }
+
+      const effectiveMods = additionalMods ? { ...modRecord, ...additionalMods } : modRecord;
+      const merged = applyModifications(obj, effectiveMods);
       const entityKey = extractEntityKey(tableName, primKey, merged);
-      if (!entityKey) return;
+      if (!entityKey) return additionalMods;
       scheduleOutboxEnqueue(
         {
           entityTable: tableName,
@@ -436,6 +499,7 @@ export function installSyncOutboxHooks(): void {
         },
         transaction
       );
+      return additionalMods;
     };
 
     const onDeleting = (
@@ -443,16 +507,18 @@ export function installSyncOutboxHooks(): void {
       obj: Record<string, unknown>,
       transaction: Transaction
     ) => {
-      if (!shouldTrackTableMutation(tableName)) return;
+      if (!shouldTrackTableMutation(tableName, transaction)) return;
       const entityKey = extractEntityKey(tableName, primKey, obj);
       if (!entityKey) return;
+      const nowTs = Date.now();
+      const deletedAt = Math.max(nowTs, extractUpdatedAt(tableName, obj, 0) + 1);
       scheduleOutboxEnqueue(
         {
           entityTable: tableName,
           entityKey,
           op: 'delete',
-          payloadJson: JSON.stringify(obj ?? {}),
-          createdAt: Date.now(),
+          payloadJson: JSON.stringify({ ...(obj ?? {}), updatedAt: deletedAt }),
+          createdAt: deletedAt,
         },
         transaction
       );
@@ -477,6 +543,7 @@ async function parseSyncError(res: Response): Promise<CloudAuthError> {
     const data = (await res.json()) as { error?: string; code?: string; message?: string };
     if (data && typeof data === 'object') {
       if (typeof data.code === 'string' && data.code) code = data.code;
+      else if (typeof data.error === 'string' && data.error) code = data.error;
       if (typeof data.message === 'string' && data.message) message = data.message;
       else if (typeof data.error === 'string' && data.error) message = data.error;
     }
@@ -592,6 +659,7 @@ export async function applyRemoteChangesLocally(changes: readonly PullChangeItem
         db.listeningItems,
       ],
       async () => {
+        markTransactionSuppressed(Dexie.currentTransaction);
         const listeningMap = new Map(
           (await db.listeningItems.toArray()).map((item) => [item.itemId, item])
         );
@@ -600,314 +668,458 @@ export async function applyRemoteChangesLocally(changes: readonly PullChangeItem
 
         // Sort so reviewLogs and fsrsCards both land before deterministic replay
         for (const change of changes) {
-          if (!SYNC_TABLE_SET.has(change.entityTable)) continue;
-          const tableName = change.entityTable as SyncEntityTableName;
-          if (tableName === 'byocDocuments' && !includeByoc) continue;
+          try {
+            if (!change || typeof change !== 'object') continue;
+            if (!SYNC_TABLE_SET.has(change.entityTable)) continue;
+            if (typeof change.entityKey !== 'string' || !change.entityKey) continue;
+            const tableName = change.entityTable as SyncEntityTableName;
+            if (tableName === 'byocDocuments' && !includeByoc) continue;
 
-          const payload =
-            change.payload && typeof change.payload === 'object'
-              ? (change.payload as Record<string, unknown>)
-              : null;
+            const payload =
+              change.payload && typeof change.payload === 'object' && !Array.isArray(change.payload)
+                ? (change.payload as Record<string, unknown>)
+                : null;
 
-          if (change.op === 'delete') {
-            if (tableName === 'profile') continue;
-            if (tableName === 'dailyActivityShards') {
-              const decoded = decodeShardEntityKey(change.entityKey);
-              if (decoded) {
-                await db.dailyActivityShards.delete(decoded);
-                affectedActivityDays.add(decoded[0]);
-              }
-            } else {
-              await getDexieTable(tableName).delete(change.entityKey);
-            }
-            continue;
-          }
-
-          if (!payload) continue;
-
-          switch (tableName) {
-            case 'profile': {
-              const inc = payload as unknown as UserProfileRecord;
-              const cur = await db.profile.get('singleton');
-              const incTs = inc.updatedAt ?? change.updatedAt ?? 0;
-              const locTs = cur?.updatedAt ?? 0;
-              if (!cur || incTs > locTs) {
-                const merged = hydrateProfileV9Defaults(
-                  {
-                    ...(cur || {}),
-                    ...inc,
-                    id: 'singleton',
-                    userId: session?.user.userId ?? inc.userId ?? cur?.userId,
-                    deviceId: cur?.deviceId || inc.deviceId,
-                    importedPacks: cur?.importedPacks?.length
-                      ? cur.importedPacks
-                      : inc.importedPacks || [],
-                    streakDays: Math.max(cur?.streakDays ?? 0, inc.streakDays ?? 0),
-                    updatedAt: Math.max(incTs, locTs),
-                  },
-                  incTs || Date.now()
-                );
-                await db.profile.put(merged);
-                setCachedTtsSourceMode(merged.ttsSourceMode || 'auto');
-              } else if (
-                cur &&
-                ((inc.streakDays ?? 0) > (cur.streakDays ?? 0) ||
-                  (session?.user.userId && cur.userId !== session.user.userId))
-              ) {
-                await db.profile.put({
-                  ...cur,
-                  userId: session?.user.userId ?? cur.userId,
-                  streakDays: Math.max(cur.streakDays ?? 0, inc.streakDays ?? 0),
-                });
-              }
-              break;
-            }
-
-            case 'reviewLogs': {
-              const inc = payload as unknown as ReviewLogRecord;
-              if (!inc.eventId) break;
-              const ex = await db.reviewLogs.get(inc.eventId);
-              const incomingRevokedAt =
-                typeof inc.revokedAt === 'number'
-                  ? inc.revokedAt
-                  : typeof change.revokedAt === 'number'
-                    ? change.revokedAt
-                    : undefined;
-              const preservedRevokedAt = ex?.revokedAt ?? incomingRevokedAt;
-
-              if (!ex) {
-                await db.reviewLogs.put({
-                  ...inc,
-                  ...(preservedRevokedAt !== undefined ? { revokedAt: preservedRevokedAt } : {}),
-                  synced: 1,
-                });
-              } else if (preservedRevokedAt !== ex.revokedAt || ex.synced !== 1) {
-                await db.reviewLogs.put({
-                  ...ex,
-                  ...(preservedRevokedAt !== undefined ? { revokedAt: preservedRevokedAt } : {}),
-                  synced: 1,
-                });
-              }
-              if (inc.cardId) {
-                affectedFsrsCardIds.add(inc.cardId);
-              }
-              break;
-            }
-
-            case 'mistakeLedger': {
-              const inc = payload as unknown as MistakeEventRecord;
-              if (!inc.eventId) break;
-              const ex = await db.mistakeLedger.get(inc.eventId);
-              const incomingRevokedAt =
-                typeof inc.revokedAt === 'number'
-                  ? inc.revokedAt
-                  : typeof change.revokedAt === 'number'
-                    ? change.revokedAt
-                    : undefined;
-              const preservedRevokedAt = ex?.revokedAt ?? incomingRevokedAt;
-
-              if (!ex) {
-                await db.mistakeLedger.put({
-                  ...inc,
-                  ...(preservedRevokedAt !== undefined ? { revokedAt: preservedRevokedAt } : {}),
-                  synced: 1,
-                });
-              } else if (preservedRevokedAt !== ex.revokedAt || ex.synced !== 1) {
-                await db.mistakeLedger.put({
-                  ...ex,
-                  ...(preservedRevokedAt !== undefined ? { revokedAt: preservedRevokedAt } : {}),
-                  synced: 1,
-                });
-              }
-              break;
-            }
-
-            case 'fsrsCards': {
-              const inc = payload as unknown as FsrsCardRecord;
-              if (!inc.cardId) break;
-              const ex = await db.fsrsCards.get(inc.cardId);
-              const incTs = inc.updatedAt ?? change.updatedAt ?? inc.last_review ?? 0;
-              const locTs = ex ? (ex.updatedAt ?? ex.last_review ?? 0) : -1;
-              if (!ex || incTs > locTs) {
-                const { snapshot: cleanSnap } = repairCardSnapshotCloze(
-                  inc.snapshot,
-                  listeningMap.get(inc.itemId)
-                );
-                await db.fsrsCards.put({
-                  ...inc,
-                  headword:
-                    inc.headword || normalizeFsrsHeadword(cleanSnap.word, cleanSnap.answers?.[0]),
-                  updatedAt: incTs || Date.now(),
-                  snapshot: cleanSnap,
-                });
-              }
-              affectedFsrsCardIds.add(inc.cardId);
-              break;
-            }
-
-            case 'dailyActivityShards': {
-              const inc = payload as unknown as DailyActivityShardRecord;
-              const decoded = decodeShardEntityKey(change.entityKey);
-              const dayKey = inc.dayKey || decoded?.[0];
-              const deviceId = inc.deviceId || decoded?.[1];
-              if (!dayKey || !deviceId) break;
-              affectedActivityDays.add(dayKey);
-
-              const ex = await db.dailyActivityShards.get([dayKey, deviceId]);
-              if (!ex) {
-                await db.dailyActivityShards.put({
-                  dayKey,
-                  deviceId,
-                  reviewsCount: Number(inc.reviewsCount ?? 0),
-                  listeningCount: Number(inc.listeningCount ?? 0),
-                  readingCount: Number(inc.readingCount ?? 0),
-                  outputCount: Number(inc.outputCount ?? 0),
-                  completedSteps: Array.isArray(inc.completedSteps)
-                    ? Array.from(new Set(inc.completedSteps))
-                    : [],
-                  updatedAt: inc.updatedAt ?? change.updatedAt ?? Date.now(),
-                });
+            if (change.op === 'delete') {
+              if (tableName === 'profile') continue;
+              const incomingDeleteTs = Number.isFinite(change.updatedAt) ? change.updatedAt : 0;
+              if (tableName === 'dailyActivityShards') {
+                const decoded = decodeShardEntityKey(change.entityKey);
+                if (decoded) {
+                  const localShard = await db.dailyActivityShards.get(decoded);
+                  const localTs = localShard
+                    ? extractUpdatedAt(
+                        tableName,
+                        localShard as unknown as Record<string, unknown>,
+                        0
+                      )
+                    : 0;
+                  if (!localShard || incomingDeleteTs >= localTs) {
+                    await db.dailyActivityShards.delete(decoded);
+                    affectedActivityDays.add(decoded[0]);
+                  }
+                }
               } else {
-                await db.dailyActivityShards.put({
-                  dayKey,
-                  deviceId,
-                  reviewsCount: Math.max(ex.reviewsCount, Number(inc.reviewsCount ?? 0)),
-                  listeningCount: Math.max(ex.listeningCount, Number(inc.listeningCount ?? 0)),
-                  readingCount: Math.max(ex.readingCount, Number(inc.readingCount ?? 0)),
-                  outputCount: Math.max(ex.outputCount, Number(inc.outputCount ?? 0)),
-                  completedSteps: Array.from(
-                    new Set([...(ex.completedSteps || []), ...(inc.completedSteps || [])])
-                  ),
-                  updatedAt: Math.max(ex.updatedAt ?? 0, inc.updatedAt ?? change.updatedAt ?? 0),
-                });
-              }
-              break;
-            }
-
-            case 'speakingTakes': {
-              const inc = payload as unknown as SpeakingTakeRecord;
-              if (!inc.takeId) break;
-              const mediaId = inc.mediaId || inc.takeId;
-              const localHasBlob = Boolean(await db.audioBlobs.get(mediaId));
-              const localTake = await db.speakingTakes.get(inc.takeId);
-              const incTs = inc.updatedAt ?? change.updatedAt ?? inc.recordedAt ?? 0;
-              const locTs = localTake ? (localTake.updatedAt ?? localTake.recordedAt ?? 0) : -1;
-
-              if (!localTake || incTs > locTs) {
-                await db.speakingTakes.put({
-                  ...inc,
-                  mediaId,
-                  hasLocalBlob: localHasBlob,
-                  remoteAudioKey: inc.remoteAudioKey || localTake?.remoteAudioKey,
-                  vadMetrics: inc.vadMetrics ?? localTake?.vadMetrics,
-                  lastReview: inc.lastReview ?? localTake?.lastReview,
-                  updatedAt: incTs || Date.now(),
-                });
-              } else {
-                const nextRemoteKey = localTake.remoteAudioKey || inc.remoteAudioKey;
-                const nextVad = localTake.vadMetrics ?? inc.vadMetrics;
-                const nextReview = localTake.lastReview ?? inc.lastReview;
-                if (
-                  nextRemoteKey !== localTake.remoteAudioKey ||
-                  nextVad !== localTake.vadMetrics ||
-                  nextReview !== localTake.lastReview ||
-                  localTake.hasLocalBlob !== localHasBlob
-                ) {
-                  await db.speakingTakes.put({
-                    ...localTake,
-                    hasLocalBlob: localHasBlob,
-                    remoteAudioKey: nextRemoteKey,
-                    vadMetrics: nextVad,
-                    lastReview: nextReview,
-                  });
+                const table = getDexieTable(tableName);
+                const localRow = (await table.get(change.entityKey)) as
+                  | Record<string, unknown>
+                  | undefined;
+                const localTs = localRow ? extractUpdatedAt(tableName, localRow, 0) : 0;
+                if (!localRow || incomingDeleteTs >= localTs) {
+                  await table.delete(change.entityKey);
                 }
               }
-              break;
+              continue;
             }
 
-            case 'itemProgress': {
-              const inc = payload as unknown as ItemProgressRecord;
-              if (!inc.itemId) break;
-              const ex = await db.itemProgress.get(inc.itemId);
-              const incTs = inc.updatedAt ?? change.updatedAt ?? 0;
-              const locTs = ex?.updatedAt ?? -1;
-              if (!ex || incTs > locTs) {
-                await db.itemProgress.put({ ...inc, updatedAt: incTs });
-              }
-              break;
-            }
+            if (!payload) continue;
 
-            case 'atomProgress': {
-              const inc = payload as unknown as AtomProgressRecord;
-              if (!inc.atomId) break;
-              const ex = await db.atomProgress.get(inc.atomId);
-              const incTs = inc.updatedAt ?? inc.lastPracticedAt ?? change.updatedAt ?? 0;
-              const locTs = ex ? (ex.updatedAt ?? ex.lastPracticedAt ?? 0) : -1;
-              if (!ex || incTs > locTs) {
-                await db.atomProgress.put({ ...inc, updatedAt: incTs });
+            switch (tableName) {
+              case 'profile': {
+                const inc = payload as unknown as UserProfileRecord;
+                const cur = await db.profile.get('singleton');
+                const incTs = inc.updatedAt ?? change.updatedAt ?? 0;
+                const locTs = cur?.updatedAt ?? 0;
+                if (!Number.isFinite(incTs)) break;
+                if (!cur || incTs > locTs) {
+                  const merged = hydrateProfileV9Defaults(
+                    {
+                      ...(cur || {}),
+                      ...inc,
+                      id: 'singleton',
+                      userId: session?.user.userId ?? inc.userId ?? cur?.userId,
+                      deviceId: cur?.deviceId || inc.deviceId,
+                      importedPacks: cur?.importedPacks?.length
+                        ? cur.importedPacks
+                        : inc.importedPacks || [],
+                      streakDays: inc.streakDays ?? cur?.streakDays ?? 0,
+                      updatedAt: Math.max(incTs, locTs),
+                    },
+                    incTs || Date.now()
+                  );
+                  const parsed = UserProfileRecordSchema.safeParse(merged);
+                  if (!parsed.success) {
+                    console.warn(
+                      '[syncEngine] Skipping malformed remote profile row',
+                      parsed.error.issues
+                    );
+                    break;
+                  }
+                  await db.profile.put(parsed.data);
+                  setCachedTtsSourceMode(parsed.data.ttsSourceMode || 'auto');
+                } else if (cur && session?.user.userId && cur.userId !== session.user.userId) {
+                  await db.profile.put({
+                    ...cur,
+                    userId: session.user.userId,
+                  });
+                }
+                break;
               }
-              break;
-            }
 
-            case 'vocabScreening': {
-              const inc = payload as unknown as VocabScreeningRecord;
-              if (!inc.itemId) break;
-              const ex = await db.vocabScreening.get(inc.itemId);
-              const incTs = inc.updatedAt ?? change.updatedAt ?? 0;
-              const locTs = ex?.updatedAt ?? -1;
-              if (!ex || incTs > locTs) {
-                await db.vocabScreening.put({ ...inc, updatedAt: incTs });
-              }
-              break;
-            }
+              case 'reviewLogs': {
+                const inc = payload as unknown as ReviewLogRecord;
+                if (typeof inc.eventId !== 'string' || !inc.eventId) break;
+                const ex = await db.reviewLogs.get(inc.eventId);
+                const incomingRevokedAt =
+                  typeof inc.revokedAt === 'number'
+                    ? inc.revokedAt
+                    : typeof change.revokedAt === 'number'
+                      ? change.revokedAt
+                      : undefined;
+                const preservedRevokedAt = ex?.revokedAt ?? incomingRevokedAt;
 
-            case 'writingDrafts': {
-              const inc = payload as unknown as WritingDraftRecord;
-              if (!inc.draftId) break;
-              const ex = await db.writingDrafts.get(inc.draftId);
-              const incTs = inc.updatedAt ?? change.updatedAt ?? 0;
-              const locTs = ex?.updatedAt ?? -1;
-              if (!ex || incTs > locTs) {
-                await db.writingDrafts.put({ ...inc, updatedAt: incTs });
+                if (!ex) {
+                  const candidate = {
+                    ...inc,
+                    ...(preservedRevokedAt !== undefined ? { revokedAt: preservedRevokedAt } : {}),
+                    synced: 1 as const,
+                  };
+                  const parsed = ReviewLogRecordSchema.safeParse(candidate);
+                  if (!parsed.success) {
+                    console.warn('[syncEngine] Skipping malformed remote reviewLogs row', inc.eventId);
+                    break;
+                  }
+                  await db.reviewLogs.put(parsed.data);
+                } else if (preservedRevokedAt !== ex.revokedAt || ex.synced !== 1) {
+                  await db.reviewLogs.put({
+                    ...ex,
+                    ...(preservedRevokedAt !== undefined ? { revokedAt: preservedRevokedAt } : {}),
+                    synced: 1,
+                  });
+                }
+                if (typeof inc.cardId === 'string' && inc.cardId) {
+                  affectedFsrsCardIds.add(inc.cardId);
+                }
+                break;
               }
-              break;
-            }
 
-            case 'examAttempts': {
-              const inc = payload as unknown as ExamAttemptRecord;
-              if (!inc.attemptId) break;
-              const ex = await db.examAttempts.get(inc.attemptId);
-              const incTs = inc.updatedAt ?? change.updatedAt ?? inc.createdAt ?? 0;
-              const locTs = ex ? (ex.updatedAt ?? ex.createdAt ?? 0) : -1;
-              if (!ex || incTs > locTs) {
-                await db.examAttempts.put({ ...inc, updatedAt: incTs });
-              }
-              break;
-            }
+              case 'mistakeLedger': {
+                const inc = payload as unknown as MistakeEventRecord;
+                if (typeof inc.eventId !== 'string' || !inc.eventId) break;
+                const ex = await db.mistakeLedger.get(inc.eventId);
+                const incomingRevokedAt =
+                  typeof inc.revokedAt === 'number'
+                    ? inc.revokedAt
+                    : typeof change.revokedAt === 'number'
+                      ? change.revokedAt
+                      : undefined;
+                const preservedRevokedAt = ex?.revokedAt ?? incomingRevokedAt;
 
-            case 'timeMachineSnapshots': {
-              const inc = payload as unknown as TimeMachineSnapshotRecord;
-              if (!inc.snapshotId) break;
-              const ex = await db.timeMachineSnapshots.get(inc.snapshotId);
-              const incTs = inc.createdAt ?? change.updatedAt ?? 0;
-              const locTs = ex?.createdAt ?? -1;
-              if (!ex || incTs > locTs) {
-                await db.timeMachineSnapshots.put(inc);
+                if (!ex) {
+                  const candidate = {
+                    ...inc,
+                    ...(preservedRevokedAt !== undefined ? { revokedAt: preservedRevokedAt } : {}),
+                    synced: 1 as const,
+                  };
+                  const parsed = MistakeEventRecordSchema.safeParse(candidate);
+                  if (!parsed.success) {
+                    console.warn(
+                      '[syncEngine] Skipping malformed remote mistakeLedger row',
+                      inc.eventId
+                    );
+                    break;
+                  }
+                  await db.mistakeLedger.put(parsed.data);
+                } else if (preservedRevokedAt !== ex.revokedAt || ex.synced !== 1) {
+                  await db.mistakeLedger.put({
+                    ...ex,
+                    ...(preservedRevokedAt !== undefined ? { revokedAt: preservedRevokedAt } : {}),
+                    synced: 1,
+                  });
+                }
+                break;
               }
-              break;
-            }
 
-            case 'byocDocuments': {
-              const inc = payload as unknown as ByocDocumentRecord;
-              if (!inc.docId) break;
-              const ex = await db.byocDocuments.get(inc.docId);
-              const incTs = inc.updatedAt ?? change.updatedAt ?? inc.createdAt ?? 0;
-              const locTs = ex ? (ex.updatedAt ?? ex.createdAt ?? 0) : -1;
-              if (!ex || incTs > locTs) {
-                await db.byocDocuments.put({ ...inc, updatedAt: incTs });
+              case 'fsrsCards': {
+                const inc = payload as unknown as FsrsCardRecord;
+                if (typeof inc.cardId !== 'string' || !inc.cardId) break;
+                if (!inc.snapshot || typeof inc.snapshot !== 'object') {
+                  console.warn('[syncEngine] Skipping malformed remote fsrsCards snapshot', inc.cardId);
+                  break;
+                }
+                const ex = await db.fsrsCards.get(inc.cardId);
+                const incTs = inc.updatedAt ?? change.updatedAt ?? inc.last_review ?? 0;
+                const locTs = ex ? (ex.updatedAt ?? ex.last_review ?? 0) : -1;
+                if (!ex || incTs > locTs) {
+                  const { snapshot: cleanSnap } = repairCardSnapshotCloze(
+                    inc.snapshot,
+                    listeningMap.get(inc.itemId)
+                  );
+                  const candidate = {
+                    ...inc,
+                    headword:
+                      inc.headword || normalizeFsrsHeadword(cleanSnap.word, cleanSnap.answers?.[0]),
+                    updatedAt: incTs || Date.now(),
+                    snapshot: cleanSnap,
+                  };
+                  const parsed = FsrsCardRecordSchema.safeParse(candidate);
+                  if (!parsed.success) {
+                    console.warn('[syncEngine] Skipping malformed remote fsrsCards row', inc.cardId);
+                    break;
+                  }
+                  await db.fsrsCards.put(parsed.data);
+                }
+                affectedFsrsCardIds.add(inc.cardId);
+                break;
               }
-              break;
+
+              case 'dailyActivityShards': {
+                const inc = payload as unknown as DailyActivityShardRecord;
+                const decoded = decodeShardEntityKey(change.entityKey);
+                const dayKey =
+                  typeof inc.dayKey === 'string' && inc.dayKey ? inc.dayKey : decoded?.[0];
+                const deviceId =
+                  typeof inc.deviceId === 'string' && inc.deviceId ? inc.deviceId : decoded?.[1];
+                if (!dayKey || !deviceId) break;
+
+                const ex = await db.dailyActivityShards.get([dayKey, deviceId]);
+                const candidate = !ex
+                  ? {
+                      dayKey,
+                      deviceId,
+                      reviewsCount: Number(inc.reviewsCount ?? 0),
+                      listeningCount: Number(inc.listeningCount ?? 0),
+                      readingCount: Number(inc.readingCount ?? 0),
+                      outputCount: Number(inc.outputCount ?? 0),
+                      completedSteps: Array.isArray(inc.completedSteps)
+                        ? Array.from(
+                            new Set(inc.completedSteps.filter((s): s is string => typeof s === 'string'))
+                          )
+                        : [],
+                      updatedAt: inc.updatedAt ?? change.updatedAt ?? Date.now(),
+                    }
+                  : {
+                      dayKey,
+                      deviceId,
+                      reviewsCount: Math.max(ex.reviewsCount, Number(inc.reviewsCount ?? 0)),
+                      listeningCount: Math.max(ex.listeningCount, Number(inc.listeningCount ?? 0)),
+                      readingCount: Math.max(ex.readingCount, Number(inc.readingCount ?? 0)),
+                      outputCount: Math.max(ex.outputCount, Number(inc.outputCount ?? 0)),
+                      completedSteps: Array.from(
+                        new Set([
+                          ...(ex.completedSteps || []),
+                          ...(Array.isArray(inc.completedSteps)
+                            ? inc.completedSteps.filter((s): s is string => typeof s === 'string')
+                            : []),
+                        ])
+                      ),
+                      updatedAt: Math.max(ex.updatedAt ?? 0, inc.updatedAt ?? change.updatedAt ?? 0),
+                    };
+                const parsed = DailyActivityShardRecordSchema.safeParse(candidate);
+                if (!parsed.success) {
+                  console.warn(
+                    '[syncEngine] Skipping malformed remote dailyActivityShards row',
+                    change.entityKey
+                  );
+                  break;
+                }
+                await db.dailyActivityShards.put(parsed.data);
+                affectedActivityDays.add(dayKey);
+                break;
+              }
+
+              case 'speakingTakes': {
+                const inc = payload as unknown as SpeakingTakeRecord;
+                if (typeof inc.takeId !== 'string' || !inc.takeId) break;
+                const mediaId =
+                  typeof inc.mediaId === 'string' && inc.mediaId ? inc.mediaId : inc.takeId;
+                const localHasBlob = Boolean(await db.audioBlobs.get(mediaId));
+                const localTake = await db.speakingTakes.get(inc.takeId);
+                const incTs = inc.updatedAt ?? change.updatedAt ?? inc.recordedAt ?? 0;
+                const locTs = localTake ? (localTake.updatedAt ?? localTake.recordedAt ?? 0) : -1;
+
+                if (!localTake || incTs > locTs) {
+                  const candidate = {
+                    ...inc,
+                    mediaId,
+                    hasLocalBlob: localHasBlob,
+                    remoteAudioKey: inc.remoteAudioKey || localTake?.remoteAudioKey,
+                    vadMetrics: inc.vadMetrics ?? localTake?.vadMetrics,
+                    lastReview: inc.lastReview ?? localTake?.lastReview,
+                    updatedAt: incTs || Date.now(),
+                  };
+                  const parsed = SpeakingTakeRecordSchema.safeParse(candidate);
+                  if (!parsed.success) {
+                    console.warn(
+                      '[syncEngine] Skipping malformed remote speakingTakes row',
+                      inc.takeId
+                    );
+                    break;
+                  }
+                  await db.speakingTakes.put(parsed.data);
+                } else {
+                  const nextRemoteKey = localTake.remoteAudioKey || inc.remoteAudioKey;
+                  const nextVad = localTake.vadMetrics ?? inc.vadMetrics;
+                  const nextReview = localTake.lastReview ?? inc.lastReview;
+                  if (
+                    nextRemoteKey !== localTake.remoteAudioKey ||
+                    nextVad !== localTake.vadMetrics ||
+                    nextReview !== localTake.lastReview ||
+                    localTake.hasLocalBlob !== localHasBlob
+                  ) {
+                    const candidate = {
+                      ...localTake,
+                      hasLocalBlob: localHasBlob,
+                      remoteAudioKey: nextRemoteKey,
+                      vadMetrics: nextVad,
+                      lastReview: nextReview,
+                    };
+                    const parsed = SpeakingTakeRecordSchema.safeParse(candidate);
+                    if (parsed.success) {
+                      await db.speakingTakes.put(parsed.data);
+                    }
+                  }
+                }
+                break;
+              }
+
+              case 'itemProgress': {
+                const inc = payload as unknown as ItemProgressRecord;
+                if (typeof inc.itemId !== 'string' || !inc.itemId) break;
+                const ex = await db.itemProgress.get(inc.itemId);
+                const incTs = inc.updatedAt ?? change.updatedAt ?? 0;
+                const locTs = ex?.updatedAt ?? -1;
+                if (!ex || incTs > locTs) {
+                  const parsed = ItemProgressRecordSchema.safeParse({ ...inc, updatedAt: incTs });
+                  if (!parsed.success) {
+                    console.warn(
+                      '[syncEngine] Skipping malformed remote itemProgress row',
+                      inc.itemId
+                    );
+                    break;
+                  }
+                  await db.itemProgress.put(parsed.data);
+                }
+                break;
+              }
+
+              case 'atomProgress': {
+                const inc = payload as unknown as AtomProgressRecord;
+                if (typeof inc.atomId !== 'string' || !inc.atomId) break;
+                const ex = await db.atomProgress.get(inc.atomId);
+                const incTs = inc.updatedAt ?? inc.lastPracticedAt ?? change.updatedAt ?? 0;
+                const locTs = ex ? (ex.updatedAt ?? ex.lastPracticedAt ?? 0) : -1;
+                if (!ex || incTs > locTs) {
+                  const parsed = AtomProgressRecordSchema.safeParse({ ...inc, updatedAt: incTs });
+                  if (!parsed.success) {
+                    console.warn(
+                      '[syncEngine] Skipping malformed remote atomProgress row',
+                      inc.atomId
+                    );
+                    break;
+                  }
+                  await db.atomProgress.put(parsed.data);
+                }
+                break;
+              }
+
+              case 'vocabScreening': {
+                const inc = payload as unknown as VocabScreeningRecord;
+                if (typeof inc.itemId !== 'string' || !inc.itemId) break;
+                const ex = await db.vocabScreening.get(inc.itemId);
+                const incTs = inc.updatedAt ?? change.updatedAt ?? 0;
+                const locTs = ex?.updatedAt ?? -1;
+                if (!ex || incTs > locTs) {
+                  const parsed = VocabScreeningRecordSchema.safeParse({ ...inc, updatedAt: incTs });
+                  if (!parsed.success) {
+                    console.warn(
+                      '[syncEngine] Skipping malformed remote vocabScreening row',
+                      inc.itemId
+                    );
+                    break;
+                  }
+                  await db.vocabScreening.put(parsed.data);
+                }
+                break;
+              }
+
+              case 'writingDrafts': {
+                const inc = payload as unknown as WritingDraftRecord;
+                if (typeof inc.draftId !== 'string' || !inc.draftId) break;
+                const ex = await db.writingDrafts.get(inc.draftId);
+                const incTs = inc.updatedAt ?? change.updatedAt ?? 0;
+                const locTs = ex?.updatedAt ?? -1;
+                if (!ex || incTs > locTs) {
+                  const parsed = WritingDraftRecordSchema.safeParse({ ...inc, updatedAt: incTs });
+                  if (!parsed.success) {
+                    console.warn(
+                      '[syncEngine] Skipping malformed remote writingDrafts row',
+                      inc.draftId
+                    );
+                    break;
+                  }
+                  await db.writingDrafts.put(parsed.data);
+                }
+                break;
+              }
+
+              case 'examAttempts': {
+                const inc = payload as unknown as ExamAttemptRecord;
+                if (typeof inc.attemptId !== 'string' || !inc.attemptId) break;
+                const ex = await db.examAttempts.get(inc.attemptId);
+                const incTs = inc.updatedAt ?? change.updatedAt ?? inc.createdAt ?? 0;
+                const locTs = ex ? (ex.updatedAt ?? ex.createdAt ?? 0) : -1;
+                if (!ex || incTs > locTs) {
+                  const parsed = ExamAttemptRecordSchema.safeParse({ ...inc, updatedAt: incTs });
+                  if (!parsed.success) {
+                    console.warn(
+                      '[syncEngine] Skipping malformed remote examAttempts row',
+                      inc.attemptId
+                    );
+                    break;
+                  }
+                  await db.examAttempts.put(parsed.data);
+                }
+                break;
+              }
+
+              case 'timeMachineSnapshots': {
+                const inc = payload as unknown as TimeMachineSnapshotRecord;
+                if (typeof inc.snapshotId !== 'string' || !inc.snapshotId) break;
+                const ex = await db.timeMachineSnapshots.get(inc.snapshotId);
+                const incTs = inc.createdAt ?? change.updatedAt ?? 0;
+                const locTs = ex?.createdAt ?? -1;
+                if (!ex || incTs > locTs) {
+                  const parsed = TimeMachineSnapshotRecordSchema.safeParse(inc);
+                  if (!parsed.success) {
+                    console.warn(
+                      '[syncEngine] Skipping malformed remote timeMachineSnapshots row',
+                      inc.snapshotId
+                    );
+                    break;
+                  }
+                  await db.timeMachineSnapshots.put(parsed.data);
+                }
+                break;
+              }
+
+              case 'byocDocuments': {
+                const inc = payload as unknown as ByocDocumentRecord;
+                if (typeof inc.docId !== 'string' || !inc.docId) break;
+                const ex = await db.byocDocuments.get(inc.docId);
+                const incTs = inc.updatedAt ?? change.updatedAt ?? inc.createdAt ?? 0;
+                const locTs = ex ? (ex.updatedAt ?? ex.createdAt ?? 0) : -1;
+                if (!ex || incTs > locTs) {
+                  const parsed = ByocDocumentRecordSchema.safeParse({ ...inc, updatedAt: incTs });
+                  if (!parsed.success) {
+                    console.warn(
+                      '[syncEngine] Skipping malformed remote byocDocuments row',
+                      inc.docId
+                    );
+                    break;
+                  }
+                  await db.byocDocuments.put(parsed.data);
+                }
+                break;
+              }
             }
+          } catch (err) {
+            console.warn(
+              '[syncEngine] Isolated error applying remote change',
+              change?.entityTable,
+              change?.entityKey,
+              err
+            );
           }
         }
 
@@ -988,6 +1200,7 @@ async function clearLocalUserTablesForAccountSwitch(
         db.syncOutbox,
       ],
       async () => {
+        markTransactionSuppressed(Dexie.currentTransaction);
         await Promise.all([
           db.fsrsCards.clear(),
           db.reviewLogs.clear(),
@@ -1004,8 +1217,8 @@ async function clearLocalUserTablesForAccountSwitch(
           db.timeMachineSnapshots.clear(),
           db.byocDocuments.clear(),
           db.studyPlans.clear(),
-          db.syncOutbox.clear(),
         ]);
+        await db.syncOutbox.clear();
 
         const freshProfile = hydrateProfileV9Defaults({
           userId: nextUserId,
@@ -1049,13 +1262,14 @@ async function runClaimAndInitialSyncInternal(opts?: SyncRunOptions): Promise<Sy
   if (isCrossAccountSwitch) {
     await clearLocalUserTablesForAccountSwitch(session.user.userId, localProfile);
   } else {
-    const existingOutbox = await db.syncOutbox.toArray();
+    const existingOutbox = await db.syncOutbox.orderBy('seq').toArray();
     preExistingSeqs = existingOutbox
       .map((r) => r.seq)
       .filter((s): s is number => typeof s === 'number');
 
     const activeTables = getActiveSyncTables(session.includeByoc);
-    const mutations: PushMutationItem[] = [];
+    const activeSet = new Set<string>(activeTables);
+    const mutationByCompositeKey = new Map<string, PushMutationItem>();
     const now = Date.now();
 
     for (const tableName of activeTables) {
@@ -1071,7 +1285,7 @@ async function runClaimAndInitialSyncInternal(opts?: SyncRunOptions): Promise<Sy
         const op = determineMutationOp(tableName, row);
         const revokedAt =
           op === 'revoke' && typeof row.revokedAt === 'number' ? row.revokedAt : undefined;
-        mutations.push({
+        mutationByCompositeKey.set(`${tableName}::${entityKey}`, {
           mutationId: `claim:${deviceId}:${tableName}:${entityKey}:${updatedAt}`,
           entityTable: tableName,
           entityKey,
@@ -1083,18 +1297,87 @@ async function runClaimAndInitialSyncInternal(opts?: SyncRunOptions): Promise<Sy
       }
     }
 
+    // Preserve pending outbox delete / revoke tombstones before clearing preExistingSeqs
+    const latestOutboxByKey = new Map<string, SyncOutboxRecord>();
+    for (const outboxRow of existingOutbox) {
+      if (!activeSet.has(outboxRow.entityTable)) continue;
+      latestOutboxByKey.set(`${outboxRow.entityTable}::${outboxRow.entityKey}`, outboxRow);
+    }
+
+    for (const [compositeKey, outboxRow] of latestOutboxByKey.entries()) {
+      if (outboxRow.op !== 'delete' && outboxRow.op !== 'revoke') continue;
+      const tableName = outboxRow.entityTable as SyncEntityTableName;
+      let parsedPayload: Record<string, unknown> = {};
+      if (outboxRow.payloadJson) {
+        try {
+          const parsed = JSON.parse(outboxRow.payloadJson);
+          if (parsed && typeof parsed === 'object') {
+            parsedPayload = parsed as Record<string, unknown>;
+          }
+        } catch {
+          parsedPayload = {};
+        }
+      }
+
+      if (outboxRow.op === 'delete') {
+        const deleteTs = Math.max(
+          outboxRow.createdAt,
+          extractUpdatedAt(tableName, parsedPayload, outboxRow.createdAt) + 1
+        );
+        const liveMut = mutationByCompositeKey.get(compositeKey);
+        if (!liveMut || deleteTs > liveMut.updatedAt) {
+          mutationByCompositeKey.set(compositeKey, {
+            mutationId: `claim:${deviceId}:${tableName}:${outboxRow.entityKey}:del:${outboxRow.seq ?? deleteTs}`,
+            entityTable: tableName,
+            entityKey: outboxRow.entityKey,
+            op: 'delete',
+            payload: parsedPayload,
+            updatedAt: deleteTs,
+          });
+        }
+      } else {
+        const liveMut = mutationByCompositeKey.get(compositeKey);
+        if (!liveMut || liveMut.op !== 'revoke') {
+          const revokeTs =
+            typeof parsedPayload.revokedAt === 'number'
+              ? parsedPayload.revokedAt
+              : outboxRow.createdAt;
+          const updatedAt = Math.max(
+            extractUpdatedAt(tableName, parsedPayload, outboxRow.createdAt),
+            revokeTs
+          );
+          mutationByCompositeKey.set(compositeKey, {
+            mutationId: `claim:${deviceId}:${tableName}:${outboxRow.entityKey}:rev:${outboxRow.seq ?? updatedAt}`,
+            entityTable: tableName,
+            entityKey: outboxRow.entityKey,
+            op: 'revoke',
+            payload: parsedPayload,
+            updatedAt,
+            revokedAt: revokeTs,
+          });
+        }
+      }
+    }
+
+    const mutations = Array.from(mutationByCompositeKey.values());
     pushRes = await pushMutationBatches(deviceId, mutations, opts);
   }
 
   const pullRes = await pullAllRemoteChanges(0, opts);
   await applyRemoteChangesLocally(pullRes.changes);
 
-  await runWithoutOutbox(async () => {
-    const prof = await ensureDefaultProfileV8();
-    if (prof.userId !== session.user.userId) {
-      await db.profile.put({ ...prof, userId: session.user.userId });
-    }
-  });
+  const ensuredProf = await ensureDefaultProfileV8();
+  if (ensuredProf.userId !== session.user.userId) {
+    await runWithoutOutbox(async () => {
+      await db.transaction('rw', [db.profile], async () => {
+        markTransactionSuppressed(Dexie.currentTransaction);
+        const prof = await db.profile.get('singleton');
+        if (prof && prof.userId !== session.user.userId) {
+          await db.profile.put({ ...prof, userId: session.user.userId });
+        }
+      });
+    });
+  }
 
   if (preExistingSeqs.length > 0) {
     await db.syncOutbox.bulkDelete(preExistingSeqs);
@@ -1124,6 +1407,15 @@ async function runSyncNowInternal(opts?: SyncRunOptions): Promise<SyncRunResult>
   const session = getCloudAuthSession();
   if (!session?.token) {
     throw new CloudAuthError(401, 'NOT_LOGGED_IN', '请先登录云同步账号');
+  }
+
+  const existingLocalProfile = await db.profile.get('singleton');
+  if (
+    !existingLocalProfile?.userId ||
+    existingLocalProfile.userId === 'local_default' ||
+    existingLocalProfile.userId !== session.user.userId
+  ) {
+    return await runClaimAndInitialSyncInternal(opts);
   }
 
   installSyncOutboxHooks();
@@ -1158,7 +1450,10 @@ async function runSyncNowInternal(opts?: SyncRunOptions): Promise<SyncRunResult>
         parsedPayload = {};
       }
     }
-    const updatedAt = extractUpdatedAt(tableName, parsedPayload, row.createdAt);
+    const updatedAt =
+      row.op === 'delete'
+        ? Math.max(row.createdAt, extractUpdatedAt(tableName, parsedPayload, row.createdAt) + 1)
+        : extractUpdatedAt(tableName, parsedPayload, row.createdAt);
     const revokedAt =
       row.op === 'revoke' && typeof parsedPayload.revokedAt === 'number'
         ? parsedPayload.revokedAt
@@ -1230,10 +1525,11 @@ async function runSyncNowInternal(opts?: SyncRunOptions): Promise<SyncRunResult>
 }
 
 export function claimAndInitialSync(opts?: SyncRunOptions): Promise<SyncRunResult> {
-  if (inflightSync) return inflightSync;
+  const prev = inflightSync;
   lastSyncError = null;
   let succeeded = false;
-  const run = runClaimAndInitialSyncInternal(opts)
+  const run: Promise<SyncRunResult> = (prev ? prev.catch(() => {}) : Promise.resolve())
+    .then(() => runClaimAndInitialSyncInternal(opts))
     .then((res) => {
       succeeded = true;
       return res;
@@ -1243,9 +1539,12 @@ export function claimAndInitialSync(opts?: SyncRunOptions): Promise<SyncRunResul
       throw err;
     })
     .finally(() => {
-      inflightSync = null;
+      const isLatest = inflightSync === run;
+      if (isLatest) {
+        inflightSync = null;
+      }
       emitSyncStatus();
-      if (succeeded && !opts?.skipMediaSync && isCloudLoggedIn()) {
+      if (isLatest && succeeded && !opts?.skipMediaSync && isCloudLoggedIn()) {
         void uploadPendingAudioBlobs({
           apiBaseUrl: opts?.apiBaseUrl,
           fetchImpl: opts?.fetchImpl,
@@ -1264,7 +1563,7 @@ export function syncNow(opts?: SyncRunOptions): Promise<SyncRunResult> {
   if (inflightSync) return inflightSync;
   lastSyncError = null;
   let succeeded = false;
-  const run = runSyncNowInternal(opts)
+  const run: Promise<SyncRunResult> = runSyncNowInternal(opts)
     .then((res) => {
       succeeded = true;
       return res;
@@ -1274,9 +1573,12 @@ export function syncNow(opts?: SyncRunOptions): Promise<SyncRunResult> {
       throw err;
     })
     .finally(() => {
-      inflightSync = null;
+      const isLatest = inflightSync === run;
+      if (isLatest) {
+        inflightSync = null;
+      }
       emitSyncStatus();
-      if (succeeded && !opts?.skipMediaSync && isCloudLoggedIn()) {
+      if (isLatest && succeeded && !opts?.skipMediaSync && isCloudLoggedIn()) {
         void uploadPendingAudioBlobs({
           apiBaseUrl: opts?.apiBaseUrl,
           fetchImpl: opts?.fetchImpl,
@@ -1367,7 +1669,7 @@ export function resetSyncEngineForTests(): void {
     }
   }
   hooksInstalled = false;
-  isApplyingRemoteChanges = false;
+  syncOutboxSuppressionDepth = 0;
   inflightSync = null;
   lastSyncError = null;
   pendingOutboxWrites.clear();

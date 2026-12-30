@@ -12,7 +12,14 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import type { DeckCardTypeParam, MeSectionId } from '../app/Router';
-import { db, FSRS_MASTERED_STABILITY_DAYS, getRecentDayKeys, getStudyDayKey } from '../db/db';
+import {
+  db,
+  FSRS_MASTERED_STABILITY_DAYS,
+  getRecentDayKeys,
+  getStudyDayKey,
+  hydrateProfileV9Defaults,
+} from '../db/db';
+import { getCatProfileCefrLabel } from '../engine/catPlacementEngine';
 import { CoachReviewPanel } from '../features/coach/CoachReviewPanel';
 import type { UserProfileRecord } from '../types/pack';
 
@@ -95,6 +102,9 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
   const recent28Keys = useMemo(() => getRecentDayKeys(28), []);
   const todayKey = getStudyDayKey();
   const [showMonthlyCard, setShowMonthlyCard] = useState(false);
+  const hydratedProfile = useMemo(() => hydrateProfileV9Defaults(profile), [profile]);
+  const activeTrackId = hydratedProfile.activeTrackId || 'ielts';
+  const isPureEnglish = activeTrackId === 'general' || Boolean(profile?.pureEnglishMode);
 
   const activityRows = useLiveQuery(() => db.dailyActivity.toArray(), []) ?? [];
   const allCards = useLiveQuery(() => db.fsrsCards.toArray(), []) ?? [];
@@ -216,19 +226,30 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
             <div className="lg:col-span-6 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="text-base font-extrabold">四项能力水平评估</div>
-                <span className="px-2.5 py-1 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-mono font-bold">
-                  估分 {profile?.catProfile?.estimatedBand || '未定级'}
+                <span
+                  data-me-cat-badge={activeTrackId}
+                  className="px-2.5 py-1 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-mono font-bold"
+                >
+                  {activeTrackId !== 'ielts'
+                    ? profile?.catProfile
+                      ? `CEFR ${getCatProfileCefrLabel(profile.catProfile, isPureEnglish)}`
+                      : '未定级'
+                    : `估分 ${profile?.catProfile?.estimatedBand || '未定级'}`}
                 </span>
               </div>
               {profile?.catProfile ? (
                 <div className="grid grid-cols-2 gap-2.5 text-xs">
                   {(['vocab', 'grammar', 'listening', 'logic'] as const).map((dim) => {
+                    const isUntested = Boolean(
+                      profile.catProfile!.untestedDimensions?.includes(dim)
+                    );
                     const lv = profile.catProfile!.dimLevels[dim] ?? 0;
                     const pct = profile.catProfile!.dimScores[dim] ?? 0;
-                    const isWeak = profile.catProfile!.weakestDimension === dim;
+                    const isWeak = !isUntested && profile.catProfile!.weakestDimension === dim;
                     return (
                       <div
                         key={dim}
+                        data-me-cat-dim={dim}
                         className={`p-3 rounded-xl border ${
                           isWeak
                             ? 'border-amber-500/40 bg-amber-500/8'
@@ -237,10 +258,12 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                       >
                         <div className="font-bold flex items-center justify-between">
                           <span>{DIM_LABELS[dim]}</span>
-                          <span className="font-mono">{pct}</span>
+                          <span className="font-mono">{isUntested ? '未测' : pct}</span>
                         </div>
                         <div className="text-[11px] text-slate-500 mt-0.5">
-                          {LEVEL_NAMES[lv] || 'A2'} {isWeak ? '· 优先补强' : ''}
+                          {isUntested
+                            ? '未测'
+                            : `${LEVEL_NAMES[lv] || 'A2'}${isWeak ? ' · 优先补强' : ''}`}
                         </div>
                       </div>
                     );

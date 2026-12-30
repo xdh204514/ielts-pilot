@@ -326,6 +326,12 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
     () => initialPromptId || allPrompts[0]?.translationId || ''
   );
 
+  useEffect(() => {
+    if (initialPromptId && allPrompts.some((p) => p.translationId === initialPromptId)) {
+      setSelectedPromptId(initialPromptId);
+    }
+  }, [allPrompts, initialPromptId]);
+
   const activePrompt = useMemo(
     () =>
       allPrompts.find((p) => p.translationId === selectedPromptId) || allPrompts[0] || null,
@@ -449,16 +455,16 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
         await recordPracticeActivity({
           field: 'outputCount',
           delta: 1,
-          completedStepId: buildFlowStepId(translationPlanModule),
+          completedStepId: buildFlowStepId('writing'),
         });
         if (translationPlanModule !== 'writing') {
-          await markFlowStepDone(buildFlowStepId('writing'));
+          await markFlowStepDone(buildFlowStepId(translationPlanModule));
         }
 
         if (detectedTags.size > 0) {
           await recordMistakeEvent({
             trackId,
-            module: 'writing',
+            module: 'clinic',
             itemId: activePrompt.translationId,
             target: activePrompt.referenceParagraphEn,
             userInput: trimmed,

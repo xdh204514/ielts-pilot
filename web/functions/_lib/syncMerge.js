@@ -282,7 +282,7 @@ export function mergeEntityPayload(entityTable, existingRow, incoming) {
     };
   }
 
-  // 4. Profile: LWW by updatedAt + preserve max streakDays
+  // 4. Profile: LWW by updatedAt (allow streakDays to reset/decrease when a newer profile arrives)
   if (entityTable === 'profile') {
     if (incUpdatedAt < exUpdatedAt) {
       return {
@@ -295,10 +295,6 @@ export function mergeEntityPayload(entityTable, existingRow, incoming) {
     }
     const mergedPayload = {
       ...incPayload,
-      streakDays: Math.max(
-        Math.max(0, Number(exPayload.streakDays || 0)),
-        Math.max(0, Number(incPayload.streakDays || 0))
-      ),
       updatedAt: incUpdatedAt,
     };
     return {

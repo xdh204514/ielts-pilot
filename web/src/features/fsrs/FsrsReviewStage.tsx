@@ -68,7 +68,9 @@ export function maskAnswerInContextSentence(
   let out = sentence;
   for (const cand of candidates) {
     const escaped = cand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp(`\\b${escaped}\\b`, 'gi');
+    const lead = /^\w/.test(cand) ? '\\b' : '';
+    const trail = /\w$/.test(cand) ? '\\b' : '';
+    const re = new RegExp(`${lead}${escaped}${trail}`, 'gi');
     out = out.replace(re, '________');
   }
   return out;
@@ -78,7 +80,9 @@ function renderHighlightedWordInSentence(sentence: string, targetWord?: string):
   const clean = (targetWord || '').replace(/^\([^)]+\)\s*/, '').trim();
   if (!clean || clean.length < 2) return sentence;
   const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp(`(\\b${escaped}\\b)`, 'gi');
+  const lead = /^\w/.test(clean) ? '\\b' : '';
+  const trail = /\w$/.test(clean) ? '\\b' : '';
+  const re = new RegExp(`(${lead}${escaped}${trail})`, 'gi');
   const parts = sentence.split(re);
   if (parts.length <= 1) return sentence;
   return parts.map((part, idx) =>

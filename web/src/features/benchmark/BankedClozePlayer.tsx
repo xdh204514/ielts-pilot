@@ -97,6 +97,12 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
     () => initialPassageId || allPassages[0]?.passageId || ''
   );
 
+  useEffect(() => {
+    if (initialPassageId && allPassages.some((p) => p.passageId === initialPassageId)) {
+      setSelectedPassageId(initialPassageId);
+    }
+  }, [allPassages, initialPassageId]);
+
   const activePassage = useMemo(
     () =>
       allPassages.find((p) => p.passageId === selectedPassageId) || allPassages[0] || null,
@@ -119,6 +125,10 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
     setSubmitted(false);
     setEnrolledWords(new Set());
   }, [activePassage?.passageId]);
+
+  useEffect(() => {
+    setShowSlotSyntaxHint(false);
+  }, [activeBlank]);
 
   const wordByLetter = useMemo(() => {
     const map = new Map<BankedClozeLetter, TrackBankedClozeWord>();
@@ -514,7 +524,11 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
           </div>
 
           {/* Right Column: 15-Word Bank (A..O) & Anti-Spoiler POS Pre-Judgment Scaffold */}
-          <div className="lg:col-span-5 p-5 sm:p-6 space-y-4 bg-slate-50/40 dark:bg-slate-950/30">
+          <div
+            data-banked-cloze-word-bank="true"
+            data-no-lookup={!submitted ? 'true' : undefined}
+            className="lg:col-span-5 p-5 sm:p-6 space-y-4 bg-slate-50/40 dark:bg-slate-950/30"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-extrabold text-slate-900 dark:text-white">
                 🗂️ 15 词备选词库（A–O）

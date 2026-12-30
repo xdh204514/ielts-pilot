@@ -39,6 +39,7 @@ import { getTrackDescriptor } from '../tracks/registry';
 import { isWithinFirstDayTomorrowPreviewWindow } from '../engine/firstDayFlow';
 import { humanizePlannerText } from '../engine/localPlannerL0';
 import type {
+  BenchmarkTrackId,
   PlanConfigurableModuleId,
   PlaylistStep,
   StudyPlanRecord,
@@ -131,7 +132,7 @@ const STEP_VISUAL_META: Record<PlaylistStep['module'], StepVisualMeta> = {
   },
 };
 
-interface PoolModuleItem {
+export interface PoolModuleItem {
   id: PlanConfigurableModuleId;
   label: string;
   desc: string;
@@ -158,6 +159,73 @@ const IELTS_POOL_ITEMS: readonly PoolModuleItem[] = [
   { id: 'writing', label: '雅思写作大小作文', desc: '奇偶日轮换 Task 1 / Task 2', isOutput: true },
   { id: 'speaking', label: '雅思口语 Part 1~3', desc: '母题录音与语速停顿检查', isOutput: true },
 ];
+
+export function buildTrackContentPoolItems(
+  trackId: BenchmarkTrackId
+): readonly PoolModuleItem[] {
+  if (trackId === 'ielts') return IELTS_POOL_ITEMS;
+  const track = getTrackDescriptor(trackId);
+  const skillLabel = (skillId: 'listening' | 'reading' | 'writing' | 'speaking', fallback: string) =>
+    `${track.navLabelZh} · ${track.skills.find((s) => s.skillId === skillId)?.labelZh || fallback}`;
+
+  if (trackId === 'general') {
+    return [
+      {
+        id: 'listening',
+        label: skillLabel('listening', '多场景精听'),
+        desc: '生活服务与职场会议真实语流信息捕捉',
+      },
+      {
+        id: 'reading',
+        label: skillLabel('reading', '外刊与纪实阅读'),
+        desc: '外刊报道与工作文档证据定位与深度理解',
+      },
+      {
+        id: 'writing',
+        label: skillLabel('writing', '职场邮件与实用写作'),
+        desc: '职场沟通邮件与结构化表达 + 逐句修改',
+        isOutput: true,
+      },
+      {
+        id: 'speaking',
+        label: skillLabel('speaking', '汇报与情景沟通'),
+        desc: '2 分钟工作进展汇报与情景沟通录音自检',
+        isOutput: true,
+      },
+    ];
+  }
+
+  return [
+    {
+      id: 'listening',
+      label: skillLabel('listening', '听力'),
+      desc:
+        trackId === 'cet6'
+          ? '长对话、篇章与学术讲座关键事实抓取'
+          : '短篇新闻、长对话与短文关键事实抓取',
+    },
+    {
+      id: 'reading',
+      label: skillLabel('reading', '阅读'),
+      desc: '15 选 10 词性预判、长篇段落匹配与仔细阅读定位',
+    },
+    {
+      id: 'writing',
+      label: skillLabel('writing', '写作'),
+      desc:
+        trackId === 'cet6'
+          ? '议论文与哲理评论写作 + 段落汉译英联动修改'
+          : '应用文书信与提纲写作 + 段落汉译英联动修改',
+      isOutput: true,
+    },
+    {
+      id: 'speaking',
+      label: skillLabel('speaking', '口语'),
+      desc: '校园与社会话题陈述、问答录音与流利度自检',
+      isOutput: true,
+    },
+  ];
+}
 
 export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   plan,
@@ -198,6 +266,10 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   const activeTrack = useMemo(
     () => getTrackDescriptor(hydratedProfile.activeTrackId || 'ielts'),
     [hydratedProfile.activeTrackId]
+  );
+  const trackPoolItems = useMemo(
+    () => buildTrackContentPoolItems(activeTrack.trackId),
+    [activeTrack.trackId]
   );
 
   const daysUntilExam = useMemo(() => {
@@ -520,7 +592,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
                   )}
                 </div>
                 <div className="space-y-1.5">
-                  {IELTS_POOL_ITEMS.map((item) => renderPoolRow(item, isPureEnglish))}
+                  {trackPoolItems.map((item) => renderPoolRow(item, isPureEnglish))}
                 </div>
               </div>
             </div>

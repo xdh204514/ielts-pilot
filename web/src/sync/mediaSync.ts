@@ -1,4 +1,5 @@
-import { db, nextMonotonicTimestamp } from '../db/db';
+import Dexie from 'dexie';
+import { db, markTransactionSuppressed, nextMonotonicTimestamp } from '../db/db';
 import {
   cloudAuthedFetch,
   getCloudAuthSession,
@@ -9,6 +10,7 @@ import {
 import { runWithoutOutbox, syncNow } from './syncEngine';
 
 export const MAX_AUDIO_UPLOAD_BYTES = 15 * 1024 * 1024; // 15 MB per recording
+const VALID_REMOTE_AUDIO_CONTENT_TYPE_RE = /^(audio\/|application\/(ogg|octet-stream))/i;
 
 export interface MediaUploadOptions extends CloudRequestOptions {
   skipPushAfterUpload?: boolean;
@@ -40,10 +42,24 @@ interface MediaDeleteResponse {
 let inflightAudioUpload: Promise<MediaUploadResult> | null = null;
 let pendingUploadRequested = false;
 
+async function isLocalProfileAllowedForSession(expectedUserId: string): Promise<boolean> {
+  const localProfile = await db.profile.get('singleton');
+  // When a local profile singleton exists, its bound userId MUST match the active cloud session
+  // (blocks both `'local_default'` pre-claim and any previous account `'usr_other'`).
+  if (localProfile && localProfile.userId !== expectedUserId) {
+    return false;
+  }
+  return true;
+}
+
 async function runUploadPendingAudioBlobs(
   opts?: MediaUploadOptions
 ): Promise<MediaUploadResult> {
-  if (!isCloudLoggedIn()) {
+  const initialSession = getCloudAuthSession();
+  if (!initialSession?.token) {
+    return { uploaded: 0, skipped: 0, failed: 0 };
+  }
+  if (!(await isLocalProfileAllowedForSession(initialSession.user.userId))) {
     return { uploaded: 0, skipped: 0, failed: 0 };
   }
 
@@ -55,6 +71,15 @@ async function runUploadPendingAudioBlobs(
 
   do {
     pendingUploadRequested = false;
+    const loopSession = getCloudAuthSession();
+    if (
+      !loopSession?.token ||
+      loopSession.user.userId !== initialSession.user.userId ||
+      !(await isLocalProfileAllowedForSession(loopSession.user.userId))
+    ) {
+      return { uploaded, skipped, failed };
+    }
+
     const allPending = await db.audioBlobs.where('uploadStatus').notEqual('uploaded').toArray();
     const pending = allPending.filter((r) => !attemptedFailedOrSkipped.has(r.mediaId));
     if (pending.length === 0) {
@@ -62,6 +87,15 @@ async function runUploadPendingAudioBlobs(
     }
 
     for (const rec of pending) {
+      const preSession = getCloudAuthSession();
+      if (
+        !preSession?.token ||
+        preSession.user.userId !== initialSession.user.userId ||
+        !(await isLocalProfileAllowedForSession(preSession.user.userId))
+      ) {
+        return { uploaded, skipped, failed };
+      }
+
       const byteSize = rec.blob?.size ?? rec.byteSize ?? 0;
       if (!rec.blob || byteSize <= 0 || byteSize > MAX_AUDIO_UPLOAD_BYTES) {
         attemptedFailedOrSkipped.add(rec.mediaId);
@@ -102,18 +136,26 @@ async function runUploadPendingAudioBlobs(
         }
 
         const data = (await res.json()) as MediaPutResponse;
+
+        // Re-verify active session & profile binding before mutating local audioBlobs / speakingTakes
+        const postSession = getCloudAuthSession();
+        if (
+          !postSession?.token ||
+          postSession.user.userId !== initialSession.user.userId ||
+          !(await isLocalProfileAllowedForSession(postSession.user.userId))
+        ) {
+          return { uploaded, skipped, failed };
+        }
+
         await db.audioBlobs.update(rec.mediaId, { uploadStatus: 'uploaded' });
 
         if (typeof data.audioBytesUsed === 'number') {
-          const curSession = getCloudAuthSession();
-          if (curSession) {
-            updateCloudAuthSession({
-              user: {
-                ...curSession.user,
-                audioBytesUsed: data.audioBytesUsed,
-              },
-            });
-          }
+          updateCloudAuthSession({
+            user: {
+              ...postSession.user,
+              audioBytesUsed: data.audioBytesUsed,
+            },
+          });
         }
 
         if (take) {
@@ -133,7 +175,14 @@ async function runUploadPendingAudioBlobs(
     }
   } while (pendingUploadRequested && isCloudLoggedIn());
 
-  if (updatedAnyTake && !opts?.skipPushAfterUpload && isCloudLoggedIn()) {
+  const endSession = getCloudAuthSession();
+  if (
+    updatedAnyTake &&
+    !opts?.skipPushAfterUpload &&
+    endSession?.token &&
+    endSession.user.userId === initialSession.user.userId &&
+    (await isLocalProfileAllowedForSession(endSession.user.userId))
+  ) {
     try {
       await syncNow({
         apiBaseUrl: opts?.apiBaseUrl,
@@ -245,13 +294,21 @@ export async function fetchRemoteAudioBlob(
       return null;
     }
 
+    const rawContentType = (res.headers.get('content-type') || '').trim();
+    if (!VALID_REMOTE_AUDIO_CONTENT_TYPE_RE.test(rawContentType)) {
+      return null;
+    }
+
     const buf = await res.arrayBuffer();
     if (!buf || buf.byteLength === 0) {
       return null;
     }
 
-    const mimeType = res.headers.get('content-type') || 'audio/webm';
+    const mimeType = rawContentType || 'audio/webm';
     const blob = new Blob([buf], { type: mimeType });
+    if (blob.size <= 0) {
+      return null;
+    }
     await db.audioBlobs.put({
       mediaId,
       blob,
@@ -262,12 +319,15 @@ export async function fetchRemoteAudioBlob(
     });
 
     await runWithoutOutbox(async () => {
-      const take =
-        (await db.speakingTakes.where('mediaId').equals(mediaId).first()) ??
-        (await db.speakingTakes.get(mediaId));
-      if (take && !take.hasLocalBlob) {
-        await db.speakingTakes.update(take.takeId, { hasLocalBlob: true });
-      }
+      await db.transaction('rw', [db.speakingTakes], async () => {
+        markTransactionSuppressed(Dexie.currentTransaction);
+        const take =
+          (await db.speakingTakes.where('mediaId').equals(mediaId).first()) ??
+          (await db.speakingTakes.get(mediaId));
+        if (take && !take.hasLocalBlob) {
+          await db.speakingTakes.update(take.takeId, { hasLocalBlob: true });
+        }
+      });
     });
 
     return blob;

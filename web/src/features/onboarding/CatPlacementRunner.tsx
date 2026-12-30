@@ -133,7 +133,7 @@ export const CatPlacementRunner: React.FC<CatPlacementRunnerProps> = ({
   };
 
   return (
-    <div className="space-y-4" data-cat-question-id={question.questionId}>
+    <div className="space-y-4" data-cat-question-id={question.questionId} data-no-lookup="true">
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-xs text-slate-500">
           <span className="font-bold text-indigo-600 dark:text-indigo-400">

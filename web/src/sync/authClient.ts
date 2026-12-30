@@ -221,13 +221,27 @@ export function applyRefreshedTokenHeader(res: Response): void {
   }
 }
 
+const TERMINAL_AUTH_ERROR_CODES = new Set([
+  'TOKEN_REVOKED',
+  'TOKEN_EXPIRED',
+  'INVALID_TOKEN',
+]);
+
+export function isTerminalAuthErrorCode(code?: string | null): boolean {
+  return typeof code === 'string' && TERMINAL_AUTH_ERROR_CODES.has(code.trim());
+}
+
 async function parseErrorResponse(res: Response): Promise<CloudAuthError> {
   let code = `HTTP_${res.status}`;
   let message = `请求失败 (${res.status})`;
   try {
     const data = (await res.json()) as { error?: string; code?: string; message?: string };
     if (data && typeof data === 'object') {
-      if (typeof data.code === 'string' && data.code) code = data.code;
+      if (typeof data.code === 'string' && data.code) {
+        code = data.code;
+      } else if (typeof data.error === 'string' && data.error) {
+        code = data.error;
+      }
       if (typeof data.message === 'string' && data.message) {
         message = data.message;
       } else if (typeof data.error === 'string' && data.error) {
@@ -261,6 +275,23 @@ export async function cloudAuthedFetch(
   });
 
   applyRefreshedTokenHeader(res);
+  if (res.status === 401) {
+    try {
+      const errBody = (await res.clone().json()) as { code?: unknown; error?: unknown };
+      const matchedTerminalCode =
+        (typeof errBody?.code === 'string' && isTerminalAuthErrorCode(errBody.code)
+          ? errBody.code
+          : null) ??
+        (typeof errBody?.error === 'string' && isTerminalAuthErrorCode(errBody.error)
+          ? errBody.error
+          : null);
+      if (matchedTerminalCode) {
+        logoutCloudAccount();
+      }
+    } catch {
+      // Non-JSON 401 response; let downstream handler decide
+    }
+  }
   return res;
 }
 

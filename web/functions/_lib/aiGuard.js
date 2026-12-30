@@ -7,12 +7,14 @@
 
 import { sha256Hex, verifyRequestAuth } from './crypto.js';
 import { DEFAULT_HEAVY_MODEL, DEFAULT_LIGHT_MODEL, GeminiUpstreamError } from './gemini.js';
-import { authorizeOrigin, jsonResponse } from './http.js';
+import { authorizeOrigin, checkIpRateLimit, jsonResponse } from './http.js';
 import { getBeijingMonthPrefix, getBeijingStudyDayKey } from './studyDay.js';
 
 const DEFAULT_DAILY_HEAVY_LIMIT = 15;
 const DEFAULT_DAILY_LIGHT_LIMIT = 80;
 const DEFAULT_MONTHLY_BUDGET_USD = 90;
+const AI_RATE_LIMIT_MAX = 30;
+const AI_RATE_LIMIT_WINDOW_MS = 60_000;
 
 function parseNonNegativeInt(raw, fallback) {
   if (raw === undefined || raw === null || raw === '') return fallback;
@@ -97,14 +99,33 @@ export async function runAiGuardedHandler(context, optionsOrResolver, executor) 
   }
   const { corsOrigin } = originAuth;
 
+  // Burst IP Rate Limiter (30 req / 60s per IP)
+  const rate = checkIpRateLimit(request, 'ai:v1', AI_RATE_LIMIT_MAX, AI_RATE_LIMIT_WINDOW_MS);
+  if (!rate.allowed) {
+    return jsonResponse(
+      {
+        error: 'RATE_LIMITED',
+        fallbackToLocal: true,
+        retryAfterSec: rate.retryAfterSec,
+        message: 'AI 请求过于频繁，已自动回退本地模式',
+      },
+      429,
+      corsOrigin,
+      { 'Retry-After': String(rate.retryAfterSec) }
+    );
+  }
+
   // Stage 1: Switch 1 — Hard JWT Auth
   const auth = await verifyRequestAuth(context);
   if (!auth.ok) {
-    const status = auth.status === 500 ? 500 : 401;
+    const isServerError = Number(auth.status) >= 500;
+    const status = isServerError ? Number(auth.status) : 401;
+    const errCode =
+      auth.code || auth.error || (isServerError ? 'SERVER_MISCONFIGURED' : 'UNAUTHORIZED');
     return jsonResponse(
       {
-        error: 'AUTH_REQUIRED',
-        code: auth.error,
+        error: isServerError ? errCode : 'AUTH_REQUIRED',
+        code: errCode,
         fallbackToLocal: true,
         message: auth.message,
       },
@@ -235,54 +256,7 @@ export async function runAiGuardedHandler(context, optionsOrResolver, executor) 
     }
   }
 
-  // Stage 4: Switch 2 — Per-User Daily Quota in ai_usage
-  const usage = await readUserDailyUsage(env.DB, auth.user.user_id, dayKey);
-
-  if (tier === 'heavy' && usage.heavyUsed >= heavyLimit) {
-    return jsonResponse(
-      {
-        error: 'DAILY_QUOTA_EXCEEDED',
-        fallbackToLocal: true,
-        tier: 'heavy',
-        used: usage.heavyUsed,
-        limit: heavyLimit,
-        dayKey,
-        message: '今日重度 AI 诊断配额已用完，已自动回退本地模式',
-      },
-      429,
-      corsOrigin,
-      buildQuotaHeaders({
-        heavyRemaining: 0,
-        lightRemaining: lightLimit - usage.lightUsed,
-        cacheStatus: 'BYPASS',
-        refreshedToken,
-      })
-    );
-  }
-
-  if (tier === 'light' && usage.lightUsed >= lightLimit) {
-    return jsonResponse(
-      {
-        error: 'DAILY_QUOTA_EXCEEDED',
-        fallbackToLocal: true,
-        tier: 'light',
-        used: usage.lightUsed,
-        limit: lightLimit,
-        dayKey,
-        message: '今日轻量 AI 助教配额已用完，已自动回退本地模式',
-      },
-      429,
-      corsOrigin,
-      buildQuotaHeaders({
-        heavyRemaining: heavyLimit - usage.heavyUsed,
-        lightRemaining: 0,
-        cacheStatus: 'BYPASS',
-        refreshedToken,
-      })
-    );
-  }
-
-  // API Key Check
+  // API Key Check (before reserving D1 quota so misconfigured server never leaks quota)
   const apiKey = typeof env.GEMINI_API_KEY === 'string' ? env.GEMINI_API_KEY.trim() : '';
   if (!apiKey) {
     return jsonResponse(
@@ -296,6 +270,97 @@ export async function runAiGuardedHandler(context, optionsOrResolver, executor) 
       refreshedToken ? { 'X-Auth-Refreshed-Token': refreshedToken } : {}
     );
   }
+
+  // Stage 4: Switch 2 — Atomic Pre-Call Per-User Daily Quota Reservation in ai_usage
+  const addHeavy = tier === 'heavy' ? 1 : 0;
+  const addLight = tier === 'light' ? 1 : 0;
+  const tierLimit = tier === 'heavy' ? heavyLimit : lightLimit;
+
+  if (tierLimit <= 0) {
+    const usage = await readUserDailyUsage(env.DB, auth.user.user_id, dayKey);
+    return jsonResponse(
+      {
+        error: 'DAILY_QUOTA_EXCEEDED',
+        fallbackToLocal: true,
+        tier,
+        used: tier === 'heavy' ? usage.heavyUsed : usage.lightUsed,
+        limit: tierLimit,
+        dayKey,
+        message:
+          tier === 'heavy'
+            ? '今日重度 AI 诊断配额已用完，已自动回退本地模式'
+            : '今日轻量 AI 助教配额已用完，已自动回退本地模式',
+      },
+      429,
+      corsOrigin,
+      buildQuotaHeaders({
+        heavyRemaining: tier === 'heavy' ? 0 : heavyLimit - usage.heavyUsed,
+        lightRemaining: tier === 'light' ? 0 : lightLimit - usage.lightUsed,
+        cacheStatus: 'BYPASS',
+        refreshedToken,
+      })
+    );
+  }
+
+  const reserveNowMs = Date.now();
+  const reserveRes = await env.DB.prepare(
+    `INSERT INTO ai_usage (user_id, day_key, heavy_count, light_count, estimated_usd, updated_at)
+     VALUES (?1, ?2, ?3, ?4, 0, ?5)
+     ON CONFLICT(user_id, day_key) DO UPDATE SET
+       heavy_count = ai_usage.heavy_count + excluded.heavy_count,
+       light_count = ai_usage.light_count + excluded.light_count,
+       updated_at = excluded.updated_at
+     WHERE (?3 = 0 OR ai_usage.heavy_count < ?6)
+       AND (?4 = 0 OR ai_usage.light_count < ?7)`
+  )
+    .bind(
+      auth.user.user_id,
+      dayKey,
+      addHeavy,
+      addLight,
+      reserveNowMs,
+      heavyLimit,
+      lightLimit
+    )
+    .run();
+
+  if (Number(reserveRes?.meta?.changes ?? 0) === 0) {
+    const usage = await readUserDailyUsage(env.DB, auth.user.user_id, dayKey);
+    return jsonResponse(
+      {
+        error: 'DAILY_QUOTA_EXCEEDED',
+        fallbackToLocal: true,
+        tier,
+        used: tier === 'heavy' ? usage.heavyUsed : usage.lightUsed,
+        limit: tierLimit,
+        dayKey,
+        message:
+          tier === 'heavy'
+            ? '今日重度 AI 诊断配额已用完，已自动回退本地模式'
+            : '今日轻量 AI 助教配额已用完，已自动回退本地模式',
+      },
+      429,
+      corsOrigin,
+      buildQuotaHeaders({
+        heavyRemaining: tier === 'heavy' ? 0 : heavyLimit - usage.heavyUsed,
+        lightRemaining: tier === 'light' ? 0 : lightLimit - usage.lightUsed,
+        cacheStatus: 'BYPASS',
+        refreshedToken,
+      })
+    );
+  }
+
+  const releaseReservedQuota = async () => {
+    await env.DB.prepare(
+      `UPDATE ai_usage
+       SET heavy_count = MAX(0, heavy_count - ?1),
+           light_count = MAX(0, light_count - ?2),
+           updated_at = ?3
+       WHERE user_id = ?4 AND day_key = ?5`
+    )
+      .bind(addHeavy, addLight, Date.now(), auth.user.user_id, dayKey)
+      .run();
+  };
 
   const model =
     tier === 'heavy'
@@ -316,8 +381,13 @@ export async function runAiGuardedHandler(context, optionsOrResolver, executor) 
       corsOrigin,
     });
   } catch (err) {
+    try {
+      await releaseReservedQuota();
+    } catch {
+      // best-effort rollback on upstream failure
+    }
     if (err instanceof GeminiUpstreamError) {
-      const httpStatus = err.status === 503 ? 503 : 502;
+      const httpStatus = err.status === 503 || err.status === 504 ? err.status : 502;
       return jsonResponse(
         {
           error: err.code || 'GEMINI_UPSTREAM_ERROR',
@@ -346,29 +416,23 @@ export async function runAiGuardedHandler(context, optionsOrResolver, executor) 
   const skipQuotaCharge = Boolean(execResult?.skipQuotaCharge);
   const estimatedUsd = roundUsd(Number(execResult?.estimatedUsd || 0));
 
-  let heavyUsedAfter = usage.heavyUsed;
-  let lightUsedAfter = usage.lightUsed;
-
-  if (!skipQuotaCharge) {
-    const addHeavy = tier === 'heavy' ? 1 : 0;
-    const addLight = tier === 'light' ? 1 : 0;
+  if (skipQuotaCharge) {
+    await releaseReservedQuota();
+  } else {
     const nowMs = Date.now();
-
     await env.DB.prepare(
-      `INSERT INTO ai_usage (user_id, day_key, heavy_count, light_count, estimated_usd, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?)
-       ON CONFLICT(user_id, day_key) DO UPDATE SET
-         heavy_count = heavy_count + excluded.heavy_count,
-         light_count = light_count + excluded.light_count,
-         estimated_usd = estimated_usd + excluded.estimated_usd,
-         updated_at = excluded.updated_at`
+      `UPDATE ai_usage
+       SET estimated_usd = estimated_usd + ?1,
+           updated_at = ?2
+       WHERE user_id = ?3 AND day_key = ?4`
     )
-      .bind(auth.user.user_id, dayKey, addHeavy, addLight, estimatedUsd, nowMs)
+      .bind(estimatedUsd, nowMs, auth.user.user_id, dayKey)
       .run();
-
-    heavyUsedAfter += addHeavy;
-    lightUsedAfter += addLight;
   }
+
+  const usageAfter = await readUserDailyUsage(env.DB, auth.user.user_id, dayKey);
+  const heavyUsedAfter = usageAfter.heavyUsed;
+  const lightUsedAfter = usageAfter.lightUsed;
 
   if (allowCache && cacheKey && edgeCache && !skipQuotaCharge) {
     const cacheableResp = new Response(JSON.stringify(responseBody), {

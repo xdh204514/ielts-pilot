@@ -80,6 +80,24 @@ import {
 
 export { getStudyDayKey };
 
+const suppressedOutboxTransactions = new WeakSet<Transaction>();
+
+export function markTransactionSuppressed(tx?: Transaction | null): void {
+  const target = tx ?? Dexie.currentTransaction;
+  if (target) {
+    suppressedOutboxTransactions.add(target);
+  }
+}
+
+export function isTransactionSuppressed(tx?: Transaction | null): boolean {
+  let cur: Transaction | null | undefined = tx ?? Dexie.currentTransaction;
+  while (cur) {
+    if (suppressedOutboxTransactions.has(cur)) return true;
+    cur = (cur as unknown as { parent?: Transaction | null }).parent ?? null;
+  }
+  return false;
+}
+
 export function getRecentDayKeys(daysCount = 28): string[] {
   const out: string[] = [];
   const now = new Date();
@@ -355,8 +373,8 @@ export function hydrateProfileV9Defaults(
     importedPacks: raw?.importedPacks || [],
     streakDays: raw?.streakDays ?? 0,
     lastActiveDayKey: raw?.lastActiveDayKey || getStudyDayKey(),
-    onboardingDone: raw?.onboardingDone ?? false,
-    onboardingStage: raw?.onboardingStage || 'welcome',
+    onboardingDone: raw?.onboardingDone ?? (raw?.onboardingStage === 'done' ? true : false),
+    onboardingStage: raw?.onboardingStage ?? (raw?.onboardingDone ? 'done' : undefined),
     reminderTime: raw?.reminderTime ?? '20:00',
     firstDayTrialDone: raw?.firstDayTrialDone,
     firstDayCompletedAt: raw?.firstDayCompletedAt,
@@ -798,10 +816,13 @@ async function upgradeDatabaseToV3(tx: Transaction): Promise<void> {
     setCachedTtsSourceMode(hydratedProf.ttsSourceMode || 'auto');
   }
   const upgradeDeviceId = hydratedProf?.deviceId || generateUuidV4();
-  if (!hydratedProf) {
-    const freshProf = hydrateProfileV9Defaults({ deviceId: upgradeDeviceId }, nowMs);
-    await profileTable.put(freshProf);
-    setCachedTtsSourceMode(freshProf.ttsSourceMode || 'auto');
+  let activeProf: UserProfileRecord;
+  if (hydratedProf) {
+    activeProf = hydratedProf;
+  } else {
+    activeProf = hydrateProfileV9Defaults({ deviceId: upgradeDeviceId }, nowMs);
+    await profileTable.put(activeProf);
+    setCachedTtsSourceMode(activeProf.ttsSourceMode || 'auto');
   }
 
   // 2. Backfill fsrsCards headword + updatedAt & repair historical blanked contextSentence
@@ -898,6 +919,25 @@ async function upgradeDatabaseToV3(tx: Transaction): Promise<void> {
     .map((a) => ({ ...a, updatedAt: a.lastPracticedAt || nowMs }));
   if (atomsToUpdate.length > 0) {
     await atomTable.bulkPut(atomsToUpdate);
+  }
+
+  // 6. Guardrails §2.4: preserve returning V8 learners who had undefined onboardingStage + existing progress
+  if (!activeProf.onboardingStage) {
+    const hasExistingProgress =
+      allCards.length > 0 ||
+      legacyDaily.length > 0 ||
+      legacyTakes.length > 0 ||
+      allAtoms.length > 0 ||
+      islandPayload.hasChanges ||
+      (await itemProgressTable.count()) > 0;
+    if (hasExistingProgress) {
+      activeProf = {
+        ...activeProf,
+        onboardingStage: 'done',
+        onboardingDone: true,
+      };
+      await profileTable.put(activeProf);
+    }
   }
 }
 
@@ -1510,28 +1550,56 @@ export async function streamReadingVocabIfNeeded(
   return inflightReadingVocabStream;
 }
 
+async function hasExistingLearnerProgressInDb(): Promise<boolean> {
+  const [cardsCount, dailyCount, itemCount, atomCount, draftCount, takeCount] = await Promise.all([
+    db.fsrsCards.count(),
+    db.dailyActivity.count(),
+    db.itemProgress.count(),
+    db.atomProgress.count(),
+    db.writingDrafts.count(),
+    db.speakingTakes.count(),
+  ]);
+  return cardsCount + dailyCount + itemCount + atomCount + draftCount + takeCount > 0;
+}
+
 export async function ensureDefaultProfileV8(): Promise<UserProfileRecord> {
   await migrateLocalStorageIslandsToDexie();
   const existing = await db.profile.get('singleton');
   if (existing) {
     setCachedTtsSourceMode(existing.ttsSourceMode || 'auto');
+    const shouldPromoteOnboarding =
+      !existing.onboardingStage &&
+      (Boolean(existing.onboardingDone) || (await hasExistingLearnerProgressInDb()));
     if (
       !existing.deviceId ||
       !existing.userId ||
       !existing.baseCefr ||
       !existing.activeTrackId ||
       !existing.enrolledTracks ||
-      existing.updatedAt === undefined
+      existing.updatedAt === undefined ||
+      shouldPromoteOnboarding
     ) {
-      const hydrated = hydrateProfileV9Defaults(existing);
-      await db.profile.put(hydrated);
+      const hydrated = hydrateProfileV9Defaults({
+        ...existing,
+        ...(shouldPromoteOnboarding ? { onboardingStage: 'done', onboardingDone: true } : {}),
+      });
+      await db.transaction('rw', [db.profile], async () => {
+        markTransactionSuppressed(Dexie.currentTransaction);
+        await db.profile.put(hydrated);
+      });
       return hydrated;
     }
     return existing;
   }
-  const fresh = hydrateProfileV9Defaults();
+  const hasProgress = await hasExistingLearnerProgressInDb();
+  const fresh = hydrateProfileV9Defaults(
+    hasProgress ? { onboardingStage: 'done', onboardingDone: true } : undefined
+  );
   setCachedTtsSourceMode(fresh.ttsSourceMode || 'auto');
-  await db.profile.put(fresh);
+  await db.transaction('rw', [db.profile], async () => {
+    markTransactionSuppressed(Dexie.currentTransaction);
+    await db.profile.put(fresh);
+  });
   return fresh;
 }
 

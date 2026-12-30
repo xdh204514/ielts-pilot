@@ -271,6 +271,10 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
           <div className="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[560px] overflow-y-auto">
             {filteredSentences.map((s) => {
               const active = s.sentenceId === currentSentence.sentenceId;
+              const maskActiveSentence = active && showBuilder;
+              const sidebarPreviewText = maskActiveSentence
+                ? s.zhTranslation || '🙈 回译进行中（原句已遮盖）'
+                : s.fullSentence;
               const done = solvedSet[s.sentenceId];
               return (
                 <Tooltip
@@ -282,7 +286,11 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                       <div className="text-[11px] text-blue-300 font-semibold">
                         #{s.sentenceId} · {s.category}
                       </div>
-                      <div className="font-serif text-white leading-relaxed">{s.fullSentence}</div>
+                      <div className="font-serif text-white leading-relaxed">
+                        {maskActiveSentence
+                          ? s.zhTranslation || '🙈 回译进行中（原句已遮盖）'
+                          : s.fullSentence}
+                      </div>
                     </div>
                   }
                 >
@@ -306,7 +314,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                         <span className="text-[11px] text-slate-400 truncate">{s.category}</span>
                       </div>
                       <div className="text-xs sm:text-sm font-serif text-slate-700 dark:text-slate-200 line-clamp-2 leading-snug mt-0.5">
-                        {s.fullSentence}
+                        {sidebarPreviewText}
                       </div>
                     </div>
                     {done && <span className="text-xs font-extrabold text-emerald-500 shrink-0">✓</span>}
@@ -482,7 +490,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
               </>
             )}
 
-            {currentSentence.keyVocab.length > 0 && (
+            {!showBuilder && currentSentence.keyVocab.length > 0 && (
               <div className="flex flex-wrap gap-2 text-xs">
                 {currentSentence.keyVocab.map((kv) => {
                   const lower = kv.word.trim().toLowerCase();

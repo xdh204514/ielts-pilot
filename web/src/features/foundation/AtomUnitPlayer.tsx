@@ -29,7 +29,7 @@ import {
   recordMistakeEvent,
   recordPracticeActivity,
 } from '../../db/db';
-import { isListeningZhSpoilerItem } from '../../db/schema';
+import { buildListeningContextAndCloze, isListeningZhSpoilerItem } from '../../db/schema';
 import { playPronunciation } from '../../engine/audioEngine';
 import { pickItems } from '../../engine/itemPicker';
 import { shuffleOptions } from '../../engine/shuffle';
@@ -303,6 +303,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
     for (const r of finalResults) {
       if (!r.ok && r.missedItem) {
         const it = r.missedItem;
+        const { contextSentence, frontClozeSentence } = buildListeningContextAndCloze(it);
         const added = await addOrGetFsrsCard({
           itemId: it.itemId,
           source: `拼写错词 · ${activeTitle}`,
@@ -315,10 +316,8 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
             phonetic: it.phonetic,
             pos: it.pos,
             zhHint: it.zh,
-            contextSentence:
-              it.contextBefore || it.contextAfter
-                ? `${it.contextBefore || ''} ${it.word} ${it.contextAfter || ''}`.trim()
-                : undefined,
+            contextSentence,
+            frontClozeSentence,
             topicTag: it.topicTag,
           },
         });

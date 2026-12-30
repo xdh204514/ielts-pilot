@@ -48,6 +48,102 @@ function resolveAudioQuota(env) {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_MAX_USER_AUDIO_BYTES;
 }
 
+async function listUserAudioSizes(bucket, userId, targetKey = null) {
+  const prefix = `users/${userId}/audio/`;
+  let totalBytes = 0;
+  let targetKeyBytes = 0;
+  let cursor;
+
+  while (true) {
+    const page = await bucket.list(cursor ? { prefix, cursor } : { prefix });
+    const objects = Array.isArray(page?.objects) ? page.objects : [];
+    for (const obj of objects) {
+      const size = Math.max(0, Number(obj?.size || 0));
+      totalBytes += size;
+      if (targetKey && obj?.key === targetKey) {
+        targetKeyBytes = size;
+      }
+    }
+    if (!page?.truncated || !page?.cursor || page.cursor === cursor) {
+      break;
+    }
+    cursor = page.cursor;
+  }
+
+  return { totalBytes, targetKeyBytes };
+}
+
+export async function reconcileUserAudioBytes(env, userId, targetKey = null) {
+  const { totalBytes, targetKeyBytes } = await listUserAudioSizes(
+    env.USER_AUDIO_BUCKET,
+    userId,
+    targetKey
+  );
+  await env.DB.prepare(
+    'UPDATE users SET audio_bytes_used = ?1, updated_at = ?2 WHERE user_id = ?3'
+  )
+    .bind(totalBytes, Date.now(), userId)
+    .run();
+  return { totalBytes, targetKeyBytes };
+}
+
+async function readAudioBodyBounded(request, maxBytes) {
+  if (request.body && typeof request.body.getReader === 'function') {
+    const reader = request.body.getReader();
+    const chunks = [];
+    let total = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!value) continue;
+        const chunk =
+          value instanceof Uint8Array
+            ? value
+            : ArrayBuffer.isView(value)
+              ? new Uint8Array(value.buffer, value.byteOffset, value.byteLength)
+              : value instanceof ArrayBuffer
+                ? new Uint8Array(value)
+                : new Uint8Array(value);
+        if (chunk.byteLength === 0) continue;
+        total += chunk.byteLength;
+        if (total > maxBytes) {
+          try {
+            await reader.cancel('AUDIO_TOO_LARGE');
+          } catch {
+            // ignore cancel error
+          }
+          return { tooLarge: true, bytes: null, byteLength: total };
+        }
+        chunks.push(chunk);
+      }
+    } finally {
+      try {
+        reader.releaseLock();
+      } catch {
+        // ignore lock release error
+      }
+    }
+
+    if (chunks.length === 1) {
+      return { tooLarge: false, bytes: chunks[0], byteLength: total };
+    }
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.byteLength;
+    }
+    return { tooLarge: false, bytes: merged, byteLength: total };
+  }
+
+  const ab = await request.arrayBuffer();
+  if (ab.byteLength > maxBytes) {
+    return { tooLarge: true, bytes: null, byteLength: ab.byteLength };
+  }
+  return { tooLarge: false, bytes: new Uint8Array(ab), byteLength: ab.byteLength };
+}
+
 async function authenticateMediaRequest(context) {
   const { request, env } = context;
   const reqUrl = new URL(request.url);
@@ -127,16 +223,23 @@ export async function onRequestPut(context) {
     );
   }
 
-  const buf = await request.arrayBuffer();
-  const byteLength = buf.byteLength;
-  if (byteLength < 1) {
-    return jsonResponse(
-      { error: 'EMPTY_AUDIO', message: 'Audio payload must not be empty' },
-      400,
-      corsOrigin
-    );
+  const rawContentLength = request.headers.get('Content-Length');
+  if (rawContentLength !== null && rawContentLength.trim() !== '') {
+    const declaredLength = Number(rawContentLength);
+    if (Number.isFinite(declaredLength) && declaredLength > MAX_SINGLE_AUDIO_BYTES) {
+      return jsonResponse(
+        {
+          error: 'AUDIO_TOO_LARGE',
+          message: `Audio file exceeds maximum size of ${MAX_SINGLE_AUDIO_BYTES} bytes`,
+        },
+        413,
+        corsOrigin
+      );
+    }
   }
-  if (byteLength > MAX_SINGLE_AUDIO_BYTES) {
+
+  const bodyRead = await readAudioBodyBounded(request, MAX_SINGLE_AUDIO_BYTES);
+  if (bodyRead.tooLarge) {
     return jsonResponse(
       {
         error: 'AUDIO_TOO_LARGE',
@@ -147,18 +250,31 @@ export async function onRequestPut(context) {
     );
   }
 
-  const existingHead = await env.USER_AUDIO_BUCKET.head(r2Key);
-  const oldSize = Math.max(0, Number(existingHead?.size || 0));
-  const currentUsed = Math.max(0, Number(auth.user.audio_bytes_used || 0));
+  const byteLength = bodyRead.byteLength;
+  if (byteLength < 1 || !bodyRead.bytes) {
+    return jsonResponse(
+      { error: 'EMPTY_AUDIO', message: 'Audio payload must not be empty' },
+      400,
+      corsOrigin
+    );
+  }
+
   const audioBytesQuota = resolveAudioQuota(env);
-  const projectedUsed = Math.max(0, currentUsed - oldSize) + byteLength;
+  const { totalBytes: trueCurrentTotal, targetKeyBytes: existingKeySize } =
+    await listUserAudioSizes(env.USER_AUDIO_BUCKET, auth.user.user_id, r2Key);
+  const projectedUsed = Math.max(0, trueCurrentTotal - existingKeySize) + byteLength;
 
   if (projectedUsed > audioBytesQuota) {
+    await env.DB.prepare(
+      'UPDATE users SET audio_bytes_used = ?1, updated_at = ?2 WHERE user_id = ?3'
+    )
+      .bind(trueCurrentTotal, Date.now(), auth.user.user_id)
+      .run();
     return jsonResponse(
       {
         error: 'AUDIO_QUOTA_EXCEEDED',
         message: 'User cloud audio storage quota exceeded',
-        audioBytesUsed: currentUsed,
+        audioBytesUsed: trueCurrentTotal,
         audioBytesQuota,
       },
       413,
@@ -166,11 +282,11 @@ export async function onRequestPut(context) {
     );
   }
 
-  const sha256 = await sha256Hex(buf);
+  const sha256 = await sha256Hex(bodyRead.bytes);
   const durationSec = parseDurationHeader(request.headers.get('X-Audio-Duration-Sec'));
   const uploadedAt = Date.now();
 
-  await env.USER_AUDIO_BUCKET.put(r2Key, buf, {
+  await env.USER_AUDIO_BUCKET.put(r2Key, bodyRead.bytes, {
     httpMetadata: { contentType },
     customMetadata: {
       sha256,
@@ -179,17 +295,30 @@ export async function onRequestPut(context) {
     },
   });
 
-  const updatedUser = await env.DB.prepare(
-    `UPDATE users
-     SET audio_bytes_used = MAX(0, audio_bytes_used - ? + ?),
-         updated_at = ?
-     WHERE user_id = ?
-     RETURNING audio_bytes_used`
-  )
-    .bind(oldSize, byteLength, uploadedAt, auth.user.user_id)
-    .first();
+  const { totalBytes: reconciledBytes } = await reconcileUserAudioBytes(
+    env,
+    auth.user.user_id
+  );
 
-  const audioBytesUsed = Number(updatedUser?.audio_bytes_used ?? projectedUsed);
+  if (reconciledBytes > audioBytesQuota) {
+    await env.USER_AUDIO_BUCKET.delete(r2Key);
+    const { totalBytes: postRollbackBytes } = await reconcileUserAudioBytes(
+      env,
+      auth.user.user_id
+    );
+    return jsonResponse(
+      {
+        error: 'AUDIO_QUOTA_EXCEEDED',
+        message: 'User cloud audio storage quota exceeded',
+        audioBytesUsed: postRollbackBytes,
+        audioBytesQuota,
+      },
+      413,
+      corsOrigin
+    );
+  }
+
+  const audioBytesUsed = reconciledBytes;
   const extraHeaders = auth.refreshedToken
     ? { 'X-Auth-Refreshed-Token': auth.refreshedToken }
     : {};
@@ -352,23 +481,10 @@ export async function onRequestDelete(context) {
   const { env } = context;
   const { corsOrigin, auth, mediaId, r2Key } = gate;
 
-  const existingHead = await env.USER_AUDIO_BUCKET.head(r2Key);
-  const oldSize = Math.max(0, Number(existingHead?.size || 0));
-
   await env.USER_AUDIO_BUCKET.delete(r2Key);
-
-  const updatedUser = await env.DB.prepare(
-    `UPDATE users
-     SET audio_bytes_used = MAX(0, audio_bytes_used - ?),
-         updated_at = ?
-     WHERE user_id = ?
-     RETURNING audio_bytes_used`
-  )
-    .bind(oldSize, Date.now(), auth.user.user_id)
-    .first();
-
-  const audioBytesUsed = Number(
-    updatedUser?.audio_bytes_used ?? Math.max(0, Number(auth.user.audio_bytes_used || 0) - oldSize)
+  const { totalBytes: audioBytesUsed } = await reconcileUserAudioBytes(
+    env,
+    auth.user.user_id
   );
   const extraHeaders = auth.refreshedToken
     ? { 'X-Auth-Refreshed-Token': auth.refreshedToken }

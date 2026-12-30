@@ -48,7 +48,12 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
         .orderBy('recordedAt')
         .reverse()
         .toArray()
-        .then((rows) => rows.filter((t) => !t.topicId.startsWith('time_machine:'))),
+        .then((rows) =>
+          rows.filter(
+            (t) =>
+              (!t.trackId || t.trackId === 'ielts') && !t.topicId.startsWith('time_machine:')
+          )
+        ),
     []
   );
 

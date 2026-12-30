@@ -3,6 +3,8 @@ import { Tooltip } from '../components/Tooltip';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
+  buildFlowStepId,
+  getStudyDayKey,
   loadV8ParaphraseBank,
   PARAPHRASE_BANK_REFLOW_ATOM_ID,
   recordAtomProgress,
@@ -125,6 +127,13 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
         await recordPracticeActivity({
           field: categoryTab === 'reading_core' ? 'readingCount' : 'listeningCount',
           delta: 1,
+          ...(unitAccuracyOk
+            ? {
+                completedStepId: buildFlowStepId('paraphrase', getStudyDayKey(), {
+                  isRemediation: true,
+                }),
+              }
+            : {}),
         });
         if (unitAccuracyOk) {
           try {

@@ -346,7 +346,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
   };
 
   const remSec = activePrompt ? Math.max(0, activePrompt.durationSec - elapsedSec) : 0;
-  const isTimeUp = Boolean(activePrompt && remSec <= 0);
+  const isTimeUp = Boolean(activePrompt && activePrompt.mode === 'writing' && remSec <= 0);
   const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
   const ss = String(remSec % 60).padStart(2, '0');
 

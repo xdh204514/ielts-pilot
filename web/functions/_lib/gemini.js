@@ -5,6 +5,7 @@ export const DEFAULT_LIGHT_MODEL = 'gemini-2.5-flash-lite';
 export const DEFAULT_HEAVY_MODEL = 'gemini-2.5-flash';
 export const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 export const MAX_AUDIO_BYTES = 15 * 1024 * 1024; // 15 MB
+export const GEMINI_TIMEOUT_MS = 30_000; // 30s upstream timeout
 
 const PRICING_PER_MILLION = {
   light: {
@@ -247,6 +248,7 @@ export async function callGeminiGenerateContent({
   temperature = 0.2,
   maxOutputTokens = 1024,
   hasAudioInput = false,
+  timeoutMs = GEMINI_TIMEOUT_MS,
   fetchImpl,
   env,
 }) {
@@ -288,19 +290,59 @@ export async function callGeminiGenerateContent({
     generationConfig,
   };
 
+  const effectiveTimeoutMs =
+    typeof timeoutMs === 'number' && Number.isFinite(timeoutMs) && timeoutMs > 0
+      ? timeoutMs
+      : GEMINI_TIMEOUT_MS;
+  const controller = new AbortController();
+  let timedOut = false;
+  let timerId = null;
+  const timeoutPromise = new Promise((_, reject) => {
+    timerId = setTimeout(() => {
+      timedOut = true;
+      controller.abort(new Error(`Gemini request timed out after ${effectiveTimeoutMs}ms`));
+      reject(
+        new GeminiUpstreamError(
+          504,
+          `Gemini request timed out after ${effectiveTimeoutMs}ms`,
+          'GEMINI_TIMEOUT'
+        )
+      );
+    }, effectiveTimeoutMs);
+  });
+
   let resp;
   try {
-    resp = await fetcher(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
+    const fetchPromise = Promise.resolve().then(() =>
+      fetcher(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      })
+    );
+    fetchPromise.catch(() => {});
+    resp = await Promise.race([fetchPromise, timeoutPromise]);
   } catch (err) {
+    if (err instanceof GeminiUpstreamError) {
+      throw err;
+    }
+    if (timedOut || controller.signal.aborted || (err && err.name === 'AbortError')) {
+      throw new GeminiUpstreamError(
+        504,
+        `Gemini request timed out after ${effectiveTimeoutMs}ms`,
+        'GEMINI_TIMEOUT'
+      );
+    }
     throw new GeminiUpstreamError(
       502,
       `Gemini network request failed: ${err instanceof Error ? err.message : String(err)}`,
       'GEMINI_NETWORK_ERROR'
     );
+  } finally {
+    if (timerId !== null) {
+      clearTimeout(timerId);
+    }
   }
 
   if (!resp.ok) {

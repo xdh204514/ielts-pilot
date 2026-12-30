@@ -223,6 +223,18 @@ export async function verifyJwt(token, secret, nowSec = Math.floor(Date.now() / 
 
 export async function verifyRequestAuth(context, nowSec = Math.floor(Date.now() / 1000)) {
   const { request, env } = context;
+  if (!env?.JWT_SECRET || !env?.DB) {
+    return {
+      ok: false,
+      status: 500,
+      error: 'SERVER_MISCONFIGURED',
+      code: 'SERVER_MISCONFIGURED',
+      message: !env?.JWT_SECRET
+        ? 'JWT_SECRET is not configured'
+        : 'DB binding is not configured',
+    };
+  }
+
   const authHeader = request.headers.get('Authorization') || '';
   const match = /^Bearer\s+(.+)$/i.exec(authHeader.trim());
   if (!match) {
@@ -230,16 +242,8 @@ export async function verifyRequestAuth(context, nowSec = Math.floor(Date.now() 
       ok: false,
       status: 401,
       error: 'UNAUTHORIZED',
+      code: 'UNAUTHORIZED',
       message: 'Missing Bearer authorization token',
-    };
-  }
-
-  if (!env?.JWT_SECRET) {
-    return {
-      ok: false,
-      status: 500,
-      error: 'SERVER_MISCONFIGURED',
-      message: 'JWT_SECRET is not configured',
     };
   }
 

@@ -834,7 +834,7 @@ export async function buildOrUpdateDailyPlan(
                 : '三档进阶听写 + 真题型练习，稳稳拿住单复数与双写等易错分。',
           targetCount: pickedListen.length || 14,
           filterTag: preferredListenTag,
-          itemIds: pickedListen.map((i) => i.itemId),
+          itemIds: activeTrackId === 'ielts' ? pickedListen.map((i) => i.itemId) : [],
           estimatedMinutes: mins,
         };
       }
@@ -857,7 +857,7 @@ export async function buildOrUpdateDailyPlan(
               : '先定位原文关键证据句与同义改写锚点，再核对题目逻辑边界。',
           targetCount: pickedRead.length || 3,
           filterTag: preferredReadTrap,
-          itemIds: pickedRead.map((i) => i.itemId),
+          itemIds: activeTrackId === 'ielts' ? pickedRead.map((i) => i.itemId) : [],
           estimatedMinutes: mins,
         };
       }

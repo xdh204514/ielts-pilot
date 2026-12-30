@@ -299,7 +299,7 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
         promptText: slot.promptText,
         vadMetrics: latestTake.vadMetrics || fallbackVad,
         audioBlob,
-        mediaId: latestTake.mediaId,
+        mediaId,
         remoteAudioKey: latestTake.remoteAudioKey,
         transcript: cleanDraft || undefined,
       });

@@ -21,7 +21,7 @@
     "graded_reading": "8.1.0-a17d0fbf8cdff2d1",
     "academic_listening": "v8.2-53fcebac",
     "sentence_builder": "8.0.0-a60f198b4083ae9e",
-    "immersion_library": "9.0.0",
+    "immersion_library": "8.0.0-ac8bdcc03c5fee86",
     "track_cet4": "8.0.0-617f7ff4d5f0649e",
     "track_cet6": "8.0.0-4c31f66e166d584f",
     "track_general": "8.0.0-583a03b5c4d84909"
@@ -617,5 +617,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-227983f41577e5df"
+  "version": "8.0.0-d71efad9f797e9af"
 }

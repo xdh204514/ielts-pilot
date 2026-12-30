@@ -25,6 +25,8 @@ import {
   getCloudAuthSession,
   getCloudAuthToken,
   getSyncFetchImpl,
+  isTerminalAuthErrorCode,
+  logoutCloudAccount,
   resolveCloudApiBaseUrl,
   subscribeCloudAuth,
 } from '../sync/authClient';
@@ -1105,12 +1107,29 @@ export async function blobToBase64(blob: Blob): Promise<string> {
   return btoa(binary);
 }
 
+export const BACKEND_AI_LIGHT_TIMEOUT_MS = 12_000;
+export const BACKEND_AI_HEAVY_TIMEOUT_MS = 35_000;
+
+export class BackendApiHttpError extends Error {
+  readonly status: number;
+  readonly code: string;
+
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.name = 'BackendApiHttpError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
 export interface BackendApiTransportOptions {
   baseUrl: string;
   getAuthToken?: () => string | null;
   fetchImpl?: typeof fetch;
   fallbackToLocalOnOffline?: boolean;
   onRefreshedToken?: (token: string, response: Response) => void;
+  lightTimeoutMs?: number;
+  heavyTimeoutMs?: number;
 }
 
 /**
@@ -1123,22 +1142,85 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
   const base = options.baseUrl.replace(/\/+$/, '');
   const fetcher = options.fetchImpl || ((...args: Parameters<typeof fetch>) => fetch(...args));
   const allowFallback = options.fallbackToLocalOnOffline !== false;
+  const lightTimeoutMs = options.lightTimeoutMs ?? BACKEND_AI_LIGHT_TIMEOUT_MS;
+  const heavyTimeoutMs = options.heavyTimeoutMs ?? BACKEND_AI_HEAVY_TIMEOUT_MS;
 
-  async function postJson<T>(path: string, payload: unknown): Promise<T> {
+  async function postJson<T>(
+    path: string,
+    payload: unknown,
+    timeoutMs: number = lightTimeoutMs
+  ): Promise<T> {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     const token = options.getAuthToken?.();
     if (token) headers.Authorization = `Bearer ${token}`;
-    const resp = await fetcher(`${base}${path}`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(payload),
-    });
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      controller.abort();
+    }, timeoutMs);
+
+    let resp: Response;
+    try {
+      resp = await fetcher(`${base}${path}`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+
     const refreshed = resp.headers?.get?.('X-Auth-Refreshed-Token');
     if (refreshed && refreshed.trim()) {
       options.onRefreshedToken?.(refreshed.trim(), resp);
     }
     if (!resp.ok) {
-      throw new Error(`BackendApiTransport HTTP ${resp.status} on ${path}`);
+      let errCode = `HTTP_${resp.status}`;
+      let errDetail = '';
+      try {
+        const errData = (await resp.clone().json()) as {
+          code?: unknown;
+          error?: unknown;
+          message?: unknown;
+        };
+        if (errData && typeof errData === 'object') {
+          if (typeof errData.code === 'string' && errData.code) {
+            errCode = errData.code;
+          } else if (typeof errData.error === 'string' && errData.error) {
+            errCode = errData.error;
+          }
+          if (resp.status === 401) {
+            const terminalAuthCode =
+              (typeof errData.code === 'string' && isTerminalAuthErrorCode(errData.code)
+                ? errData.code
+                : null) ??
+              (typeof errData.error === 'string' && isTerminalAuthErrorCode(errData.error)
+                ? errData.error
+                : null);
+            if (terminalAuthCode) {
+              logoutCloudAccount();
+              errCode = terminalAuthCode;
+            }
+          }
+          if (
+            resp.status === 404 &&
+            (errData.code === 'MEDIA_NOT_FOUND' || errData.error === 'MEDIA_NOT_FOUND')
+          ) {
+            errCode = 'MEDIA_NOT_FOUND';
+          }
+          if (typeof errData.message === 'string' && errData.message) {
+            errDetail = errData.message;
+          }
+        }
+      } catch {
+        // Non-JSON error body
+      }
+      throw new BackendApiHttpError(
+        resp.status,
+        errCode,
+        `BackendApiTransport HTTP ${resp.status} (${errCode}) on ${path}${errDetail ? `: ${errDetail}` : ''}`
+      );
     }
     return (await resp.json()) as T;
   }
@@ -1148,7 +1230,13 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
 
     async evaluateSentenceOrTranslation(req) {
       try {
-        const res = await postJson<AiSentenceEvalResult>('/api/v1/ai/sentence-eval', req);
+        const timeoutMs =
+          req.mode === 'cet_paragraph_translation' ? heavyTimeoutMs : lightTimeoutMs;
+        const res = await postJson<AiSentenceEvalResult>(
+          '/api/v1/ai/sentence-eval',
+          req,
+          timeoutMs
+        );
         const trimmed = req.userEn.trim();
         const redlines = trimmed ? checkSentenceGrammarRedlines(trimmed) : [];
         const clipboardPrompt = res.clipboardPrompt || buildSentenceEvalClipboardPrompt(req);
@@ -1196,7 +1284,7 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
 
     async evaluateWriting(req) {
       try {
-        return await postJson<AiWritingEvalResult>('/api/v1/ai/writing-eval', req);
+        return await postJson<AiWritingEvalResult>('/api/v1/ai/writing-eval', req, heavyTimeoutMs);
       } catch (err) {
         if (allowFallback && localFallback.evaluateWriting) {
           return await localFallback.evaluateWriting(req);
@@ -1230,7 +1318,40 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
           }
         }
 
-        const res = await postJson<AiSpeakingEvalResult>('/api/v1/ai/speaking-eval', payload);
+        let res: AiSpeakingEvalResult;
+        try {
+          res = await postJson<AiSpeakingEvalResult>(
+            '/api/v1/ai/speaking-eval',
+            payload,
+            heavyTimeoutMs
+          );
+        } catch (firstErr) {
+          const isMediaNotFound =
+            firstErr instanceof BackendApiHttpError &&
+            firstErr.status === 404 &&
+            firstErr.code === 'MEDIA_NOT_FOUND';
+          const canInlineBlob = Boolean(
+            audioBlob && audioBlob.size > 0 && audioBlob.size <= MAX_AUDIO_BASE64_BYTES
+          );
+          if (!isMediaNotFound || !req.mediaId || !canInlineBlob || !audioBlob) {
+            throw firstErr;
+          }
+          const inlineBase64 =
+            typeof payload.audioBase64 === 'string' && payload.audioBase64
+              ? payload.audioBase64
+              : await blobToBase64(audioBlob);
+          const retryPayload: Record<string, unknown> = {
+            ...payload,
+            audioBase64: inlineBase64,
+            audioMimeType: audioBlob.type || 'audio/webm',
+          };
+          delete retryPayload.mediaId;
+          res = await postJson<AiSpeakingEvalResult>(
+            '/api/v1/ai/speaking-eval',
+            retryPayload,
+            heavyTimeoutMs
+          );
+        }
         const verbatimTranscript =
           (typeof res.verbatimTranscript === 'string' && res.verbatimTranscript.trim()) ||
           (typeof res.speakingReview?.verbatimTranscript === 'string' &&
@@ -1273,7 +1394,11 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
 
     async askContextualTutor(req) {
       try {
-        return await postJson<{ answer: string; sourceLabel: string }>('/api/v1/ai/tutor', req);
+        return await postJson<{ answer: string; sourceLabel: string }>(
+          '/api/v1/ai/tutor',
+          req,
+          lightTimeoutMs
+        );
       } catch (err) {
         if (allowFallback && localFallback.askContextualTutor) {
           return await localFallback.askContextualTutor(req);
@@ -1284,7 +1409,11 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
 
     async explainWordInContext(req) {
       try {
-        return await postJson<AiWordInContextResult>('/api/v1/ai/word-context', req);
+        return await postJson<AiWordInContextResult>(
+          '/api/v1/ai/word-context',
+          req,
+          lightTimeoutMs
+        );
       } catch (err) {
         if (allowFallback && localFallback.explainWordInContext) {
           return await localFallback.explainWordInContext(req);
@@ -1295,7 +1424,11 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
 
     async splitExamMistakeNotes(req) {
       try {
-        return await postJson<AiExamNoteSplitResult>('/api/v1/ai/split-exam-notes', req);
+        return await postJson<AiExamNoteSplitResult>(
+          '/api/v1/ai/split-exam-notes',
+          req,
+          lightTimeoutMs
+        );
       } catch (err) {
         if (allowFallback && localFallback.splitExamMistakeNotes) {
           return await localFallback.splitExamMistakeNotes(req);

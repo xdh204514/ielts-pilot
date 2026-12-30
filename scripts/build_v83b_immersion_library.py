@@ -18,6 +18,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -1155,6 +1156,11 @@ COMPREHENSION_CHECKS: Dict[str, List[Dict[str, Any]]] = {
 }
 
 
+def sha256_short(payload: object) -> str:
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()[:16]
+
+
 def count_en_words(text: str) -> int:
     return len(re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*", text or ""))
 
@@ -1252,7 +1258,7 @@ def build_articles(articles: List[Dict[str, Any]], force_audio: bool = False) ->
 
     # 1. Gather all Kokoro synthesis jobs across selected articles (1 model load total!)
     jobs: List[Dict[str, Any]] = []
-    article_plans: List[Tuple[Dict[str, Any], str, List[Tuple[str, bool, Path, Path]]]] = []
+    article_plans: List[Tuple[Dict[str, Any], str, List[Tuple[str, bool, Path, Path]], bool]] = []
 
     for art in articles:
         aid = art["articleId"]
@@ -1261,11 +1267,13 @@ def build_articles(articles: List[Dict[str, Any]], force_audio: bool = False) ->
         adir = WORK_DIR / aid
         adir.mkdir(parents=True, exist_ok=True)
         plan_items: List[Tuple[str, bool, Path, Path]] = []
+        needs_synth = False
         for idx, (s_text, is_para_end) in enumerate(sent_pairs):
             raw_wav = adir / f"s{idx:02d}_raw.wav"
             pcm_wav = adir / f"s{idx:02d}_pcm.wav"
             plan_items.append((s_text, is_para_end, raw_wav, pcm_wav))
             if force_audio or not (raw_wav.exists() and raw_wav.stat().st_size > 1000):
+                needs_synth = True
                 jobs.append({
                     "id": f"{aid}_s{idx:02d}",
                     "voice": voice,
@@ -1274,7 +1282,7 @@ def build_articles(articles: List[Dict[str, Any]], force_audio: bool = False) ->
                     "outWav": str(raw_wav),
                     "force": force_audio,
                 })
-        article_plans.append((art, voice, plan_items))
+        article_plans.append((art, voice, plan_items, needs_synth))
 
     if jobs:
         jobs_file = WORK_DIR / "_immersion_kokoro_jobs.json"
@@ -1286,7 +1294,7 @@ def build_articles(articles: List[Dict[str, Any]], force_audio: bool = False) ->
 
     # 2. Concatenate per-article MP3 (64kbps mono 24kHz) and compute exact sentence-level cues
     built_articles: List[Dict[str, Any]] = []
-    for art, voice, plan_items in article_plans:
+    for art, voice, plan_items, needs_synth in article_plans:
         aid = art["articleId"]
         adir = WORK_DIR / aid
         concat_entries: List[Path] = [sil_lead]
@@ -1317,22 +1325,23 @@ def build_articles(articles: List[Dict[str, Any]], force_audio: bool = False) ->
             encoding="utf-8",
         )
         mp3_out = AUDIO_OUT_DIR / f"{aid}.mp3"
-        subprocess.run(
-            [
-                FFMPEG_BIN,
-                "-y",
-                "-f", "concat",
-                "-safe", "0",
-                "-i", str(concat_txt),
-                "-c:a", "libmp3lame",
-                "-b:a", "64k",
-                "-ar", "24000",
-                "-ac", "1",
-                str(mp3_out),
-            ],
-            check=True,
-            capture_output=True,
-        )
+        if force_audio or needs_synth or not (mp3_out.exists() and mp3_out.stat().st_size > 1000):
+            subprocess.run(
+                [
+                    FFMPEG_BIN,
+                    "-y",
+                    "-f", "concat",
+                    "-safe", "0",
+                    "-i", str(concat_txt),
+                    "-c:a", "libmp3lame",
+                    "-b:a", "64k",
+                    "-ar", "24000",
+                    "-ac", "1",
+                    str(mp3_out),
+                ],
+                check=True,
+                capture_output=True,
+            )
         size_kb = round(mp3_out.stat().st_size / 1024.0, 1)
         wc = count_en_words(art["text"])
         total_dur = round(cursor, 2)
@@ -1367,9 +1376,8 @@ def build_articles(articles: List[Dict[str, Any]], force_audio: bool = False) ->
             "source": art["source"],
         })
 
-    pack = {
+    pack_core = {
         "packId": "v8_immersion_library",
-        "version": "9.0.0",
         "totalArticles": len(built_articles),
         "genres": GENRE_META,
         "articles": built_articles,
@@ -1378,6 +1386,15 @@ def build_articles(articles: List[Dict[str, Any]], force_audio: bool = False) ->
             "license": "CC BY-SA 4.0",
             "attribution": "IELTS Pilot V8.3b Multi-Genre Graded Immersion Library (PD / CC BY / CC BY-SA 4.0 + Kokoro-82M Apache-2.0)",
         },
+    }
+    pack_ver = f"8.0.0-{sha256_short(pack_core)}"
+    pack = {
+        "packId": pack_core["packId"],
+        "version": pack_ver,
+        "totalArticles": pack_core["totalArticles"],
+        "genres": pack_core["genres"],
+        "articles": pack_core["articles"],
+        "source": pack_core["source"],
     }
     PACK_OUT.parent.mkdir(parents=True, exist_ok=True)
     PACK_OUT.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

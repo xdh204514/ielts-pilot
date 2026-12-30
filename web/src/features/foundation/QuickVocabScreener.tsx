@@ -415,7 +415,11 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
             </div>
 
             {/* Word Front (Chinese strictly hidden before action!) */}
-            <div className="text-center space-y-2 py-3">
+            <div
+              data-screener-card-front="true"
+              data-no-lookup={!revealedForgot ? 'true' : undefined}
+              className="text-center space-y-2 py-3"
+            >
               <div className="text-3xl sm:text-4xl font-extrabold font-serif tracking-tight text-slate-900 dark:text-white">
                 {currentItem.word}
               </div>

@@ -1,4 +1,4 @@
-import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowLeft,
@@ -415,6 +415,15 @@ export const App: React.FC = () => {
     stopAllAudio();
   }, [route]);
 
+  const prevTopRouteRef = useRef(route.top);
+  useEffect(() => {
+    const prevTop = prevTopRouteRef.current;
+    prevTopRouteRef.current = route.top;
+    if (!booting && prevTop !== 'today' && route.top === 'today') {
+      void refreshPlan(true);
+    }
+  }, [booting, refreshPlan, route.top]);
+
   useEffect(() => {
     if (!isTouchDevice) return;
     const onPhysicalKey = (e: KeyboardEvent) => {
@@ -448,7 +457,7 @@ export const App: React.FC = () => {
     notify(
       catProfile.mode === 'cat_assessed'
         ? activeTrackId !== 'ielts'
-          ? `🎯 水平测试已生效（CEFR ${getCatProfileCefrLabel(catProfile, activeTrackId === 'general')}），${exempted.length} 项基础练习已标记达标`
+          ? `🎯 水平测试已生效（CEFR ${getCatProfileCefrLabel(catProfile, activeTrackId === 'general' || Boolean(profile?.pureEnglishMode))}），${exempted.length} 项基础练习已标记达标`
           : `🎯 水平测试已生效（估分 ${catProfile.estimatedBand}），${exempted.length} 项基础练习已标记达标`
         : '🌱 已切换为基础起步路线'
     );
@@ -486,6 +495,22 @@ export const App: React.FC = () => {
     }
     if (step.module === 'fausa') {
       navigateHash(buildFoundationCourseHash('immersion', { sub: 'fausa', from: 'today' }));
+      return;
+    }
+    if (
+      activeTrackId !== 'ielts' &&
+      (step.module === 'listening' ||
+        step.module === 'reading' ||
+        step.module === 'writing' ||
+        step.module === 'speaking')
+    ) {
+      navigateHash(
+        buildBenchmarkHash(
+          activeTrackId,
+          step.module,
+          step.itemIds?.[0] ? { drillId: step.itemIds[0] } : undefined
+        )
+      );
       return;
     }
     navigateHash(
@@ -1052,7 +1077,7 @@ export const App: React.FC = () => {
           <StageZeroAndCatModal
             open={stageZeroModal.open}
             initialMode={stageZeroModal.mode}
-            pureEnglishMode={Boolean(profile?.pureEnglishMode)}
+            pureEnglishMode={activeTrackId === 'general' || Boolean(profile?.pureEnglishMode)}
             manifest={manifest}
             onClose={() => setStageZeroModal((s) => ({ ...s, open: false }))}
             onApplyCatProfile={handleApplyCatProfile}

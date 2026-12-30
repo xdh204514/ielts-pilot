@@ -27,6 +27,7 @@ import { LookupText } from '../../components/LookupText';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
+  buildFlowStepId,
   db,
   enrollUnitToFsrs,
   hydrateProfileV9Defaults,
@@ -35,6 +36,7 @@ import {
   loadV8TrackPack,
   recordItemOutcome,
   recordMistakeEvent,
+  recordPracticeActivity,
 } from '../../db/db';
 import { playPronunciation } from '../../engine/audioEngine';
 import { getCatProfileCefrLabel } from '../../engine/catPlacementEngine';
@@ -419,6 +421,85 @@ function findDrillAcrossPack(
   return null;
 }
 
+type CetReadingSubTab = 'banked_cloze' | 'paragraph_matching' | 'careful_reading';
+
+interface TrackDrillLookupHit {
+  ownerSkill: Exclude<BenchmarkSkillTabId, 'overview'>;
+  readingSubTab?: CetReadingSubTab;
+  targetId: string;
+}
+
+function findDrillAcrossTrackPack(
+  pack: V8TrackBenchmarkPack | null,
+  drillId: string
+): TrackDrillLookupHit | null {
+  if (!pack || !drillId) return null;
+
+  const listenHit = pack.sections.listening.find(
+    (p) => p.passageId === drillId || p.questions.some((q) => q.questionId === drillId)
+  );
+  if (listenHit) {
+    return { ownerSkill: 'listening', targetId: listenHit.passageId };
+  }
+
+  const bcHit = pack.sections.bankedCloze.find((p) => p.passageId === drillId);
+  if (bcHit) {
+    return {
+      ownerSkill: 'reading',
+      readingSubTab: 'banked_cloze',
+      targetId: bcHit.passageId,
+    };
+  }
+
+  const pmHit = pack.sections.paragraphMatching.find(
+    (p) => p.passageId === drillId || p.statements.some((s) => s.statementId === drillId)
+  );
+  if (pmHit) {
+    return {
+      ownerSkill: 'reading',
+      readingSubTab: 'paragraph_matching',
+      targetId: pmHit.passageId,
+    };
+  }
+
+  const crHit = pack.sections.carefulReading.find(
+    (p) => p.passageId === drillId || p.questions.some((q) => q.questionId === drillId)
+  );
+  if (crHit) {
+    return {
+      ownerSkill: 'reading',
+      readingSubTab: 'careful_reading',
+      targetId: crHit.passageId,
+    };
+  }
+
+  const wrHit = pack.sections.writing.find((p) => p.promptId === drillId);
+  if (wrHit) {
+    return { ownerSkill: 'writing', targetId: wrHit.promptId };
+  }
+
+  const trHit = pack.sections.translation.find(
+    (p) =>
+      p.translationId === drillId ||
+      (p as { promptId?: string }).promptId === drillId
+  );
+  if (trHit) {
+    return { ownerSkill: 'translation', targetId: trHit.translationId };
+  }
+
+  const spHit = pack.sections.speaking.find(
+    (p) =>
+      p.speakingId === drillId ||
+      (p as { topicId?: string; promptId?: string }).topicId === drillId ||
+      (p as { promptId?: string }).promptId === drillId
+  );
+  if (spHit) {
+    return { ownerSkill: 'speaking', targetId: spHit.speakingId };
+  }
+
+  return null;
+}
+
 /**
  * V9 Polymorphic L3 Benchmark Arena Hub (`#/benchmark/:trackId/:skill?drillId=...`):
  * - Driven by `TrackDescriptor` plugin registry (`general` | `ielts` | `cet4` | `cet6`).
@@ -461,10 +542,11 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
     initialTrackPack && initialTrackPack.trackId === track.trackId ? initialTrackPack : null
   );
   const [trackPackLoading, setTrackPackLoading] = useState(false);
-  const [cetReadingSubTab, setCetReadingSubTab] = useState<
-    'banked_cloze' | 'paragraph_matching' | 'careful_reading'
-  >('banked_cloze');
+  const [cetReadingSubTab, setCetReadingSubTab] = useState<CetReadingSubTab>('banked_cloze');
   const [selectedCarefulReadingId, setSelectedCarefulReadingId] = useState<string>('');
+  const [deepLinkedTrackTargetId, setDeepLinkedTrackTargetId] = useState<string | undefined>(
+    () => drillId
+  );
 
   const [skillMode, setSkillMode] = useState<SkillMode>(() => (drillId ? 'drills' : 'course'));
   const [courseLessonId, setCourseLessonId] = useState<string | undefined>(undefined);
@@ -547,7 +629,12 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
     }
     if (initialTrackPack && initialTrackPack.trackId === track.trackId) {
       setTrackPack(initialTrackPack);
-      setSelectedCarefulReadingId(initialTrackPack.sections.carefulReading[0]?.passageId || '');
+      const initialHit = drillId ? findDrillAcrossTrackPack(initialTrackPack, drillId) : null;
+      setSelectedCarefulReadingId(
+        initialHit?.readingSubTab === 'careful_reading'
+          ? initialHit.targetId
+          : initialTrackPack.sections.carefulReading[0]?.passageId || ''
+      );
       setTrackPackLoading(false);
       return;
     }
@@ -558,7 +645,12 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
       .then((loaded) => {
         if (!alive) return;
         setTrackPack(loaded);
-        setSelectedCarefulReadingId(loaded.sections.carefulReading[0]?.passageId || '');
+        const loadedHit = drillId ? findDrillAcrossTrackPack(loaded, drillId) : null;
+        setSelectedCarefulReadingId(
+          loadedHit?.readingSubTab === 'careful_reading'
+            ? loadedHit.targetId
+            : loaded.sections.carefulReading[0]?.passageId || ''
+        );
       })
       .catch(() => {
         if (alive) setTrackPack(null);
@@ -573,7 +665,8 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
 
   useEffect(() => {
     setCetReadingSubTab(track.trackId === 'general' ? 'careful_reading' : 'banked_cloze');
-  }, [track.trackId]);
+    setDeepLinkedTrackTargetId(drillId);
+  }, [track.trackId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const applyJumpState = (jump: PendingIeltsJump) => {
     setSkillMode(jump.skillMode);
@@ -622,16 +715,47 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
     setSpeakingSubMode(undefined);
   }, [skill, track.trackId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Genuine consumption of `route.drillId`: auto-switch to drills mode & focus the exact drill!
+  // Genuine consumption of `route.drillId`: auto-switch to target skill / subtab & focus the exact drill!
   useEffect(() => {
     if (!drillId) {
       consumedDrillRef.current = null;
       return;
     }
-    if (track.trackId !== 'ielts' || !drillsPack) return;
 
-    const hit = findDrillAcrossPack(drillsPack, drillId);
+    if (track.trackId === 'ielts') {
+      if (!drillsPack) return;
+      const hit = findDrillAcrossPack(drillsPack, drillId);
+      if (!hit) return;
+
+      if (skill !== hit.ownerSkill) {
+        selectSkillTab(hit.ownerSkill);
+        return;
+      }
+
+      const consumeKey = `${track.trackId}:${hit.ownerSkill}:${drillId}`;
+      if (consumedDrillRef.current === consumeKey) return;
+      consumedDrillRef.current = consumeKey;
+
+      setSkillMode('drills');
+      setDrillKindFilter('all');
+      setDrillLessonFilter('all');
+      setActiveDrillIdx(hit.index);
+      setDrillSolved(false);
+      setTerminalDrillUserAnswer('');
+      return;
+    }
+
+    if (!trackPack) return;
+    const hit = findDrillAcrossTrackPack(trackPack, drillId);
     if (!hit) return;
+
+    setDeepLinkedTrackTargetId(hit.targetId);
+    if (hit.readingSubTab) {
+      setCetReadingSubTab(hit.readingSubTab);
+    }
+    if (hit.readingSubTab === 'careful_reading') {
+      setSelectedCarefulReadingId(hit.targetId);
+    }
 
     if (skill !== hit.ownerSkill) {
       selectSkillTab(hit.ownerSkill);
@@ -641,14 +765,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
     const consumeKey = `${track.trackId}:${hit.ownerSkill}:${drillId}`;
     if (consumedDrillRef.current === consumeKey) return;
     consumedDrillRef.current = consumeKey;
-
-    setSkillMode('drills');
-    setDrillKindFilter('all');
-    setDrillLessonFilter('all');
-    setActiveDrillIdx(hit.index);
-    setDrillSolved(false);
-    setTerminalDrillUserAnswer('');
-  }, [drillId, drillsPack, skill, track.trackId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [drillId, drillsPack, trackPack, skill, track.trackId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const currentGuides: V8GuideCard[] = useMemo(
     () =>
@@ -1121,14 +1238,38 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     <BankedClozePlayer
                       trackId={track.trackId as NonIeltsTrackId}
                       passages={trackPack.sections.bankedCloze}
+                      initialPassageId={
+                        deepLinkedTrackTargetId &&
+                        trackPack.sections.bankedCloze.some(
+                          (p) => p.passageId === deepLinkedTrackTargetId
+                        )
+                          ? deepLinkedTrackTargetId
+                          : undefined
+                      }
                       useSoftKeyboard={useSoftKeyboard}
                       onOpenClinicAtom={(aid) => onOpenClinicAtom?.(aid)}
                       onNotify={onNotify}
                     />
                   ) : track.trackId !== 'general' && cetReadingSubTab === 'paragraph_matching' ? (
                     <ParagraphMatchingPlayer
+                      key={
+                        deepLinkedTrackTargetId &&
+                        trackPack.sections.paragraphMatching.some(
+                          (p) => p.passageId === deepLinkedTrackTargetId
+                        )
+                          ? `pm:${deepLinkedTrackTargetId}`
+                          : 'pm:default'
+                      }
                       trackId={track.trackId as NonIeltsTrackId}
                       passages={trackPack.sections.paragraphMatching}
+                      initialPassageId={
+                        deepLinkedTrackTargetId &&
+                        trackPack.sections.paragraphMatching.some(
+                          (p) => p.passageId === deepLinkedTrackTargetId
+                        )
+                          ? deepLinkedTrackTargetId
+                          : undefined
+                      }
                       useSoftKeyboard={useSoftKeyboard}
                       onOpenClinicAtom={(aid) => onOpenClinicAtom?.(aid)}
                       onNotify={onNotify}
@@ -1195,6 +1336,14 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                   <ParagraphTranslationBench
                     trackId={track.trackId}
                     prompts={trackPack.sections.translation}
+                    initialPromptId={
+                      deepLinkedTrackTargetId &&
+                      trackPack.sections.translation.some(
+                        (p) => p.translationId === deepLinkedTrackTargetId
+                      )
+                        ? deepLinkedTrackTargetId
+                        : undefined
+                    }
                     useSoftKeyboard={useSoftKeyboard}
                     onOpenClinicAtom={(aid) => onOpenClinicAtom?.(aid)}
                     onNotify={onNotify}
@@ -2002,6 +2151,17 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                         ).trim();
                         setTerminalDrillUserAnswer(userAns);
                         setDrillSolved(true);
+
+                        void recordPracticeActivity({
+                          field:
+                            skill === 'listening'
+                              ? 'listeningCount'
+                              : skill === 'reading'
+                                ? 'readingCount'
+                                : 'outputCount',
+                          delta: 1,
+                          completedStepId: buildFlowStepId(skill),
+                        }).catch(() => {});
 
                         if (res.correct) {
                           void recordItemOutcome({
