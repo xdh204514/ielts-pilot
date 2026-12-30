@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { notifyAiCapabilityChanged } from '../hooks/useAiCapabilityStatus';
+import { useDelayedPresence } from './FluidMotion';
 import {
   loginCloudAccount,
   registerCloudAccount,
@@ -60,6 +61,7 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
   const [formError, setFormError] = useState<string | null>(null);
   const [recoveryCodeOnce, setRecoveryCodeOnce] = useState<string | null>(null);
   const [recoveryCopied, setRecoveryCopied] = useState(false);
+  const presence = useDelayedPresence(open, 175);
 
   useEffect(() => {
     if (!open) {
@@ -91,7 +93,7 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
     };
   }, [open, busy, recoveryCodeOnce, onClose]);
 
-  if (!open) {
+  if (!presence.mounted) {
     return null;
   }
 
@@ -187,19 +189,28 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
 
   const sheetContent = (
     <div
-      data-quick-cloud-auth-sheet="true"
+      data-quick-cloud-auth-sheet={open ? 'true' : undefined}
       role="dialog"
       aria-modal="true"
+      aria-hidden={!open ? 'true' : undefined}
       aria-labelledby="quick-cloud-auth-sheet-title"
-      className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4"
+      className={`fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4 ${
+        !open ? 'pointer-events-none' : ''
+      }`}
     >
       <div
         aria-hidden="true"
         onClick={handleDismiss}
-        className="fixed inset-0 bg-black/45 backdrop-blur-[2px] transition-opacity"
+        className={`fixed inset-0 bg-black/45 backdrop-blur-[2px] transition-opacity duration-175 ${
+          presence.active ? 'opacity-100' : 'opacity-0'
+        }`}
       />
 
-      <div className="relative z-10 w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border border-[var(--border-strong)] shadow-[var(--shadow-popover)] p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 space-y-4 text-[var(--ink-primary)]">
+      <div
+        className={`relative z-10 w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border border-[var(--border-strong)] shadow-[var(--shadow-popover)] p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 space-y-4 text-[var(--ink-primary)] ${
+          open ? 'animate-sheet-in sm:animate-origin-in' : 'animate-sheet-out sm:animate-origin-out'
+        }`}
+      >
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1.5 min-w-0">
             <div className="inline-flex items-center gap-1.5 rounded-md bg-[var(--surface-inset)] text-[var(--ai-accent)] border border-[var(--border-hairline)] px-2 py-0.5 text-xs font-medium">

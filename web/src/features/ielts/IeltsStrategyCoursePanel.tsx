@@ -22,7 +22,11 @@ import {
   X,
 } from 'lucide-react';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
-import { FluidGliderTrack, HydraulicCollapse } from '../../components/FluidMotion';
+import {
+  FluidGliderTrack,
+  HydraulicCollapse,
+  runScopedViewTransition,
+} from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { Tooltip } from '../../components/Tooltip';
 import { db, recordItemOutcome } from '../../db/db';
@@ -433,19 +437,31 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
   };
 
   const selectLecture = (lessonId: string) => {
+    if (lessonId === activeLecture?.lessonId) {
+      setMobileCatalogOpen(false);
+      return;
+    }
+    const nextIdx = allLectures.findIndex((l) => l.lessonId === lessonId);
+    const dir = nextIdx >= activeLectureIdx ? 'slide-up' : 'slide-down';
     stopAllAudio();
-    setActiveLessonId(lessonId);
-    setCardIdx(0);
-    setShowZhTranslation(false);
-    setMobileCatalogOpen(false);
+    runScopedViewTransition('card', dir, () => {
+      setActiveLessonId(lessonId);
+      setCardIdx(0);
+      setShowZhTranslation(false);
+      setMobileCatalogOpen(false);
+    });
   };
 
   const switchCard = (nextIdx: number) => {
     if (!activeLecture) return;
-    stopAllAudio();
     const clamped = Math.max(0, Math.min(activeLecture.cards.length - 1, nextIdx));
-    setCardIdx(clamped);
-    setShowZhTranslation(false);
+    if (clamped === cardIdx) return;
+    const dir = clamped >= cardIdx ? 'forward' : 'back';
+    stopAllAudio();
+    runScopedViewTransition('card', dir, () => {
+      setCardIdx(clamped);
+      setShowZhTranslation(false);
+    });
   };
 
   const handleRetryCard = (targetGuideId?: string, targetCardIndex?: number) => {
@@ -549,14 +565,14 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
   return (
     <div
       data-ielts-strategy-course={skill}
-      className={
+      className={`grid grid-cols-1 items-start md:transition-[grid-template-columns,gap] md:duration-[260ms] md:ease-[var(--ease-out)] ${
         sidebarCollapsed
-          ? 'max-w-3xl mx-auto space-y-4'
-          : 'grid grid-cols-1 md:grid-cols-[248px_minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)] gap-5 items-start'
-      }
+          ? 'md:grid-cols-[0px_minmax(0,1fr)] gap-0'
+          : 'md:grid-cols-[248px_minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)] gap-3 md:gap-5'
+      }`}
     >
       {/* Mobile Compact Chapter Trigger Bar (< md) */}
-      <div className="md:hidden surface-card rounded-2xl px-4 py-3">
+      <div className="md:hidden surface-card rounded-2xl px-4 py-3 mb-2">
         <button
           type="button"
           onClick={() => setMobileCatalogOpen((v) => !v)}
@@ -582,7 +598,7 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
               {activeLectureIdx + 1}/{allLectures.length}
             </span>
             <ChevronDown
-              className={`w-4 h-4 stroke-[1.75] transition-transform ${
+              className={`w-4 h-4 stroke-[1.75] transition-transform duration-200 ${
                 mobileCatalogOpen ? 'rotate-180' : ''
               }`}
               aria-hidden="true"
@@ -591,15 +607,25 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
         </button>
       </div>
 
-      {/* Style A: Collapsible Left Syllabus Outline Rail (Replaces the 17-pill truncated wall!) */}
-      <aside
-        aria-label={`${meta.name}章节目录`}
-        className={`${
-          sidebarCollapsed
-            ? 'hidden'
-            : `${mobileCatalogOpen ? 'block' : 'hidden'} md:flex`
-        } surface-card rounded-2xl p-3.5 flex-col md:sticky md:top-4 md:max-h-[calc(100vh-7.5rem)] space-y-3.5`}
+      {/* Style A: Smoothly Collapsible Left Syllabus Rail (Progressive 272px <-> 0px on desktop, 0fr <-> 1fr on mobile) */}
+      <div
+        data-open={mobileCatalogOpen ? 'true' : 'false'}
+        className={`max-md:grid max-md:transition-[grid-template-rows,opacity] max-md:duration-[240ms] max-md:ease-[var(--ease-out)] ${
+          mobileCatalogOpen
+            ? 'max-md:grid-rows-[1fr] max-md:opacity-100 max-md:mb-3'
+            : 'max-md:grid-rows-[0fr] max-md:opacity-0 max-md:pointer-events-none'
+        } md:min-w-0 md:overflow-hidden`}
       >
+        <div className="max-md:overflow-hidden max-md:min-h-0">
+          <aside
+            aria-label={`${meta.name}章节目录`}
+            aria-hidden={sidebarCollapsed ? 'true' : undefined}
+            className={`surface-card rounded-2xl p-3.5 flex flex-col md:sticky md:top-4 md:max-h-[calc(100vh-7.5rem)] space-y-3.5 md:w-[248px] lg:w-[272px] md:transition-[opacity,transform] md:duration-[210ms] md:ease-[var(--ease-out)] ${
+              sidebarCollapsed
+                ? 'md:opacity-0 md:-translate-x-4 md:pointer-events-none'
+                : 'md:opacity-100 md:translate-x-0'
+            }`}
+          >
         <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-hairline)] shrink-0">
           <div className="min-w-0 flex items-center gap-2">
             <BookOpen
@@ -698,10 +724,17 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
         </div>
 
         {sidebarFooter && <div className="shrink-0">{sidebarFooter}</div>}
-      </aside>
+          </aside>
+        </div>
+      </div>
 
       {/* Right Primary Monograph Stage: Strong Typographic Hierarchy, Fits Quiz Above Fold */}
-      <div className="w-full min-w-0 surface-card rounded-2xl p-6 sm:p-8 space-y-6">
+      <div
+        data-vt-target="card"
+        className={`w-full min-w-0 surface-card rounded-2xl p-6 sm:p-8 space-y-6 transition-[max-width] duration-[260ms] ease-[var(--ease-out)] ${
+          sidebarCollapsed ? 'max-w-3xl mx-auto' : ''
+        }`}
+      >
         {/* Compact Stage Eyebrow & Gliding Card Step Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
           <div className="flex flex-wrap items-center gap-2 min-w-0 text-xs">

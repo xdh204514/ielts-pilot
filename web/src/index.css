@@ -18,6 +18,8 @@
 }
 
 :root {
+  view-transition-name: none;
+  interpolate-size: allow-keywords;
   color-scheme: light;
   --surface-canvas: #F8F7F4;
   --surface-card: #FFFFFF;
@@ -373,8 +375,8 @@ select {
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows 230ms var(--ease-out),
-    opacity 180ms ease;
+    grid-template-rows 240ms var(--ease-out),
+    opacity 190ms ease;
 }
 
 .hydraulic-collapse[data-open="true"] {
@@ -385,6 +387,184 @@ select {
 .hydraulic-collapse > .hydraulic-collapse-inner {
   overflow: hidden;
   min-height: 0;
+  transform: translate3d(0, -4px, 0);
+  transition: transform 240ms var(--ease-out);
+}
+
+.hydraulic-collapse[data-open="true"] > .hydraulic-collapse-inner {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Smooth progressive expand AND collapse for all inline native <details> accordions */
+details:not(.details-popover)::details-content {
+  overflow: hidden;
+  height: 0;
+  opacity: 0;
+  transition:
+    height 230ms var(--ease-out),
+    opacity 180ms ease,
+    content-visibility 230ms allow-discrete;
+}
+
+details:not(.details-popover)[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+/* =========================================================================
+ * Scoped Directional View Transitions (0-library native GPU cross-glide)
+ * Keeps top nav, sliding pills, and sticky rails 100% live & unfrozen
+ * while only the active content stage cross-glides directionally.
+ * ========================================================================= */
+html[data-vt-scope="route"] [data-vt-target="route"],
+html[data-vt-scope="hub"] [data-vt-target="hub"],
+html[data-vt-scope="sub"] [data-vt-target="sub"],
+html[data-vt-scope="card"] [data-vt-target="card"] {
+  view-transition-name: active-stage;
+}
+
+html[data-vt-running="true"] .animate-fade-up,
+html[data-vt-running="true"] .animate-stage-glide,
+html[data-vt-running="true"] .vt-fallback-enter {
+  animation: none !important;
+}
+
+@keyframes vt-fallback-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.vt-fallback-enter {
+  animation: vt-fallback-rise 220ms var(--ease-out) both;
+}
+
+::view-transition-group(active-stage) {
+  animation-duration: 240ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(active-stage),
+::view-transition-new(active-stage) {
+  mix-blend-mode: normal;
+  height: auto;
+}
+
+@keyframes vt-out-left {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0; transform: translate3d(-26px, 0, 0); }
+}
+@keyframes vt-in-from-right {
+  from { opacity: 0; transform: translate3d(26px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vt-out-right {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0; transform: translate3d(26px, 0, 0); }
+}
+@keyframes vt-in-from-left {
+  from { opacity: 0; transform: translate3d(-26px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vt-depth-out-recede {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.978); }
+}
+@keyframes vt-depth-in-enter {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes vt-back-leave {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to   { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.982); }
+}
+@keyframes vt-back-settle {
+  from { opacity: 0; transform: scale(1.015); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes vt-out-up {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0; transform: translate3d(0, -16px, 0); }
+}
+@keyframes vt-in-from-below {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vt-out-down {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0; transform: translate3d(0, 16px, 0); }
+}
+@keyframes vt-in-from-above {
+  from { opacity: 0; transform: translate3d(0, -18px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vt-cross-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes vt-cross-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+html[data-vt-dir="forward"]::view-transition-old(active-stage) {
+  animation: vt-out-left 165ms cubic-bezier(0.32, 0, 0.67, 0) both;
+}
+html[data-vt-dir="forward"]::view-transition-new(active-stage) {
+  animation: vt-in-from-right 255ms var(--ease-out) 25ms both;
+}
+
+html[data-vt-dir="back"]::view-transition-old(active-stage) {
+  animation: vt-out-right 165ms cubic-bezier(0.32, 0, 0.67, 0) both;
+}
+html[data-vt-dir="back"]::view-transition-new(active-stage) {
+  animation: vt-in-from-left 255ms var(--ease-out) 25ms both;
+}
+
+html[data-vt-dir="depth-in"]::view-transition-old(active-stage) {
+  animation: vt-depth-out-recede 160ms ease-out both;
+}
+html[data-vt-dir="depth-in"]::view-transition-new(active-stage) {
+  animation: vt-depth-in-enter 265ms var(--ease-out) 25ms both;
+}
+
+html[data-vt-dir="depth-out"]::view-transition-old(active-stage) {
+  animation: vt-back-leave 160ms ease-out both;
+}
+html[data-vt-dir="depth-out"]::view-transition-new(active-stage) {
+  animation: vt-back-settle 245ms var(--ease-out) 20ms both;
+}
+
+html[data-vt-dir="slide-up"]::view-transition-old(active-stage) {
+  animation: vt-out-up 145ms ease-out both;
+}
+html[data-vt-dir="slide-up"]::view-transition-new(active-stage) {
+  animation: vt-in-from-below 235ms var(--ease-out) 20ms both;
+}
+
+html[data-vt-dir="slide-down"]::view-transition-old(active-stage) {
+  animation: vt-out-down 145ms ease-out both;
+}
+html[data-vt-dir="slide-down"]::view-transition-new(active-stage) {
+  animation: vt-in-from-above 235ms var(--ease-out) 20ms both;
+}
+
+html[data-vt-dir="cross"]::view-transition-old(active-stage) {
+  animation: vt-cross-out 140ms ease-out both;
+}
+html[data-vt-dir="cross"]::view-transition-new(active-stage) {
+  animation: vt-cross-in 230ms var(--ease-out) 15ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -25,7 +25,7 @@ import {
   type MeTabId,
 } from '../app/Router';
 import { AiEngineBadge } from '../components/AiEngineBadge';
-import { FluidGliderTrack } from '../components/FluidMotion';
+import { FluidGliderTrack, FluidStage } from '../components/FluidMotion';
 import {
   db,
   FSRS_MASTERED_STABILITY_DAYS,
@@ -255,7 +255,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
   const showAccountBackupDot = !aiStatus.isCloudLoggedIn && backupOverdue;
 
   return (
-    <div className="space-y-6 animate-fade-up" data-me-hub-tab={activeTab}>
+    <div className="space-y-6" data-me-hub-tab={activeTab}>
       {/* Open Editorial Header & Monochrome Segmented 4-Tab Bar */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
@@ -309,6 +309,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
         </div>
       </header>
 
+      <FluidStage target="hub" stageKey={activeTab}>
       {/* Tab 1 · 成长总览 (#/me/overview) */}
       {activeTab === 'overview' && (
         <div className="space-y-5">
@@ -654,6 +655,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
           <SystemGuideAboutPanel section={guideSection} onNotify={onNotify} />
         </Suspense>
       )}
+      </FluidStage>
     </div>
   );
 };

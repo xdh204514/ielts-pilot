@@ -38,7 +38,7 @@ import {
   type PracticeModuleId,
 } from './app/Router';
 import { Tooltip } from './components/Tooltip';
-import { FluidGliderTrack } from './components/FluidMotion';
+import { FluidGliderTrack, FluidStage, useDelayedPresence } from './components/FluidMotion';
 import {
   applyCatExemptionsToAtoms,
   bootstrapStarterPackIfNeeded,
@@ -314,7 +314,40 @@ export const App: React.FC = () => {
   const [cambridgeOpen, setCambridgeOpen] = useState(false);
   const [quickAuthOpen, setQuickAuthOpen] = useState(false);
   const [trackMenuOpen, setTrackMenuOpen] = useState(false);
+  const trackMenuPresence = useDelayedPresence(trackMenuOpen, 145);
   const trackMenuRef = useRef<HTMLDivElement | null>(null);
+  const mainScrollRef = useRef<HTMLElement | null>(null);
+
+  const routeStageKey =
+    route.top === 'foundation'
+      ? `foundation:${route.studio || route.course || 'shelf'}`
+      : route.top === 'clinic'
+        ? `clinic:${route.atomId}`
+        : route.top === 'practice'
+          ? `practice:${route.module}`
+          : route.top === 'benchmark'
+            ? `benchmark:${route.trackId}`
+            : route.top;
+
+  useEffect(() => {
+    if (mainScrollRef.current) {
+      mainScrollRef.current.scrollTop = 0;
+    }
+  }, [routeStageKey]);
+
+  // Idle-prewarm primary view chunks so first tab switch glides at 60fps with zero Suspense flash
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const timer = window.setTimeout(() => {
+      void import('./modules/FlowRunnerView').catch(() => {});
+      void import('./features/foundation/FoundationHubView').catch(() => {});
+      void import('./features/benchmark/BenchmarkArenaHub').catch(() => {});
+      void import('./modules/ReviewHubView').catch(() => {});
+      void import('./modules/MeHubView').catch(() => {});
+      void import('./features/ielts/IeltsStrategyCoursePanel').catch(() => {});
+    }, 550);
+    return () => window.clearTimeout(timer);
+  }, []);
   const [cloudSnap, setCloudSnap] = useState<LiteCloudSessionSnap>(() =>
     readLiteCloudSessionSnap()
   );
@@ -1007,12 +1040,17 @@ export const App: React.FC = () => {
                   <ChevronDown className="w-3 h-3 stroke-[1.75] text-[var(--ink-muted)]" aria-hidden="true" />
                 </button>
 
-                {trackMenuOpen && (
+                {trackMenuPresence.mounted && (
                   <div
                     role="menu"
-                    data-header-track-popover="true"
+                    data-header-track-popover={trackMenuOpen ? 'true' : undefined}
+                    aria-hidden={!trackMenuOpen ? 'true' : undefined}
                     style={{ transformOrigin: 'top left' }}
-                    className="absolute left-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] p-2 shadow-[var(--shadow-popover)] space-y-1 animate-origin-in"
+                    className={`absolute left-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] p-2 shadow-[var(--shadow-popover)] space-y-1 ${
+                      trackMenuOpen
+                        ? 'animate-origin-in'
+                        : 'animate-origin-out pointer-events-none'
+                    }`}
                   >
                     {TRACK_SWITCHER_ORDER.map((tid) => {
                       const desc = getTrackDescriptor(tid);
@@ -1174,8 +1212,15 @@ export const App: React.FC = () => {
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
-        <div className="w-full max-w-6xl mx-auto pb-20 md:pb-8">
+      <main
+        ref={mainScrollRef}
+        className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6"
+      >
+        <FluidStage
+          target="route"
+          stageKey={routeStageKey}
+          className="w-full max-w-6xl mx-auto pb-20 md:pb-8"
+        >
           <Suspense
             fallback={
               <div className="p-12 text-center text-xs text-[var(--ink-muted)]">正在加载学习模块...</div>
@@ -1392,7 +1437,7 @@ export const App: React.FC = () => {
               />
             )}
           </Suspense>
-        </div>
+        </FluidStage>
       </main>
 
       {/* Mobile Bottom Symmetric 5-Tab Bar */}

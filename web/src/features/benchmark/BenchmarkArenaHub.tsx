@@ -28,7 +28,12 @@ import {
   type IeltsSkillTabId,
 } from '../../app/Router';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
-import { FluidGliderTrack, HydraulicCollapse } from '../../components/FluidMotion';
+import {
+  FluidGliderTrack,
+  FluidStage,
+  HydraulicCollapse,
+  runScopedViewTransition,
+} from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import {
   addOrGetFsrsCard,
@@ -1038,7 +1043,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
           </button>
 
           {onSelectTrack && (
-            <details className="relative group">
+            <details className="details-popover relative group">
               <summary
                 title={`${track.titleZh}（点击切换实战标尺）`}
                 className="cursor-pointer list-none min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 select-none [&::-webkit-details-marker]:hidden"
@@ -1090,6 +1095,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
         </div>
       </div>
 
+      <FluidStage target="hub" stageKey={`${track.trackId}:${skill}`} className="space-y-4">
       {/* NON-IELTS TRACKS (general / cet4 / cet6): Live 5-Skill Interactive Workbenches */}
       {track.trackId !== 'ielts' && (
         <div data-benchmark-track-scaffold={track.trackId} className="space-y-4">
@@ -1704,7 +1710,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                 variant="underline"
                 className="inline-flex items-center gap-1 min-w-max"
               >
-                {subModeTabs.map((tab) => {
+                {subModeTabs.map((tab, tabIdx) => {
                   const SubIcon = tab.Icon;
                   const active = skillMode === tab.id;
                   return (
@@ -1713,7 +1719,15 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                       type="button"
                       data-ielts-submode-btn={tab.id}
                       data-fluid-active={active ? 'true' : undefined}
-                      onClick={() => setSkillMode(tab.id)}
+                      onClick={() => {
+                        if (skillMode === tab.id) return;
+                        const curIdx = subModeTabs.findIndex((x) => x.id === skillMode);
+                        runScopedViewTransition(
+                          'sub',
+                          tabIdx >= curIdx ? 'forward' : 'back',
+                          () => setSkillMode(tab.id)
+                        );
+                      }}
                       className={`relative z-10 min-h-[40px] px-3 py-2 text-[13.5px] inline-flex items-center gap-1.5 tabular-nums transition-colors whitespace-nowrap ${
                         active
                           ? 'text-[var(--brand-text)] font-semibold'
@@ -1732,7 +1746,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
             {skill === 'listening' && onOpenClinicAtom && skillMode !== 'course' && (
               <details
                 data-ielts-listening-section1-entry="true"
-                className="relative group pb-1.5"
+                className="details-popover relative group pb-1.5"
               >
                 <summary className="cursor-pointer list-none px-2.5 py-1 rounded-md bg-[var(--surface-inset)] hover:bg-[var(--brand-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1.5 select-none [&::-webkit-details-marker]:hidden">
                   <span>Section 1 数字/日期/邮编专项</span>
@@ -1916,6 +1930,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
             </div>
           )}
 
+          <FluidStage target="sub" stageKey={`${skill}:${skillMode}`} className="space-y-4">
           {skillMode === 'course' && (
             <Suspense
               fallback={
@@ -2326,8 +2341,10 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
               )}
             </div>
           )}
+          </FluidStage>
         </div>
       )}
+      </FluidStage>
     </div>
   );
 };

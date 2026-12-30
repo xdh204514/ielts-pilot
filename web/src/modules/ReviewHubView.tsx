@@ -7,7 +7,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
-import { FluidGliderTrack } from '../components/FluidMotion';
+import { FluidGliderTrack, FluidStage } from '../components/FluidMotion';
 import {
   buildReviewHash,
   navigateHash,
@@ -131,7 +131,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
   };
 
   return (
-    <div className="space-y-6 animate-fade-up" data-review-hub-section={section}>
+    <div className="space-y-6" data-review-hub-section={section}>
       {/* Open Editorial Header & Monochrome Segmented Sub-Tabs */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
@@ -202,6 +202,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
         </div>
       </header>
 
+      <FluidStage target="hub" stageKey={section}>
       {section === 'due' && (
         <Suspense
           fallback={
@@ -303,6 +304,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
           )}
         </div>
       )}
+      </FluidStage>
     </div>
   );
 };

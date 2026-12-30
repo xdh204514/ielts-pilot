@@ -2,7 +2,6 @@ import React, { Suspense, useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ChevronDown,
-  ChevronUp,
   Cloud,
   Copy,
   HelpCircle,
@@ -14,6 +13,7 @@ import {
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { db, hydrateProfileV9Defaults } from '../db/db';
 import { AiEngineBadge } from './AiEngineBadge';
+import { HydraulicCollapse } from './FluidMotion';
 import { LookupText } from './LookupText';
 import { playPronunciation } from '../engine/audioEngine';
 import { useAiCapabilityStatus } from '../hooks/useAiCapabilityStatus';
@@ -252,11 +252,12 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
         >
           <HelpCircle className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
           <span>{open ? '收起 AI 讲解' : closedLabel}</span>
-          {open ? (
-            <ChevronUp className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-          ) : (
-            <ChevronDown className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-          )}
+          <ChevronDown
+            className={`w-4 h-4 stroke-[1.75] transition-transform duration-200 ${
+              open ? 'rotate-180' : ''
+            }`}
+            aria-hidden="true"
+          />
         </button>
 
         <span className="text-xs text-[var(--ink-muted)]">
@@ -264,8 +265,8 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
         </span>
       </div>
 
-      {open && (
-        <div className="p-4 sm:p-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] divide-y divide-[var(--border-hairline)] text-xs sm:text-sm animate-fade-up">
+      <HydraulicCollapse open={open}>
+        <div className="p-4 sm:p-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] divide-y divide-[var(--border-hairline)] text-xs sm:text-sm">
           {/* 1. Static Common Sticking-Point Breakdown (Zero Latency, Zero Tokens) */}
           {staticGuide && (
             <div className="pb-4 space-y-4">
@@ -570,7 +571,7 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
             )}
           </div>
         </div>
-      )}
+      </HydraulicCollapse>
 
       {quickAuthOpen && (
         <Suspense fallback={null}>

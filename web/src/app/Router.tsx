@@ -1,4 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  runScopedViewTransition,
+  type FluidTransitionDirection,
+  type FluidTransitionScope,
+} from '../components/FluidMotion';
 import { isValidBenchmarkTrackId, type SkillSlotId } from '../tracks/registry';
 import type { BenchmarkTrackId } from '../types/pack';
 
@@ -989,14 +994,90 @@ export function navigateHash(nextHash: string): void {
   }
 }
 
+const TOP_SLOT_ORDER: Partial<Record<AppRoute['top'], number>> = {
+  today: 0,
+  foundation: 1,
+  benchmark: 2,
+  review: 3,
+  me: 4,
+};
+
+const BENCHMARK_SKILL_ORDER: readonly BenchmarkSkillTabId[] = [
+  'overview',
+  'listening',
+  'reading',
+  'writing',
+  'translation',
+  'speaking',
+];
+
+const REVIEW_SECTION_ORDER: readonly ReviewSectionId[] = ['due', 'cards', 'mistakes'];
+const ME_TAB_ORDER: readonly MeTabId[] = ['overview', 'account', 'preferences', 'guide'];
+
+function resolveRouteTransition(
+  prev: AppRoute,
+  next: AppRoute
+): { scope: FluidTransitionScope; dir: FluidTransitionDirection } | null {
+  if (JSON.stringify(prev) === JSON.stringify(next)) return null;
+
+  if (prev.top !== next.top) {
+    if (next.top === 'clinic' || next.top === 'practice') {
+      return { scope: 'route', dir: 'depth-in' };
+    }
+    if (prev.top === 'clinic' || prev.top === 'practice') {
+      return { scope: 'route', dir: 'depth-out' };
+    }
+    const pIdx = TOP_SLOT_ORDER[prev.top];
+    const nIdx = TOP_SLOT_ORDER[next.top];
+    if (typeof pIdx === 'number' && typeof nIdx === 'number') {
+      return { scope: 'route', dir: nIdx >= pIdx ? 'forward' : 'back' };
+    }
+    return { scope: 'route', dir: 'cross' };
+  }
+
+  if (prev.top === 'foundation' && next.top === 'foundation') {
+    if (!prev.studio && next.studio) return { scope: 'route', dir: 'depth-in' };
+    if (prev.studio && !next.studio) return { scope: 'route', dir: 'depth-out' };
+    return { scope: 'route', dir: 'cross' };
+  }
+
+  if (prev.top === 'benchmark' && next.top === 'benchmark') {
+    if (prev.trackId !== next.trackId) {
+      return { scope: 'route', dir: 'cross' };
+    }
+    if (prev.skill !== next.skill) {
+      const pIdx = BENCHMARK_SKILL_ORDER.indexOf(prev.skill);
+      const nIdx = BENCHMARK_SKILL_ORDER.indexOf(next.skill);
+      return { scope: 'hub', dir: nIdx >= pIdx ? 'forward' : 'back' };
+    }
+    return null;
+  }
+
+  if (prev.top === 'review' && next.top === 'review' && prev.section !== next.section) {
+    const pIdx = REVIEW_SECTION_ORDER.indexOf(prev.section);
+    const nIdx = REVIEW_SECTION_ORDER.indexOf(next.section);
+    return { scope: 'hub', dir: nIdx >= pIdx ? 'forward' : 'back' };
+  }
+
+  if (prev.top === 'me' && next.top === 'me' && prev.tab !== next.tab) {
+    const pIdx = ME_TAB_ORDER.indexOf(prev.tab);
+    const nIdx = ME_TAB_ORDER.indexOf(next.tab);
+    return { scope: 'hub', dir: nIdx >= pIdx ? 'forward' : 'back' };
+  }
+
+  return { scope: 'route', dir: 'cross' };
+}
+
 export function useHashRoute(): AppRoute {
   const [route, setRoute] = useState<AppRoute>(() =>
     typeof window !== 'undefined' ? parseHashRoute(window.location.hash) : { top: 'today' }
   );
+  const routeRef = useRef<AppRoute>(route);
+  routeRef.current = route;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const syncAndNormalizeHash = () => {
+    const applyNormalized = (animate: boolean) => {
       if (!window.location.hash) {
         window.history.replaceState(null, '', '#/today');
       } else {
@@ -1005,11 +1086,24 @@ export function useHashRoute(): AppRoute {
           window.history.replaceState(null, '', normalized);
         }
       }
-      setRoute(parseHashRoute(window.location.hash));
+      const next = parseHashRoute(window.location.hash);
+      const prev = routeRef.current;
+      const spec = animate ? resolveRouteTransition(prev, next) : null;
+      if (spec) {
+        runScopedViewTransition(spec.scope, spec.dir, () => {
+          routeRef.current = next;
+          setRoute(next);
+        });
+      } else {
+        routeRef.current = next;
+        setRoute(next);
+      }
     };
-    syncAndNormalizeHash();
-    window.addEventListener('hashchange', syncAndNormalizeHash);
-    return () => window.removeEventListener('hashchange', syncAndNormalizeHash);
+
+    applyNormalized(false);
+    const onHashChange = () => applyNormalized(true);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   return route;
