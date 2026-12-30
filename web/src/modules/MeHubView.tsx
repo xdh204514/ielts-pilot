@@ -25,6 +25,7 @@ import {
   type MeTabId,
 } from '../app/Router';
 import { AiEngineBadge } from '../components/AiEngineBadge';
+import { FluidGliderTrack } from '../components/FluidMotion';
 import {
   db,
   FSRS_MASTERED_STABILITY_DAYS,
@@ -267,7 +268,9 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
         </div>
 
         <div className="overflow-x-auto">
-          <div
+          <FluidGliderTrack
+            activeKey={activeTab}
+            variant="pill"
             className="inline-flex items-center gap-1 rounded-xl bg-[var(--surface-inset)] p-1 min-w-max"
             role="tablist"
             aria-label="我的分区导航"
@@ -282,10 +285,11 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                   role="tab"
                   aria-selected={active}
                   data-me-tab={t.id}
+                  data-fluid-active={active ? 'true' : undefined}
                   onClick={() => handleSelectTab(t.id)}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-[13.5px] font-medium inline-flex items-center gap-2 transition whitespace-nowrap ${
+                  className={`relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-[13.5px] font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap active:scale-[0.985] ${
                     active
-                      ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                      ? 'text-[var(--brand-text)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
@@ -301,7 +305,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 </button>
               );
             })}
-          </div>
+          </FluidGliderTrack>
         </div>
       </header>
 

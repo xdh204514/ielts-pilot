@@ -201,12 +201,24 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     sourceLabel?: string;
     forbidContextAi?: boolean;
   } | null>(null);
-  const [popoverPos, setPopoverPos] = useState<{ top: number; left: number } | null>(null);
+  const [popoverPos, setPopoverPos] = useState<{
+    top: number;
+    left: number;
+    origin: string;
+  } | null>(null);
+  const [closingGhost, setClosingGhost] = useState<{
+    headword: string;
+    phonetic?: string;
+    zh?: string;
+    pos: { top: number; left: number; origin: string } | null;
+    rich: boolean;
+  } | null>(null);
   const [passportRecordedCount, setPassportRecordedCount] = useState<number | null>(null);
   const [contextAiState, setContextAiState] = useState<WordContextAiState>({ status: 'idle' });
   const [quickAuthOpen, setQuickAuthOpen] = useState(false);
 
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const closeGhostTimerRef = useRef<number | null>(null);
   const longPressTimerRef = useRef<number | null>(null);
   const pressOriginRef = useRef<{ x: number; y: number } | null>(null);
   const lastRecordedKeyRef = useRef<string>('');
@@ -221,7 +233,31 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   const closeLookupCard = useCallback(() => {
     contextReqIdRef.current += 1;
     setContextAiState({ status: 'idle' });
+    if (activeQuery) {
+      if (closeGhostTimerRef.current !== null) {
+        window.clearTimeout(closeGhostTimerRef.current);
+      }
+      setClosingGhost({
+        headword: result?.headword || activeQuery.word,
+        phonetic: result?.phonetic,
+        zh: result?.zh,
+        pos: popoverPos,
+        rich: Boolean(result?.usageInfo),
+      });
+      closeGhostTimerRef.current = window.setTimeout(() => {
+        setClosingGhost(null);
+        closeGhostTimerRef.current = null;
+      }, 145);
+    }
     setActiveQuery(null);
+  }, [activeQuery, popoverPos, result]);
+
+  useEffect(() => {
+    return () => {
+      if (closeGhostTimerRef.current !== null) {
+        window.clearTimeout(closeGhostTimerRef.current);
+      }
+    };
   }, []);
 
   const targetItemId = result ? `lookup_vocab:${result.headword}` : '';
@@ -285,6 +321,11 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
 
   const openCardForWord = useCallback((payload: GlobalWordLookupPayload) => {
     markWordLookupUsed();
+    if (closeGhostTimerRef.current !== null) {
+      window.clearTimeout(closeGhostTimerRef.current);
+      closeGhostTimerRef.current = null;
+    }
+    setClosingGhost(null);
     contextReqIdRef.current += 1;
     setContextAiState({ status: 'idle' });
     setSelectionChip(null);
@@ -443,12 +484,15 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       setPopoverPos({
         top: Math.max(pad, vh / 2 - cRect.height / 2),
         left: Math.max(pad, vw / 2 - cRect.width / 2),
+        origin: 'center center',
       });
       return;
     }
     let top = anchor.bottom + 10;
+    let placedAbove = false;
     if (top + cRect.height > vh - pad && anchor.top - 10 - cRect.height >= pad) {
       top = anchor.top - 10 - cRect.height;
+      placedAbove = true;
     } else {
       top = Math.min(top, Math.max(pad, vh - cRect.height - pad));
     }
@@ -456,7 +500,12 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       Math.max(pad, anchor.left + anchor.width / 2 - cRect.width / 2),
       Math.max(pad, vw - cRect.width - pad)
     );
-    setPopoverPos({ top, left });
+    const widthFallback = cRect.width > 0 ? cRect.width : 380;
+    const originX = Math.round(
+      Math.min(Math.max(20, anchor.left + anchor.width / 2 - left), widthFallback - 20)
+    );
+    const originY = placedAbove ? Math.round(cRect.height || 260) : 0;
+    setPopoverPos({ top, left, origin: `${originX}px ${originY}px` });
   }, [activeQuery, result, loading, contextAiState.status]);
 
   const cleanContextSentence = (activeQuery?.contextSentence || '').trim();
@@ -607,6 +656,45 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
 
   return createPortal(
     <>
+      {/* Smooth Non-Blocking Exit Ghost (contraction back to trigger word, zero test interference) */}
+      {!activeQuery && closingGhost && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[109] flex items-end sm:block"
+        >
+          <div
+            style={
+              closingGhost.pos
+                ? {
+                    top: `${closingGhost.pos.top}px`,
+                    left: `${closingGhost.pos.left}px`,
+                    transformOrigin: closingGhost.pos.origin,
+                  }
+                : undefined
+            }
+            className={`w-full ${
+              closingGhost.rich ? 'sm:w-[460px]' : 'sm:w-[368px]'
+            } sm:fixed rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border-t sm:border border-[var(--border-strong)] shadow-[var(--shadow-popover)] p-5 animate-sheet-out sm:animate-origin-out`}
+          >
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-editorial-serif text-[28px] leading-tight font-semibold text-[var(--ink-primary)]">
+                {closingGhost.headword}
+              </span>
+              {closingGhost.phonetic && (
+                <span className="text-xs font-mono text-[var(--ink-muted)]">
+                  {closingGhost.phonetic}
+                </span>
+              )}
+            </div>
+            {closingGhost.zh && (
+              <p className="text-sm text-[var(--ink-secondary)] mt-2 truncate" title={closingGhost.zh}>
+                {closingGhost.zh}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Floating Selection Chip when user highlights an English word */}
       {selectionChip && !activeQuery && (
         <button
@@ -650,12 +738,16 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
             onClick={(e) => e.stopPropagation()}
             style={
               popoverPos
-                ? { top: `${popoverPos.top}px`, left: `${popoverPos.left}px` }
+                ? {
+                    top: `${popoverPos.top}px`,
+                    left: `${popoverPos.left}px`,
+                    transformOrigin: popoverPos.origin,
+                  }
                 : undefined
             }
             className={`w-full ${
               result?.usageInfo ? 'sm:w-[460px]' : 'sm:w-[368px]'
-            } max-h-[86vh] flex flex-col sm:fixed rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border-t sm:border border-[var(--border-strong)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] animate-fade-up overflow-hidden`}
+            } max-h-[86vh] flex flex-col sm:fixed rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border-t sm:border border-[var(--border-strong)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] animate-sheet-in sm:animate-origin-in overflow-hidden`}
           >
             {/* 1. Word Header: Editorial Serif Headword + IPA + POS/CEFR + Audio */}
             <div className="p-5 pb-3.5 border-b border-[var(--border-hairline)] space-y-3 shrink-0">

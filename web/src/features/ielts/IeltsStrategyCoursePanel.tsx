@@ -6,12 +6,15 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
+  ChevronDown,
   Eye,
   EyeOff,
   GitBranch,
   Headphones,
   HelpCircle,
   Lightbulb,
+  PanelLeftClose,
+  PanelLeftOpen,
   RotateCcw,
   Sparkles,
   Target,
@@ -19,6 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
+import { FluidGliderTrack, HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { Tooltip } from '../../components/Tooltip';
 import { db, recordItemOutcome } from '../../db/db';
@@ -51,6 +55,8 @@ export interface IeltsStrategyCoursePanelProps {
   initialLessonId?: string;
   /** Optional deterministic session seed for quickCheck option shuffling */
   sessionSeed?: string;
+  /** Optional compact footer docked inside the left syllabus rail (e.g. Section 1 basics) */
+  sidebarFooter?: React.ReactNode;
   onJumpToLessonDrills: (lessonId: string) => void;
   onJumpToListeningDictation?: () => void;
   onJumpToSpeakingMotherTree?: () => void;
@@ -232,9 +238,9 @@ export function groupIeltsGuidesByTier(
 function renderHighlightedSentence(
   sentence: string,
   highlights: Array<{ text: string; role: string; label: string }>
-): React.ReactNode {
+): { sentenceNode: React.ReactNode; legendItems: Array<{ raw: string; label: string; role: string }> } {
   if (!highlights || highlights.length === 0) {
-    return <LookupText text={sentence} />;
+    return { sentenceNode: <LookupText text={sentence} />, legendItems: [] };
   }
   const spans: Array<{ start: number; end: number; role: string; label: string; raw: string }> = [];
   let cursor = 0;
@@ -251,6 +257,7 @@ function renderHighlightedSentence(
   spans.sort((a, b) => a.start - b.start);
 
   const nodes: React.ReactNode[] = [];
+  const legendItems: Array<{ raw: string; label: string; role: string }> = [];
   let pos = 0;
   spans.forEach((sp, i) => {
     if (sp.start > pos) {
@@ -261,14 +268,12 @@ function renderHighlightedSentence(
       );
     }
     const cls = HIGHLIGHT_ROLE_CLS[sp.role] || HIGHLIGHT_ROLE_CLS.modifier;
+    if (sp.label) {
+      legendItems.push({ raw: sp.raw, label: sp.label, role: sp.role });
+    }
     nodes.push(
-      <span key={`hl-${i}`} className={`inline px-1 rounded-md ${cls}`}>
+      <span key={`hl-${i}`} className={`inline px-1 py-0.5 rounded-[5px] ${cls}`}>
         <LookupText text={sp.raw} />
-        {sp.label && (
-          <sup className="ml-1 px-1.5 py-0.5 rounded-md text-xs font-sans font-medium bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-muted)] select-none">
-            {sp.label}
-          </sup>
-        )}
       </span>
     );
     pos = sp.end;
@@ -280,12 +285,11 @@ function renderHighlightedSentence(
       </span>
     );
   }
-  return nodes;
+  return { sentenceNode: nodes, legendItems };
 }
 
-function getCompactLessonLabel(title: string): string {
-  const beforeColon = title.split('：')[0]?.trim() || title;
-  return beforeColon.length > 22 ? `${beforeColon.slice(0, 21)}…` : beforeColon;
+function getReadableSyllabusTitle(title: string): string {
+  return title.replace(/^[L\d.]+\s*/, '').trim() || title;
 }
 
 export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> = ({
@@ -295,6 +299,7 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
   profile,
   initialLessonId,
   sessionSeed: externalSeed,
+  sidebarFooter,
   onJumpToLessonDrills,
   onJumpToListeningDictation,
   onJumpToSpeakingMotherTree,
@@ -310,6 +315,8 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
     () => initialLessonId || allLectures[0]?.lessonId || ''
   );
   const [cardIdx, setCardIdx] = useState(0);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileCatalogOpen, setMobileCatalogOpen] = useState(false);
   // Strict anti-spoiler states: ALWAYS default hidden/unanswered and reset on card/lesson/skill change
   const [showZhTranslation, setShowZhTranslation] = useState(false);
   const [sessionSeed] = useState(() => externalSeed || `strategy_qc_${Date.now()}`);
@@ -430,6 +437,7 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
     setActiveLessonId(lessonId);
     setCardIdx(0);
     setShowZhTranslation(false);
+    setMobileCatalogOpen(false);
   };
 
   const switchCard = (nextIdx: number) => {
@@ -531,416 +539,512 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
   const nextLecture =
     activeLectureIdx < allLectures.length - 1 ? allLectures[activeLectureIdx + 1] : null;
   const meta = SKILL_DISPLAY_META[skill];
+  const parsedExample = activeCard.visualExample
+    ? renderHighlightedSentence(
+        activeCard.visualExample.sentence,
+        activeCard.visualExample.highlights || []
+      )
+    : null;
 
   return (
     <div
       data-ielts-strategy-course={skill}
-      className="surface-card rounded-2xl overflow-hidden space-y-0"
+      className={
+        sidebarCollapsed
+          ? 'max-w-3xl mx-auto space-y-4'
+          : 'grid grid-cols-1 md:grid-cols-[248px_minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)] gap-5 items-start'
+      }
     >
-      {/* Course Header & 3-Tier Lecture Catalog */}
-      <div className="p-5 sm:p-6 border-b border-[var(--border-hairline)] space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-base font-semibold text-[var(--ink-primary)] inline-flex items-center gap-2">
-                <BookOpen
-                  className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{meta.name}</span>
-              </span>
-              <span
-                data-strategy-progress-badge="true"
-                className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-mono font-medium tabular-nums"
+      {/* Mobile Compact Chapter Trigger Bar (< md) */}
+      <div className="md:hidden surface-card rounded-2xl px-4 py-3">
+        <button
+          type="button"
+          onClick={() => setMobileCatalogOpen((v) => !v)}
+          className="w-full flex items-center justify-between gap-2 text-left"
+        >
+          <div className="min-w-0 flex items-center gap-2">
+            <BookOpen
+              className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+              aria-hidden="true"
+            />
+            <span className="font-mono text-xs font-semibold text-[var(--brand-text)] shrink-0">
+              {activeLecture.lessonId}
+            </span>
+            <span
+              className="text-sm font-semibold text-[var(--ink-primary)] truncate"
+              title={activeLecture.title}
+            >
+              {getReadableSyllabusTitle(activeLecture.title)}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0 text-xs text-[var(--ink-secondary)]">
+            <span className="font-mono tabular-nums">
+              {activeLectureIdx + 1}/{allLectures.length}
+            </span>
+            <ChevronDown
+              className={`w-4 h-4 stroke-[1.75] transition-transform ${
+                mobileCatalogOpen ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            />
+          </div>
+        </button>
+      </div>
+
+      {/* Style A: Collapsible Left Syllabus Outline Rail (Replaces the 17-pill truncated wall!) */}
+      <aside
+        aria-label={`${meta.name}章节目录`}
+        className={`${
+          sidebarCollapsed
+            ? 'hidden'
+            : `${mobileCatalogOpen ? 'block' : 'hidden'} md:flex`
+        } surface-card rounded-2xl p-3.5 flex-col md:sticky md:top-4 md:max-h-[calc(100vh-7.5rem)] space-y-3.5`}
+      >
+        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-hairline)] shrink-0">
+          <div className="min-w-0 flex items-center gap-2">
+            <BookOpen
+              className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+              aria-hidden="true"
+            />
+            <span className="text-sm font-semibold text-[var(--ink-primary)]">
+              {meta.name}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span
+              data-strategy-progress-badge="true"
+              className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-mono font-medium tabular-nums"
+            >
+              已学 {completedCount} / {allLectures.length} 讲
+            </span>
+            <Tooltip content="收起目录专注阅读" side="top">
+              <button
+                type="button"
+                aria-label="收起课程目录"
+                onClick={() => setSidebarCollapsed(true)}
+                className="hidden md:inline-flex p-1.5 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition-colors"
               >
-                已学 {completedCount} / {allLectures.length} 讲
-              </span>
-            </div>
-            <p className="text-xs text-[var(--ink-secondary)]">{meta.subtitle}</p>
+                <PanelLeftClose className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              </button>
+            </Tooltip>
           </div>
         </div>
 
-        {/* 3-Tier Grouped Lecture Chips */}
-        <div className="space-y-3 text-xs">
+        {/* Scrollable Vertical Chapter Outline — Clean Full Titles, Zero Pill-Wall Clutter */}
+        <div className="space-y-4 overflow-y-auto pr-1 flex-1 min-h-0">
           {tiers.map((tier) => (
             <div
               key={tier.label}
               data-strategy-tier={tier.tierIndex}
               className="space-y-1.5"
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold text-[var(--ink-secondary)]">
-                  {tier.label}（{tier.lectures.length} 讲）
+              <div className="px-2 flex flex-wrap items-center justify-between gap-1.5">
+                <span className="text-xs font-semibold text-[var(--ink-muted)]">
+                  {tier.label}
                 </span>
                 {tier.badge && (
                   <span
                     data-strategy-tier-badge="true"
-                    className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] text-xs font-medium inline-flex items-center gap-1"
+                    className="px-1.5 py-0.5 rounded bg-[var(--surface-inset)] text-[var(--status-success)] text-xs font-medium inline-flex items-center gap-1"
                   >
                     <Check className="w-3 h-3 stroke-[1.75] shrink-0" aria-hidden="true" />
-                    <span>{tier.badge}</span>
+                    <span>可免修</span>
                   </span>
                 )}
               </div>
-              <div className="flex flex-wrap gap-1.5">
+
+              <div className="space-y-0.5">
                 {tier.lectures.map((lec) => {
                   const isActive = lec.lessonId === activeLecture.lessonId;
                   const done = masteredGuideSet.has(lec.lessonId);
                   const linkedDrills = drillCountByLesson.get(lec.lessonId) || 0;
+                  const readableTitle = getReadableSyllabusTitle(lec.title);
                   return (
-                    <Tooltip
+                    <button
                       key={lec.lessonId}
-                      content={`${lec.lessonId} · ${lec.title}${linkedDrills > 0 ? `（含 ${linkedDrills} 道配套题）` : ''}`}
-                      side="top"
+                      type="button"
+                      data-strategy-lecture-btn={lec.lessonId}
+                      onClick={() => selectLecture(lec.lessonId)}
+                      title={`${lec.lessonId} · ${lec.title}${linkedDrills > 0 ? `（含 ${linkedDrills} 道配套题）` : ''}`}
+                      className={`w-full px-2.5 py-2 rounded-[10px] text-left flex items-start gap-2.5 transition-colors active:scale-[0.99] ${
+                        isActive
+                          ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)] font-semibold'
+                          : done
+                            ? 'text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]'
+                            : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]/70'
+                      }`}
                     >
-                      <button
-                        type="button"
-                        data-strategy-lecture-btn={lec.lessonId}
-                        onClick={() => selectLecture(lec.lessonId)}
-                        className={`px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition max-w-[240px] ${
-                          isActive
-                            ? 'bg-[var(--brand-primary)] text-white'
-                            : done
-                              ? 'bg-[var(--surface-inset)] text-[var(--ink-primary)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
-                              : 'bg-[var(--surface-card)] text-[var(--ink-secondary)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-                        }`}
-                      >
-                        {done && (
+                      <span className="mt-0.5 w-10 shrink-0 font-mono text-xs tabular-nums inline-flex items-center gap-1">
+                        {done ? (
                           <CheckCircle2
-                            className={`w-3.5 h-3.5 stroke-[1.75] shrink-0 ${
-                              isActive ? 'text-white' : 'text-[var(--status-success)]'
-                            }`}
+                            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)] shrink-0"
                             aria-hidden="true"
                           />
-                        )}
-                        <span className="font-mono text-xs shrink-0">{lec.lessonId}</span>
-                        <span className="truncate" title={lec.title}>
-                          {getCompactLessonLabel(lec.title)}
-                        </span>
-                      </button>
-                    </Tooltip>
+                        ) : null}
+                        <span>{lec.lessonId}</span>
+                      </span>
+                      <span
+                        className="text-[13.5px] leading-snug line-clamp-2 flex-1 min-w-0"
+                        title={lec.title}
+                      >
+                        {readableTitle}
+                      </span>
+                    </button>
                   );
                 })}
               </div>
             </div>
           ))}
         </div>
-      </div>
 
-      {/* Active Lecture Card Player */}
-      <div className="p-5 sm:p-6 space-y-5 animate-fade-up">
-        {/* Active Lecture Title + Card Step Switcher */}
-        <div className="space-y-2 pb-3.5 border-b border-[var(--border-hairline)]">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] font-mono font-medium">
-                {activeLecture.lessonId}
-              </span>
-              <span
-                data-strategy-card-progress="true"
-                className="px-2 py-1 rounded-md bg-[var(--surface-inset)] font-mono font-medium text-[var(--ink-secondary)] tabular-nums"
+        {sidebarFooter && <div className="shrink-0">{sidebarFooter}</div>}
+      </aside>
+
+      {/* Right Primary Monograph Stage: Strong Typographic Hierarchy, Fits Quiz Above Fold */}
+      <div className="w-full min-w-0 surface-card rounded-2xl p-6 sm:p-8 space-y-6">
+        {/* Compact Stage Eyebrow & Gliding Card Step Switcher */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
+          <div className="flex flex-wrap items-center gap-2 min-w-0 text-xs">
+            {sidebarCollapsed && (
+              <button
+                type="button"
+                onClick={() => setSidebarCollapsed(false)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium transition-colors"
               >
-                {cardIdx + 1} / {activeLecture.cards.length}
+                <PanelLeftOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>展开目录</span>
+              </button>
+            )}
+            <span className="px-2.5 py-1 rounded-md bg-[var(--brand-subtle)] text-[var(--brand-text)] font-mono font-semibold">
+              {activeLecture.lessonId}
+            </span>
+            <span
+              data-strategy-card-progress="true"
+              className="px-2 py-1 rounded-md bg-[var(--surface-inset)] font-mono font-medium text-[var(--ink-secondary)] tabular-nums"
+            >
+              {cardIdx + 1} / {activeLecture.cards.length}
+            </span>
+            <span
+              data-strategy-lesson-title="true"
+              className="text-sm font-medium text-[var(--ink-secondary)] truncate max-w-[340px]"
+              title={activeLecture.title}
+            >
+              {getReadableSyllabusTitle(activeLecture.title)}
+            </span>
+            {isActiveLessonMastered && (
+              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] font-medium inline-flex items-center gap-1">
+                <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>已掌握</span>
               </span>
-              <span className="text-[var(--ink-muted)] font-medium">{activeCard.badge}</span>
-              {isActiveLessonMastered && (
-                <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] font-medium inline-flex items-center gap-1">
-                  <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  <span>本讲已掌握</span>
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              {activeLecture.cards.map((c, idx) => {
-                const outcome = activeLessonOutcomes[c.guideId];
-                const checked = Boolean(outcome?.passed);
-                const failed = Boolean(outcome && !outcome.passed);
-                return (
-                  <button
-                    key={c.guideId}
-                    type="button"
-                    data-strategy-card-tab={idx}
-                    onClick={() => switchCard(idx)}
-                    className={`px-2.5 py-1 rounded-md font-mono font-medium inline-flex items-center gap-1 transition ${
-                      idx === cardIdx
-                        ? 'bg-[var(--brand-primary)] text-white'
-                        : checked
-                          ? 'bg-[var(--status-success)]/12 text-[var(--status-success)]'
-                          : failed
-                            ? 'bg-[var(--status-danger)]/12 text-[var(--status-danger)]'
-                            : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                    }`}
-                  >
-                    {checked ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                        <span>{idx + 1}</span>
-                      </>
-                    ) : failed ? (
-                      <>
-                        <X className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                        <span>{idx + 1}</span>
-                      </>
-                    ) : (
-                      <span>卡 {idx + 1}</span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            data-strategy-lesson-title="true"
-            className="text-xs font-medium text-[var(--ink-muted)]"
-          >
-            {activeLecture.title}
-          </div>
-        </div>
-
-        {/* Headline & Explanation */}
-        <div className="space-y-2.5">
-          <h3 className="text-base sm:text-lg font-semibold text-[var(--ink-primary)] leading-snug">
-            <LookupText text={activeCard.headline} />
-          </h3>
-          <p className="text-[15px] text-[var(--ink-secondary)] whitespace-pre-line leading-[1.75]">
-            <LookupText text={activeCard.explanation} />
-          </p>
-        </div>
-
-        {/* Visual Example with Constituent Highlights + Anti-Spoiler Collapsed zhTranslation */}
-        {activeCard.visualExample && (
-          <div
-            data-strategy-visual-example="true"
-            className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-medium text-[var(--ink-muted)] inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                <span>结构图解例句 · 点任意词可离线查词</span>
-              </span>
-              <div className="flex items-center gap-2">
-                {activeCard.visualExample.zhTranslation && (
-                  <button
-                    type="button"
-                    data-strategy-zh-toggle="true"
-                    onClick={() => setShowZhTranslation((v) => !v)}
-                    className="btn-editorial-secondary px-2.5 py-1 rounded-[10px] font-medium inline-flex items-center gap-1.5"
-                  >
-                    {showZhTranslation ? (
-                      <>
-                        <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                        <span>隐藏中文译文</span>
-                      </>
-                    ) : (
-                      <>
-                        <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                        <span>查看中文译文</span>
-                      </>
-                    )}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() =>
-                    playPronunciation({
-                      text: activeCard.visualExample!.sentence,
-                      rate: 0.94,
-                      accent: 'en-GB',
-                    })
-                  }
-                  className="btn-editorial-secondary px-2.5 py-1 rounded-[10px] font-medium inline-flex items-center gap-1.5"
-                >
-                  <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  <span>朗读例句</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.85] text-[var(--ink-primary)]">
-              {renderHighlightedSentence(
-                activeCard.visualExample.sentence,
-                activeCard.visualExample.highlights || []
-              )}
-            </div>
-
-            {showZhTranslation && activeCard.visualExample.zhTranslation && (
-              <div
-                data-strategy-zh-content="true"
-                className="text-sm text-[var(--ink-secondary)] pt-2 border-t border-[var(--border-hairline)] animate-fade-up"
-              >
-                {activeCard.visualExample.zhTranslation}
-              </div>
             )}
           </div>
-        )}
 
-        {/* Audio Compare Pair (if present in tutorGuide) */}
-        {activeCard.tutorGuide?.audioCompare && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 text-xs">
-            <button
-              type="button"
-              onClick={() =>
-                playPronunciation({
-                  text: activeCard.tutorGuide!.audioCompare!.sayLeft,
-                  rate: activeCard.tutorGuide!.audioCompare!.speedLeft ?? 0.85,
-                  accent: 'en-GB',
-                })
-              }
-              className="border-l-2 border-[var(--border-strong)] pl-3.5 py-2 pr-3 rounded-r-[10px] hover:bg-[var(--surface-inset)]/70 text-left space-y-1 transition"
-            >
-              <div className="flex items-center justify-between font-medium text-[var(--ink-muted)]">
-                <span>{activeCard.tutorGuide.audioCompare.labelLeft}</span>
-                <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
-              </div>
-              <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)]">
-                {activeCard.tutorGuide.audioCompare.sayLeft}
-              </div>
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                playPronunciation({
-                  text: activeCard.tutorGuide!.audioCompare!.sayRight,
-                  rate: activeCard.tutorGuide!.audioCompare!.speedRight ?? 1.0,
-                  accent: 'en-GB',
-                })
-              }
-              className="border-l-2 border-[var(--status-success)]/60 pl-3.5 py-2 pr-3 rounded-r-[10px] hover:bg-[var(--surface-inset)]/70 text-left space-y-1 transition"
-            >
-              <div className="flex items-center justify-between font-medium text-[var(--status-success)]">
-                <span>{activeCard.tutorGuide.audioCompare.labelRight}</span>
-                <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
-              </div>
-              <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)]">
-                {activeCard.tutorGuide.audioCompare.sayRight}
-              </div>
-            </button>
-          </div>
-        )}
-
-        {/* Strict Anti-Spoiler QuickCheck (shuffled with shared seed; why & correct highlight strictly hidden until clicked) */}
-        {activeCard.quickCheck && shuffledQuickCheck && (
-          <div
-            data-strategy-quickcheck="true"
-            className="border-t border-[var(--border-hairline)] pt-5 space-y-3.5"
+          <FluidGliderTrack
+            activeKey={cardIdx}
+            variant="pill"
+            className="inline-flex items-center gap-1 rounded-xl bg-[var(--surface-inset)] p-1 text-xs"
           >
-            <div className="text-[15px] sm:text-[16px] font-semibold text-[var(--ink-primary)] inline-flex items-start gap-2">
-              <HelpCircle
-                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0 mt-1"
-                aria-hidden="true"
-              />
-              <span>随堂小测：{activeCard.quickCheck.question}</span>
-            </div>
-            <div className="space-y-2.5">
-              {shuffledQuickCheck.options.map((opt, idx) => {
-                const answered = selectedOpt !== null;
-                const isCorrect = idx === shuffledQuickCheck.correctIndex;
-                const isChosen = idx === selectedOpt;
-                let btnCls =
-                  'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/40 text-[var(--ink-primary)]';
-                let keycapCls = 'bg-[var(--surface-inset)] text-[var(--ink-muted)]';
-                if (answered) {
-                  if (isCorrect) {
-                    btnCls =
-                      'border-[var(--status-success)] bg-[var(--status-success)]/[0.06] text-[var(--ink-primary)] font-medium';
-                    keycapCls = 'bg-[var(--status-success)]/15 text-[var(--status-success)]';
-                  } else if (isChosen) {
-                    btnCls =
-                      'border-[var(--status-danger)] bg-[var(--status-danger)]/[0.06] text-[var(--ink-primary)] font-medium';
-                    keycapCls = 'bg-[var(--status-danger)]/15 text-[var(--status-danger)]';
-                  } else {
-                    btnCls =
-                      'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-muted)] opacity-60';
-                  }
-                }
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    data-strategy-quickcheck-opt={idx}
-                    disabled={answered}
-                    onClick={() => void handleSelectOption(idx)}
-                    className={`min-h-[46px] w-full px-4 py-3 rounded-[10px] border text-left text-[15px] leading-[1.6] font-editorial-serif flex items-center gap-3 transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${btnCls}`}
-                  >
-                    <span
-                      className={`w-6 h-6 inline-flex items-center justify-center rounded-md font-sans font-mono text-xs font-medium shrink-0 ${keycapCls}`}
-                    >
-                      {String.fromCharCode(65 + idx)}
-                      <span className="sr-only">. </span>
-                    </span>
-                    <span className="min-w-0 flex-1">{opt}</span>
-                  </button>
-                );
-              })}
-            </div>
+            {activeLecture.cards.map((c, idx) => {
+              const outcome = activeLessonOutcomes[c.guideId];
+              const checked = Boolean(outcome?.passed);
+              const failed = Boolean(outcome && !outcome.passed);
+              const active = idx === cardIdx;
+              return (
+                <button
+                  key={c.guideId}
+                  type="button"
+                  data-strategy-card-tab={idx}
+                  data-fluid-active={active ? 'true' : undefined}
+                  onClick={() => switchCard(idx)}
+                  className={`relative z-10 px-2.5 py-1 rounded-lg font-mono font-medium inline-flex items-center gap-1 transition-colors active:scale-[0.98] ${
+                    active
+                      ? 'text-[var(--brand-text)] font-semibold'
+                      : checked
+                        ? 'text-[var(--status-success)]'
+                        : failed
+                          ? 'text-[var(--status-danger)]'
+                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  {checked ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>{idx + 1}</span>
+                    </>
+                  ) : failed ? (
+                    <>
+                      <X className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>{idx + 1}</span>
+                    </>
+                  ) : (
+                    <span>卡 {idx + 1}</span>
+                  )}
+                </button>
+              );
+            })}
+          </FluidGliderTrack>
+        </div>
 
-            {selectedOpt !== null && (
-              <div
-                data-strategy-quickcheck-why="true"
-                className={`border-l-2 pl-4 py-1 text-sm leading-relaxed space-y-2 animate-fade-up ${
-                  selectedOpt === shuffledQuickCheck.correctIndex
-                    ? 'border-[var(--status-success)]/60'
-                    : 'border-[var(--status-warning)]/60'
-                }`}
-              >
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-medium">
-                    {selectedOpt === shuffledQuickCheck.correctIndex ? (
-                      <>
-                        <CheckCircle2
-                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span className="text-[var(--status-success)]">回答正确</span>
-                      </>
-                    ) : (
-                      <>
-                        <Lightbulb
-                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-warning)] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span className="text-[var(--status-warning)]">解析</span>
-                      </>
-                    )}
-                  </div>
-                  <div className="text-[var(--ink-secondary)]">{activeCard.quickCheck.why}</div>
-                </div>
-                {selectedOpt !== shuffledQuickCheck.correctIndex && (
-                  <div className="pt-1">
+        {/* Gliding Active Card Content */}
+        <div key={activeCardKey} className="space-y-6 animate-stage-glide">
+          {/* Focal Headline (22px-24px Bold) & Spacious 16px Explanation */}
+          <div className="space-y-3">
+            <h3 className="text-[21px] sm:text-[24px] font-bold tracking-tight text-[var(--ink-primary)] leading-[1.36]">
+              <LookupText text={activeCard.headline} />
+            </h3>
+            <p className="text-[15.5px] sm:text-[16px] text-[var(--ink-secondary)] whitespace-pre-line leading-[1.8]">
+              <LookupText text={activeCard.explanation} />
+            </p>
+          </div>
+
+          {/* Unbroken 19px Editorial Serif Example + Clean Footnote Legend + Hydraulic Translation */}
+          {activeCard.visualExample && parsedExample && (
+            <div
+              data-strategy-visual-example="true"
+              className="border-l-2 border-[var(--brand-text)] pl-4 sm:pl-5 py-1 space-y-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-[var(--ink-muted)] inline-flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>结构图解例句 · 点任意词可离线查词</span>
+                </span>
+                <div className="flex items-center gap-2">
+                  {activeCard.visualExample.zhTranslation && (
                     <button
                       type="button"
-                      data-quickcheck-retry="true"
-                      onClick={() => handleRetryCard()}
-                      className="btn-editorial-secondary min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
+                      data-strategy-zh-toggle="true"
+                      onClick={() => setShowZhTranslation((v) => !v)}
+                      className="btn-editorial-secondary px-2.5 py-1 rounded-[10px] font-medium inline-flex items-center gap-1.5"
                     >
-                      <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                      <span>重答本题</span>
+                      {showZhTranslation ? (
+                        <>
+                          <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>隐藏译文</span>
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>查看中文译文</span>
+                        </>
+                      )}
                     </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      playPronunciation({
+                        text: activeCard.visualExample!.sentence,
+                        rate: 0.94,
+                        accent: 'en-GB',
+                      })
+                    }
+                    className="btn-editorial-secondary px-2.5 py-1 rounded-[10px] font-medium inline-flex items-center gap-1.5"
+                  >
+                    <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>朗读例句</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="font-editorial-serif text-[18.5px] sm:text-[20px] leading-[1.8] text-[var(--ink-primary)]">
+                {parsedExample.sentenceNode}
+              </div>
+
+              {parsedExample.legendItems.length > 0 && (
+                <div className="flex flex-wrap gap-2 pt-0.5">
+                  {parsedExample.legendItems.map((item, idx) => (
+                    <span
+                      key={`${item.raw}_${idx}`}
+                      className="inline-flex items-baseline gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs"
+                    >
+                      <span className="font-editorial-serif font-semibold text-[13.5px] text-[var(--ink-primary)]">
+                        {item.raw}
+                      </span>
+                      <span className="text-[var(--ink-secondary)]">{item.label}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <HydraulicCollapse open={Boolean(showZhTranslation && activeCard.visualExample.zhTranslation)}>
+                <div
+                  data-strategy-zh-content="true"
+                  className="text-[14.5px] leading-relaxed text-[var(--ink-secondary)] pt-2 border-t border-[var(--border-hairline)]"
+                >
+                  {activeCard.visualExample.zhTranslation}
+                </div>
+              </HydraulicCollapse>
+            </div>
+          )}
+
+          {/* Audio Compare Pair */}
+          {activeCard.tutorGuide?.audioCompare && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              <button
+                type="button"
+                onClick={() =>
+                  playPronunciation({
+                    text: activeCard.tutorGuide!.audioCompare!.sayLeft,
+                    rate: activeCard.tutorGuide!.audioCompare!.speedLeft ?? 0.85,
+                    accent: 'en-GB',
+                  })
+                }
+                className="border border-[var(--border-hairline)] border-l-2 border-l-[var(--border-strong)] px-4 py-3 rounded-[10px] hover:bg-[var(--surface-inset)]/70 text-left space-y-1 transition active:scale-[0.99]"
+              >
+                <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-secondary)]">
+                  <span>{activeCard.tutorGuide.audioCompare.labelLeft}</span>
+                  <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                </div>
+                <div className="font-editorial-serif text-[17.5px] sm:text-[18.5px] leading-[1.65] text-[var(--ink-primary)]">
+                  {activeCard.tutorGuide.audioCompare.sayLeft}
+                </div>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  playPronunciation({
+                    text: activeCard.tutorGuide!.audioCompare!.sayRight,
+                    rate: activeCard.tutorGuide!.audioCompare!.speedRight ?? 1.0,
+                    accent: 'en-GB',
+                  })
+                }
+                className="border border-[var(--border-hairline)] border-l-2 border-l-[var(--status-success)]/70 px-4 py-3 rounded-[10px] hover:bg-[var(--surface-inset)]/70 text-left space-y-1 transition active:scale-[0.99]"
+              >
+                <div className="flex items-center justify-between text-xs font-medium text-[var(--status-success)]">
+                  <span>{activeCard.tutorGuide.audioCompare.labelRight}</span>
+                  <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                </div>
+                <div className="font-editorial-serif text-[17.5px] sm:text-[18.5px] leading-[1.65] text-[var(--ink-primary)]">
+                  {activeCard.tutorGuide.audioCompare.sayRight}
+                </div>
+              </button>
+            </div>
+          )}
+
+          {/* Strict Anti-Spoiler QuickCheck (Fits comfortably above fold on desktop!) */}
+          {activeCard.quickCheck && shuffledQuickCheck && (
+            <div
+              data-strategy-quickcheck="true"
+              className="border-t border-[var(--border-hairline)] pt-5 space-y-3.5"
+            >
+              <div className="text-[16px] sm:text-[17px] font-semibold text-[var(--ink-primary)] leading-snug inline-flex items-start gap-2">
+                <HelpCircle
+                  className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0 mt-1"
+                  aria-hidden="true"
+                />
+                <span>随堂小测：{activeCard.quickCheck.question}</span>
+              </div>
+              <div className="space-y-2.5">
+                {shuffledQuickCheck.options.map((opt, idx) => {
+                  const answered = selectedOpt !== null;
+                  const isCorrect = idx === shuffledQuickCheck.correctIndex;
+                  const isChosen = idx === selectedOpt;
+                  let btnCls =
+                    'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/40 text-[var(--ink-primary)]';
+                  let keycapCls = 'bg-[var(--surface-inset)] text-[var(--ink-muted)]';
+                  if (answered) {
+                    if (isCorrect) {
+                      btnCls =
+                        'border-[var(--status-success)] bg-[var(--status-success)]/[0.06] text-[var(--ink-primary)] font-medium';
+                      keycapCls = 'bg-[var(--status-success)]/15 text-[var(--status-success)]';
+                    } else if (isChosen) {
+                      btnCls =
+                        'border-[var(--status-danger)] bg-[var(--status-danger)]/[0.06] text-[var(--ink-primary)] font-medium';
+                      keycapCls = 'bg-[var(--status-danger)]/15 text-[var(--status-danger)]';
+                    } else {
+                      btnCls =
+                        'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-muted)] opacity-60';
+                    }
+                  }
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      data-strategy-quickcheck-opt={idx}
+                      disabled={answered}
+                      onClick={() => void handleSelectOption(idx)}
+                      className={`min-h-[48px] w-full px-4 py-3 rounded-[10px] border text-left text-[15.5px] sm:text-[16px] leading-[1.6] font-editorial-serif flex items-center gap-3 transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${btnCls}`}
+                    >
+                      <span
+                        className={`w-6 h-6 inline-flex items-center justify-center rounded-md font-sans font-mono text-xs font-medium shrink-0 ${keycapCls}`}
+                      >
+                        {String.fromCharCode(65 + idx)}
+                        <span className="sr-only">. </span>
+                      </span>
+                      <span className="min-w-0 flex-1">{opt}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <HydraulicCollapse open={selectedOpt !== null}>
+                {selectedOpt !== null && (
+                  <div
+                    data-strategy-quickcheck-why="true"
+                    className={`border-l-2 pl-4 py-1 text-[14.5px] leading-relaxed space-y-2 ${
+                      selectedOpt === shuffledQuickCheck.correctIndex
+                        ? 'border-[var(--status-success)]/60'
+                        : 'border-[var(--status-warning)]/60'
+                    }`}
+                  >
+                    <div className="space-y-1">
+                      <div className="inline-flex items-center gap-1.5 text-xs font-semibold">
+                        {selectedOpt === shuffledQuickCheck.correctIndex ? (
+                          <>
+                            <CheckCircle2
+                              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)] shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span className="text-[var(--status-success)]">回答正确</span>
+                          </>
+                        ) : (
+                          <>
+                            <Lightbulb
+                              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-warning)] shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span className="text-[var(--status-warning)]">解析</span>
+                          </>
+                        )}
+                      </div>
+                      <div className="text-[var(--ink-secondary)]">{activeCard.quickCheck.why}</div>
+                    </div>
+                    {selectedOpt !== shuffledQuickCheck.correctIndex && (
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          data-quickcheck-retry="true"
+                          onClick={() => handleRetryCard()}
+                          className="btn-editorial-secondary min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>重答本题</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
-              </div>
-            )}
+              </HydraulicCollapse>
 
-            {activeMasteryGate.answeredAll && !isActiveLessonMastered && !activeMasteryGate.qualifies && unpassedCardEntry && (
-              <div className="border-l-2 border-[var(--status-danger)] pl-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--status-danger)]">
-                <span>本讲需首答 ≥ 80% 或错题全部重答通过后方可标记已掌握。</span>
-                <button
-                  type="button"
-                  data-lecture-retry-wrong="true"
-                  onClick={() =>
-                    handleRetryCard(unpassedCardEntry.card.guideId, unpassedCardEntry.idx)
-                  }
-                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--status-danger)] text-white font-medium inline-flex items-center gap-1.5"
-                >
-                  <span>去重答错题（卡 {unpassedCardEntry.idx + 1}）</span>
-                  <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                </button>
-              </div>
-            )}
-          </div>
-        )}
+              {activeMasteryGate.answeredAll && !isActiveLessonMastered && !activeMasteryGate.qualifies && unpassedCardEntry && (
+                <div className="border-l-2 border-[var(--status-danger)] pl-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--status-danger)]">
+                  <span>本讲需首答 ≥ 80% 或错题全部重答通过后方可标记已掌握。</span>
+                  <button
+                    type="button"
+                    data-lecture-retry-wrong="true"
+                    onClick={() =>
+                      handleRetryCard(unpassedCardEntry.card.guideId, unpassedCardEntry.idx)
+                    }
+                    className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--status-danger)] text-white font-medium inline-flex items-center gap-1.5"
+                  >
+                    <span>去重答错题（卡 {unpassedCardEntry.idx + 1}）</span>
+                    <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
 
         {/* Collapsible Contextual Tutor Drawer (defaults collapsed & auto-resets on contextId change) */}
         <ContextualTutorDrawer

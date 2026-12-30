@@ -38,6 +38,7 @@ import {
   type PracticeModuleId,
 } from './app/Router';
 import { Tooltip } from './components/Tooltip';
+import { FluidGliderTrack } from './components/FluidMotion';
 import {
   applyCatExemptionsToAtoms,
   bootstrapStarterPackIfNeeded,
@@ -1010,7 +1011,8 @@ export const App: React.FC = () => {
                   <div
                     role="menu"
                     data-header-track-popover="true"
-                    className="absolute left-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] p-2 shadow-[var(--shadow-popover)] space-y-1"
+                    style={{ transformOrigin: 'top left' }}
+                    className="absolute left-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] p-2 shadow-[var(--shadow-popover)] space-y-1 animate-origin-in"
                   >
                     {TRACK_SWITCHER_ORDER.map((tid) => {
                       const desc = getTrackDescriptor(tid);
@@ -1050,43 +1052,51 @@ export const App: React.FC = () => {
               </div>
             </div>
 
-            <nav data-desktop-top-nav="true" className="hidden md:flex items-center gap-1">
-              {topDestinations.map((dest) => {
-                const active = activeTopTab === dest.id;
-                const Icon = dest.Icon;
-                return (
-                  <Tooltip key={dest.id} content={dest.hint}>
-                    <button
-                      type="button"
-                      data-top-nav-tab={dest.id}
-                      onClick={() => navigateHash(dest.hash)}
-                      className={`relative px-3 py-1.5 rounded-[10px] text-[13.5px] font-medium inline-flex items-center gap-1.5 transition whitespace-nowrap ${
-                        active
-                          ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
-                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]'
-                      }`}
-                    >
-                      <Icon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-                      <span>{dest.label}</span>
-                      {dest.id === 'review' && dueCount > 0 && (
-                        <span
-                          data-nav-due-badge="true"
-                          className="px-1.5 py-0.5 rounded-full bg-[var(--brand-primary)] text-white text-[11px] leading-none font-medium tabular-nums"
-                        >
-                          {dueBadgeText}
-                        </span>
-                      )}
-                      {dest.id === 'me' && showMeAmberDot && (
-                        <span
-                          data-nav-me-amber-dot="true"
-                          className="w-1.5 h-1.5 rounded-full bg-[var(--status-warning)] shrink-0"
-                          title={meAmberDotTitle}
-                        />
-                      )}
-                    </button>
-                  </Tooltip>
-                );
-              })}
+            <nav aria-label="主导航" className="hidden md:flex items-center">
+              <FluidGliderTrack
+                data-desktop-top-nav="true"
+                activeKey={activeTopTab}
+                variant="subtle-pill"
+                className="flex items-center gap-1"
+              >
+                {topDestinations.map((dest) => {
+                  const active = activeTopTab === dest.id;
+                  const Icon = dest.Icon;
+                  return (
+                    <Tooltip key={dest.id} content={dest.hint}>
+                      <button
+                        type="button"
+                        data-top-nav-tab={dest.id}
+                        data-fluid-active={active ? 'true' : undefined}
+                        onClick={() => navigateHash(dest.hash)}
+                        className={`relative z-10 px-3 py-1.5 rounded-[10px] text-[13.5px] font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap active:scale-[0.98] ${
+                          active
+                            ? 'text-[var(--brand-text)]'
+                            : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]/60'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                        <span>{dest.label}</span>
+                        {dest.id === 'review' && dueCount > 0 && (
+                          <span
+                            data-nav-due-badge="true"
+                            className="px-1.5 py-0.5 rounded-full bg-[var(--brand-primary)] text-white text-[11px] leading-none font-medium tabular-nums"
+                          >
+                            {dueBadgeText}
+                          </span>
+                        )}
+                        {dest.id === 'me' && showMeAmberDot && (
+                          <span
+                            data-nav-me-amber-dot="true"
+                            className="w-1.5 h-1.5 rounded-full bg-[var(--status-warning)] shrink-0"
+                            title={meAmberDotTitle}
+                          />
+                        )}
+                      </button>
+                    </Tooltip>
+                  );
+                })}
+              </FluidGliderTrack>
             </nav>
           </div>
         )}

@@ -7,6 +7,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
+import { FluidGliderTrack } from '../components/FluidMotion';
 import {
   buildReviewHash,
   navigateHash,
@@ -143,7 +144,9 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
         </div>
 
         <div className="overflow-x-auto">
-          <div
+          <FluidGliderTrack
+            activeKey={section}
+            variant="pill"
             className="inline-flex items-center gap-1 rounded-xl bg-[var(--surface-inset)] p-1 min-w-max"
             role="tablist"
             aria-label="复习库分区"
@@ -158,10 +161,11 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                   role="tab"
                   aria-selected={active}
                   data-review-subtab={t.id}
+                  data-fluid-active={active ? 'true' : undefined}
                   onClick={() => handleSelectTab(t.id)}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-[13.5px] font-medium inline-flex items-center gap-2 transition whitespace-nowrap ${
+                  className={`relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-[13.5px] font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap active:scale-[0.985] ${
                     active
-                      ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                      ? 'text-[var(--brand-text)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
@@ -194,7 +198,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                 </button>
               );
             })}
-          </div>
+          </FluidGliderTrack>
         </div>
       </header>
 

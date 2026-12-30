@@ -152,6 +152,10 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
   const [showMySentenceEditor, setShowMySentenceEditor] = useState(false);
   const [mySentenceDraft, setMySentenceDraft] = useState('');
   const [savingMySentence, setSavingMySentence] = useState(false);
+  const [cardMotion, setCardMotion] = useState<{ seq: number; dir: 'left' | 'right' }>({
+    seq: 0,
+    dir: 'right',
+  });
   const [spellOk, setSpellOk] = useState(true);
   const [shakeError, setShakeError] = useState(false);
   const [diffResult, setDiffResult] = useState<PureSpellDiffResult | null>(null);
@@ -466,6 +470,10 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
       });
 
       setUndoStack((prev) => [...prev, token]);
+      setCardMotion((m) => ({
+        seq: m.seq + 1,
+        dir: ratingNum === 1 ? 'left' : 'right',
+      }));
       setBatchQueueIds((prev) => (prev ? prev.slice(1) : prev));
       if (willCountCorrect) setBatchCorrect((c) => c + 1);
       setFlipped(false);
@@ -563,6 +571,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
       setBatchCorrect((c) => Math.max(0, c - 1));
     }
     setBatchQueueIds((prev) => [last.previousCard.cardId, ...(prev || [])]);
+    setCardMotion((m) => ({ seq: m.seq + 1, dir: 'left' }));
     setUndoStack((prev) => prev.slice(0, -1));
     setBatchDone((n) => Math.max(0, n - 1));
     setShowBatchSummary(false);
@@ -825,7 +834,31 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
           onCommitGrade={handleCommitConceptGrade}
         />
       ) : (
-        <div className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-9 space-y-6">
+        <div className="relative pb-3.5">
+          {/* Physical Stacked Paper Depth Under-Cards (visibly thins as remaining cards decrease) */}
+          {activeQueue.length > 2 && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-6 bottom-0 h-8 rounded-b-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] opacity-55 shadow-2xs transition-opacity duration-200"
+            />
+          )}
+          {activeQueue.length > 1 && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-3 bottom-1.5 h-8 rounded-b-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] opacity-85 shadow-2xs transition-opacity duration-200"
+            />
+          )}
+
+          <div
+            key={`${currentCard.cardId}_${cardMotion.seq}`}
+            className={`relative z-10 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-9 space-y-6 ${
+              cardMotion.seq > 0
+                ? cardMotion.dir === 'right'
+                  ? 'animate-fsrs-next-right'
+                  : 'animate-fsrs-next-left'
+                : ''
+            }`}
+          >
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
@@ -1120,7 +1153,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                   type="button"
                   data-fsrs-flip-btn="true"
                   onClick={handleFlipRecall}
-                  className="w-full min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
+                  className="w-full min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition active:scale-[0.99]"
                 >
                   先在脑中提取，点此翻面核对答案
                 </button>
@@ -1468,7 +1501,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                       data-fsrs-grade-btn={btn.r}
                       disabled={!allowed}
                       onClick={() => void handleGrade(btn.r)}
-                      className="min-h-[52px] px-2 py-2 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] flex flex-col items-center justify-center gap-0.5 transition disabled:opacity-35"
+                      className="min-h-[52px] px-2 py-2 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] flex flex-col items-center justify-center gap-0.5 transition active:scale-[0.98] disabled:opacity-35"
                     >
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-primary)]">
                         <kbd className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
@@ -1498,6 +1531,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
               </div>
             </div>
           )}
+          </div>
         </div>
       )}
     </div>
