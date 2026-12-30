@@ -1,7 +1,7 @@
-# IELTS Pilot 工程与交互避坑指南（Development Guardrails）
+# English Pilot 工程与交互避坑指南（Development Guardrails）
 
-> 本文档沉淀自 **IELTS Pilot（雅思领航舱）V1 → V7.7.2** 历次真实迭代与真机（Mac / iPad Safari / PWA）测试中踩过的坑。
-> **任何新功能设计、前端交互改造、内容生成或重构开工前，必须先逐条核对本文档，避免重复犯错。**
+> 本文档沉淀自 **English Pilot（领航英语，覆盖通用/雅思/托福/四六级四轨，原 IELTS Pilot）V1 → V9.3** 历次真实迭代与真机（Mac / iPad Safari / PWA）测试中踩过的坑。
+> **任何新功能设计、前端交互改造、AI/云同步接入、内容生成或重构开工前，必须先逐条核对本文档，避免重复犯错。**
 
 ---
 
@@ -26,11 +26,17 @@
   1. **导航解锁与答题状态严格解耦**：自由跳转标签页由 `freeNavigation` 控制，**禁止**通过伪造「已完成掩码」来解锁跳转。
   2. 即使在「已通关课程再复习（`isStepAlreadyDone === true`）」中，第 1 步快问快答、第 2 步音节破词、第 3 步微阅读验证也**必须保持未作答可交互状态**，仅放宽「下一题/下一步」的拦截限制。
 
-### 1.3 语境例句展示前必须兜底遮罩目标词
+### 1.3 语境例句遮罩与查词语境 AI 五重防透题防线
 - **踩过的坑**：
-  - 模考错题回流（`CambridgeReflowModal`）或外部导入卡片可能把含原词的整句存入 `snapshot.contextSentence`，FSRS 复习翻面前直接渲染会泄露拼写答案。
+  - 模考错题回流（`ExamReflowModal` / `CambridgeReflowModal`）或外部导入卡片可能把含原词的整句存入 `snapshot.contextSentence`，FSRS 复习翻面前直接渲染会泄露拼写答案。
+  - 阅读/听力/段落匹配（`ReadingView`、`ListeningView`、`PassageExamPlayer`、`ParagraphMatchingPlayer`）在交卷前允许离线查生词（未挂 `data-no-lookup="true"`），若此时开放整句语境 AI 解析，大模型会直接翻译题干与选项变相透题。
+  - `<LookupText />` 单击查词在组件内直接调用 `openGlobalWordLookup()`，会**绕过** `GlobalWordLookupLayer.tsx` 的全局 `dblclick` 监听；若只在全局层做 DOM 属性拦截，单击 `<LookupText />` 仍会漏出语境 AI 按钮。
 - **硬性规则**：
-  - 凡拼写类 / 词伙类卡片在未翻面（`!flipped`）时渲染 `contextSentence`，**必须经由 `maskAnswerInContextSentence()` 统一遮罩目标词与所有可接受答案**，翻面后再还原完整原句。
+  1. 凡拼写类 / 词伙类卡片在未翻面（`!flipped`）时渲染 `contextSentence`，**必须经由 `maskAnswerInContextSentence()` 统一遮罩目标词与所有可接受答案**，翻面后再还原完整原句。
+  2. 纯词汇/拼写测验继续使用 `data-no-lookup="true"` 物理封锁查词；允许交卷前查词的题干与选项区**必须标记 `data-no-context-ai={!isRevealed ? 'true' : undefined}`**，且 **`LookupText.tsx`（单击）与 `GlobalWordLookupLayer.tsx`（双击/长按/选区）双路径均须向上检查 `.closest('[data-no-context-ai="true"]')`**，未揭晓前彻底隐藏「✨ AI 解析本句语境义」入口。
+  3. 查词语境 AI（`/api/v1/ai/word-context`）**严禁打开查词卡即自动发请求**，必须由用户显式点击触发，并通过动态 `import('../services/aiGateway')` 按需加载。
+  4. 切词或关闭查词浮层时，必须立即递增请求序号（如 `contextReqIdRef`）并清空上一词的语境 AI 状态，防止慢请求竞态串词。
+  5. 点击「收入复习库」时，AI 语境义与搭配点拨**仅允许追加至 FSRS 词卡背面 `snapshot.detail`（`[本句语境]`）**，严禁写入词卡正面提示区。
 
 ### 1.4 测验/答题组件必须核对全量数据字段、随机种子与 `x / y` 进度
 - **踩过的坑**：
@@ -42,13 +48,15 @@
   2. 凡「先洗牌展示、后按种子判分」的函数，**展示与判分必须共享同一个 `sessionSeed` / `attemptSeed`**，并写单测断言选中正确选项后 100% 判对。
   3. 一切多题测试/流程组件必须显示清晰的 **`x / y` 进度与进度条**（自适应题库如 CAT 使用 `getCatSessionProgress()` 显示区间并在收敛时自动收紧）。
 
-### 1.5 音频播放、宽屏布局与微交互细节
+### 1.5 音频播放、Safari 正则兼容、三层视觉表面与微交互细节
 - **踩过的坑**：
-  - iPad Safari 对非同步用户手势触发的音频播放拦截极严，导致点击「听例句朗读」无声。
-  - 宽屏外接显示器下容器 `max-w` 过窄造成两侧大面积留白；长标题截断后没有 Hover Tooltip 看不到全名。
+  - iPad Safari 对非同步用户手势触发的音频播放拦截极严，导致点击「听例句朗读」无声；旧版 iOS / iPadOS Safari 遇到 JS 正则后行断言（lookbehind）会直接解析失败白屏。
+  - 宽屏外接显示器下容器 `max-w` 过窄造成两侧大面积留白；长标题截断后没有 Hover Tooltip 看不到全名；单屏同时堆叠多个实心主按钮和裸露的 `FSRS` / `CEFR` 术语劝退零基础用户。
 - **硬性规则**：
   - 播放触发尽量保持在点击事件同步调用链内，切换步骤/题目时及时调用 `stopAllAudio()` 防止串音。
-  - 任何 `truncate` / `line-clamp-*` 截断的课程名、题目标题、进度标签，必须配 `Tooltip` 或 `title` 悬浮显示全称。
+  - **`web/src/` 全仓严禁使用正则后行断言（`(?<=` 或 `(?<!`）**，统一改用捕获组或前后缀切分保证 Safari 100% 兼容。
+  - **任何 `truncate` / `line-clamp-*` 截断的元素**，必须 100% 配 `<Tooltip>` 或原生 `title` 悬浮显示完整文本。
+  - 视觉层级统一复用 `web/src/index.css` 的 `--surface-canvas` / `--surface-card` / `--surface-inset`（及 `--surface-popover`）语义变量，单屏聚焦单一高饱和主操作按钮（Primary CTA），面向新用户的首日完成页避免裸露 `FSRS` / `CEFR` 等英文缩写行话。
 
 ---
 
@@ -87,6 +95,16 @@
   - 非核心副作用（如范文复原错词自动入词库、音频统计上报）必须 `try / catch` 隔离，**失败绝不能阻塞主流程回调（`onResult` / `onCompleted`）**。
   - 触发下载/导出的 `Blob`（如 `.ics` 日历、备份文件）须遵守标准格式（`.ics` 按 75 字节折行），并**延迟调用 `URL.revokeObjectURL`**（兼容 Safari）。
 
+### 2.5 云端/BYOK 混合 AI 路由优先级、真实接口边界与原生 `<details>` 折叠契约
+- **踩过的坑**：
+  - `WritingView.tsx` 早期直接按 `isByokConfigured()` 分流，导致本地残留旧 BYOK 配置的已登录云端用户被静默劫持，无法默认走官方 `gemini-3-flash`；未登录用户在练习页点 AI 若强跳设置页还会丢失未提交草稿。
+  - `CoachReviewPanel.tsx` 曾容易被误加「直连云端生成计划」按钮，但后端 `/api/v1/ai/` 并不存在 `coach-plan` 端点。
+  - 用 React 条件渲染卸载低频高级面板，会导致既有集成单测依赖的 `data-*` 选择器在默认折叠态下找不到节点。
+- **硬性规则**：
+  1. **统一引擎状态判定**：所有 AI 交互入口统一通过 `useAiCapabilityStatus()` / `getAiCapabilityStatusSnapshot()` 决定路由——默认策略为 `cloud_first`（已登录优先走官方云端 `cloud_official`，仅当用户显式切换为 `byok_first` 且本地密钥已解锁时才优先走个人模型；BYOK 未解锁时平滑回退云端或提示解锁）。未登录且无可用 BYOK 时，在当前页就地拉起 `<QuickCloudAuthSheet />`，**严禁整页跳走导致草稿丢失**。
+  2. **严守真实后端接口契约**：云端生成式 AI 仅对接既有 6 个真实接口（`/api/v1/ai/sentence-eval`、`writing-eval`、`speaking-eval`、`tutor`、`word-context`、`split-exam-notes`；离线语法检查 Harper 为本地 WASM），**严禁虚构不存在的后端端点**（如教练 30 天衰减雷达保持纯本地计算 + 一键重排今日清单 + 剪贴板提示词导出）。
+  3. **原生 `<details>` 保 DOM 与受保护物理路径**：首日引导底部微调区（`data-onboarding-exam-date` / `data-onboarding-reminder-time`）、个人四维 Token 明细（`data-personal-ai-usage`）、管理员看板（`data-admin-ai-dashboard`）等次级面板，统一使用**原生 `<details>` 默认折叠**而非条件卸载；受架构路由单测按物理路径扫描的模块（如 `web/src/features/settings/SystemGuideAboutPanel.tsx`）须原地演进，禁止随意改名或搬迁目录。
+
 ---
 
 ## 三、PWA、部署、Safari/iPad 兼容与包体铁律（PWA & Delivery）
@@ -99,11 +117,16 @@
   1. 任何新增的路由级或组件级懒加载，**一律使用 [`web/src/app/lazyWithRetry.ts`](../web/src/app/lazyWithRetry.ts) 的 `lazyWithRetry()`**，禁止直接从 `react` 引入 `lazy`。
   2. 自动刷新防抖必须使用 **时间戳冷却（15s）**，禁止永久布尔锁；`ErrorBoundary` 识别到 chunk 加载异常时应自动恢复并展示友好升级提示，而非恐吓式报错。
 
-### 3.2 离线优先、大媒体外置与包体预算红线
+### 3.2 离线优先、大媒体外置与包体悬崖红线
+- **踩过的坑**：
+  - `vendor-react-client` 分包在生产构建中已达 **`198.9 KB` raw**（距 `200.0 KB` 硬上限仅余 **`1.1 KB`**）；同时若在 `App.tsx` 顶层静态引入 `authClient` / `syncEngine` / `aiGateway`，会把整套鉴权同步与 AI 网关打进首屏 `app-v8-*.js`，直接冲破首屏体积预算。
 - **硬性规则**：
   - **不引入付费服务，不新增依赖境外网络的默认路径**（所有核心课程、词库、语法检查 Harper、拼写纠错、FSRS 均 100% 纯本地运行）。
   - 大体积拓展音频（如《走遍美国》）统一托管至 Cloudflare R2，禁止塞入 Git 仓库与前端构建产物。
-  - 严守 `scripts/check_bundle_budget.py` 体积预算：**首屏 `app-v8` ≤ 250 KB raw / ≤ 90 KB gzip，任意懒加载 chunk ≤ 200 KB**。
+  - 严守 `scripts/check_bundle_budget.py` 体积预算：**首屏 `app-v8` ≤ 250 KB raw / ≤ 90 KB gzip，任意懒加载 chunk ≤ 200 KB**：
+    1. **严禁触碰或扩大 `web/vite.config.ts` 中 `vendor-react-client` 的 `manualChunks` 范围**；
+    2. `App.tsx` 与常驻全局浮层（如 `GlobalWordLookupLayer.tsx`）**严禁顶层静态 `import`** `sync/authClient`、`sync/syncEngine`、`providers/aiCoach`、`services/aiGateway`，必须在首屏渲染后或用户显式交互时用动态 `import()` 加载；
+    3. 新增二级页面、抽屉或引导横幅（如 `ReviewHubView`、`QuickCloudAuthSheet`、`Day1MissionStrip`）一律走 `lazyWithRetry()` 拆出独立异步分包。
 
 ### 3.3 面向用户的发版必须同步递增版本号并确保 CI 全链路一致
 - 每次修复线上问题或发布新功能时，同步递增 `web/package.json` 与 `web/package-lock.json` 的 `version`（语义化版本），确保用户在侧边栏 / 顶栏一眼能核对线上已更新到最新构建。
@@ -128,12 +151,12 @@
 
 每次提交与发布前，**逐条打勾并跑通下方全量命令**：
 
-- [ ] **防透题**：所有新交互页/题型的提示、线索、骨架、拼写辅助默认关闭，切题重置；无语境句泄露目标词；预览/复习态不预填答案。
+- [ ] **防透题**：所有新交互页/题型的提示、线索、骨架、拼写辅助默认关闭，切题重置；翻面前经 `maskAnswerInContextSentence()` 遮罩目标词；未揭晓题干/选项双路径（`LookupText` + `GlobalWordLookupLayer`）生效 `data-no-context-ai="true"`，AI 语境笔记仅写 FSRS 背面 `snapshot.detail`；预览/复习态不预填答案。
 - [ ] **数据与判分**：检查题库样本的所有字段均已渲染；随机洗牌与判分使用同一 seed；多题流程有 `x / y` 进度。
-- [ ] **状态隔离**：体验/预览不污染主线进度；共享表聚合按前缀过滤；老用户档案缺失新字段时不崩不回退引导。
-- [ ] **懒加载与异常**：所有新增懒加载均用 `lazyWithRetry()`；非核心副作用 `try/catch` 不阻塞主流程。
-- [ ] **单测覆盖**：为新逻辑与修复的 Bug 补齐 Vitest / Python 回归单测。
-- [ ] **版本号**：面向用户发版时已更新 `web/package.json` 版本号。
+- [ ] **导航、AI 路由与状态隔离**：严守对称 5 槽位一级导航与历史 Hash 无损重定向；AI 能力统一走 `useAiCapabilityStatus`（默认 `cloud_first` + 原页 `QuickCloudAuthSheet`），无虚构后端接口；体验/预览不污染主线进度；次级带 `data-*` 契约面板用原生 `<details>` 折叠；老档案平滑迁移。
+- [ ] **懒加载、包体与 Safari 兼容**：新增懒加载 100% 用 `lazyWithRetry()`；`App.tsx` 无重服务顶层静态导入，`vendor-react-client` 分包未膨胀；`web/src/` 零正则 lookbehind（`(?<=` / `(?<!`）；所有 `truncate` / `line-clamp-*` 100% 配 `title` 或 `<Tooltip>`；非核心副作用 `try/catch` 不阻塞主流程。
+- [ ] **单测覆盖与干净工作区**：为新逻辑与修复的 Bug 补齐 Vitest / Python 回归单测；若手动运行过 `test_pipeline.py`，确认已还原 `review_cache.json` 时间戳污染。
+- [ ] **版本号**：面向用户发版时已同步更新 `web/package.json` 与 `web/package-lock.json` 版本号。
 
 ### 一键全量校验命令
 
