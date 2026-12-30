@@ -9,6 +9,7 @@ import {
   Moon,
   SlidersHorizontal,
   Sun,
+  Target,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -26,6 +27,7 @@ import {
   TRACK_TARGET_SCORE_OPTIONS,
 } from '../../tracks/registry';
 import type { BaseCefrLevel, BenchmarkTrackId, UserProfileRecord } from '../../types/pack';
+
 const AiKeyVaultPanel = lazyWithRetry(() =>
   import('./AiKeyVaultPanel').then((m) => ({ default: m.AiKeyVaultPanel }))
 );
@@ -36,10 +38,11 @@ const DataBackupPanel = lazyWithRetry(() =>
   import('./DataBackupPanel').then((m) => ({ default: m.DataBackupPanel }))
 );
 
-interface SystemSettingsViewProps {
-  tab: SettingsTabId;
+export interface SystemSettingsViewProps {
+  tab?: SettingsTabId;
   section?: string;
-  onSelectTab: (tab: SettingsTabId) => void;
+  onSelectTab?: (tab: SettingsTabId) => void;
+  embeddedPreferencesOnly?: boolean;
   profile?: UserProfileRecord;
   themeMode: ThemeMode;
   onThemeModeChange: (mode: ThemeMode) => void;
@@ -63,10 +66,14 @@ const SETTINGS_TABS: Array<{
   { id: 'about', Icon: HelpCircle, label: '使用指南与关于' },
 ];
 
+const L1_CARD_CLASS =
+  'rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] p-5 sm:p-6';
+
 export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
-  tab,
+  tab = 'preferences',
   section,
   onSelectTab,
+  embeddedPreferencesOnly = false,
   profile,
   themeMode,
   onThemeModeChange,
@@ -78,6 +85,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
   onPlanUpdated,
   onNotify,
 }) => {
+  const effectiveTab: SettingsTabId = embeddedPreferencesOnly ? 'preferences' : tab;
   const hydrated = hydrateProfileV9Defaults(profile);
   const activeTrackId: BenchmarkTrackId = hydrated.activeTrackId || 'ielts';
   const activeTrack = getTrackDescriptor(activeTrackId);
@@ -108,51 +116,71 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
-        <div className="flex items-center gap-1 min-w-max">
-          {SETTINGS_TABS.map((t) => {
-            const active = tab === t.id;
-            const TabIcon = t.Icon;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => onSelectTab(t.id)}
-                className={`px-3.5 py-3 text-sm font-bold flex items-center gap-2 border-b-2 -mb-px transition whitespace-nowrap ${
-                  active
-                    ? 'border-blue-600 text-blue-600 dark:text-blue-400'
-                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
-                }`}
-              >
-                <TabIcon className="w-4 h-4" />
-                <span>{t.label}</span>
-                {t.id === 'backup' && backupOverdue && (
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" title="建议导出最新备份" />
-                )}
-              </button>
-            );
-          })}
+      {!embeddedPreferencesOnly && (
+        <div className="border-b border-[var(--border-hairline)] overflow-x-auto">
+          <div className="flex items-center gap-1 min-w-max">
+            {SETTINGS_TABS.map((t) => {
+              const active = effectiveTab === t.id;
+              const TabIcon = t.Icon;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => onSelectTab?.(t.id)}
+                  className={`px-3.5 py-3 text-sm font-bold flex items-center gap-2 border-b-2 -mb-px transition whitespace-nowrap ${
+                    active
+                      ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                      : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                  }`}
+                >
+                  <TabIcon className="w-4 h-4 stroke-[1.85]" />
+                  <span>{t.label}</span>
+                  {t.id === 'backup' && backupOverdue && (
+                    <span
+                      className="w-2 h-2 rounded-full bg-amber-500"
+                      title="建议导出最新离线备份"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* 1. PREFERENCES */}
-      {tab === 'preferences' && (
-        <div className="max-w-3xl xl:max-w-4xl p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5 text-sm shadow-2xs">
-          <div className="text-base sm:text-lg font-extrabold">界面外观与训练交互偏好</div>
+      {/* 1. PREFERENCES — 3 Clean Grouped L1 Cards (§2.1 Tab 3 & §5.2) */}
+      {effectiveTab === 'preferences' && (
+        <div className="max-w-3xl xl:max-w-4xl space-y-5 text-sm">
+          {/* Card 1 · 学习标尺与能力目标 */}
+          <section className={L1_CARD_CLASS} data-settings-card="track-goals">
+            <div className="pb-4 border-b border-[var(--border-hairline)]">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Target className="w-4 h-4 stroke-[1.85] text-blue-600 dark:text-blue-400 shrink-0" />
+                <span>学习标尺与能力目标</span>
+              </h3>
+              <p className="text-sm leading-6 text-slate-500 dark:text-slate-400 mt-1">
+                词汇与抗遗忘记忆卡片跨标尺 100% 共享，随时切换实战方向零重复建卡。
+              </p>
+            </div>
 
-          <div className="space-y-4 divide-y divide-slate-100 dark:divide-slate-800">
-            {/* V9 Dual-Axis Profile: Base CEFR × Active Benchmark Track + Enrolled Target */}
-            <div className="pt-2 space-y-4">
-              <div className="space-y-2">
+            <div className="divide-y divide-[var(--border-hairline)]">
+              {/* 4 Benchmark Tracks */}
+              <div className="py-4 space-y-2.5">
                 <div>
-                  <div className="font-bold">当前实战标尺（顶栏与底栏第 3 槽位动态适配）</div>
-                  <div className="text-xs sm:text-sm text-slate-500">
-                    词汇与 FSRS 记忆卡片跨标尺 100% 共享，随时切换实战方向零重复建卡
+                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                    当前实战标尺
                   </div>
+                  <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+                    顶栏与移动端底栏第 3 槽位将随所选标尺自动切换实战题库与评分标准。
+                  </p>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {ALL_TRACK_DESCRIPTORS.map((td) => {
                     const selected = activeTrackId === td.trackId;
+                    const subtitle =
+                      td.trackId === 'general'
+                        ? '日常与职场实用 · 无考期倒计时'
+                        : td.titleZh;
                     return (
                       <button
                         key={td.trackId}
@@ -167,12 +195,15 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                         className={`p-3 rounded-xl border text-left transition ${
                           selected
                             ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
-                            : 'border-slate-200 dark:border-slate-700 hover:border-blue-400'
+                            : 'border-[var(--border-strong)] hover:border-blue-400 text-slate-800 dark:text-slate-200'
                         }`}
                       >
-                        <div className="font-extrabold">{td.navLabelZh}</div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">
-                          {td.titleZh}
+                        <div className="text-sm font-bold">{td.navLabelZh}</div>
+                        <div
+                          title={subtitle}
+                          className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1"
+                        >
+                          {subtitle}
                         </div>
                       </button>
                     );
@@ -180,48 +211,57 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-2">
+              {/* 3 Target Score Tiers */}
+              <div className="py-4 space-y-2.5">
                 <div>
-                  <div className="font-bold">本标尺目标分档（{activeTrack.navLabelZh}）</div>
-                  <div className="text-xs text-slate-500">
-                    当前目标：{activeTrack.formatTargetScore(currentTargetScore)}
+                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                    本标尺目标分档（{activeTrack.navLabelZh}）
                   </div>
+                  <p className="text-sm leading-6 text-slate-500 dark:text-slate-400 tabular-nums">
+                    当前目标：{activeTrack.formatTargetScore(currentTargetScore)}
+                  </p>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                  {TRACK_TARGET_SCORE_OPTIONS[activeTrackId].map((opt) => (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      data-settings-target-score-btn={opt.value}
-                      onClick={() =>
-                        void applyDualAxisUpdate(
-                          { targetScoreLabel: opt.value },
-                          `已更新目标：${activeTrack.formatTargetScore(opt.value)}`
-                        )
-                      }
-                      className={`p-3 rounded-xl border text-left transition ${
-                        currentTargetScore === opt.value
-                          ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
-                          : 'border-slate-200 dark:border-slate-700 hover:border-blue-400'
-                      }`}
-                    >
-                      <div className="font-extrabold">{opt.label}</div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                        {opt.desc}
-                      </div>
-                    </button>
-                  ))}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {TRACK_TARGET_SCORE_OPTIONS[activeTrackId].map((opt) => {
+                    const selected = currentTargetScore === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        data-settings-target-score-btn={opt.value}
+                        onClick={() =>
+                          void applyDualAxisUpdate(
+                            { targetScoreLabel: opt.value },
+                            `已更新目标：${activeTrack.formatTargetScore(opt.value)}`
+                          )
+                        }
+                        className={`p-3 rounded-xl border text-left transition ${
+                          selected
+                            ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
+                            : 'border-[var(--border-strong)] hover:border-blue-400 text-slate-800 dark:text-slate-200'
+                        }`}
+                      >
+                        <div className="text-sm font-bold tabular-nums">{opt.label}</div>
+                        <div className="text-xs leading-5 text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                          {opt.desc}
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div>
-                  <div className="font-bold">通用英语底座等级（调控助教意群分块讲解深度）</div>
-                  <div className="text-xs text-slate-500">
-                    A2 侧重主谓宾主干与短语块；B1 聚焦从句与词伙；B2/C1 直击语篇逻辑与语域差异
+              {/* General English Base CEFR */}
+              <div className="py-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="max-w-xl">
+                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                    通用英语底座等级（CEFR）
                   </div>
+                  <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+                    调控随堂微助教与查词语境 AI 讲解深浅：A2 侧重主干与短语块，B1 聚焦从句与词伙，B2/C1 直击语篇逻辑与语域差异。
+                  </p>
                 </div>
-                <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs">
+                <div className="inline-flex flex-wrap rounded-xl bg-[var(--surface-inset)] p-1 gap-1 text-xs">
                   {(['Pre-A2', 'A2', 'B1', 'B2', 'C1'] as const).map((lvl) => (
                     <button
                       key={lvl}
@@ -233,10 +273,10 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                           `已更新通用英语底座等级：${lvl}`
                         )
                       }
-                      className={`px-2.5 py-1.5 rounded-lg font-mono font-bold ${
+                      className={`px-3 py-1.5 rounded-lg font-mono font-bold tabular-nums transition ${
                         baseCefr === lvl
-                          ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                          : 'text-slate-500'
+                          ? 'bg-[var(--surface-card)] text-blue-600 dark:text-blue-400 shadow-2xs'
+                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                       }`}
                     >
                       {lvl}
@@ -245,47 +285,21 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div>
-                  <div className="font-bold">暂不备考 / 纯英语模式</div>
-                  <div className="text-xs text-slate-500">
-                    开启后自动切至「综合实战」，隐藏考试倒计时并将今日排课聚焦英语基础与真实语境
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  data-settings-pure-english-toggle="true"
-                  onClick={() => {
-                    const nextTrack: BenchmarkTrackId =
-                      activeTrackId === 'general' ? 'ielts' : 'general';
-                    void applyDualAxisUpdate(
-                      { activeTrackId: nextTrack },
-                      nextTrack === 'general'
-                        ? '已切换至综合实战（纯英语模式，排课聚焦基础与真实输入）'
-                        : '已切换至雅思实战排课'
-                    );
-                  }}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${
-                    activeTrackId === 'general'
-                      ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                  }`}
-                >
-                  {activeTrackId === 'general' ? '纯英语模式：已开启' : '纯英语模式：关'}
-                </button>
-              </div>
-
-              {/* Strictly Decoupled: examDate ONLY when track.hasExamCountdown; reminderTime ALWAYS visible! */}
-              <div
-                className={`grid gap-3 pt-2 text-xs ${
-                  activeTrack.hasExamCountdown ? 'sm:grid-cols-2' : 'grid-cols-1'
-                }`}
-              >
-                {activeTrack.hasExamCountdown && (
-                  <label data-settings-exam-date="true" className="space-y-1">
-                    <span className="font-bold">
-                      目标考试日期（{activeTrack.navLabelZh}倒计时，可选）
-                    </span>
+              {/* Strictly Conditional Exam Date: ONLY rendered when activeTrack.hasExamCountdown is true */}
+              {activeTrack.hasExamCountdown && (
+                <div className="pt-4">
+                  <label
+                    data-settings-exam-date="true"
+                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                  >
+                    <div>
+                      <span className="font-semibold text-slate-900 dark:text-slate-100 block">
+                        目标考试日期（{activeTrack.navLabelZh}倒计时，可选）
+                      </span>
+                      <span className="text-sm leading-6 text-slate-500 dark:text-slate-400 block">
+                        设置后用于校准冲刺排课节奏与备考周期提示，留空则不显示倒计时。
+                      </span>
+                    </div>
                     <input
                       type="date"
                       value={currentExamDate}
@@ -295,61 +309,38 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                           e.target.value ? `已更新目标考试日期：${e.target.value}` : '已清除考试日期'
                         )
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="w-full sm:w-48 px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-card)] text-slate-900 dark:text-slate-100 tabular-nums"
                     />
                   </label>
-                )}
-
-                <div data-settings-reminder-time="true" className="space-y-1">
-                  <span className="font-bold block">每日学习提醒时间（全标尺常驻）</span>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="time"
-                      value={currentReminderTime}
-                      onChange={async (e) => {
-                        const val = e.target.value || '20:00';
-                        await db.profile.update('singleton', {
-                          reminderTime: val,
-                          updatedAt: nextMonotonicTimestamp(profile?.updatedAt),
-                        });
-                        onNotify(`每日提醒时间已设为 ${val}`);
-                      }}
-                      className="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
-                    />
-                    <button
-                      type="button"
-                      data-settings-export-ics="true"
-                      onClick={async () => {
-                        const rawOrigin =
-                          typeof window !== 'undefined' && window.location.origin.startsWith('http')
-                            ? `${window.location.origin}${window.location.pathname}`
-                            : undefined;
-                        const mins = profile?.dailyMinutes || 30;
-                        const ics = buildDailyReminderIcs({
-                          reminderTime: currentReminderTime,
-                          dailyMinutes: mins === 90 ? 60 : mins,
-                          trackId: activeTrackId,
-                          siteUrl: rawOrigin,
-                          nextLessonId: '今日整块计划',
-                        });
-                        await shareOrDownloadIcs(ics, undefined, activeTrackId);
-                        onNotify(`已导出每日 ${currentReminderTime} 日历提醒 (.ics)`);
-                      }}
-                      className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1 shrink-0"
-                    >
-                      <Calendar className="w-3.5 h-3.5" />
-                      <span>导出 .ics</span>
-                    </button>
-                  </div>
                 </div>
-              </div>
+              )}
+            </div>
+          </section>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          {/* Card 2 · 每日专注节奏与提醒 */}
+          <section className={L1_CARD_CLASS} data-settings-card="pace-reminder">
+            <div className="pb-4 border-b border-[var(--border-hairline)]">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Calendar className="w-4 h-4 stroke-[1.85] text-blue-600 dark:text-blue-400 shrink-0" />
+                <span>每日专注节奏与提醒</span>
+              </h3>
+              <p className="text-sm leading-6 text-slate-500 dark:text-slate-400 mt-1">
+                按整块有效时长编排每日焦点任务，全标尺支持离线系统日历提醒。
+              </p>
+            </div>
+
+            <div className="divide-y divide-[var(--border-hairline)]">
+              {/* Daily Available Minutes */}
+              <div className="py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="font-bold">每日可用时长（最小有效块 ≥ 15 分钟）</div>
-                  <div className="text-xs text-slate-500">30 分钟档自动启用跨天整块轮换，防止碎片化</div>
+                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                    每日可用时长
+                  </div>
+                  <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+                    最小有效块 ≥ 15 分钟；30 分钟档自动启用跨天整块轮换，告别碎片化刷题。
+                  </p>
                 </div>
-                <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs">
+                <div className="inline-flex flex-wrap rounded-xl bg-[var(--surface-inset)] p-1 gap-1 text-xs sm:text-sm">
                   {([15, 30, 60, 90] as const).map((m) => (
                     <button
                       key={m}
@@ -362,178 +353,289 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                         onPlanUpdated();
                         onNotify(`每日节奏已调整为 ${m} 分钟`);
                       }}
-                      className={`px-3 py-1.5 rounded-lg font-mono font-bold ${
+                      className={`px-3 py-1.5 rounded-lg font-bold tabular-nums transition ${
                         (profile?.dailyMinutes || 30) === m
-                          ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                          : 'text-slate-500'
+                          ? 'bg-[var(--surface-card)] text-blue-600 dark:text-blue-400 shadow-2xs'
+                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                       }`}
                     >
-                      {m}m
+                      {m} 分钟
                     </button>
                   ))}
                 </div>
               </div>
-            </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="font-bold">外观主题模式</div>
-                <div className="text-xs sm:text-sm text-slate-500">
-                  支持白天浅色、黑夜护眼深色或自动跟随系统设置
+              {/* Unconditional Daily Reminder Time + .ics Calendar Export */}
+              <div
+                data-settings-reminder-time="true"
+                className="pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+              >
+                <div>
+                  <span className="font-semibold text-slate-900 dark:text-slate-100 block">
+                    每日学习提醒时间（全标尺常驻）
+                  </span>
+                  <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+                    支持一键导出标准日历文件（.ics）写入系统日历，无需开启浏览器后台推送。
+                  </p>
                 </div>
-              </div>
-              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs sm:text-sm">
-                {THEME_OPTIONS.map((opt) => {
-                  const IconComp =
-                    opt.id === 'light' ? Sun : opt.id === 'dark' ? Moon : Monitor;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => onThemeModeChange(opt.id)}
-                      className={`px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition ${
-                        themeMode === opt.id
-                          ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                          : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                      }`}
-                    >
-                      <IconComp className="w-3.5 h-3.5" />
-                      <span>{opt.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="font-bold">默认发音口音与精听语速</div>
-                <div className="text-xs sm:text-sm text-slate-500">支持英式 RP、美式 GA 与澳式发音切换</div>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-                <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
-                  {(['en-GB', 'en-US', 'en-AU'] as const).map((acc) => (
-                    <button
-                      key={acc}
-                      type="button"
-                      onClick={() => void db.profile.update('singleton', { accent: acc })}
-                      className={`px-3 py-1.5 rounded-lg font-bold ${
-                        (profile?.accent || 'en-GB') === acc
-                          ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                          : 'text-slate-500'
-                      }`}
-                    >
-                      {acc === 'en-GB' ? '英音 (UK)' : acc === 'en-US' ? '美音 (US)' : '澳音 (AU)'}
-                    </button>
-                  ))}
-                </div>
-                <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
-                  {([1.0, 1.2, 1.4] as const).map((spd) => (
-                    <button
-                      key={spd}
-                      type="button"
-                      onClick={() => void db.profile.update('singleton', { defaultSpeed: spd })}
-                      className={`px-2.5 py-1.5 rounded-lg font-mono font-bold ${
-                        (profile?.defaultSpeed || 1.2) === spd
-                          ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                          : 'text-slate-500'
-                      }`}
-                    >
-                      {spd}x
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="font-bold">语音朗读音源（离线控制）</div>
-                <div className="text-xs sm:text-sm text-slate-500">
-                  「仅系统离线语音」零外部网络请求，完全离线运行
-                </div>
-              </div>
-              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs sm:text-sm">
-                {(
-                  [
-                    { id: 'auto', label: '自动优选音源' },
-                    { id: 'system_only', label: '仅系统离线语音' },
-                  ] as const
-                ).map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => {
-                      void setTtsSourceMode(m.id);
-                      onNotify(
-                        m.id === 'system_only'
-                          ? '已切换为纯系统离线语音（零外部语音接口请求）'
-                          : '已开启自动优选多级发音引擎'
-                      );
+                <div className="flex items-center gap-2 shrink-0">
+                  <input
+                    type="time"
+                    value={currentReminderTime}
+                    onChange={async (e) => {
+                      const val = e.target.value || '20:00';
+                      await db.profile.update('singleton', {
+                        reminderTime: val,
+                        updatedAt: nextMonotonicTimestamp(profile?.updatedAt),
+                      });
+                      onNotify(`每日提醒时间已设为 ${val}`);
                     }}
-                    className={`px-3 py-1.5 rounded-lg font-bold ${
-                      (profile?.ttsSourceMode || 'auto') === m.id
-                        ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
-                        : 'text-slate-500'
+                    className="w-32 px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-card)] text-slate-900 dark:text-slate-100 tabular-nums"
+                  />
+                  <button
+                    type="button"
+                    data-settings-export-ics="true"
+                    onClick={async () => {
+                      const rawOrigin =
+                        typeof window !== 'undefined' && window.location.origin.startsWith('http')
+                          ? `${window.location.origin}${window.location.pathname}`
+                          : undefined;
+                      const mins = profile?.dailyMinutes || 30;
+                      const ics = buildDailyReminderIcs({
+                        reminderTime: currentReminderTime,
+                        dailyMinutes: mins === 90 ? 60 : mins,
+                        trackId: activeTrackId,
+                        siteUrl: rawOrigin,
+                        nextLessonId: '今日整块计划',
+                      });
+                      await shareOrDownloadIcs(ics, undefined, activeTrackId);
+                      onNotify(`已导出每日 ${currentReminderTime} 日历提醒 (.ics)`);
+                    }}
+                    className="px-3.5 py-2 rounded-xl border border-[var(--border-strong)] hover:border-blue-500 font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5 shrink-0 transition"
+                  >
+                    <Calendar className="w-4 h-4 stroke-[1.85]" />
+                    <span>导出 .ics</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Card 3 · 外观、语音音源与输入体验 */}
+          <section className={L1_CARD_CLASS} data-settings-card="appearance-audio-input">
+            <div className="pb-4 border-b border-[var(--border-hairline)]">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <SlidersHorizontal className="w-4 h-4 stroke-[1.85] text-blue-600 dark:text-blue-400 shrink-0" />
+                <span>外观、语音音源与输入体验</span>
+              </h3>
+              <p className="text-sm leading-6 text-slate-500 dark:text-slate-400 mt-1">
+                定制日夜护眼界面、离线朗读发音偏好与触屏防透题纯拼写键盘。
+              </p>
+            </div>
+
+            <div className="divide-y divide-[var(--border-hairline)]">
+              {/* Theme Mode */}
+              <div className="py-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                    外观主题模式
+                  </div>
+                  <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+                    支持白天浅色、夜间护眼深色或自动跟随系统设置。
+                  </p>
+                </div>
+                <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 gap-1 text-xs sm:text-sm">
+                  {THEME_OPTIONS.map((opt) => {
+                    const IconComp =
+                      opt.id === 'light' ? Sun : opt.id === 'dark' ? Moon : Monitor;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => onThemeModeChange(opt.id)}
+                        className={`px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition ${
+                          themeMode === opt.id
+                            ? 'bg-[var(--surface-card)] text-blue-600 dark:text-blue-400 shadow-2xs'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                        }`}
+                      >
+                        <IconComp className="w-4 h-4 stroke-[1.85]" />
+                        <span>{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Accent & Listening Speed */}
+              <div className="py-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                    默认发音口音与精听语速
+                  </div>
+                  <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+                    支持英式 RP、美式 GA 与澳式发音切换，并设定例句默认语速。
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                  <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
+                    {(['en-GB', 'en-US', 'en-AU'] as const).map((acc) => (
+                      <button
+                        key={acc}
+                        type="button"
+                        onClick={() => void db.profile.update('singleton', { accent: acc })}
+                        className={`px-3 py-1.5 rounded-lg font-semibold transition ${
+                          (profile?.accent || 'en-GB') === acc
+                            ? 'bg-[var(--surface-card)] text-blue-600 dark:text-blue-400 shadow-2xs'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                        }`}
+                      >
+                        {acc === 'en-GB'
+                          ? '英音 (UK)'
+                          : acc === 'en-US'
+                            ? '美音 (US)'
+                            : '澳音 (AU)'}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
+                    {([1.0, 1.2, 1.4] as const).map((spd) => (
+                      <button
+                        key={spd}
+                        type="button"
+                        onClick={() => void db.profile.update('singleton', { defaultSpeed: spd })}
+                        className={`px-2.5 py-1.5 rounded-lg font-mono font-bold tabular-nums transition ${
+                          (profile?.defaultSpeed || 1.2) === spd
+                            ? 'bg-[var(--surface-card)] text-blue-600 dark:text-blue-400 shadow-2xs'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                        }`}
+                      >
+                        {spd.toFixed(1)}x
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Offline TTS Source Control */}
+              <div className="py-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                    离线语音朗读音源控制
+                  </div>
+                  <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+                    「仅系统离线语音」完全调用设备内置语音引擎，零外部网络请求。
+                  </p>
+                </div>
+                <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 gap-1 text-xs sm:text-sm">
+                  {(
+                    [
+                      { id: 'auto', label: '自动优选音源' },
+                      { id: 'system_only', label: '仅系统离线语音' },
+                    ] as const
+                  ).map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => {
+                        void setTtsSourceMode(m.id);
+                        onNotify(
+                          m.id === 'system_only'
+                            ? '已切换为纯系统离线语音（零外部语音接口请求）'
+                            : '已开启自动优选多级发音引擎'
+                        );
+                      }}
+                      className={`px-3 py-1.5 rounded-lg font-semibold transition ${
+                        (profile?.ttsSourceMode || 'auto') === m.id
+                          ? 'bg-[var(--surface-card)] text-blue-600 dark:text-blue-400 shadow-2xs'
+                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Touch Anti-Autocomplete Soft Keyboard & Sound Effects */}
+              <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                    拼写输入与反馈音效
+                  </div>
+                  <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+                    iPad 与手机触屏建议开启内嵌防联想软键盘，避免输入法自动补全泄露拼写。
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                  <button
+                    type="button"
+                    onClick={onToggleSoftKeyboard}
+                    className={`px-3.5 py-2 rounded-xl border font-semibold inline-flex items-center gap-1.5 transition ${
+                      useSoftKeyboard
+                        ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
+                        : 'border-[var(--border-strong)] text-slate-700 dark:text-slate-200 hover:border-blue-400'
                     }`}
                   >
-                    {m.label}
+                    <Keyboard className="w-4 h-4 stroke-[1.85]" />
+                    <span>{useSoftKeyboard ? '内嵌软键盘：开' : '实体键盘输入'}</span>
                   </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="font-bold">拼写输入与反馈音效</div>
-                <div className="text-xs sm:text-sm text-slate-500">
-                  iPad 触屏可开启内嵌防联想纯拼写软键盘
+                  <button
+                    type="button"
+                    onClick={onToggleSound}
+                    className={`px-3.5 py-2 rounded-xl border font-semibold inline-flex items-center gap-1.5 transition ${
+                      soundOn
+                        ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
+                        : 'border-[var(--border-strong)] text-slate-700 dark:text-slate-200 hover:border-blue-400'
+                    }`}
+                  >
+                    {soundOn ? (
+                      <Volume2 className="w-4 h-4 stroke-[1.85] text-blue-600 dark:text-blue-400" />
+                    ) : (
+                      <VolumeX className="w-4 h-4 stroke-[1.85] text-slate-400" />
+                    )}
+                    <span>{soundOn ? '音效：开' : '音效：关'}</span>
+                  </button>
                 </div>
               </div>
-              <div className="flex items-center gap-2 text-xs sm:text-sm">
-                <button
-                  type="button"
-                  onClick={onToggleSoftKeyboard}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold inline-flex items-center gap-1.5"
-                >
-                  <Keyboard className="w-4 h-4 text-slate-500" />
-                  <span>{useSoftKeyboard ? '内嵌软键盘：开' : '实体键盘输入'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onToggleSound}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold inline-flex items-center gap-1.5"
-                >
-                  {soundOn ? (
-                    <Volume2 className="w-4 h-4 text-blue-600" />
-                  ) : (
-                    <VolumeX className="w-4 h-4 text-slate-400" />
-                  )}
-                  <span>{soundOn ? '音效：开' : '音效：关'}</span>
-                </button>
-              </div>
             </div>
-          </div>
+          </section>
         </div>
       )}
 
-      {/* 2. BACKUP & MIGRATION */}
-      {tab === 'backup' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载数据备份与迁移面板...</div>}>
+      {/* 2. BACKUP & MIGRATION (legacy tab compatibility) */}
+      {effectiveTab === 'backup' && (
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-sm text-slate-500">
+              加载数据备份与迁移面板...
+            </div>
+          }
+        >
           <DataBackupPanel onPlanUpdated={onPlanUpdated} onNotify={onNotify} />
         </Suspense>
       )}
 
-      {/* 3. AI MODEL KEYS */}
-      {tab === 'ai_keys' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载模型密钥面板...</div>}>
+      {/* 3. AI MODEL KEYS (legacy tab compatibility) */}
+      {effectiveTab === 'ai_keys' && (
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-sm text-slate-500">加载模型密钥面板...</div>
+          }
+        >
           <AiKeyVaultPanel onNotify={onNotify} />
         </Suspense>
       )}
 
-      {/* 4. GUIDE, FSRS & OPEN LICENSES */}
-      {tab === 'about' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载使用指南与关于面板...</div>}>
+      {/* 4. GUIDE, FSRS & OPEN LICENSES (legacy tab compatibility) */}
+      {effectiveTab === 'about' && (
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-sm text-slate-500">
+              加载使用指南与关于面板...
+            </div>
+          }
+        >
           <SystemGuideAboutPanel section={section} onNotify={onNotify} />
         </Suspense>
       )}

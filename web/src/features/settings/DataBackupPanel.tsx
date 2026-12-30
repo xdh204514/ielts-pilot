@@ -1,6 +1,16 @@
-import React, { Suspense, useState } from 'react';
+import React, { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { lazyWithRetry } from '../../app/lazyWithRetry';
+import {
+  AlertTriangle,
+  Bell,
+  BellOff,
+  Bookmark,
+  Copy,
+  Download,
+  FolderOpen,
+  Mic,
+  Upload,
+} from 'lucide-react';
 import {
   applyValidatedBackupV8,
   db,
@@ -17,16 +27,17 @@ import {
 import { buildOrUpdateDailyPlan } from '../../engine/localPlannerL0';
 import { playSuccessDing } from '../../engine/soundEffects';
 
-const AccountSyncPanel = lazyWithRetry(() =>
-  import('./AccountSyncPanel').then((m) => ({ default: m.AccountSyncPanel }))
-);
-
-interface DataBackupPanelProps {
+export interface DataBackupPanelProps {
   onPlanUpdated: () => void;
   onNotify: (msg: string) => void;
+  embedded?: boolean;
 }
 
-export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated, onNotify }) => {
+export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({
+  onPlanUpdated,
+  onNotify,
+  embedded = false,
+}) => {
   const profile = useLiveQuery(() => db.profile.get('singleton'), []);
   const legacyBookmarkCount = useLiveQuery(() => db.resourceBookmarks.count(), []) ?? 0;
   const [migrationInput, setMigrationInput] = useState('');
@@ -175,24 +186,22 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
     }
   };
 
-  return (
-    <div className="max-w-3xl xl:max-w-4xl space-y-5 text-xs sm:text-sm">
-      <Suspense
-        fallback={
-          <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-xs text-slate-500">
-            正在加载云同步账号模块...
-          </div>
-        }
-      >
-        <AccountSyncPanel onPlanUpdated={onPlanUpdated} onNotify={onNotify} />
-      </Suspense>
+  const cardClass = embedded
+    ? 'space-y-4'
+    : 'rounded-2xl surface-card p-5 sm:p-6 space-y-4';
 
-      <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4 shadow-2xs">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="text-base sm:text-lg font-extrabold">本地数据备份、跨端迁移与题包导入</div>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              全部学习记录均存在当前浏览器本地库中，定期导出备份可在电脑与 iPad 间无损合并进度与口语录音
+  return (
+    <div className={embedded ? 'space-y-5 text-sm leading-6' : 'max-w-3xl xl:max-w-4xl space-y-5 text-sm leading-6'}>
+      <div className={cardClass}>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="space-y-0.5">
+            {!embedded && (
+              <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                本地数据备份、跨端迁移与题包导入
+              </div>
+            )}
+            <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+              全部学习记录均存在当前浏览器本地库中，定期导出备份可在电脑与 iPad 间无损合并进度与口语录音。
             </p>
           </div>
           {profile && (
@@ -203,25 +212,32 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
                   backupReminderDisabled: !profile.backupReminderDisabled,
                 })
               }
-              className="text-xs text-slate-500 hover:text-blue-600 underline shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 underline shrink-0"
             >
-              7天未备份角标提醒：{profile.backupReminderDisabled ? '已关闭' : '已开启'}
+              {profile.backupReminderDisabled ? (
+                <BellOff className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+              ) : (
+                <Bell className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+              )}
+              <span>14天离线未备份提醒：{profile.backupReminderDisabled ? '已关闭' : '已开启'}</span>
             </button>
           )}
         </div>
 
         {(profile?.importedPacks || []).length > 0 && (
           <div className="space-y-1.5">
-            <div className="text-xs font-bold text-slate-500">当前已装载题包：</div>
+            <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              当前已装载题包：
+            </div>
             {(profile?.importedPacks || []).map((pk) => (
               <div
                 key={pk.packId}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                className="p-2.5 rounded-xl bg-[var(--surface-inset)] flex items-center justify-between gap-2"
               >
                 <span className="font-semibold truncate" title={pk.packName}>
                   {pk.packName}
                 </span>
-                <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-bold shrink-0">
+                <span className="font-mono text-xs tabular-nums text-emerald-600 dark:text-emerald-400 font-bold shrink-0">
                   v{pk.version}
                 </span>
               </div>
@@ -233,12 +249,14 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
           <button
             type="button"
             onClick={() => void handleDownloadFullBackup()}
-            className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition"
           >
-            💾 导出完整备份文件（含录音）
+            <Download className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+            <span>导出完整备份文件（含录音）</span>
           </button>
-          <label className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer transition">
-            📥 从备份文件恢复
+          <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-100 font-semibold text-sm cursor-pointer transition">
+            <Upload className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+            <span>从备份文件恢复</span>
             <input
               type="file"
               accept=".json,application/json"
@@ -249,12 +267,14 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
           <button
             type="button"
             onClick={() => void handleCopyMigrationCode()}
-            className="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm transition"
           >
-            📋 复制轻量同步码
+            <Copy className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+            <span>复制轻量同步码</span>
           </button>
-          <label className="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold cursor-pointer">
-            📂 导入扩展题包 (.json)
+          <label className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm cursor-pointer transition">
+            <FolderOpen className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+            <span>导入扩展题包 (.json)</span>
             <input
               type="file"
               accept=".json,application/json"
@@ -262,29 +282,32 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
               className="hidden"
             />
           </label>
-          <button
-            type="button"
-            data-export-legacy-bookmarks="true"
-            onClick={() => void handleExportLegacyBookmarksJson()}
-            className="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold"
-          >
-            🔖 导出旧版书签 JSON{legacyBookmarkCount > 0 ? ` (${legacyBookmarkCount})` : ''}
-          </button>
+          {legacyBookmarkCount > 0 && (
+            <button
+              type="button"
+              data-export-legacy-bookmarks="true"
+              onClick={() => void handleExportLegacyBookmarksJson()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm transition"
+            >
+              <Bookmark className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+              <span className="tabular-nums">导出旧版书签 JSON ({legacyBookmarkCount})</span>
+            </button>
+          )}
         </div>
 
-        <div className="flex gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex gap-2 pt-2 border-t border-[var(--border-hairline)]">
           <input
             type="text"
             value={migrationInput}
             onChange={(e) => setMigrationInput(e.target.value)}
             placeholder="粘贴跨设备轻量同步码（不含录音）预览并合并恢复..."
-            className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 font-mono text-sm"
+            className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 font-mono text-sm"
           />
           <button
             type="button"
             disabled={!migrationInput.trim()}
             onClick={() => handlePreviewBackupInput(migrationInput)}
-            className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold disabled:opacity-40"
+            className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm disabled:opacity-40 transition"
           >
             预览恢复
           </button>
@@ -293,12 +316,15 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
 
       {pendingRestorePreview && (
         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-4 flex items-center justify-center">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-xs sm:text-sm">
-            <div className="text-base font-extrabold">📥 确认恢复学习备份 (Schema v{pendingRestorePreview.schemaVersion})</div>
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+          <div className="surface-popover rounded-3xl max-w-md w-full p-6 space-y-4 text-sm leading-6">
+            <div className="text-base font-bold inline-flex items-center gap-2 text-slate-900 dark:text-white">
+              <Upload className="w-4 h-4 stroke-[1.85] text-blue-600 shrink-0" aria-hidden="true" />
+              <span>确认恢复学习备份 (Schema v{pendingRestorePreview.schemaVersion})</span>
+            </div>
+            <div className="p-4 rounded-2xl bg-[var(--surface-inset)] space-y-1.5 text-xs leading-5">
               <div>备份时间：{new Date(pendingRestorePreview.exportedAt).toLocaleString()}</div>
               <div className="font-bold text-slate-800 dark:text-slate-100">备份包含数据：</div>
-              <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
+              <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300 tabular-nums">
                 <li>
                   <strong>{pendingRestorePreview.cardsCount}</strong> 张复习卡（含词根/要点卡）
                 </li>
@@ -331,13 +357,13 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
                     setRestoreMode('merge');
                     setReplaceSecondConfirm(false);
                   }}
-                  className="mt-0.5"
+                  className="mt-1"
                 />
                 <div>
                   <div className="font-bold text-slate-900 dark:text-white">
                     智能无损合并（默认推荐）
                   </div>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs leading-5 text-slate-500">
                     按最新时间戳与多设备打卡分片无损合并，绝不抹空本机已有的口语录音音频
                   </div>
                 </div>
@@ -359,13 +385,14 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
                     setRestoreMode('replace');
                     setReplaceSecondConfirm(false);
                   }}
-                  className="mt-0.5"
+                  className="mt-1"
                 />
                 <div>
-                  <div className="font-bold text-rose-700 dark:text-rose-300">
-                    ⚠️ 清空本机并全量覆盖恢复
+                  <div className="font-bold text-rose-700 dark:text-rose-300 inline-flex items-center gap-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+                    <span>清空本机并全量覆盖恢复</span>
                   </div>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs leading-5 text-slate-500">
                     彻底清空本机现有卡片、打卡记录与本地录音，完全回退至该备份快照状态
                   </div>
                 </div>
@@ -374,13 +401,13 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
               {restoreMode === 'replace' && (
                 <label
                   data-restore-replace-step2="true"
-                  className="p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 flex items-start gap-2 cursor-pointer text-xs text-rose-800 dark:text-rose-200 font-semibold"
+                  className="p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 flex items-start gap-2 cursor-pointer text-xs leading-5 text-rose-800 dark:text-rose-200 font-semibold"
                 >
                   <input
                     type="checkbox"
                     checked={replaceSecondConfirm}
                     onChange={(e) => setReplaceSecondConfirm(e.target.checked)}
-                    className="mt-0.5"
+                    className="mt-1"
                   />
                   <span>
                     二次确认：我已知晓本机现有学习记录及备份未携带的本地录音将被彻底清空，不可撤销
@@ -397,7 +424,7 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
                   setRestoreMode('merge');
                   setReplaceSecondConfirm(false);
                 }}
-                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold"
+                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm"
               >
                 取消
               </button>
@@ -406,10 +433,10 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
                 data-confirm-restore-btn="true"
                 disabled={restoreMode === 'replace' && !replaceSecondConfirm}
                 onClick={() => void handleConfirmApplyRestore()}
-                className={`px-5 py-2 rounded-xl text-white font-extrabold disabled:opacity-40 transition ${
+                className={`px-5 py-2 rounded-xl text-white font-bold text-sm disabled:opacity-40 transition ${
                   restoreMode === 'replace'
                     ? 'bg-rose-600 hover:bg-rose-700'
-                    : 'bg-emerald-600 hover:bg-emerald-700'
+                    : 'bg-blue-600 hover:bg-blue-700'
                 }`}
               >
                 {restoreMode === 'replace' ? '确认清空并全量覆盖' : '确认合并导入'}
@@ -421,25 +448,29 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
 
       {takeSelectionModal && (
         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-4 flex items-center justify-center">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl text-xs">
+          <div className="surface-popover rounded-3xl max-w-lg w-full p-6 space-y-4 text-xs leading-5">
             <div className="space-y-1">
-              <div className="text-base font-extrabold">🎙️ 录音总体积超过 50MB 内存保护线</div>
-              <p className="text-slate-500">
+              <div className="text-base font-bold inline-flex items-center gap-2 text-slate-900 dark:text-white">
+                <Mic className="w-4 h-4 stroke-[1.85] text-blue-600 shrink-0" aria-hidden="true" />
+                <span>录音总体积超过 50MB 内存保护线</span>
+              </div>
+              <p className="text-slate-500 dark:text-slate-400">
                 为防止移动浏览器一次性打包超大音频导致内存溢出，已默认勾选「起点钉住录音」与最近 10 段录音，可自由调整：
               </p>
             </div>
 
-            <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl">
+            <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 bg-[var(--surface-inset)] rounded-2xl">
               {takeSelectionModal.estimate.candidateTakes.map((t) => {
                 const checked = Boolean(takeSelectionModal.selectedIds[t.takeId]);
+                const rowTitle = `${t.topicId} ${t.slotKey} (${t.durationSec}s)${t.pinned ? ' [起点]' : ''}`;
                 return (
                   <label
                     key={t.takeId}
-                    className="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                    className="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-200/50 dark:hover:bg-slate-800/50"
                   >
                     <span
                       className="flex items-center gap-2 truncate"
-                      title={`${t.topicId} ${t.slotKey} (${t.durationSec}s)${t.pinned ? ' 📌起点' : ''}`}
+                      title={rowTitle}
                     >
                       <input
                         type="checkbox"
@@ -459,11 +490,11 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
                         }
                       />
                       <span className="font-mono font-bold">{t.topicId}</span>
-                      <span className="text-slate-500">
-                        {t.slotKey} ({t.durationSec}s){t.pinned ? ' 📌起点' : ''}
+                      <span className="text-slate-500 tabular-nums">
+                        {t.slotKey} ({t.durationSec}s){t.pinned ? ' · 起点' : ''}
                       </span>
                     </span>
-                    <span className="font-mono text-[10px] text-slate-400 shrink-0">
+                    <span className="font-mono text-[11px] tabular-nums text-slate-400 shrink-0">
                       {Math.round(t.estimatedBytes / 1024)} KB
                     </span>
                   </label>
@@ -475,7 +506,7 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
               <button
                 type="button"
                 onClick={() => setTakeSelectionModal(null)}
-                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold"
+                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm"
               >
                 取消
               </button>
@@ -490,7 +521,7 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
                   setTakeSelectionModal(null);
                   await deliverBackupFile(chosen);
                 }}
-                className="px-5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold"
+                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition"
               >
                 导出已勾选录音与全部进度
               </button>

@@ -1,4 +1,20 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import {
+  BarChart3,
+  Calendar,
+  Check,
+  ChevronDown,
+  Cloud,
+  Copy,
+  HardDrive,
+  KeyRound,
+  Laptop,
+  LogOut,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+  Trophy,
+} from 'lucide-react';
 import { buildOrUpdateDailyPlan } from '../../engine/localPlannerL0';
 import { playSuccessDing } from '../../engine/soundEffects';
 import {
@@ -75,7 +91,6 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
   const [recoveryCodeOnce, setRecoveryCodeOnce] = useState<string | null>(null);
   const [recoveryCopied, setRecoveryCopied] = useState(false);
 
-  const [adminExpanded, setAdminExpanded] = useState(true);
   const [adminShowDaily, setAdminShowDaily] = useState(false);
   const [adminUsage, setAdminUsage] = useState<AdminAiUsageResponse | null>(null);
   const [adminLoading, setAdminLoading] = useState(false);
@@ -298,6 +313,19 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
     audioQuotaBytes > 0 ? Math.round((audioUsedBytes / audioQuotaBytes) * 100) : 0
   );
 
+  const heavyUsed = meInfo?.aiQuota?.heavyUsed ?? 0;
+  const heavyLimit = meInfo?.aiQuota?.heavyLimit ?? 15;
+  const heavyPercent = Math.min(
+    100,
+    heavyLimit > 0 ? Math.round((heavyUsed / heavyLimit) * 100) : 0
+  );
+  const lightUsed = meInfo?.aiQuota?.lightUsed ?? 0;
+  const lightLimit = meInfo?.aiQuota?.lightLimit ?? 80;
+  const lightPercent = Math.min(
+    100,
+    lightLimit > 0 ? Math.round((lightUsed / lightLimit) * 100) : 0
+  );
+
   const todayUsage = meInfo?.aiUsageStats?.today;
   const monthUsage = meInfo?.aiUsageStats?.month;
   const lifetimeUsage = meInfo?.aiUsageStats?.lifetime;
@@ -317,7 +345,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
   return (
     <div
       data-account-sync-panel="true"
-      className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4 shadow-2xs"
+      className="rounded-2xl surface-card p-5 sm:p-6 space-y-5 text-sm leading-6"
     >
       {recoveryCodeOnce && (
         <div
@@ -325,20 +353,26 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
           className="rounded-2xl border-2 border-amber-500 bg-amber-50 dark:bg-amber-950/30 p-4 space-y-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="font-extrabold text-amber-900 dark:text-amber-200 text-sm sm:text-base">
-              🔑 请立即保存你的 12 位一次性恢复码
+            <div className="font-bold text-amber-900 dark:text-amber-200 text-sm sm:text-base inline-flex items-center gap-2">
+              <KeyRound className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+              <span>请立即保存你的 12 位一次性恢复码</span>
             </div>
             <button
               type="button"
               onClick={() => void handleCopyRecoveryCode()}
-              className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition"
             >
-              {recoveryCopied ? '✓ 已复制恢复码' : '📋 复制恢复码'}
+              {recoveryCopied ? (
+                <Check className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+              ) : (
+                <Copy className="w-3.5 h-3.5 stroke-[1.85] shrink-0" aria-hidden="true" />
+              )}
+              <span>{recoveryCopied ? '已复制恢复码' : '复制恢复码'}</span>
             </button>
           </div>
           <div
             data-recovery-code-value="true"
-            className="p-3 rounded-xl bg-white dark:bg-slate-950 border border-amber-400/60 font-mono text-lg sm:text-xl font-black tracking-widest text-center text-slate-900 dark:text-white select-all"
+            className="p-3 rounded-xl bg-[var(--surface-card)] border border-amber-400/60 font-mono text-lg sm:text-xl font-bold tracking-widest text-center text-slate-900 dark:text-white select-all"
           >
             {recoveryCodeOnce}
           </div>
@@ -358,45 +392,57 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
       )}
 
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <div className="text-base sm:text-lg font-extrabold flex flex-wrap items-center gap-2">
-            <span>☁️ 云同步账号与多端录音漫游</span>
+        <div className="space-y-1">
+          <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+            <Cloud className="w-5 h-5 stroke-[1.85] text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true" />
+            <span>官方云账号与多模态 AI 矩阵</span>
             {session && (
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                 {busy || syncStatus.syncing ? '同步中...' : '云同步已开启'}
               </span>
             )}
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Mac 与 iPad 登录同一账号即可自动无损合并学习记录、复习卡与口语录音，零邮件短信依赖
+          <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+            免填 API Key 直连官方多模态 AI 矩阵，并在 Mac、iPad 与手机间无损同步词卡进度及口语录音。
           </p>
         </div>
       </div>
 
       {session ? (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
-              <div className="text-[11px] text-slate-500 font-semibold">当前账号</div>
-              <div className="font-extrabold text-sm text-slate-900 dark:text-white truncate" title={`${session.user.displayName} (${session.user.account})`}>
-                {session.user.displayName}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div className="p-4 rounded-xl bg-[var(--surface-inset)] space-y-3">
+              <div className="space-y-0.5">
+                <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  当前云账号
+                </div>
+                <div
+                  className="font-bold text-base text-slate-900 dark:text-white truncate"
+                  title={`${session.user.displayName || session.user.account} (${session.user.account})`}
+                >
+                  {session.user.displayName || session.user.account}
+                </div>
+                <div
+                  className="font-mono text-xs text-slate-500 dark:text-slate-400 truncate"
+                  title={session.user.account}
+                >
+                  {session.user.account}
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 pt-0.5 tabular-nums">
+                  最近同步：
+                  {session.lastSyncedAt
+                    ? new Date(session.lastSyncedAt).toLocaleString()
+                    : '尚未同步'}
+                </div>
               </div>
-              <div className="font-mono text-xs text-slate-500 truncate" title={session.user.account}>
-                {session.user.account}
-              </div>
-              <div className="text-[11px] text-slate-500 pt-1">
-                最近同步：
-                {session.lastSyncedAt
-                  ? new Date(session.lastSyncedAt).toLocaleString()
-                  : '尚未同步'}
-              </div>
-            </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-              <div className="space-y-1">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-slate-500 font-semibold">R2 口语录音空间</span>
-                  <span className="font-mono font-bold text-slate-700 dark:text-slate-200">
+              <div className="pt-2.5 border-t border-[var(--border-hairline)] space-y-1.5">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-semibold">
+                    <HardDrive className="w-3.5 h-3.5 stroke-[1.85] text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true" />
+                    <span>R2 口语录音空间</span>
+                  </span>
+                  <span className="font-mono font-semibold tabular-nums text-slate-800 dark:text-slate-100">
                     {formatMb(audioUsedBytes)} MB / {(audioQuotaBytes / (1024 * 1024)).toFixed(0)} MB
                   </span>
                 </div>
@@ -407,305 +453,394 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                   />
                 </div>
               </div>
+            </div>
 
-              <div className="flex items-center justify-between text-[11px] pt-1 border-t border-slate-200/70 dark:border-slate-800">
-                <span className="text-slate-500 font-semibold">今日 AI 配额</span>
-                <span className="font-mono font-bold text-slate-700 dark:text-slate-200">
-                  {meInfo?.aiQuota
-                    ? `重度 ${meInfo.aiQuota.heavyUsed} / ${meInfo.aiQuota.heavyLimit} · 轻量 ${meInfo.aiQuota.lightUsed} / ${meInfo.aiQuota.lightLimit}`
-                    : '重度 0 / 15 · 轻量 0 / 80'}
+            <div className="p-4 rounded-xl bg-[var(--surface-inset)] space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <Sparkles className="w-3.5 h-3.5 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0" aria-hidden="true" />
+                  <span>官方 AI 今日额度</span>
+                </span>
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">
+                  gemini-3-flash
                 </span>
               </div>
 
-              <div
-                data-personal-ai-usage="true"
-                className="pt-1.5 border-t border-slate-200/70 dark:border-slate-800 space-y-1 text-[11px]"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-1">
-                  <span className="text-slate-500 font-semibold">今日消耗</span>
-                  <span className="font-mono font-bold text-slate-700 dark:text-slate-200">
-                    {formatTokens(todayTokens)} Tokens · {formatUsd(todayUsd)} ≈ {formatCnyEst(todayUsd)}
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="text-slate-500 dark:text-slate-400">
+                    重度精批（口语原声 / 作文 / 翻译）
+                  </span>
+                  <span className="font-mono font-semibold tabular-nums text-slate-800 dark:text-slate-100">
+                    重度 {heavyUsed} / {heavyLimit}
                   </span>
                 </div>
-                {todayTokens > 0 && todayUsage && (
+                <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                   <div
-                    data-personal-ai-usage-breakdown="true"
-                    className="text-[10px] font-mono text-slate-500 dark:text-slate-400 flex flex-wrap justify-end gap-x-2"
-                  >
-                    {todayUsage.inputTextTokens > 0 && (
-                      <span>文本输入 {formatTokens(todayUsage.inputTextTokens)}</span>
-                    )}
-                    {todayUsage.inputAudioTokens > 0 && (
-                      <span>音频输入 {formatTokens(todayUsage.inputAudioTokens)}</span>
-                    )}
-                    {todayUsage.outputTokens + todayUsage.thoughtTokens > 0 && (
-                      <span
-                        title={`候选输出 ${formatTokens(todayUsage.outputTokens)} · 思考 ${formatTokens(todayUsage.thoughtTokens)}`}
-                      >
-                        输出+思考 {formatTokens(todayUsage.outputTokens + todayUsage.thoughtTokens)}
-                      </span>
-                    )}
-                  </div>
-                )}
-                <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-500 dark:text-slate-400">
-                  <span>本月 / 累计（预估折算）</span>
-                  <span className="font-mono">
-                    本月 {formatTokens(monthTokens)} Tokens ({formatUsd(monthUsd)} ≈ {formatCnyEst(monthUsd)}) · 累计 {formatUsd(lifetimeUsd)}
+                    className="h-full bg-indigo-600 rounded-full transition-all"
+                    style={{ width: `${heavyPercent}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="text-slate-500 dark:text-slate-400">
+                    轻量解析（微助教 / 本句语境 / 拆卡）
                   </span>
+                  <span className="font-mono font-semibold tabular-nums text-slate-800 dark:text-slate-100">
+                    轻量 {lightUsed} / {lightLimit}
+                  </span>
+                </div>
+                <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                  <div
+                    className="h-full bg-indigo-500 rounded-full transition-all"
+                    style={{ width: `${lightPercent}%` }}
+                  />
                 </div>
               </div>
             </div>
           </div>
 
+          <details
+            data-personal-ai-usage="true"
+            className="group rounded-xl bg-[var(--surface-inset)] px-4 py-3 text-xs leading-5"
+          >
+            <summary className="list-none flex flex-wrap items-center justify-between gap-2 font-medium text-slate-600 dark:text-slate-300 select-none [&::-webkit-details-marker]:hidden">
+              <span className="tabular-nums">
+                今日消耗{' '}
+                <strong className="font-mono font-semibold text-slate-900 dark:text-white">
+                  {formatTokens(todayTokens)} Tokens
+                </strong>
+                （预估 <span className="font-mono">{formatUsd(todayUsd)} ≈ {formatCnyEst(todayUsd)}</span>）· 查看四维明细
+              </span>
+              <ChevronDown
+                className="w-4 h-4 stroke-[1.85] text-slate-400 transition-transform group-open:rotate-180 shrink-0"
+                aria-hidden="true"
+              />
+            </summary>
+
+            <div className="mt-2.5 pt-2.5 border-t border-[var(--border-hairline)] space-y-1.5 text-slate-500 dark:text-slate-400 tabular-nums">
+              <div
+                data-personal-ai-usage-breakdown="true"
+                className="font-mono flex flex-wrap items-center gap-x-3 gap-y-1"
+              >
+                <span>文本输入 {formatTokens(todayUsage?.inputTextTokens ?? 0)}</span>
+                <span>音频输入 {formatTokens(todayUsage?.inputAudioTokens ?? 0)}</span>
+                <span
+                  title={`候选输出 ${formatTokens(todayUsage?.outputTokens ?? 0)} · 思考 ${formatTokens(todayUsage?.thoughtTokens ?? 0)}`}
+                >
+                  输出+思考{' '}
+                  {formatTokens(
+                    (todayUsage?.outputTokens ?? 0) + (todayUsage?.thoughtTokens ?? 0)
+                  )}
+                </span>
+              </div>
+              <div className="font-mono">
+                本月 {formatTokens(monthTokens)} Tokens ({formatUsd(monthUsd)} ≈{' '}
+                {formatCnyEst(monthUsd)}) · 累计 {formatUsd(lifetimeUsd)}
+              </div>
+            </div>
+          </details>
+
           {meInfo?.isAdmin === true && (
-            <div
+            <details
               data-admin-ai-dashboard="true"
-              className="rounded-xl border border-indigo-200/90 dark:border-indigo-900/70 bg-indigo-50/40 dark:bg-indigo-950/20 p-4 space-y-3"
+              className="group rounded-xl bg-indigo-500/[0.06] dark:bg-indigo-500/10 px-4 py-3 text-xs leading-5"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
-                    📊 全站 AI Token 与费用统计看板（管理员专属）
+              <summary className="list-none flex flex-wrap items-center justify-between gap-2 select-none [&::-webkit-details-marker]:hidden">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <BarChart3
+                    className="w-4 h-4 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="font-bold text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+                    全站 AI Token 与费用统计看板（管理员专属）
                   </span>
                   {adminUsage && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
-                      {adminUsage.monthKey}
+                    <span className="inline-flex flex-wrap items-center gap-1.5 font-mono tabular-nums text-[11px] font-semibold text-indigo-800 dark:text-indigo-200">
+                      <span className="px-2 py-0.5 rounded-full bg-indigo-500/15">
+                        {adminUsage.monthKey}
+                      </span>
+                      <span>
+                        · {formatUsd(adminUsage.summary.monthEstimatedUsd)} / $
+                        {adminUsage.monthlyBudgetUsd}
+                      </span>
+                      <span>
+                        · {formatTokens(adminUsage.summary.monthTotalTokens)} Tokens
+                      </span>
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     disabled={adminLoading}
-                    onClick={() => void refreshAdminUsage(adminUsage?.monthKey)}
-                    className="px-2.5 py-1 rounded-lg border border-indigo-300 dark:border-indigo-800 bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-slate-800 disabled:opacity-50 text-[11px] font-bold text-indigo-700 dark:text-indigo-300 transition"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      void refreshAdminUsage(adminUsage?.monthKey);
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-300/80 dark:border-indigo-800 bg-[var(--surface-card)] hover:bg-indigo-50 dark:hover:bg-slate-800 disabled:opacity-50 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 transition"
                   >
-                    {adminLoading ? '刷新中...' : '🔄 刷新'}
+                    <RefreshCw
+                      className={`w-3 h-3 stroke-[1.85] shrink-0 ${adminLoading ? 'animate-spin' : ''}`}
+                      aria-hidden="true"
+                    />
+                    <span>{adminLoading ? '刷新中...' : '刷新'}</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setAdminExpanded((prev) => !prev)}
-                    className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-300 transition"
-                  >
-                    {adminExpanded ? '收起看板' : '展开看板'}
-                  </button>
+                  <ChevronDown
+                    className="w-4 h-4 stroke-[1.85] text-indigo-500 transition-transform group-open:rotate-180 shrink-0"
+                    aria-hidden="true"
+                  />
                 </div>
-              </div>
+              </summary>
 
-              {adminError && (
-                <div className="p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold">
-                  看板加载失败：{adminError}
-                </div>
-              )}
-
-              {adminExpanded && adminUsage && (
-                <div className="space-y-3">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                    <div className="p-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1">
-                      <div className="text-[11px] text-slate-500 font-semibold">
-                        本月总费用 / 熔断预算
-                      </div>
-                      <div className="font-mono font-extrabold text-sm text-slate-900 dark:text-white">
-                        {formatUsd(adminUsage.summary.monthEstimatedUsd)} / ${adminUsage.monthlyBudgetUsd}
-                      </div>
-                      <div className="text-[11px] font-mono text-slate-500">
-                        ≈ {formatCnyEst(adminUsage.summary.monthEstimatedUsd)}（按 {USD_TO_CNY_EST} 预估折算）
-                      </div>
-                      <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                        <div
-                          className="h-full bg-indigo-600 rounded-full transition-all"
-                          style={{ width: `${adminBudgetPercent}%` }}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1">
-                      <div className="text-[11px] text-slate-500 font-semibold">本月总 Tokens</div>
-                      <div className="font-mono font-extrabold text-sm text-slate-900 dark:text-white">
-                        {formatTokens(adminUsage.summary.monthTotalTokens)}
-                      </div>
-                      <div className="text-[10px] font-mono text-slate-500 leading-relaxed">
-                        文本 {formatTokens(adminUsage.summary.monthInputTextTokens)} · 音频{' '}
-                        {formatTokens(adminUsage.summary.monthInputAudioTokens)} · 输出{' '}
-                        {formatTokens(adminUsage.summary.monthOutputTokens)} · 思考{' '}
-                        {formatTokens(adminUsage.summary.monthThoughtTokens)}
-                      </div>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1">
-                      <div className="text-[11px] text-slate-500 font-semibold">
-                        本月调用次数 & 活跃用户
-                      </div>
-                      <div className="font-mono font-extrabold text-sm text-slate-900 dark:text-white">
-                        重度 {adminUsage.summary.monthHeavyCount} · 轻量 {adminUsage.summary.monthLightCount}
-                      </div>
-                      <div className="text-[11px] text-slate-500">
-                        本月活跃 {adminUsage.summary.activeAiUsersInMonth} 人 / 总注册{' '}
-                        {adminUsage.summary.totalRegisteredUsers} 人
-                      </div>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1">
-                      <div className="text-[11px] text-slate-500 font-semibold">历史累计总花费</div>
-                      <div className="font-mono font-extrabold text-sm text-slate-900 dark:text-white">
-                        {formatUsd(adminUsage.summary.lifetimeEstimatedUsd)} ≈{' '}
-                        {formatCnyEst(adminUsage.summary.lifetimeEstimatedUsd)}
-                      </div>
-                      <div className="text-[11px] font-mono text-slate-500">
-                        累计 {formatTokens(adminUsage.summary.lifetimeTotalTokens)} Tokens
-                      </div>
-                    </div>
+              <div className="mt-3 pt-3 border-t border-indigo-500/15 space-y-3">
+                {adminError && (
+                  <div className="p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+                    看板加载失败：{adminError}
                   </div>
+                )}
 
-                  <div className="rounded-xl bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-                    <div className="px-3 py-2 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
-                        🏆 用户消耗排行榜（共 {adminUsage.users.length} 人）
-                      </span>
-                      <button
-                        type="button"
-                        data-admin-toggle-daily="true"
-                        onClick={() => setAdminShowDaily((prev) => !prev)}
-                        className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
-                      >
-                        {adminShowDaily
-                          ? '收起按日明细'
-                          : `查看按日明细（最近 ${adminUsage.recentDaily.length} 条）`}
-                      </button>
-                    </div>
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left text-xs">
-                        <thead className="bg-slate-50 dark:bg-slate-900/70 text-[11px] text-slate-500">
-                          <tr>
-                            <th className="px-3 py-2 font-semibold">用户</th>
-                            <th className="px-3 py-2 font-semibold">本月次数（重/轻）</th>
-                            <th className="px-3 py-2 font-semibold">本月总 Tokens</th>
-                            <th className="px-3 py-2 font-semibold">本月费用</th>
-                            <th className="px-3 py-2 font-semibold">累计总费用</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
-                          {adminUsage.users.map((u) => {
-                            const tokenTitle = `文本输入 ${formatTokens(u.monthInputTextTokens)} · 音频输入 ${formatTokens(u.monthInputAudioTokens)} · 输出 ${formatTokens(u.monthOutputTokens)} · 思考 ${formatTokens(u.monthThoughtTokens)}`;
-                            return (
-                              <tr key={u.userId} data-admin-user-row={u.account}>
-                                <td className="px-3 py-2 max-w-[180px]">
-                                  <div
-                                    className="font-bold text-slate-900 dark:text-white truncate"
-                                    title={`${u.displayName} (${u.account})`}
-                                  >
-                                    {u.displayName}
-                                  </div>
-                                  <div
-                                    className="font-mono text-[11px] text-slate-500 truncate"
-                                    title={u.account}
-                                  >
-                                    {u.account}
-                                  </div>
-                                </td>
-                                <td className="px-3 py-2 font-mono whitespace-nowrap">
-                                  {u.monthHeavyCount} / {u.monthLightCount}
-                                </td>
-                                <td className="px-3 py-2 font-mono" title={tokenTitle}>
-                                  <div className="font-bold text-slate-800 dark:text-slate-200">
-                                    {formatTokens(u.monthTotalTokens)}
-                                  </div>
-                                  {u.monthTotalTokens > 0 && (
-                                    <div className="text-[10px] text-slate-500 whitespace-nowrap">
-                                      文{formatTokens(u.monthInputTextTokens)} / 音
-                                      {formatTokens(u.monthInputAudioTokens)} / 出
-                                      {formatTokens(u.monthOutputTokens)} / 思
-                                      {formatTokens(u.monthThoughtTokens)}
-                                    </div>
-                                  )}
-                                </td>
-                                <td className="px-3 py-2 font-mono whitespace-nowrap">
-                                  <span className="font-bold text-slate-900 dark:text-white">
-                                    {formatUsd(u.monthEstimatedUsd)}
-                                  </span>{' '}
-                                  <span className="text-[11px] text-slate-500">
-                                    ≈ {formatCnyEst(u.monthEstimatedUsd)}
-                                  </span>
-                                </td>
-                                <td className="px-3 py-2 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
-                                  {formatUsd(u.lifetimeEstimatedUsd)}（{formatTokens(u.lifetimeTotalTokens)}）
-                                </td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-
-                  {adminShowDaily && (
-                    <div
-                      data-admin-daily-table="true"
-                      className="rounded-xl bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 overflow-hidden"
-                    >
-                      <div className="px-3 py-2 border-b border-slate-200/80 dark:border-slate-800 text-xs font-extrabold text-slate-800 dark:text-slate-200">
-                        📅 按日明细（最近 {adminUsage.recentDaily.length} 条）
-                      </div>
-                      {adminUsage.recentDaily.length === 0 ? (
-                        <div className="p-3 text-xs text-slate-500">暂无按日 AI 调用记录</div>
-                      ) : (
-                        <div className="overflow-x-auto">
-                          <table className="w-full text-left text-xs">
-                            <thead className="bg-slate-50 dark:bg-slate-900/70 text-[11px] text-slate-500">
-                              <tr>
-                                <th className="px-3 py-2 font-semibold">学习日</th>
-                                <th className="px-3 py-2 font-semibold">用户</th>
-                                <th className="px-3 py-2 font-semibold">次数（重/轻）</th>
-                                <th className="px-3 py-2 font-semibold">总 Tokens（文/音/出/思）</th>
-                                <th className="px-3 py-2 font-semibold">当日费用</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
-                              {adminUsage.recentDaily.map((d) => {
-                                const dailyTitle = `文本输入 ${formatTokens(d.inputTextTokens)} · 音频输入 ${formatTokens(d.inputAudioTokens)} · 输出 ${formatTokens(d.outputTokens)} · 思考 ${formatTokens(d.thoughtTokens)}`;
-                                return (
-                                  <tr key={`${d.dayKey}:${d.userId}`}>
-                                    <td className="px-3 py-2 font-mono whitespace-nowrap">
-                                      {d.dayKey}
-                                    </td>
-                                    <td className="px-3 py-2 max-w-[160px]">
-                                      <div
-                                        className="font-bold text-slate-900 dark:text-white truncate"
-                                        title={`${d.displayName} (${d.account})`}
-                                      >
-                                        {d.displayName}
-                                      </div>
-                                      <div
-                                        className="font-mono text-[11px] text-slate-500 truncate"
-                                        title={d.account}
-                                      >
-                                        {d.account}
-                                      </div>
-                                    </td>
-                                    <td className="px-3 py-2 font-mono whitespace-nowrap">
-                                      {d.heavyCount} / {d.lightCount}
-                                    </td>
-                                    <td className="px-3 py-2 font-mono whitespace-nowrap" title={dailyTitle}>
-                                      {formatTokens(d.totalTokens)}{' '}
-                                      <span className="text-[10px] text-slate-500">
-                                        ({formatTokens(d.inputTextTokens)}/{formatTokens(d.inputAudioTokens)}/{formatTokens(d.outputTokens)}/{formatTokens(d.thoughtTokens)})
-                                      </span>
-                                    </td>
-                                    <td className="px-3 py-2 font-mono whitespace-nowrap">
-                                      {formatUsd(d.estimatedUsd)} ≈ {formatCnyEst(d.estimatedUsd)}
-                                    </td>
-                                  </tr>
-                                );
-                              })}
-                            </tbody>
-                          </table>
+                {adminUsage && (
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 tabular-nums">
+                      <div className="p-3 rounded-xl bg-[var(--surface-card)] space-y-1">
+                        <div className="text-[11px] text-slate-500 font-semibold">
+                          本月总费用 / 熔断预算
                         </div>
-                      )}
+                        <div className="font-mono font-bold text-sm text-slate-900 dark:text-white">
+                          {formatUsd(adminUsage.summary.monthEstimatedUsd)} / $
+                          {adminUsage.monthlyBudgetUsd}
+                        </div>
+                        <div className="text-[11px] font-mono text-slate-500">
+                          ≈ {formatCnyEst(adminUsage.summary.monthEstimatedUsd)}（按{' '}
+                          {USD_TO_CNY_EST} 预估折算）
+                        </div>
+                        <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                          <div
+                            className="h-full bg-indigo-600 rounded-full transition-all"
+                            style={{ width: `${adminBudgetPercent}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-[var(--surface-card)] space-y-1">
+                        <div className="text-[11px] text-slate-500 font-semibold">
+                          本月总 Tokens
+                        </div>
+                        <div className="font-mono font-bold text-sm text-slate-900 dark:text-white">
+                          {formatTokens(adminUsage.summary.monthTotalTokens)}
+                        </div>
+                        <div className="text-[10px] font-mono text-slate-500 leading-relaxed">
+                          文本 {formatTokens(adminUsage.summary.monthInputTextTokens)} · 音频{' '}
+                          {formatTokens(adminUsage.summary.monthInputAudioTokens)} · 输出{' '}
+                          {formatTokens(adminUsage.summary.monthOutputTokens)} · 思考{' '}
+                          {formatTokens(adminUsage.summary.monthThoughtTokens)}
+                        </div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-[var(--surface-card)] space-y-1">
+                        <div className="text-[11px] text-slate-500 font-semibold">
+                          本月调用次数 & 活跃用户
+                        </div>
+                        <div className="font-mono font-bold text-sm text-slate-900 dark:text-white">
+                          重度 {adminUsage.summary.monthHeavyCount} · 轻量{' '}
+                          {adminUsage.summary.monthLightCount}
+                        </div>
+                        <div className="text-[11px] text-slate-500">
+                          本月活跃 {adminUsage.summary.activeAiUsersInMonth} 人 / 总注册{' '}
+                          {adminUsage.summary.totalRegisteredUsers} 人
+                        </div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-[var(--surface-card)] space-y-1">
+                        <div className="text-[11px] text-slate-500 font-semibold">
+                          历史累计总花费
+                        </div>
+                        <div className="font-mono font-bold text-sm text-slate-900 dark:text-white">
+                          {formatUsd(adminUsage.summary.lifetimeEstimatedUsd)} ≈{' '}
+                          {formatCnyEst(adminUsage.summary.lifetimeEstimatedUsd)}
+                        </div>
+                        <div className="text-[11px] font-mono text-slate-500">
+                          累计 {formatTokens(adminUsage.summary.lifetimeTotalTokens)} Tokens
+                        </div>
+                      </div>
                     </div>
-                  )}
-                </div>
-              )}
-            </div>
+
+                    <div className="rounded-xl bg-[var(--surface-card)] overflow-hidden">
+                      <div className="px-3 py-2 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
+                          <Trophy
+                            className="w-3.5 h-3.5 stroke-[1.85] text-amber-600 dark:text-amber-400 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>用户消耗排行榜（共 {adminUsage.users.length} 人）</span>
+                        </span>
+                        <button
+                          type="button"
+                          data-admin-toggle-daily="true"
+                          onClick={() => setAdminShowDaily((prev) => !prev)}
+                          className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                        >
+                          {adminShowDaily
+                            ? '收起按日明细'
+                            : `查看按日明细（最近 ${adminUsage.recentDaily.length} 条）`}
+                        </button>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs tabular-nums">
+                          <thead className="bg-[var(--surface-inset)] text-[11px] text-slate-500">
+                            <tr>
+                              <th className="px-3 py-2 font-semibold">用户</th>
+                              <th className="px-3 py-2 font-semibold">本月次数（重/轻）</th>
+                              <th className="px-3 py-2 font-semibold">本月总 Tokens</th>
+                              <th className="px-3 py-2 font-semibold">本月费用</th>
+                              <th className="px-3 py-2 font-semibold">累计总费用</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                            {adminUsage.users.map((u) => {
+                              const safeDisplay = u.displayName || u.account || u.userId;
+                              const safeAccount = u.account || u.userId;
+                              const tokenTitle = `文本输入 ${formatTokens(u.monthInputTextTokens)} · 音频输入 ${formatTokens(u.monthInputAudioTokens)} · 输出 ${formatTokens(u.monthOutputTokens)} · 思考 ${formatTokens(u.monthThoughtTokens)}`;
+                              return (
+                                <tr key={u.userId} data-admin-user-row={u.account}>
+                                  <td className="px-3 py-2 max-w-[180px]">
+                                    <div
+                                      className="font-bold text-slate-900 dark:text-white truncate"
+                                      title={`${safeDisplay} (${safeAccount})`}
+                                    >
+                                      {safeDisplay}
+                                    </div>
+                                    <div
+                                      className="font-mono text-[11px] text-slate-500 truncate"
+                                      title={safeAccount}
+                                    >
+                                      {safeAccount}
+                                    </div>
+                                  </td>
+                                  <td className="px-3 py-2 font-mono whitespace-nowrap">
+                                    {u.monthHeavyCount} / {u.monthLightCount}
+                                  </td>
+                                  <td className="px-3 py-2 font-mono" title={tokenTitle}>
+                                    <div className="font-bold text-slate-800 dark:text-slate-200">
+                                      {formatTokens(u.monthTotalTokens)}
+                                    </div>
+                                    {u.monthTotalTokens > 0 && (
+                                      <div className="text-[10px] text-slate-500 whitespace-nowrap">
+                                        文{formatTokens(u.monthInputTextTokens)} / 音
+                                        {formatTokens(u.monthInputAudioTokens)} / 出
+                                        {formatTokens(u.monthOutputTokens)} / 思
+                                        {formatTokens(u.monthThoughtTokens)}
+                                      </div>
+                                    )}
+                                  </td>
+                                  <td className="px-3 py-2 font-mono whitespace-nowrap">
+                                    <span className="font-bold text-slate-900 dark:text-white">
+                                      {formatUsd(u.monthEstimatedUsd)}
+                                    </span>{' '}
+                                    <span className="text-[11px] text-slate-500">
+                                      ≈ {formatCnyEst(u.monthEstimatedUsd)}
+                                    </span>
+                                  </td>
+                                  <td className="px-3 py-2 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                    {formatUsd(u.lifetimeEstimatedUsd)}（
+                                    {formatTokens(u.lifetimeTotalTokens)}）
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    {adminShowDaily && (
+                      <div
+                        data-admin-daily-table="true"
+                        className="rounded-xl bg-[var(--surface-card)] overflow-hidden"
+                      >
+                        <div className="px-3 py-2 border-b border-[var(--border-hairline)] text-xs font-bold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5">
+                          <Calendar
+                            className="w-3.5 h-3.5 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>按日明细（最近 {adminUsage.recentDaily.length} 条）</span>
+                        </div>
+                        {adminUsage.recentDaily.length === 0 ? (
+                          <div className="p-3 text-xs text-slate-500">暂无按日 AI 调用记录</div>
+                        ) : (
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-left text-xs tabular-nums">
+                              <thead className="bg-[var(--surface-inset)] text-[11px] text-slate-500">
+                                <tr>
+                                  <th className="px-3 py-2 font-semibold">学习日</th>
+                                  <th className="px-3 py-2 font-semibold">用户</th>
+                                  <th className="px-3 py-2 font-semibold">次数（重/轻）</th>
+                                  <th className="px-3 py-2 font-semibold">
+                                    总 Tokens（文/音/出/思）
+                                  </th>
+                                  <th className="px-3 py-2 font-semibold">当日费用</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                                {adminUsage.recentDaily.map((d) => {
+                                  const safeDisplay = d.displayName || d.account || d.userId;
+                                  const safeAccount = d.account || d.userId;
+                                  const dailyTitle = `文本输入 ${formatTokens(d.inputTextTokens)} · 音频输入 ${formatTokens(d.inputAudioTokens)} · 输出 ${formatTokens(d.outputTokens)} · 思考 ${formatTokens(d.thoughtTokens)}`;
+                                  return (
+                                    <tr key={`${d.dayKey}:${d.userId}`}>
+                                      <td className="px-3 py-2 font-mono whitespace-nowrap">
+                                        {d.dayKey}
+                                      </td>
+                                      <td className="px-3 py-2 max-w-[160px]">
+                                        <div
+                                          className="font-bold text-slate-900 dark:text-white truncate"
+                                          title={`${safeDisplay} (${safeAccount})`}
+                                        >
+                                          {safeDisplay}
+                                        </div>
+                                        <div
+                                          className="font-mono text-[11px] text-slate-500 truncate"
+                                          title={safeAccount}
+                                        >
+                                          {safeAccount}
+                                        </div>
+                                      </td>
+                                      <td className="px-3 py-2 font-mono whitespace-nowrap">
+                                        {d.heavyCount} / {d.lightCount}
+                                      </td>
+                                      <td
+                                        className="px-3 py-2 font-mono whitespace-nowrap"
+                                        title={dailyTitle}
+                                      >
+                                        {formatTokens(d.totalTokens)}{' '}
+                                        <span className="text-[10px] text-slate-500">
+                                          ({formatTokens(d.inputTextTokens)}/
+                                          {formatTokens(d.inputAudioTokens)}/
+                                          {formatTokens(d.outputTokens)}/
+                                          {formatTokens(d.thoughtTokens)})
+                                        </span>
+                                      </td>
+                                      <td className="px-3 py-2 font-mono whitespace-nowrap">
+                                        {formatUsd(d.estimatedUsd)} ≈{' '}
+                                        {formatCnyEst(d.estimatedUsd)}
+                                      </td>
+                                    </tr>
+                                  );
+                                })}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </details>
           )}
 
           {formError && (
@@ -720,12 +855,18 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                 type="button"
                 disabled={busy || syncStatus.syncing}
                 onClick={() => void handleManualSync()}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm transition"
               >
-                {busy || syncStatus.syncing ? '🔄 正在同步...' : '🔄 立即同步（含录音漫游）'}
+                <RefreshCw
+                  className={`w-4 h-4 stroke-[1.85] shrink-0 ${busy || syncStatus.syncing ? 'animate-spin' : ''}`}
+                  aria-hidden="true"
+                />
+                <span>
+                  {busy || syncStatus.syncing ? '正在同步...' : '立即同步（含录音漫游）'}
+                </span>
               </button>
 
-              <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 cursor-pointer font-semibold text-xs">
+              <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--surface-inset)] cursor-pointer font-semibold text-xs text-slate-700 dark:text-slate-200">
                 <input
                   type="checkbox"
                   checked={session.includeByoc}
@@ -738,200 +879,274 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
             <button
               type="button"
               onClick={handleLogout}
-              className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-slate-600 dark:text-slate-300"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm text-slate-600 dark:text-slate-300 transition"
             >
-              退出登录
+              <LogOut className="w-4 h-4 stroke-[1.85] shrink-0" aria-hidden="true" />
+              <span>退出登录</span>
             </button>
           </div>
         </div>
       ) : (
-        <div className="space-y-4">
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950 p-1 border border-slate-200 dark:border-slate-800">
-            {(
-              [
-                { id: 'login', label: '登录' },
-                { id: 'register', label: '注册账号' },
-                { id: 'recover', label: '恢复码找回' },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  setAuthTab(tab.id);
-                  setFormError(null);
-                }}
-                className={`px-3.5 py-1.5 rounded-lg font-bold text-xs transition ${
-                  authTab === tab.id
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs'
-                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm leading-6">
+            <div className="p-4 rounded-xl bg-[var(--surface-inset)] space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
+                <Sparkles
+                  className="w-4 h-4 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>免填 API Key 直享官方 AI</span>
+              </div>
+              <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+                直享官方 <code className="font-mono text-xs px-1 py-0.5 rounded bg-[var(--surface-card)]">gemini-3-flash</code> 多模态 AI 矩阵（每日 15 次重度精批 + 80 次轻量解析）。
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[var(--surface-inset)] space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
+                <Laptop
+                  className="w-4 h-4 stroke-[1.85] text-blue-600 dark:text-blue-400 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>多端同步与口语录音漫游</span>
+              </div>
+              <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+                Mac / iPad / 手机无损同步词卡进度、专项记录与 250MB 口语真音频漫游。
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[var(--surface-inset)] space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
+                <ShieldCheck
+                  className="w-4 h-4 stroke-[1.85] text-emerald-600 dark:text-emerald-400 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>零手机/邮箱强制绑定</span>
+              </div>
+              <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+                用户名 + 密码 + 12 位恢复码即可开通，且不登录也 100% 本地离线免费可用。
+              </p>
+            </div>
           </div>
 
-          {formError && (
-            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold">
-              {formError}
+          <div className="space-y-4">
+            <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1">
+              {(
+                [
+                  { id: 'login', label: '登录' },
+                  { id: 'register', label: '10 秒注册' },
+                  { id: 'recover', label: '恢复码找回' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setAuthTab(tab.id);
+                    setFormError(null);
+                  }}
+                  className={`px-3.5 py-1.5 rounded-lg font-semibold text-xs transition ${
+                    authTab === tab.id
+                      ? 'bg-[var(--surface-card)] text-slate-900 dark:text-white shadow-2xs'
+                      : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
-          )}
 
-          {authTab === 'login' && (
-            <form noValidate onSubmit={(e) => void handleLoginSubmit(e)} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label className="space-y-1">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">用户名或邮箱</span>
-                <input
-                  type="email"
-                  autoComplete="username"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  value={account}
-                  onChange={(e) => setAccount(e.target.value)}
-                  placeholder="例如 learner@example.com"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"
-                />
-              </label>
-              <label className="space-y-1">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">密码</span>
-                <input
-                  type="password"
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="输入密码"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"
-                />
-              </label>
-              <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
-                <span className="text-[11px] text-slate-500">
-                  登录后将自动把本机历史记录与云端双向无损合并
-                </span>
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold transition"
-                >
-                  {busy ? '登录并合并中...' : '登录并同步'}
-                </button>
+            {formError && (
+              <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+                {formError}
               </div>
-            </form>
-          )}
+            )}
 
-          {authTab === 'register' && (
-            <form noValidate onSubmit={(e) => void handleRegisterSubmit(e)} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label className="space-y-1">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">用户名或邮箱</span>
-                <input
-                  type="email"
-                  autoComplete="username"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  value={account}
-                  onChange={(e) => setAccount(e.target.value)}
-                  placeholder="支持英文用户名或邮箱"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"
-                />
-              </label>
-              <label className="space-y-1">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">显示昵称（选填）</span>
-                <input
-                  type="text"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="例如 Alex"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"
-                />
-              </label>
-              <label className="space-y-1">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">设置密码（至少 8 位）</span>
-                <input
-                  type="password"
-                  autoComplete="new-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="至少 8 位字符"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"
-                />
-              </label>
-              <label className="space-y-1">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">邀请码（选填）</span>
-                <input
-                  type="text"
-                  value={inviteCode}
-                  onChange={(e) => setInviteCode(e.target.value)}
-                  placeholder="若站点未开启邀请制可留空"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-mono"
-                />
-              </label>
-              <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
-                <span className="text-[11px] text-slate-500">
-                  注册成功后会生成 12 位一次性恢复码，请妥善保存用于找回密码
-                </span>
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold transition"
-                >
-                  {busy ? '注册中...' : '注册并认领本机进度'}
-                </button>
-              </div>
-            </form>
-          )}
+            {authTab === 'login' && (
+              <form
+                noValidate
+                onSubmit={(e) => void handleLoginSubmit(e)}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+              >
+                <label className="space-y-1">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    用户名或邮箱
+                  </span>
+                  <input
+                    type="email"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    value={account}
+                    onChange={(e) => setAccount(e.target.value)}
+                    placeholder="例如 learner_alex"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                  />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    密码
+                  </span>
+                  <input
+                    type="password"
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="输入密码"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                  />
+                </label>
+                <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span className="text-xs text-slate-500">
+                    登录后自动将本机历史记录与云端双向无损合并
+                  </span>
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm transition"
+                  >
+                    {busy ? '登录并合并中...' : '登录并开启官方 AI'}
+                  </button>
+                </div>
+              </form>
+            )}
 
-          {authTab === 'recover' && (
-            <form noValidate onSubmit={(e) => void handleRecoverSubmit(e)} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label className="space-y-1">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">用户名或邮箱</span>
-                <input
-                  type="email"
-                  autoComplete="username"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  value={account}
-                  onChange={(e) => setAccount(e.target.value)}
-                  placeholder="注册时的用户名或邮箱"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"
-                />
-              </label>
-              <label className="space-y-1">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">12 位恢复码</span>
-                <input
-                  type="text"
-                  value={recoveryCodeInput}
-                  onChange={(e) => setRecoveryCodeInput(e.target.value)}
-                  placeholder="XXXX-XXXX-XXXX"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-mono uppercase"
-                />
-              </label>
-              <label className="sm:col-span-2 space-y-1">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">新密码（至少 8 位）</span>
-                <input
-                  type="password"
-                  autoComplete="new-password"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="设置新密码，重置后旧设备登录态将自动失效"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"
-                />
-              </label>
-              <div className="sm:col-span-2 flex justify-end pt-1">
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white font-bold transition"
-                >
-                  {busy ? '重置中...' : '使用恢复码重置密码'}
-                </button>
-              </div>
-            </form>
-          )}
+            {authTab === 'register' && (
+              <form
+                noValidate
+                onSubmit={(e) => void handleRegisterSubmit(e)}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+              >
+                <label className="space-y-1">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    用户名或邮箱
+                  </span>
+                  <input
+                    type="email"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    value={account}
+                    onChange={(e) => setAccount(e.target.value)}
+                    placeholder="支持英文用户名或邮箱"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                  />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    显示昵称（选填）
+                  </span>
+                  <input
+                    type="text"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    placeholder="例如 Alex"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                  />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    设置密码（至少 8 位）
+                  </span>
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="至少 8 位字符"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                  />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    邀请码（选填）
+                  </span>
+                  <input
+                    type="text"
+                    value={inviteCode}
+                    onChange={(e) => setInviteCode(e.target.value)}
+                    placeholder="若站点未开启邀请制可留空"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm font-mono"
+                  />
+                </label>
+                <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span className="text-xs text-slate-500">
+                    注册成功后将生成 12 位一次性恢复码，请妥善保存用于找回密码
+                  </span>
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm transition"
+                  >
+                    {busy ? '注册中...' : '注册并认领本机进度'}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {authTab === 'recover' && (
+              <form
+                noValidate
+                onSubmit={(e) => void handleRecoverSubmit(e)}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+              >
+                <label className="space-y-1">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    用户名或邮箱
+                  </span>
+                  <input
+                    type="email"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    value={account}
+                    onChange={(e) => setAccount(e.target.value)}
+                    placeholder="注册时的用户名或邮箱"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                  />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    12 位恢复码
+                  </span>
+                  <input
+                    type="text"
+                    value={recoveryCodeInput}
+                    onChange={(e) => setRecoveryCodeInput(e.target.value)}
+                    placeholder="XXXX-XXXX-XXXX"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm font-mono uppercase"
+                  />
+                </label>
+                <label className="sm:col-span-2 space-y-1">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    新密码（至少 8 位）
+                  </span>
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="设置新密码，重置后旧设备登录态将自动失效"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface-card)] px-3 py-2 text-sm"
+                  />
+                </label>
+                <div className="sm:col-span-2 flex justify-end pt-1">
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm transition"
+                  >
+                    {busy ? '重置中...' : '使用恢复码重置密码'}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
       )}
 
-      <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
-        未登录或断网时全部学习记录依然 100% 本地离线可用。
+      <div className="pt-2 border-t border-[var(--border-hairline)] text-xs text-slate-500 dark:text-slate-400">
+        未登录或断网时全部课程、词库、语法检查与学习记录依然 100% 本地离线免费可用。
       </div>
     </div>
   );

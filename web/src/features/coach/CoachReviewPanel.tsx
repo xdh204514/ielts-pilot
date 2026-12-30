@@ -1,17 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Copy, KeyRound, RefreshCw, Sparkles, Zap } from 'lucide-react';
+import { Copy, RefreshCw, Sparkles, Target } from 'lucide-react';
 import { buildOrUpdateDailyPlan, summarizeMistakeLedger } from '../../engine/localPlannerL0';
 import { playSuccessDing } from '../../engine/soundEffects';
 import {
   applyDirtyCoachPlanText,
   buildDailyCoachPromptForClipboard,
-  isByokConfigured,
-  runDirectApiCoachPlan,
 } from '../../providers/aiCoach';
 
-interface CoachReviewPanelProps {
+export interface CoachReviewPanelProps {
   onPlanUpdated: () => void;
-  onGoAiKeySettings: () => void;
+  onGoAiKeySettings?: () => void;
   onNotify: (msg: string) => void;
 }
 
@@ -24,15 +22,16 @@ const WEAKNESS_DIMENSIONS: ReadonlyArray<readonly [string, string]> = [
   ['listening_wordlimit', '填空超出字数限制'],
 ];
 
+const L1_CARD_CLASS =
+  'lg:col-span-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] p-5 sm:p-6 space-y-4';
+
 export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
   onPlanUpdated,
-  onGoAiKeySettings,
   onNotify,
 }) => {
   const [ledgerSummary, setLedgerSummary] = useState<Record<string, number>>({});
   const [dirtyPlanText, setDirtyPlanText] = useState('');
   const [showRelayBox, setShowRelayBox] = useState(false);
-  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     void summarizeMistakeLedger().then((res) => setLedgerSummary(res.counts));
@@ -58,33 +57,18 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
     }
   };
 
-  const handleDirectApiPlan = async () => {
-    setBusy(true);
-    try {
-      await runDirectApiCoachPlan();
-      playSuccessDing();
-      onPlanUpdated();
-      onNotify('AI 私教已完成错题复盘并更新今日课表！');
-    } catch (err) {
-      onNotify('直连复盘未成功：' + (err instanceof Error ? err.message : String(err)));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const byokReady = isByokConfigured();
-
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      {/* Left: 30-Day Mistake Decay Diagnosis */}
-      <div className="lg:col-span-6 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-2xs">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="text-base font-extrabold text-slate-900 dark:text-white">
-              近 30 天薄弱考点衰减统计
-            </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              按时间衰减自动加权，驱动每日自适应任务清单优先补齐短板
+      {/* Left: Local 30-Day Mistake Decay Radar & Instant Local Plan Refresh */}
+      <section className={L1_CARD_CLASS} data-coach-decay-radar="true">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-1">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Target className="w-4 h-4 stroke-[1.85] text-amber-600 dark:text-amber-400 shrink-0" />
+              <span>近 30 天薄弱考点衰减统计</span>
+            </h3>
+            <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+              按时间衰减自动加权，驱动每日自适应任务清单优先补齐高频短板。
             </p>
           </div>
           <button
@@ -94,25 +78,27 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
               onPlanUpdated();
               onNotify('已根据最新薄弱项与课程进度重新生成今日清单！');
             }}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-xs font-bold inline-flex items-center gap-1.5 transition"
+            className="px-3.5 py-2 rounded-xl border border-[var(--border-strong)] hover:border-blue-500 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5 shrink-0 transition"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
-            <span>重新生成今日清单</span>
+            <RefreshCw className="w-4 h-4 stroke-[1.85]" />
+            <span>按最新薄弱项刷新今日清单</span>
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
           {WEAKNESS_DIMENSIONS.map(([k, label]) => {
             const val = ledgerSummary[k] ? Math.round(ledgerSummary[k] * 10) / 10 : 0;
             return (
               <div
                 key={k}
-                className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2"
+                className="p-3 rounded-xl bg-[var(--surface-inset)] flex items-center justify-between gap-2"
               >
-                <span className="text-slate-600 dark:text-slate-300">{label}</span>
+                <span className="text-slate-700 dark:text-slate-200">{label}</span>
                 <strong
-                  className={`font-mono text-sm ${
-                    val > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400'
+                  className={`font-mono text-sm font-bold tabular-nums ${
+                    val > 0
+                      ? 'text-amber-600 dark:text-amber-400'
+                      : 'text-slate-400 dark:text-slate-500'
                   }`}
                 >
                   {val}
@@ -121,57 +107,39 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
             );
           })}
         </div>
-      </div>
+      </section>
 
-      {/* Right: AI Learning Coach & Plan Customization */}
-      <div className="lg:col-span-6 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-2xs">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <div className="text-base font-extrabold inline-flex items-center gap-2 text-slate-900 dark:text-white">
-              <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              <span>AI 学习复盘与明日课表定制</span>
-            </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-              无需配置密钥即可一键复制诊断摘要交给网页免费 AI 点评；若已配置个人密钥也可一键直连分析。
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onGoAiKeySettings}
-            className="text-xs font-semibold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 inline-flex items-center gap-1 transition"
-          >
-            <KeyRound className="w-3.5 h-3.5" />
-            <span>{byokReady ? '已配个人密钥' : '配置个人密钥'}</span>
-          </button>
+      {/* Right: Zero-Threshold External Web AI Review & Plan Import */}
+      <section className={L1_CARD_CLASS} data-coach-clipboard-relay="true">
+        <div className="space-y-1">
+          <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <Sparkles className="w-4 h-4 stroke-[1.85] text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <span>外部网页 AI 复盘与课表导入</span>
+          </h3>
+          <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+            零门槛免配置密钥：一键复制近 30 天诊断摘要交给豆包、Kimi 或 DeepSeek 网页版复盘，再将回复粘回此处校验并应用新课表。
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+        <div className="flex flex-wrap items-center gap-3 text-sm">
           <button
             type="button"
             onClick={() => void handleCopyDailyPrompt()}
-            className="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold inline-flex items-center gap-1.5 transition"
+            className={`px-4 py-2.5 rounded-xl font-semibold inline-flex items-center gap-2 transition ${
+              showRelayBox
+                ? 'border border-[var(--border-strong)] hover:border-indigo-500 text-slate-800 dark:text-slate-100'
+                : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs'
+            }`}
           >
-            <Copy className="w-3.5 h-3.5" />
-            <span>复制诊断摘要（免配置网页 AI 复盘）</span>
+            <Copy className="w-4 h-4 stroke-[1.85]" />
+            <span>复制诊断摘要去外部网页 AI 复盘</span>
           </button>
-
-          {byokReady && (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void handleDirectApiPlan()}
-              className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold inline-flex items-center gap-1.5 disabled:opacity-50 transition"
-            >
-              <Zap className="w-3.5 h-3.5" />
-              <span>{busy ? '正在分析错题...' : '直连 AI 一键更新课表'}</span>
-            </button>
-          )}
 
           {!showRelayBox && (
             <button
               type="button"
               onClick={() => setShowRelayBox(true)}
-              className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
             >
               粘贴网页 AI 回复 →
             </button>
@@ -185,13 +153,13 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
               value={dirtyPlanText}
               onChange={(e) => setDirtyPlanText(e.target.value)}
               placeholder="将豆包 / Kimi / DeepSeek 的整段回复直接粘贴到这里，系统会自动提取并校验新课表..."
-              className="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 font-mono text-sm"
+              className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-inset)] p-3 font-mono text-sm text-slate-900 dark:text-slate-100"
             />
-            <div className="flex justify-end gap-2 text-xs">
+            <div className="flex justify-end gap-2 text-sm">
               <button
                 type="button"
                 onClick={() => setShowRelayBox(false)}
-                className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
+                className="px-3.5 py-2 rounded-xl border border-[var(--border-strong)] font-semibold text-slate-700 dark:text-slate-200 hover:border-slate-400 transition"
               >
                 收起
               </button>
@@ -199,14 +167,14 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
                 type="button"
                 disabled={!dirtyPlanText.trim()}
                 onClick={() => void handleApplyDirtyPlan()}
-                className="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold disabled:opacity-40"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold disabled:opacity-40 transition"
               >
                 校验并应用新课表
               </button>
             </div>
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 };

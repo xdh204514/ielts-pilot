@@ -34,9 +34,8 @@ import {
   type BenchmarkSkillTabId,
   type FoundationCourseId,
   type FoundationTabId,
-  type MeSectionId,
+  type MeTabId,
   type PracticeModuleId,
-  type SettingsTabId,
 } from './app/Router';
 import { Tooltip } from './components/Tooltip';
 import {
@@ -106,11 +105,6 @@ const ReviewHubView = lazyWithRetry(() =>
 );
 const MeHubView = lazyWithRetry(() =>
   import('./modules/MeHubView').then((m) => ({ default: m.MeHubView }))
-);
-const SystemSettingsView = lazyWithRetry(() =>
-  import('./features/settings/SystemSettingsView').then((m) => ({
-    default: m.SystemSettingsView,
-  }))
 );
 const ListeningView = lazyWithRetry(() =>
   import('./modules/ListeningView').then((m) => ({ default: m.ListeningView }))
@@ -1294,66 +1288,24 @@ export const App: React.FC = () => {
               />
             )}
 
-            {route.top === 'me' && route.tab === 'overview' && (
+            {route.top === 'me' && (
               <MeHubView
-                section="overview"
-                onSelectSection={(sec: MeSectionId) =>
-                  navigateHash(
-                    sec === 'deck'
-                      ? buildReviewHash('due')
-                      : sec === 'mistakes'
-                        ? buildReviewHash('mistakes')
-                        : buildMeHash('overview')
-                  )
-                }
-                onGoVocabLadder={() => navigateHash('#/foundation/vocab')}
-                onOpenClinicAtom={(atomId) => navigateHash(buildClinicHash(atomId, 'review'))}
-                onOpenParaphraseBank={() => navigateHash('#/foundation/vocab?sub=paraphrase')}
-                onAdvanceFlow={() => void handleCompleteActivePractice()}
+                tab={route.tab}
+                focus={route.focus}
+                guideSection={route.section}
+                onSelectTab={(nextTab: MeTabId) => navigateHash(buildMeHash(nextTab))}
                 profile={profile}
                 streakDays={liveStreakDays}
-                useSoftKeyboard={useSoftKeyboard}
-                onOpenStageZero={(m) => setStageZeroModal({ open: true, mode: m })}
-                onOpenCambridgeModal={() => setCambridgeOpen(true)}
-                onGoAiKeySettings={() => navigateHash(buildMeHash('account', { focus: 'byok' }))}
-                onPlanUpdated={() => void refreshPlan(true)}
-                onNotify={notify}
-              />
-            )}
-
-            {route.top === 'me' && route.tab !== 'overview' && (
-              <SystemSettingsView
-                tab={
-                  route.tab === 'account'
-                    ? route.focus === 'byok'
-                      ? 'ai_keys'
-                      : 'backup'
-                    : route.tab === 'guide'
-                      ? 'about'
-                      : 'preferences'
-                }
-                section={route.section}
-                onSelectTab={(t: SettingsTabId) =>
-                  navigateHash(
-                    t === 'backup'
-                      ? buildMeHash('account', { focus: 'backup' })
-                      : t === 'ai_keys'
-                        ? buildMeHash('account', { focus: 'byok' })
-                        : t === 'about'
-                          ? buildMeHash('guide')
-                          : buildMeHash('preferences')
-                  )
-                }
-                profile={profile}
                 themeMode={themeMode}
                 onThemeModeChange={handleSelectThemeMode}
                 soundOn={soundOn}
-                useSoftKeyboard={useSoftKeyboard}
-                backupOverdue={backupOverdue}
                 onToggleSound={() =>
                   void db.profile.update('singleton', { soundEnabled: !soundOn })
                 }
+                useSoftKeyboard={useSoftKeyboard}
                 onToggleSoftKeyboard={() => setUseSoftKeyboard((v) => !v)}
+                backupOverdue={backupOverdue}
+                onOpenStageZero={(m) => setStageZeroModal({ open: true, mode: m })}
                 onPlanUpdated={() => void refreshPlan(true, undefined, true)}
                 onNotify={notify}
               />

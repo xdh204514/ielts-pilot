@@ -21,6 +21,10 @@ import {
   type ContextualTutorScene,
 } from '../providers/aiCoach';
 import {
+  getAiTransportPreference,
+  subscribeAiCapabilityChange,
+} from '../hooks/useAiCapabilityStatus';
+import {
   applyRefreshedTokenHeader,
   getCloudAuthSession,
   getCloudAuthToken,
@@ -1581,13 +1585,120 @@ export interface BindAiGatewayAuthOptions {
   apiBaseUrl?: string;
 }
 
+function isRawAudioSpeakingWithoutTranscript(req: AiSpeakingEvalRequest): boolean {
+  return (
+    Boolean(req.audioBlob || req.remoteAudioKey || req.mediaId) &&
+    !req.transcript?.trim()
+  );
+}
+
+function createByokFirstHybridTransport(backendTransport: AiTransport): AiTransport {
+  const isByokReadyNow = () => isByokConfigured() && isVaultSessionUnlocked();
+
+  return {
+    transportId: 'byok_first_hybrid',
+
+    async evaluateSentenceOrTranslation(req) {
+      if (!isByokReadyNow() && backendTransport.evaluateSentenceOrTranslation) {
+        return await backendTransport.evaluateSentenceOrTranslation(req);
+      }
+      try {
+        return await defaultLocalTransport.evaluateSentenceOrTranslation!(req);
+      } catch (byokErr) {
+        if (backendTransport.evaluateSentenceOrTranslation) {
+          return await backendTransport.evaluateSentenceOrTranslation(req);
+        }
+        throw byokErr;
+      }
+    },
+
+    async evaluateWriting(req) {
+      if (!isByokReadyNow() && backendTransport.evaluateWriting) {
+        return await backendTransport.evaluateWriting(req);
+      }
+      try {
+        return await defaultLocalTransport.evaluateWriting!(req);
+      } catch (byokErr) {
+        if (backendTransport.evaluateWriting) {
+          return await backendTransport.evaluateWriting(req);
+        }
+        throw byokErr;
+      }
+    },
+
+    async evaluateSpeaking(req) {
+      // Text-only OpenAI-compatible BYOK endpoints do not support native audio scoring;
+      // route real speaking audio without manual transcript to official cloud multimodal Gemini.
+      if (isRawAudioSpeakingWithoutTranscript(req) || !isByokReadyNow()) {
+        if (backendTransport.evaluateSpeaking) {
+          return await backendTransport.evaluateSpeaking(req);
+        }
+      }
+      try {
+        return await defaultLocalTransport.evaluateSpeaking!(req);
+      } catch (byokErr) {
+        if (backendTransport.evaluateSpeaking) {
+          return await backendTransport.evaluateSpeaking(req);
+        }
+        throw byokErr;
+      }
+    },
+
+    async askContextualTutor(req) {
+      if (!isByokReadyNow() && backendTransport.askContextualTutor) {
+        return await backendTransport.askContextualTutor(req);
+      }
+      try {
+        return await defaultLocalTransport.askContextualTutor!(req);
+      } catch (byokErr) {
+        if (backendTransport.askContextualTutor) {
+          return await backendTransport.askContextualTutor(req);
+        }
+        throw byokErr;
+      }
+    },
+
+    async explainWordInContext(req) {
+      if (!isByokReadyNow() && backendTransport.explainWordInContext) {
+        return await backendTransport.explainWordInContext(req);
+      }
+      try {
+        return await defaultLocalTransport.explainWordInContext!(req);
+      } catch (byokErr) {
+        if (backendTransport.explainWordInContext) {
+          return await backendTransport.explainWordInContext(req);
+        }
+        throw byokErr;
+      }
+    },
+
+    async splitExamMistakeNotes(req) {
+      if (!isByokReadyNow() && backendTransport.splitExamMistakeNotes) {
+        return await backendTransport.splitExamMistakeNotes(req);
+      }
+      try {
+        return await defaultLocalTransport.splitExamMistakeNotes!(req);
+      } catch (byokErr) {
+        if (backendTransport.splitExamMistakeNotes) {
+          return await backendTransport.splitExamMistakeNotes(req);
+        }
+        throw byokErr;
+      }
+    },
+  };
+}
+
 export function syncAiGatewayTransportWithAuth(opts?: BindAiGatewayAuthOptions): AiTransport {
+  const pref = getAiTransportPreference();
   const session = getCloudAuthSession();
+  const byokReady = isByokConfigured() && isVaultSessionUnlocked();
+
   if (!session?.token) {
     resetAiGatewayTransport();
     return getAiGatewayTransport();
   }
-  const transport = createBackendApiTransport({
+
+  const backendTransport = createBackendApiTransport({
     baseUrl: resolveCloudApiBaseUrl(opts?.apiBaseUrl ?? session.apiBaseUrl),
     getAuthToken: getCloudAuthToken,
     fetchImpl: (input, init) => (opts?.fetchImpl ?? getSyncFetchImpl())(input, init),
@@ -1596,15 +1707,28 @@ export function syncAiGatewayTransportWithAuth(opts?: BindAiGatewayAuthOptions):
       applyRefreshedTokenHeader(resp);
     },
   });
+
+  const transport =
+    pref === 'byok_first' && byokReady
+      ? createByokFirstHybridTransport(backendTransport)
+      : backendTransport;
+
   setAiGatewayTransport(transport);
   return transport;
 }
 
 export function bindAiGatewayToCloudAuth(opts?: BindAiGatewayAuthOptions): () => void {
   syncAiGatewayTransportWithAuth(opts);
-  return subscribeCloudAuth(() => {
+  const unsubAuth = subscribeCloudAuth(() => {
     syncAiGatewayTransportWithAuth(opts);
   });
+  const unsubCap = subscribeAiCapabilityChange(() => {
+    syncAiGatewayTransportWithAuth(opts);
+  });
+  return () => {
+    unsubAuth();
+    unsubCap();
+  };
 }
 
 export function createAiGateway(explicitTransport?: AiTransport): AiGateway {
