@@ -357,6 +357,17 @@ describe('V9.4 Editorial Studio Visual & AST Architecture Contracts', () => {
     );
     expect(readingViewSrc).toContain('max-w-3xl');
     expect(readingViewSrc).toMatch(/<=\s*180/);
+
+    // Enforce 100% zero legacy blue-600 / font-extrabold / slate-900 across all web/src/**/*.{ts,tsx}
+    const legacyClassViolations: string[] = [];
+    const legacyClassRe = /\b(?:blue-600|font-extrabold|slate-900)\b/;
+    for (const { relPath, content } of TS_AND_TSX_FILES) {
+      const m = legacyClassRe.exec(content);
+      if (m) {
+        legacyClassViolations.push(`${relPath} matched "${m[0]}"`);
+      }
+    }
+    expect(legacyClassViolations).toEqual([]);
   });
 
   it('Contract 5: enforces 100% title or <Tooltip> coverage on every JSX element with truncate or line-clamp-* across web/src/**/*.tsx', () => {

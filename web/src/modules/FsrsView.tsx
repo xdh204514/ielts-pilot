@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { ArrowRight } from 'lucide-react';
 import { db } from '../db/db';
 import { FSRS_BACKLOG_OVERLOAD_THRESHOLD } from '../engine/localPlannerL0';
 import {
@@ -89,63 +90,74 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
   const isBacklogOverloaded = deckOverview.dueToday > FSRS_BACKLOG_OVERLOAD_THRESHOLD;
 
+  const isManagedByHub = initialDeckMode !== undefined;
+
   return (
     <div className="space-y-5">
       {/* Reservoir Summary & Separate Statistics (screened_known vs FSRS mastered per ADR-05) */}
-      <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+      <div className="p-4 sm:p-5 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-5 sm:gap-7 text-xs sm:text-sm">
           <div>
-            <div className="text-slate-500 text-xs">今日到期</div>
-            <div className="text-xl font-extrabold font-mono text-blue-600 dark:text-blue-400">
+            <div className="text-[var(--ink-muted)] text-xs font-medium">今日到期</div>
+            <div className="mt-0.5 text-xl font-bold font-mono tabular-nums text-[var(--brand-text)]">
               {deckOverview.dueToday}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 text-xs">复习本总数</div>
-            <div className="text-xl font-extrabold font-mono">{deckOverview.total}</div>
+            <div className="text-[var(--ink-muted)] text-xs font-medium">复习本总数</div>
+            <div className="mt-0.5 text-xl font-bold font-mono tabular-nums text-[var(--ink-primary)]">
+              {deckOverview.total}
+            </div>
           </div>
           <div>
-            <div className="text-slate-500 text-xs">间隔稳固掌握 (≥21d)</div>
-            <div className="text-xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400">
+            <div className="text-[var(--ink-muted)] text-xs font-medium">间隔稳固掌握 (≥21d)</div>
+            <div className="mt-0.5 text-xl font-bold font-mono tabular-nums text-[var(--ink-primary)]">
               {deckOverview.mastered}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 text-xs">已筛过熟词（独立统计）</div>
-            <div className="text-xl font-extrabold font-mono text-slate-600 dark:text-slate-300">
+            <div className="text-[var(--ink-muted)] text-xs font-medium">已筛过熟词（独立统计）</div>
+            <div className="mt-0.5 text-xl font-bold font-mono tabular-nums text-[var(--ink-secondary)]">
               {screenedKnownCount}
             </div>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold">
-            <button
-              type="button"
-              onClick={() => setMode('review')}
-              className={`px-3 py-1.5 rounded-lg transition ${
-                mode === 'review' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
-              }`}
-            >
-              到期复习 ({deckOverview.dueToday})
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('deck_list')}
-              className={`px-3 py-1.5 rounded-lg transition ${
-                mode === 'deck_list' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
-              }`}
-            >
-              已入库检索 ({deckOverview.total})
-            </button>
-          </div>
+          {!isManagedByHub && (
+            <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 gap-1 text-xs font-medium">
+              <button
+                type="button"
+                onClick={() => setMode('review')}
+                className={`px-3 py-1.5 rounded-[10px] transition ${
+                  mode === 'review'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                到期复习 ({deckOverview.dueToday})
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('deck_list')}
+                className={`px-3 py-1.5 rounded-[10px] transition ${
+                  mode === 'deck_list'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                已入库检索 ({deckOverview.total})
+              </button>
+            </div>
+          )}
           {onGoVocabLadder && !isBacklogOverloaded && (
             <button
               type="button"
               onClick={onGoVocabLadder}
-              className="px-3.5 py-2 rounded-xl bg-blue-600/10 hover:bg-blue-600/15 text-blue-700 dark:text-blue-300 text-xs font-bold transition"
+              className="min-h-[38px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
             >
-              去「词汇工坊」挑词加入 →
+              <span>去「词汇工坊」挑词加入</span>
+              <ArrowRight className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
             </button>
           )}
         </div>
