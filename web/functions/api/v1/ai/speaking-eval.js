@@ -387,7 +387,7 @@ export async function onRequestPost(context) {
         parts,
         responseSchema: SPEAKING_EVAL_SCHEMA,
         temperature: 0.2,
-        maxOutputTokens: 2048,
+        maxOutputTokens: 8192,
         hasAudioInput,
         env,
       });

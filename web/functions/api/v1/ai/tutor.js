@@ -145,7 +145,7 @@ export async function onRequestPost(context) {
         systemInstruction,
         parts: [{ text: data.userFollowupQuestion }],
         temperature: 0.25,
-        maxOutputTokens: 420,
+        maxOutputTokens: 1536,
         hasAudioInput: false,
         env,
       });

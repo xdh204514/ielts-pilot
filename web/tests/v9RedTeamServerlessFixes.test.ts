@@ -572,7 +572,7 @@ describe('V9 Red-Team Serverless Backend & Deterministic Content-Hash Regression
 
     const geminiPromise = callGeminiGenerateContent({
       apiKey: 'test-gemini-key',
-      model: 'gemini-2.5-flash-lite',
+      model: 'gemini-3-flash',
       parts: [{ text: 'Hello' }],
       fetchImpl: hangingFetch as unknown as typeof fetch,
     });
@@ -585,6 +585,91 @@ describe('V9 Red-Team Serverless Backend & Deterministic Content-Hash Regression
     await vi.advanceTimersByTimeAsync(30_000);
     await assertion;
     expect(observedSignal?.aborted).toBe(true);
+    vi.useRealTimers();
+
+    // Verify aiGuard NEVER emits HTTP 502 or 504 even when executor throws GeminiUpstreamError(504/400) or generic Error
+    const regGuard = await registerCloudAccount({
+      account: 'no_502_504_guard_user',
+      password: 'Password123!',
+    });
+    for (const thrownErr of [
+      new GeminiUpstreamError(504, 'Gemini request timed out after 30000ms', 'GEMINI_TIMEOUT'),
+      new GeminiUpstreamError(403, 'API key lacks permission', 'GEMINI_UPSTREAM_ERROR'),
+      new Error('Unexpected worker runtime error'),
+    ]) {
+      const guardResp = await runAiGuardedHandler(
+        {
+          request: new Request('https://ielts.204514.xyz/api/v1/ai/speaking-eval', {
+            method: 'POST',
+            headers: {
+              Origin: 'https://ielts.204514.xyz',
+              Authorization: `Bearer ${regGuard.token}`,
+            },
+          }),
+          env,
+          params: {},
+          waitUntil: () => {},
+        },
+        { tier: 'heavy', allowCache: false },
+        async () => {
+          throw thrownErr;
+        }
+      );
+      expect(guardResp.status).toBe(503);
+      const guardJson = (await guardResp.json()) as {
+        code: string;
+        fallbackToLocal: boolean;
+        upstreamStatus?: number;
+        message: string;
+      };
+      expect(guardJson.fallbackToLocal).toBe(true);
+      expect(guardJson.message).toContain(thrownErr.message);
+      if (thrownErr instanceof GeminiUpstreamError) {
+        expect(guardJson.upstreamStatus).toBe(thrownErr.status);
+      }
+    }
+
+    // Verify callGeminiGenerateContent retries once without thinkingConfig on 400 Unknown name "thinkingConfig"
+    // and extracts/repairs structured JSON surrounded by stray text + trailing comma
+    let thinkingRetryCalls = 0;
+    const repairedRes = await callGeminiGenerateContent({
+      apiKey: 'test-gemini-key',
+      model: 'gemini-3-flash',
+      parts: [{ text: 'Evaluate word' }],
+      responseSchema: { type: 'OBJECT', properties: { pos: { type: 'STRING' } } },
+      fetchImpl: (async (_url: RequestInfo | URL, init?: RequestInit) => {
+        thinkingRetryCalls += 1;
+        const bodyObj = JSON.parse(String(init?.body || '{}'));
+        if (thinkingRetryCalls === 1) {
+          expect(bodyObj.generationConfig?.thinkingConfig).toEqual({ thinkingLevel: 'low' });
+          return new Response(
+            JSON.stringify({
+              error: {
+                code: 400,
+                message: 'Invalid JSON payload received. Unknown name "thinkingConfig" at generation_config.',
+              },
+            }),
+            { status: 400, headers: { 'Content-Type': 'application/json' } }
+          );
+        }
+        expect(bodyObj.generationConfig?.thinkingConfig).toBeUndefined();
+        return new Response(
+          JSON.stringify({
+            candidates: [
+              {
+                finishReason: 'STOP',
+                content: {
+                  parts: [{ text: 'Here is the JSON:\n{"pos": "v.", "ok": true,}\nDone.' }],
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }) as unknown as typeof fetch,
+    });
+    expect(thinkingRetryCalls).toBe(2);
+    expect(repairedRes.parsedJson).toEqual({ pos: 'v.', ok: true });
   });
 
   it('5) syncMerge allows profile.streakDays to reset/decrease on newer updatedAt while rejecting stale decreases, and immersion_library embeds deterministic SHA-256 hash', async () => {

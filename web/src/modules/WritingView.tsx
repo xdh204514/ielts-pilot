@@ -31,7 +31,18 @@ import {
   parseDirtyEssayReviewText,
   runDirectApiEssayReview,
 } from '../providers/aiCoach';
-import type { AiEssayReview, WritingDraftRecord, WritingItem } from '../types/pack';
+import {
+  aiGateway,
+  TutorFallbackRequiredError,
+  type AiWritingEvalResult,
+} from '../services/aiGateway';
+import { isCloudAuthenticated } from '../sync/authClient';
+import {
+  AiEssayReviewSchema,
+  type AiEssayReview,
+  type WritingDraftRecord,
+  type WritingItem,
+} from '../types/pack';
 
 const WRITING_ARCHETYPE_LABELS: Record<string, string> = {
   transport_trends: '折线图',
@@ -56,6 +67,32 @@ interface WritingViewProps {
   activeLessonId?: string;
   onNotify: (msg: string) => void;
   onCompleteFlow?: () => void;
+}
+
+function resolveIeltsEssayReviewFromGateway(res: AiWritingEvalResult): AiEssayReview | null {
+  if (res.essayReview) {
+    const parsed = AiEssayReviewSchema.safeParse(res.essayReview);
+    if (parsed.success) return parsed.data;
+  }
+  if (!Array.isArray(res.dimensions) || res.dimensions.length < 4) return null;
+
+  const findDim = (ids: string[], fallbackIdx: number) =>
+    res.dimensions.find((d) => ids.includes(d.id.toLowerCase())) ?? res.dimensions[fallbackIdx];
+  const tr = findDim(['trorta', 'tr', 'ta'], 0);
+  const cc = findDim(['cc'], 1);
+  const lr = findDim(['lr'], 2);
+  const gra = findDim(['gra'], 3);
+  const overallMatch = /(\d(?:\.\d)?)/.exec(res.overallScoreLabel || '');
+  const candidate = {
+    overallBand: overallMatch ? overallMatch[1] : '',
+    trOrTa: { band: tr?.scoreLabel ?? '', comment: tr?.comment ?? '', evidence: tr?.evidence ?? '' },
+    cc: { band: cc?.scoreLabel ?? '', comment: cc?.comment ?? '', evidence: cc?.evidence ?? '' },
+    lr: { band: lr?.scoreLabel ?? '', comment: lr?.comment ?? '', evidence: lr?.evidence ?? '' },
+    gra: { band: gra?.scoreLabel ?? '', comment: gra?.comment ?? '', evidence: gra?.evidence ?? '' },
+    recommendedCollocations: res.recommendedCollocations || [],
+  };
+  const parsed = AiEssayReviewSchema.safeParse(candidate);
+  return parsed.success ? parsed.data : null;
 }
 
 function renderMarkdownTable(md: string): React.ReactNode {
@@ -377,13 +414,42 @@ export const WritingView: React.FC<WritingViewProps> = ({
       onNotify('请先写一段英文正文再提交考官批改');
       return;
     }
-    if (!isByokConfigured()) {
+    const useByok = isByokConfigured();
+    const useCloud = !useByok && isCloudAuthenticated();
+    if (!useByok && !useCloud) {
       setShowClipboardDrawer(true);
       onNotify('默认使用免 Key 网页 AI 辅助批改（已打开复制粘贴面板）');
       return;
     }
     setReviewLoading(true);
     try {
+      if (useCloud) {
+        const res = await aiGateway.evaluateWriting({
+          trackId: 'ielts',
+          rubricId: 'ielts_band9_v1',
+          taskType: currentPrompt.taskType,
+          promptText: currentPrompt.prompt,
+          visualSummary: currentPrompt.trTrapAlert,
+          draftText: essayText,
+        });
+        const resolvedReview = resolveIeltsEssayReviewFromGateway(res);
+        if (resolvedReview) {
+          await persistReview(resolvedReview);
+          playSuccessDing();
+          onNotify(
+            res.feedbackZh
+              ? `${res.feedbackZh}（预估总分 Band ${resolvedReview.overallBand}）`
+              : `四维考官精批完成（预估总分 Band ${resolvedReview.overallBand}）`
+          );
+        } else {
+          setShowClipboardDrawer(true);
+          onNotify(
+            res.feedbackZh || '云端暂未返回完整四维评分结构，已打开免 Key 网页 AI 批改面板'
+          );
+        }
+        return;
+      }
+
       const res = await runDirectApiEssayReview({
         taskType: currentPrompt.taskType,
         promptText: currentPrompt.prompt,
@@ -394,7 +460,12 @@ export const WritingView: React.FC<WritingViewProps> = ({
       playSuccessDing();
       onNotify(`四维考官精批完成（预估总分 Band ${res.overallBand}）`);
     } catch (err) {
-      onNotify('批改请求未成功：' + (err instanceof Error ? err.message : String(err)));
+      if (err instanceof TutorFallbackRequiredError) {
+        setShowClipboardDrawer(true);
+        onNotify(err.message || '云端批改暂未调通，已自动打开免 Key 网页 AI 批改面板');
+      } else {
+        onNotify('批改请求未成功：' + (err instanceof Error ? err.message : String(err)));
+      }
     } finally {
       setReviewLoading(false);
     }

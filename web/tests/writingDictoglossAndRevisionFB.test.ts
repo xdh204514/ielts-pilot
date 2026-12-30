@@ -22,6 +22,13 @@ import {
 } from '../src/engine/writingRevisionLoop';
 import { DictoglossPlayer } from '../src/features/writing/DictoglossPlayer';
 import { WritingView } from '../src/modules/WritingView';
+import {
+  resetAiGatewayTransport,
+  setAiGatewayTransport,
+  TutorFallbackRequiredError,
+  type AiWritingEvalRequest,
+} from '../src/services/aiGateway';
+import { logoutCloudAccount } from '../src/sync/authClient';
 import { V8IeltsDrillsPackSchema } from '../src/types/v8';
 import { CorpusPackSchema, type WritingModelParagraph } from '../src/types/pack';
 
@@ -500,5 +507,128 @@ describe('F-B Writing Dictogloss Reconstruction (B1) & Revision Loop (B2)', () =
     expect(storedAAfterDebounce?.revision).toBe(2);
     expect(storedAAfterDebounce?.parentDraftId).toBe(`${promptA.itemId}:r1:v1`);
     expect(storedAAfterDebounce?.revisions).toHaveLength(1);
+  });
+
+  it('wires WritingView handleApiReview to aiGateway.evaluateWriting when cloud-authenticated without BYOK, and opens clipboard drawer with real cloud error on fallback', async () => {
+    localStorage.clear();
+    // Simulate active cloud auth session without BYOK key
+    localStorage.setItem(
+      'ielts_pilot_cloud_auth_v9',
+      JSON.stringify({
+        token: 'test.cloud.jwt.token',
+        expiresAt: Date.now() + 3_600_000,
+        user: { userId: 'u_cloud_writer', account: 'cloud_writer' },
+        apiBaseUrl: 'https://ielts.204514.xyz',
+      })
+    );
+
+    const rawStarter = JSON.parse(
+      fs.readFileSync(path.join(PACKS_DIR, 'starter_public.json'), 'utf-8')
+    );
+    const starterPack = CorpusPackSchema.parse(rawStarter);
+    const task2Prompt = starterPack.writing.find((w) => w.taskType === 'task2')!;
+    await db.writingItems.put(task2Prompt);
+    await db.writingDrafts.put({
+      draftId: task2Prompt.itemId,
+      promptId: task2Prompt.itemId,
+      taskType: 'task2',
+      promptTitle: task2Prompt.title,
+      content:
+        'While remote work reduces daily commuting stress and lowers carbon emissions, structured in-person mentoring remains indispensable for junior employees.',
+      wordCount: 21,
+      selfCheckPassed: false,
+      updatedAt: 1000,
+    });
+
+    const recordedReqs: AiWritingEvalRequest[] = [];
+    let shouldFailCloud = false;
+    setAiGatewayTransport({
+      transportId: 'mock_cloud_writing',
+      async evaluateWriting(req) {
+        recordedReqs.push(req);
+        if (shouldFailCloud) {
+          throw new TutorFallbackRequiredError(
+            'api_error',
+            '⚠️ 云端 AI 暂未调通（GEMINI_UPSTREAM_ERROR: Quota exceeded），已自动回退本地诊断：可使用免 Key 剪贴板批改指令完成外部精批。',
+            'MOCK_CLIPBOARD_PROMPT'
+          );
+        }
+        return {
+          trackId: 'ielts',
+          rubricId: 'ielts_band9_v1',
+          overallScoreLabel: 'Band 7.0',
+          essayReview: {
+            overallBand: '7.0',
+            trOrTa: { band: '7.0', comment: '双边论证完整', evidence: 'While remote work reduces...' },
+            cc: { band: '7.0', comment: '让步衔接自然', evidence: 'While..., structured...' },
+            lr: { band: '7.0', comment: '词伙搭配地道', evidence: 'indispensable for junior employees' },
+            gra: { band: '7.0', comment: '主从复合句准确', evidence: 'reduces daily commuting stress' },
+            recommendedCollocations: [{ phrase: 'hybrid work arrangement', zh: '混合办公制度' }],
+          },
+          dimensions: [],
+          recommendedCollocations: [{ phrase: 'hybrid work arrangement', zh: '混合办公制度' }],
+          clinicAtomIds: [],
+          sourceLabel: '云端 Gemini 写作精批',
+        };
+      },
+    });
+
+    const notifications: string[] = [];
+    const flushUi = async (ticks = 5) => {
+      for (let i = 0; i < ticks; i++) {
+        await act(async () => {
+          await new Promise((r) => setTimeout(r, 15));
+        });
+      }
+    };
+
+    try {
+      root = createRoot(host!);
+      await act(async () => {
+        root!.render(
+          React.createElement(WritingView, {
+            initialTaskType: 'task2',
+            initialMode: 'desk',
+            onNotify: (msg: string) => notifications.push(msg),
+          })
+        );
+      });
+      await flushUi(6);
+
+      const reviewBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('考官四维精批')
+      )!;
+      expect(reviewBtn).toBeTruthy();
+
+      await act(async () => {
+        reviewBtn.click();
+      });
+      await flushUi(6);
+
+      expect(recordedReqs).toHaveLength(1);
+      expect(recordedReqs[0].trackId).toBe('ielts');
+      expect(recordedReqs[0].rubricId).toBe('ielts_band9_v1');
+      expect(recordedReqs[0].taskType).toBe('task2');
+
+      const savedDraft = await db.writingDrafts.get(task2Prompt.itemId);
+      expect(savedDraft?.lastReview?.overallBand).toBe('7.0');
+      expect(notifications.some((m) => m.includes('Band 7.0'))).toBe(true);
+
+      // Now simulate cloud fallback failure -> opens clipboard drawer & shows real cloud error toast!
+      shouldFailCloud = true;
+      await act(async () => {
+        reviewBtn.click();
+      });
+      await flushUi(6);
+
+      expect(
+        notifications.some((m) => m.includes('⚠️ 云端 AI 暂未调通') && m.includes('Quota exceeded'))
+      ).toBe(true);
+      expect(host!.textContent).toContain('1. 复制本文批改指令');
+    } finally {
+      resetAiGatewayTransport();
+      logoutCloudAccount();
+      localStorage.clear();
+    }
   });
 });

@@ -1,7 +1,7 @@
 // POST /api/v1/ai/sentence-eval
 // Dynamic tier routing:
-// - mode === 'micro_sentence' -> light tier (gemini-2.5-flash-lite, 24h Edge Cache)
-// - mode === 'cet_paragraph_translation' -> heavy tier (gemini-2.5-flash, no cache, 15-pt 5-band rubric + L2 errorTag reflow)
+// - mode === 'micro_sentence' -> light tier (gemini-3-flash, 24h Edge Cache)
+// - mode === 'cet_paragraph_translation' -> heavy tier (gemini-3-flash, no cache, 15-pt 5-band rubric + L2 errorTag reflow)
 
 import { runAiGuardedHandler } from '../../../_lib/aiGuard.js';
 import { callGeminiGenerateContent } from '../../../_lib/gemini.js';
@@ -254,7 +254,7 @@ export async function onRequestPost(context) {
         parts: [{ text: promptLines.join('\n\n') }],
         responseSchema: SENTENCE_EVAL_SCHEMA,
         temperature: 0.15,
-        maxOutputTokens: data.isCetParagraph ? 1536 : 768,
+        maxOutputTokens: data.isCetParagraph ? 4096 : 2048,
         hasAudioInput: false,
         env,
       });

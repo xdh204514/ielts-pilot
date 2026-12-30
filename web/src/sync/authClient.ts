@@ -188,6 +188,10 @@ export function isCloudLoggedIn(): boolean {
   return Boolean(getCloudAuthToken());
 }
 
+export function isCloudAuthenticated(): boolean {
+  return isCloudLoggedIn();
+}
+
 export function updateCloudAuthSession(
   patch: Partial<CloudAuthSession>
 ): CloudAuthSession | null {

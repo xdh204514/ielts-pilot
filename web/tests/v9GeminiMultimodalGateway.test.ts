@@ -40,6 +40,8 @@ interface RecordedGeminiCall {
     generationConfig?: {
       responseMimeType?: string;
       responseSchema?: Record<string, unknown>;
+      thinkingConfig?: Record<string, unknown>;
+      maxOutputTokens?: number;
     };
   };
 }
@@ -338,7 +340,9 @@ describe('PR-4.2 — Gemini Multimodal Gateway, Dual-Switch Anti-Abuse, Edge Cac
     expect(r1.headers.get('X-AI-Cache')).toBe('MISS');
     expect(r1.headers.get('X-AI-Remaining-Light')).toBe('79');
     expect(geminiCalls).toHaveLength(1);
-    expect(geminiCalls[0].model).toBe('gemini-2.5-flash-lite');
+    expect(geminiCalls[0].model).toBe('gemini-3-flash');
+    expect(geminiCalls[0].body.generationConfig?.thinkingConfig).toEqual({ thinkingLevel: 'low' });
+    expect(geminiCalls[0].body.generationConfig?.maxOutputTokens).toBe(1024);
 
     // Second identical call -> HIT from caches.default, STILL 1 Gemini call, light_count STILL 1!
     const r2 = await apiFetch('https://ielts.204514.xyz/api/v1/ai/word-context', {
@@ -597,9 +601,11 @@ describe('PR-4.2 — Gemini Multimodal Gateway, Dual-Switch Anti-Abuse, Edge Cac
 
     // Verify Gemini received native multimodal inlineData from R2 with exact base64 bytes & responseSchema!
     expect(geminiCalls).toHaveLength(1);
-    expect(geminiCalls[0].model).toBe('gemini-2.5-flash');
+    expect(geminiCalls[0].model).toBe('gemini-3-flash');
     expect(geminiCalls[0].body.generationConfig?.responseMimeType).toBe('application/json');
     expect(geminiCalls[0].body.generationConfig?.responseSchema).toBeTruthy();
+    expect(geminiCalls[0].body.generationConfig?.thinkingConfig).toEqual({ thinkingLevel: 'low' });
+    expect(geminiCalls[0].body.generationConfig?.maxOutputTokens).toBe(8192);
     const inlinePart = geminiCalls[0].body.contents?.[0]?.parts?.find((p) => p.inlineData);
     expect(inlinePart?.inlineData?.mimeType).toBe('audio/webm');
     expect(inlinePart?.inlineData?.data).toBe(Buffer.from(rawAudio).toString('base64'));
@@ -629,6 +635,170 @@ describe('PR-4.2 — Gemini Multimodal Gateway, Dual-Switch Anti-Abuse, Edge Cac
     // Even though mock Gemini returned 'pass', Layer-1 double-predicate redline (`are prefer`) MUST keep verdict at 'needs_fix'!
     expect(cetEval.verdict).toBe('needs_fix');
     expect(cetEval.minimalDiff.length).toBeGreaterThan(0);
-    expect(geminiCalls[geminiCalls.length - 1].model).toBe('gemini-2.5-flash');
+    expect(geminiCalls[geminiCalls.length - 1].model).toBe('gemini-3-flash');
+  });
+
+  it('5) returns HTTP 503 JSON (never 502/504) on upstream Gemini failures, resolves 404 model aliases to gemini-3-flash-preview without double-charging quota, and surfaces real cloud error reasons on logged-in fallback', async () => {
+    unbindAuth = bindAiGatewayToCloudAuth({
+      apiBaseUrl: 'https://ielts.204514.xyz',
+      fetchImpl: apiFetch,
+    });
+    const reg = await registerCloudAccount({ account: 'prod_502_fix_user', password: 'Password123!' });
+    await loginCloudAccount({ account: 'prod_502_fix_user', password: 'Password123!' });
+    const dayKey = getBeijingStudyDayKey();
+
+    // (a) Automatic 404 alias fallback: gemini-3-flash -> 404 -> gemini-3-flash-preview -> 200 (1 quota charge total!)
+    const attemptedModels: string[] = [];
+    env.GEMINI_FETCH_IMPL = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      const modelMatch = /\/models\/([^:]+):generateContent/.exec(url);
+      const targetModel = modelMatch ? decodeURIComponent(modelMatch[1]) : 'unknown';
+      const parsedBody = init?.body ? JSON.parse(String(init.body)) : {};
+      attemptedModels.push(targetModel);
+      expect(parsedBody?.generationConfig?.thinkingConfig).toEqual({ thinkingLevel: 'low' });
+      expect(parsedBody?.generationConfig?.thinkingConfig?.thinkingBudget).toBeUndefined();
+
+      if (targetModel === 'gemini-3-flash') {
+        return new Response(
+          JSON.stringify({
+            error: { code: 404, message: 'models/gemini-3-flash is not found for API version v1beta' },
+          }),
+          { status: 404, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      return makeGeminiSuccessResponse({
+        pos: 'v.',
+        contextualZh: '缓解（预览模型自动回退命中）',
+        note: '搭配 mitigate risks',
+      });
+    }) as unknown as typeof fetch;
+
+    const aliasRes = await aiGateway.explainWordInContext({
+      word: 'mitigate',
+      sentence: 'Measures to mitigate congestion.',
+      baseCefr: 'B2',
+    });
+    expect(aliasRes.contextualZh).toContain('预览模型自动回退命中');
+    expect(attemptedModels).toEqual(['gemini-3-flash', 'gemini-3-flash-preview']);
+
+    const usageAfterAlias = env.DB.raw
+      .prepare('SELECT heavy_count, light_count FROM ai_usage WHERE user_id = ? AND day_key = ?')
+      .get(reg.user.userId, dayKey) as { heavy_count: number; light_count: number };
+    expect(usageAfterAlias.light_count).toBe(1);
+
+    // (b) Truncated MAX_TOKENS invalid JSON from Gemini -> aiGuard MUST return HTTP 503 JSON (NEVER 502/504!)
+    // with upstreamStatus, finishReason, and CORS headers intact, and roll back reserved heavy quota!
+    env.GEMINI_FETCH_IMPL = vi.fn(async () => {
+      return new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              finishReason: 'MAX_TOKENS',
+              content: {
+                parts: [{ text: '{"overallScoreLabel": "Band 6.5", "verbatimTranscript": "Well I usually' }],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      );
+    }) as unknown as typeof fetch;
+
+    const raw503Resp = await apiFetch('https://ielts.204514.xyz/api/v1/ai/speaking-eval', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${reg.token}`,
+      },
+      body: JSON.stringify({
+        trackId: 'ielts',
+        partLabel: 'Part 1',
+        promptText: 'Do you take public transport?',
+        transcript: 'Well I usually take the subway every morning.',
+        vadMetrics: {
+          totalDurationSec: 12,
+          voicedDurationSec: 9.5,
+          voicedRatio: 0.79,
+          pauseCountOver350Ms: 2,
+          maxPauseMs: 410,
+        },
+      }),
+    });
+    expect(raw503Resp.status).toBe(503);
+    expect(raw503Resp.headers.get('Access-Control-Allow-Origin')).toBe('https://ielts.204514.xyz');
+    const err503Body = (await raw503Resp.json()) as {
+      error: string;
+      code: string;
+      fallbackToLocal: boolean;
+      upstreamStatus: number;
+      message: string;
+    };
+    expect(err503Body.code).toBe('GEMINI_INVALID_JSON');
+    expect(err503Body.fallbackToLocal).toBe(true);
+    expect(err503Body.upstreamStatus).toBe(502);
+    expect(err503Body.message).toContain('finishReason=MAX_TOKENS');
+
+    const usageAfterRollback = env.DB.raw
+      .prepare('SELECT heavy_count FROM ai_usage WHERE user_id = ? AND day_key = ?')
+      .get(reg.user.userId, dayKey) as { heavy_count: number };
+    expect(usageAfterRollback.heavy_count).toBe(0);
+
+    // (c) Logged-in BackendApiTransport.evaluateSpeaking fallback MUST surface the real cloud error message
+    // and NEVER mislead a logged-in user with "当前未启用直连密钥"!
+    env.GEMINI_FETCH_IMPL = vi.fn(async () => {
+      return new Response(
+        JSON.stringify({
+          error: {
+            code: 400,
+            message: 'User location is not supported for the API use.',
+          },
+        }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
+      );
+    }) as unknown as typeof fetch;
+
+    const fallbackSpeak = await aiGateway.evaluateSpeaking({
+      trackId: 'ielts',
+      partLabel: 'Part 1',
+      promptText: 'Do you take public transport?',
+      transcript: 'Well I usually take the subway every morning to commute.',
+      vadMetrics: {
+        totalDurationSec: 12,
+        voicedDurationSec: 9.5,
+        voicedRatio: 0.79,
+        pauseCountOver350Ms: 2,
+        maxPauseMs: 410,
+      },
+    });
+    expect(fallbackSpeak.feedbackZh).toContain('⚠️ 云端 AI 暂未调通');
+    expect(fallbackSpeak.feedbackZh).toContain('User location is not supported');
+    expect(fallbackSpeak.feedbackZh).not.toContain('当前未启用直连密钥');
+
+    // Even if an outer CDN proxy ever returned a non-JSON HTML 502 page, BackendApiTransport extracts HTTP 502 cleanly
+    const htmlProxyTransport = createBackendApiTransport({
+      baseUrl: 'https://ielts.204514.xyz',
+      getAuthToken: () => reg.token,
+      fetchImpl: (async () =>
+        new Response('<!DOCTYPE html><html><head><title>ielts.204514.xyz | 502: Bad gateway</title></head></html>', {
+          status: 502,
+          headers: { 'Content-Type': 'text/html' },
+        })) as unknown as typeof fetch,
+      fallbackToLocalOnOffline: true,
+    });
+    const htmlFallbackSpeak = await htmlProxyTransport.evaluateSpeaking!({
+      trackId: 'ielts',
+      partLabel: 'Part 1',
+      promptText: 'Do you take public transport?',
+      transcript: 'Well I usually take the subway every morning to commute.',
+      vadMetrics: {
+        totalDurationSec: 12,
+        voicedDurationSec: 9.5,
+        voicedRatio: 0.79,
+        pauseCountOver350Ms: 2,
+        maxPauseMs: 410,
+      },
+    });
+    expect(htmlFallbackSpeak.feedbackZh).toContain('502');
+    expect(htmlFallbackSpeak.feedbackZh).not.toContain('当前未启用直连密钥');
   });
 });

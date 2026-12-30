@@ -86,6 +86,7 @@ export interface AiWritingEvalResult {
   rubricId: TrackSkillSpec['rubricId'];
   overallScoreLabel: string;
   essayReview?: AiEssayReview;
+  feedbackZh?: string;
   dimensions: Array<{
     id: string;
     labelZh: string;
@@ -1113,13 +1114,57 @@ export const BACKEND_AI_HEAVY_TIMEOUT_MS = 35_000;
 export class BackendApiHttpError extends Error {
   readonly status: number;
   readonly code: string;
+  readonly detail: string;
 
-  constructor(status: number, code: string, message: string) {
+  constructor(status: number, code: string, message: string, detail: string = '') {
     super(message);
     this.name = 'BackendApiHttpError';
     this.status = status;
     this.code = code;
+    this.detail = detail;
   }
+}
+
+export function formatCloudFallbackNotice(err: unknown): string {
+  let reason = '网络请求异常';
+  if (err instanceof BackendApiHttpError) {
+    const cleanDetail = err.detail.trim();
+    const hasNamedCode = Boolean(err.code && err.code !== `HTTP_${err.status}`);
+    if (cleanDetail && hasNamedCode && !cleanDetail.includes(err.code)) {
+      reason = `${err.code}: ${cleanDetail}`;
+    } else if (cleanDetail) {
+      reason = cleanDetail;
+    } else if (hasNamedCode) {
+      reason = `${err.code} (HTTP ${err.status})`;
+    } else {
+      reason = `HTTP ${err.status}`;
+    }
+  } else if (err instanceof Error) {
+    if (err.name === 'AbortError' || /abort|timed?\s*out/i.test(err.message)) {
+      reason = '云端请求超时';
+    } else if (err.message.trim()) {
+      reason = err.message.trim();
+    }
+  } else if (err) {
+    reason = String(err).trim() || reason;
+  }
+  if (reason.length > 180) {
+    reason = `${reason.slice(0, 177)}...`;
+  }
+  return `⚠️ 云端 AI 暂未调通（${reason}），已自动回退本地诊断：`;
+}
+
+function applyLoggedInFallbackText(text: string, err: unknown): string {
+  const notice = formatCloudFallbackNotice(err);
+  const cleaned = text
+    .replace(/当前未启用直连密钥[，,。；;]?\s*/g, '')
+    .replace(/未启用直连\s*API\s*Key[，,。；;]?\s*/gi, '')
+    .replace(/且未配置直连密钥/g, '')
+    .trim();
+  if (cleaned.startsWith('⚠️ 云端 AI 暂未调通')) {
+    return cleaned;
+  }
+  return cleaned ? `${notice}${cleaned}` : notice.replace(/：$/, '。');
 }
 
 export interface BackendApiTransportOptions {
@@ -1209,17 +1254,35 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
           ) {
             errCode = 'MEDIA_NOT_FOUND';
           }
-          if (typeof errData.message === 'string' && errData.message) {
-            errDetail = errData.message;
+          if (typeof errData.message === 'string' && errData.message.trim()) {
+            errDetail = errData.message.trim();
+          } else if (typeof (errData as { upstreamStatus?: unknown }).upstreamStatus === 'number') {
+            errDetail = `upstream HTTP ${(errData as { upstreamStatus: number }).upstreamStatus}`;
           }
         }
       } catch {
-        // Non-JSON error body
+        // Non-JSON error body (e.g. edge proxy HTML 502/504)
+        try {
+          const rawText = (await resp.clone().text()).trim();
+          const titleMatch = /<title>([^<]{1,90})<\/title>/i.exec(rawText);
+          if (titleMatch?.[1]?.trim()) {
+            errDetail = `HTTP ${resp.status} (${titleMatch[1].trim()})`;
+          } else if (/<!doctype html|<html/i.test(rawText)) {
+            errDetail = `HTTP ${resp.status} (网关非 JSON 响应)`;
+          } else if (rawText) {
+            errDetail = rawText.slice(0, 160);
+          } else {
+            errDetail = `HTTP ${resp.status}`;
+          }
+        } catch {
+          errDetail = `HTTP ${resp.status}`;
+        }
       }
       throw new BackendApiHttpError(
         resp.status,
         errCode,
-        `BackendApiTransport HTTP ${resp.status} (${errCode}) on ${path}${errDetail ? `: ${errDetail}` : ''}`
+        `BackendApiTransport HTTP ${resp.status} (${errCode}) on ${path}${errDetail ? `: ${errDetail}` : ''}`,
+        errDetail
       );
     }
     return (await resp.json()) as T;
@@ -1229,6 +1292,7 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
     transportId: 'backend_api_v1',
 
     async evaluateSentenceOrTranslation(req) {
+      const hasAuthToken = Boolean(options.getAuthToken?.()?.trim());
       try {
         const timeoutMs =
           req.mode === 'cet_paragraph_translation' ? heavyTimeoutMs : lightTimeoutMs;
@@ -1276,18 +1340,48 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
         };
       } catch (err) {
         if (allowFallback && localFallback.evaluateSentenceOrTranslation) {
-          return await localFallback.evaluateSentenceOrTranslation(req);
+          const fallbackRes = await localFallback.evaluateSentenceOrTranslation(req);
+          if (!hasAuthToken) return fallbackRes;
+          return {
+            ...fallbackRes,
+            feedbackZh: applyLoggedInFallbackText(fallbackRes.feedbackZh, err),
+          };
         }
         throw err;
       }
     },
 
     async evaluateWriting(req) {
+      const hasAuthToken = Boolean(options.getAuthToken?.()?.trim());
       try {
         return await postJson<AiWritingEvalResult>('/api/v1/ai/writing-eval', req, heavyTimeoutMs);
       } catch (err) {
         if (allowFallback && localFallback.evaluateWriting) {
-          return await localFallback.evaluateWriting(req);
+          try {
+            const fallbackRes = await localFallback.evaluateWriting(req);
+            if (!hasAuthToken) return fallbackRes;
+            return {
+              ...fallbackRes,
+              feedbackZh: applyLoggedInFallbackText(
+                fallbackRes.feedbackZh || '已自动切换本地直连模型完成批改。',
+                err
+              ),
+            };
+          } catch (fallbackErr) {
+            if (hasAuthToken && fallbackErr instanceof TutorFallbackRequiredError) {
+              throw new TutorFallbackRequiredError(
+                'api_error',
+                applyLoggedInFallbackText(
+                  fallbackErr.kind === 'unconfigured'
+                    ? '可使用免 Key 剪贴板批改指令完成外部精批。'
+                    : fallbackErr.message,
+                  err
+                ),
+                fallbackErr.clipboardPrompt
+              );
+            }
+            throw fallbackErr;
+          }
         }
         throw err;
       }
@@ -1298,6 +1392,7 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
       if (isAcousticSilenceBlocked(req.vadMetrics)) {
         return buildAcousticSilenceBlockedResult(req);
       }
+      const hasAuthToken = Boolean(options.getAuthToken?.()?.trim());
       try {
         const { audioBlob, remoteAudioKey, ...serializable } = req;
         const payload: Record<string, unknown> = {
@@ -1386,13 +1481,19 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
         };
       } catch (err) {
         if (allowFallback && localFallback.evaluateSpeaking) {
-          return await localFallback.evaluateSpeaking(req);
+          const fallbackRes = await localFallback.evaluateSpeaking(req);
+          if (!hasAuthToken) return fallbackRes;
+          return {
+            ...fallbackRes,
+            feedbackZh: applyLoggedInFallbackText(fallbackRes.feedbackZh, err),
+          };
         }
         throw err;
       }
     },
 
     async askContextualTutor(req) {
+      const hasAuthToken = Boolean(options.getAuthToken?.()?.trim());
       try {
         return await postJson<{ answer: string; sourceLabel: string }>(
           '/api/v1/ai/tutor',
@@ -1401,7 +1502,28 @@ export function createBackendApiTransport(options: BackendApiTransportOptions): 
         );
       } catch (err) {
         if (allowFallback && localFallback.askContextualTutor) {
-          return await localFallback.askContextualTutor(req);
+          try {
+            const fallbackRes = await localFallback.askContextualTutor(req);
+            if (!hasAuthToken) return fallbackRes;
+            return {
+              ...fallbackRes,
+              answer: applyLoggedInFallbackText(fallbackRes.answer, err),
+            };
+          } catch (fallbackErr) {
+            if (hasAuthToken && fallbackErr instanceof TutorFallbackRequiredError) {
+              throw new TutorFallbackRequiredError(
+                'api_error',
+                applyLoggedInFallbackText(
+                  fallbackErr.kind === 'unconfigured'
+                    ? '可复制下方指令到外部 AI 获取解答。'
+                    : fallbackErr.message,
+                  err
+                ),
+                fallbackErr.clipboardPrompt
+              );
+            }
+            throw fallbackErr;
+          }
         }
         throw err;
       }

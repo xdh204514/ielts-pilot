@@ -655,8 +655,8 @@ export function createMockCloudflareEnv(
     AI_DAILY_LIGHT_LIMIT: '80',
     AI_MONTHLY_BUDGET_USD: '90',
     MAX_USER_AUDIO_BYTES: '262144000',
-    GEMINI_LIGHT_MODEL: 'gemini-2.5-flash-lite',
-    GEMINI_HEAVY_MODEL: 'gemini-2.5-flash',
+    GEMINI_LIGHT_MODEL: 'gemini-3-flash',
+    GEMINI_HEAVY_MODEL: 'gemini-3-flash',
     ...overrides,
     edgeCache,
     installGlobalCaches() {

@@ -1,8 +1,13 @@
-// Pure Web/Edge Gemini 2.5 REST API client, cost estimator, and safe audio base64 helpers.
+// Pure Web/Edge Gemini 3 REST API client, cost estimator, and safe audio base64 helpers.
 // Zero Node-only imports so this runs identically on Cloudflare Workers and Node 22+.
 
-export const DEFAULT_LIGHT_MODEL = 'gemini-2.5-flash-lite';
-export const DEFAULT_HEAVY_MODEL = 'gemini-2.5-flash';
+export const DEFAULT_LIGHT_MODEL = 'gemini-3-flash';
+export const DEFAULT_HEAVY_MODEL = 'gemini-3-flash';
+export const GEMINI_FALLBACK_MODELS = [
+  'gemini-3-flash',
+  'gemini-3-flash-preview',
+  'gemini-3.5-flash-lite',
+];
 export const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 export const MAX_AUDIO_BYTES = 15 * 1024 * 1024; // 15 MB
 export const GEMINI_TIMEOUT_MS = 30_000; // 30s upstream timeout
@@ -223,6 +228,77 @@ function stripJsonCodeFences(rawText) {
   return fenced ? fenced[1].trim() : trimmed;
 }
 
+function tryRepairAndParseJson(rawText) {
+  const stripped = stripJsonCodeFences(rawText).replace(/^\uFEFF/, '').trim();
+  try {
+    return JSON.parse(stripped);
+  } catch {
+    // Continue to substring extraction & lightweight repair
+  }
+
+  const candidates = [stripped];
+  const firstBrace = stripped.indexOf('{');
+  const lastBrace = stripped.lastIndexOf('}');
+  const firstBracket = stripped.indexOf('[');
+  const lastBracket = stripped.lastIndexOf(']');
+
+  if (
+    firstBracket !== -1 &&
+    lastBracket > firstBracket &&
+    (firstBrace === -1 || firstBracket < firstBrace)
+  ) {
+    candidates.push(stripped.slice(firstBracket, lastBracket + 1));
+  }
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    candidates.push(stripped.slice(firstBrace, lastBrace + 1));
+  }
+
+  for (const cand of candidates) {
+    try {
+      return JSON.parse(cand);
+    } catch {
+      const repaired = cand.replace(/,\s*([}\]])/g, '$1');
+      if (repaired !== cand) {
+        try {
+          return JSON.parse(repaired);
+        } catch {
+          // keep trying remaining candidates
+        }
+      }
+    }
+  }
+
+  throw new Error('UNPARSEABLE_JSON');
+}
+
+function buildModelFallbackChain(primaryModel) {
+  const chain = [primaryModel];
+  for (const candidate of GEMINI_FALLBACK_MODELS) {
+    if (!chain.includes(candidate)) {
+      chain.push(candidate);
+    }
+  }
+  return chain;
+}
+
+function buildDefaultThinkingConfig(targetModel) {
+  const lower = String(targetModel || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^models\//, '');
+  if (lower.startsWith('gemini-3')) {
+    return { thinkingLevel: 'low' };
+  }
+  return undefined;
+}
+
+function isThinkingConfigBadRequest(status, rawOrParsedErr) {
+  if (status !== 400) return false;
+  return /thinkingConfig|thinking_config|thinkingLevel|thinking_level|thinkingBudget|thinking_budget|Unknown name/i.test(
+    String(rawOrParsedErr || '')
+  );
+}
+
 /**
  * Calls the Gemini REST `generateContent` endpoint.
  * Supports optional `env.GEMINI_FETCH_IMPL` or explicit `fetchImpl` for isolated unit tests.
@@ -233,9 +309,11 @@ function stripJsonCodeFences(rawText) {
  * @param {string} [params.systemInstruction]
  * @param {Array<Record<string, any>>} params.parts
  * @param {Record<string, any>} [params.responseSchema]
+ * @param {Record<string, any> | null} [params.thinkingConfig]
  * @param {number} [params.temperature=0.2]
  * @param {number} [params.maxOutputTokens=1024]
  * @param {boolean} [params.hasAudioInput=false]
+ * @param {number} [params.timeoutMs=GEMINI_TIMEOUT_MS]
  * @param {typeof fetch} [params.fetchImpl]
  * @param {Record<string, any>} [params.env]
  */
@@ -245,6 +323,7 @@ export async function callGeminiGenerateContent({
   systemInstruction,
   parts,
   responseSchema,
+  thinkingConfig,
   temperature = 0.2,
   maxOutputTokens = 1024,
   hasAudioInput = false,
@@ -269,86 +348,89 @@ export async function callGeminiGenerateContent({
     throw new GeminiUpstreamError(500, 'No fetch implementation available', 'GEMINI_FETCH_MISSING');
   }
 
-  const endpoint = `${GEMINI_API_BASE}/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
-
-  const generationConfig = {
-    temperature,
-    maxOutputTokens,
-    ...(responseSchema
-      ? {
-          responseMimeType: 'application/json',
-          responseSchema,
-        }
-      : {}),
-  };
-
-  const payload = {
-    ...(systemInstruction
-      ? { systemInstruction: { parts: [{ text: systemInstruction }] } }
-      : {}),
-    contents: [{ role: 'user', parts }],
-    generationConfig,
-  };
-
   const effectiveTimeoutMs =
     typeof timeoutMs === 'number' && Number.isFinite(timeoutMs) && timeoutMs > 0
       ? timeoutMs
       : GEMINI_TIMEOUT_MS;
-  const controller = new AbortController();
-  let timedOut = false;
-  let timerId = null;
-  const timeoutPromise = new Promise((_, reject) => {
-    timerId = setTimeout(() => {
-      timedOut = true;
-      controller.abort(new Error(`Gemini request timed out after ${effectiveTimeoutMs}ms`));
-      reject(
-        new GeminiUpstreamError(
+
+  const invokeOnce = async (targetModel, resolvedThinkingConfig) => {
+    const endpoint = `${GEMINI_API_BASE}/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+    const generationConfig = {
+      temperature,
+      maxOutputTokens,
+      ...(responseSchema
+        ? {
+            responseMimeType: 'application/json',
+            responseSchema,
+          }
+        : {}),
+      ...(resolvedThinkingConfig ? { thinkingConfig: resolvedThinkingConfig } : {}),
+    };
+
+    const payload = {
+      ...(systemInstruction
+        ? { systemInstruction: { parts: [{ text: systemInstruction }] } }
+        : {}),
+      contents: [{ role: 'user', parts }],
+      generationConfig,
+    };
+
+    const controller = new AbortController();
+    let timedOut = false;
+    let timerId = null;
+    const timeoutPromise = new Promise((_, reject) => {
+      timerId = setTimeout(() => {
+        timedOut = true;
+        controller.abort(new Error(`Gemini request timed out after ${effectiveTimeoutMs}ms`));
+        reject(
+          new GeminiUpstreamError(
+            504,
+            `Gemini request timed out after ${effectiveTimeoutMs}ms`,
+            'GEMINI_TIMEOUT'
+          )
+        );
+      }, effectiveTimeoutMs);
+    });
+
+    try {
+      const fetchPromise = Promise.resolve().then(() =>
+        fetcher(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        })
+      );
+      fetchPromise.catch(() => {});
+      return await Promise.race([fetchPromise, timeoutPromise]);
+    } catch (err) {
+      if (err instanceof GeminiUpstreamError) {
+        throw err;
+      }
+      if (timedOut || controller.signal.aborted || (err && err.name === 'AbortError')) {
+        throw new GeminiUpstreamError(
           504,
           `Gemini request timed out after ${effectiveTimeoutMs}ms`,
           'GEMINI_TIMEOUT'
-        )
-      );
-    }, effectiveTimeoutMs);
-  });
-
-  let resp;
-  try {
-    const fetchPromise = Promise.resolve().then(() =>
-      fetcher(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-      })
-    );
-    fetchPromise.catch(() => {});
-    resp = await Promise.race([fetchPromise, timeoutPromise]);
-  } catch (err) {
-    if (err instanceof GeminiUpstreamError) {
-      throw err;
-    }
-    if (timedOut || controller.signal.aborted || (err && err.name === 'AbortError')) {
+        );
+      }
       throw new GeminiUpstreamError(
-        504,
-        `Gemini request timed out after ${effectiveTimeoutMs}ms`,
-        'GEMINI_TIMEOUT'
+        502,
+        `Gemini network request failed: ${err instanceof Error ? err.message : String(err)}`,
+        'GEMINI_NETWORK_ERROR'
       );
+    } finally {
+      if (timerId !== null) {
+        clearTimeout(timerId);
+      }
     }
-    throw new GeminiUpstreamError(
-      502,
-      `Gemini network request failed: ${err instanceof Error ? err.message : String(err)}`,
-      'GEMINI_NETWORK_ERROR'
-    );
-  } finally {
-    if (timerId !== null) {
-      clearTimeout(timerId);
-    }
-  }
+  };
 
-  if (!resp.ok) {
+  const readUpstreamErrorDetail = async (resp) => {
     let errDetail = `Gemini upstream HTTP ${resp.status}`;
+    let rawErr = '';
     try {
-      const rawErr = await resp.text();
+      rawErr = await resp.text();
       if (rawErr) {
         try {
           const parsedErr = JSON.parse(rawErr);
@@ -365,7 +447,55 @@ export async function callGeminiGenerateContent({
     } catch {
       // keep default errDetail
     }
-    throw new GeminiUpstreamError(resp.status, errDetail, 'GEMINI_UPSTREAM_ERROR');
+    return { errDetail, rawErr };
+  };
+
+  const modelChain = buildModelFallbackChain(cleanModel);
+  let resp = null;
+  let activeModel = cleanModel;
+  let last404Detail = '';
+
+  for (const candidateModel of modelChain) {
+    activeModel = candidateModel;
+    const candidateThinking =
+      thinkingConfig === null
+        ? undefined
+        : thinkingConfig !== undefined
+          ? thinkingConfig
+          : buildDefaultThinkingConfig(candidateModel);
+
+    resp = await invokeOnce(candidateModel, candidateThinking);
+
+    if (!resp.ok && candidateThinking && resp.status === 400) {
+      const { errDetail, rawErr } = await readUpstreamErrorDetail(resp);
+      if (isThinkingConfigBadRequest(resp.status, `${errDetail} ${rawErr}`)) {
+        resp = await invokeOnce(candidateModel, undefined);
+      } else {
+        throw new GeminiUpstreamError(resp.status, errDetail, 'GEMINI_UPSTREAM_ERROR');
+      }
+    }
+
+    if (resp.status === 404) {
+      const { errDetail } = await readUpstreamErrorDetail(resp);
+      last404Detail = errDetail;
+      resp = null;
+      continue;
+    }
+
+    if (!resp.ok) {
+      const { errDetail } = await readUpstreamErrorDetail(resp);
+      throw new GeminiUpstreamError(resp.status, errDetail, 'GEMINI_UPSTREAM_ERROR');
+    }
+
+    break;
+  }
+
+  if (!resp) {
+    throw new GeminiUpstreamError(
+      404,
+      last404Detail || `Gemini model ${cleanModel} returned HTTP 404`,
+      'GEMINI_UPSTREAM_ERROR'
+    );
   }
 
   let data;
@@ -374,6 +504,12 @@ export async function callGeminiGenerateContent({
   } catch {
     throw new GeminiUpstreamError(502, 'Gemini returned non-JSON response body', 'GEMINI_INVALID_JSON');
   }
+
+  const finishReason =
+    typeof data?.candidates?.[0]?.finishReason === 'string'
+      ? data.candidates[0].finishReason.trim()
+      : '';
+  const finishSuffix = finishReason ? ` (finishReason=${finishReason})` : '';
 
   const candidateParts = data?.candidates?.[0]?.content?.parts;
   const text = Array.isArray(candidateParts)
@@ -385,30 +521,34 @@ export async function callGeminiGenerateContent({
     : '';
 
   if (!text) {
-    throw new GeminiUpstreamError(502, 'Gemini returned empty candidate text', 'GEMINI_EMPTY_RESPONSE');
+    throw new GeminiUpstreamError(
+      502,
+      `Gemini returned empty candidate text${finishSuffix}`,
+      'GEMINI_EMPTY_RESPONSE'
+    );
   }
 
   let parsedJson = null;
   if (responseSchema) {
     try {
-      parsedJson = JSON.parse(stripJsonCodeFences(text));
+      parsedJson = tryRepairAndParseJson(text);
     } catch {
       throw new GeminiUpstreamError(
         502,
-        'Gemini response could not be parsed as structured JSON',
+        `Gemini response could not be parsed as structured JSON${finishSuffix}`,
         'GEMINI_INVALID_JSON'
       );
     }
   }
 
   const usageMetadata = data?.usageMetadata || null;
-  const estimatedUsd = estimateGeminiCostUsd(cleanModel, usageMetadata, hasAudioInput);
+  const estimatedUsd = estimateGeminiCostUsd(activeModel, usageMetadata, hasAudioInput);
 
   return {
     text,
     parsedJson,
     usageMetadata,
     estimatedUsd,
-    model: cleanModel,
+    model: activeModel,
   };
 }

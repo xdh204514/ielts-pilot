@@ -172,7 +172,7 @@ export async function onRequestPost(context) {
         parts: [{ text: `请拆解以下错题笔记：\n${data.rawText}` }],
         responseSchema: SPLIT_EXAM_NOTES_SCHEMA,
         temperature: 0.15,
-        maxOutputTokens: 2048,
+        maxOutputTokens: 4096,
         hasAudioInput: false,
         env,
       });

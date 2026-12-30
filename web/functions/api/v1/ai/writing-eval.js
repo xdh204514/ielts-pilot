@@ -280,7 +280,7 @@ export async function onRequestPost(context) {
         parts: [{ text: promptParts.join('\n\n') }],
         responseSchema: buildWritingSchema(hasPriorDraft),
         temperature: 0.2,
-        maxOutputTokens: 2048,
+        maxOutputTokens: 8192,
         hasAudioInput: false,
         env,
       });

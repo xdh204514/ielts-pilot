@@ -387,15 +387,16 @@ export async function runAiGuardedHandler(context, optionsOrResolver, executor) 
       // best-effort rollback on upstream failure
     }
     if (err instanceof GeminiUpstreamError) {
-      const httpStatus = err.status === 503 || err.status === 504 ? err.status : 502;
+      const errCode = err.code || 'GEMINI_UPSTREAM_ERROR';
       return jsonResponse(
         {
-          error: err.code || 'GEMINI_UPSTREAM_ERROR',
+          error: errCode,
+          code: errCode,
           fallbackToLocal: true,
           upstreamStatus: err.status,
           message: err.message,
         },
-        httpStatus,
+        503,
         corsOrigin,
         refreshedToken ? { 'X-Auth-Refreshed-Token': refreshedToken } : {}
       );
@@ -403,10 +404,11 @@ export async function runAiGuardedHandler(context, optionsOrResolver, executor) 
     return jsonResponse(
       {
         error: 'AI_GATEWAY_ERROR',
+        code: 'AI_GATEWAY_ERROR',
         fallbackToLocal: true,
         message: err instanceof Error ? err.message : 'AI gateway execution failed',
       },
-      502,
+      503,
       corsOrigin,
       refreshedToken ? { 'X-Auth-Refreshed-Token': refreshedToken } : {}
     );

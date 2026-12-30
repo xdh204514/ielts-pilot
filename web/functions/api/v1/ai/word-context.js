@@ -94,7 +94,7 @@ export async function onRequestPost(context) {
         parts: [{ text: `目标词：${data.word}\n所在原句：${data.sentence}` }],
         responseSchema: WORD_CONTEXT_SCHEMA,
         temperature: 0.15,
-        maxOutputTokens: 300,
+        maxOutputTokens: 1024,
         hasAudioInput: false,
         env,
       });
