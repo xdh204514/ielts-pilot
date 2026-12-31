@@ -80,6 +80,9 @@ export class Spring {
     if (boostVelocity !== 0) this.v += boostVelocity;
     if (Math.abs(this.target - this.x) > 0.05 || Math.abs(this.v) > 0.5) {
       this.settled = false; subscribers.add(this); ensureLoop();
+    } else if (!this.settled || this.x !== this.target) {
+      this.x = this.target; this.v = 0; this.settled = true;
+      subscribers.delete(this); this.onChange?.(this.x, true);
     }
   }
 

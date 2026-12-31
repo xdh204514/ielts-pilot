@@ -19,8 +19,9 @@ import {
  */
 export * from './FluidMotionCore';
 
-/** Recursively strips id / data-* / role / tabindex / name / for / aria-relations so clones never leak selectors. */
+/** Recursively strips nested ghosts + id / data-* / role / tabindex / name / for / aria-relations so clones never leak selectors. */
 export function sanitizeGhostNode(root: Element): void {
+  root.querySelectorAll('.liquid-ghost-layer').forEach((g) => g.remove());
   const all: Element[] = [root, ...Array.from(root.querySelectorAll('*'))];
   for (const el of all) {
     for (const attr of Array.from(el.attributes)) {
@@ -103,6 +104,14 @@ export const HydraulicCollapse: React.FC<HydraulicCollapseProps> = (props) => (
 export interface LiquidMorphBoxProps {
   stageKey: string;
   direction?: 1 | -1 | 0;
+  /** Glide axis: 'x' for horizontal tab/drill rails (default), 'y' for vertical unit/catalog rails. */
+  axis?: 'x' | 'y';
+  /**
+   * Enable SPRING_PRESETS.shell (420, 38) + ResizeObserver height breathing ONLY on self-contained
+   * bordered card shells (e.g. MasteryUnitPlayer's .surface-card). Keep false (default) on transparent
+   * outer page wrappers so ancestors of `position: sticky` sidebars never receive `overflow: hidden`.
+   */
+  animateHeight?: boolean;
   className?: string;
   innerClassName?: string;
   children?: React.ReactNode;
@@ -116,23 +125,49 @@ class LiquidMorphBoxAnimated extends React.Component<LiquidMorphBoxProps> {
   private lastHeight = 0;
   private ro: ResizeObserver | null = null;
   private liveAnim: Animation | null = null;
-  private spring = new Spring(0, SPRING_PRESETS.shell, (x, settled) => this.applyHeight(x, settled));
+  private ghosts = new Set<HTMLElement>();
+  private spring = new Spring(0, SPRING_PRESETS.shell, () => this.syncShellStyle());
 
   componentDidMount(): void {
+    this.syncHeightObserver();
+  }
+
+  componentWillUnmount(): void {
+    this.detachHeightObserver();
+    this.spring.stop();
+    this.liveAnim?.cancel();
+    this.ghosts.clear();
+  }
+
+  private syncHeightObserver(): void {
     const live = this.liveRef.current;
-    if (!live) return;
+    if (!live || !this.props.animateHeight) {
+      this.detachHeightObserver();
+      return;
+    }
     this.lastHeight = live.offsetHeight;
     this.spring.snap(this.lastHeight);
-    if (typeof ResizeObserver === 'function') {
+    if (!this.ro && typeof ResizeObserver === 'function') {
       this.ro = new ResizeObserver(() => this.handleResize());
       this.ro.observe(live);
     }
   }
 
-  componentWillUnmount(): void {
+  private detachHeightObserver(): void {
     this.ro?.disconnect();
-    this.spring.stop();
-    this.liveAnim?.cancel();
+    this.ro = null;
+    const shell = this.shellRef.current;
+    if (shell) {
+      shell.style.height = '';
+      shell.style.overflow = '';
+    }
+  }
+
+  private releaseGhost(g: HTMLElement): void {
+    if (this.ghosts.delete(g)) {
+      g.remove();
+      this.syncShellStyle();
+    }
   }
 
   getSnapshotBeforeUpdate(prevProps: LiquidMorphBoxProps): HTMLElement | null {
@@ -142,41 +177,56 @@ class LiquidMorphBoxAnimated extends React.Component<LiquidMorphBoxProps> {
   }
 
   componentDidUpdate(prevProps: LiquidMorphBoxProps, _s: unknown, ghost: HTMLElement | null): void {
+    if (prevProps.animateHeight !== this.props.animateHeight) {
+      this.syncHeightObserver();
+    }
     if (!ghost || prevProps.stageKey === this.props.stageKey) return;
     const shell = this.shellRef.current;
     const live = this.liveRef.current;
     if (!shell || !live) return;
     const dir = this.props.direction ?? 0;
+    const axis = this.props.axis ?? 'x';
+    const travel = axis === 'y' ? 20 : 24;
+    const outX = axis === 'x' && dir !== 0 ? -dir * travel : 0;
+    const outY = axis === 'y' ? (dir === 0 ? -12 : -dir * travel) : dir === 0 ? -12 : 0;
+    const inX = axis === 'x' && dir !== 0 ? dir * travel : 0;
+    const inY = axis === 'y' ? (dir === 0 ? 12 : dir * travel) : dir === 0 ? 12 : 0;
 
     sanitizeGhostNode(ghost);
     ghost.className = `${this.props.innerClassName ?? ''} liquid-ghost-layer pointer-events-none`;
     ghost.style.cssText = 'position:absolute;top:0;left:0;right:0;pointer-events:none;will-change:transform,opacity,filter;';
-    const ghosts = shell.querySelectorAll(':scope > .liquid-ghost-layer');
-    if (ghosts.length >= MAX_GHOSTS) ghosts[0].remove();
+    if (this.ghosts.size >= MAX_GHOSTS) {
+      const oldest = this.ghosts.values().next().value;
+      if (oldest) this.releaseGhost(oldest);
+    }
+    this.ghosts.add(ghost);
     shell.appendChild(ghost);
 
-    const offX = dir === 0 ? 0 : -dir * 22;
-    const offY = dir === 0 ? -12 : 0;
     if (canAnimate(ghost)) {
       const anim = ghost.animate(
         [
           { opacity: 1, transform: 'translate3d(0,0,0) scale(1)', filter: 'blur(0px)' },
-          { opacity: 0, transform: `translate3d(${offX}px, ${offY}px, 0) scale(0.982)`, filter: 'blur(4px)' },
+          { opacity: 0, transform: `translate3d(${outX}px, ${outY}px, 0) scale(0.978)`, filter: 'blur(4px)' },
         ],
-        { duration: 190, easing: FLUID_EASE, fill: 'forwards' }
+        { duration: 195, easing: FLUID_EASE, fill: 'forwards' }
       );
-      anim.onfinish = () => ghost.remove();
-      anim.oncancel = () => ghost.remove();
+      anim.onfinish = () => this.releaseGhost(ghost);
+      anim.oncancel = () => this.releaseGhost(ghost);
     } else {
-      (ghost as HTMLElement).remove();
+      this.releaseGhost(ghost);
     }
 
-    // Shell height breathes from its current visual height to the new content height.
-    const fromH = this.spring.settled ? this.lastHeight : this.spring.x;
-    if (this.spring.settled) this.spring.x = fromH;
-    this.lastHeight = live.offsetHeight;
-    this.applyHeight(fromH, false);
-    this.spring.setTarget(this.lastHeight);
+    if (this.props.animateHeight) {
+      // Card shell height breathes from its current visual height to the new content height.
+      const fromH = this.spring.settled ? this.lastHeight : this.spring.x;
+      const nextH = live.offsetHeight;
+      this.lastHeight = nextH;
+      if (Math.abs(nextH - fromH) > 0.5 || !this.spring.settled) {
+        if (this.spring.settled) this.spring.x = fromH;
+        this.spring.setTarget(nextH);
+      }
+      this.syncShellStyle();
+    }
 
     this.liveAnim?.cancel();
     if (canAnimate(live)) {
@@ -184,12 +234,12 @@ class LiquidMorphBoxAnimated extends React.Component<LiquidMorphBoxProps> {
         [
           {
             opacity: 0,
-            transform: `translate3d(${dir === 0 ? 0 : dir * 22}px, ${dir === 0 ? 12 : 0}px, 0) scale(0.988)`,
+            transform: `translate3d(${inX}px, ${inY}px, 0) scale(0.985)`,
             filter: 'blur(4px)',
           },
           { opacity: 1, transform: 'translate3d(0,0,0) scale(1)', filter: 'blur(0px)' },
         ],
-        { duration: 260, easing: FLUID_EASE, fill: 'both' }
+        { duration: 265, easing: FLUID_EASE, fill: 'both' }
       );
       const done = this.liveAnim;
       done.onfinish = () => {
@@ -200,33 +250,39 @@ class LiquidMorphBoxAnimated extends React.Component<LiquidMorphBoxProps> {
   }
 
   private handleResize(): void {
+    if (!this.props.animateHeight) return;
     const live = this.liveRef.current;
     if (!live) return;
     const h = live.offsetHeight;
     if (Math.abs(h - this.lastHeight) < 0.5) return;
     if (this.spring.settled) {
       this.spring.x = this.lastHeight;
-      this.applyHeight(this.lastHeight, false);
     }
     this.lastHeight = h;
     this.spring.setTarget(h);
+    this.syncShellStyle();
   }
 
-  private applyHeight(x: number, settled: boolean): void {
+  private syncShellStyle(): void {
     const shell = this.shellRef.current;
-    if (!shell) return;
-    if (settled) {
-      shell.style.height = '';
-      shell.style.overflow = '';
-    } else {
-      shell.style.height = `${x.toFixed(1)}px`;
+    if (!shell || !this.props.animateHeight) return;
+    if (!this.spring.settled) {
+      shell.style.height = `${this.spring.x.toFixed(1)}px`;
       shell.style.overflow = 'hidden';
+    } else {
+      shell.style.height = '';
+      shell.style.overflow = this.ghosts.size > 0 ? 'hidden' : '';
     }
   }
 
   render(): React.ReactNode {
     return (
-      <div ref={this.shellRef} className={`relative ${this.props.className ?? ''}`} data-liquid-morph-box="true">
+      <div
+        ref={this.shellRef}
+        className={`relative [overflow-anchor:none] ${this.props.className ?? ''}`}
+        data-liquid-morph-box="true"
+        data-liquid-animate-height={this.props.animateHeight ? 'true' : undefined}
+      >
         <div ref={this.liveRef} className={this.props.innerClassName}>
           {this.props.children}
         </div>
@@ -238,7 +294,11 @@ class LiquidMorphBoxAnimated extends React.Component<LiquidMorphBoxProps> {
 export const LiquidMorphBox: React.FC<LiquidMorphBoxProps> = (props) => {
   if (isTestRuntime()) {
     return (
-      <div className={props.className} data-liquid-morph-box="true">
+      <div
+        className={`relative [overflow-anchor:none] ${props.className ?? ''}`}
+        data-liquid-morph-box="true"
+        data-liquid-animate-height={props.animateHeight ? 'true' : undefined}
+      >
         <div className={props.innerClassName}>{props.children}</div>
       </div>
     );

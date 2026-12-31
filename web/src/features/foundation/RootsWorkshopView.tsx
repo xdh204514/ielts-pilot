@@ -264,15 +264,25 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
     [upgradedV10Family]
   );
 
-  // Reset anti-spoiler states when family or drill changes
-  useEffect(() => {
+  // Synchronously reset anti-spoiler states when family changes (single-render commit + directional glide)
+  const [rootSync, setRootSync] = useState<{ rootId: string; idx: number; dir: 1 | -1 | 0 }>(() => ({
+    rootId: activeFamily?.rootId ?? '',
+    idx: 0,
+    dir: 0,
+  }));
+  const currentFamilyIdx = activeFamily
+    ? Math.max(0, filteredFamilies.findIndex((f) => f.rootId === activeFamily.rootId))
+    : 0;
+  if ((activeFamily?.rootId ?? '') !== rootSync.rootId) {
+    const nextDir: 1 | -1 | 0 = !rootSync.rootId ? 0 : currentFamilyIdx >= rootSync.idx ? 1 : -1;
+    setRootSync({ rootId: activeFamily?.rootId ?? '', idx: currentFamilyIdx, dir: nextDir });
     setDrillIdx(0);
     setShowHint(false);
     setSelectedOpt(null);
     setDrillScores({});
     setV10Cursor(0);
     setV10RetryRound(0);
-  }, [activeFamily?.rootId]);
+  }
 
   useEffect(() => {
     setShowHint(false);
@@ -578,7 +588,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
 
       <div className="grid grid-cols-1 md:grid-cols-[256px_minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)] gap-4 items-start">
         {/* Left Family Rail */}
-        <div className="md:sticky md:top-4 rounded-2xl surface-card max-h-[360px] md:max-h-[calc(100vh-8rem)] overflow-y-auto divide-y divide-[var(--border-hairline)]">
+        <div className="md:sticky md:top-4 rounded-2xl surface-card max-h-[360px] md:max-h-[calc(100vh-8rem)] overflow-y-auto [scrollbar-gutter:stable] [overflow-anchor:none] divide-y divide-[var(--border-hairline)]">
           {filteredFamilies.map((f) => {
             const active = f.rootId === activeFamily.rootId;
             const prog = atomMap.get(f.atomId);
@@ -589,10 +599,10 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                 type="button"
                 data-root-family-pill={f.rootId}
                 onClick={() => setSelectedRootId(f.rootId)}
-                className={`w-full min-h-[48px] text-left px-4 py-2.5 flex items-center justify-between gap-2 transition ${
+                className={`w-full min-h-[48px] text-left px-4 py-2.5 border-l-2 flex items-center justify-between gap-2 transition-colors duration-150 ${
                   active
-                    ? 'bg-[var(--brand-subtle)] border-l-2 border-l-[var(--brand-primary)]'
-                    : 'hover:bg-[var(--surface-inset)]/60'
+                    ? 'bg-[var(--brand-subtle)] border-l-[var(--brand-primary)]'
+                    : 'border-l-transparent hover:bg-[var(--surface-inset)]/60'
                 }`}
               >
                 <div className="min-w-0">
@@ -622,7 +632,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
         </div>
 
         {/* Right Detail & Breakdown Drills */}
-        <LiquidMorphBox stageKey={activeFamily.rootId} direction={0} className="min-w-0">
+        <LiquidMorphBox stageKey={activeFamily.rootId} direction={rootSync.dir} axis="y" className="min-w-0">
         <div className="space-y-4">
           <div className="p-5 sm:p-6 rounded-2xl surface-card space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-3">

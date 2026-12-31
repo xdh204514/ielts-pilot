@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Check, Clock, PanelLeftOpen } from 'lucide-react';
 import { LiquidMorphBox, OpticalClipTabs, type FluidTabItem } from '../../components/FluidMotion';
 import {
@@ -49,6 +49,23 @@ export interface MasteryUnitPlayerProps {
   fillWorkspaceColumn?: boolean;
 }
 
+interface UnitPlayerSessionState {
+  syncKey: string;
+  unitId: string;
+  unitOrder: number;
+  unitDir: 1 | -1 | 0;
+  activeStage: 1 | 2 | 3 | 4;
+  stageDir: 1 | -1 | 0;
+  activeItemIdx: number;
+  retryRound: number;
+  visitNonce: number;
+  showRefTable: boolean;
+  localMask: number;
+  reportedWordCount: number;
+  userInteracted: boolean;
+  hydratedProgress: boolean;
+}
+
 export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
   unit,
   progress,
@@ -65,60 +82,115 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
   onExpandCatalog,
   fillWorkspaceColumn = false,
 }) => {
-  const resolveDefaultStage = useCallback(
-    (): 1 | 2 | 3 | 4 => initialStage ?? firstUnfinishedStage(progress?.completedStagesMask),
-    [initialStage, progress?.completedStagesMask]
-  );
-
   const resolveInitialStage2Index = useCallback((): number => {
     if (!initialSliceId) return 0;
     const found = unit.stage2Mechanism.slices.findIndex((s) => s.sliceId === initialSliceId);
     return found >= 0 ? found : 0;
   }, [initialSliceId, unit.stage2Mechanism.slices]);
 
-  const [activeStage, setActiveStage] = useState<1 | 2 | 3 | 4>(resolveDefaultStage);
-  const [activeItemIdx, setActiveItemIdx] = useState<number>(() =>
-    resolveDefaultStage() === 2 ? resolveInitialStage2Index() : 0
-  );
-  const [retryRound, setRetryRound] = useState(0);
-  const [visitNonce, setVisitNonce] = useState(0);
-  const [showRefTable, setShowRefTable] = useState(false);
-  const [localMask, setLocalMask] = useState<number>(progress?.completedStagesMask ?? 0);
-  const [reportedWordCount, setReportedWordCount] = useState(0);
-  const hasUserInteractedRef = useRef(false);
-  const hasHydratedProgressRef = useRef(progress != null);
+  const currentSyncKey = `${unit.unitId}|${initialStage ?? ''}|${initialSliceId ?? ''}`;
 
-  useEffect(() => {
-    hasUserInteractedRef.current = false;
-    hasHydratedProgressRef.current = progress != null;
+  const [session, setSession] = useState<UnitPlayerSessionState>(() => {
+    const defaultStage = initialStage ?? firstUnfinishedStage(progress?.completedStagesMask);
+    return {
+      syncKey: currentSyncKey,
+      unitId: unit.unitId,
+      unitOrder: unit.order,
+      unitDir: 0,
+      activeStage: defaultStage,
+      stageDir: 0,
+      activeItemIdx: defaultStage === 2 ? resolveInitialStage2Index() : 0,
+      retryRound: 0,
+      visitNonce: 0,
+      showRefTable: false,
+      localMask: progress?.completedStagesMask ?? 0,
+      reportedWordCount: 0,
+      userInteracted: false,
+      hydratedProgress: progress != null,
+    };
+  });
+
+  // Synchronously derive new unit state during render so unit switches commit in ONE single React pass
+  // (zero intermediate stale-stage render, zero cancelled WAAPI animations, exact directional vector).
+  if (session.syncKey !== currentSyncKey) {
     const targetStage = initialStage ?? firstUnfinishedStage(progress?.completedStagesMask);
-    setActiveStage(targetStage);
-    setActiveItemIdx(targetStage === 2 ? resolveInitialStage2Index() : 0);
-    setRetryRound(0);
-    setVisitNonce((n) => n + 1);
-    setLocalMask(progress?.completedStagesMask ?? 0);
-    setReportedWordCount(0);
-  }, [unit.unitId, initialStage, initialSliceId]);
+    const nextUnitDir: 1 | -1 | 0 =
+      session.unitId === unit.unitId
+        ? 0
+        : unit.order !== session.unitOrder
+          ? unit.order > session.unitOrder
+            ? 1
+            : -1
+          : unit.unitId.localeCompare(session.unitId, undefined, { numeric: true }) >= 0
+            ? 1
+            : -1;
+    setSession({
+      syncKey: currentSyncKey,
+      unitId: unit.unitId,
+      unitOrder: unit.order,
+      unitDir: nextUnitDir,
+      activeStage: targetStage,
+      stageDir: 0,
+      activeItemIdx: targetStage === 2 ? resolveInitialStage2Index() : 0,
+      retryRound: 0,
+      visitNonce: session.visitNonce + 1,
+      showRefTable: false,
+      localMask: progress?.completedStagesMask ?? 0,
+      reportedWordCount: 0,
+      userInteracted: false,
+      hydratedProgress: progress != null,
+    });
+  }
+
+  const {
+    unitDir,
+    activeStage,
+    stageDir,
+    activeItemIdx,
+    retryRound,
+    visitNonce,
+    showRefTable,
+    localMask,
+    reportedWordCount,
+  } = session;
 
   useEffect(() => {
-    if (typeof progress?.completedStagesMask === 'number') {
-      setLocalMask((prev) => (prev | progress.completedStagesMask!) & 0b1111);
-    }
-    if (progress != null && !hasHydratedProgressRef.current) {
-      hasHydratedProgressRef.current = true;
-      if (!initialStage && !hasUserInteractedRef.current) {
-        const targetStage = firstUnfinishedStage(progress.completedStagesMask);
-        setActiveStage(targetStage);
-        setActiveItemIdx(targetStage === 2 ? resolveInitialStage2Index() : 0);
+    if (progress == null) return;
+    setSession((prev) => {
+      const incomingMask = typeof progress.completedStagesMask === 'number' ? progress.completedStagesMask : 0;
+      const mergedMask = (prev.localMask | incomingMask) & 0b1111;
+      const shouldAutoJump = !prev.hydratedProgress && !initialStage && !prev.userInteracted;
+      const targetStage = shouldAutoJump
+        ? firstUnfinishedStage(progress.completedStagesMask)
+        : prev.activeStage;
+      const targetIdx = shouldAutoJump
+        ? targetStage === 2
+          ? resolveInitialStage2Index()
+          : 0
+        : prev.activeItemIdx;
+      if (
+        mergedMask === prev.localMask &&
+        prev.hydratedProgress &&
+        targetStage === prev.activeStage &&
+        targetIdx === prev.activeItemIdx
+      ) {
+        return prev;
       }
-    }
+      return {
+        ...prev,
+        localMask: mergedMask,
+        hydratedProgress: true,
+        activeStage: targetStage,
+        activeItemIdx: targetIdx,
+      };
+    });
   }, [progress, initialStage, resolveInitialStage2Index]);
 
   // P0-09: Mandatory spoiler & audio reset on [unit.unitId, activeStage, activeItemIdx, retryRound]
   useEffect(() => {
     stopSpriteAudio();
     stopAllAudio();
-    setShowRefTable(false);
+    setSession((prev) => (prev.showRefTable ? { ...prev, showRefTable: false } : prev));
   }, [unit.unitId, activeStage, activeItemIdx, retryRound]);
 
   const completedStagesMask = (localMask | (progress?.completedStagesMask ?? 0)) & 0b1111;
@@ -143,54 +215,44 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
 
   const isWideViewport = activeWordCount > 180;
 
-  const prevStageRef = useRef<1 | 2 | 3 | 4>(activeStage);
-  const prevUnitRef = useRef<string>(unit.unitId);
-  const stageDirRef = useRef<1 | -1 | 0>(0);
-  if (prevUnitRef.current !== unit.unitId) {
-    stageDirRef.current = 0;
-    prevUnitRef.current = unit.unitId;
-    prevStageRef.current = activeStage;
-  } else if (prevStageRef.current !== activeStage) {
-    stageDirRef.current = activeStage > prevStageRef.current ? 1 : -1;
-    prevStageRef.current = activeStage;
-  }
-  const stageDir = stageDirRef.current;
-
   const selectStage = (nextStage: 1 | 2 | 3 | 4) => {
-    hasUserInteractedRef.current = true;
-    setActiveStage(nextStage);
-    setActiveItemIdx(0);
-    setRetryRound(0);
-    setReportedWordCount(0);
-    setVisitNonce((n) => n + 1);
+    setSession((prev) => ({
+      ...prev,
+      userInteracted: true,
+      stageDir: nextStage === prev.activeStage ? prev.stageDir : nextStage > prev.activeStage ? 1 : -1,
+      activeStage: nextStage,
+      activeItemIdx: 0,
+      retryRound: 0,
+      reportedWordCount: 0,
+      showRefTable: false,
+      visitNonce: prev.visitNonce + 1,
+    }));
   };
 
   const handleToggleRefTable = useCallback(() => {
-    hasUserInteractedRef.current = true;
-    setShowRefTable((v) => !v);
+    setSession((prev) => ({ ...prev, userInteracted: true, showRefTable: !prev.showRefTable }));
   }, []);
 
   const handleSubIdxChange = useCallback((idx: number) => {
-    hasUserInteractedRef.current = true;
-    setActiveItemIdx(idx);
+    setSession((prev) => ({ ...prev, userInteracted: true, activeItemIdx: idx, showRefTable: false }));
   }, []);
 
   const handleCursorChange = useCallback((idx: number) => {
-    hasUserInteractedRef.current = true;
-    setActiveItemIdx(idx);
+    setSession((prev) => ({ ...prev, userInteracted: true, activeItemIdx: idx, showRefTable: false }));
   }, []);
 
   const handleRetryRoundChange = useCallback((round: number) => {
-    hasUserInteractedRef.current = true;
-    setRetryRound(round);
+    setSession((prev) => ({ ...prev, userInteracted: true, retryRound: round, showRefTable: false }));
+  }, []);
+
+  const handleReportedWordCount = useCallback((wordCount: number) => {
+    setSession((prev) => (prev.reportedWordCount === wordCount ? prev : { ...prev, reportedWordCount: wordCount }));
   }, []);
 
   const handleStagePass = useCallback(
     async (stageIndex: 1 | 2 | 3 | 4, scorePct: number) => {
-      hasUserInteractedRef.current = true;
       const bit = 1 << (stageIndex - 1);
-      const nextMask = (completedStagesMask | bit) & 0b1111;
-      setLocalMask(nextMask);
+      setSession((prev) => ({ ...prev, userInteracted: true, localMask: (prev.localMask | bit) & 0b1111 }));
 
       if (previewOnly) {
         onStagePassed?.({
@@ -251,7 +313,7 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
   // P0-11: Host-only Mistake Ledger attribution
   const handleDrillMistake = useCallback(
     (entry: StageDrillEntry, res: DrillResult) => {
-      hasUserInteractedRef.current = true;
+      setSession((prev) => (prev.userInteracted ? prev : { ...prev, userInteracted: true }));
       if (previewOnly) return;
       const candidateTags = [
         ...(entry.errorTags ?? []),
@@ -340,7 +402,14 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
       data-viewport-mode={isWideViewport ? 'split-6xl' : 'single-3xl'}
       className={`mx-auto w-full ${widthClass} space-y-4`}
     >
-      <div className="surface-card rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] p-5 sm:p-8 space-y-6">
+      <LiquidMorphBox
+        stageKey={unit.unitId}
+        direction={unitDir}
+        axis="y"
+        animateHeight
+        className="surface-card rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)]"
+        innerClassName="p-5 sm:p-8 space-y-6"
+      >
         <div className="space-y-3 pb-4 border-b border-[var(--border-hairline)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -402,7 +471,12 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
           </div>
         </div>
 
-        <LiquidMorphBox stageKey={`${unit.unitId}:${activeStage}`} direction={stageDir}>
+        <LiquidMorphBox
+          key={unit.unitId}
+          stageKey={String(activeStage)}
+          direction={stageDir}
+          axis="x"
+        >
         {activeStage === 1 && (
           <Stage1HookPanel
             spec={unit.stage1Hook}
@@ -428,7 +502,7 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
             onSubIdxChange={handleSubIdxChange}
             resetKey={stageVisitKey}
             accent={accent}
-            onActiveWordCountChange={setReportedWordCount}
+            onActiveWordCountChange={handleReportedWordCount}
             onStagePassed={(pct) => handleStagePass(2, pct)}
             onAdvanceStage3={() => selectStage(3)}
           />
@@ -444,7 +518,7 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
             resetKey={stageVisitKey}
             externalKeyboardDetected={externalKeyboardDetected}
             accent={accent}
-            onActiveWordCountChange={setReportedWordCount}
+            onActiveWordCountChange={handleReportedWordCount}
             onDrillMistake={handleDrillMistake}
             onStagePassed={(pct) => handleStagePass(3, pct)}
             onAdvanceNextStage={() => selectStage(4)}
@@ -462,14 +536,14 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
             isUnitMastered={isUnitMastered}
             externalKeyboardDetected={externalKeyboardDetected}
             accent={accent}
-            onActiveWordCountChange={setReportedWordCount}
+            onActiveWordCountChange={handleReportedWordCount}
             onDrillMistake={handleDrillMistake}
             onStagePassed={(pct) => handleStagePass(4, pct)}
             onNavigateBridge={onNavigateBridge}
           />
         )}
         </LiquidMorphBox>
-      </div>
+      </LiquidMorphBox>
     </div>
   );
 };

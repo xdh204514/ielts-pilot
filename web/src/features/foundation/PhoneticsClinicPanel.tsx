@@ -262,9 +262,9 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                     setGroupIdx(idx);
                   }}
                   title={g.title}
-                  className={`press-soft shrink-0 min-h-[40px] px-2.5 py-1.5 rounded-[10px] font-mono text-[13px] font-medium inline-flex items-center justify-between gap-2 whitespace-nowrap transition-colors duration-150 ${
+                  className={`shrink-0 min-h-[40px] px-2.5 py-1.5 rounded-[10px] font-mono text-[13px] font-medium inline-flex items-center justify-between gap-2 whitespace-nowrap transition-colors duration-150 ${
                     active
-                      ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)] font-semibold'
+                      ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
                       : done
                         ? 'text-[var(--status-success)] hover:bg-[var(--surface-inset)]'
                         : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)]'
@@ -313,7 +313,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
               </div>
             </div>
 
-            <LiquidMorphBox stageKey={activeGroup.groupId} direction={groupDir}>
+            <LiquidMorphBox stageKey={activeGroup.groupId} direction={groupDir} axis="y">
           <MinimalPairDrill
             drill={{
               kind: 'minimal_pair',

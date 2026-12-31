@@ -26,6 +26,8 @@ import {
   type WorkspaceShellRenderApi,
   type WorkspaceShellUnit,
 } from '../src/features/course/MasteryCourseWorkspaceShell';
+import { MasteryUnitPlayer } from '../src/features/course/MasteryUnitPlayer';
+import type { V10MasteryCoursePack } from '../src/types/v10MasterySchema';
 import { resolveRouteTransition, type AppRoute } from '../src/app/Router';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -390,9 +392,49 @@ describe('V10.1 ③ DOM purity: mirrors, ghosts, de-boxed shell', () => {
       (host.querySelector('[data-ielts-unit-pill="IL04"]') as HTMLButtonElement).click();
     });
     expect(selected).toBe('IL04');
+
+    // Zero font-weight / press-soft reflow on left rail buttons + zero data-*/id/role leaks on gliding pill
+    for (const tabBtn of Array.from(host.querySelectorAll('[role="tablist"] [role="tab"]'))) {
+      expect(tabBtn.className).not.toContain('press-soft');
+      const titleSpan = tabBtn.querySelector('.line-clamp-2')!;
+      expect(titleSpan.className).toContain('font-medium');
+      expect(titleSpan.className).not.toContain('font-semibold');
+    }
+    const pillGlider = host.querySelector('[role="tablist"] > [aria-hidden="true"].pointer-events-none');
+    expect(pillGlider).not.toBeNull();
+    expect(collectDataAttrLeaks(pillGlider!)).toEqual([]);
   });
 
-  it('wires TactileCardDeck, 2-layer Benchmark header, word-lookup origin/ghost sanitization, and v10.1.0 release version', () => {
+  it('MasteryUnitPlayer commits unit switches synchronously in one pass and morphs the full .surface-card shell', async () => {
+    const pack = JSON.parse(
+      fs.readFileSync(path.join(WEB_ROOT, 'public/packs/v8/ielts_listening_course.json'), 'utf-8')
+    ) as V10MasteryCoursePack;
+    const il01 = pack.units[0]!;
+    const il02 = pack.units[1]!;
+
+    await act(async () =>
+      root!.render(React.createElement(MasteryUnitPlayer, { unit: il01, initialStage: 3, previewOnly: true }))
+    );
+    expect(host.querySelector('[data-mastery-unit-player="IL01"]')).not.toBeNull();
+    expect(host.querySelector('[data-mastery-stage-tab="3"]')?.getAttribute('aria-selected')).toBe('true');
+
+    //Outer .surface-card itself owns animateHeight LiquidMorphBox and wraps the h1 unit header
+    const cardShell = host.querySelector('.surface-card[data-liquid-morph-box="true"][data-liquid-animate-height="true"]');
+    expect(cardShell).not.toBeNull();
+    expect(cardShell?.querySelector('h1')?.textContent).toBe(il01.titleZh);
+    expect(host.querySelectorAll('.surface-card .surface-card')).toHaveLength(0);
+
+    // Switch IL01 (Stage 3) -> IL02 (default Stage 1): must commit Stage 1 immediately with zero stale Stage 3 DOM
+    await act(async () =>
+      root!.render(React.createElement(MasteryUnitPlayer, { unit: il02, previewOnly: true }))
+    );
+    expect(host.querySelector('[data-mastery-unit-player="IL02"]')).not.toBeNull();
+    expect(host.querySelector('h1')?.textContent).toBe(il02.titleZh);
+    expect(host.querySelector('[data-mastery-stage-tab="1"]')?.getAttribute('aria-selected')).toBe('true');
+    expect(host.querySelectorAll('.surface-card .surface-card')).toHaveLength(0);
+  });
+
+  it('wires TactileCardDeck, 2-layer Benchmark header, word-lookup origin/ghost sanitization, and v10.1.1 release version', () => {
     const benchmarkSrc = read('features/benchmark/BenchmarkArenaHub.tsx');
     expect(benchmarkSrc).toContain('OpticalClipTabs');
     expect(benchmarkSrc).toContain('SpringUnderlineTabs');
@@ -419,8 +461,8 @@ describe('V10.1 ③ DOM purity: mirrors, ghosts, de-boxed shell', () => {
       version: string;
       packages?: Record<string, { version?: string }>;
     };
-    expect(pkg.version).toBe('10.1.0');
-    expect(lock.version).toBe('10.1.0');
-    expect(lock.packages?.['']?.version).toBe('10.1.0');
+    expect(pkg.version).toBe('10.1.1');
+    expect(lock.version).toBe('10.1.1');
+    expect(lock.packages?.['']?.version).toBe('10.1.1');
   });
 });

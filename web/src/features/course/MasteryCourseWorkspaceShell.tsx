@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Check, ChevronDown, PanelLeftClose, PanelLeftOpen, ShieldCheck } from 'lucide-react';
+import { useIsoLayoutEffect } from '../../components/FluidMotionCore';
 import { Tooltip } from '../../components/Tooltip';
-import { Spring, SPRING_PRESETS } from '../../engine/springPhysics';
+import { shouldSkipMotion, Spring, SPRING_PRESETS } from '../../engine/springPhysics';
 
 /**
  * V10.1 MasteryCourseWorkspaceShell — the single shared layout for multi-unit mastery courses
@@ -97,12 +98,31 @@ export const MasteryCourseWorkspaceShell: React.FC<MasteryCourseWorkspaceShellPr
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const [mobileOpen, setMobileOpen] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
+  const tablistRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const pillPrimedRef = useRef(false);
+  const pillSpringsRef = useRef<{ y: Spring; h: Spring } | null>(null);
   const springRef = useRef<Spring | null>(null);
   if (!springRef.current) {
     // Spring runs in pixel space (0..272) so the 0.08px settle threshold stays sub-pixel precise.
     springRef.current = new Spring(defaultCollapsed ? 0 : ASIDE_PX, SPRING_PRESETS.shell, (x) => {
       gridRef.current?.style.setProperty('--ws-aside-p', Math.max(0, Math.min(1, x / ASIDE_PX)).toFixed(4));
     });
+  }
+
+  const applyPill = () => {
+    const pill = pillRef.current;
+    const s = pillSpringsRef.current;
+    if (!pill || !s) return;
+    pill.style.transform = `translate3d(0, ${s.y.x.toFixed(1)}px, 0)`;
+    pill.style.height = `${Math.max(0, s.h.x).toFixed(1)}px`;
+  };
+  if (!pillSpringsRef.current) {
+    pillSpringsRef.current = {
+      y: new Spring(0, SPRING_PRESETS.glider, applyPill),
+      h: new Spring(0, SPRING_PRESETS.glider, applyPill),
+    };
   }
 
   useEffect(() => {
@@ -112,12 +132,57 @@ export const MasteryCourseWorkspaceShell: React.FC<MasteryCourseWorkspaceShellPr
     return undefined;
   }, [collapsed]);
 
-  useEffect(() => () => springRef.current?.stop(), []);
+  useEffect(
+    () => () => {
+      springRef.current?.stop();
+      pillSpringsRef.current?.y.stop();
+      pillSpringsRef.current?.h.stop();
+    },
+    []
+  );
 
   const activeIdx = Math.max(0, units.findIndex((u) => u.unitId === activeUnitId));
   const activeUnit = units[activeIdx];
   const total = units.length;
   const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+
+  const measurePill = (snap: boolean) => {
+    const pill = pillRef.current;
+    const s = pillSpringsRef.current;
+    if (!pill || !s || shouldSkipMotion()) {
+      if (pill) pill.style.opacity = '0';
+      return;
+    }
+    const btn = btnRefs.current[activeIdx];
+    if (!btn || btn.offsetHeight <= 0) {
+      pill.style.opacity = '0';
+      return;
+    }
+    pill.style.opacity = '1';
+    if (snap || !pillPrimedRef.current) {
+      s.y.snap(btn.offsetTop);
+      s.h.snap(btn.offsetHeight);
+      pillPrimedRef.current = true;
+    } else {
+      s.y.setTarget(btn.offsetTop);
+      s.h.setTarget(btn.offsetHeight);
+    }
+    applyPill();
+  };
+
+  useIsoLayoutEffect(() => {
+    measurePill(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeIdx, units.length, mobileOpen, collapsed]);
+
+  useEffect(() => {
+    const list = tablistRef.current;
+    if (!list || typeof ResizeObserver !== 'function') return;
+    const ro = new ResizeObserver(() => measurePill(true));
+    ro.observe(list);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeIdx, units.length]);
 
   const tierStarts = useMemo(() => {
     const set = new Set<number>();
@@ -230,35 +295,46 @@ export const MasteryCourseWorkspaceShell: React.FC<MasteryCourseWorkspaceShellPr
             </div>
 
             <div
+              ref={tablistRef}
               role="tablist"
               aria-orientation="vertical"
               aria-label={ariaLabel ?? `${courseTitle}单元列表`}
-              className="p-2 space-y-0.5 max-h-[60vh] md:max-h-[calc(100vh-11rem)] overflow-y-auto"
+              className="relative p-2 space-y-0.5 max-h-[60vh] md:max-h-[calc(100vh-11rem)] overflow-y-auto [scrollbar-gutter:stable] [overflow-anchor:none]"
             >
+              <div
+                ref={pillRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-2 right-2 top-0 rounded-[10px] bg-[var(--brand-subtle)]"
+                style={{ height: 0, opacity: 0 }}
+              />
               {units.map((u, i) => {
                 const isActive = u.unitId === activeUnit?.unitId;
                 const pillProps = { [unitPillAttr]: u.unitId };
+                const skipMotion = shouldSkipMotion();
                 return (
                   <React.Fragment key={u.unitId}>
                     {tierStarts.has(i) && (
-                      <div className="px-2.5 pt-3 pb-1 text-xs font-medium text-[var(--ink-muted)]" role="presentation">
+                      <div className="relative z-[1] px-2.5 pt-3 pb-1 text-xs font-medium text-[var(--ink-muted)]" role="presentation">
                         {u.tierLabel}
                       </div>
                     )}
                     <button
+                      ref={(el) => {
+                        btnRefs.current[i] = el;
+                      }}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
                       {...pillProps}
                       onClick={() => handleSelect(u.unitId)}
-                      className={`press-soft w-full min-h-[44px] px-2.5 py-2 rounded-[10px] text-left flex items-start gap-2.5 transition-colors duration-150 ${
+                      className={`relative z-[1] w-full min-h-[44px] px-2.5 py-2 rounded-[10px] text-left flex items-start gap-2.5 transition-colors duration-150 ${
                         isActive
-                          ? 'bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
-                          : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)]'
+                          ? `${skipMotion ? 'bg-[var(--brand-subtle)] ' : ''}text-[var(--ink-primary)]`
+                          : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)]/70 hover:text-[var(--ink-primary)]'
                       }`}
                     >
                       <span
-                        className={`mt-0.5 px-1.5 py-0.5 rounded-md font-mono text-xs font-semibold shrink-0 tabular-nums ${
+                        className={`mt-0.5 px-1.5 py-0.5 rounded-md font-mono text-xs font-semibold shrink-0 tabular-nums transition-colors duration-200 ${
                           isActive
                             ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
                             : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
@@ -267,7 +343,7 @@ export const MasteryCourseWorkspaceShell: React.FC<MasteryCourseWorkspaceShellPr
                         {u.unitId}
                       </span>
                       <span
-                        className={`flex-1 min-w-0 text-[13.5px] leading-snug line-clamp-2 ${isActive ? 'font-semibold' : 'font-medium'}`}
+                        className="flex-1 min-w-0 text-[13.5px] font-medium leading-snug line-clamp-2"
                         title={u.titleZh}
                       >
                         {u.titleZh}
