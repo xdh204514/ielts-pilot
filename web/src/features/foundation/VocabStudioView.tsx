@@ -4,6 +4,7 @@ import { BookOpen, Check, Zap } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { navigateHash } from '../../app/Router';
 import { db } from '../../db/db';
+import { LiquidMorphBox, OpticalClipTabs, SpringUnderlineTabs } from '../../components/FluidMotion';
 import { loadV10MasteryPack } from '../../db/masteryCourseLoader';
 import type { MasteryStageIndex } from '../../engine/courseCatalogResolver';
 import type { V10MasteryCoursePack } from '../../types/v10MasterySchema';
@@ -24,6 +25,8 @@ const MasteryUnitPlayer = lazyWithRetry(() =>
 );
 
 export type VocabStudioTabId = 'ladder' | 'chunks' | 'roots' | 'paraphrase';
+
+const TAB_ORDER: readonly VocabStudioTabId[] = ['ladder', 'chunks', 'roots', 'paraphrase'];
 
 export interface VocabStudioViewProps {
   initialSub?: string;
@@ -76,6 +79,7 @@ export const VocabStudioView: React.FC<VocabStudioViewProps> = ({
   const [activeTab, setActiveTab] = useState<VocabStudioTabId>(() =>
     resolveVocabStudioTab(initialSub, initialUnitId)
   );
+  const [tabDir, setTabDir] = useState<1 | -1>(1);
   const [morphParaPack, setMorphParaPack] = useState<V10MasteryCoursePack | null>(
     () => initialV10Pack ?? null
   );
@@ -132,29 +136,25 @@ export const VocabStudioView: React.FC<VocabStudioViewProps> = ({
 
   return (
     <div data-foundation-studio="vocab" className="space-y-5">
-      <div className="border-b border-[var(--border-hairline)] overflow-x-auto">
-        <div className="flex items-center gap-1 min-w-max">
-          {tabs.map((tab) => {
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                data-vocab-studio-tab={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[42px] px-3.5 py-2.5 text-sm font-medium border-b-2 -mb-px transition whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-                  active
-                    ? 'border-[var(--brand-primary)] text-[var(--brand-text)]'
-                    : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+      <div className="overflow-x-auto">
+        <SpringUnderlineTabs
+          items={tabs.map((tab) => ({
+            id: tab.id,
+            label: tab.label,
+            className: 'whitespace-nowrap',
+            dataAttrs: { 'data-vocab-studio-tab': tab.id },
+          }))}
+          value={activeTab}
+          onChange={(id) => {
+            setTabDir(TAB_ORDER.indexOf(id) >= TAB_ORDER.indexOf(activeTab) ? 1 : -1);
+            setActiveTab(id);
+          }}
+          ariaLabel="词汇与词块工坊分区"
+        />
       </div>
 
+      <LiquidMorphBox stageKey={activeTab} direction={tabDir}>
+        <div className="space-y-5">
       {activeTab === 'ladder' && (
         <VocabLadderPanel
           initialMode={initialSub === 'screener' ? 'screener' : 'ladder'}
@@ -196,52 +196,44 @@ export const VocabStudioView: React.FC<VocabStudioViewProps> = ({
           {pm00Unit && (
             <section
               data-paraphrase-master-guide-bar="true"
-              className="surface-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3"
+              className="flex flex-wrap items-center justify-between gap-3"
             >
-              <div className="space-y-0.5 min-w-0">
-                <div className="text-sm sm:text-base font-semibold text-[var(--ink-primary)]">
-                  同义改写体系总纲 + 336 组高频同义网快反
-                </div>
-                <p className="text-xs text-[var(--ink-secondary)]">
-                  先用 PM00 母课掌握六大改写机制（词性·语态·上下义·极性·释义·比例），再进入 12 批闪电配对实战。
-                </p>
+              <div
+                className="min-w-0 text-[15px] font-semibold text-[var(--ink-primary)] truncate"
+                title="先用 PM00 母课掌握六大改写机制（词性·语态·上下义·极性·释义·比例），再进入 12 批闪电配对实战。"
+              >
+                同义改写体系总纲 + 336 组高频同义网快反
               </div>
-              <div className="inline-flex flex-wrap rounded-xl bg-[var(--surface-inset)] p-1 text-xs font-medium gap-1 shrink-0">
-                <button
-                  type="button"
-                  data-paraphrase-mode-btn="guide"
-                  onClick={() => setParaphraseViewMode('guide')}
-                  className={`min-h-[36px] px-3 py-1.5 rounded-[10px] inline-flex items-center gap-1.5 transition ${
-                    paraphraseViewMode === 'guide'
-                      ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  <span>PM00 六大改写母课</span>
-                  {pm00Mastered ? (
-                    <Check
-                      className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <span className="font-mono text-[var(--ink-muted)]">{pm00StagesDone}/4</span>
-                  )}
-                </button>
-                <button
-                  type="button"
-                  data-paraphrase-mode-btn="reflex"
-                  onClick={() => setParaphraseViewMode('reflex')}
-                  className={`min-h-[36px] px-3 py-1.5 rounded-[10px] inline-flex items-center gap-1.5 transition ${
-                    paraphraseViewMode === 'reflex'
-                      ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  <Zap className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  <span>336 组闪电配对训练</span>
-                </button>
-              </div>
+              <OpticalClipTabs
+                items={[
+                  {
+                    id: 'guide',
+                    label: 'PM00 六大改写母课',
+                    icon: <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />,
+                    dataAttrs: { 'data-paraphrase-mode-btn': 'guide' },
+                    suffix: () =>
+                      pm00Mastered ? (
+                        <Check
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <span className="font-mono tabular-nums opacity-70">{pm00StagesDone}/4</span>
+                      ),
+                  },
+                  {
+                    id: 'reflex',
+                    label: '336 组闪电配对训练',
+                    icon: <Zap className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />,
+                    dataAttrs: { 'data-paraphrase-mode-btn': 'reflex' },
+                  },
+                ]}
+                value={paraphraseViewMode}
+                onChange={(id) => setParaphraseViewMode(id as 'guide' | 'reflex')}
+                variant="elevated-card"
+                size="sm"
+                ariaLabel="同义替换模式"
+              />
             </section>
           )}
 
@@ -284,6 +276,8 @@ export const VocabStudioView: React.FC<VocabStudioViewProps> = ({
           )}
         </div>
       )}
+        </div>
+      </LiquidMorphBox>
     </div>
   );
 };

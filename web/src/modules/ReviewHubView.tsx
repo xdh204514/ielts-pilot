@@ -13,6 +13,7 @@ import {
   type DeckCardTypeParam,
   type ReviewSectionId,
 } from '../app/Router';
+import { LiquidMorphBox, OpticalClipTabs } from '../components/FluidMotion';
 import { db, hydrateProfileV9Defaults } from '../db/db';
 import type { BenchmarkTrackId, UserProfileRecord } from '../types/pack';
 
@@ -130,7 +131,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
   };
 
   return (
-    <div className="space-y-6 animate-fade-up" data-review-hub-section={section}>
+    <div className="space-y-6" data-review-hub-section={section}>
       {/* Open Editorial Header & Monochrome Segmented Sub-Tabs */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
@@ -143,60 +144,66 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
         </div>
 
         <div className="overflow-x-auto">
-          <div
-            className="inline-flex items-center gap-1 rounded-xl bg-[var(--surface-inset)] p-1 min-w-max"
-            role="tablist"
-            aria-label="复习库分区"
-          >
-            {REVIEW_TABS.map((t) => {
-              const active = section === t.id;
+          <OpticalClipTabs
+            items={REVIEW_TABS.map((t) => {
               const TabIcon = t.Icon;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  data-review-subtab={t.id}
-                  onClick={() => handleSelectTab(t.id)}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-[13.5px] font-medium inline-flex items-center gap-2 transition whitespace-nowrap ${
+              return {
+                id: t.id,
+                label: t.label,
+                icon: <TabIcon className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />,
+                className: 'whitespace-nowrap',
+                dataAttrs: { 'data-review-subtab': t.id },
+                suffix: ({ mirror, active }: { mirror: boolean; active: boolean }) => {
+                  const countCls = `px-1.5 py-0.5 rounded-md text-xs leading-none font-medium tabular-nums ${
                     active
-                      ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  <TabIcon className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
-                  <span>{t.label}</span>
-                  {t.id === 'due' && dueCount > 0 && (
-                    <span
-                      data-review-tab-due-badge="true"
-                      className="px-1.5 py-0.5 rounded-md bg-[var(--brand-primary)] text-white text-xs leading-none font-medium tabular-nums"
-                    >
-                      {dueCount > 99 ? '99+' : dueCount}
-                    </span>
-                  )}
-                  {t.id === 'cards' && (
-                    <span
-                      data-review-tab-cards-count="true"
-                      className="px-1.5 py-0.5 rounded-md bg-zinc-900/[0.06] dark:bg-zinc-100/[0.08] text-[var(--ink-secondary)] text-xs leading-none font-medium tabular-nums"
-                    >
-                      {allCardsCount}
-                    </span>
-                  )}
-                  {t.id === 'mistakes' && (
-                    <span
-                      data-review-tab-mistakes-count="true"
-                      className="px-1.5 py-0.5 rounded-md bg-zinc-900/[0.06] dark:bg-zinc-100/[0.08] text-[var(--ink-secondary)] text-xs leading-none font-medium tabular-nums"
-                    >
-                      {mistakeCount}
-                    </span>
-                  )}
-                </button>
-              );
+                      ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                      : 'bg-zinc-900/[0.06] dark:bg-zinc-100/[0.08] text-[var(--ink-secondary)]'
+                  }`;
+                  if (t.id === 'due') {
+                    if (dueCount <= 0) return null;
+                    return (
+                      <span
+                        {...(mirror ? {} : { 'data-review-tab-due-badge': 'true' })}
+                        className="px-1.5 py-0.5 rounded-md bg-[var(--brand-primary)] text-white text-xs leading-none font-medium tabular-nums"
+                      >
+                        {dueCount > 99 ? '99+' : dueCount}
+                      </span>
+                    );
+                  }
+                  if (t.id === 'cards') {
+                    return (
+                      <span
+                        {...(mirror ? {} : { 'data-review-tab-cards-count': 'true' })}
+                        className={countCls}
+                      >
+                        {allCardsCount}
+                      </span>
+                    );
+                  }
+                  if (t.id === 'mistakes') {
+                    return (
+                      <span
+                        {...(mirror ? {} : { 'data-review-tab-mistakes-count': 'true' })}
+                        className={countCls}
+                      >
+                        {mistakeCount}
+                      </span>
+                    );
+                  }
+                  return null;
+                },
+              };
             })}
-          </div>
+            value={section}
+            onChange={(id) => handleSelectTab(id as ReviewSectionId)}
+            variant="elevated-card"
+            ariaLabel="复习库分区"
+          />
         </div>
       </header>
+
+      <LiquidMorphBox stageKey={section} direction={0}>
+        <div className="space-y-6">
 
       {section === 'due' && (
         <Suspense
@@ -299,6 +306,8 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
           )}
         </div>
       )}
+        </div>
+      </LiquidMorphBox>
     </div>
   );
 };

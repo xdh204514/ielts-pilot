@@ -13,6 +13,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import { OpticalClipTabs } from '../../components/FluidMotion';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import {
   addOrGetFsrsCard,
@@ -482,31 +483,20 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
   return (
     <div data-vocab-ladder-studio="true" className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 text-xs font-medium gap-1">
-          <button
-            type="button"
-            onClick={() => setMode('ladder')}
-            className={`min-h-[36px] px-3.5 py-1.5 rounded-[10px] transition ${
-              mode === 'ladder'
-                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-            }`}
-          >
-            分级词表
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode('screener')}
-            className={`min-h-[36px] px-3.5 py-1.5 rounded-[10px] inline-flex items-center gap-1.5 transition ${
-              mode === 'screener'
-                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-            <span>快速筛词</span>
-          </button>
-        </div>
+        <OpticalClipTabs
+          items={[
+            { id: 'ladder', label: '分级词表' },
+            {
+              id: 'screener',
+              label: '快速筛词',
+              icon: <Zap className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />,
+            },
+          ]}
+          value={mode}
+          onChange={(id) => setMode(id as 'ladder' | 'screener')}
+          variant="elevated-card"
+          ariaLabel="词梯模式"
+        />
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {tierCoverageSummary && (

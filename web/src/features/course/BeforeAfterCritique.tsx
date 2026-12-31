@@ -227,7 +227,7 @@ export const BeforeAfterCritique: React.FC<BeforeAfterCritiqueProps> = ({
         </span>
       </div>
 
-      <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+      <p className="text-[15px] leading-relaxed text-[var(--ink-secondary)]">
         {spec.promptContextZh}
       </p>
 
@@ -238,7 +238,7 @@ export const BeforeAfterCritique: React.FC<BeforeAfterCritiqueProps> = ({
           </div>
           <div
             data-critique-draft-before="true"
-            className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)] whitespace-pre-line"
+            className="font-editorial-serif text-[17.5px] sm:text-[18.5px] leading-[1.8] text-[var(--ink-primary)] whitespace-pre-line"
           >
             {renderDraftWithSurgicalSpans(spec.draftBefore, beforeSpans)}
           </div>
@@ -267,7 +267,7 @@ export const BeforeAfterCritique: React.FC<BeforeAfterCritiqueProps> = ({
             </div>
             <div
               data-critique-draft-after="true"
-              className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)] whitespace-pre-line"
+              className="font-editorial-serif text-[17.5px] sm:text-[18.5px] leading-[1.8] text-[var(--ink-primary)] whitespace-pre-line"
             >
               {renderDraftWithSurgicalSpans(spec.draftAfter, afterSpans)}
             </div>
@@ -281,9 +281,9 @@ export const BeforeAfterCritique: React.FC<BeforeAfterCritiqueProps> = ({
             <div
               key={pt.pointId}
               data-critique-point={idx + 1}
-              className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1.5"
+              className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1.5 transition-[opacity,transform] duration-200 ease-out starting:opacity-0 starting:translate-y-1"
             >
-              <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2 text-[13px]">
                 <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono font-semibold text-[var(--ink-primary)]">
                   [{idx + 1}] {pt.criterionBadge}
                 </span>
@@ -298,11 +298,11 @@ export const BeforeAfterCritique: React.FC<BeforeAfterCritiqueProps> = ({
                   {pt.upgradedSpan}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+              <p className="text-[15.5px] text-[var(--ink-secondary)] leading-[1.75]">
                 <strong className="text-[var(--ink-primary)] font-medium">失分病灶：</strong>
                 {pt.whyWeakZh}
               </p>
-              <p className="text-xs sm:text-sm text-[var(--ink-primary)] leading-relaxed">
+              <p className="text-[15.5px] text-[var(--ink-primary)] leading-[1.75]">
                 <strong className="text-[var(--brand-text)] font-medium">手术动作：</strong>
                 {pt.surgeryActionZh}
               </p>

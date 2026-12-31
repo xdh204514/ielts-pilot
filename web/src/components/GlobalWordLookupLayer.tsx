@@ -43,6 +43,8 @@ import {
   type WordLookupResult,
 } from '../engine/wordLookup';
 import { useAiCapabilityStatus } from '../hooks/useAiCapabilityStatus';
+import { shouldSkipMotion } from '../engine/springPhysics';
+import { FLUID_EASE, sanitizeGhostNode } from './FluidMotion';
 import type { BaseCefrLevel } from '../types/pack';
 
 const QuickCloudAuthSheet = lazyWithRetry(() =>
@@ -202,12 +204,21 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     sourceLabel?: string;
     forbidContextAi?: boolean;
   } | null>(null);
-  const [popoverPos, setPopoverPos] = useState<{ top: number; left: number } | null>(null);
+  const [popoverPos, setPopoverPos] = useState<{
+    top: number;
+    left: number;
+    ox?: number;
+    oy?: number;
+  } | null>(null);
   const [passportRecordedCount, setPassportRecordedCount] = useState<number | null>(null);
   const [contextAiState, setContextAiState] = useState<WordContextAiState>({ status: 'idle' });
   const [quickAuthOpen, setQuickAuthOpen] = useState(false);
+  const [quickAuthMounted, setQuickAuthMounted] = useState(false);
 
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const cardOriginRef = useRef<string>('50% 50%');
+  const activeQueryRef = useRef<GlobalWordLookupPayload | null>(null);
+  const needsOpenAnimRef = useRef<boolean>(false);
   const longPressTimerRef = useRef<number | null>(null);
   const pressOriginRef = useRef<{ x: number; y: number } | null>(null);
   const lastRecordedKeyRef = useRef<string>('');
@@ -219,11 +230,54 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   const resolvedBaseCefr: BaseCefrLevel =
     baseCefrProp || inferBaseCefrFromLegacyProfile(profileRow);
 
+  activeQueryRef.current = activeQuery;
+  useEffect(() => {
+    if (quickAuthOpen) setQuickAuthMounted(true);
+  }, [quickAuthOpen]);
+
+  const spawnClosingGhost = useCallback(() => {
+    if (shouldSkipMotion() || typeof document === 'undefined' || !document.body) return;
+    const live = cardRef.current;
+    if (!live) return;
+    const rect = live.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const ghost = live.cloneNode(true) as HTMLElement;
+    sanitizeGhostNode(ghost);
+    ghost.style.position = 'fixed';
+    ghost.style.top = `${rect.top}px`;
+    ghost.style.left = `${rect.left}px`;
+    ghost.style.width = `${rect.width}px`;
+    ghost.style.height = `${rect.height}px`;
+    ghost.style.margin = '0';
+    ghost.style.zIndex = '109';
+    ghost.style.pointerEvents = 'none';
+    ghost.style.transformOrigin =
+      cardOriginRef.current || live.style.transformOrigin || '50% 50%';
+    document.body.appendChild(ghost);
+    if (typeof ghost.animate === 'function') {
+      const anim = ghost.animate(
+        [
+          { opacity: 1, transform: 'scale(1)' },
+          { opacity: 0, transform: 'scale(0.94)' },
+        ],
+        { duration: 145, easing: FLUID_EASE, fill: 'forwards' }
+      );
+      const cleanup = () => ghost.remove();
+      anim.onfinish = cleanup;
+      anim.oncancel = cleanup;
+    } else {
+      ghost.remove();
+    }
+  }, []);
+
   const closeLookupCard = useCallback(() => {
+    if (activeQueryRef.current) {
+      spawnClosingGhost();
+    }
     contextReqIdRef.current += 1;
     setContextAiState({ status: 'idle' });
     setActiveQuery(null);
-  }, []);
+  }, [spawnClosingGhost]);
 
   const targetItemId = result ? `lookup_vocab:${result.headword}` : '';
   const existingCard = useLiveQuery(
@@ -291,6 +345,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     setSelectionChip(null);
     setPlayingSpeed(null);
     setPassportRecordedCount(null);
+    needsOpenAnimRef.current = !activeQueryRef.current;
     setActiveQuery(payload);
     setLoading(true);
     const reqId = ++lookupReqIdRef.current;
@@ -413,11 +468,19 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       }
     };
 
+    const onHashChange = () => {
+      if (activeQueryRef.current) {
+        closeLookupCard();
+      }
+      setSelectionChip(null);
+    };
+
     document.addEventListener('dblclick', onDblClick);
     document.addEventListener('pointerdown', onPointerDown, true);
     document.addEventListener('pointermove', onPointerMove, true);
     document.addEventListener('pointerup', onPointerUp, true);
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('hashchange', onHashChange);
 
     return () => {
       clearLongPress();
@@ -426,38 +489,70 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       document.removeEventListener('pointermove', onPointerMove, true);
       document.removeEventListener('pointerup', onPointerUp, true);
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('hashchange', onHashChange);
     };
   }, [closeLookupCard, openCardForWord]);
 
   useLayoutEffect(() => {
     if (!activeQuery || !cardRef.current) return;
+    const cardEl = cardRef.current;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+    const anchor = activeQuery.anchorRect;
     if (vw < 640) {
       setPopoverPos(null);
-      return;
-    }
-    const cRect = cardRef.current.getBoundingClientRect();
-    const anchor = activeQuery.anchorRect;
-    const pad = 16;
-    if (!anchor) {
-      setPopoverPos({
-        top: Math.max(pad, vh / 2 - cRect.height / 2),
-        left: Math.max(pad, vw / 2 - cRect.width / 2),
-      });
-      return;
-    }
-    let top = anchor.bottom + 10;
-    if (top + cRect.height > vh - pad && anchor.top - 10 - cRect.height >= pad) {
-      top = anchor.top - 10 - cRect.height;
+      if (anchor) {
+        const mRect = cardEl.getBoundingClientRect();
+        const ox = Math.round(anchor.left + anchor.width / 2 - mRect.left);
+        const oy = Math.round(anchor.top + anchor.height / 2 - mRect.top);
+        cardOriginRef.current = `${ox}px ${oy}px`;
+      } else {
+        cardOriginRef.current = '50% 100%';
+      }
+      cardEl.style.transformOrigin = cardOriginRef.current;
     } else {
-      top = Math.min(top, Math.max(pad, vh - cRect.height - pad));
+      const cRect = cardEl.getBoundingClientRect();
+      const pad = 16;
+      let top: number;
+      let left: number;
+      let ox: number | undefined;
+      let oy: number | undefined;
+      if (!anchor) {
+        top = Math.max(pad, vh / 2 - cRect.height / 2);
+        left = Math.max(pad, vw / 2 - cRect.width / 2);
+        cardOriginRef.current = '50% 50%';
+      } else {
+        top = anchor.bottom + 10;
+        if (top + cRect.height > vh - pad && anchor.top - 10 - cRect.height >= pad) {
+          top = anchor.top - 10 - cRect.height;
+        } else {
+          top = Math.min(top, Math.max(pad, vh - cRect.height - pad));
+        }
+        left = Math.min(
+          Math.max(pad, anchor.left + anchor.width / 2 - cRect.width / 2),
+          Math.max(pad, vw - cRect.width - pad)
+        );
+        ox = Math.round(anchor.left + anchor.width / 2 - left);
+        oy = Math.round(anchor.top + anchor.height / 2 - top);
+        cardOriginRef.current = `${ox}px ${oy}px`;
+      }
+      cardEl.style.top = `${top}px`;
+      cardEl.style.left = `${left}px`;
+      cardEl.style.transformOrigin = cardOriginRef.current;
+      setPopoverPos({ top, left, ox, oy });
     }
-    const left = Math.min(
-      Math.max(pad, anchor.left + anchor.width / 2 - cRect.width / 2),
-      Math.max(pad, vw - cRect.width - pad)
-    );
-    setPopoverPos({ top, left });
+    if (needsOpenAnimRef.current) {
+      needsOpenAnimRef.current = false;
+      if (!shouldSkipMotion() && typeof cardEl.animate === 'function') {
+        cardEl.animate(
+          [
+            { opacity: 0, transform: 'scale(0.94)' },
+            { opacity: 1, transform: 'scale(1)' },
+          ],
+          { duration: 185, easing: FLUID_EASE }
+        );
+      }
+    }
   }, [activeQuery, result, loading, contextAiState.status]);
 
   const cleanContextSentence = (activeQuery?.contextSentence || '').trim();
@@ -651,12 +746,19 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
             onClick={(e) => e.stopPropagation()}
             style={
               popoverPos
-                ? { top: `${popoverPos.top}px`, left: `${popoverPos.left}px` }
-                : undefined
+                ? {
+                    top: `${popoverPos.top}px`,
+                    left: `${popoverPos.left}px`,
+                    transformOrigin:
+                      popoverPos.ox !== undefined && popoverPos.oy !== undefined
+                        ? `${popoverPos.ox}px ${popoverPos.oy}px`
+                        : cardOriginRef.current,
+                  }
+                : { transformOrigin: cardOriginRef.current }
             }
             className={`w-full ${
               result?.usageInfo ? 'sm:w-[460px]' : 'sm:w-[368px]'
-            } max-h-[86vh] flex flex-col sm:fixed rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border-t sm:border border-[var(--border-strong)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] animate-fade-up overflow-hidden`}
+            } max-h-[86vh] flex flex-col sm:fixed rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border-t sm:border border-[var(--border-strong)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] overflow-hidden`}
           >
             {/* 1. Word Header: Editorial Serif Headword + IPA + POS/CEFR + Audio */}
             <div className="p-5 pb-3.5 border-b border-[var(--border-hairline)] space-y-3 shrink-0">
@@ -1215,7 +1317,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
         </div>
       )}
 
-      {quickAuthOpen && (
+      {(quickAuthOpen || quickAuthMounted) && (
         <Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={quickAuthOpen}

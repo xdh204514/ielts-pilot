@@ -170,14 +170,14 @@ export const CourseStudioShell: React.FC<CourseStudioShellProps> = ({
   const StudioIcon = meta ? FOUNDATION_STUDIO_ICON_MAP[meta.id] : null;
 
   return (
-    <div data-course-studio-shell={resolvedId} className="space-y-5 animate-fade-up">
+    <div data-course-studio-shell={resolvedId} className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[var(--border-hairline)]">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             data-studio-back-btn="true"
             onClick={onBack}
-            className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--ink-primary)] shrink-0 active:scale-[0.99] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
+            className="press-soft min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[13px] font-medium text-[var(--ink-primary)] shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
           >
             <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>{backLabel}</span>

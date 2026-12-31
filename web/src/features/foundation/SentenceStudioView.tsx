@@ -1,6 +1,7 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import { BookOpen, PenLine } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { LiquidMorphBox, SpringUnderlineTabs } from '../../components/FluidMotion';
 
 const SentenceBuilderView = lazyWithRetry(() =>
   import('./SentenceBuilderView').then((m) => ({ default: m.SentenceBuilderView }))
@@ -50,44 +51,30 @@ export const SentenceStudioView: React.FC<SentenceStudioViewProps> = ({
   return (
     <div data-foundation-studio="sentences" className="space-y-5">
       <div className="overflow-x-auto">
-        <div
-          className="inline-flex items-center gap-1 rounded-xl bg-[var(--surface-inset)] p-1 min-w-max"
-          role="tablist"
-          aria-label="句子工坊模式"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'builder'}
-            data-sentence-studio-tab="builder"
-            onClick={() => setMode('builder')}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-              mode === 'builder'
-                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] font-medium shadow-2xs'
-                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-            }`}
-          >
-            <PenLine className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
-            <span>主动造句</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 's100'}
-            data-sentence-studio-tab="s100"
-            onClick={() => setMode('s100')}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-              mode === 's100'
-                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] font-medium shadow-2xs'
-                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-            }`}
-          >
-            <BookOpen className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
-            <span>长难句拆解</span>
-          </button>
-        </div>
+        <SpringUnderlineTabs
+          items={[
+            {
+              id: 'builder',
+              label: '主动造句',
+              icon: <PenLine className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />,
+              className: 'whitespace-nowrap',
+              dataAttrs: { 'data-sentence-studio-tab': 'builder' },
+            },
+            {
+              id: 's100',
+              label: '长难句拆解',
+              icon: <BookOpen className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />,
+              className: 'whitespace-nowrap',
+              dataAttrs: { 'data-sentence-studio-tab': 's100' },
+            },
+          ]}
+          value={mode}
+          onChange={(id) => setMode(id as SentenceStudioMode)}
+          ariaLabel="句子工坊模式"
+        />
       </div>
 
+      <LiquidMorphBox stageKey={mode} direction={mode === 's100' ? 1 : -1}>
       {mode === 'builder' ? (
         <Suspense
           fallback={
@@ -118,6 +105,7 @@ export const SentenceStudioView: React.FC<SentenceStudioViewProps> = ({
           />
         </Suspense>
       )}
+      </LiquidMorphBox>
     </div>
   );
 };

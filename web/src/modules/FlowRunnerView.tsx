@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { navigateHash } from '../app/Router';
+import { LiquidMorphBox } from '../components/FluidMotion';
 import {
   buildFlowStepId,
   db,
@@ -767,74 +768,79 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
       )}
 
       {/* Single-Layer Hero Focus Card */}
-      {focusEntry && focusVisual ? (
-        <section
-          data-flow-step-state="focus"
-          className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-8 space-y-5"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
-              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-[var(--brand-text)]">
-                {String(focusEntry.idx + 1).padStart(2, '0')}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1.5">
-                <FocusStepIcon
-                  className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]"
-                  aria-hidden="true"
-                />
-                <span>{focusEntry.step.badge}</span>
-              </span>
-              {focusVisual.isAiOutput && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-500/[0.08] text-[var(--ai-accent)]">
-                  <Sparkles className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
-                  <span>主动输出</span>
+      <LiquidMorphBox
+        stageKey={focusEntry ? `focus:${focusEntry.step.stepId}` : `all-done:${mainSteps.length}`}
+        direction={1}
+      >
+        {focusEntry && focusVisual ? (
+          <section
+            data-flow-step-state="focus"
+            className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-8 space-y-5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
+                <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-[var(--brand-text)]">
+                  {String(focusEntry.idx + 1).padStart(2, '0')}
                 </span>
-              )}
-            </div>
-            <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
-              约 {focusEntry.step.estimatedMinutes} 分钟
-            </span>
-          </div>
-
-          <div className="space-y-2 max-w-2xl">
-            <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--ink-primary)]">
-              {focusCleanTitle}
-            </h2>
-            <p className="text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-              {humanizePlannerText(focusEntry.step.description)}
-            </p>
-          </div>
-
-          <div className="pt-1 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onStartStep(focusEntry.step, focusEntry.idx)}
-              className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 active:scale-[0.99] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2"
-            >
-              <span>{focusVisual.ctaLabel}</span>
-              <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-            </button>
-            <span className="text-xs text-[var(--ink-muted)]">
-              当前焦点 · 整块专注推进
-            </span>
-          </div>
-        </section>
-      ) : (
-        mainSteps.length > 0 && (
-          <section className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--status-success)]">
-                <Check className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-                <span>今日主线已全部达成</span>
+                <span aria-hidden="true">·</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <FocusStepIcon
+                    className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]"
+                    aria-hidden="true"
+                  />
+                  <span>{focusEntry.step.badge}</span>
+                </span>
+                {focusVisual.isAiOutput && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-500/[0.08] text-[var(--ai-accent)]">
+                    <Sparkles className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                    <span>主动输出</span>
+                  </span>
+                )}
               </div>
-              <p className="text-sm text-[var(--ink-secondary)]">
-                已完成今日全部 {mainSteps.length} 项整块安排，可按需在下方列表中回看或再练一遍。
+              <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
+                约 {focusEntry.step.estimatedMinutes} 分钟
+              </span>
+            </div>
+
+            <div className="space-y-2 max-w-2xl">
+              <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--ink-primary)]">
+                {focusCleanTitle}
+              </h2>
+              <p className="text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+                {humanizePlannerText(focusEntry.step.description)}
               </p>
             </div>
+
+            <div className="pt-1 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onStartStep(focusEntry.step, focusEntry.idx)}
+                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 active:scale-[0.99] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2"
+              >
+                <span>{focusVisual.ctaLabel}</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              </button>
+              <span className="text-xs text-[var(--ink-muted)]">
+                当前焦点 · 整块专注推进
+              </span>
+            </div>
           </section>
-        )
-      )}
+        ) : (
+          mainSteps.length > 0 && (
+            <section className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--status-success)]">
+                  <Check className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                  <span>今日主线已全部达成</span>
+                </div>
+                <p className="text-sm text-[var(--ink-secondary)]">
+                  已完成今日全部 {mainSteps.length} 项整块安排，可按需在下方列表中回看或再练一遍。
+                </p>
+              </div>
+            </section>
+          )
+        )}
+      </LiquidMorphBox>
 
       {/* De-Boxed Hairline Subsequent Agenda List (Zero Card-in-Card Nesting) */}
       {agendaEntries.length > 0 && (

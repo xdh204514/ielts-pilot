@@ -24,6 +24,7 @@ import {
   type MeSectionId,
   type MeTabId,
 } from '../app/Router';
+import { LiquidMorphBox, OpticalClipTabs } from '../components/FluidMotion';
 import { AiEngineBadge } from '../components/AiEngineBadge';
 import {
   db,
@@ -259,7 +260,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
   const showAccountBackupDot = !aiStatus.isCloudLoggedIn && backupOverdue;
 
   return (
-    <div className="space-y-6 animate-fade-up" data-me-hub-tab={activeTab}>
+    <div className="space-y-6" data-me-hub-tab={activeTab}>
       {/* Open Editorial Header & Monochrome Segmented 4-Tab Bar */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
@@ -272,43 +273,39 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
         </div>
 
         <div className="overflow-x-auto">
-          <div
-            className="inline-flex items-center gap-1 rounded-xl bg-[var(--surface-inset)] p-1 min-w-max"
-            role="tablist"
-            aria-label="我的分区导航"
-          >
-            {ME_TABS.map((t) => {
-              const active = activeTab === t.id;
+          <OpticalClipTabs
+            items={ME_TABS.map((t) => {
               const TabIcon = t.Icon;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  data-me-tab={t.id}
-                  onClick={() => handleSelectTab(t.id)}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-[13.5px] font-medium inline-flex items-center gap-2 transition whitespace-nowrap ${
-                    active
-                      ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  <TabIcon className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
-                  <span>{t.label}</span>
-                  {t.id === 'account' && showAccountBackupDot && (
+              return {
+                id: t.id,
+                label: t.label,
+                icon: <TabIcon className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />,
+                className: 'whitespace-nowrap',
+                dataAttrs: { 'data-me-tab': t.id },
+                suffix: ({ mirror }: { mirror: boolean; active: boolean }) =>
+                  t.id === 'account' && showAccountBackupDot ? (
                     <span
-                      data-me-account-amber-dot="true"
-                      title="纯离线模式已超过 14 天未导出备份，建议备份或登录云同步"
+                      {...(mirror
+                        ? {}
+                        : {
+                            'data-me-account-amber-dot': 'true',
+                            title: '纯离线模式已超过 14 天未导出备份，建议备份或登录云同步',
+                          })}
                       className="w-1.5 h-1.5 rounded-full bg-[var(--status-warning)] shrink-0"
                     />
-                  )}
-                </button>
-              );
+                  ) : null,
+              };
             })}
-          </div>
+            value={activeTab}
+            onChange={(id) => handleSelectTab(id as MeTabId)}
+            variant="elevated-card"
+            ariaLabel="我的分区导航"
+          />
         </div>
       </header>
+
+      <LiquidMorphBox stageKey={activeTab} direction={0}>
+        <div className="space-y-6">
 
       {/* Tab 1 · 成长总览 (#/me/overview) */}
       {activeTab === 'overview' && (
@@ -655,6 +652,8 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
           <SystemGuideAboutPanel section={guideSection} onNotify={onNotify} />
         </Suspense>
       )}
+        </div>
+      </LiquidMorphBox>
     </div>
   );
 };

@@ -1,8 +1,12 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, Layers, ShieldCheck } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { navigateHash } from '../../app/Router';
+import {
+  MasteryCourseWorkspaceShell,
+  type WorkspaceShellUnit,
+} from '../course/MasteryCourseWorkspaceShell';
 import { db } from '../../db/db';
 import { loadV10MasteryPack } from '../../db/masteryCourseLoader';
 import {
@@ -82,7 +86,7 @@ export interface GrammarStudioViewProps {
  * - Cut over from legacy `foundation_spine.json` + 5-group shared `clinic_output_cards.json`
  *   to `loadV10MasteryPack('l2_grammar_course')` (`G01..G14` 4-stage dedicated mastery units).
  * - Supports canonical `?unit=G01` AND legacy `?lesson=L1.4` (gracefully falling back to `units[0]`).
- * - Single-layer `.surface-card` selector shelf above sibling `<MasteryUnitPlayer />` (`P0-12`).
+ * - V10.1: `<MasteryCourseWorkspaceShell>` collapsible catalog + sibling `<MasteryUnitPlayer />` (zero nested `.surface-card`).
  */
 export const GrammarStudioView: React.FC<GrammarStudioViewProps> = ({
   initialUnitId,
@@ -179,6 +183,23 @@ export const GrammarStudioView: React.FC<GrammarStudioViewProps> = ({
     [atomMap, sortedUnits]
   );
 
+  const shellUnits: WorkspaceShellUnit[] = useMemo(
+    () =>
+      sortedUnits.map((u) => {
+        const rec = atomMap.get(u.atomId);
+        const mask = (rec?.completedStagesMask ?? 0) & 0b1111;
+        const isExempt = rec?.status === 'exempt_by_cat';
+        const isMastered = rec?.status === 'mastered' || mask === 0b1111;
+        return {
+          unitId: u.unitId,
+          titleZh: u.titleZh,
+          stagesDone: isMastered || isExempt ? 4 : countMaskBits(mask),
+          status: isMastered ? 'mastered' : isExempt ? 'exempt' : 'progress',
+        };
+      }),
+    [atomMap, sortedUnits]
+  );
+
   if (loading) {
     return (
       <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
@@ -218,102 +239,18 @@ export const GrammarStudioView: React.FC<GrammarStudioViewProps> = ({
 
   return (
     <div data-foundation-studio="grammar" className="space-y-5">
-      {/* Single-layer Unit Selector Shelf (sibling to MasteryUnitPlayer) */}
-      <section
-        data-grammar-unit-shelf="true"
-        className="surface-card rounded-2xl p-4 sm:p-5 space-y-4"
+      <MasteryCourseWorkspaceShell
+        courseTitle="四阶句法骨架与中式病句排雷体系课"
+        icon={<Layers className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />}
+        units={shellUnits}
+        activeUnitId={activeUnit.unitId}
+        onSelectUnit={handlePickUnit}
+        unitPillAttr="data-grammar-unit-pill"
+        masteredCount={masteredCount}
+        summaryAttr={['data-grammar-mastery-summary', 'true']}
+        ariaLabel="语法课程单元导航"
       >
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1 min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <Layers
-                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
-                aria-hidden="true"
-              />
-              <h2 className="text-base font-semibold text-[var(--ink-primary)]">
-                四阶句法骨架与中式病句排雷体系课
-              </h2>
-            </div>
-            <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
-              每讲遵循「认知钩子 · 机制切片 · 混排阶梯训练 · 综合迁移与三变式巩固卡沉淀」四阶闭环推进。
-            </p>
-          </div>
-          <span
-            data-grammar-mastery-summary="true"
-            className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] tabular-nums shrink-0"
-          >
-            已达标 {masteredCount} / {sortedUnits.length} 讲
-          </span>
-        </div>
-
-        <div
-          role="tablist"
-          aria-label="语法课程单元导航"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"
-        >
-          {sortedUnits.map((u) => {
-            const isActive = u.unitId === activeUnit.unitId;
-            const rec = atomMap.get(u.atomId);
-            const mask = (rec?.completedStagesMask ?? 0) & 0b1111;
-            const isExempt = rec?.status === 'exempt_by_cat';
-            const isMastered = rec?.status === 'mastered' || mask === 0b1111;
-            const stagesDone = isMastered || isExempt ? 4 : countMaskBits(mask);
-
-            return (
-              <button
-                key={u.unitId}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                data-grammar-unit-pill={u.unitId}
-                onClick={() => handlePickUnit(u.unitId)}
-                className={`min-h-[46px] px-3.5 py-2.5 rounded-[10px] border text-left flex items-center justify-between gap-2.5 transition ${
-                  isActive
-                    ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
-                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)]'
-                }`}
-              >
-                <div className="min-w-0 flex items-center gap-2">
-                  <span
-                    className={`px-1.5 py-0.5 rounded font-mono text-xs font-semibold shrink-0 ${
-                      isActive
-                        ? 'bg-[var(--brand-primary)] text-white'
-                        : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
-                    }`}
-                  >
-                    {u.unitId}
-                  </span>
-                  <span
-                    className="text-xs sm:text-[13px] font-medium truncate"
-                    title={u.titleZh}
-                  >
-                    {u.titleZh}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5 shrink-0">
-                  {isMastered ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--status-success)]">
-                      <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                      <span className="font-mono">4/4</span>
-                    </span>
-                  ) : isExempt ? (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
-                      <ShieldCheck className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
-                      <span>免修</span>
-                    </span>
-                  ) : (
-                    <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                      {stagesDone}/4
-                    </span>
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
+        {(api) => (
       <Suspense
         fallback={
           <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
@@ -329,8 +266,11 @@ export const GrammarStudioView: React.FC<GrammarStudioViewProps> = ({
             onNotify(`恭喜通关「${activeUnit.unitId} · ${activeUnit.titleZh}」，三变式规则卡已沉淀至复习本！`)
           }
           onNavigateBridge={handleNavigateBridge}
+          onExpandCatalog={api.onExpandCatalog}
         />
       </Suspense>
+        )}
+      </MasteryCourseWorkspaceShell>
     </div>
   );
 };

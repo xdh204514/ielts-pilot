@@ -14,6 +14,7 @@ import {
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { db, hydrateProfileV9Defaults } from '../db/db';
 import { AiEngineBadge } from './AiEngineBadge';
+import { HydraulicCollapse } from './FluidMotion';
 import { LookupText } from './LookupText';
 import { playPronunciation } from '../engine/audioEngine';
 import { useAiCapabilityStatus } from '../hooks/useAiCapabilityStatus';
@@ -264,8 +265,8 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
         </span>
       </div>
 
-      {open && (
-        <div className="p-4 sm:p-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] divide-y divide-[var(--border-hairline)] text-xs sm:text-sm animate-fade-up">
+      <HydraulicCollapse open={open} itemKey={contextId}>
+        <div className="p-4 sm:p-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] divide-y divide-[var(--border-hairline)] text-xs sm:text-sm">
           {/* 1. Static Common Sticking-Point Breakdown (Zero Latency, Zero Tokens) */}
           {staticGuide && (
             <div className="pb-4 space-y-4">
@@ -570,7 +571,7 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
             )}
           </div>
         </div>
-      )}
+      </HydraulicCollapse>
 
       {quickAuthOpen && (
         <Suspense fallback={null}>
