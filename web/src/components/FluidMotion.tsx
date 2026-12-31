@@ -334,7 +334,7 @@ export function SpringUnderlineTabs<T extends string = string>({
         ref={rowRef}
         role="tablist"
         aria-label={ariaLabel}
-        className="relative flex items-center gap-1"
+        className="relative flex min-w-max shrink-0 items-center gap-1"
         {...toDataProps(dataAttrs)}
       >
         {items.map((it, idx) => {

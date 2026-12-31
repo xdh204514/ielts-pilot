@@ -267,6 +267,7 @@ export const SoundSpellingStudioView: React.FC<SoundSpellingStudioViewProps> = (
             }
             onNavigateBridge={(targetHash) => navigateHash(targetHash)}
             onExpandCatalog={api.onExpandCatalog}
+            fillWorkspaceColumn={!api.catalogCollapsed}
           />
         </Suspense>
         )}

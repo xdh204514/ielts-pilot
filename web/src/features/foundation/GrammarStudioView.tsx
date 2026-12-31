@@ -267,6 +267,7 @@ export const GrammarStudioView: React.FC<GrammarStudioViewProps> = ({
           }
           onNavigateBridge={handleNavigateBridge}
           onExpandCatalog={api.onExpandCatalog}
+          fillWorkspaceColumn={!api.catalogCollapsed}
         />
       </Suspense>
         )}

@@ -202,7 +202,7 @@ export function OpticalClipTabs<T extends string = string>({
         ref={baseRef}
         role={tabRole ? 'tablist' : undefined}
         aria-label={ariaLabel}
-        className="relative flex items-center gap-1"
+        className="relative flex min-w-max shrink-0 items-center gap-1"
         {...toDataProps(dataAttrs)}
       >
         {items.map((it, idx) => {

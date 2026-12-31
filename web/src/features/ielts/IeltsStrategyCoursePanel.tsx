@@ -473,6 +473,7 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
             }
             onNavigateBridge={handleBridge}
             onExpandCatalog={api.onExpandCatalog}
+            fillWorkspaceColumn={!api.catalogCollapsed}
           />
         </Suspense>
       )}

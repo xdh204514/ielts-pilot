@@ -45,6 +45,8 @@ export interface MasteryUnitPlayerProps {
   onBackToCatalog?: () => void;
   /** V10.1: provided by MasteryCourseWorkspaceShell only while its desktop catalog is collapsed. */
   onExpandCatalog?: () => void;
+  /** V10.1: fills the 860px right column flush with grid edges while workspace left catalog is open. */
+  fillWorkspaceColumn?: boolean;
 }
 
 export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
@@ -61,6 +63,7 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
   onNavigateBridge,
   onBackToCatalog,
   onExpandCatalog,
+  fillWorkspaceColumn = false,
 }) => {
   const resolveDefaultStage = useCallback(
     (): 1 | 2 | 3 | 4 => initialStage ?? firstUnfinishedStage(progress?.completedStagesMask),
@@ -325,11 +328,17 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
     };
   });
 
+  const widthClass = isWideViewport
+    ? 'max-w-6xl'
+    : fillWorkspaceColumn
+      ? 'max-w-none'
+      : 'max-w-3xl';
+
   return (
     <div
       data-mastery-unit-player={unit.unitId}
       data-viewport-mode={isWideViewport ? 'split-6xl' : 'single-3xl'}
-      className={`mx-auto w-full ${isWideViewport ? 'max-w-6xl' : 'max-w-3xl'} space-y-4`}
+      className={`mx-auto w-full ${widthClass} space-y-4`}
     >
       <div className="surface-card rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] p-5 sm:p-8 space-y-6">
         <div className="space-y-3 pb-4 border-b border-[var(--border-hairline)]">
