@@ -319,6 +319,7 @@ export const MicroSentenceComposeDrill: React.FC<
 
       <textarea
         rows={3}
+        aria-label={`英文微造句作答：${drill.zhPrompt}`}
         data-compose-textarea="true"
         value={input}
         disabled={isFinal}

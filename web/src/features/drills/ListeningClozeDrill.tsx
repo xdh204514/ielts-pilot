@@ -130,6 +130,7 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
         </span>
         <input
           type="text"
+          aria-label="语境听写答案输入"
           value={input}
           disabled={isLocked}
           onChange={(e) => {
@@ -147,7 +148,7 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
           autoCapitalize="off"
           spellCheck={false}
           placeholder="听音填入答案词..."
-          className={`min-h-[42px] w-48 px-3.5 py-1.5 rounded-[10px] border text-[16px] font-editorial-serif focus:outline-none transition ${
+          className={`min-h-[44px] w-48 max-w-full px-3.5 py-1.5 rounded-[10px] border text-[16px] font-editorial-serif focus:outline-none transition ${
             status === 'solved'
               ? 'border-[var(--status-success)]/60 bg-[var(--status-success)]/[0.06] text-[var(--status-success)] font-medium'
               : status === 'retry' || status === 'revealed'

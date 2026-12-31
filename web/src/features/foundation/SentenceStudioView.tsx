@@ -50,29 +50,27 @@ export const SentenceStudioView: React.FC<SentenceStudioViewProps> = ({
 
   return (
     <div data-foundation-studio="sentences" className="space-y-5">
-      <div className="overflow-x-auto">
-        <SpringUnderlineTabs
-          items={[
-            {
-              id: 'builder',
-              label: '主动造句',
-              icon: <PenLine className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />,
-              className: 'whitespace-nowrap',
-              dataAttrs: { 'data-sentence-studio-tab': 'builder' },
-            },
-            {
-              id: 's100',
-              label: '长难句拆解',
-              icon: <BookOpen className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />,
-              className: 'whitespace-nowrap',
-              dataAttrs: { 'data-sentence-studio-tab': 's100' },
-            },
-          ]}
-          value={mode}
-          onChange={(id) => setMode(id as SentenceStudioMode)}
-          ariaLabel="句子工坊模式"
-        />
-      </div>
+      <SpringUnderlineTabs
+        items={[
+          {
+            id: 'builder',
+            label: '主动造句',
+            icon: <PenLine className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />,
+            className: 'whitespace-nowrap',
+            dataAttrs: { 'data-sentence-studio-tab': 'builder' },
+          },
+          {
+            id: 's100',
+            label: '长难句拆解',
+            icon: <BookOpen className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />,
+            className: 'whitespace-nowrap',
+            dataAttrs: { 'data-sentence-studio-tab': 's100' },
+          },
+        ]}
+        value={mode}
+        onChange={(id) => setMode(id as SentenceStudioMode)}
+        ariaLabel="句子工坊模式"
+      />
 
       <LiquidMorphBox stageKey={mode} direction={mode === 's100' ? 1 : -1}>
       {mode === 'builder' ? (

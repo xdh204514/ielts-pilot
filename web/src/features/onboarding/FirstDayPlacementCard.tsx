@@ -20,6 +20,7 @@ interface FirstDayPlacementCardProps {
   manifest: V8Manifest;
   pureEnglishMode?: boolean;
   initialBank?: PlacementQuestion[];
+  autoStartQuiz?: boolean;
   onSkipPlacement: () => Promise<void>;
   onCompletePlacement: (catProfile: CatProfileV8) => Promise<void>;
 }
@@ -34,6 +35,7 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
   manifest,
   pureEnglishMode = false,
   initialBank,
+  autoStartQuiz = false,
   onSkipPlacement,
   onCompletePlacement,
 }) => {
@@ -42,11 +44,18 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
     [pureEnglishMode]
   );
   const [bank, setBank] = useState<PlacementQuestion[]>(() => initialBank || []);
-  const [quizActive, setQuizActive] = useState(false);
+  const [quizActive, setQuizActive] = useState(() => Boolean(autoStartQuiz));
   const [completedProfile, setCompletedProfile] = useState<CatProfileV8 | null>(null);
   const [catState, setCatState] = useState<CatSessionState>(() =>
     createInitialCatSession(undefined, activeDimensions)
   );
+
+  useEffect(() => {
+    if (autoStartQuiz && !completedProfile && !quizActive) {
+      setCatState(createInitialCatSession(undefined, activeDimensions));
+      setQuizActive(true);
+    }
+  }, [activeDimensions, autoStartQuiz, completedProfile, quizActive]);
 
   useEffect(() => {
     if (initialBank && initialBank.length > 0) return;
@@ -226,7 +235,13 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
     );
   }
 
-  if (!currentCatQ) return null;
+  if (!currentCatQ) {
+    return (
+      <div className="rounded-2xl surface-card p-6 sm:p-8 text-center text-sm text-[var(--ink-muted)]">
+        正在准备自适应水平测试题库...
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-2xl surface-card p-6 sm:p-8 space-y-5 animate-fade-up">

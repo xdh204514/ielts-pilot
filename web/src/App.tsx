@@ -18,6 +18,8 @@ import {
   Sparkles,
   Sun,
   Target,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { lazyWithRetry } from './app/lazyWithRetry';
 import {
@@ -846,6 +848,7 @@ export const App: React.FC = () => {
         ...(profile.onboardingStage === undefined
           ? { onboardingStage: 'done' as const, onboardingDone: true }
           : {}),
+        updatedAt: nextMonotonicTimestamp(profile.updatedAt),
       });
     } catch {
       // Ignore
@@ -949,6 +952,15 @@ export const App: React.FC = () => {
     setThemeMode(next);
     const meta = THEME_OPTIONS.find((o) => o.id === next) || THEME_OPTIONS[2];
     notify(`已切换外观主题：${meta.label}`);
+  };
+
+  const handleToggleSound = () => {
+    const next = !soundOn;
+    void db.profile.update('singleton', {
+      soundEnabled: next,
+      updatedAt: nextMonotonicTimestamp(profile?.updatedAt),
+    });
+    notify(next ? '已开启交互音效' : '已关闭交互音效');
   };
 
   const handleCycleThemeMode = () => {
@@ -1248,6 +1260,26 @@ export const App: React.FC = () => {
             </button>
           )}
 
+          <Tooltip
+            content={`交互音效：${soundOn ? '已开启' : '已静音'}（点击切换）`}
+            side="bottom"
+          >
+            <button
+              type="button"
+              data-header-sound-toggle="true"
+              onClick={handleToggleSound}
+              aria-pressed={soundOn}
+              aria-label={`切换交互音效（当前：${soundOn ? '已开启' : '已静音'}）`}
+              className="p-2 rounded-[10px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition-colors"
+            >
+              {soundOn ? (
+                <Volume2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              ) : (
+                <VolumeX className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              )}
+            </button>
+          </Tooltip>
+
           <Tooltip content={`外观主题：${currentThemeMeta.label}（点击切换）`} side="bottom">
             <button
               type="button"
@@ -1409,11 +1441,13 @@ export const App: React.FC = () => {
                 themeMode={themeMode}
                 onThemeModeChange={handleSelectThemeMode}
                 soundOn={soundOn}
-                onToggleSound={() =>
-                  void db.profile.update('singleton', { soundEnabled: !soundOn })
-                }
+                onToggleSound={handleToggleSound}
                 useSoftKeyboard={useSoftKeyboard}
-                onToggleSoftKeyboard={() => setUseSoftKeyboard((v) => !v)}
+                onToggleSoftKeyboard={() => {
+                  const next = !useSoftKeyboard;
+                  setUseSoftKeyboard(next);
+                  notify(next ? '已开启内嵌防联想软键盘' : '已切换为实体键盘输入');
+                }}
                 backupOverdue={backupOverdue}
                 onOpenStageZero={(m) => setStageZeroModal({ open: true, mode: m })}
                 onPlanUpdated={() => void refreshPlan(true, undefined, true)}
@@ -1506,8 +1540,9 @@ export const App: React.FC = () => {
                 key={dest.id}
                 type="button"
                 data-mobile-nav-tab={dest.id}
+                aria-current={active ? 'page' : undefined}
                 onClick={() => navigateHash(dest.hash)}
-                className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[11px] font-medium transition ${
+                className={`relative select-none flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[11px] font-medium transition-colors ${
                   active ? 'text-[var(--brand-text)]' : 'text-[var(--ink-muted)]'
                 }`}
               >
@@ -1580,20 +1615,29 @@ export const App: React.FC = () => {
         </Suspense>
       )}
 
-      {toastPresence.mounted && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed top-16 right-4 z-50 max-w-sm rounded-[10px] bg-[var(--ink-primary)] text-[var(--surface-canvas)] px-4 py-2.5 text-xs font-medium shadow-[var(--shadow-popover)] pointer-events-none"
-          style={{
-            opacity: toastPresence.shown ? 1 : 0,
-            transform: toastPresence.shown ? 'translate3d(0,0,0) scale(1)' : 'translate3d(0,-6px,0) scale(0.97)',
-            transition: `opacity 180ms ${FLUID_EASE}, transform 180ms ${FLUID_EASE}`,
-          }}
-        >
-          {toastMsg ?? lastToastRef.current}
-        </div>
-      )}
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className={
+          toastPresence.mounted
+            ? 'fixed top-16 right-4 z-50 max-w-sm rounded-[10px] bg-[var(--ink-primary)] text-[var(--surface-canvas)] px-4 py-2.5 text-xs font-medium shadow-[var(--shadow-popover)] pointer-events-none'
+            : 'sr-only pointer-events-none'
+        }
+        style={
+          toastPresence.mounted
+            ? {
+                opacity: toastPresence.shown ? 1 : 0,
+                transform: toastPresence.shown
+                  ? 'translate3d(0,0,0) scale(1)'
+                  : 'translate3d(0,-6px,0) scale(0.97)',
+                transition: `opacity 180ms ${FLUID_EASE}, transform 180ms ${FLUID_EASE}`,
+              }
+            : undefined
+        }
+      >
+        {toastPresence.mounted ? (toastMsg ?? lastToastRef.current) : ''}
+      </div>
     </div>
   );
 };

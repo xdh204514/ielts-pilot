@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
@@ -12,6 +12,7 @@ import {
 import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
+import { isSafeQuizKeyEvent, matchChoiceKeyIndex } from '../../engine/quizKeyboard';
 import { shuffleOptions } from '../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
 import type { ErrorTag } from '../../types/pack';
@@ -24,6 +25,7 @@ export const SpotAndFixDrill: React.FC<DrillComponentProps<'spot_and_fix'>> = ({
   drillIndex,
   lessonId,
   attemptNumber = 1,
+  isActive = true,
   deboxed = false,
   onResult,
 }) => {
@@ -272,6 +274,43 @@ export const SpotAndFixDrill: React.FC<DrillComponentProps<'spot_and_fix'>> = ({
     });
   };
 
+  const keyActionRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  keyActionRef.current = (e: KeyboardEvent) => {
+    if (isFinal) return;
+    if (phase === 'locate') {
+      if (!isSafeQuizKeyEvent(e) || !/^[1-9]$/.test(e.key)) return;
+      const segIdx = Number(e.key) - 1;
+      if (segIdx < drill.segments.length && !wrongSegIndices.includes(segIdx)) {
+        e.preventDefault();
+        handlePickSegment(segIdx);
+      }
+      return;
+    }
+    if (drill.fixMode === 'choice' && shuffledChoices) {
+      if (status === 'retry' && e.key === 'Enter') {
+        if (!isSafeQuizKeyEvent(e, { isEnterAction: true })) return;
+        e.preventDefault();
+        setPickedChoiceIdx(null);
+        setStatus('answering');
+        return;
+      }
+      if (status === 'answering' && isSafeQuizKeyEvent(e)) {
+        const optIdx = matchChoiceKeyIndex(e.key, Math.min(4, shuffledChoices.options.length));
+        if (optIdx >= 0) {
+          e.preventDefault();
+          handleSubmitChoiceFix(optIdx);
+        }
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (!isActive || isFinal) return;
+    const onKeyDown = (e: KeyboardEvent) => keyActionRef.current(e);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isActive, isFinal]);
+
   const outerCls = deboxed
     ? 'space-y-5'
     : 'surface-card rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] p-5 sm:p-6 space-y-5';
@@ -435,7 +474,7 @@ export const SpotAndFixDrill: React.FC<DrillComponentProps<'spot_and_fix'>> = ({
                         OPTION_KEYS[oIdx] || oIdx + 1
                       )}
                     </span>
-                    <span className="font-editorial-serif text-[15.5px] leading-relaxed">
+                    <span className="min-w-0 flex-1 break-words font-editorial-serif text-[15.5px] leading-relaxed">
                       {opt}
                     </span>
                   </button>
@@ -450,6 +489,7 @@ export const SpotAndFixDrill: React.FC<DrillComponentProps<'spot_and_fix'>> = ({
               <div className="flex flex-col sm:flex-row gap-2.5">
                 <input
                   type="text"
+                  aria-label="输入修正后的词组或完整整句"
                   data-spot-fix-input="true"
                   value={fixInput}
                   disabled={isFinal}

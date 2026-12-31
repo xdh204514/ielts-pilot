@@ -4,6 +4,7 @@ import { navigateHash } from '../../app/Router';
 import { HydraulicCollapse } from '../../components/FluidMotion';
 import type { DrillResult } from '../../types/curriculum';
 import type { MasteryUnit, StageDrillEntry } from '../../types/v10MasterySchema';
+import { MasteryWorkspaceContext } from './MasteryCourseWorkspaceShell';
 import { Stage3LadderPanel } from './Stage3LadderPanel';
 
 export interface Stage4TransferPanelProps {
@@ -20,6 +21,8 @@ export interface Stage4TransferPanelProps {
   onDrillMistake: (entry: StageDrillEntry, result: DrillResult) => void;
   onStagePassed: (scorePct: number) => Promise<void> | void;
   onNavigateBridge?: (targetHash: string) => void;
+  nextUnit?: { unitId: string; titleZh: string } | null;
+  onSelectNextUnit?: () => void;
 }
 
 export const Stage4TransferPanel: React.FC<Stage4TransferPanelProps> = ({
@@ -36,7 +39,12 @@ export const Stage4TransferPanel: React.FC<Stage4TransferPanelProps> = ({
   onDrillMistake,
   onStagePassed,
   onNavigateBridge,
+  nextUnit,
+  onSelectNextUnit,
 }) => {
+  const workspaceCtx = React.useContext(MasteryWorkspaceContext);
+  const resolvedNextUnit = nextUnit !== undefined ? nextUnit : (workspaceCtx?.nextUnit ?? null);
+  const resolvedOnSelectNextUnit = onSelectNextUnit ?? workspaceCtx?.onSelectNextUnit;
   const bridge = unit.stage4Transfer.deepPracticeBridge;
   const depositsCount = unit.stage4Transfer.fsrsDeposits.length;
 
@@ -56,6 +64,11 @@ export const Stage4TransferPanel: React.FC<Stage4TransferPanelProps> = ({
         entries={unit.stage4Transfer.transferDrills}
         stageNumber={4}
         stageBadgeLabel="Stage 4 · 综合产出迁移与通关核验"
+        nextStageCtaLabel={
+          resolvedNextUnit
+            ? `进入下一讲 · ${resolvedNextUnit.unitId} ${resolvedNextUnit.titleZh}`
+            : undefined
+        }
         activeCursor={activeCursor}
         onCursorChange={onCursorChange}
         retryRound={retryRound}
@@ -66,6 +79,9 @@ export const Stage4TransferPanel: React.FC<Stage4TransferPanelProps> = ({
         onActiveWordCountChange={onActiveWordCountChange}
         onDrillMistake={onDrillMistake}
         onStagePassed={onStagePassed}
+        onAdvanceNextStage={
+          resolvedNextUnit && resolvedOnSelectNextUnit ? resolvedOnSelectNextUnit : undefined
+        }
       />
 
       <HydraulicCollapse

@@ -277,22 +277,20 @@ export const SoundSpellingStudioView: React.FC<SoundSpellingStudioViewProps> = (
 
   return (
     <div data-foundation-studio="sound_spelling" className="space-y-5">
-      <div className="overflow-x-auto">
-        <SpringUnderlineTabs
-          items={tabs.map((tab) => ({
-            id: tab.id,
-            label: tab.label,
-            className: 'whitespace-nowrap',
-            dataAttrs: { 'data-sound-spelling-tab': tab.id },
-          }))}
-          value={activeTab}
-          onChange={(id) => {
-            setTabDir(TAB_ORDER.indexOf(id) >= TAB_ORDER.indexOf(activeTab) ? 1 : -1);
-            setActiveTab(id);
-          }}
-          ariaLabel="语音与拼写工坊分区"
-        />
-      </div>
+      <SpringUnderlineTabs
+        items={tabs.map((tab) => ({
+          id: tab.id,
+          label: tab.label,
+          className: 'whitespace-nowrap',
+          dataAttrs: { 'data-sound-spelling-tab': tab.id },
+        }))}
+        value={activeTab}
+        onChange={(id) => {
+          setTabDir(TAB_ORDER.indexOf(id) >= TAB_ORDER.indexOf(activeTab) ? 1 : -1);
+          setActiveTab(id);
+        }}
+        ariaLabel="语音与拼写工坊分区"
+      />
 
       <LiquidMorphBox stageKey={activeTab} direction={tabDir}>
         <div className="space-y-5">

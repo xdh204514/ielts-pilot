@@ -18,6 +18,10 @@ import { ErrorTagSchema, type BenchmarkTrackId, type ErrorTag } from '../../type
 import type { MasteryUnit, StageDrillEntry } from '../../types/v10MasterySchema';
 import type { AtomProgressRecord } from '../../types/v8';
 import { countEnglishWords } from './courseShared';
+import {
+  MasteryWorkspaceContext,
+  type WorkspaceShellUnit,
+} from './MasteryCourseWorkspaceShell';
 import { Stage1HookPanel } from './Stage1HookPanel';
 import { Stage2MechanismPanel } from './Stage2MechanismPanel';
 import { Stage3LadderPanel } from './Stage3LadderPanel';
@@ -47,6 +51,9 @@ export interface MasteryUnitPlayerProps {
   onExpandCatalog?: () => void;
   /** V10.1: fills the 860px right column flush with grid edges while workspace left catalog is open. */
   fillWorkspaceColumn?: boolean;
+  /** Optional explicit next-unit bridge (otherwise auto-consumed from MasteryWorkspaceContext). */
+  nextUnit?: Pick<WorkspaceShellUnit, 'unitId' | 'titleZh'> | null;
+  onSelectNextUnit?: () => void;
 }
 
 interface UnitPlayerSessionState {
@@ -81,7 +88,12 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
   onBackToCatalog,
   onExpandCatalog,
   fillWorkspaceColumn = false,
+  nextUnit,
+  onSelectNextUnit,
 }) => {
+  const workspaceCtx = React.useContext(MasteryWorkspaceContext);
+  const resolvedNextUnit = nextUnit !== undefined ? nextUnit : (workspaceCtx?.nextUnit ?? null);
+  const resolvedOnSelectNextUnit = onSelectNextUnit ?? workspaceCtx?.onSelectNextUnit;
   const resolveInitialStage2Index = useCallback((): number => {
     if (!initialSliceId) return 0;
     const found = unit.stage2Mechanism.slices.findIndex((s) => s.sliceId === initialSliceId);
@@ -541,6 +553,8 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
             onDrillMistake={handleDrillMistake}
             onStagePassed={(pct) => handleStagePass(4, pct)}
             onNavigateBridge={onNavigateBridge}
+            nextUnit={resolvedNextUnit}
+            onSelectNextUnit={resolvedOnSelectNextUnit}
           />
         )}
         </LiquidMorphBox>

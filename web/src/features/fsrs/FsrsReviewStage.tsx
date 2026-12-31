@@ -142,6 +142,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
   const [pendingMistakeId, setPendingMistakeId] = useState<string | undefined>(undefined);
   const [batchDone, setBatchDone] = useState(0);
   const [batchCorrect, setBatchCorrect] = useState(0);
+  const [batchMissedIds, setBatchMissedIds] = useState<string[]>([]);
   const [batchQueueIds, setBatchQueueIds] = useState<string[] | null>(null);
   const [showBatchSummary, setShowBatchSummary] = useState(false);
   const [undoStack, setUndoStack] = useState<FsrsUndoToken[]>([]);
@@ -205,11 +206,15 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
       setBatchQueueIds(mixed.map((c) => c.cardId));
       return;
     }
-    if (practiceAhead) {
+    if (practiceAhead && allCards.length > 0) {
       const doneSet = new Set(aheadDoneIds);
       const candidates = allCards.filter((c) => !doneSet.has(c.cardId));
       if (candidates.length > 0) {
         const mixed = buildMixedFsrsBatchQueue(candidates, 10, MAX_CONCEPT_CARDS_PER_BATCH);
+        setBatchQueueIds(mixed.map((c) => c.cardId));
+      } else {
+        setAheadDoneIds([]);
+        const mixed = buildMixedFsrsBatchQueue(allCards, 10, MAX_CONCEPT_CARDS_PER_BATCH);
         setBatchQueueIds(mixed.map((c) => c.cardId));
       }
     }
@@ -456,6 +461,11 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
       setUndoStack((prev) => [...prev, token]);
       setBatchQueueIds((prev) => (prev ? prev.slice(1) : prev));
       if (willCountCorrect) setBatchCorrect((c) => c + 1);
+      if (ratingNum === 1) {
+        setBatchMissedIds((prev) =>
+          prev.includes(currentCard.cardId) ? prev : [...prev, currentCard.cardId]
+        );
+      }
       setFlipped(false);
       setTyped('');
       setDiffResult(null);
@@ -525,7 +535,13 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
 
       // Concept cards never enter undoStack (Guardrails §2.3)
       setBatchQueueIds((prev) => (prev ? prev.slice(1) : prev));
-      if (params.isCorrect) setBatchCorrect((c) => c + 1);
+      if (params.isCorrect) {
+        setBatchCorrect((c) => c + 1);
+      } else {
+        setBatchMissedIds((prev) =>
+          prev.includes(currentCard.cardId) ? prev : [...prev, currentCard.cardId]
+        );
+      }
       onRefreshNowCutoff(Date.now());
 
       const remainingAfter = activeQueue.length - 1;
@@ -550,6 +566,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
     if (last.countedAsCorrect) {
       setBatchCorrect((c) => Math.max(0, c - 1));
     }
+    setBatchMissedIds((prev) => prev.filter((id) => id !== last.previousCard.cardId));
     setBatchQueueIds((prev) => [last.previousCard.cardId, ...(prev || [])]);
     setUndoStack((prev) => prev.slice(0, -1));
     setBatchDone((n) => Math.max(0, n - 1));
@@ -561,18 +578,33 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
     onNotify('已撤销上一张卡片评分');
   }, [onNotify, onRefreshNowCutoff, undoStack]);
 
-  // Desktop Keyboard Shortcuts: Space flips, 1..4 rates, Cmd/Ctrl+Z undoes (ignored inside editable inputs)
+  // Desktop Keyboard Shortcuts: Space/Enter flips, 1..4 rates, Cmd/Ctrl+Z undoes (ignored inside editable inputs & dialogs)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      const targetEl = (
-        e.target instanceof HTMLElement ? e.target : document.activeElement
-      ) as HTMLElement | null;
-      const tag = targetEl?.tagName?.toUpperCase() || '';
+      if (e.defaultPrevented || e.isComposing) return;
+      if (
+        typeof document !== 'undefined' &&
+        document.querySelector(
+          '[role="dialog"], [data-word-lookup-card="true"], [data-quick-cloud-auth-sheet="true"], [data-header-track-popover="true"], details.details-popover[open]'
+        )
+      ) {
+        return;
+      }
+
+      const rawTargetEl = e.target instanceof HTMLElement ? e.target : null;
+      const activeEl =
+        typeof document !== 'undefined' && document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      const focusNode = rawTargetEl ?? activeEl;
+      const tag = focusNode?.tagName?.toUpperCase() || '';
       const isEditableFocus =
         tag === 'INPUT' ||
         tag === 'TEXTAREA' ||
         tag === 'SELECT' ||
-        Boolean(targetEl?.isContentEditable);
+        Boolean(focusNode?.isContentEditable) ||
+        Boolean(activeEl?.isContentEditable) ||
+        Boolean(activeEl?.closest('input, textarea, select'));
 
       if (
         (e.metaKey || e.ctrlKey) &&
@@ -587,18 +619,26 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
         return;
       }
 
-      if (isEditableFocus || showBatchSummary || !currentCard || isConceptCard) {
+      if (e.repeat || isEditableFocus || showBatchSummary || !currentCard || isConceptCard) {
         return;
       }
 
       if (
-        (e.key === ' ' || e.code === 'Space') &&
+        (e.key === ' ' || e.code === 'Space' || e.key === 'Enter') &&
         !e.metaKey &&
         !e.ctrlKey &&
         !e.altKey &&
         !flipped &&
         !isTypingStage
       ) {
+        const nonFlipInteractiveSelector =
+          'button:not(:disabled):not([data-fsrs-flip-btn]):not([data-fsrs-sb-flip-btn]), a[href], summary, [role="tab"], [role="button"]';
+        if (
+          activeEl?.closest(nonFlipInteractiveSelector) ||
+          rawTargetEl?.closest(nonFlipInteractiveSelector)
+        ) {
+          return;
+        }
         e.preventDefault();
         handleFlipRecall();
         return;
@@ -642,16 +682,27 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
     currentCard && /[\u4e00-\u9fff]/.test(currentCard.snapshot.prompt)
   );
 
+  const remainingDueCount = dueCards.length;
+  const handleReturnToToday = useCallback(() => {
+    if (onAdvanceFlow) {
+      onAdvanceFlow();
+    } else {
+      navigateHash('#/today');
+    }
+  }, [onAdvanceFlow]);
+  const allDueClearedAndClean =
+    !practiceAhead && remainingDueCount === 0 && batchMissedIds.length === 0;
+
   return (
     <div className="max-w-2xl mx-auto space-y-5">
       {/* Daily New-Card Quota & Backlog Overload Protection Banner */}
       <div
         data-fsrs-quota-banner="true"
         data-fsrs-backlog-overloaded={isBacklogOverloaded ? 'true' : 'false'}
-        className={`px-4 py-3 rounded-2xl border text-xs flex flex-wrap items-center justify-between gap-2 ${
+        className={`text-xs flex flex-wrap items-center justify-between gap-2 ${
           isBacklogOverloaded
-            ? 'border-[var(--status-warning)]/40 bg-[var(--surface-card)] text-[var(--ink-primary)]'
-            : 'border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+            ? 'px-4 py-3 rounded-2xl border border-[var(--status-warning)]/40 bg-[var(--status-warning)]/[0.06] text-[var(--ink-primary)]'
+            : 'px-1 py-0.5 text-[var(--ink-secondary)]'
         }`}
       >
         {isBacklogOverloaded ? (
@@ -681,7 +732,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
               </span>
             </span>
             {todayNewCardsEnrolled >= effectiveNewCardsQuota && (
-              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-secondary)] font-medium text-xs">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium text-xs">
                 今日配额已满 · 建议先巩固到期卡片
               </span>
             )}
@@ -689,7 +740,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
         )}
         <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
           <Keyboard className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-          <span>Space 翻面 · 1-4 评分 · Cmd/Ctrl+Z 撤销</span>
+          <span>Space / Enter 翻面 · 1-4 评分 · Cmd/Ctrl+Z 撤销</span>
         </span>
       </div>
 
@@ -703,7 +754,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
             aria-hidden="true"
           />
           <div className="text-xl sm:text-2xl font-semibold text-[var(--ink-primary)]">
-            本轮复习完成
+            {allDueClearedAndClean ? '今日到期词卡已全部清空' : '本轮复习完成'}
           </div>
           <div className="text-sm text-[var(--ink-secondary)]">
             本批共复习{' '}
@@ -723,37 +774,96 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
             张
           </div>
           <div className="flex flex-wrap justify-center gap-2.5 pt-1">
-            <button
-              type="button"
-              onClick={() => {
-                setBatchDone(0);
-                setBatchCorrect(0);
-                setBatchQueueIds(null);
-                setShowBatchSummary(false);
-                onRefreshNowCutoff(Date.now());
-              }}
-              className="min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
-            >
-              继续下一批
-            </button>
+            {batchMissedIds.length > 0 && (
+              <button
+                type="button"
+                data-fsrs-retry-missed="true"
+                onClick={() => {
+                  const retryIds = batchMissedIds.filter((id) => cardsById.has(id));
+                  setBatchDone(0);
+                  setBatchCorrect(0);
+                  setBatchMissedIds([]);
+                  setBatchQueueIds(retryIds.length > 0 ? retryIds : null);
+                  setShowBatchSummary(false);
+                  onRefreshNowCutoff(Date.now());
+                }}
+                className="min-h-[46px] px-5 py-2.5 text-sm btn-editorial-primary inline-flex items-center gap-2"
+              >
+                <span>立即重练本批答错的 {batchMissedIds.length} 张卡</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              </button>
+            )}
+
+            {allDueClearedAndClean ? (
+              <>
+                <button
+                  type="button"
+                  onClick={handleReturnToToday}
+                  className="min-h-[46px] px-5 py-2.5 text-sm btn-editorial-primary inline-flex items-center gap-2"
+                >
+                  <span>返回今日计划</span>
+                  <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                </button>
+                {deckOverview.total > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const doneSet = new Set(aheadDoneIds);
+                      const hasRemaining = (allCards || []).some((c) => !doneSet.has(c.cardId));
+                      if (!hasRemaining) setAheadDoneIds([]);
+                      setBatchDone(0);
+                      setBatchCorrect(0);
+                      setBatchMissedIds([]);
+                      setPracticeAhead(true);
+                      setBatchQueueIds(null);
+                      setShowBatchSummary(false);
+                      onRefreshNowCutoff(Date.now());
+                    }}
+                    className="min-h-[46px] px-4 py-2.5 text-sm btn-editorial-secondary"
+                  >
+                    提前加练 10 张
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBatchDone(0);
+                    setBatchCorrect(0);
+                    setBatchMissedIds([]);
+                    setBatchQueueIds(null);
+                    setShowBatchSummary(false);
+                    onRefreshNowCutoff(Date.now());
+                  }}
+                  className={`min-h-[46px] px-5 py-2.5 text-sm ${
+                    batchMissedIds.length > 0
+                      ? 'btn-editorial-secondary'
+                      : 'btn-editorial-primary'
+                  }`}
+                >
+                  继续下一批
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReturnToToday}
+                  className="min-h-[46px] px-5 py-2.5 text-sm btn-editorial-secondary"
+                >
+                  返回今日计划
+                </button>
+              </>
+            )}
+
             {undoStack.length > 0 && (
               <button
                 type="button"
                 data-fsrs-undo-btn="true"
                 onClick={() => void handleUndo()}
-                className="min-h-[46px] px-4 py-2.5 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-sm font-medium inline-flex items-center gap-1.5 transition"
+                className="min-h-[46px] px-4 py-2.5 text-sm btn-editorial-secondary inline-flex items-center gap-1.5"
               >
                 <RotateCcw className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                 <span>撤销上一张</span>
-              </button>
-            )}
-            {onAdvanceFlow && (
-              <button
-                type="button"
-                onClick={onAdvanceFlow}
-                className="min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-sm font-medium transition"
-              >
-                返回今日计划
               </button>
             )}
           </div>
@@ -782,26 +892,57 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
               : `下次复习预计在：${formatNextDueLabel(deckOverview.nextDueMs, nowCutoff)}`}
           </p>
           <div className="flex flex-wrap justify-center gap-2.5 pt-2">
-            {onGoVocabLadder && !isBacklogOverloaded && (
-              <button
-                type="button"
-                onClick={onGoVocabLadder}
-                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition"
-              >
-                去词汇工坊选词加入
-              </button>
-            )}
-            {deckOverview.total > 0 && (
-              <button
-                type="button"
-                onClick={() => {
-                  setPracticeAhead(true);
-                  setBatchQueueIds(null);
-                }}
-                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-sm font-medium transition"
-              >
-                提前加练 10 张（不改原复习期）
-              </button>
+            {deckOverview.total > 0 ? (
+              <>
+                <button
+                  type="button"
+                  onClick={handleReturnToToday}
+                  className="min-h-[44px] px-5 py-2.5 text-sm btn-editorial-primary inline-flex items-center gap-2"
+                >
+                  <span>前往今日主线计划</span>
+                  <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const doneSet = new Set(aheadDoneIds);
+                    const hasRemaining = (allCards || []).some((c) => !doneSet.has(c.cardId));
+                    if (!hasRemaining) {
+                      setAheadDoneIds([]);
+                    }
+                    setBatchDone(0);
+                    setBatchCorrect(0);
+                    setBatchMissedIds([]);
+                    setPracticeAhead(true);
+                    setBatchQueueIds(null);
+                  }}
+                  className="min-h-[44px] px-4 py-2 text-sm btn-editorial-secondary"
+                >
+                  提前加练 10 张（不改原复习期）
+                </button>
+                {onGoVocabLadder && !isBacklogOverloaded && (
+                  <button
+                    type="button"
+                    onClick={onGoVocabLadder}
+                    className="min-h-[44px] px-4 py-2 text-sm btn-editorial-secondary"
+                  >
+                    去词汇工坊选词加入
+                  </button>
+                )}
+              </>
+            ) : (
+              !isBacklogOverloaded && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onGoVocabLadder ? onGoVocabLadder() : navigateHash('#/foundation/vocab')
+                  }
+                  className="min-h-[44px] px-5 py-2.5 text-sm btn-editorial-primary inline-flex items-center gap-2"
+                >
+                  <span>去词汇工坊选词加入</span>
+                  <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                </button>
+              )
             )}
           </div>
         </div>
@@ -1063,7 +1204,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                       }
                     }}
                     placeholder="凭记忆输入完整拼写（回车校验）..."
-                    className={`flex-1 min-h-[46px] px-4 py-2.5 rounded-[10px] border bg-[var(--surface-card)] font-mono text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-text)] ${
+                    className={`flex-1 min-h-[46px] px-4 py-2.5 rounded-[10px] border bg-[var(--surface-card)] font-mono text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]/40 focus:border-[var(--brand-primary)] ${
                       shakeError
                         ? 'border-[var(--status-danger)] animate-shake'
                         : 'border-[var(--border-strong)]'
@@ -1106,7 +1247,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                     }
                   }}
                   placeholder="可选练习：试着输入你的英文造句（回车直接翻面核对，也可留空在脑中回译后自评）..."
-                  className="w-full px-4 py-3 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-base text-[var(--ink-primary)] placeholder:font-sans placeholder:text-sm placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-text)]"
+                  className="w-full px-4 py-3 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-base text-[var(--ink-primary)] placeholder:font-sans placeholder:text-sm placeholder:text-[var(--ink-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]/40 focus:border-[var(--brand-primary)]"
                 />
                 <button
                   type="button"
@@ -1284,7 +1425,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                 return (
                   <div
                     data-fsrs-back-meaning="true"
-                    className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 text-sm leading-relaxed text-[var(--ink-secondary)] font-medium"
+                    className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 text-[15px] sm:text-[15.5px] leading-[1.68] text-[var(--ink-secondary)] font-medium"
                   >
                     {extraMeaning}
                   </div>
@@ -1416,7 +1557,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                       value={mySentenceDraft}
                       onChange={(e) => setMySentenceDraft(e.target.value)}
                       placeholder={`试着用 "${currentCard.snapshot.word}" 写一句贴合你工作/生活/考试话题的英文例句...`}
-                      className="w-full p-3 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-base text-[var(--ink-primary)] placeholder:font-sans placeholder:text-xs placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-text)]"
+                      className="w-full p-3 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-base text-[var(--ink-primary)] placeholder:font-sans placeholder:text-xs placeholder:text-[var(--ink-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]/40 focus:border-[var(--brand-primary)]"
                     />
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs text-[var(--ink-muted)]">

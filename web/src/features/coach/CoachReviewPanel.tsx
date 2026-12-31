@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Copy, RefreshCw, Sparkles, Target } from 'lucide-react';
+import { ArrowRight, Copy, RefreshCw, Sparkles, Target } from 'lucide-react';
+import { navigateHash } from '../../app/Router';
 import { buildOrUpdateDailyPlan, summarizeMistakeLedger } from '../../engine/localPlannerL0';
 import { playSuccessDing } from '../../engine/soundEffects';
 import {
@@ -84,28 +85,43 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-          {WEAKNESS_DIMENSIONS.map(([k, label]) => {
-            const val = ledgerSummary[k] ? Math.round(ledgerSummary[k] * 10) / 10 : 0;
-            return (
-              <div
-                key={k}
-                className="p-3 rounded-[10px] bg-[var(--surface-inset)] flex items-center justify-between gap-2"
-              >
-                <span className="text-[var(--ink-primary)]">{label}</span>
-                <strong
-                  className={`font-mono text-sm font-semibold tabular-nums ${
-                    val > 0
-                      ? 'text-[var(--brand-text)]'
-                      : 'text-[var(--ink-muted)]'
-                  }`}
+        {WEAKNESS_DIMENSIONS.some(([k]) => (ledgerSummary[k] || 0) > 0) ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+            {WEAKNESS_DIMENSIONS.map(([k, label]) => {
+              const val = ledgerSummary[k] ? Math.round(ledgerSummary[k] * 10) / 10 : 0;
+              return (
+                <div
+                  key={k}
+                  className="p-3 rounded-[10px] bg-[var(--surface-inset)] flex items-center justify-between gap-2"
                 >
-                  {val}
-                </strong>
-              </div>
-            );
-          })}
-        </div>
+                  <span className="text-[var(--ink-primary)]">{label}</span>
+                  <strong
+                    className={`font-mono text-sm font-semibold tabular-nums ${
+                      val > 0 ? 'text-[var(--brand-text)]' : 'text-[var(--ink-muted)]'
+                    }`}
+                  >
+                    {val}
+                  </strong>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="p-4 rounded-[10px] bg-[var(--surface-inset)] space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <p>
+              当前尚无近 30 天薄弱考点记录。完成今日专注练习或课程排雷后，系统会自动按时间衰减追踪高频失分点并优先安排针对性补强。
+            </p>
+            <button
+              type="button"
+              data-coach-start-first-study-btn="true"
+              onClick={() => navigateHash('#/today')}
+              className="min-h-[40px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span>去开启今日第 1 项学习</span>
+              <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Right: Zero-Threshold External Web AI Review & Plan Import */}
@@ -149,6 +165,7 @@ export const CoachReviewPanel: React.FC<CoachReviewPanelProps> = ({
           <div className="space-y-2.5 pt-1">
             <textarea
               rows={4}
+              aria-label="粘贴外部网页 AI 复盘回复"
               value={dirtyPlanText}
               onChange={(e) => setDirtyPlanText(e.target.value)}
               placeholder="将豆包 / Kimi / DeepSeek 的整段回复直接粘贴到这里，系统会自动提取并校验新课表..."

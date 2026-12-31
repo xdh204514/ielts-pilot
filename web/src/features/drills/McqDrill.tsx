@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, BookOpen, Check, CheckCircle2, ChevronDown, FileText, X } from 'lucide-react';
 import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
+import { isSafeQuizKeyEvent, matchChoiceKeyIndex } from '../../engine/quizKeyboard';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
 import { shuffleArray, shuffleOptions } from '../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
@@ -18,6 +19,7 @@ interface McqDrillProps {
   lessonId: string;
   audioSpriteRef?: AudioSpriteRef;
   attemptNumber?: number;
+  isActive?: boolean;
   deboxed?: boolean;
   onResult: (result: DrillResult) => void;
 }
@@ -30,6 +32,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
   lessonId,
   audioSpriteRef,
   attemptNumber = 1,
+  isActive = true,
   deboxed = false,
   onResult,
 }) => {
@@ -206,6 +209,55 @@ export const McqDrill: React.FC<McqDrillProps> = ({
     });
   };
 
+  const keyActionRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  keyActionRef.current = (e: KeyboardEvent) => {
+    if (isFinal) return;
+    if (e.key === 'Enter') {
+      if (!isSafeQuizKeyEvent(e, { isEnterAction: true })) return;
+      if (status === 'retry') {
+        e.preventDefault();
+        handleRetry();
+      } else if (status === 'answering' && canSubmit) {
+        e.preventDefault();
+        handleSubmit();
+      }
+      return;
+    }
+    if (status !== 'answering' || !isSafeQuizKeyEvent(e)) return;
+    if (drill.kind === 'mcq_single') {
+      const unansweredIdx = preparedSingle.findIndex(
+        (_, qIdx) => !singleLockedRight[qIdx] && singleChoices[qIdx] === undefined
+      );
+      const targetQIdx =
+        unansweredIdx >= 0
+          ? unansweredIdx
+          : preparedSingle.findIndex((_, qIdx) => !singleLockedRight[qIdx]);
+      if (targetQIdx < 0) return;
+      const optIdx = matchChoiceKeyIndex(e.key, preparedSingle[targetQIdx].displayOptions.length);
+      if (optIdx < 0) return;
+      e.preventDefault();
+      playKeyClick();
+      setSingleChoices((prev) => ({ ...prev, [targetQIdx]: optIdx }));
+    } else if (preparedMulti) {
+      const optIdx = matchChoiceKeyIndex(e.key, preparedMulti.options.length);
+      if (optIdx < 0) return;
+      e.preventDefault();
+      playKeyClick();
+      setMultiPicked((prev) => {
+        if (prev.includes(optIdx)) return prev.filter((x) => x !== optIdx);
+        if (prev.length >= drill.choose) return [...prev.slice(1), optIdx];
+        return [...prev, optIdx];
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (!isActive || isFinal) return;
+    const onKeyDown = (e: KeyboardEvent) => keyActionRef.current(e);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isActive, isFinal]);
+
   const outerCls = deboxed
     ? 'space-y-5'
     : 'surface-card rounded-2xl p-5 sm:p-6 space-y-5';
@@ -327,7 +379,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
                             OPTION_KEYS[oIdx] || oIdx + 1
                           )}
                         </span>
-                        <span className="text-[15px] leading-relaxed font-editorial-serif">
+                        <span className="min-w-0 flex-1 break-words text-[15px] leading-relaxed font-editorial-serif">
                           {opt}
                         </span>
                       </button>
@@ -451,7 +503,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
                         OPTION_KEYS[oIdx] || oIdx + 1
                       )}
                     </span>
-                    <span className="text-[15px] leading-relaxed font-editorial-serif">
+                    <span className="min-w-0 flex-1 break-words text-[15px] leading-relaxed font-editorial-serif">
                       {opt}
                     </span>
                   </button>

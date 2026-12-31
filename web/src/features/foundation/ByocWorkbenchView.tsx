@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   Check,
+  ClipboardPaste,
   FileText,
   FolderOpen,
   Headphones,
@@ -53,6 +54,8 @@ function deriveDefaultDocTitle(rawText: string): string {
  */
 export const ByocWorkbenchView: React.FC<ByocWorkbenchViewProps> = ({ onNotify }) => {
   const [activeDocId, setActiveDocId] = useState<string | null>(null);
+  const [pendingDeleteDocId, setPendingDeleteDocId] = useState<string | null>(null);
+  const [isDragOver, setIsDragOver] = useState(false);
   const [docTitle, setDocTitle] = useState('');
   const [sourceUrl, setSourceUrl] = useState('');
   const [rawText, setRawText] = useState('');
@@ -140,6 +143,30 @@ export const ByocWorkbenchView: React.FC<ByocWorkbenchViewProps> = ({ onNotify }
       }
     } catch {
       onNotify('读取字幕文件失败，请确认文件为 UTF-8 编码的 .vtt 或 .srt。');
+    }
+  };
+
+  const handleIngestDroppedFile = async (file: File) => {
+    if (!/\.(txt|md|srt|vtt)$/i.test(file.name) && !file.type.startsWith('text/')) {
+      onNotify('仅支持拖入 .txt / .md / .srt / .vtt 文本或字幕文件。');
+      return;
+    }
+    try {
+      const content = await file.text();
+      if (/\.(srt|vtt)$/i.test(file.name)) {
+        const cues = parseSubtitleCues(content);
+        setLocalSubtitleName(file.name);
+        setLocalCues(cues);
+        setRawText(cues.length > 0 ? cues.map((c) => c.text).join('\n') : content);
+      } else {
+        setRawText(content);
+      }
+      if (!docTitle.trim()) {
+        setDocTitle(file.name.replace(/\.(txt|md|srt|vtt)$/i, ''));
+      }
+      onNotify(`已拖入载入「${file.name}」`);
+    } catch {
+      onNotify('读取拖入文件失败，请确认 UTF-8 编码。');
     }
   };
 
@@ -269,16 +296,39 @@ export const ByocWorkbenchView: React.FC<ByocWorkbenchViewProps> = ({ onNotify }
                       {doc.title}
                     </span>
                   </button>
-                  <button
-                    type="button"
-                    data-byoc-delete-doc={doc.docId}
-                    aria-label={`删除文档 ${doc.title}`}
-                    title={`删除文档 ${doc.title}`}
-                    onClick={() => void handleDeleteDocument(doc)}
-                    className="p-0.5 text-[var(--ink-muted)] hover:text-[var(--status-danger)] transition"
-                  >
-                    <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  </button>
+                  {pendingDeleteDocId === doc.docId ? (
+                    <span className="inline-flex items-center gap-1">
+                      <button
+                        type="button"
+                        data-byoc-confirm-delete-doc={doc.docId}
+                        onClick={() => {
+                          setPendingDeleteDocId(null);
+                          void handleDeleteDocument(doc);
+                        }}
+                        className="min-h-[36px] px-2.5 rounded-[8px] bg-[var(--status-danger)] text-white text-xs font-medium transition-colors"
+                      >
+                        确认删除
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPendingDeleteDocId(null)}
+                        className="min-h-[36px] px-2 rounded-[8px] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] text-xs font-medium transition-colors"
+                      >
+                        取消
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      data-byoc-delete-doc={doc.docId}
+                      aria-label={`删除文档 ${doc.title}`}
+                      title={`删除文档 ${doc.title}`}
+                      onClick={() => setPendingDeleteDocId(doc.docId)}
+                      className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-[8px] text-[var(--ink-muted)] hover:text-[var(--status-danger)] hover:bg-[var(--surface-card)] transition-colors"
+                    >
+                      <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
               );
             })}
@@ -287,7 +337,25 @@ export const ByocWorkbenchView: React.FC<ByocWorkbenchViewProps> = ({ onNotify }
       )}
 
       {/* Single-Layer De-Boxed Paste & Persist Workbench Card */}
-      <div className="surface-card rounded-2xl overflow-hidden divide-y divide-[var(--border-hairline)] text-xs">
+      <div
+        data-byoc-dropzone="true"
+        onDragOver={(e) => {
+          e.preventDefault();
+          if (!isDragOver) setIsDragOver(true);
+        }}
+        onDragLeave={(e) => {
+          if (e.currentTarget === e.target) setIsDragOver(false);
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          setIsDragOver(false);
+          const file = e.dataTransfer?.files?.[0];
+          if (file) void handleIngestDroppedFile(file);
+        }}
+        className={`surface-card rounded-2xl overflow-hidden divide-y divide-[var(--border-hairline)] text-xs transition-colors ${
+          isDragOver ? 'ring-2 ring-[var(--brand-primary)] bg-[var(--brand-subtle)]/20' : ''
+        }`}
+      >
         <div className="p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
@@ -296,10 +364,31 @@ export const ByocWorkbenchView: React.FC<ByocWorkbenchViewProps> = ({ onNotify }
                 <span>自由导入工作台</span>
               </h2>
               <p className="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
-                粘贴工作邮件、技术文档、外刊段落或 SRT/VTT 字幕保存到本机语料库；音频通过浏览器内存播放，零上传。
+                粘贴或拖入 .txt / .md / .srt / .vtt 文件保存到本机语料库；音频通过浏览器内存播放，零上传。
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                data-byoc-paste-clipboard="true"
+                onClick={async () => {
+                  try {
+                    const clip = await navigator.clipboard.readText();
+                    if (!clip || !clip.trim()) {
+                      onNotify('剪贴板为空，请先复制英文文本或字幕后再试。');
+                      return;
+                    }
+                    setRawText(clip);
+                    onNotify('已从剪贴板粘贴语料文本！');
+                  } catch {
+                    onNotify('浏览器未授予剪贴板读取权限，请在下方输入框使用 Ctrl/Cmd+V 粘贴。');
+                  }
+                }}
+                className="btn-editorial-secondary min-h-[36px] px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
+              >
+                <ClipboardPaste className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>粘贴剪贴板</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setRawText(SAMPLE_ARTICLE)}

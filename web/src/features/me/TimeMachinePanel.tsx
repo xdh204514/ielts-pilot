@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { AlertTriangle, Check, Clock, History, Lock, Mic, PenTool, Square, Trash2 } from 'lucide-react';
+import { AlertTriangle, Check, Clock, History, Lock, Mic, PenTool, RotateCcw, Square, Trash2 } from 'lucide-react';
 import {
   db,
   generateUuidV7,
@@ -120,6 +120,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
   const [hasPendingAudioTake, setHasPendingAudioTake] = useState(false);
   const [compareMode, setCompareMode] = useState<'writing' | 'speaking'>('writing');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [undoSnap, setUndoSnap] = useState<TimeMachineSnapshotRecord | null>(null);
 
   const draftTextRef = useRef('');
   const pendingAudioTakeRef = useRef<PendingTimeMachineAudioTake | null>(null);
@@ -332,9 +333,19 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
   };
 
   const handleDeleteSnapshot = async (id: string) => {
+    const target = snapshots.find((s) => s.snapshotId === id) ?? null;
     await db.timeMachineSnapshots.delete(id);
     setSelectedIds((prev) => prev.filter((x) => x !== id));
+    setUndoSnap(target);
     onNotify('已删除该条快照');
+  };
+
+  const handleUndoDeleteSnapshot = async () => {
+    if (!undoSnap) return;
+    const toRestore = undoSnap;
+    setUndoSnap(null);
+    await db.timeMachineSnapshots.put(toRestore);
+    onNotify('已恢复刚才删除的时光机快照');
   };
 
   const toggleSelectForCompare = (id: string) => {
@@ -484,6 +495,11 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
 
           <textarea
             rows={activePrompt.mode === 'writing' ? 7 : 4}
+            aria-label={
+              activePrompt.mode === 'writing'
+                ? '英语时光机裸写正文输入'
+                : '英语时光机裸说转写文本输入'
+            }
             value={draftText}
             disabled={isTimeUp}
             readOnly={isTimeUp}
@@ -582,6 +598,25 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
             )}
           </div>
 
+          {undoSnap && (
+            <div
+              data-time-machine-undo-banner="true"
+              role="status"
+              className="px-3.5 py-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-inset)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-primary)]"
+            >
+              <span>已删除该条快照（{undoSnap.promptTitle}）</span>
+              <button
+                type="button"
+                data-time-machine-undo-btn="true"
+                onClick={() => void handleUndoDeleteSnapshot()}
+                className="min-h-[36px] px-3 py-1 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium inline-flex items-center gap-1 transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>已删除该条快照 · 撤销</span>
+              </button>
+            </div>
+          )}
+
           {modeSnapshots.length === 0 ? (
             <div className="p-6 rounded-xl bg-[var(--surface-inset)] text-center text-xs leading-6 text-[var(--ink-secondary)]">
               还没有{compareMode === 'writing' ? '写作' : '口语'}初始记录。点击上方题目完成你的 <strong className="font-semibold text-[var(--ink-primary)]">第 1 次</strong> 独立自测，30 天和 60 天后再回来并排看进步！
@@ -635,7 +670,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({
                             onClick={() => void handleDeleteSnapshot(snap.snapshotId)}
                             aria-label="删除该条快照"
                             title="删除该条快照"
-                            className="p-1.5 rounded-[10px] text-[var(--ink-muted)] hover:text-[var(--status-danger)] hover:bg-[var(--surface-card)] transition"
+                            className="min-w-[36px] min-h-[36px] p-1.5 rounded-[10px] inline-flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--status-danger)] hover:bg-[var(--surface-card)] transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                           </button>

@@ -149,6 +149,7 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
             <input
               key={idx}
               type="text"
+              aria-label={`精听填空第 ${sIdx + 1} 空`}
               value={val}
               disabled={locked}
               onChange={(e) => {
@@ -166,7 +167,7 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
               autoCapitalize="off"
               spellCheck={false}
               placeholder={`第${sIdx + 1}空`}
-              className={`mx-1.5 px-3 py-1 min-h-[42px] rounded-[10px] border font-editorial-serif text-[16px] w-36 align-baseline placeholder:font-sans placeholder:text-xs placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] transition ${
+              className={`mx-1.5 px-3 py-1 min-h-[42px] rounded-[10px] border font-editorial-serif text-[16px] w-36 max-w-full align-baseline placeholder:font-sans placeholder:text-xs placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] transition ${
                 !evaluated
                   ? 'border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] focus:border-[var(--brand-text)]'
                   : slotOk

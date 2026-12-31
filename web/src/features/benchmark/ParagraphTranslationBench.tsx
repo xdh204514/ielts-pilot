@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { AiEngineBadge } from '../../components/AiEngineBadge';
-import { HydraulicCollapse, useLazyModalMount } from '../../components/FluidMotion';
+import { HydraulicCollapse, OpticalClipTabs, useLazyModalMount } from '../../components/FluidMotion';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -569,26 +569,18 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
       className="space-y-4 text-xs sm:text-sm"
     >
       {allPrompts.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2">
-          {allPrompts.map((p, idx) => {
-            const active = p.translationId === activePrompt.translationId;
-            return (
-              <button
-                key={p.translationId}
-                type="button"
-                data-translation-prompt-btn={p.translationId}
-                onClick={() => setSelectedPromptId(p.translationId)}
-                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-                  active
-                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
-                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                题 {idx + 1} · {p.title}
-              </button>
-            );
-          })}
-        </div>
+        <OpticalClipTabs
+          variant="elevated-card"
+          size="sm"
+          ariaLabel="切换汉译英题目"
+          items={allPrompts.map((p, idx) => ({
+            id: p.translationId,
+            label: `题 ${idx + 1} · ${p.title}`,
+            dataAttrs: { 'data-translation-prompt-btn': p.translationId },
+          }))}
+          value={activePrompt.translationId}
+          onChange={(id) => setSelectedPromptId(id)}
+        />
       )}
 
       <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
@@ -1101,6 +1093,34 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
                   </div>
                 );
               })}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="btn-editorial-secondary min-h-[42px] px-4 py-2 rounded-[10px] text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+              >
+                <RotateCcw className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                <span>重译本题</span>
+              </button>
+              {allPrompts.length > 1 && (
+                <button
+                  type="button"
+                  data-translation-next-prompt="true"
+                  onClick={() => {
+                    const curIdx = allPrompts.findIndex(
+                      (p) => p.translationId === activePrompt.translationId
+                    );
+                    const nextIdx = (Math.max(0, curIdx) + 1) % allPrompts.length;
+                    setSelectedPromptId(allPrompts[nextIdx].translationId);
+                  }}
+                  className="min-h-[42px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span>继续下一题</span>
+                  <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
         );

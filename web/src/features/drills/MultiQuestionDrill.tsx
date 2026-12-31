@@ -250,7 +250,7 @@ export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_pa
                           keycap
                         )}
                       </span>
-                      <span className="text-[15px] leading-relaxed font-editorial-serif">
+                      <span className="min-w-0 flex-1 break-words text-[15px] leading-relaxed font-editorial-serif">
                         {opt}
                       </span>
                     </button>

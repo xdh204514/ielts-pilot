@@ -95,7 +95,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   return (
     <div className="space-y-5">
       {/* Reservoir Summary & Separate Statistics (screened_known vs FSRS mastered per ADR-05) */}
-      <div className="p-4 sm:p-5 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-4">
+      <div className="pb-3 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-5 sm:gap-7 text-xs sm:text-sm">
           <div>
             <div className="text-[var(--ink-muted)] text-xs font-medium">今日到期</div>
@@ -154,7 +154,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
             <button
               type="button"
               onClick={onGoVocabLadder}
-              className="min-h-[38px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
+              className="min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
             >
               <span>去「词汇工坊」挑词加入</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
@@ -180,6 +180,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
           allCards={allCards || []}
           nowCutoff={nowCutoff}
           initialTypeFilter={initialTypeFilter}
+          onGoVocabLadder={onGoVocabLadder}
           onNotify={onNotify}
         />
       )}

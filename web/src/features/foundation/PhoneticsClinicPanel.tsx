@@ -367,7 +367,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                       onClick={() =>
                         playPronunciation({ text: ex.leftWord, rate: 0.9, accent: 'en-GB' })
                       }
-                      className="min-h-[46px] px-3 py-2 rounded-[10px] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-left active:scale-[0.99] transition"
+                      className="min-h-[48px] px-3.5 py-2.5 rounded-[10px] bg-[var(--surface-inset)]/70 hover:bg-[var(--brand-subtle)]/70 text-left active:scale-[0.99] transition-colors"
                     >
                       <div className="flex items-center justify-between gap-1 font-editorial-serif text-[17px] font-semibold text-[var(--ink-primary)]">
                         <span>{ex.leftLabel}</span>
@@ -383,7 +383,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                       onClick={() =>
                         playPronunciation({ text: ex.rightWord, rate: 0.9, accent: 'en-GB' })
                       }
-                      className="min-h-[46px] px-3 py-2 rounded-[10px] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-left active:scale-[0.99] transition"
+                      className="min-h-[48px] px-3.5 py-2.5 rounded-[10px] bg-[var(--surface-inset)]/70 hover:bg-[var(--brand-subtle)]/70 text-left active:scale-[0.99] transition-colors"
                     >
                       <div className="flex items-center justify-between gap-1 font-editorial-serif text-[17px] font-semibold text-[var(--ink-primary)]">
                         <span>{ex.rightLabel}</span>

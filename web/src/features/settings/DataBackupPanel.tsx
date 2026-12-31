@@ -20,6 +20,7 @@ import {
   exportExternalResourcePack,
   exportFullBackupFileBlob,
   importCorpusPackFromRawText,
+  nextMonotonicTimestamp,
   parseAndValidateBackupV8,
   type BackupPreviewInfo,
   type BackupRestoreMode,
@@ -208,11 +209,18 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({
           {profile && (
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                const nextDisabled = !profile.backupReminderDisabled;
                 void db.profile.update('singleton', {
-                  backupReminderDisabled: !profile.backupReminderDisabled,
-                })
-              }
+                  backupReminderDisabled: nextDisabled,
+                  updatedAt: nextMonotonicTimestamp(profile.updatedAt),
+                });
+                onNotify(
+                  nextDisabled
+                    ? '已关闭 14 天离线未备份提醒'
+                    : '已开启 14 天离线未备份提醒'
+                );
+              }}
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] underline shrink-0"
             >
               {profile.backupReminderDisabled ? (
@@ -262,6 +270,7 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({
             <span>从备份文件恢复</span>
             <input
               type="file"
+              aria-label="从备份文件恢复"
               accept=".json,application/json"
               onChange={handleBackupFileChosen}
               className="hidden"
@@ -280,6 +289,7 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({
             <span>导入扩展题包 (.json)</span>
             <input
               type="file"
+              aria-label="导入扩展题包 JSON 文件"
               accept=".json,application/json"
               onChange={handlePackFileImport}
               className="hidden"
@@ -301,6 +311,7 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({
         <div className="flex gap-2 pt-3 border-t border-[var(--border-hairline)]">
           <input
             type="text"
+            aria-label="粘贴跨设备轻量同步码"
             value={migrationInput}
             onChange={(e) => setMigrationInput(e.target.value)}
             placeholder="粘贴跨设备轻量同步码（不含录音）预览并合并恢复..."

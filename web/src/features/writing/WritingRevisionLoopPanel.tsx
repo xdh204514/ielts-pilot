@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { AlertTriangle, CheckCircle2, PenTool } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, PenTool } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import {
   checkEnglishWithHarper,
   isHarperLoaded,
@@ -31,6 +32,7 @@ export interface WritingRevisionLoopPanelProps {
   harperCheck?: (text: string) => Promise<HarperCheckResult>;
   onOpenChange?: (open: boolean) => void;
   onSettled: (v2Content: string, star3Lit: boolean) => void;
+  onOpenArchiveDiff?: () => void;
   onNotify: (msg: string) => void;
 }
 
@@ -44,6 +46,7 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
   harperCheck = checkEnglishWithHarper,
   onOpenChange,
   onSettled,
+  onOpenArchiveDiff,
   onNotify,
 }) => {
   const [open, setOpen] = useState(false);
@@ -153,7 +156,7 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
   };
 
   return (
-    <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-4 text-xs sm:text-sm">
+    <div className="pt-4 border-t border-[var(--border-hairline)] space-y-4 text-xs sm:text-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5">
           <div className="text-[15px] font-semibold text-[var(--ink-primary)] flex items-center gap-2">
@@ -191,15 +194,27 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
       </div>
 
       {doneBanner && (
-        <div className="border-l-2 border-[var(--status-success)] pl-3.5 py-1 text-xs font-medium text-[var(--status-success)] flex items-start gap-2 leading-relaxed">
-          <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
-          <span>
-            本篇已完成二稿修改对比（初稿与修改稿均已存档，可在「复习库 / 错题与回流」查看并排差异高亮）。
+        <div className="border-l-2 border-[var(--status-success)] pl-3.5 py-1 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--status-success)] leading-relaxed">
+          <span className="inline-flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              本篇已完成二稿修改对比（初稿与修改稿均已存档，可随时查看一二稿并排差异高亮）。
+            </span>
           </span>
+          {onOpenArchiveDiff && (
+            <button
+              type="button"
+              onClick={onOpenArchiveDiff}
+              className="btn-editorial-secondary min-h-[38px] px-3 py-1.5 text-xs text-[var(--ink-primary)] inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>查看一二稿并排差异</span>
+              <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            </button>
+          )}
         </div>
       )}
 
-      {open && (
+      <HydraulicCollapse open={open} itemKey={promptId}>
         <div className="space-y-4 pt-3 border-t border-[var(--border-hairline)]">
           {items.length === 0 ? (
             <div className="space-y-3 text-xs">
@@ -385,13 +400,13 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
               type="button"
               disabled={!gate.ok || settling}
               onClick={() => void handleSettle()}
-              className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm disabled:opacity-40 disabled:cursor-not-allowed transition"
+              className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               {settling ? '保存中...' : '完成本篇'}
             </button>
           </div>
         </div>
-      )}
+      </HydraulicCollapse>
     </div>
   );
 };

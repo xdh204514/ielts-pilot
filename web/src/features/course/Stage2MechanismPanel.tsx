@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Layers } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { LiquidMorphBox, SpringUnderlineTabs, type FluidTabItem } from '../../components/FluidMotion';
+import { isSafeQuizKeyEvent } from '../../engine/quizKeyboard';
 import type {
   MasteryReferenceTable,
   MechanismSlice,
@@ -124,6 +125,31 @@ export const Stage2MechanismPanel: React.FC<Stage2MechanismPanelProps> = ({
   const activeReferenceTable = spec.referenceTable || unitReferenceTable;
   const isCurrentDone = Boolean(completedMap[clampedIdx]);
   const isAllStage2Done = subItems.every((_, i) => Boolean(completedMap[i]));
+
+  const advanceActionRef = useRef<(() => void) | null>(null);
+  advanceActionRef.current =
+    clampedIdx < subItems.length - 1
+      ? isCurrentDone
+        ? () => onSubIdxChange(clampedIdx + 1)
+        : null
+      : isAllStage2Done
+        ? onAdvanceStage3
+        : null;
+
+  const canEnterAdvance =
+    clampedIdx < subItems.length - 1 ? isCurrentDone : isAllStage2Done;
+
+  useEffect(() => {
+    if (!canEnterAdvance) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || !isSafeQuizKeyEvent(e, { isEnterAction: true })) return;
+      if (!advanceActionRef.current) return;
+      e.preventDefault();
+      advanceActionRef.current();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [canEnterAdvance]);
 
   const prevSubIdxRef = useRef(clampedIdx);
   const subDirRef = useRef<1 | -1 | 0>(0);

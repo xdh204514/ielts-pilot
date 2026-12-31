@@ -150,12 +150,13 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
             }
 
             return (
-              <span key={pIdx} className="inline-flex flex-wrap items-center gap-1.5 mx-1 align-middle">
+              <span key={pIdx} className="inline-flex flex-wrap items-center gap-1.5 mx-1 align-middle max-w-full">
                 <span className="text-xs font-sans font-mono font-medium text-[var(--ink-muted)]">
                   ({slotIdx + 1})
                 </span>
                 <input
                   type="text"
+                  aria-label={`填空题第 ${slotIdx + 1} 空`}
                   value={inputs[slotIdx] || ''}
                   disabled={locked}
                   spellCheck={false}
@@ -173,7 +174,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
                       handleSubmit();
                     }
                   }}
-                  className={`w-40 sm:w-48 min-h-[42px] px-3 py-1.5 rounded-[10px] border text-[16px] font-editorial-serif focus:outline-none transition ${borderCls}`}
+                  className={`w-40 sm:w-48 max-w-full min-h-[44px] px-3 py-1.5 rounded-[10px] border text-[16px] font-editorial-serif focus:outline-none transition ${borderCls}`}
                 />
                 {overLim && (
                   <span className="inline-flex items-center gap-1 font-sans text-xs font-medium text-[var(--status-warning)]">

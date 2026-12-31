@@ -168,6 +168,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   const [lastStudioId, setLastStudioId] = useState<FoundationStudioId>(() => readLastStudioId());
   const [activeBuilderGroupId, setActiveBuilderGroupId] = useState<string | undefined>(undefined);
   const [activeS100Category, setActiveS100Category] = useState<string | undefined>(undefined);
+  const [studioSubTitle, setStudioSubTitle] = useState<string | undefined>(undefined);
 
   const [catalogIndex, setCatalogIndex] = useState<V10CourseCatalogIndex | null>(null);
   const [spellingUnits, setSpellingUnits] = useState<ClinicSpellingUnit[]>([]);
@@ -192,6 +193,9 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   const effectivePtab = onSelectCourse ? (incomingResolved?.ptab ?? ptab) : localPtab;
 
   useEffect(() => {
+    if (activeStudio !== 'immersion') {
+      setStudioSubTitle(undefined);
+    }
     if (!activeStudio) return;
     setLastStudioId(activeStudio);
     try {
@@ -331,19 +335,41 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     const morphSummary =
       morphParaUnits.length > 0 ? ` · 母课 ${morphParaDone}/${morphParaUnits.length}` : '';
 
+    const vocabEarned =
+      enrolledVocabCards.length +
+      enrolledCollocCards.length +
+      screenedKnown +
+      masteredRoots * 5 +
+      morphParaDone * 10;
+    const fullVocabCap = Math.max(
+      300,
+      (l2CollocTotal || 300) + 45 * 5 + morphParaUnits.length * 10 + 500
+    );
+    const vocabMilestones = [120, 300, 600, 1000, fullVocabCap];
+    const activeVocabMilestone =
+      vocabMilestones.find((m) => vocabEarned < m) ?? fullVocabCap;
+
+    const totalVocabActivity =
+      enrolledVocabCards.length +
+      enrolledCollocCards.length +
+      masteredRoots +
+      morphParaDone +
+      screenedKnown;
+    const collocSegment =
+      enrolledCollocCards.length > 0
+        ? `词块 ${enrolledCollocCards.length}${l2CollocTotal > 0 ? `/${l2CollocTotal}` : ''}`
+        : '词块按需选收';
+    const vocabMetaText =
+      totalVocabActivity === 0
+        ? '从 30 秒快筛起步 · 按需收录高频词块与 45 词根'
+        : `已收 ${enrolledVocabCards.length} 词 · ${collocSegment} · 词根 ${masteredRoots}/45${morphSummary}${screenedKnown > 0 ? ` · 熟词 ${screenedKnown}` : ''}`;
+
     return {
       vocab: {
-        metaText: `已收 ${enrolledVocabCards.length} 词 · 词块 ${enrolledCollocCards.length}/${l2CollocTotal || 500} · 词根 ${masteredRoots}/45${morphSummary}${screenedKnown > 0 ? ` · 熟词 ${screenedKnown}` : ''}`,
+        metaText: vocabMetaText,
         progressPct: Math.min(
           100,
-          Math.round(
-            ((enrolledVocabCards.length +
-              enrolledCollocCards.length +
-              masteredRoots * 5 +
-              morphParaDone * 10) /
-              600) *
-              100
-          )
+          Math.round((vocabEarned / Math.max(1, activeVocabMilestone)) * 100)
         ),
       },
       sound_spelling: {
@@ -450,7 +476,12 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   }
 
   return (
-    <CourseStudioShell courseId={activeStudio} from={from} onBack={handleBack}>
+    <CourseStudioShell
+      courseId={activeStudio}
+      from={from}
+      subTitle={activeStudio === 'immersion' ? studioSubTitle : undefined}
+      onBack={handleBack}
+    >
       <Suspense
         fallback={
           <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
@@ -521,6 +552,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
             initialSub={effectiveSub}
             activeActId={activeActId}
             onSelectFausaAct={onSelectFausaAct}
+            onSubTitleChange={setStudioSubTitle}
             onNotify={onNotify}
           />
         )}

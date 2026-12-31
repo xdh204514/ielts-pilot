@@ -70,10 +70,12 @@ const HydraulicCollapseInner: React.FC<HydraulicCollapseProps> = ({
   }, [shown]);
 
   if (!mounted) return null;
+  const isAnimating = !shouldSkipMotion() && !(shown && settledOpen);
   return (
     <div
       {...rest}
       data-hydraulic-collapse={shown ? 'open' : 'closing'}
+      data-hydraulic-animating={isAnimating ? 'true' : undefined}
       className={`grid ${className}`}
       onTransitionEnd={(e) => {
         if (e.target === e.currentTarget && shown) setSettledOpen(true);
@@ -263,6 +265,12 @@ class LiquidMorphBoxAnimated extends React.Component<LiquidMorphBoxProps> {
     if (!live) return;
     const h = live.offsetHeight;
     if (Math.abs(h - this.lastHeight) < 0.5) return;
+    if (this.ghosts.size === 0 && live.querySelector('[data-hydraulic-animating="true"]')) {
+      this.lastHeight = h;
+      this.spring.snap(h);
+      this.syncShellStyle();
+      return;
+    }
     if (this.spring.settled) {
       this.spring.x = this.lastHeight;
     }
@@ -380,6 +388,16 @@ export function SpringUnderlineTabs<T extends string = string>({
       s.w.setTarget(btn.offsetWidth);
     }
     applyBar();
+    const scroller = rowRef.current?.parentElement;
+    if (
+      scroller &&
+      !shouldSkipMotion() &&
+      typeof scroller.scrollTo === 'function' &&
+      scroller.scrollWidth > scroller.clientWidth + 4
+    ) {
+      const targetLeft = Math.max(0, btn.offsetLeft - (scroller.clientWidth - btn.offsetWidth) / 2);
+      scroller.scrollTo({ left: targetLeft, behavior: snap ? 'auto' : 'smooth' });
+    }
   };
 
   useIsoLayoutEffect(() => {
@@ -402,7 +420,7 @@ export function SpringUnderlineTabs<T extends string = string>({
   }, [activeIdx]);
 
   return (
-    <div className={`relative max-w-full overflow-x-auto border-b border-[var(--border-hairline)] ${className}`}>
+    <div className={`relative max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-[var(--border-hairline)] ${className}`}>
       <div
         ref={rowRef}
         role="tablist"
@@ -426,7 +444,7 @@ export function SpringUnderlineTabs<T extends string = string>({
               title={it.title}
               disabled={it.disabled}
               onClick={() => onChange(it.id)}
-              className={`relative px-3 py-2.5 text-[14px] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors duration-150 disabled:opacity-50 ${
+              className={`relative min-h-[44px] px-3 py-2.5 text-[14px] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors duration-150 disabled:opacity-50 ${
                 active
                   ? 'text-[var(--brand-text)] font-semibold'
                   : 'text-[var(--ink-secondary)] font-medium hover:text-[var(--ink-primary)]'

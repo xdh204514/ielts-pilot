@@ -13,6 +13,8 @@ import {
   BookOpen,
   BookPlus,
   Check,
+  ChevronDown,
+  Copy,
   GitBranch,
   PenLine,
   Search,
@@ -42,10 +44,38 @@ import {
   type GlobalWordLookupPayload,
   type WordLookupResult,
 } from '../engine/wordLookup';
-import { useAiCapabilityStatus } from '../hooks/useAiCapabilityStatus';
 import { shouldSkipMotion } from '../engine/springPhysics';
 import { FLUID_EASE, sanitizeGhostNode } from './FluidMotion';
 import type { BaseCefrLevel } from '../types/pack';
+
+function readLiteHasLiveAiFallback(): boolean {
+  if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') {
+    return false;
+  }
+  try {
+    const rawAuth = localStorage.getItem('ielts_pilot_cloud_auth_v9');
+    if (rawAuth) {
+      const parsed = JSON.parse(rawAuth) as { token?: unknown };
+      if (typeof parsed?.token === 'string' && parsed.token.trim().length > 0) {
+        return true;
+      }
+    }
+    const rawVault = localStorage.getItem('ielts_pilot_vault_v7');
+    if (rawVault) {
+      const parsed = JSON.parse(rawVault) as { encrypted?: unknown; apiKey?: unknown };
+      if (
+        !parsed?.encrypted &&
+        typeof parsed?.apiKey === 'string' &&
+        parsed.apiKey.trim().length > 0
+      ) {
+        return true;
+      }
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return false;
+}
 
 const QuickCloudAuthSheet = lazyWithRetry(() =>
   import('./QuickCloudAuthSheet').then((m) => ({
@@ -207,6 +237,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   const [popoverPos, setPopoverPos] = useState<{
     top: number;
     left: number;
+    maxHeight?: string;
     ox?: number;
     oy?: number;
   } | null>(null);
@@ -214,9 +245,15 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   const [contextAiState, setContextAiState] = useState<WordContextAiState>({ status: 'idle' });
   const [quickAuthOpen, setQuickAuthOpen] = useState(false);
   const [quickAuthMounted, setQuickAuthMounted] = useState(false);
+  const [hasLiveAi, setHasLiveAi] = useState<boolean>(() => readLiteHasLiveAiFallback());
+  const [mobileExpanded, setMobileExpanded] = useState(false);
+  const [copiedWord, setCopiedWord] = useState<string | null>(null);
+  const [justEnrolledWord, setJustEnrolledWord] = useState<string | null>(null);
 
   const cardRef = useRef<HTMLDivElement | null>(null);
   const cardOriginRef = useRef<string>('50% 50%');
+  const triggerElRef = useRef<HTMLElement | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const activeQueryRef = useRef<GlobalWordLookupPayload | null>(null);
   const needsOpenAnimRef = useRef<boolean>(false);
   const longPressTimerRef = useRef<number | null>(null);
@@ -225,7 +262,6 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   const lookupReqIdRef = useRef<number>(0);
   const contextReqIdRef = useRef<number>(0);
 
-  const aiStatus = useAiCapabilityStatus();
   const profileRow = useLiveQuery(() => db.profile.get('singleton'), []);
   const resolvedBaseCefr: BaseCefrLevel =
     baseCefrProp || inferBaseCefrFromLegacyProfile(profileRow);
@@ -234,6 +270,50 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   useEffect(() => {
     if (quickAuthOpen) setQuickAuthMounted(true);
   }, [quickAuthOpen]);
+
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (activeQuery === null) return;
+    setHasLiveAi(readLiteHasLiveAiFallback());
+    let alive = true;
+    let unsubCap: (() => void) | null = null;
+    void import('../hooks/useAiCapabilityStatus')
+      .then((mod) => {
+        if (!alive) return;
+        const sync = () => {
+          if (alive) {
+            setHasLiveAi(mod.getAiCapabilityStatusSnapshot().hasLiveAi);
+          }
+        };
+        sync();
+        unsubCap = mod.subscribeAiCapabilityChange(sync);
+      })
+      .catch(() => {});
+    const onStorage = (ev: StorageEvent) => {
+      if (
+        !ev.key ||
+        ev.key === 'ielts_pilot_cloud_auth_v9' ||
+        ev.key === 'ielts_pilot_vault_v7' ||
+        ev.key === 'ielts_ai_transport_pref_v9'
+      ) {
+        setHasLiveAi(readLiteHasLiveAiFallback());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => {
+      alive = false;
+      unsubCap?.();
+      window.removeEventListener('storage', onStorage);
+    };
+  }, [activeQuery, quickAuthOpen]);
 
   const spawnClosingGhost = useCallback(() => {
     if (shouldSkipMotion() || typeof document === 'undefined' || !document.body) return;
@@ -276,7 +356,23 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     }
     contextReqIdRef.current += 1;
     setContextAiState({ status: 'idle' });
+    setMobileExpanded(false);
+    setCopiedWord(null);
+    setJustEnrolledWord(null);
     setActiveQuery(null);
+    const prevTrigger = triggerElRef.current;
+    triggerElRef.current = null;
+    if (
+      prevTrigger &&
+      prevTrigger.isConnected &&
+      typeof prevTrigger.focus === 'function'
+    ) {
+      try {
+        prevTrigger.focus({ preventScroll: true });
+      } catch {
+        prevTrigger.focus();
+      }
+    }
   }, [spawnClosingGhost]);
 
   const targetItemId = result ? `lookup_vocab:${result.headword}` : '';
@@ -339,15 +435,52 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   }, [activeQuery?.word, activeQuery?.contextSentence, activeQuery?.forbidContextAi]);
 
   const openCardForWord = useCallback((payload: GlobalWordLookupPayload) => {
+    if (
+      !activeQueryRef.current &&
+      typeof document !== 'undefined' &&
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement !== document.body &&
+      !document.activeElement.closest('[data-word-lookup-card="true"]')
+    ) {
+      triggerElRef.current = document.activeElement;
+    }
     markWordLookupUsed();
     contextReqIdRef.current += 1;
     setContextAiState({ status: 'idle' });
     setSelectionChip(null);
     setPlayingSpeed(null);
     setPassportRecordedCount(null);
+    setMobileExpanded(false);
+    setCopiedWord(null);
+    setJustEnrolledWord(null);
     needsOpenAnimRef.current = !activeQueryRef.current;
     setActiveQuery(payload);
     setLoading(true);
+    if (
+      typeof window !== 'undefined' &&
+      window.innerWidth < 640 &&
+      payload.anchorRect &&
+      payload.anchorRect.bottom > window.innerHeight * 0.52
+    ) {
+      const delta = Math.round(payload.anchorRect.bottom - window.innerHeight * 0.44);
+      if (delta > 8) {
+        try {
+          const mainEl = document.querySelector('main');
+          const behavior = shouldSkipMotion() ? 'auto' : 'smooth';
+          if (
+            mainEl &&
+            typeof mainEl.scrollBy === 'function' &&
+            mainEl.scrollHeight > mainEl.clientHeight + 4
+          ) {
+            mainEl.scrollBy({ top: delta, behavior });
+          } else if (typeof window.scrollBy === 'function') {
+            window.scrollBy({ top: delta, behavior });
+          }
+        } catch {
+          // Non-blocking viewport nudge
+        }
+      }
+    }
     const reqId = ++lookupReqIdRef.current;
     void lookupEnglishWord(payload.word)
       .then((res) => {
@@ -500,7 +633,10 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     const vh = window.innerHeight;
     const anchor = activeQuery.anchorRect;
     if (vw < 640) {
-      setPopoverPos(null);
+      cardEl.style.maxHeight = '';
+      cardEl.style.top = '';
+      cardEl.style.left = '';
+      setPopoverPos((prev) => (prev === null ? null : null));
       if (anchor) {
         const mRect = cardEl.getBoundingClientRect();
         const ox = Math.round(anchor.left + anchor.width / 2 - mRect.left);
@@ -511,23 +647,37 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       }
       cardEl.style.transformOrigin = cardOriginRef.current;
     } else {
-      const cRect = cardEl.getBoundingClientRect();
+      cardEl.style.maxHeight = '';
+      const naturalRect = cardEl.getBoundingClientRect();
+      const naturalH = naturalRect.height;
       const pad = 16;
       let top: number;
       let left: number;
+      let maxHeightPx: string;
       let ox: number | undefined;
       let oy: number | undefined;
       if (!anchor) {
+        const clampedH = Math.max(220, Math.round(vh * 0.78));
+        maxHeightPx = `${clampedH}px`;
+        cardEl.style.maxHeight = maxHeightPx;
+        const cRect = cardEl.getBoundingClientRect();
         top = Math.max(pad, vh / 2 - cRect.height / 2);
         left = Math.max(pad, vw / 2 - cRect.width / 2);
         cardOriginRef.current = '50% 50%';
       } else {
-        top = anchor.bottom + 10;
-        if (top + cRect.height > vh - pad && anchor.top - 10 - cRect.height >= pad) {
-          top = anchor.top - 10 - cRect.height;
-        } else {
-          top = Math.min(top, Math.max(pad, vh - cRect.height - pad));
-        }
+        const spaceBelow = vh - pad - (anchor.bottom + 10);
+        const spaceAbove = anchor.top - 10 - pad;
+        const placeAbove = spaceBelow < Math.min(naturalH, 320) && spaceAbove > spaceBelow;
+        const clampedH = Math.max(
+          220,
+          Math.min(Math.round(vh * 0.78), placeAbove ? spaceAbove : spaceBelow)
+        );
+        maxHeightPx = `${clampedH}px`;
+        cardEl.style.maxHeight = maxHeightPx;
+        const cRect = cardEl.getBoundingClientRect();
+        const effH =
+          cRect.height > 0 ? Math.min(cRect.height, clampedH) : Math.min(naturalH, clampedH);
+        top = placeAbove ? anchor.top - 10 - effH : anchor.bottom + 10;
         left = Math.min(
           Math.max(pad, anchor.left + anchor.width / 2 - cRect.width / 2),
           Math.max(pad, vw - cRect.width - pad)
@@ -539,7 +689,16 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       cardEl.style.top = `${top}px`;
       cardEl.style.left = `${left}px`;
       cardEl.style.transformOrigin = cardOriginRef.current;
-      setPopoverPos({ top, left, ox, oy });
+      setPopoverPos((prev) =>
+        prev &&
+        prev.top === top &&
+        prev.left === left &&
+        prev.maxHeight === maxHeightPx &&
+        prev.ox === ox &&
+        prev.oy === oy
+          ? prev
+          : { top, left, maxHeight: maxHeightPx, ox, oy }
+      );
     }
     if (needsOpenAnimRef.current) {
       needsOpenAnimRef.current = false;
@@ -553,7 +712,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
         );
       }
     }
-  }, [activeQuery, result, loading, contextAiState.status]);
+  }, [activeQuery, result, loading, contextAiState.status, mobileExpanded]);
 
   const cleanContextSentence = (activeQuery?.contextSentence || '').trim();
   const canShowContextAi = Boolean(
@@ -643,6 +802,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   const handleEnrollWord = async () => {
     if (!result || isMisspellingLookupEntry(result)) return;
     const word = result.headword;
+    setJustEnrolledWord(word.toLowerCase());
     const resolvedSource = activeQuery?.sourceLabel || inferLookupSourceLabelFromContext(null);
     const usage = result.usageInfo;
     const contextSentence = activeQuery?.contextSentence?.trim() || usage?.example?.en || undefined;
@@ -699,6 +859,14 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     );
   };
 
+  const currentCleanHeadword = (result?.headword || activeQuery?.word || '')
+    .replace(/·/g, '')
+    .trim();
+  const isCopied = Boolean(currentCleanHeadword && copiedWord === currentCleanHeadword);
+  const isEnrolled = Boolean(
+    existingCard || (result && justEnrolledWord === result.headword.toLowerCase())
+  );
+
   if (typeof document === 'undefined') return null;
 
   return createPortal(
@@ -738,10 +906,12 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
           }}
           className={`fixed inset-0 ${
             quickAuthOpen ? 'z-[60]' : 'z-[110]'
-          } bg-zinc-950/35 sm:bg-zinc-950/15 flex items-end sm:block`}
+          } bg-zinc-950/18 sm:bg-zinc-950/12 flex items-end sm:block`}
         >
           <div
             ref={cardRef}
+            role="dialog"
+            aria-label={`查词卡：${result ? result.headword : activeQuery.word}`}
             data-rich-usage-card={result?.usageInfo ? 'true' : undefined}
             onClick={(e) => e.stopPropagation()}
             style={
@@ -749,6 +919,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                 ? {
                     top: `${popoverPos.top}px`,
                     left: `${popoverPos.left}px`,
+                    maxHeight: popoverPos.maxHeight,
                     transformOrigin:
                       popoverPos.ox !== undefined && popoverPos.oy !== undefined
                         ? `${popoverPos.ox}px ${popoverPos.oy}px`
@@ -758,7 +929,9 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
             }
             className={`w-full ${
               result?.usageInfo ? 'sm:w-[460px]' : 'sm:w-[368px]'
-            } max-h-[86dvh] flex flex-col sm:fixed rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border-t sm:border border-[var(--border-strong)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] overflow-hidden`}
+            } ${
+              mobileExpanded ? 'max-h-[84dvh]' : 'max-h-[50dvh]'
+            } sm:max-h-[78dvh] flex flex-col sm:fixed rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border-t sm:border border-[var(--border-strong)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] overflow-hidden`}
           >
             {/* 1. Word Header: Editorial Serif Headword + IPA + POS/CEFR + Audio */}
             <div className="p-5 pb-3.5 border-b border-[var(--border-hairline)] space-y-3 shrink-0">
@@ -812,7 +985,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                   onClick={closeLookupCard}
                   aria-label="关闭查词卡"
                   title="关闭查词卡"
-                  className="w-8 h-8 rounded-lg hover:bg-[var(--surface-inset)] inline-flex items-center justify-center text-[var(--ink-secondary)] shrink-0 transition"
+                  className="w-10 h-10 rounded-[10px] hover:bg-[var(--surface-inset)] inline-flex items-center justify-center text-[var(--ink-secondary)] shrink-0 transition-colors"
                 >
                   <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                 </button>
@@ -870,6 +1043,57 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                   />
                   <span>{playingSpeed === 'slow' ? '慢读中...' : '0.7x 慢读跟读'}</span>
                 </button>
+                <button
+                  type="button"
+                  data-lookup-copy-btn="true"
+                  aria-label={isCopied ? '已复制单词' : '复制单词'}
+                  onClick={() => {
+                    if (!currentCleanHeadword) return;
+                    void navigator.clipboard?.writeText?.(currentCleanHeadword).catch(() => {});
+                    setCopiedWord(currentCleanHeadword);
+                    if (copyTimerRef.current !== null) {
+                      window.clearTimeout(copyTimerRef.current);
+                    }
+                    copyTimerRef.current = window.setTimeout(() => {
+                      setCopiedWord(null);
+                      copyTimerRef.current = null;
+                    }, 1400);
+                  }}
+                  className={`px-3 py-1.5 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
+                    isCopied
+                      ? 'border-[var(--status-success)]/40 bg-[var(--status-success)]/[0.08] text-[var(--status-success)]'
+                      : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                  }`}
+                >
+                  {isCopied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>已复制</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span>复制</span>
+                    </>
+                  )}
+                </button>
+                {result?.usageInfo && (
+                  <button
+                    type="button"
+                    data-lookup-mobile-expand-btn="true"
+                    aria-expanded={mobileExpanded}
+                    onClick={() => setMobileExpanded((v) => !v)}
+                    className="sm:hidden ml-auto px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1 transition-colors"
+                  >
+                    <span>{mobileExpanded ? '收起' : '展开详解'}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 stroke-[1.75] transition-transform duration-200 ${
+                        mobileExpanded ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                )}
               </div>
             </div>
 
@@ -958,7 +1182,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                             </div>
                           )}
 
-                          {!aiStatus.hasLiveAi && (
+                          {!hasLiveAi && (
                             <div className="pt-2 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]">
                               <span>
                                 登录免费云账号可获结合本句的 Gemini 3 Flash 精准一词多义拆解
@@ -1251,7 +1475,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
 
             {/* 7. Sticky Bottom Action Bar */}
             {!loading && result && (
-              <div className="px-5 py-3.5 pb-6 sm:pb-3.5 border-t border-[var(--border-hairline)] bg-[var(--surface-popover)] flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+              <div className="px-5 py-3.5 pb-[max(1.1rem,calc(0.875rem+env(safe-area-inset-bottom)))] sm:pb-3.5 border-t border-[var(--border-hairline)] bg-[var(--surface-popover)] flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
                 <span
                   className="text-xs text-[var(--ink-muted)] truncate max-w-[190px]"
                   title={
@@ -1288,15 +1512,15 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                 ) : (
                   <button
                     type="button"
-                    disabled={Boolean(existingCard)}
+                    disabled={isEnrolled}
                     onClick={() => void handleEnrollWord()}
-                    className={`px-3.5 py-2 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition ${
-                      existingCard
+                    className={`px-3.5 py-2 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors ${
+                      isEnrolled
                         ? 'bg-[var(--surface-inset)] text-[var(--status-success)] cursor-default'
                         : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
                     }`}
                   >
-                    {existingCard ? (
+                    {isEnrolled ? (
                       <>
                         <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                         <span>已收入复习本</span>

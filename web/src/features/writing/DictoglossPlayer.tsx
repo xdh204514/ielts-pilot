@@ -41,6 +41,7 @@ export interface DictoglossPlayerProps {
   lessonId?: string;
   onNotify?: (msg: string) => void;
   onCompleted?: (report: DictoglossEvaluationReport) => void;
+  onNextParagraph?: () => void;
 }
 
 export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
@@ -51,6 +52,7 @@ export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
   lessonId,
   onNotify,
   onCompleted,
+  onNextParagraph,
 }) => {
   const [phase, setPhase] = useState<'read' | 'reconstruct' | 'compare'>('read');
   const [secondsLeft, setSecondsLeft] = useState(readSeconds);
@@ -435,7 +437,7 @@ export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
             </div>
           )}
 
-          <div className="flex justify-end pt-1">
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
             <button
               type="button"
               onClick={() => {
@@ -448,6 +450,16 @@ export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
             >
               再练一遍本段
             </button>
+            {onNextParagraph && (
+              <button
+                type="button"
+                onClick={onNextParagraph}
+                className="min-h-[44px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>继续下一段</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              </button>
+            )}
           </div>
         </div>
       )}

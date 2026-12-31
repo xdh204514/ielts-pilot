@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Check, Compass, Target, X } from 'lucide-react';
-import { FluidModalShell } from './FluidMotion';
+import { FluidModalShell, LiquidMorphBox } from './FluidMotion';
 import {
   advanceCatSession,
   buildDirectStartCatProfileV8,
@@ -145,8 +145,17 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
   const [lastFeedback, setLastFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [generatedProfile, setGeneratedProfile] = useState<CatProfileV8 | null>(null);
   const [applying, setApplying] = useState(false);
+  const advanceTimerRef = useRef<number | null>(null);
+
+  const clearAdvanceTimer = useCallback(() => {
+    if (advanceTimerRef.current !== null) {
+      window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+  }, []);
 
   useEffect(() => {
+    clearAdvanceTimer();
     if (!open) return;
     setMode(initialMode);
     setGuideStep(0);
@@ -163,8 +172,9 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
     });
     return () => {
       alive = false;
+      clearAdvanceTimer();
     };
-  }, [open, initialMode, activeDimensions]);
+  }, [open, initialMode, activeDimensions, clearAdvanceTimer]);
 
   const currentQuestion = useMemo(
     () =>
@@ -197,7 +207,9 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
           : '本题未答对，已记录当前水平',
     });
 
-    window.setTimeout(() => {
+    clearAdvanceTimer();
+    advanceTimerRef.current = window.setTimeout(() => {
+      advanceTimerRef.current = null;
       const next = advanceCatSession(
         catState,
         currentQuestion,
@@ -274,7 +286,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
           </button>
         </div>
 
-        <div className="p-5 sm:p-7 space-y-5 max-h-[78dvh] overflow-y-auto overscroll-contain text-xs sm:text-sm">
+        <div className="p-5 sm:p-7 space-y-5 max-h-[78dvh] overflow-y-auto overscroll-contain text-sm">
           {mode === 'guide' && stageZeroGuide && (
             <div className="space-y-5">
               <div className="inline-flex flex-wrap gap-1 p-1 rounded-[10px] bg-[var(--surface-inset)] text-xs">
@@ -283,7 +295,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                     key={lbl}
                     type="button"
                     onClick={() => setGuideStep(idx as 0 | 1 | 2)}
-                    className={`px-3 py-1.5 rounded-md font-medium transition ${
+                    className={`min-h-[38px] px-3 py-1.5 rounded-md font-medium transition-colors ${
                       guideStep === idx
                         ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -294,102 +306,104 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                 ))}
               </div>
 
-              {guideStep === 0 && (
-                <div className="grid sm:grid-cols-2 gap-x-6 divide-y sm:divide-y-0 border-y border-[var(--border-hairline)]">
-                  {stageZeroGuide.examFormatCards.map((c) => (
-                    <div
-                      key={c.skill}
-                      className="py-3.5 border-b last:border-b-0 sm:odd:border-r sm:odd:pr-6 sm:border-[var(--border-hairline)] space-y-1"
-                    >
-                      <div className="font-semibold text-[var(--ink-primary)]">
-                        {c.skill} · {c.duration}
-                      </div>
-                      <div className="text-xs text-[var(--ink-muted)]">{c.questions}</div>
-                      <div className="text-xs sm:text-sm text-[var(--ink-secondary)] pt-0.5 leading-relaxed">
-                        {c.coreRule}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {guideStep === 1 && (
-                <div className="space-y-4">
-                  <div className="flex flex-wrap gap-2">
-                    {stageZeroGuide.roundingRules.map((r) => (
+              <LiquidMorphBox stageKey={String(guideStep)} clipExit>
+                {guideStep === 0 && (
+                  <div className="grid sm:grid-cols-2 gap-x-6 divide-y sm:divide-y-0 border-y border-[var(--border-hairline)]">
+                    {stageZeroGuide.examFormatCards.map((c) => (
                       <div
-                        key={r.avgRange}
-                        className="px-3 py-2 rounded-[10px] bg-[var(--surface-inset)] text-xs text-[var(--ink-secondary)]"
+                        key={c.skill}
+                        className="py-3.5 border-b last:border-b-0 sm:odd:border-r sm:odd:pr-6 sm:border-[var(--border-hairline)] space-y-1"
                       >
-                        <strong className="font-mono font-semibold text-[var(--ink-primary)]">
-                          {r.avgRange} → {r.finalBand}
-                        </strong>
-                        ：{r.tip}
+                        <div className="font-semibold text-[var(--ink-primary)]">
+                          {c.skill} · {c.duration}
+                        </div>
+                        <div className="text-xs text-[var(--ink-muted)]">{c.questions}</div>
+                        <div className="text-sm text-[var(--ink-secondary)] pt-0.5 leading-relaxed">
+                          {c.coreRule}
+                        </div>
                       </div>
                     ))}
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium text-xs text-[var(--ink-secondary)]">
-                      选择目标分数：
-                    </span>
-                    {(['6.0', '6.5', '7.0', '7.5'] as const).map((b) => (
-                      <button
-                        key={b}
-                        type="button"
-                        onClick={() => setTargetBand(b)}
-                        className={`px-3 py-1.5 rounded-md font-mono font-medium text-xs transition ${
-                          targetBand === b
-                            ? 'bg-[var(--brand-primary)] text-white'
-                            : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                        }`}
-                      >
-                        {b}
-                      </button>
-                    ))}
-                  </div>
-                  {activeStrategy && (
-                    <div className="border-l-2 border-[var(--brand-primary)] pl-4 py-1 space-y-2.5 text-xs">
-                      <div className="font-semibold text-[var(--ink-primary)]">
-                        {activeStrategy.targetLabel}（均分需求 {activeStrategy.requiredAvg}）
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {activeStrategy.recommendedCombo.map((c) => (
-                          <span
-                            key={c.skill}
-                            className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono font-medium"
-                          >
-                            {c.skill} {c.band} ({c.rawTarget})
-                          </span>
-                        ))}
-                      </div>
-                      <div className="text-[var(--ink-secondary)] leading-relaxed">
-                        {activeStrategy.whyItWorks}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
+                )}
 
-              {guideStep === 2 && (
-                <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
-                  {stageZeroGuide.pitfalls.map((p, i) => (
-                    <div key={i} className="py-3.5 text-xs space-y-1.5">
-                      <div className="font-semibold text-[var(--status-danger)] flex items-start gap-1.5">
-                        <X className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>{p.badTitle}</span>
-                      </div>
-                      <div className="text-[var(--ink-secondary)] pl-5 leading-relaxed">{p.whyFail}</div>
-                      <div className="text-[var(--ink-primary)] font-medium flex items-start gap-1.5">
-                        <Check
-                          className="w-3.5 h-3.5 stroke-[1.75] shrink-0 mt-0.5 text-[var(--status-success)]"
-                          aria-hidden="true"
-                        />
-                        <span>{p.ourFix}</span>
-                      </div>
+                {guideStep === 1 && (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap gap-2">
+                      {stageZeroGuide.roundingRules.map((r) => (
+                        <div
+                          key={r.avgRange}
+                          className="px-3.5 py-2.5 rounded-[10px] bg-[var(--surface-inset)] text-sm text-[var(--ink-secondary)] leading-relaxed"
+                        >
+                          <strong className="font-mono font-semibold text-[var(--ink-primary)]">
+                            {r.avgRange} → {r.finalBand}
+                          </strong>
+                          ：{r.tip}
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              )}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium text-sm text-[var(--ink-secondary)]">
+                        选择目标分数：
+                      </span>
+                      {(['6.0', '6.5', '7.0', '7.5'] as const).map((b) => (
+                        <button
+                          key={b}
+                          type="button"
+                          onClick={() => setTargetBand(b)}
+                          className={`min-h-[38px] px-3 py-1.5 rounded-md font-mono font-medium text-xs transition-colors ${
+                            targetBand === b
+                              ? 'bg-[var(--brand-primary)] text-white'
+                              : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                          }`}
+                        >
+                          {b}
+                        </button>
+                      ))}
+                    </div>
+                    {activeStrategy && (
+                      <div className="border-l-2 border-[var(--brand-primary)] pl-4 py-1.5 space-y-2.5 text-sm">
+                        <div className="font-semibold text-[var(--ink-primary)]">
+                          {activeStrategy.targetLabel}（均分需求 {activeStrategy.requiredAvg}）
+                        </div>
+                        <div className="flex flex-wrap gap-1.5 text-xs">
+                          {activeStrategy.recommendedCombo.map((c) => (
+                            <span
+                              key={c.skill}
+                              className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-mono font-medium"
+                            >
+                              {c.skill} {c.band} ({c.rawTarget})
+                            </span>
+                          ))}
+                        </div>
+                        <div className="text-[var(--ink-secondary)] leading-relaxed">
+                          {activeStrategy.whyItWorks}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {guideStep === 2 && (
+                  <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                    {stageZeroGuide.pitfalls.map((p, i) => (
+                      <div key={i} className="py-3.5 text-sm space-y-1.5">
+                        <div className="font-semibold text-[var(--status-danger)] flex items-start gap-1.5">
+                          <X className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{p.badTitle}</span>
+                        </div>
+                        <div className="text-[var(--ink-secondary)] pl-5 leading-relaxed">{p.whyFail}</div>
+                        <div className="text-[var(--ink-primary)] font-medium flex items-start gap-1.5">
+                          <Check
+                            className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5 text-[var(--status-success)]"
+                            aria-hidden="true"
+                          />
+                          <span>{p.ourFix}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </LiquidMorphBox>
 
               <div className="flex flex-wrap justify-end gap-2.5 pt-2">
                 <button

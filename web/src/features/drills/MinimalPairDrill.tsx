@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Check, CheckCircle2, EyeOff, Headphones, Volume2, X } from 'lucide-react';
 import { HydraulicCollapse } from '../../components/FluidMotion';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
+import { isSafeQuizKeyEvent, matchChoiceKeyIndex } from '../../engine/quizKeyboard';
 import {
   loadLessonAudioSprite,
   playSpriteCueRange,
@@ -24,6 +25,7 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
   spriteStageId,
   audioSpriteRef,
   attemptNumber = 1,
+  isActive = true,
   deboxed = false,
   onResult,
 }) => {
@@ -139,6 +141,41 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
     onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
   };
 
+  const keyActionRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  keyActionRef.current = (e: KeyboardEvent) => {
+    if (isFinal) return;
+    if (e.key === 'Enter') {
+      if (!isSafeQuizKeyEvent(e, { isEnterAction: true })) return;
+      if (status === 'retry') {
+        e.preventDefault();
+        handleRetry();
+      } else if (status === 'answering' && allPicked) {
+        e.preventDefault();
+        handleSubmit();
+      }
+      return;
+    }
+    if (status !== 'answering' || !isSafeQuizKeyEvent(e)) return;
+    const side = matchChoiceKeyIndex(e.key, 2);
+    if (side !== 0 && side !== 1) return;
+    const firstUnpicked = drill.items.findIndex(
+      (_, idx) => !lockedRight[idx] && picks[idx] === undefined
+    );
+    const targetIdx =
+      firstUnpicked >= 0 ? firstUnpicked : drill.items.findIndex((_, idx) => !lockedRight[idx]);
+    if (targetIdx < 0) return;
+    e.preventDefault();
+    playKeyClick();
+    setPicks((prev) => ({ ...prev, [targetIdx]: side as 0 | 1 }));
+  };
+
+  useEffect(() => {
+    if (!isActive || isFinal) return;
+    const onKeyDown = (e: KeyboardEvent) => keyActionRef.current(e);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isActive, isFinal]);
+
   const audioBadge =
     drill.audioType === 'human'
       ? '真人语音（Common Voice CC0）'
@@ -185,12 +222,15 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
               )}
             </button>
           )}
-          {(showTip || isFinal) && (
+          <HydraulicCollapse
+            open={Boolean(showTip || isFinal)}
+            itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:tip`}
+          >
             <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed">
               <strong className="font-semibold text-[var(--ink-primary)]">辨音要领：</strong>
               {drill.tip}
             </div>
-          )}
+          </HydraulicCollapse>
         </div>
       )}
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ArrowUpRight, Volume2 } from 'lucide-react';
 import { navigateHash } from '../../app/Router';
 import { LookupText } from '../../components/LookupText';
@@ -7,6 +7,7 @@ import {
   computeConceptAutoRating,
   shuffleConceptOptionsForReview,
 } from '../../engine/fsrsScheduler';
+import { isSafeQuizKeyEvent, matchChoiceKeyIndex } from '../../engine/quizKeyboard';
 import { HIGHLIGHT_ROLE_CLS, SEMANTIC_TOKENS, type HighlightRole } from '../../engine/semanticTokens';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
 import type { FsrsCardRecord, SlideHighlightItem } from '../../types/pack';
@@ -153,32 +154,38 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
       (card.consecutiveWrongCount ?? 0) + 1 >= 2 ||
       (card.totalWrongCount ?? 0) + 1 >= 2);
 
-  const handlePickOption = (idx: number) => {
-    if (answered || submitting) return;
-    const took = Math.max(0, Date.now() - shownAtRef.current);
-    setElapsedMs(took);
-    setPickedIdx(idx);
-    if (idx === shuffled.correctIndex) {
-      playSuccessDing();
-    } else {
-      playErrorThud();
-    }
-  };
+  const handlePickOption = useCallback(
+    (idx: number) => {
+      if (answered || submitting) return;
+      const took = Math.max(0, Date.now() - shownAtRef.current);
+      setElapsedMs(took);
+      setPickedIdx(idx);
+      if (idx === shuffled.correctIndex) {
+        playSuccessDing();
+      } else {
+        playErrorThud();
+      }
+    },
+    [answered, shuffled.correctIndex, submitting]
+  );
 
-  const handleContinue = async (opts?: { fromSwipe?: boolean }) => {
-    if (pickedIdx === null || submitting) return;
-    setSubmitting(true);
-    if (!opts?.fromSwipe) {
-      setDeckPush((prev) => ({ dir: autoRating === 1 ? -1 : 1, nonce: (prev?.nonce ?? 0) + 1 }));
-    }
-    await onCommitGrade({
-      ratingNum: autoRating,
-      isCorrect,
-      elapsedMs,
-      shownOptions: shuffled.options,
-      pickedOptionText: shuffled.options[pickedIdx] || '',
-    });
-  };
+  const handleContinue = useCallback(
+    async (opts?: { fromSwipe?: boolean }) => {
+      if (pickedIdx === null || submitting) return;
+      setSubmitting(true);
+      if (!opts?.fromSwipe) {
+        setDeckPush((prev) => ({ dir: autoRating === 1 ? -1 : 1, nonce: (prev?.nonce ?? 0) + 1 }));
+      }
+      await onCommitGrade({
+        ratingNum: autoRating,
+        isCorrect,
+        elapsedMs,
+        shownOptions: shuffled.options,
+        pickedOptionText: shuffled.options[pickedIdx] || '',
+      });
+    },
+    [autoRating, elapsedMs, isCorrect, onCommitGrade, pickedIdx, shuffled.options, submitting]
+  );
 
   const handleRemediationJump = async () => {
     const targetHash = card.snapshot.remediationRoute?.targetHash;
@@ -195,16 +202,47 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
   };
 
   useEffect(() => {
-    if (!answered || !isCorrect || submitting) return;
+    if (submitting) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.code === 'Space' || e.key === 'Enter') {
+      if (!isSafeQuizKeyEvent(e)) return;
+
+      if (!answered) {
+        if (/^[1-4a-d]$/i.test(e.key)) {
+          const idx = matchChoiceKeyIndex(e.key, Math.min(4, shuffled.options.length));
+          if (idx >= 0) {
+            e.preventDefault();
+            handlePickOption(idx);
+          }
+        }
+        return;
+      }
+
+      if (e.code === 'Space' || e.key === ' ' || e.key === 'Enter') {
+        const targetEl = e.target instanceof HTMLElement ? e.target : null;
+        const activeEl =
+          typeof document !== 'undefined' && document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+        const focusedInteractive =
+          activeEl?.closest(
+            'button:not(:disabled), a[href], summary, [role="tab"], [role="button"]'
+          ) ||
+          targetEl?.closest(
+            'button:not(:disabled), a[href], summary, [role="tab"], [role="button"]'
+          );
+        if (
+          focusedInteractive &&
+          !focusedInteractive.hasAttribute('data-concept-continue-btn')
+        ) {
+          return;
+        }
         e.preventDefault();
         void handleContinue();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
+  }, [answered, handleContinue, handlePickOption, shuffled.options.length, submitting]);
 
   const badgeText = card.snapshot.conceptBadge || (card.cardType === 'root' ? '核心词根' : '规则巩固');
   const headline = card.snapshot.headline || card.snapshot.word;
@@ -322,7 +360,7 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
                 type="button"
                 disabled={answered || submitting}
                 onClick={() => handlePickOption(idx)}
-                className={`w-full min-h-[46px] px-3.5 py-3 rounded-[10px] border text-left text-[15px] leading-[1.6] transition flex items-start gap-3 ${cls}`}
+                className={`press-soft w-full min-h-[46px] px-3.5 py-3 rounded-[10px] border text-left text-[15px] leading-[1.6] transition-colors flex items-start gap-3 ${cls}`}
               >
                 <span className="w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0 mt-0.5">
                   {String.fromCharCode(65 + idx)}
@@ -338,24 +376,24 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
             {matchedOptionDiagnosis && (
               <div
                 data-concept-option-diagnosis="true"
-                className="border-l-2 border-[var(--status-danger)] pl-3.5 py-1 text-sm leading-relaxed text-[var(--ink-primary)] space-y-1"
+                className="border-l-2 border-[var(--status-danger)] pl-3.5 py-1 text-[15px] leading-[1.68] text-[var(--ink-primary)] space-y-1"
               >
                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-danger)]">
                   <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   <span>错项病因诊断</span>
                 </div>
-                <p className="text-[var(--ink-secondary)]">
+                <p className="text-[15px] leading-[1.68] text-[var(--ink-secondary)]">
                   <LookupText text={matchedOptionDiagnosis.diagnosisZh} />
                 </p>
               </div>
             )}
 
-            <div className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 text-sm leading-relaxed text-[var(--ink-secondary)] space-y-1.5">
+            <div className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 text-[15px] leading-[1.68] text-[var(--ink-secondary)] space-y-1.5">
               <div className="font-semibold text-[var(--status-success)]">
                 正确答案：{shuffled.options[shuffled.correctIndex]}
               </div>
               {why && (
-                <p className="leading-relaxed">
+                <p className="text-[15px] leading-[1.68]">
                   <LookupText text={why} />
                 </p>
               )}
@@ -409,20 +447,22 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
               {isCorrect ? (
                 <button
                   type="button"
+                  data-concept-continue-btn="true"
                   disabled={submitting}
                   onClick={() => void handleContinue()}
-                  className="w-full min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition disabled:opacity-45"
+                  className="w-full min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition-colors disabled:opacity-45"
                 >
                   下一张 (Space / Enter)
                 </button>
               ) : (
                 <button
                   type="button"
+                  data-concept-continue-btn="true"
                   disabled={submitting}
                   onClick={() => void handleContinue()}
-                  className="w-full min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-sm font-medium transition disabled:opacity-45"
+                  className="w-full min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-sm font-medium transition-colors disabled:opacity-45"
                 >
-                  我明白了
+                  我明白了 (Space / Enter)
                 </button>
               )}
             </div>

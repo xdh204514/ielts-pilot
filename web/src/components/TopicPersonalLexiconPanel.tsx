@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowLeftRight, BookMarked, Check, ChevronDown, ChevronUp, Volume2 } from 'lucide-react';
+import { HydraulicCollapse } from './FluidMotion';
 import { db, FSRS_MASTERED_STABILITY_DAYS, loadV8ParaphraseBank } from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
 import { formatUnifiedTopicLabel, SEMANTIC_TOKENS } from '../engine/semanticTokens';
@@ -87,12 +88,12 @@ export const TopicPersonalLexiconPanel: React.FC<TopicPersonalLexiconPanelProps>
     <div
       data-topic-lexicon-panel="true"
       data-expanded={expanded ? 'true' : 'false'}
-      className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] overflow-hidden text-xs"
+      className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/45 text-xs"
     >
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="w-full min-h-[46px] px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-[var(--surface-inset)] transition"
+        className="w-full min-h-[46px] px-4 py-3 flex items-center justify-between gap-2 text-left rounded-[10px] hover:bg-[var(--surface-inset)] transition-colors"
       >
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           <BookMarked className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0" aria-hidden="true" />
@@ -113,8 +114,8 @@ export const TopicPersonalLexiconPanel: React.FC<TopicPersonalLexiconPanelProps>
         )}
       </button>
 
-      {expanded && (
-        <div className="px-4 pb-4 pt-3.5 border-t border-[var(--border-hairline)] space-y-4 bg-[var(--surface-card)]">
+      <HydraulicCollapse open={expanded} itemKey={resetKey}>
+        <div className="px-4 pb-4 pt-3.5 border-t border-[var(--border-hairline)] space-y-4">
           {/* 1. Enrolled Personal Collocations & Words */}
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -237,7 +238,7 @@ export const TopicPersonalLexiconPanel: React.FC<TopicPersonalLexiconPanelProps>
             </div>
           )}
         </div>
-      )}
+      </HydraulicCollapse>
     </div>
   );
 };

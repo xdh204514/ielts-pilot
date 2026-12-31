@@ -17,8 +17,11 @@ import {
   X,
 } from 'lucide-react';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { Tooltip } from '../../components/Tooltip';
+import type { SlideHighlightItem } from '../../types/pack';
+import { renderHighlightedText } from '../course/courseShared';
 import {
   buildFlowStepId,
   db,
@@ -55,69 +58,6 @@ interface QuickCheckAttemptMeta {
   firstAttemptOk: boolean;
   passed: boolean;
   attempts: number;
-}
-
-const HIGHLIGHT_ROLE_CLS: Record<string, string> = {
-  subject: 'bg-[var(--brand-subtle)] text-[var(--ink-primary)] border-b-2 border-[var(--brand-text)]',
-  verb: 'bg-[var(--status-success)]/12 text-[var(--ink-primary)] border-b-2 border-[var(--status-success)] font-medium',
-  object: 'bg-[var(--ai-accent)]/10 text-[var(--ink-primary)] border-b border-[var(--ai-accent)]',
-  modifier: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]',
-  signal: 'bg-[var(--status-danger)]/10 text-[var(--ink-primary)] border-b-2 border-[var(--status-danger)] font-medium',
-};
-
-function renderHighlightedSentence(
-  sentence: string,
-  highlights: Array<{ text: string; role: string; label: string }>
-): React.ReactNode {
-  if (!highlights || highlights.length === 0) {
-    return <LookupText text={sentence} />;
-  }
-  // Find non-overlapping first occurrences in sentence order
-  const spans: Array<{ start: number; end: number; role: string; label: string; raw: string }> = [];
-  let cursor = 0;
-  for (const h of highlights) {
-    if (!h.text) continue;
-    const idx = sentence.indexOf(h.text, cursor);
-    const found = idx >= 0 ? idx : sentence.indexOf(h.text);
-    if (found < 0) continue;
-    const end = found + h.text.length;
-    if (spans.some((s) => !(end <= s.start || found >= s.end))) continue;
-    spans.push({ start: found, end, role: h.role, label: h.label, raw: h.text });
-    if (idx >= 0) cursor = end;
-  }
-  spans.sort((a, b) => a.start - b.start);
-
-  const nodes: React.ReactNode[] = [];
-  let pos = 0;
-  spans.forEach((sp, i) => {
-    if (sp.start > pos) {
-      nodes.push(
-        <span key={`plain-${i}`}>
-          <LookupText text={sentence.slice(pos, sp.start)} />
-        </span>
-      );
-    }
-    const cls = HIGHLIGHT_ROLE_CLS[sp.role] || HIGHLIGHT_ROLE_CLS.modifier;
-    nodes.push(
-      <span key={`hl-${i}`} className={`inline px-1 rounded-md ${cls}`}>
-        <LookupText text={sp.raw} />
-        {sp.label && (
-          <sup className="ml-1 px-1.5 py-0.5 rounded-md text-xs font-sans font-medium bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-muted)] select-none">
-            {sp.label}
-          </sup>
-        )}
-      </span>
-    );
-    pos = sp.end;
-  });
-  if (pos < sentence.length) {
-    nodes.push(
-      <span key="plain-tail">
-        <LookupText text={sentence.slice(pos)} />
-      </span>
-    );
-  }
-  return nodes;
 }
 
 /**
@@ -620,9 +560,10 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
                 </button>
               </div>
               <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.9] text-[var(--ink-primary)]">
-                {renderHighlightedSentence(
+                {renderHighlightedText(
                   activeCard.visualExample.sentence,
-                  activeCard.visualExample.highlights || []
+                  (activeCard.visualExample.highlights || []) as SlideHighlightItem[],
+                  { footnoteLegend: true }
                 )}
               </div>
               <div className="text-sm text-[var(--ink-secondary)]">
@@ -731,10 +672,13 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
                 })}
               </div>
 
-              {selectedOpt !== null && (
+              <HydraulicCollapse
+                open={selectedOpt !== null}
+                itemKey={`${activeCardKey}:r${activeRetryRound}:why`}
+              >
                 <div
                   data-spine-quickcheck-why="true"
-                  className={`border-l-2 pl-4 py-1 text-sm leading-relaxed space-y-2 animate-fade-up ${
+                  className={`border-l-2 pl-4 py-1 text-sm leading-relaxed space-y-2 ${
                     selectedOpt === shuffledQuickCheck.correctIndex
                       ? 'border-[var(--status-success)]/60'
                       : 'border-[var(--status-warning)]/60'
@@ -776,7 +720,7 @@ export const GrammarSpinePanel: React.FC<GrammarSpinePanelProps> = ({
                     </div>
                   )}
                 </div>
-              )}
+              </HydraulicCollapse>
 
               {allQcAttempted && !isLectureMastered && unpassedCardEntry && (
                 <div className="border-l-2 border-[var(--status-danger)]/60 pl-4 py-1 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]">

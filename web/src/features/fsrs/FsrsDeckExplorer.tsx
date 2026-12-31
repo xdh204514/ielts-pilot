@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Check, ChevronDown, ChevronUp, PenLine, Search } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ChevronDown, ChevronUp, PenLine, RotateCcw, Search, X } from 'lucide-react';
+import { navigateHash } from '../../app/Router';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LocalGrammarHintsPanel } from '../../components/LocalGrammarHintsPanel';
 import { updateCardMySentence } from '../../db/db';
 import {
@@ -44,6 +46,7 @@ export interface FsrsDeckExplorerProps {
   allCards: FsrsCardRecord[];
   nowCutoff: number;
   initialTypeFilter?: DeckCardTypeFilter;
+  onGoVocabLadder?: () => void;
   onNotify: (msg: string) => void;
 }
 
@@ -51,6 +54,7 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
   allCards,
   nowCutoff,
   initialTypeFilter,
+  onGoVocabLadder,
   onNotify,
 }) => {
   const [typeFilter, setTypeFilter] = useState<DeckCardTypeFilter>(initialTypeFilter || 'all');
@@ -58,8 +62,8 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState<number>(DECK_PAGE_SIZE);
   const [expandedDeckCardId, setExpandedDeckCardId] = useState<string | null>(null);
-  const [deckSentenceDraft, setDeckSentenceDraft] = useState('');
-  const [savingDeckSentence, setSavingDeckSentence] = useState(false);
+  const [draftsByCardId, setDraftsByCardId] = useState<Record<string, string>>({});
+  const [savingCardId, setSavingCardId] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialTypeFilter) setTypeFilter(initialTypeFilter);
@@ -69,23 +73,33 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
     setVisibleCount(DECK_PAGE_SIZE);
   }, [searchQuery, topicFilter, typeFilter]);
 
+  const searchIndexByCardId = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const c of allCards) {
+      map.set(
+        c.cardId,
+        [
+          c.snapshot.word,
+          c.snapshot.prompt,
+          c.snapshot.answers[0] || '',
+          c.snapshot.zhHint || '',
+          c.snapshot.detail || '',
+          c.snapshot.topicTag || '',
+        ]
+          .join('\n')
+          .toLowerCase()
+      );
+    }
+    return map;
+  }, [allCards]);
+
   const matchingCards = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return allCards
       .filter((c) => typeFilter === 'all' || c.cardType === typeFilter)
       .filter((c) => topicFilter === 'all' || c.snapshot.topicTag === topicFilter)
-      .filter((c) => {
-        if (!q) return true;
-        return (
-          c.snapshot.word.toLowerCase().includes(q) ||
-          c.snapshot.prompt.toLowerCase().includes(q) ||
-          (c.snapshot.answers[0] || '').toLowerCase().includes(q) ||
-          (c.snapshot.zhHint || '').toLowerCase().includes(q) ||
-          (c.snapshot.detail || '').toLowerCase().includes(q) ||
-          (c.snapshot.topicTag || '').toLowerCase().includes(q)
-        );
-      });
-  }, [allCards, searchQuery, topicFilter, typeFilter]);
+      .filter((c) => !q || (searchIndexByCardId.get(c.cardId)?.includes(q) ?? false));
+  }, [allCards, searchIndexByCardId, searchQuery, topicFilter, typeFilter]);
 
   const pagedCards = useMemo(
     () => matchingCards.slice(0, visibleCount),
@@ -122,9 +136,27 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && searchQuery) {
+                e.preventDefault();
+                e.stopPropagation();
+                setSearchQuery('');
+              }
+            }}
             placeholder="搜索已入库卡片、中文或主题..."
-            className="min-h-[38px] pl-8 pr-3.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--brand-text)] focus:outline-none bg-[var(--surface-card)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] w-full"
+            className="min-h-[40px] pl-8 pr-9 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]/40 focus:border-[var(--brand-primary)] bg-[var(--surface-card)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] w-full [&::-webkit-search-cancel-button]:hidden"
           />
+          {searchQuery.length > 0 && (
+            <button
+              type="button"
+              aria-label="清空搜索"
+              title="清空搜索 (Esc)"
+              onClick={() => setSearchQuery('')}
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] inline-flex items-center justify-center transition-colors"
+            >
+              <X className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -169,8 +201,51 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
       </div>
 
       {matchingCards.length === 0 ? (
-        <div className="surface-card rounded-2xl p-8 text-center text-sm text-[var(--ink-muted)]">
-          当前筛选下没有已收录卡片。去「英语基础 → 词汇与词块工坊」挑选并加入复习本。
+        <div className="surface-card rounded-2xl p-8 text-center space-y-3.5">
+          <p className="text-sm text-[var(--ink-secondary)]">
+            {allCards.length === 0
+              ? '复习本中还没有已收录词卡。去词汇工坊快速筛词，或在阅读中双击查词一键入库。'
+              : '当前搜索或筛选条件下没有匹配的已收录卡片。'}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {allCards.length === 0 ? (
+              <button
+                type="button"
+                onClick={() =>
+                  onGoVocabLadder ? onGoVocabLadder() : navigateHash('#/foundation/vocab')
+                }
+                className="min-h-[44px] px-4 py-2.5 text-sm btn-editorial-primary inline-flex items-center gap-1.5"
+              >
+                <span>前往词汇与词块工坊</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setTypeFilter('all');
+                    setTopicFilter('all');
+                  }}
+                  className="min-h-[44px] px-4 py-2.5 text-sm btn-editorial-primary inline-flex items-center gap-1.5"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>清空搜索与筛选</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onGoVocabLadder ? onGoVocabLadder() : navigateHash('#/foundation/vocab')
+                  }
+                  className="min-h-[44px] px-4 py-2.5 text-sm btn-editorial-secondary inline-flex items-center gap-1.5"
+                >
+                  <span>前往词汇与词块工坊</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                </button>
+              </>
+            )}
+          </div>
         </div>
       ) : (
         <>
@@ -181,6 +256,8 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
             {pagedCards.map((c) => {
               const st = classifyVocabRowStatus(c);
               const isExpanded = expandedDeckCardId === c.cardId;
+              const currentDraft = draftsByCardId[c.cardId] ?? (c.snapshot.mySentence || '');
+              const isSavingDraft = savingCardId === c.cardId;
               const encounterCount = c.snapshot.encounters?.length || 0;
               const semanticToken = resolveDeckCardSemanticToken(c);
               const meaningSummary =
@@ -263,15 +340,11 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
                   <div className="flex justify-end">
                     <button
                       type="button"
+                      aria-expanded={isExpanded}
                       onClick={() => {
-                        if (isExpanded) {
-                          setExpandedDeckCardId(null);
-                        } else {
-                          setExpandedDeckCardId(c.cardId);
-                          setDeckSentenceDraft(c.snapshot.mySentence || '');
-                        }
+                        setExpandedDeckCardId((prev) => (prev === c.cardId ? null : c.cardId));
                       }}
-                      className="text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--brand-text)] inline-flex items-center gap-1 transition"
+                      className="min-h-[36px] px-2 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--brand-text)] inline-flex items-center gap-1 transition-colors"
                     >
                       <span>{isExpanded ? '收起例句记录' : '例句记录 / 造句'}</span>
                       {isExpanded ? (
@@ -282,7 +355,7 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
                     </button>
                   </div>
 
-                  {isExpanded && (
+                  <HydraulicCollapse open={isExpanded} itemKey={c.cardId}>
                     <div className="pt-3 border-t border-[var(--border-hairline)] space-y-3">
                       {c.snapshot.encounters && c.snapshot.encounters.length > 0 ? (
                         <div className="space-y-1.5">
@@ -325,38 +398,49 @@ export const FsrsDeckExplorer: React.FC<FsrsDeckExplorerProps> = ({
                         </div>
                         <textarea
                           rows={2}
-                          value={deckSentenceDraft}
-                          onChange={(e) => setDeckSentenceDraft(e.target.value)}
+                          value={currentDraft}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setDraftsByCardId((prev) => ({
+                              ...prev,
+                              [c.cardId]: val,
+                            }));
+                          }}
                           placeholder={`用 "${c.snapshot.word}" 写一句你自己的英文例句...`}
-                          className="w-full p-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-base text-[var(--ink-primary)] placeholder:font-sans placeholder:text-xs placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--brand-text)]"
+                          className="w-full p-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-editorial-serif text-base text-[var(--ink-primary)] placeholder:font-sans placeholder:text-xs placeholder:text-[var(--ink-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]/40 focus:border-[var(--brand-primary)]"
                         />
                         <div className="flex justify-end">
                           <button
                             type="button"
-                            disabled={savingDeckSentence}
+                            disabled={isSavingDraft}
                             onClick={async () => {
-                              setSavingDeckSentence(true);
+                              setSavingCardId(c.cardId);
                               try {
-                                await updateCardMySentence(c.cardId, deckSentenceDraft);
+                                await updateCardMySentence(c.cardId, currentDraft);
+                                setDraftsByCardId((prev) => {
+                                  const next = { ...prev };
+                                  delete next[c.cardId];
+                                  return next;
+                                });
                                 onNotify(`已更新「${c.snapshot.word}」的自造例句`);
                               } finally {
-                                setSavingDeckSentence(false);
+                                setSavingCardId((cur) => (cur === c.cardId ? null : cur));
                               }
                             }}
-                            className="px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-xs transition disabled:opacity-40"
+                            className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-xs transition-colors disabled:opacity-40"
                           >
-                            {savingDeckSentence ? '保存中...' : '保存例句'}
+                            {isSavingDraft ? '保存中...' : '保存例句'}
                           </button>
                         </div>
                         <LocalGrammarHintsPanel
                           key={`deck_harper_${c.cardId}`}
-                          text={deckSentenceDraft}
+                          text={currentDraft}
                           compact
                           buttonLabel="Harper 检查我的造句"
                         />
                       </div>
                     </div>
-                  )}
+                  </HydraulicCollapse>
                 </div>
               );
             })}

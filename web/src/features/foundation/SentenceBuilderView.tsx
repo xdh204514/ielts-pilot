@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { AiEngineBadge } from '../../components/AiEngineBadge';
-import { HydraulicCollapse, useLazyModalMount } from '../../components/FluidMotion';
+import { HydraulicCollapse, LiquidMorphBox, useLazyModalMount } from '../../components/FluidMotion';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
 import {
@@ -98,6 +98,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
   const [loading, setLoading] = useState(!initialPack);
   const [activeGroupId, setActiveGroupId] = useState<string>(initialGroupId || 'sb_core_verbs');
   const [itemIdx, setItemIdx] = useState(0);
+  const [itemDir, setItemDir] = useState<1 | -1>(1);
 
   // Per-item ephemeral state (strictly reset on item or group change!)
   const [userInput, setUserInput] = useState('');
@@ -202,6 +203,9 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
     evalReqSeqRef.current += 1;
     if (nextGroupId && nextGroupId !== activeGroupId) {
       setActiveGroupId(nextGroupId);
+      setItemDir(1);
+    } else {
+      setItemDir(nextIdx >= itemIdx ? 1 : -1);
     }
     setItemIdx(nextIdx);
     setUserInput('');
@@ -389,8 +393,8 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
           )}
         </div>
 
-        {/* Group Pills */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+        {/* Group Pills (De-Boxed Borderless Inset Pills) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
           {pack.groups.map((g) => {
             const isActive = g.groupId === activeGroup.groupId;
             const gItems = pack.items.filter((it) => it.groupId === g.groupId);
@@ -402,19 +406,28 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                 type="button"
                 data-sb-group-btn={g.groupId}
                 onClick={() => resetForNext(0, g.groupId)}
-                className={`p-3 rounded-[10px] border text-left transition space-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
+                className={`min-h-[44px] px-3.5 py-2.5 rounded-xl text-left transition-colors space-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   isActive
-                    ? 'border-[var(--brand-text)]/35 bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
-                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)]/60 hover:text-[var(--ink-primary)]'
+                    ? 'bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
+                    : 'bg-[var(--surface-inset)]/75 text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium text-[var(--ink-primary)] truncate" title={g.title}>
+                  <span
+                    className={`font-medium truncate ${
+                      isActive ? 'text-[var(--brand-text)]' : 'text-[var(--ink-primary)]'
+                    }`}
+                    title={g.title}
+                  >
                     {g.title}
                   </span>
                   <span
                     title={`已掌握 ${gMastered} / 已尝试 ${gAttempted} / 共 ${gItems.length}`}
-                    className="font-mono text-xs px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-muted)] shrink-0 tabular-nums"
+                    className={`font-mono text-xs px-1.5 py-0.5 rounded-md shrink-0 tabular-nums ${
+                      isActive
+                        ? 'bg-[var(--surface-card)] text-[var(--brand-text)]'
+                        : 'bg-[var(--surface-card)]/80 text-[var(--ink-muted)]'
+                    }`}
                   >
                     {gMastered}/{gItems.length}
                   </span>
@@ -430,6 +443,12 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
 
       {/* Active Drill Card */}
       <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <LiquidMorphBox
+          stageKey={currentItem.itemId}
+          direction={itemDir}
+          clipExit
+          innerClassName="space-y-5"
+        >
         {/* Progress Bar & Meta */}
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -940,6 +959,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
           </div>
           )}
         </HydraulicCollapse>
+        </LiquidMorphBox>
 
         {/* Item Stepper Footer */}
         <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3 text-xs">

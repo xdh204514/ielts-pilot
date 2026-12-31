@@ -177,6 +177,16 @@ export function OpticalClipTabs<T extends string = string>({
       s.r.setTarget(r);
     }
     applyClip();
+    const scroller = base.parentElement;
+    if (
+      scroller &&
+      !shouldSkipMotion() &&
+      typeof scroller.scrollTo === 'function' &&
+      scroller.scrollWidth > scroller.clientWidth + 4
+    ) {
+      const targetLeft = Math.max(0, l - (scroller.clientWidth - btn.offsetWidth) / 2);
+      scroller.scrollTo({ left: targetLeft, behavior: snap ? 'auto' : 'smooth' });
+    }
   };
 
   useIsoLayoutEffect(() => {
@@ -203,7 +213,7 @@ export function OpticalClipTabs<T extends string = string>({
 
   return (
     <div
-      className={`relative inline-flex max-w-full overflow-x-auto rounded-[14px] p-1 ${
+      className={`relative inline-flex max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-[14px] p-1 ${
         variant === 'subtle-pill' ? '' : 'bg-[var(--surface-inset)]'
       } ${className}`}
     >

@@ -443,6 +443,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
 
       <textarea
         rows={drill.minWords >= 150 ? 11 : 6}
+        aria-label={`英文段落写作作答：${drill.title}`}
         value={text}
         spellCheck={false}
         autoCorrect="off"
@@ -611,6 +612,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
               <div className="flex flex-col sm:flex-row gap-2">
                 <textarea
                   rows={3}
+                  aria-label="粘贴外部网页 AI 返回的批改 JSON"
                   value={dirtyAiText}
                   onChange={(e) => setDirtyAiText(e.target.value)}
                   placeholder="将豆包 / Kimi / DeepSeek 返回的批改 JSON 粘贴在此..."

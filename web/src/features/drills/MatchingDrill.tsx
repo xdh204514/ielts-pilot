@@ -220,7 +220,7 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
                 onClick={() => setActiveItemIdx(idx)}
                 className={`press-soft w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-center justify-between gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${itemRowCls}`}
               >
-                <span className="text-[15px] leading-snug">
+                <span className="min-w-0 flex-1 break-words text-[15px] leading-snug">
                   <span className="font-mono text-xs font-medium text-[var(--ink-muted)] mr-2">
                     Q{idx + 1}.
                   </span>
@@ -264,7 +264,9 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
                 <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
                   {LETTERS[dispIdx]}
                 </span>
-                <span className="text-[15px] leading-relaxed font-editorial-serif">{optText}</span>
+                <span className="min-w-0 flex-1 break-words text-[15px] leading-relaxed font-editorial-serif">
+                  {optText}
+                </span>
               </button>
             );
           })}

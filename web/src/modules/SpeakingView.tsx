@@ -2,6 +2,7 @@ import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   Check,
   CheckCircle2,
@@ -488,6 +489,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                 : currentTopic
             }
             existingTakes={currentTopicTakes}
+            onBackToStudio={() => setSubMode('studio')}
             onNotify={onNotify}
           />
         </Suspense>
@@ -530,7 +532,11 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
         </div>
       ) : (
         <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
-          <div className="space-y-3 pb-4 border-b border-[var(--border-hairline)]">
+          <div
+            className={`space-y-3 pb-4 border-b border-[var(--border-hairline)] transition-opacity duration-200 ${
+              activeSlot !== null ? 'opacity-45 pointer-events-none' : ''
+            }`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 gap-1">
                 {(
@@ -544,7 +550,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                     key={tab.id}
                     type="button"
                     onClick={() => setPartFilter(tab.id)}
-                    className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium transition ${
+                    className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium transition-colors ${
                       partFilter === tab.id
                         ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-[var(--shadow-card)]'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -560,7 +566,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setStage('prep')}
-                    className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium transition ${
+                    className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium transition-colors ${
                       stage === 'prep'
                         ? 'bg-[var(--brand-primary)] text-white'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -571,7 +577,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setStage('record')}
-                    className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium transition ${
+                    className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-medium transition-colors ${
                       stage === 'record'
                         ? 'bg-[var(--brand-primary)] text-white'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -583,22 +589,102 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
               )}
             </div>
 
-            <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
-              {filteredTopics.map((t, i) => (
-                <button
-                  key={t.itemId}
-                  type="button"
-                  onClick={() => setSelectedTopicId(t.itemId)}
-                  className={`min-h-[34px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition ${
-                    t.itemId === currentTopic.itemId
-                      ? 'bg-[var(--brand-primary)] text-white'
-                      : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  #{i + 1} {t.title.split('（')[0]}
-                </button>
-              ))}
-            </div>
+            {filteredTopics.length > 6 ? (
+              (() => {
+                const curIdx = Math.max(
+                  0,
+                  filteredTopics.findIndex((t) => t.itemId === currentTopic.itemId)
+                );
+                return (
+                  <details className="group space-y-2">
+                    <summary className="list-none cursor-pointer flex flex-wrap items-center justify-between gap-2 select-none [&::-webkit-details-marker]:hidden">
+                      <span className="inline-flex items-center gap-2 px-3 py-1.5 min-h-[38px] rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/65 hover:border-[var(--border-strong)] text-xs font-medium text-[var(--ink-primary)] transition-colors">
+                        <span className="font-mono tabular-nums text-[var(--brand-text)]">
+                          #{curIdx + 1} / {filteredTopics.length}
+                        </span>
+                        <span
+                          className="truncate max-w-[220px] sm:max-w-md"
+                          title={currentTopic.title}
+                        >
+                          {currentTopic.title.split('（')[0]}
+                        </span>
+                        <ChevronDown
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform duration-200 group-open:rotate-180 shrink-0"
+                          aria-hidden="true"
+                        />
+                      </span>
+                      <span
+                        className="inline-flex items-center gap-1.5"
+                        onClick={(e) => e.preventDefault()}
+                      >
+                        <button
+                          type="button"
+                          aria-label="上一题卡"
+                          title="上一题卡"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            const prevIdx =
+                              (curIdx - 1 + filteredTopics.length) % filteredTopics.length;
+                            setSelectedTopicId(filteredTopics[prevIdx].itemId);
+                          }}
+                          className="btn-editorial-secondary min-h-[36px] px-2.5 py-1 text-xs inline-flex items-center gap-1"
+                        >
+                          <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>上一题</span>
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="下一题卡"
+                          title="下一题卡"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            const nextIdx = (curIdx + 1) % filteredTopics.length;
+                            setSelectedTopicId(filteredTopics[nextIdx].itemId);
+                          }}
+                          className="btn-editorial-secondary min-h-[36px] px-2.5 py-1 text-xs inline-flex items-center gap-1"
+                        >
+                          <span>下一题</span>
+                          <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        </button>
+                      </span>
+                    </summary>
+                    <div className="pt-1 flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
+                      {filteredTopics.map((t, i) => (
+                        <button
+                          key={t.itemId}
+                          type="button"
+                          onClick={() => setSelectedTopicId(t.itemId)}
+                          className={`min-h-[34px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition-colors ${
+                            t.itemId === currentTopic.itemId
+                              ? 'bg-[var(--brand-primary)] text-white'
+                              : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                          }`}
+                        >
+                          #{i + 1} {t.title.split('（')[0]}
+                        </button>
+                      ))}
+                    </div>
+                  </details>
+                );
+              })()
+            ) : (
+              <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
+                {filteredTopics.map((t, i) => (
+                  <button
+                    key={t.itemId}
+                    type="button"
+                    onClick={() => setSelectedTopicId(t.itemId)}
+                    className={`min-h-[34px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition-colors ${
+                      t.itemId === currentTopic.itemId
+                        ? 'bg-[var(--brand-primary)] text-white'
+                        : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                    }`}
+                  >
+                    #{i + 1} {t.title.split('（')[0]}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="space-y-3">
@@ -626,11 +712,17 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
           </div>
 
           {/* V8.1 Anti-Spoiler Cross-Module Topic Personal Lexicon Panel (collapsed by default) */}
-          <TopicPersonalLexiconPanel
-            topicTag={currentTopic.topicTag}
-            resetKey={currentTopic.itemId}
-            onNotify={onNotify}
-          />
+          <div
+            className={`transition-opacity duration-200 ${
+              activeSlot !== null ? 'opacity-45 pointer-events-none' : ''
+            }`}
+          >
+            <TopicPersonalLexiconPanel
+              topicTag={currentTopic.topicTag}
+              resetKey={currentTopic.itemId}
+              onNotify={onNotify}
+            />
+          </div>
 
           {/* Opt-in Sample Keywords Toggle (Anti-Spoiler: hidden by default for both Part 1 20s & Part 2) */}
           <div className="pt-3 border-t border-[var(--border-hairline)] space-y-2.5">

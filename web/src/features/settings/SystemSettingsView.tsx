@@ -1,6 +1,7 @@
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import {
   Calendar,
+  Check,
   ChevronDown,
   HardDriveDownload,
   HelpCircle,
@@ -96,6 +97,28 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
   const currentExamDate = currentEnrollment?.examDate || profile?.examDate || '';
   const currentReminderTime = hydrated.reminderTime || '20:00';
   const [labTracksOpen, setLabTracksOpen] = useState(activeTrackId !== 'ielts');
+  const [savedFlash, setSavedFlash] = useState(false);
+  const savedTimerRef = useRef<number | null>(null);
+
+  const flashSaved = () => {
+    setSavedFlash(true);
+    if (savedTimerRef.current !== null) {
+      window.clearTimeout(savedTimerRef.current);
+    }
+    savedTimerRef.current = window.setTimeout(() => {
+      setSavedFlash(false);
+      savedTimerRef.current = null;
+    }, 1800);
+  };
+
+  useEffect(
+    () => () => {
+      if (savedTimerRef.current !== null) {
+        window.clearTimeout(savedTimerRef.current);
+      }
+    },
+    []
+  );
 
   useEffect(() => {
     if (activeTrackId !== 'ielts') {
@@ -118,6 +141,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
     });
     await db.profile.update('singleton', patch);
     onPlanUpdated();
+    flashSaved();
     if (toastText) onNotify(toastText);
   };
 
@@ -407,6 +431,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                           updatedAt: nextMonotonicTimestamp(profile?.updatedAt),
                         });
                         onPlanUpdated();
+                        flashSaved();
                         onNotify(`每日节奏已调整为 ${m} 分钟`);
                       }}
                       className={`min-h-[36px] px-3 py-1.5 rounded-[10px] font-medium tabular-nums transition ${
@@ -437,6 +462,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                 <div className="flex items-center gap-2 shrink-0">
                   <input
                     type="time"
+                    aria-label="每日学习提醒时间"
                     value={currentReminderTime}
                     onChange={async (e) => {
                       const val = e.target.value || '20:00';
@@ -444,6 +470,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                         reminderTime: val,
                         updatedAt: nextMonotonicTimestamp(profile?.updatedAt),
                       });
+                      flashSaved();
                       onNotify(`每日提醒时间已设为 ${val}`);
                     }}
                     className="w-32 min-h-[40px] px-3 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] tabular-nums focus:outline-none focus:border-[var(--brand-primary)]"
@@ -480,10 +507,21 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
           {/* Card 3 · 外观、语音音源与输入体验 */}
           <section className={L1_CARD_CLASS} data-settings-card="appearance-audio-input">
             <div className="pb-4 border-b border-[var(--border-hairline)]">
-              <h3 className="text-[15px] sm:text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
-                <span>外观、语音音源与输入体验</span>
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-[15px] sm:text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+                  <SlidersHorizontal className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
+                  <span>外观、语音音源与输入体验</span>
+                </h3>
+                {savedFlash && (
+                  <span
+                    data-settings-saved-badge="true"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--status-success)]/[0.1] text-[var(--status-success)] text-xs font-medium transition-opacity"
+                  >
+                    <Check className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                    <span>已自动保存</span>
+                  </span>
+                )}
+              </div>
               <p className="text-sm leading-6 text-[var(--ink-secondary)] mt-1">
                 定制日夜护眼界面、离线朗读发音偏好与触屏防透题纯拼写键盘。
               </p>
@@ -508,7 +546,10 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                       <button
                         key={opt.id}
                         type="button"
-                        onClick={() => onThemeModeChange(opt.id)}
+                        onClick={() => {
+                          onThemeModeChange(opt.id);
+                          flashSaved();
+                        }}
                         className={`min-h-[36px] px-3 py-1.5 rounded-[10px] font-medium flex items-center gap-1.5 transition ${
                           themeMode === opt.id
                             ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
@@ -535,32 +576,50 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
                   <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
-                    {(['en-GB', 'en-US', 'en-AU'] as const).map((acc) => (
-                      <button
-                        key={acc}
-                        type="button"
-                        onClick={() => void db.profile.update('singleton', { accent: acc })}
-                        className={`min-h-[36px] px-3 py-1.5 rounded-[10px] font-medium transition ${
-                          (profile?.accent || 'en-GB') === acc
-                            ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                            : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                        }`}
-                      >
-                        {acc === 'en-GB'
+                    {(['en-GB', 'en-US', 'en-AU'] as const).map((acc) => {
+                      const accLabel =
+                        acc === 'en-GB'
                           ? '英音 (UK)'
                           : acc === 'en-US'
                             ? '美音 (US)'
-                            : '澳音 (AU)'}
-                      </button>
-                    ))}
+                            : '澳音 (AU)';
+                      return (
+                        <button
+                          key={acc}
+                          type="button"
+                          onClick={() => {
+                            void db.profile.update('singleton', {
+                              accent: acc,
+                              updatedAt: nextMonotonicTimestamp(profile?.updatedAt),
+                            });
+                            flashSaved();
+                            onNotify(`默认发音口音已切换为 ${accLabel}`);
+                          }}
+                          className={`min-h-[36px] px-3 py-1.5 rounded-[10px] font-medium transition-colors ${
+                            (profile?.accent || 'en-GB') === acc
+                              ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                          }`}
+                        >
+                          {accLabel}
+                        </button>
+                      );
+                    })}
                   </div>
                   <div className="inline-flex rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
                     {([1.0, 1.2, 1.4] as const).map((spd) => (
                       <button
                         key={spd}
                         type="button"
-                        onClick={() => void db.profile.update('singleton', { defaultSpeed: spd })}
-                        className={`min-h-[36px] px-2.5 py-1.5 rounded-[10px] font-mono font-medium tabular-nums transition ${
+                        onClick={() => {
+                          void db.profile.update('singleton', {
+                            defaultSpeed: spd,
+                            updatedAt: nextMonotonicTimestamp(profile?.updatedAt),
+                          });
+                          flashSaved();
+                          onNotify(`默认精听语速已设为 ${spd.toFixed(1)}x`);
+                        }}
+                        className={`min-h-[36px] px-2.5 py-1.5 rounded-[10px] font-mono font-medium tabular-nums transition-colors ${
                           (profile?.defaultSpeed || 1.2) === spd
                             ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
                             : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -595,6 +654,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                       type="button"
                       onClick={() => {
                         void setTtsSourceMode(m.id);
+                        flashSaved();
                         onNotify(
                           m.id === 'system_only'
                             ? '已切换为纯系统离线语音（零外部语音接口请求）'
@@ -626,8 +686,13 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                 <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
                   <button
                     type="button"
-                    onClick={onToggleSoftKeyboard}
-                    className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border font-medium inline-flex items-center gap-1.5 transition ${
+                    onClick={() => {
+                      const next = !useSoftKeyboard;
+                      onToggleSoftKeyboard();
+                      flashSaved();
+                      onNotify(next ? '已开启内嵌防联想软键盘' : '已切换为实体键盘输入');
+                    }}
+                    className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border font-medium inline-flex items-center gap-1.5 transition-colors ${
                       useSoftKeyboard
                         ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
                         : 'border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]'
@@ -638,8 +703,13 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={onToggleSound}
-                    className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border font-medium inline-flex items-center gap-1.5 transition ${
+                    onClick={() => {
+                      const next = !soundOn;
+                      onToggleSound();
+                      flashSaved();
+                      onNotify(next ? '已开启交互音效' : '已关闭交互音效');
+                    }}
+                    className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border font-medium inline-flex items-center gap-1.5 transition-colors ${
                       soundOn
                         ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
                         : 'border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]'

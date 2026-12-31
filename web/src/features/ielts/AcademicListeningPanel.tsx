@@ -395,8 +395,8 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
       data-lookup-source={`雅思听力 · ${activePassage.part.toUpperCase()}`}
       className="max-w-4xl mx-auto space-y-4"
     >
-      {/* Top Bar: Mode Banner + Audio Controls (single-layer card, hairline-separated controls) */}
-      <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-4 text-xs">
+      {/* Static Passage Header Card */}
+      <div className="surface-card rounded-2xl p-4 sm:p-6 space-y-3.5 text-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -405,7 +405,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
                 handleStopAudio();
                 setActivePassage(null);
               }}
-              className="btn-editorial-secondary px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5"
+              className="btn-editorial-secondary min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5"
             >
               <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>返回语段列表</span>
@@ -440,95 +440,6 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
           <p className="text-[var(--ink-secondary)] mt-0.5">{activePassage.subtitle}</p>
         </div>
 
-        {/* Audio Bar (de-boxed with hairline divider) */}
-        <div className="pt-3.5 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-2">
-            {playing ? (
-              <button
-                type="button"
-                onClick={handleStopAudio}
-                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--status-danger)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
-              >
-                <Square className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                <span>停止播放</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => void handlePlayAll()}
-                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
-              >
-                <Play className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                <span>{submitted ? '完整重听语段' : '播放完整考场音频 (1.0x)'}</span>
-              </button>
-            )}
-
-            {/* Intensive Review Controls ONLY unlocked after submission */}
-            {submitted && (
-              <>
-                <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 font-mono font-medium tabular-nums">
-                  {([0.8, 1.0, 1.2] as const).map((r) => (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => setRate(r)}
-                      className={`px-2.5 py-1 rounded-md transition ${
-                        rate === r
-                          ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                      }`}
-                    >
-                      {r.toFixed(1)}x
-                    </button>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setLoopTurn((v) => !v)}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition ${
-                    loopTurn
-                      ? 'bg-[var(--brand-subtle)] border border-[var(--brand-text)] text-[var(--brand-text)]'
-                      : 'btn-editorial-secondary'
-                  }`}
-                >
-                  <Repeat className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  <span>{loopTurn ? '单句循环：开' : '单句循环：关'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowTranscript((v) => !v)}
-                  className="btn-editorial-secondary min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5"
-                >
-                  {showTranscript ? (
-                    <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  ) : (
-                    <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  )}
-                  <span>{showTranscript ? '隐藏听力原文' : '展开逐句精听原文'}</span>
-                </button>
-              </>
-            )}
-          </div>
-
-          {submitted && (
-            <button
-              type="button"
-              onClick={() => {
-                handleStopAudio();
-                setAnswers({});
-                setSubmitted(false);
-                setShowTranscript(false);
-                setExpandedReviewQ(null);
-                setSessionSeed(Date.now());
-              }}
-              className="btn-editorial-secondary min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5"
-            >
-              <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-              <span>重置再听一遍</span>
-            </button>
-          )}
-        </div>
-
         {/* Progress Bar */}
         <div className="w-full h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
           <div
@@ -536,6 +447,99 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
             style={{ width: `${Math.round((answeredCount / activePassage.questions.length) * 100)}%` }}
           />
         </div>
+      </div>
+
+      {/* Compact Sticky Audio Transport Bar (<=52px on mobile) */}
+      <div className="sticky top-2 z-20 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)]/92 backdrop-blur-md px-3 py-1.5 shadow-[var(--shadow-card)] flex items-center justify-between gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-xs">
+        <div className="flex items-center gap-2 shrink-0">
+          {playing ? (
+            <button
+              type="button"
+              onClick={handleStopAudio}
+              className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--status-danger)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors"
+            >
+              <Square className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>停止播放</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => void handlePlayAll()}
+              className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors"
+            >
+              <Play className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>{submitted ? '完整重听语段' : '播放完整考场音频 (1.0x)'}</span>
+            </button>
+          )}
+
+          {/* Intensive Review Controls ONLY unlocked after submission */}
+          {submitted && (
+            <>
+              <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-0.5 font-mono font-medium tabular-nums shrink-0">
+                {([0.8, 1.0, 1.2] as const).map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => setRate(r)}
+                    className={`min-h-[34px] px-2.5 py-1 rounded-md transition-colors ${
+                      rate === r
+                        ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                    }`}
+                  >
+                    {r.toFixed(1)}x
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setLoopTurn((v) => !v)}
+                className={`min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors ${
+                  loopTurn
+                    ? 'bg-[var(--brand-subtle)] border border-[var(--brand-text)] text-[var(--brand-text)]'
+                    : 'btn-editorial-secondary'
+                }`}
+              >
+                <Repeat className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>{loopTurn ? '单句循环：开' : '单句循环：关'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowTranscript((v) => !v)}
+                className="btn-editorial-secondary min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 shrink-0"
+              >
+                {showTranscript ? (
+                  <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                ) : (
+                  <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                )}
+                <span>{showTranscript ? '隐藏听力原文' : '展开逐句精听原文'}</span>
+              </button>
+            </>
+          )}
+        </div>
+
+        {submitted ? (
+          <button
+            type="button"
+            onClick={() => {
+              handleStopAudio();
+              setAnswers({});
+              setSubmitted(false);
+              setShowTranscript(false);
+              setExpandedReviewQ(null);
+              setSessionSeed(Date.now());
+            }}
+            className="btn-editorial-secondary min-h-[38px] px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 shrink-0"
+          >
+            <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>重置再听一遍</span>
+          </button>
+        ) : (
+          <span className="font-mono tabular-nums text-[var(--ink-muted)] shrink-0">
+            {answeredCount}/{activePassage.questions.length}
+          </span>
+        )}
       </div>
 
       {/* Post-Submit Interactive Transcript (STRICTLY unreachable during blind exam mode!) */}
@@ -616,7 +620,10 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
       )}
 
       {/* Questions List */}
-      <div className="space-y-4">
+      <div
+        data-no-context-ai={!submitted ? 'true' : undefined}
+        className="space-y-4"
+      >
         {activePassage.questions.map((q, qIdx) => {
           const outcome = gradedResults?.map[q.questionId];
           const preparedMcq =
@@ -627,7 +634,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
           return (
             <div
               key={q.questionId}
-              className="surface-card rounded-2xl p-5 sm:p-6 space-y-4"
+              className="scroll-mt-20 surface-card rounded-2xl p-5 sm:p-6 space-y-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.65] text-[var(--ink-primary)]">
@@ -639,7 +646,10 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
                       ONE WORD ONLY
                     </span>
                   )}
-                  <span>{q.prompt}</span>
+                  <LookupText
+                    text={q.prompt}
+                    sourceLabel={`雅思听力 · ${activePassage.part.toUpperCase()}`}
+                  />
                 </div>
                 {submitted && outcome && (
                   <span
@@ -701,7 +711,10 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
                           <span className="sr-only">. </span>
                         </span>
                         <span className="font-editorial-serif text-[15px] sm:text-[16px] leading-[1.6]">
-                          {optText}
+                          <LookupText
+                            text={optText}
+                            sourceLabel={`雅思听力 · ${activePassage.part.toUpperCase()}`}
+                          />
                         </span>
                       </button>
                     );

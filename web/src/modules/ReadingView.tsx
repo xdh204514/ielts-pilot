@@ -12,6 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
+import { OpticalClipTabs } from '../components/FluidMotion';
 import { LookupText } from '../components/LookupText';
 import {
   addOrGetFsrsCard,
@@ -25,6 +26,7 @@ import {
   recordPracticeActivity,
 } from '../db/db';
 import { formatUnifiedTopicLabel } from '../engine/semanticTokens';
+import { isSafeQuizKeyEvent } from '../engine/quizKeyboard';
 import { playErrorThud, playSuccessDing } from '../engine/soundEffects';
 import { extractSentenceContainingWord, openGlobalWordLookup } from '../engine/wordLookup';
 import {
@@ -330,6 +332,37 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     onNotify(`已将「${passagePhrase}」收入词库`);
   };
 
+  useEffect(() => {
+    if (viewMode !== 'exam' || activeGradedPassage || !item) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!settlement) {
+        if (!isSafeQuizKeyEvent(e)) return;
+        const k = e.key.toUpperCase();
+        if (k === '1' || k === 'T') {
+          e.preventDefault();
+          void handleSettleTfng('TRUE');
+        } else if (k === '2' || k === 'F') {
+          e.preventDefault();
+          void handleSettleTfng('FALSE');
+        } else if (k === '3' || k === 'N') {
+          e.preventDefault();
+          void handleSettleTfng('NOT GIVEN');
+        }
+        return;
+      }
+      if (
+        (e.key === 'Enter' || e.key === 'ArrowRight') &&
+        isSafeQuizKeyEvent(e, { isEnterAction: e.key === 'Enter' })
+      ) {
+        e.preventDefault();
+        setIdx((i) => i + 1);
+        resetCurrentState();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
   // ==================== VIEW 0: UNIFIED PASSAGE EXAM PLAYER (21 LONG PASSAGES: 6x450w + 15x800w) ====================
   if (activeGradedPassage) {
     return (
@@ -381,53 +414,31 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
           </div>
 
           {/* 3-Tier Reading Gradient Switcher */}
-          <div
-            data-reading-tier-tabs="true"
-            className="inline-flex flex-wrap rounded-[10px] bg-[var(--surface-inset)] p-1 gap-1 text-xs font-medium"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                userPickedTierRef.current = true;
-                setTierTab('warmup_short');
-              }}
-              className={`min-h-[36px] px-3 py-1.5 rounded-md font-medium transition ${
-                tierTab === 'warmup_short'
-                  ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-              }`}
-            >
-              1 阶 · 短文定位热身 ({allPassages?.length || 32})
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                userPickedTierRef.current = true;
-                setTierTab('medium_450');
-              }}
-              className={`min-h-[36px] px-3 py-1.5 rounded-md font-medium transition ${
-                tierTab === 'medium_450'
-                  ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-              }`}
-            >
-              2 阶 · 450 词中篇双题型 ({mediumPassages.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                userPickedTierRef.current = true;
-                setTierTab('full_800');
-              }}
-              className={`min-h-[36px] px-3 py-1.5 rounded-md font-medium transition ${
-                tierTab === 'full_800'
-                  ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-              }`}
-            >
-              3 阶 · 800 词真题级全篇限时 ({fullPassages.length})
-            </button>
-          </div>
+          <OpticalClipTabs<'warmup_short' | 'medium_450' | 'full_800'>
+            variant="elevated-card"
+            size="sm"
+            ariaLabel="分级阅读阶梯"
+            dataAttrs={{ 'data-reading-tier-tabs': 'true' }}
+            items={[
+              {
+                id: 'warmup_short',
+                label: `1 阶 · 短文定位热身 (${allPassages?.length || 32})`,
+              },
+              {
+                id: 'medium_450',
+                label: `2 阶 · 450 词中篇双题型 (${mediumPassages.length})`,
+              },
+              {
+                id: 'full_800',
+                label: `3 阶 · 800 词真题级全篇限时 (${fullPassages.length})`,
+              },
+            ]}
+            value={tierTab}
+            onChange={(nextTier) => {
+              userPickedTierRef.current = true;
+              setTierTab(nextTier);
+            }}
+          />
 
           {tierTab === 'warmup_short' && (
             <div className="flex flex-wrap gap-1.5 text-xs">
@@ -911,10 +922,10 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     >
       {examHeaderBar}
       <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
-        <article className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-9 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-5">
+        <article className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-9 lg:max-h-[calc(100dvh-10rem)] lg:overflow-y-auto overscroll-contain space-y-5">
           {passageContent}
         </article>
-        <section className="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-7 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-5">
+        <section className="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-7 lg:max-h-[calc(100dvh-10rem)] lg:overflow-y-auto overscroll-contain space-y-5">
           {questionContent}
         </section>
       </div>

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Cloud, KeyRound, Lock } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Check, Cloud, KeyRound, Lock } from 'lucide-react';
 import { AiEngineBadge } from '../../components/AiEngineBadge';
 import {
   notifyAiCapabilityChanged,
@@ -32,8 +32,30 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
   const [vault, setVault] = useState<IsolatedVaultConfig>(() => loadIsolatedVault());
   const [newKeyDraft, setNewKeyDraft] = useState('');
   const [passphraseInput, setPassphraseInput] = useState('');
+  const [savedFlash, setSavedFlash] = useState(false);
+  const savedTimerRef = useRef<number | null>(null);
   const aiStatus = useAiCapabilityStatus();
   const { transportPref, setTransportPref } = aiStatus;
+
+  const flashSaved = () => {
+    setSavedFlash(true);
+    if (savedTimerRef.current !== null) {
+      window.clearTimeout(savedTimerRef.current);
+    }
+    savedTimerRef.current = window.setTimeout(() => {
+      setSavedFlash(false);
+      savedTimerRef.current = null;
+    }, 1800);
+  };
+
+  useEffect(
+    () => () => {
+      if (savedTimerRef.current !== null) {
+        window.clearTimeout(savedTimerRef.current);
+      }
+    },
+    []
+  );
 
   const encrypted = isVaultEncrypted();
   const unlocked = isVaultSessionUnlocked();
@@ -46,12 +68,14 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
     });
     setVault(next);
     notifyAiCapabilityChanged();
+    flashSaved();
   };
 
   const handleEndpointMetaChange = (patch: { baseUrl?: string; model?: string }) => {
     const next = updateVaultEndpointMeta(patch);
     setVault(next);
     notifyAiCapabilityChanged();
+    flashSaved();
   };
 
   const handleApiKeyInputChange = (val: string) => {
@@ -67,6 +91,7 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
     });
     setVault(next);
     notifyAiCapabilityChanged();
+    flashSaved();
   };
 
   const wrapperClass = embedded
@@ -91,16 +116,31 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
 
       <div className="pt-4 border-t border-[var(--border-hairline)] space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[var(--ink-primary)]">
-            AI 通道调用优先级策略
-          </span>
+          <div className="inline-flex items-center gap-2">
+            <span className="text-xs font-medium text-[var(--ink-primary)]">
+              AI 通道调用优先级策略
+            </span>
+            {savedFlash && (
+              <span
+                data-settings-saved-badge="true"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--status-success)]/[0.1] text-[var(--status-success)] text-xs font-medium transition-opacity"
+              >
+                <Check className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                <span>已自动保存</span>
+              </span>
+            )}
+          </div>
           <div className="inline-flex flex-wrap rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
             <button
               type="button"
               data-ai-transport-pref-btn="cloud_first"
               aria-pressed={transportPref === 'cloud_first'}
-              onClick={() => setTransportPref('cloud_first')}
-              className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition ${
+              onClick={() => {
+                setTransportPref('cloud_first');
+                flashSaved();
+                onNotify('已切换为官方云端 AI 优先');
+              }}
+              className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition-colors ${
                 transportPref === 'cloud_first'
                   ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -113,8 +153,12 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
               type="button"
               data-ai-transport-pref-btn="byok_first"
               aria-pressed={transportPref === 'byok_first'}
-              onClick={() => setTransportPref('byok_first')}
-              className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition ${
+              onClick={() => {
+                setTransportPref('byok_first');
+                flashSaved();
+                onNotify('已切换为个人 BYOK 密钥优先');
+              }}
+              className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium transition-colors ${
                 transportPref === 'byok_first'
                   ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -151,29 +195,42 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
         <div>
-          <label className="block font-medium mb-1 text-[var(--ink-secondary)]">
+          <label
+            htmlFor="ai-vault-base-url"
+            className="block font-medium mb-1 text-[var(--ink-secondary)]"
+          >
             接口地址
           </label>
           <input
+            id="ai-vault-base-url"
             type="text"
+            aria-label="接口地址"
             value={vault.baseUrl}
             onChange={(e) => handleEndpointMetaChange({ baseUrl: e.target.value })}
             className="w-full min-h-[40px] px-3 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-mono text-sm text-[var(--ink-primary)] focus:outline-none focus:border-[var(--brand-primary)]"
           />
         </div>
         <div>
-          <label className="block font-medium mb-1 text-[var(--ink-secondary)]">
+          <label
+            htmlFor="ai-vault-model"
+            className="block font-medium mb-1 text-[var(--ink-secondary)]"
+          >
             模型名称
           </label>
           <input
+            id="ai-vault-model"
             type="text"
+            aria-label="模型名称"
             value={vault.model}
             onChange={(e) => handleEndpointMetaChange({ model: e.target.value })}
             className="w-full min-h-[40px] px-3 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] font-mono text-sm text-[var(--ink-primary)] focus:outline-none focus:border-[var(--brand-primary)]"
           />
         </div>
         <div>
-          <label className="block font-medium mb-1 text-[var(--ink-secondary)]">
+          <label
+            htmlFor="ai-vault-api-key"
+            className="block font-medium mb-1 text-[var(--ink-secondary)]"
+          >
             个人密钥 (API Key){' '}
             {encrypted && (
               <span className="text-[var(--ink-muted)] font-normal">
@@ -182,7 +239,9 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
             )}
           </label>
           <input
+            id="ai-vault-api-key"
             type="password"
+            aria-label="个人密钥 API Key"
             value={encrypted ? newKeyDraft : vault.apiKey}
             onChange={(e) => handleApiKeyInputChange(e.target.value)}
             placeholder={
@@ -229,6 +288,7 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <input
             type="password"
+            aria-label="输入至少 4 位会话加密口令"
             value={passphraseInput}
             onChange={(e) => setPassphraseInput(e.target.value)}
             placeholder="输入 ≥4 位会话口令"

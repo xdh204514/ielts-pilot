@@ -30,6 +30,8 @@ import {
 import { MasteryUnitPlayer } from '../src/features/course/MasteryUnitPlayer';
 import type { V10MasteryCoursePack } from '../src/types/v10MasterySchema';
 import { resolveRouteTransition, type AppRoute } from '../src/app/Router';
+import { maskAnswerInContextSentence } from '../src/engine/clozeMask';
+import { isSafeQuizKeyEvent, matchChoiceKeyIndex } from '../src/engine/quizKeyboard';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -462,9 +464,39 @@ describe('V10.1 ③ DOM purity: mirrors, ghosts, de-boxed shell', () => {
       version: string;
       packages?: Record<string, { version?: string }>;
     };
-    expect(pkg.version).toBe('10.1.2');
-    expect(lock.version).toBe('10.1.2');
-    expect(lock.packages?.['']?.version).toBe('10.1.2');
+    expect(pkg.version).toBe('10.2.0');
+    expect(lock.version).toBe('10.2.0');
+    expect(lock.packages?.['']?.version).toBe('10.2.0');
+
+    // V10.2 deep UX & bundle-boundary contracts
+    expect(lookupSrc).not.toMatch(/import\s*\{[^}]*useAiCapabilityStatus[^}]*\}\s*from/);
+    const indexCss = read('index.css');
+    expect(indexCss).toContain('scrollbar-gutter: stable');
+    expect(indexCss).toContain('--focus-ring: var(--brand-text)');
+    expect(read('modules/HundredSentencesView.tsx')).toContain('data-s100-role-legend');
+    expect(read('engine/quizKeyboard.ts')).toContain('isSafeQuizKeyEvent');
+    expect(read('engine/clozeMask.ts')).toContain('buildEnglishInflectionRegex');
+
+    // Behavioral assertions for v10.2 inflection cloze masking & input-safe keyboard guard
+    expect(
+      maskAnswerInContextSentence('New policies mitigated urban heat islands.', ['mitigate'])
+    ).toBe('New policies ________ urban heat islands.');
+    expect(
+      maskAnswerInContextSentence('Household appliances consume standby power.', ['appliance'])
+    ).toBe('Household ________ consume standby power.');
+    expect(
+      maskAnswerInContextSentence('Planners take local budgets into account.', ['take sth. into account'])
+    ).toContain('________');
+    expect(matchChoiceKeyIndex('2', 4)).toBe(1);
+    expect(matchChoiceKeyIndex('c', 4)).toBe(2);
+    expect(matchChoiceKeyIndex('5', 4)).toBe(-1);
+    const plainKey = new KeyboardEvent('keydown', { key: '1' });
+    expect(isSafeQuizKeyEvent(plainKey)).toBe(true);
+    const input = document.createElement('input');
+    document.body.appendChild(input);
+    input.focus();
+    expect(isSafeQuizKeyEvent(new KeyboardEvent('keydown', { key: '1' }))).toBe(false);
+    input.remove();
   });
 
   it('enforces v10.1.2 fluid polish invariants: zero transition-all, no double press-scale, clipExit inner morphs, and accessible FluidModalShell', async () => {

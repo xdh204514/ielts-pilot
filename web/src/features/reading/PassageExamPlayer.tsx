@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -24,6 +24,7 @@ import {
   recordPracticeActivity,
 } from '../../db/db';
 import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
+import { isSafeQuizKeyEvent, matchChoiceKeyIndex } from '../../engine/quizKeyboard';
 import { formatUnifiedTopicLabel } from '../../engine/semanticTokens';
 import { shuffleOptions, type ShuffledOptionsResult } from '../../engine/shuffle';
 import { playErrorThud, playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
@@ -600,6 +601,22 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submission, setSubmission] = useState<PassageExamSubmission | null>(null);
   const [focusedReviewQid, setFocusedReviewQid] = useState<string | null>(null);
+  const [activeQuestionId, setActiveQuestionId] = useState<string | null>(
+    () => normalizedQuestions[0]?.questionId || null
+  );
+  const paragraphRefs = useRef<Record<string, HTMLParagraphElement | null>>({});
+
+  const scrollToParagraph = (label?: string) => {
+    if (!label) return;
+    try {
+      paragraphRefs.current[label]?.scrollIntoView?.({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    } catch {
+      // Ignore in headless test DOM
+    }
+  };
 
   const totalBudgetSec = passage.recommendedMinutes * 60;
   const [secondsLeft, setSecondsLeft] = useState(totalBudgetSec);
@@ -611,6 +628,7 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
     setAnswers({});
     setSubmission(null);
     setFocusedReviewQid(null);
+    setActiveQuestionId(normalizedQuestions[0]?.questionId || null);
     setSecondsLeft(passage.recommendedMinutes * 60);
     setTimerRunning(true);
   }, [passage.passageId, passage.recommendedMinutes, attemptNumber]);
@@ -643,6 +661,71 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
   ).length;
   const totalCount = normalizedQuestions.length;
   const progressPct = Math.round((answeredCount / Math.max(1, totalCount)) * 100);
+
+  const activePreSubmitQuestion = useMemo(
+    () =>
+      !submission && activeQuestionId
+        ? normalizedQuestions.find((q) => q.questionId === activeQuestionId) || null
+        : null,
+    [submission, activeQuestionId, normalizedQuestions]
+  );
+
+  useEffect(() => {
+    if (!isActive || submission || normalizedQuestions.length === 0) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!isSafeQuizKeyEvent(e)) return;
+      const curIdx = Math.max(
+        0,
+        normalizedQuestions.findIndex((q) => q.questionId === activeQuestionId)
+      );
+      if (e.key === 'ArrowDown' || e.key === 'j' || e.key === 'J') {
+        e.preventDefault();
+        const nextQ = normalizedQuestions[Math.min(normalizedQuestions.length - 1, curIdx + 1)];
+        if (nextQ) {
+          setActiveQuestionId(nextQ.questionId);
+          if (nextQ.paragraphRef) scrollToParagraph(nextQ.paragraphRef);
+        }
+        return;
+      }
+      if (e.key === 'ArrowUp' || e.key === 'k' || e.key === 'K') {
+        e.preventDefault();
+        const prevQ = normalizedQuestions[Math.max(0, curIdx - 1)];
+        if (prevQ) {
+          setActiveQuestionId(prevQ.questionId);
+          if (prevQ.paragraphRef) scrollToParagraph(prevQ.paragraphRef);
+        }
+        return;
+      }
+      const targetQ = normalizedQuestions[curIdx];
+      if (!targetQ) return;
+      if (targetQ.qType === 'tfng') {
+        const k = e.key.toUpperCase();
+        const tfngMap: Record<string, 'TRUE' | 'FALSE' | 'NOT GIVEN'> = {
+          '1': 'TRUE',
+          T: 'TRUE',
+          '2': 'FALSE',
+          F: 'FALSE',
+          '3': 'NOT GIVEN',
+          N: 'NOT GIVEN',
+        };
+        if (tfngMap[k]) {
+          e.preventDefault();
+          setAnswers((prev) => ({ ...prev, [targetQ.questionId]: tfngMap[k] }));
+        }
+        return;
+      }
+      const shuf = shuffledChoiceMap.get(targetQ.questionId);
+      if (shuf) {
+        const choiceIdx = matchChoiceKeyIndex(e.key, Math.min(4, shuf.options.length));
+        if (choiceIdx >= 0) {
+          e.preventDefault();
+          setAnswers((prev) => ({ ...prev, [targetQ.questionId]: String(choiceIdx) }));
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeQuestionId, isActive, normalizedQuestions, shuffledChoiceMap, submission]);
 
   const focusedQuestion = useMemo(
     () =>
@@ -754,19 +837,26 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
         <p className="text-xs text-[var(--ink-muted)]">{passage.subtitle}</p>
       </header>
 
-      <div className="space-y-4 font-editorial-serif text-[17px] leading-[1.75] text-[var(--ink-primary)]">
+      <div className="max-w-[68ch] space-y-4 font-editorial-serif text-[17px] leading-[1.75] text-[var(--ink-primary)]">
         {passage.paragraphs.map((para) => {
           const highlightQuote =
             submission && focusedQuestion?.evidenceParagraph === para.label
               ? focusedQuestion.evidenceQuote
               : undefined;
+          const preSubmitRefHit =
+            !submission && activePreSubmitQuestion?.paragraphRef === para.label;
           return (
             <p
               key={para.label}
-              className={`transition ${
+              ref={(el) => {
+                paragraphRefs.current[para.label] = el;
+              }}
+              className={`transition-colors ${
                 highlightQuote
                   ? 'p-3 -mx-3 rounded-[10px] bg-[var(--status-success)]/[0.06] ring-1 ring-[var(--status-success)]/30'
-                  : ''
+                  : preSubmitRefHit
+                    ? 'p-3 -mx-3 rounded-[10px] bg-[var(--brand-subtle)]/50 ring-1 ring-[var(--brand-text)]/25'
+                    : ''
               }`}
             >
               <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[var(--surface-inset)] font-sans font-mono text-xs font-medium text-[var(--ink-secondary)] mr-2.5 align-baseline">
@@ -850,13 +940,27 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
           return (
             <div
               key={q.questionId}
-              onClick={() => submission && setFocusedReviewQid(q.questionId)}
-              className={`py-5 first:pt-0 last:pb-0 space-y-3.5 transition ${
+              onFocus={() => {
+                setActiveQuestionId(q.questionId);
+                if (!submission && q.paragraphRef) scrollToParagraph(q.paragraphRef);
+              }}
+              onClick={() => {
+                setActiveQuestionId(q.questionId);
+                if (submission) {
+                  setFocusedReviewQid(q.questionId);
+                  scrollToParagraph(q.evidenceParagraph);
+                } else if (q.paragraphRef) {
+                  scrollToParagraph(q.paragraphRef);
+                }
+              }}
+              className={`py-5 first:pt-0 last:pb-0 space-y-3.5 transition-colors ${
                 submission ? 'cursor-pointer' : ''
               } ${
                 submission && isFocused
                   ? 'bg-[var(--brand-subtle)]/45 -mx-3 px-3 rounded-[10px]'
-                  : ''
+                  : !submission && activeQuestionId === q.questionId
+                    ? 'border-l-2 border-l-[var(--brand-primary)] pl-3 -ml-3'
+                    : ''
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1089,9 +1193,17 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
                       <span className="font-semibold text-[var(--status-success)]">
                         标准答案：{outcome.expectedDisplay}
                       </span>
-                      <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs font-medium">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setFocusedReviewQid(q.questionId);
+                          scrollToParagraph(q.evidenceParagraph);
+                        }}
+                        className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] hover:border-[var(--border-strong)] border border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] font-mono text-xs font-medium transition-colors"
+                      >
                         定位：Para {q.evidenceParagraph}
-                      </span>
+                      </button>
                       {!outcome.isCorrect && (
                         <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-warning)] text-xs font-medium">
                           错因：{ERROR_TAG_ZH[outcome.errorTag] || outcome.errorTag}

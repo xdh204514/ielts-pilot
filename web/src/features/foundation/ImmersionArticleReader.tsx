@@ -45,6 +45,8 @@ export interface ImmersionArticleReaderProps {
   article: ImmersionArticle;
   sessionSeed?: string;
   grammarAnchors?: readonly V10ImmersionGrammarAnchor[];
+  nextArticleTitle?: string;
+  onNextArticle?: () => void;
   onBackToLibrary?: () => void;
   onNotify: (msg: string) => void;
 }
@@ -59,10 +61,17 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
   article,
   sessionSeed: externalSeed,
   grammarAnchors: externalGrammarAnchors,
+  nextArticleTitle,
+  onNextArticle,
   onBackToLibrary,
   onNotify,
 }) => {
   const compRef = useRef<HTMLDivElement | null>(null);
+  const sentenceSpanRefs = useRef<Record<number, HTMLSpanElement | null>>({});
+  const [activeCueState, setActiveCueState] = useState<{ activeCueIdx: number; isPlaying: boolean }>({
+    activeCueIdx: 0,
+    isPlaying: false,
+  });
   const [sessionSeed] = useState(() => externalSeed || `imm_comp_${Date.now()}`);
   const [selectedByQId, setSelectedByQId] = useState<Record<string, number | null>>({});
   const [retryRoundByQId, setRetryRoundByQId] = useState<Record<string, number>>({});
@@ -92,6 +101,7 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
   useEffect(() => {
     setSelectedByQId({});
     setRetryRoundByQId({});
+    setActiveCueState({ activeCueIdx: 0, isPlaying: false });
   }, [article.articleId]);
 
   useEffect(() => {
@@ -218,6 +228,32 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
     });
   }, [article.text]);
 
+  const sentenceCueIndexMap = useMemo(() => {
+    const cues = article.cues || [];
+    const map = new Map<number, number>();
+    if (cues.length === 0) return map;
+    for (const para of segmentedParagraphs) {
+      for (const s of para) {
+        const cIdx = matchSentenceToCueIndex({ index: s.sentenceIndex, text: s.text }, cues);
+        if (cIdx >= 0) map.set(s.sentenceIndex, cIdx);
+      }
+    }
+    return map;
+  }, [article.cues, segmentedParagraphs]);
+
+  useEffect(() => {
+    if (!activeCueState.isPlaying) return;
+    for (const [sIdx, cIdx] of sentenceCueIndexMap.entries()) {
+      if (cIdx === activeCueState.activeCueIdx) {
+        sentenceSpanRefs.current[sIdx]?.scrollIntoView?.({
+          behavior: 'smooth',
+          block: 'nearest',
+        });
+        break;
+      }
+    }
+  }, [activeCueState.activeCueIdx, activeCueState.isPlaying, sentenceCueIndexMap]);
+
   return (
     <div
       data-lookup-source={activeSourceLabel}
@@ -287,7 +323,7 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
           </button>
         </div>
 
-        <header className="space-y-2 max-w-[68ch]">
+        <header className="space-y-2 max-w-[68ch] mx-auto">
           <h2 className="font-editorial-serif text-2xl sm:text-[26px] font-semibold leading-tight text-[var(--ink-primary)]">
             {article.title}
           </h2>
@@ -300,14 +336,30 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
           </div>
         </header>
 
-        <div className="pt-5 border-t border-[var(--border-hairline)] font-editorial-serif text-[17px] sm:text-[17.5px] leading-[1.78] text-[var(--ink-primary)] space-y-4 max-w-[68ch]">
+        <div className="pt-5 border-t border-[var(--border-hairline)] font-editorial-serif text-[17.5px] sm:text-[18.5px] leading-[1.82] text-[var(--ink-primary)] space-y-4 max-w-[68ch] mx-auto">
           {segmentedParagraphs.map((sentences, pIdx) => (
             <p key={pIdx}>
               {sentences.map(({ sentenceIndex, text }) => {
                 const anchor = anchorBySentenceIndex.get(sentenceIndex);
+                const matchedCue = sentenceCueIndexMap.get(sentenceIndex) ?? -1;
+                const isSpokenActive =
+                  matchedCue >= 0 &&
+                  activeCueState.isPlaying &&
+                  matchedCue === activeCueState.activeCueIdx;
                 return (
                   <React.Fragment key={sentenceIndex}>
-                    <LookupText text={text} sourceLabel={activeSourceLabel} />
+                    <span
+                      ref={(el) => {
+                        sentenceSpanRefs.current[sentenceIndex] = el;
+                      }}
+                      data-immersion-sentence={sentenceIndex}
+                      data-immersion-sentence-active={isSpokenActive ? 'true' : undefined}
+                      className={`transition-colors duration-150 ${
+                        isSpokenActive ? 'bg-[var(--brand-subtle)] rounded-[4px]' : ''
+                      }`}
+                    >
+                      <LookupText text={text} sourceLabel={activeSourceLabel} />
+                    </span>
                     {anchor && (
                       <button
                         type="button"
@@ -319,7 +371,7 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
                             `#/foundation/grammar?unit=${encodeURIComponent(anchor.grammarUnitId)}`
                           );
                         }}
-                        className="mx-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-subtle)] font-sans text-xs font-medium text-[var(--brand-text)] align-baseline transition"
+                        className="mx-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-subtle)] font-sans text-xs font-medium text-[var(--brand-text)] align-baseline transition-colors"
                       >
                         <Layers className="w-3 h-3 stroke-[1.75] shrink-0" aria-hidden="true" />
                         <span>{anchor.grammarUnitId} 句法点</span>
@@ -331,6 +383,54 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
             </p>
           ))}
         </div>
+
+        <HydraulicCollapse
+          open={Boolean(isArticleCompleted)}
+          itemKey={`${article.articleId}:completed`}
+        >
+          <div
+            data-immersion-completed-bar={article.articleId}
+            className="max-w-[68ch] mx-auto pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3"
+          >
+            <div className="inline-flex items-center gap-2 text-sm font-medium text-[var(--status-success)]">
+              <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+              <span>本篇精读已完成</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {onBackToLibrary && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    stopAllAudio();
+                    onBackToLibrary();
+                  }}
+                  className="btn-editorial-secondary min-h-[44px] px-4 py-2 rounded-[10px] text-xs sm:text-sm font-medium"
+                >
+                  返回精读目录
+                </button>
+              )}
+              {onNextArticle && (
+                <button
+                  type="button"
+                  data-immersion-next-article="true"
+                  onClick={() => {
+                    stopAllAudio();
+                    onNextArticle();
+                  }}
+                  className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span
+                    className="truncate max-w-[220px]"
+                    title={nextArticleTitle ? `下一篇：${nextArticleTitle}` : '继续下一篇'}
+                  >
+                    {nextArticleTitle ? `下一篇：${nextArticleTitle}` : '继续下一篇'}
+                  </span>
+                  <ArrowRight className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </div>
+        </HydraulicCollapse>
 
         {articleGrammarAnchors.length > 0 && (
           <details
@@ -399,6 +499,7 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
         activeCues={article.cues || []}
         initialDurationSec={article.durationSec || 0}
         mediaResetKey={article.articleId}
+        onCuePlaybackStateChange={setActiveCueState}
         onNotify={onNotify}
         childrenAfterAudio={
           hasComprehensionGate ? (

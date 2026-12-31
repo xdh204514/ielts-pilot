@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Compass, Lightbulb } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { HydraulicCollapse } from '../../components/FluidMotion';
+import { isSafeQuizKeyEvent } from '../../engine/quizKeyboard';
 import type { MasteryReferenceTable, Stage1HookSpec } from '../../types/v10MasterySchema';
 import {
   ContrastivePairBlock,
@@ -31,10 +32,23 @@ export const Stage1HookPanel: React.FC<Stage1HookPanelProps> = ({
   onAdvanceStage2,
 }) => {
   const [quickCheckSolved, setQuickCheckSolved] = useState(false);
+  const onAdvanceRef = useRef(onAdvanceStage2);
+  onAdvanceRef.current = onAdvanceStage2;
 
   useEffect(() => {
     setQuickCheckSolved(false);
   }, [resetKey]);
+
+  useEffect(() => {
+    if (!quickCheckSolved) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || !isSafeQuizKeyEvent(e, { isEnterAction: true })) return;
+      e.preventDefault();
+      onAdvanceRef.current();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [quickCheckSolved]);
 
   const handleQuickCheckSolved = ({ firstAttemptCorrect }: { firstAttemptCorrect: boolean }) => {
     setQuickCheckSolved(true);

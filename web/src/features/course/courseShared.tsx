@@ -11,6 +11,7 @@ import {
 import { LookupText } from '../../components/LookupText';
 import { HydraulicCollapse } from '../../components/FluidMotion';
 import { playPronunciation } from '../../engine/audioEngine';
+import { isSafeQuizKeyEvent, matchChoiceKeyIndex } from '../../engine/quizKeyboard';
 import { HIGHLIGHT_ROLE_CLS, type HighlightRole } from '../../engine/semanticTokens';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
 import type { ScaffoldedDrill } from '../../types/curriculum';
@@ -116,7 +117,7 @@ export function renderHighlightedText(
         <LookupText text={fragment} />
         {sp.item.label &&
           (footnoteLegend ? (
-            <sup className="ml-0.5 text-[10px] font-sans font-medium text-[var(--ink-muted)] select-none tabular-nums">
+            <sup className="ml-0.5 text-xs font-sans font-medium text-[var(--ink-muted)] select-none tabular-nums">
               {footNo}
             </sup>
           ) : (
@@ -335,6 +336,22 @@ export const DiagnosticQuickCheckCard: React.FC<DiagnosticQuickCheckCardProps> =
     setTriedWrongIndices((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
   };
 
+  const selectOptionRef = useRef(handleSelectOption);
+  selectOptionRef.current = handleSelectOption;
+
+  useEffect(() => {
+    if (solved) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!isSafeQuizKeyEvent(e)) return;
+      const idx = matchChoiceKeyIndex(e.key, Math.min(4, check.options.length));
+      if (idx < 0) return;
+      e.preventDefault();
+      selectOptionRef.current(idx);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [solved, check.options.length]);
+
   return (
     <div
       data-quickcheck-id={check.questionId}
@@ -408,7 +425,9 @@ export const DiagnosticQuickCheckCard: React.FC<DiagnosticQuickCheckCardProps> =
                   OPTION_LETTERS[idx] || idx + 1
                 )}
               </span>
-              <span className="font-editorial-serif leading-relaxed">{opt}</span>
+              <span className="min-w-0 flex-1 break-words font-editorial-serif leading-relaxed">
+                {opt}
+              </span>
             </button>
           );
         })}

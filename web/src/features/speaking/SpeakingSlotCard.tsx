@@ -1,6 +1,8 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  BookPlus,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -21,8 +23,9 @@ import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { AiEngineBadge } from '../../components/AiEngineBadge';
 import { HydraulicCollapse, useLazyModalMount } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
-import { db, nextMonotonicTimestamp } from '../../db/db';
+import { addOrGetFsrsCard, buildClozePattern, db, nextMonotonicTimestamp } from '../../db/db';
 import { playPronunciation } from '../../engine/audioEngine';
+import { playSuccessDing } from '../../engine/soundEffects';
 import { analyzeSpeakingTranscript } from '../../engine/speakingMetrics';
 import {
   getAiCapabilityStatusSnapshot,
@@ -132,6 +135,7 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
   const quickAuthMounted = useLazyModalMount(quickAuthOpen);
   const [showAngleHint, setShowAngleHint] = useState(false);
   const [dirtyAiInput, setDirtyAiInput] = useState('');
+  const [enrolledUpgrades, setEnrolledUpgrades] = useState<Set<string>>(() => new Set());
 
   const aiStatus = useAiCapabilityStatus();
   const cloudLoggedIn = aiStatus.isCloudLoggedIn;
@@ -412,8 +416,12 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
 
   return (
     <div
-      className={`py-4 space-y-3.5 text-xs sm:text-sm ${
-        isRecording ? 'border-l-2 border-[var(--status-danger)] pl-4' : ''
+      className={`py-4 space-y-3.5 text-xs sm:text-sm transition-opacity duration-200 ${
+        isRecording
+          ? 'border-l-2 border-[var(--status-danger)] pl-4'
+          : anySlotRecording
+            ? 'opacity-45 pointer-events-none'
+            : ''
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -657,35 +665,46 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
             {aiReview && (
               <div
                 data-speaking-ai-review-card="true"
-                className="pt-3 border-t border-[var(--border-hairline)] space-y-3 text-xs sm:text-sm"
+                className="pt-3 border-t border-[var(--border-hairline)] space-y-3.5 text-xs sm:text-sm"
               >
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 font-mono tabular-nums text-xs">
+                  <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium">
+                    FC · {aiReview.fluencyAndCoherence.band}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium">
+                    LR · {aiReview.lexicalResource.band}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium">
+                    GRA · {aiReview.grammaticalRangeAndAccuracy.band}
+                  </span>
                   {aiReview.pronunciationBand && (
                     <span
                       data-pronunciation-band="true"
-                      className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] text-xs font-medium tabular-nums"
+                      className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] font-medium"
                     >
-                      发音与语调 ({aiReview.pronunciationBand})
+                      Pron · 发音与语调 ({aiReview.pronunciationBand})
                     </span>
                   )}
-                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
-                    {aiReview.pronunciationNote}
-                  </span>
                 </div>
-                <div className="space-y-1.5 text-[var(--ink-secondary)] leading-relaxed">
-                  <div>
+                {aiReview.pronunciationNote && (
+                  <div className="text-xs font-medium text-[var(--ink-secondary)]">
+                    {aiReview.pronunciationNote}
+                  </div>
+                )}
+                <div className="space-y-2 text-[15px] leading-[1.72] text-[var(--ink-secondary)]">
+                  <div className="border-l-2 border-[var(--brand-text)] pl-3.5">
                     <strong className="font-semibold text-[var(--ink-primary)]">
                       1. 流利与连贯 ({aiReview.fluencyAndCoherence.band}):
                     </strong>{' '}
                     {aiReview.fluencyAndCoherence.comment}
                   </div>
-                  <div>
+                  <div className="border-l-2 border-[var(--brand-text)] pl-3.5">
                     <strong className="font-semibold text-[var(--ink-primary)]">
                       2. 词汇资源 ({aiReview.lexicalResource.band}):
                     </strong>{' '}
                     {aiReview.lexicalResource.comment}
                   </div>
-                  <div>
+                  <div className="border-l-2 border-[var(--brand-text)] pl-3.5">
                     <strong className="font-semibold text-[var(--ink-primary)]">
                       3. 语法广度与准确度 ({aiReview.grammaticalRangeAndAccuracy.band}):
                     </strong>{' '}
@@ -736,9 +755,9 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                                   accent: 'en-GB',
                                 })
                               }
-                              className="btn-editorial-secondary min-h-[28px] px-2.5 py-0.5 text-xs inline-flex items-center gap-1"
+                              className="btn-editorial-secondary min-h-[38px] px-3 py-1 text-xs inline-flex items-center gap-1"
                             >
-                              <Volume2 className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                              <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                               <span>听读音</span>
                             </button>
                             {fix.timestampHint && (
@@ -769,32 +788,69 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                       <span>地道表达升级建议</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {aiReview.upgradedExpressions.map((expr, idx) => (
-                        <span
-                          key={`${expr.phrase}-${idx}`}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs"
-                        >
-                          <span className="font-editorial-serif text-[15.5px] font-medium text-[var(--ink-primary)]">
-                            {expr.phrase}
-                          </span>
-                          <span className="text-[var(--ink-secondary)]">{expr.zh}</span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              playPronunciation({
-                                text: expr.phrase,
-                                rate: 0.95,
-                                accent: 'en-GB',
-                              })
-                            }
-                            aria-label={`朗读 ${expr.phrase}`}
-                            title={`朗读 ${expr.phrase}`}
-                            className="p-1 rounded-md text-[var(--brand-text)] hover:bg-[var(--surface-card)] transition"
+                      {aiReview.upgradedExpressions.map((expr, idx) => {
+                        const enrolled = enrolledUpgrades.has(expr.phrase);
+                        return (
+                          <span
+                            key={`${expr.phrase}-${idx}`}
+                            className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/65 text-xs"
                           >
-                            <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                          </button>
-                        </span>
-                      ))}
+                            <span className="font-editorial-serif text-[15.5px] font-medium text-[var(--ink-primary)]">
+                              {expr.phrase}
+                            </span>
+                            <span className="text-[var(--ink-secondary)]">{expr.zh}</span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                playPronunciation({
+                                  text: expr.phrase,
+                                  rate: 0.95,
+                                  accent: 'en-GB',
+                                })
+                              }
+                              aria-label={`朗读 ${expr.phrase}`}
+                              title={`朗读 ${expr.phrase}`}
+                              className="min-h-[38px] min-w-[38px] px-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--brand-text)] inline-flex items-center justify-center transition-colors"
+                            >
+                              <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={enrolled}
+                              onClick={() => {
+                                const itemId = `speak_upgrade:${expr.phrase
+                                  .toLowerCase()
+                                  .replace(/[^a-z0-9]+/g, '_')}`;
+                                void addOrGetFsrsCard({
+                                  itemId,
+                                  source: `口语诊断升级表达 · ${slot.label.split(' ')[0]}`,
+                                  cardType: 'colloc',
+                                  snapshot: {
+                                    word: expr.phrase,
+                                    cardKind: 'writing_collocation',
+                                    prompt: expr.zh,
+                                    answers: [expr.phrase],
+                                    clozePattern: buildClozePattern(expr.phrase),
+                                    detail: `${slot.promptText.slice(0, 80)} · ${expr.phrase}（${expr.zh}）`,
+                                  },
+                                }).then(() => {
+                                  setEnrolledUpgrades((prev) => new Set(prev).add(expr.phrase));
+                                  playSuccessDing();
+                                  onNotify(`已收录口语表达「${expr.phrase}」至复习库`);
+                                });
+                              }}
+                              className="min-h-[38px] px-2.5 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1 disabled:opacity-60 transition-colors"
+                            >
+                              {enrolled ? (
+                                <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                              ) : (
+                                <BookPlus className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                              )}
+                              <span>{enrolled ? '已收录' : '+ 收录'}</span>
+                            </button>
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
                 )}

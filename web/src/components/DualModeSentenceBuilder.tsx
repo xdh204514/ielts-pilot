@@ -38,6 +38,7 @@ export interface DualModeSentenceBuilderProps {
   defaultTouchMode?: boolean;
   externalKeyboardDetected?: boolean;
   forceKeyboardOnly?: boolean;
+  deboxed?: boolean;
   onResult?: (result: DrillResult) => void;
   /** Legacy callback kept for HundredSentencesView standalone mode */
   onSolved?: () => void;
@@ -76,6 +77,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
   defaultTouchMode,
   externalKeyboardDetected = false,
   forceKeyboardOnly = false,
+  deboxed = false,
   onResult,
   onSolved,
 }) => {
@@ -313,8 +315,15 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
     }
   };
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5';
+
   return (
-    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
+    <div
+      data-no-context-ai={!completedOk && !revealed ? 'true' : undefined}
+      className={outerCls}
+    >
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
@@ -470,7 +479,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                     setChunkFeedback(null);
                     setPickedPoolIndices((prev) => prev.filter((_, idx) => idx !== slotOrder));
                   }}
-                  className="min-h-[42px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-subtle)] border border-[var(--brand-text)] text-[var(--ink-primary)] font-editorial-serif text-[15.5px] font-medium hover:border-[var(--status-danger)] hover:text-[var(--status-danger)] transition-[opacity,transform,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 starting:scale-95"
+                  className="min-h-[44px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-subtle)] border border-[var(--brand-text)] text-[var(--ink-primary)] font-editorial-serif text-[15.5px] font-medium hover:border-[var(--status-danger)] hover:text-[var(--status-danger)] transition-[opacity,transform,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 starting:scale-95"
                 >
                   {poolBlocks[pIdx]?.text}
                 </button>
@@ -491,7 +500,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                     setChunkFeedback(null);
                     setPickedPoolIndices((prev) => [...prev, idx]);
                   }}
-                  className={`min-h-[42px] px-3.5 py-2 rounded-[10px] border font-editorial-serif text-[15.5px] transition active:scale-[0.99] ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-[10px] border font-editorial-serif text-[15.5px] transition active:scale-[0.99] ${
                     used
                       ? 'opacity-30 border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--ink-muted)]'
                       : 'border-[var(--border-strong)] bg-[var(--surface-card)] hover:border-[var(--brand-text)] text-[var(--ink-primary)] font-medium'
@@ -614,6 +623,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                     key={idx}
                     ref={wordInputRef}
                     type="text"
+                    aria-label={`输入第 ${idx + 1} 个英文单词（共 ${sentenceWords.length} 词）`}
                     value={currentTyped}
                     style={{ width: `${Math.max(4, cleanLen + 1.5)}ch` }}
                     autoComplete="off"
@@ -643,13 +653,16 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                       if (e.key === 'Enter') {
                         e.preventDefault();
                         commitCurrentWord(currentTyped);
-                      } else if (e.key === 'Tab') {
+                      } else if (e.altKey && (e.code === 'KeyH' || e.key.toLowerCase() === 'h')) {
                         e.preventDefault();
-                        if (e.shiftKey) {
-                          handleHintNext();
-                        } else if (canPlayDemoAudio) {
-                          playPronunciation({ text: fullSentence, rate: 0.96, accent: 'en-GB' });
-                        }
+                        handleHintNext();
+                      } else if (
+                        e.altKey &&
+                        (e.code === 'KeyP' || e.key.toLowerCase() === 'p') &&
+                        canPlayDemoAudio
+                      ) {
+                        e.preventDefault();
+                        playPronunciation({ text: fullSentence, rate: 0.96, accent: 'en-GB' });
                       } else if (e.key === 'Backspace' && currentTyped === '' && wordCursor > 0) {
                         e.preventDefault();
                         const prevWord = sentenceWords[wordCursor - 1].replace(/[.,;!?]+$/, '');
@@ -678,7 +691,10 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
           <div className="flex flex-wrap items-center justify-between gap-2.5 text-xs text-[var(--ink-muted)]">
             <span className="inline-flex items-center gap-1.5 tabular-nums">
               <Keyboard className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
-              <span>敲完每个词按 [Space] 推进 · [Shift+Tab] 提示当前词（失误 {attemptsCount} 次）</span>
+              <span>
+                敲完每个词按 [Space] 推进 · [Alt+H] 提示当前词
+                {canPlayDemoAudio ? ' · [Alt+P] 听示范' : ''}（失误 {attemptsCount} 次）
+              </span>
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {!forceKeyboardOnly && !completedOk && !revealed && (

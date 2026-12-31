@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   Eye,
   Layers,
   Search,
@@ -391,6 +392,33 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
     return map;
   }, [enrolledLookup, knownItemIdSet, tierReadingItems]);
 
+  const tierLabelShort =
+    ladderTier === 'rehab'
+      ? '第 1 档基础层'
+      : ladderTier === 'core'
+        ? '第 2 档进阶层'
+        : '第 3 档拓展层';
+
+  const tierChapterIdSet = useMemo(() => new Set(tierChapterIds), [tierChapterIds]);
+  const activeTierProgress = useMemo(() => {
+    let total = 0;
+    let covered = 0;
+    for (const item of allReadingVocabItems) {
+      if (!tierChapterIdSet.has(item.chapterId)) continue;
+      total++;
+      const wLow = item.word.trim().toLowerCase();
+      if (
+        knownItemIdSet.has(item.itemId) ||
+        enrolledLookup.itemIds.has(item.itemId) ||
+        (Boolean(wLow) && enrolledLookup.words.has(wLow))
+      ) {
+        covered++;
+      }
+    }
+    const fallbackTotal = total || tierUnits.reduce((s, u) => s + u.itemCount, 0);
+    return { covered, total: fallbackTotal };
+  }, [allReadingVocabItems, enrolledLookup, knownItemIdSet, tierChapterIdSet, tierUnits]);
+
   const tierCoverageSummary = useMemo(() => {
     const total = tierUnits.reduce((sum, u) => sum + u.itemCount, 0);
     if (total === 0) return null;
@@ -517,7 +545,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
             <button
               type="button"
               onClick={onGoDeck}
-              className="min-h-[34px] px-3 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
+              className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition-colors"
             >
               <span>词卡复习本（{enrolledVocabCards.length} 张）</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
@@ -527,50 +555,76 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
       </div>
 
       {allReadingVocabItems.length > 0 && (
-        <div
+        <details
           data-live-syllabus-coverage={activeTrackId}
-          className="px-4 py-3 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-2.5 text-xs"
+          className="group rounded-xl bg-[var(--surface-inset)]/70 px-3.5 py-2 text-xs"
         >
-          <div className="font-medium text-[var(--ink-secondary)] inline-flex flex-wrap items-center gap-1.5">
-            <Layers
-              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
-              aria-hidden="true"
-            />
-            <span>
-              一词多纲实时折算：当前【{liveSyllabusCoverage.byTrack[activeTrackId].syllabusLabelZh}】已掌握{' '}
-              <span className="font-mono tabular-nums font-semibold text-[var(--ink-primary)]">
-                {liveSyllabusCoverage.byTrack[activeTrackId].masteredCount} /{' '}
-                {liveSyllabusCoverage.byTrack[activeTrackId].totalCoreItems}
-              </span>{' '}
-              （{liveSyllabusCoverage.byTrack[activeTrackId].masteredPct}%）
-              {liveSyllabusCoverage.byTrack[activeTrackId].inProgressFsrsCount > 0 && (
-                <span className="text-[var(--ink-muted)]">
-                  {' '}· 复习中 +{liveSyllabusCoverage.byTrack[activeTrackId].inProgressFsrsCount}
-                </span>
-              )}
+          <summary className="list-none cursor-pointer min-h-[36px] flex flex-wrap items-center justify-between gap-2 select-none text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors">
+            <span className="font-medium inline-flex flex-wrap items-center gap-1.5">
+              <Layers
+                className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                当前{tierLabelShort}已推进{' '}
+                <strong className="font-mono tabular-nums font-semibold text-[var(--ink-primary)]">
+                  {activeTierProgress.covered} / {activeTierProgress.total}
+                </strong>{' '}
+                词
+                {enrolledVocabCards.length > 0 && (
+                  <span className="text-[var(--ink-muted)]">
+                    {' '}· 复习库词卡 {enrolledVocabCards.length} 张
+                  </span>
+                )}
+              </span>
             </span>
+            <span className="inline-flex items-center gap-1 text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] font-medium">
+              <span>多考纲折算总览</span>
+              <ChevronDown
+                className="w-3.5 h-3.5 stroke-[1.75] transition-transform duration-200 group-open:rotate-180 shrink-0"
+                aria-hidden="true"
+              />
+            </span>
+          </summary>
+
+          <div className="pt-2.5 mt-2 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2.5">
+            <div className="font-medium text-[var(--ink-secondary)] inline-flex flex-wrap items-center gap-1.5">
+              <span>
+                一词多纲实时折算：当前【{liveSyllabusCoverage.byTrack[activeTrackId].syllabusLabelZh}】已掌握{' '}
+                <span className="font-mono tabular-nums font-semibold text-[var(--ink-primary)]">
+                  {liveSyllabusCoverage.byTrack[activeTrackId].masteredCount} /{' '}
+                  {liveSyllabusCoverage.byTrack[activeTrackId].totalCoreItems}
+                </span>{' '}
+                （{liveSyllabusCoverage.byTrack[activeTrackId].masteredPct}%）
+                {liveSyllabusCoverage.byTrack[activeTrackId].inProgressFsrsCount > 0 && (
+                  <span className="text-[var(--ink-muted)]">
+                    {' '}· 复习中 +{liveSyllabusCoverage.byTrack[activeTrackId].inProgressFsrsCount}
+                  </span>
+                )}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums text-xs">
+              {(['cet4', 'cet6', 'ielts'] as const).map((tid) => {
+                const row = liveSyllabusCoverage.byTrack[tid];
+                const isCur = tid === activeTrackId;
+                const shortName = tid === 'cet4' ? 'CET-4' : tid === 'cet6' ? 'CET-6' : 'IELTS';
+                return (
+                  <span
+                    key={tid}
+                    data-syllabus-pill={tid}
+                    className={`px-2 py-0.5 rounded-md font-medium ${
+                      isCur
+                        ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                        : 'bg-[var(--surface-card)] text-[var(--ink-secondary)]'
+                    }`}
+                  >
+                    {shortName} {row.masteredCount}/{row.totalCoreItems} ({row.masteredPct}%)
+                  </span>
+                );
+              })}
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums text-xs">
-            {(['cet4', 'cet6', 'ielts'] as const).map((tid) => {
-              const row = liveSyllabusCoverage.byTrack[tid];
-              const isCur = tid === activeTrackId;
-              const shortName = tid === 'cet4' ? 'CET-4' : tid === 'cet6' ? 'CET-6' : 'IELTS';
-              return (
-                <span
-                  key={tid}
-                  data-syllabus-pill={tid}
-                  className={`px-2 py-0.5 rounded-md font-medium ${
-                    isCur
-                      ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
-                      : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
-                  }`}
-                >
-                  {shortName} {row.masteredCount}/{row.totalCoreItems} ({row.masteredPct}%)
-                </span>
-              );
-            })}
-          </div>
-        </div>
+        </details>
       )}
 
       {isBacklogOverloaded && (
@@ -614,7 +668,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
               <button
                 type="button"
                 onClick={onGoDeck}
-                className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition"
+                className="min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition-colors"
               >
                 <span>去复习本开背</span>
                 <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
@@ -625,7 +679,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
               aria-label="关闭提示"
               title="关闭提示"
               onClick={() => setRecentEnrollBanner(null)}
-              className="p-1.5 rounded-[10px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition"
+              className="min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] inline-flex items-center justify-center rounded-[10px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition-colors"
             >
               <X className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             </button>
@@ -635,7 +689,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
 
       {mode === 'ladder' ? (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 rounded-2xl bg-[var(--surface-inset)] p-1.5">
             {(
               [
                 {
@@ -663,13 +717,13 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                   userSelectedTierRef.current = true;
                   setLadderTier(t.id);
                 }}
-                className={`p-4 rounded-2xl border text-left active:scale-[0.99] transition ${
+                className={`min-h-[44px] p-3.5 rounded-xl text-left active:scale-[0.99] transition-colors ${
                   ladderTier === t.id
-                    ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
-                    : 'surface-card hover:border-[var(--border-strong)] text-[var(--ink-primary)]'
+                    ? 'bg-[var(--surface-card)] shadow-[var(--shadow-card)] text-[var(--ink-primary)]'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-card)]/55'
                 }`}
               >
-                <div className="font-semibold text-sm">{t.title}</div>
+                <div className="font-semibold text-sm text-[var(--ink-primary)]">{t.title}</div>
                 <div className="text-xs text-[var(--ink-secondary)] mt-1">{t.sub}</div>
               </button>
             ))}
@@ -695,7 +749,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                   setScreenerChapterId(tierUnits[0]?.chapterId);
                   setMode('screener');
                 }}
-                className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 shrink-0 active:scale-[0.99] transition"
+                className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 shrink-0 active:scale-[0.99] transition-colors"
               >
                 <span>立即开始快速筛词</span>
                 <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
@@ -767,7 +821,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                       type="button"
                       data-unit-preview-btn={u.chapterId}
                       onClick={() => setPreviewChapterId(u.chapterId)}
-                      className="min-h-[36px] px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1 transition"
+                      className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1 transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       <span>预览词表</span>
@@ -779,7 +833,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                         setScreenerChapterId(u.chapterId);
                         setMode('screener');
                       }}
-                      className="min-h-[36px] px-2.5 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1 transition"
+                      className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1 transition-colors"
                     >
                       <Zap className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       <span>先筛再收</span>
@@ -797,7 +851,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                           setRecentEnrollBanner({ message: msg, added });
                           onNotify(msg);
                         }}
-                        className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium active:scale-[0.99] transition"
+                        className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium active:scale-[0.99] transition-colors"
                       >
                         +25 加入复习
                       </button>
@@ -863,7 +917,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                 aria-label="关闭词表抽屉"
                 title="关闭词表抽屉"
                 onClick={() => setPreviewChapterId(null)}
-                className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition"
+                className="min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] inline-flex items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors"
               >
                 <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               </button>
@@ -881,7 +935,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                   value={drawerQuery}
                   onChange={(e) => setDrawerQuery(e.target.value)}
                   placeholder="搜索本单元单词或释义..."
-                  className="w-full min-h-[38px] pl-8 pr-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--brand-text)] focus:outline-none bg-[var(--surface-card)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
+                  className="w-full min-h-[44px] sm:min-h-[38px] pl-8 pr-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--brand-text)] focus:outline-none bg-[var(--surface-card)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
                 />
               </div>
               <div className="flex items-center gap-1.5">
@@ -898,7 +952,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                     }
                     setCheckedItemIds(next);
                   }}
-                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium transition"
+                  className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium transition-colors"
                 >
                   全选未入库
                 </button>
@@ -906,7 +960,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => setCheckedItemIds({})}
-                    className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium transition"
+                    className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-medium transition-colors"
                   >
                     清空
                   </button>
@@ -992,7 +1046,7 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
                           e.preventDefault();
                           playPronunciation({ text: it.word, wordOnly: it.word });
                         }}
-                        className="min-h-[34px] min-w-[34px] inline-flex items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:text-[var(--brand-text)] hover:bg-[var(--surface-inset)] transition"
+                        className="min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] inline-flex items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:text-[var(--brand-text)] hover:bg-[var(--surface-inset)] transition-colors"
                       >
                         <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       </button>

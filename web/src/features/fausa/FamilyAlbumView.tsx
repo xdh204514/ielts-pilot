@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, Headphones, RefreshCw, Search, Sparkles, X } from 'lucide-react';
+import { Check, ChevronDown, Headphones, RefreshCw, Search, Sparkles, X } from 'lucide-react';
 import { navigateHash } from '../../app/Router';
 import { LookupText } from '../../components/LookupText';
 import { db } from '../../db/db';
@@ -39,6 +39,21 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [jumpLineIdx, setJumpLineIdx] = useState<number>(() => readFausaProgress().lastLineIndex);
   const [jumpNonce, setJumpNonce] = useState(0);
+  const [isLgViewport, setIsLgViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : true
+  );
+  const [mobileDirectoryOpen, setMobileDirectoryOpen] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mql = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsLgViewport(mql.matches);
+    sync();
+    mql.addEventListener?.('change', sync);
+    return () => mql.removeEventListener?.('change', sync);
+  }, []);
 
   const liveFausaRows = useLiveQuery(
     () => db.itemProgress.where('module').equals('fausa').toArray(),
@@ -133,6 +148,7 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
     setProgress(next);
     setJumpLineIdx(lineIdx);
     if (autoPlayJump) setJumpNonce((n) => n + 1);
+    setMobileDirectoryOpen(false);
     onSelectActRoute(actId);
   };
 
@@ -221,8 +237,42 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
       {/* Main Two-Column Theater Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Search + 26 Episodes / 78 Acts Directory */}
-        <div className="lg:col-span-4 surface-card rounded-2xl overflow-hidden flex flex-col">
-          <div className="p-3.5 border-b border-[var(--border-hairline)] bg-[var(--surface-inset)]/45 space-y-2">
+        <details
+          data-fausa-episode-picker="true"
+          open={isLgViewport || mobileDirectoryOpen}
+          onToggle={(e) => {
+            if (!isLgViewport) {
+              setMobileDirectoryOpen((e.currentTarget as HTMLDetailsElement).open);
+            }
+          }}
+          className="lg:col-span-4 surface-card rounded-2xl overflow-hidden group"
+        >
+          <summary
+            onClick={(e) => {
+              if (isLgViewport) e.preventDefault();
+            }}
+            className="list-none cursor-pointer lg:cursor-default min-h-[48px] px-4 py-3 border-b border-[var(--border-hairline)] bg-[var(--surface-inset)]/45 flex items-center justify-between gap-2 select-none"
+          >
+            <div className="min-w-0">
+              <div className="text-xs font-mono font-medium text-[var(--ink-muted)] tabular-nums">
+                当前剧幕 · EP {String(currentPair.episode.id).padStart(2, '0')} · {currentPair.act.label}
+              </div>
+              <div
+                className="text-sm font-semibold text-[var(--ink-primary)] truncate"
+                title={`${currentPair.episode.title} · ${currentPair.episode.titleCn}`}
+              >
+                {currentPair.episode.title} · {currentPair.episode.titleCn}
+              </div>
+            </div>
+            <span className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] text-xs font-medium text-[var(--ink-secondary)] shrink-0">
+              <span>选集目录</span>
+              <ChevronDown
+                className="w-3.5 h-3.5 stroke-[1.75] transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </span>
+          </summary>
+          <div className="p-3.5 border-b border-[var(--border-hairline)] bg-[var(--surface-inset)]/30 space-y-2">
             <div className="relative">
               <Search
                 className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2"
@@ -310,8 +360,9 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
                           <button
                             key={act.actId}
                             type="button"
+                            data-fausa-act={act.actId}
                             onClick={() => handleSelectAct(act.actId, 0, false)}
-                            className={`px-2.5 py-1.5 rounded-[10px] border text-xs font-medium inline-flex items-center justify-center gap-1 transition ${
+                            className={`min-h-[38px] px-2.5 py-1.5 rounded-[10px] border text-xs font-medium inline-flex items-center justify-center gap-1 transition-colors ${
                               isActCurrent
                                 ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
                                 : done
@@ -335,7 +386,7 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
               })}
             </div>
           )}
-        </div>
+        </details>
 
         {/* Right: Synchronized Audio & Bilingual Click-to-Lookup Transcript */}
         <div className="lg:col-span-8">

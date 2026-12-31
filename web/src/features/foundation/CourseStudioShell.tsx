@@ -146,6 +146,7 @@ export function findFoundationCourseMeta(
 export interface CourseStudioShellProps {
   courseId: FoundationCourseId;
   from?: PracticeOriginId;
+  subTitle?: string;
   onBack: () => void;
   rightAction?: React.ReactNode;
   children: React.ReactNode;
@@ -158,6 +159,7 @@ export interface CourseStudioShellProps {
 export const CourseStudioShell: React.FC<CourseStudioShellProps> = ({
   courseId,
   from,
+  subTitle,
   onBack,
   rightAction,
   children,
@@ -177,7 +179,7 @@ export const CourseStudioShell: React.FC<CourseStudioShellProps> = ({
             type="button"
             data-studio-back-btn="true"
             onClick={onBack}
-            className="press-soft min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[13px] font-medium text-[var(--ink-primary)] shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
+            className="press-soft min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[13px] font-medium text-[var(--ink-primary)] shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
           >
             <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>{backLabel}</span>
@@ -202,6 +204,20 @@ export const CourseStudioShell: React.FC<CourseStudioShellProps> = ({
           >
             {fullTitle}
           </h1>
+          {subTitle && (
+            <>
+              <span className="text-xs text-[var(--ink-muted)] shrink-0" aria-hidden="true">
+                /
+              </span>
+              <span
+                data-studio-subtitle="true"
+                className="text-xs sm:text-sm font-medium text-[var(--ink-secondary)] truncate max-w-[200px] sm:max-w-[300px]"
+                title={subTitle}
+              >
+                {subTitle}
+              </span>
+            </>
+          )}
         </div>
         {rightAction && <div className="flex items-center gap-2 shrink-0">{rightAction}</div>}
       </div>

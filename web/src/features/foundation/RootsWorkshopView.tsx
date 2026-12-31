@@ -6,6 +6,7 @@ import {
   BookPlus,
   Check,
   CheckCircle2,
+  ChevronDown,
   HelpCircle,
   Layers,
   RotateCcw,
@@ -15,7 +16,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
-import { LiquidMorphBox, OpticalClipTabs } from '../../components/FluidMotion';
+import { HydraulicCollapse, LiquidMorphBox, OpticalClipTabs } from '../../components/FluidMotion';
 import { navigateHash } from '../../app/Router';
 import {
   addOrGetFsrsCard,
@@ -166,6 +167,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
   // V10 tiered ladder cursor state
   const [v10Cursor, setV10Cursor] = useState(0);
   const [v10RetryRound, setV10RetryRound] = useState(0);
+  const [mobileRailOpen, setMobileRailOpen] = useState(false);
 
   const atomRows = useLiveQuery(() => db.atomProgress.toArray(), []) ?? [];
   const rootCards =
@@ -518,6 +520,11 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
     );
   };
 
+  const nextFamily =
+    filteredFamilies.length > 1
+      ? filteredFamilies[(currentFamilyIdx + 1) % filteredFamilies.length]
+      : null;
+
   return (
     <div data-roots-workshop="families" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -587,24 +594,51 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-[256px_minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)] gap-4 items-start">
-        {/* Left Family Rail */}
-        <div className="md:sticky md:top-4 rounded-2xl surface-card max-h-[360px] md:max-h-[calc(100vh-8rem)] overflow-y-auto [scrollbar-gutter:stable] [overflow-anchor:none] divide-y divide-[var(--border-hairline)]">
-          {filteredFamilies.map((f) => {
-            const active = f.rootId === activeFamily.rootId;
-            const prog = atomMap.get(f.atomId);
-            const hasV10Upgrade = v10FamilyMap.has(f.rootId);
-            return (
-              <button
-                key={f.rootId}
-                type="button"
-                data-root-family-pill={f.rootId}
-                onClick={() => setSelectedRootId(f.rootId)}
-                className={`w-full min-h-[48px] text-left px-4 py-2.5 border-l-2 flex items-center justify-between gap-2 transition-colors duration-150 ${
-                  active
-                    ? 'bg-[var(--brand-subtle)] border-l-[var(--brand-primary)]'
-                    : 'border-l-transparent hover:bg-[var(--surface-inset)]/60'
-                }`}
-              >
+        {/* Left Family Rail (Mobile compact toggle + single DOM tree) */}
+        <div className="md:sticky md:top-4 space-y-2">
+          <button
+            type="button"
+            data-roots-mobile-rail-toggle="true"
+            aria-expanded={mobileRailOpen}
+            onClick={() => setMobileRailOpen((v) => !v)}
+            className="md:hidden w-full min-h-[44px] px-4 py-2.5 rounded-2xl surface-card flex items-center justify-between gap-2 text-left"
+          >
+            <span className="min-w-0 truncate text-sm font-semibold text-[var(--ink-primary)]" title={`${activeFamily.root} ${activeFamily.coreMeaningZh}`}>
+              当前词根：{activeFamily.root}（{activeFamily.coreMeaningZh}）· {currentFamilyIdx + 1}/{filteredFamilies.length}
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--brand-text)] shrink-0">
+              <span>切换词根</span>
+              <ChevronDown
+                className={`w-4 h-4 stroke-[1.75] transition-transform duration-200 ${mobileRailOpen ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </span>
+          </button>
+
+          <div
+            className={`${
+              mobileRailOpen ? 'block' : 'hidden'
+            } md:block rounded-2xl surface-card max-h-[360px] md:max-h-[calc(100vh-8rem)] overflow-y-auto [scrollbar-gutter:stable] [overflow-anchor:none] divide-y divide-[var(--border-hairline)]`}
+          >
+            {filteredFamilies.map((f) => {
+              const active = f.rootId === activeFamily.rootId;
+              const prog = atomMap.get(f.atomId);
+              const hasV10Upgrade = v10FamilyMap.has(f.rootId);
+              return (
+                <button
+                  key={f.rootId}
+                  type="button"
+                  data-root-family-pill={f.rootId}
+                  onClick={() => {
+                    setSelectedRootId(f.rootId);
+                    setMobileRailOpen(false);
+                  }}
+                  className={`w-full min-h-[48px] text-left px-4 py-2.5 border-l-2 flex items-center justify-between gap-2 transition-colors duration-150 ${
+                    active
+                      ? 'bg-[var(--brand-subtle)] border-l-[var(--brand-primary)]'
+                      : 'border-l-transparent hover:bg-[var(--surface-inset)]/60'
+                  }`}
+                >
                 <div className="min-w-0">
                   <div
                     className="font-editorial-serif font-semibold text-base text-[var(--ink-primary)] truncate"
@@ -629,6 +663,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
               </button>
             );
           })}
+          </div>
         </div>
 
         {/* Right Detail & Breakdown Drills */}
@@ -731,7 +766,10 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                   unit={syntheticV10Unit}
                   entries={upgradedV10Family.tieredDrills}
                   stageBadgeLabel={`词根阶梯拆解与语境派生 · ${upgradedV10Family.tieredDrills.length} 题`}
-                  nextStageCtaLabel="本词根族已通关"
+                  nextStageCtaLabel={nextFamily ? '进入下一词根族' : '本词根族已通关'}
+                  onAdvanceNextStage={
+                    nextFamily ? () => setSelectedRootId(nextFamily.rootId) : undefined
+                  }
                   activeCursor={v10Cursor}
                   onCursorChange={setV10Cursor}
                   retryRound={v10RetryRound}
@@ -788,16 +826,19 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowHint((v) => !v)}
-                      className="text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1.5 transition"
+                      className="min-h-[44px] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1.5 transition-colors"
                     >
                       <HelpCircle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       <span>{showHint ? '隐藏构词提示' : '需要构词方向提示？点此查看'}</span>
                     </button>
-                    {showHint && (
-                      <div className="mt-2 border-l-2 border-[var(--border-strong)] pl-3.5 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed">
+                    <HydraulicCollapse
+                      open={showHint}
+                      itemKey={`${activeFamily.rootId}:${currentDrill.questionId}:hint`}
+                    >
+                      <div className="mt-1 border-l-2 border-[var(--border-strong)] pl-3.5 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed">
                         {currentDrill.hint}
                       </div>
-                    )}
+                    </HydraulicCollapse>
                   </div>
                 )}
 
@@ -842,8 +883,11 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                   })}
                 </div>
 
-                {selectedOpt !== null && (
-                  <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5 animate-fade-up">
+                <HydraulicCollapse
+                  open={selectedOpt !== null}
+                  itemKey={`${activeFamily.rootId}:${currentDrill.questionId}:r${retryRound}:explain`}
+                >
+                  <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5">
                     <div className="text-sm font-medium text-[var(--ink-primary)] flex items-center gap-1.5">
                       {selectedOpt === shuffledDrill.correctIndex ? (
                         <>
@@ -870,32 +914,40 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setDrillIdx((v) => v + 1)}
-                        className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition"
+                        className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition-colors"
                       >
                         <span>下一题</span>
                         <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       </button>
-                    ) : (
-                      correctCount < activeFamily.drills.length && (
-                        <button
-                          type="button"
-                          data-roots-retry-family="true"
-                          onClick={() => {
-                            setRetryRound((r) => r + 1);
-                            setDrillIdx(0);
-                            setShowHint(false);
-                            setSelectedOpt(null);
-                            setDrillScores({});
-                          }}
-                          className="min-h-[40px] px-4 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-inset)] hover:bg-[var(--surface-card)] text-[var(--ink-primary)] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition"
-                        >
-                          <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                          <span>重新作答本词根小测</span>
-                        </button>
-                      )
-                    )}
+                    ) : correctCount < activeFamily.drills.length ? (
+                      <button
+                        type="button"
+                        data-roots-retry-family="true"
+                        onClick={() => {
+                          setRetryRound((r) => r + 1);
+                          setDrillIdx(0);
+                          setShowHint(false);
+                          setSelectedOpt(null);
+                          setDrillScores({});
+                        }}
+                        className="min-h-[44px] px-4 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-inset)] hover:bg-[var(--surface-card)] text-[var(--ink-primary)] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition-colors"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>重新作答本词根小测</span>
+                      </button>
+                    ) : nextFamily ? (
+                      <button
+                        type="button"
+                        data-roots-next-family={nextFamily.rootId}
+                        onClick={() => setSelectedRootId(nextFamily.rootId)}
+                        className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition-colors"
+                      >
+                        <span>进入下一词根族</span>
+                        <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                      </button>
+                    ) : null}
                   </div>
-                )}
+                </HydraulicCollapse>
               </div>
             )
           )}

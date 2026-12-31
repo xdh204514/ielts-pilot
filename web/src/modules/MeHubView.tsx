@@ -1,6 +1,7 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  ArrowRight,
   BarChart3,
   BookOpen,
   Calendar,
@@ -32,10 +33,10 @@ import {
   getRecentDayKeys,
   getStudyDayKey,
   hydrateProfileV9Defaults,
+  nextMonotonicTimestamp,
 } from '../db/db';
 import { getCatProfileCefrLabel } from '../engine/catPlacementEngine';
 import type { ThemeMode } from '../engine/theme';
-import { CoachReviewPanel } from '../features/coach/CoachReviewPanel';
 import { useAiCapabilityStatus } from '../hooks/useAiCapabilityStatus';
 import { DEFAULT_TRACK_TARGET_SCORES, getTrackDescriptor } from '../tracks/registry';
 import type { UserProfileRecord } from '../types/pack';
@@ -74,6 +75,11 @@ const TimeMachinePanel = lazyWithRetry(() =>
 const MonthlyReviewCardModal = lazyWithRetry(() =>
   import('../features/me/MonthlyReviewCardModal').then((m) => ({
     default: m.MonthlyReviewCardModal,
+  }))
+);
+const CoachReviewPanel = lazyWithRetry(() =>
+  import('../features/coach/CoachReviewPanel').then((m) => ({
+    default: m.CoachReviewPanel,
   }))
 );
 
@@ -238,12 +244,22 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
     return m;
   }, [activityRows]);
 
+  const activeDays28 = useMemo(
+    () => recent28Keys.filter((dk) => (activityMap.get(dk) || 0) > 0).length,
+    [activityMap, recent28Keys]
+  );
+
   const resolvedSoundOn = soundOn ?? profile?.soundEnabled !== false;
   const resolvedOnThemeModeChange = onThemeModeChange ?? NOOP;
   const resolvedOnToggleSound =
     onToggleSound ??
     (() => {
-      void db.profile.update('singleton', { soundEnabled: !resolvedSoundOn });
+      const next = !resolvedSoundOn;
+      void db.profile.update('singleton', {
+        soundEnabled: next,
+        updatedAt: nextMonotonicTimestamp(profile?.updatedAt),
+      });
+      onNotify(next ? '已开启交互音效' : '已关闭交互音效');
     });
   const resolvedOnToggleSoftKeyboard = onToggleSoftKeyboard ?? NOOP;
 
@@ -473,8 +489,8 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 />
                 <span>近 28 天学习热力图</span>
               </h2>
-              <span className="text-xs text-[var(--ink-muted)]">
-                悬停格子查看当日综合活跃度
+              <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+                近 28 天已点亮 {activeDays28} 天 · 色深代表当日综合投入
               </span>
             </div>
             <div className="grid grid-cols-7 sm:grid-cols-14 gap-1.5">
@@ -501,6 +517,22 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 );
               })}
             </div>
+            {activeDays28 === 0 && (
+              <div className="pt-2 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[var(--ink-secondary)]">
+                <span>
+                  完成任意 15 分钟今日专注学习块、复习到期词卡或通关一阶课程，即可点亮第一格成长足迹。
+                </span>
+                <button
+                  type="button"
+                  data-me-start-first-study-btn="true"
+                  onClick={() => navigateHash('#/today')}
+                  className="min-h-[40px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                >
+                  <span>去开启今日第 1 项学习</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </section>
 
           {/* 4. English Time Machine */}
@@ -515,7 +547,15 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
           </Suspense>
 
           {/* 5. 30-Day Mistake Decay Radar & Local Plan Refresh */}
-          <CoachReviewPanel onPlanUpdated={onPlanUpdated} onNotify={onNotify} />
+          <Suspense
+            fallback={
+              <div className="p-6 text-center text-sm text-[var(--ink-muted)]">
+                加载薄弱考点雷达...
+              </div>
+            }
+          >
+            <CoachReviewPanel onPlanUpdated={onPlanUpdated} onNotify={onNotify} />
+          </Suspense>
 
           {monthlyCardMounted && (
             <Suspense fallback={null}>

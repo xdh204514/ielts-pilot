@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen, Layers } from 'lucide-react';
 import type { FoundationStudioId } from '../../app/Router';
 import { db } from '../../db/db';
 import { getCachedFausaTotalActs } from '../fausa/fausaStore';
@@ -31,6 +31,8 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
   lastCourseId,
   metrics,
   onOpenCourse,
+  onGoDeck,
+  totalDeckCardsCount,
 }) => {
   const fausaProgressRows =
     useLiveQuery(() => db.itemProgress.where('module').equals('fausa').toArray(), []) ?? [];
@@ -93,11 +95,22 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {onGoDeck && (totalDeckCardsCount ?? 0) > 0 && (
+            <button
+              type="button"
+              data-foundation-go-deck="true"
+              onClick={onGoDeck}
+              className="btn-editorial-secondary min-h-[44px] px-4 py-2 rounded-[10px] text-sm font-medium inline-flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
+            >
+              <Layers className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              <span>复习库（{totalDeckCardsCount}）</span>
+            </button>
+          )}
           <button
             type="button"
             data-foundation-resume-btn={resumeStudio.id}
             onClick={() => onOpenCourse(resumeStudio.id)}
-            className="min-h-[42px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
+            className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
           >
             <span>继续学习</span>
             <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />

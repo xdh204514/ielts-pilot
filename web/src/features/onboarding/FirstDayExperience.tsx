@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
-import { FluidModalShell, useLazyModalMount } from '../../components/FluidMotion';
+import { FluidModalShell, LiquidMorphBox, useLazyModalMount } from '../../components/FluidMotion';
 import {
   addOrGetFsrsCard,
   applyCatExemptionsToAtoms,
@@ -172,8 +172,6 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
   const [showCatRunner, setShowCatRunner] = useState(false);
   const [catBank, setCatBank] = useState<PlacementQuestion[]>([]);
   const [startingCat, setStartingCat] = useState(false);
-  const catHostRef = useRef<HTMLDivElement | null>(null);
-  const catAutoTriggeredRef = useRef(false);
 
   const activeTrack = getTrackDescriptor(activeTrackId);
   const pureEnglishMode = activeTrackId === 'general';
@@ -192,32 +190,10 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
   };
 
   useEffect(() => {
-    if (!showGuideModal) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setShowGuideModal(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showGuideModal]);
-
-  useEffect(() => {
     if (stage !== 'placement') {
       setShowCatRunner(false);
-      catAutoTriggeredRef.current = false;
     }
   }, [stage]);
-
-  useEffect(() => {
-    if (!showCatRunner || catAutoTriggeredRef.current) return;
-    const container = catHostRef.current;
-    if (!container) return;
-    const buttons = container.querySelectorAll('button');
-    const startBtn = buttons[1];
-    if (startBtn && !startBtn.disabled && startBtn.textContent?.includes('开始')) {
-      catAutoTriggeredRef.current = true;
-      startBtn.click();
-    }
-  }, [catBank, showCatRunner]);
 
   // Step 3 mini-screener state (10 words)
   const [sampleWords, setSampleWords] = useState<ReadingVocabItem[]>([]);
@@ -365,7 +341,6 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
         setStartingCat(false);
       }
     }
-    catAutoTriggeredRef.current = false;
     setShowCatRunner(true);
   };
 
@@ -864,24 +839,23 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
               </div>
             ) : (
               <div className="space-y-4">
-                <div ref={catHostRef}>
-                  <FirstDayPlacementCard
-                    manifest={manifest}
-                    initialBank={catBank.length > 0 ? catBank : undefined}
-                    pureEnglishMode={Boolean(
-                      profile.pureEnglishMode || pureEnglishMode
-                    )}
-                    onSkipPlacement={async () => {
-                      setShowCatRunner(false);
-                    }}
-                    onCompletePlacement={async (catProfile) => {
-                      playMilestoneChord();
-                      await handleApplyPlacement(catProfile);
-                    }}
-                  />
-                </div>
+                <FirstDayPlacementCard
+                  manifest={manifest}
+                  autoStartQuiz
+                  initialBank={catBank.length > 0 ? catBank : undefined}
+                  pureEnglishMode={Boolean(
+                    profile.pureEnglishMode || pureEnglishMode
+                  )}
+                  onSkipPlacement={async () => {
+                    setShowCatRunner(false);
+                  }}
+                  onCompletePlacement={async (catProfile) => {
+                    playMilestoneChord();
+                    await handleApplyPlacement(catProfile);
+                  }}
+                />
 
-                <div className="rounded-2xl surface-card p-4 sm:p-5 space-y-2.5">
+                <div className="pt-3 border-t border-[var(--border-hairline)] px-1 flex flex-wrap items-center justify-between gap-2.5">
                   <div className="text-xs font-medium text-[var(--ink-secondary)]">
                     不想做完测试？也可以直接选个起点开始：
                   </div>
@@ -892,7 +866,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                         type="button"
                         data-onboarding-self-start={opt.baseCefr}
                         onClick={() => void handleSelectSelfStart(opt)}
-                        className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] transition"
+                        className="min-h-[40px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors"
                       >
                         {opt.label}
                       </button>
@@ -926,7 +900,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                     <span
                       key={plusOneSeq}
                       data-onboarding-review-plus-one="true"
-                      className="px-1.5 py-0.5 rounded-full bg-[var(--brand-primary)] text-white text-xs leading-none font-medium tabular-nums animate-bounce"
+                      className="px-1.5 py-0.5 rounded-full bg-[var(--brand-primary)] text-white text-xs leading-none font-medium tabular-nums animate-fade-up"
                     >
                       +1
                     </span>
@@ -938,35 +912,37 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
               </div>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-[10px] bg-[var(--surface-inset)] text-center space-y-3">
-              <div className="text-3xl sm:text-[34px] font-semibold tracking-tight font-editorial-serif text-[var(--ink-primary)]">
-                {currentWord.word}
+            <LiquidMorphBox stageKey={currentWord.itemId} direction={1} clipExit>
+              <div className="p-6 sm:p-8 rounded-[10px] bg-[var(--surface-inset)] text-center space-y-3">
+                <div className="text-3xl sm:text-[34px] font-semibold tracking-tight font-editorial-serif text-[var(--ink-primary)]">
+                  {currentWord.word}
+                </div>
+                <div className="flex items-center justify-center gap-2.5 text-sm text-[var(--ink-secondary)]">
+                  {currentWord.phonetic && (
+                    <span className="font-mono text-xs text-[var(--ink-muted)]">
+                      {currentWord.phonetic}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      playPronunciation({
+                        text: currentWord.word,
+                        rate: 0.95,
+                        accent: 'en-GB',
+                      })
+                    }
+                    className="min-h-[36px] px-2.5 py-1 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>发音</span>
+                  </button>
+                </div>
+                <div className="text-xs text-[var(--ink-muted)]">
+                  中文释义默认遮挡（防透题），凭第一反应判定即可
+                </div>
               </div>
-              <div className="flex items-center justify-center gap-2.5 text-sm text-[var(--ink-secondary)]">
-                {currentWord.phonetic && (
-                  <span className="font-mono text-xs text-[var(--ink-muted)]">
-                    {currentWord.phonetic}
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={() =>
-                    playPronunciation({
-                      text: currentWord.word,
-                      rate: 0.95,
-                      accent: 'en-GB',
-                    })
-                  }
-                  className="min-h-[32px] px-2.5 py-1 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition"
-                >
-                  <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  <span>发音</span>
-                </button>
-              </div>
-              <div className="text-xs text-[var(--ink-muted)]">
-                中文释义默认遮挡（防透题），凭第一反应判定即可
-              </div>
-            </div>
+            </LiquidMorphBox>
 
             {flashPrev && (
               <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1.5 flex items-center justify-between gap-3 text-xs text-[var(--ink-secondary)]">

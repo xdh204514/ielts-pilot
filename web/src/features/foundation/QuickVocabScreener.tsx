@@ -11,6 +11,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import { HydraulicCollapse, LiquidMorphBox } from '../../components/FluidMotion';
 import {
   addOrGetFsrsCard,
   db,
@@ -445,6 +446,12 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
             </div>
 
             {/* Word Front (Chinese strictly hidden before action!) */}
+            <LiquidMorphBox
+              stageKey={`${selectedChapterId}:${currentItem.itemId}`}
+              direction={1}
+              clipExit
+              innerClassName="space-y-6"
+            >
             <div
               data-screener-card-front="true"
               data-no-lookup={!revealedForgot ? 'true' : undefined}
@@ -465,7 +472,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
                       accent,
                     })
                   }
-                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] border border-transparent text-[var(--ink-primary)] font-sans text-xs font-medium inline-flex items-center gap-1.5 transition"
+                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] border border-transparent text-[var(--ink-primary)] font-sans text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
                 >
                   <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                   <span>听发音</span>
@@ -473,12 +480,12 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
               </div>
             </div>
 
-            {!revealedForgot ? (
+            {!revealedForgot && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => void handleMarkForgot()}
-                  className="min-h-[48px] px-4 py-3 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium text-[15px] inline-flex items-center justify-between gap-2 active:scale-[0.99] transition"
+                  className="min-h-[48px] px-4 py-3 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium text-[15px] inline-flex items-center justify-between gap-2 active:scale-[0.99] transition-colors"
                 >
                   <span className="inline-flex items-center gap-2">
                     <X
@@ -494,7 +501,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
                 <button
                   type="button"
                   onClick={() => void handleMarkKnown()}
-                  className="min-h-[48px] px-4 py-3 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-[15px] inline-flex items-center justify-between gap-2 active:scale-[0.99] transition"
+                  className="min-h-[48px] px-4 py-3 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-[15px] inline-flex items-center justify-between gap-2 active:scale-[0.99] transition-colors"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Check className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
@@ -505,10 +512,15 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
                   </span>
                 </button>
               </div>
-            ) : (
+            )}
+
+            <HydraulicCollapse
+              open={revealedForgot}
+              itemKey={`${currentItem.itemId}:forgot`}
+            >
               <div
                 data-screener-forgot-reveal="true"
-                className="space-y-4 pt-5 border-t border-[var(--border-hairline)] animate-fade-up"
+                className="space-y-4 pt-5 border-t border-[var(--border-hairline)]"
               >
                 <div className="flex flex-wrap items-center gap-2.5 text-base font-semibold text-[var(--ink-primary)]">
                   <span>
@@ -565,14 +577,15 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
                   <button
                     type="button"
                     onClick={() => void handleNextAfterForgot()}
-                    className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition"
+                    className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.99] transition-colors"
                   >
                     <span>下一个 (Enter)</span>
                     <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                   </button>
                 </div>
               </div>
-            )}
+            </HydraulicCollapse>
+            </LiquidMorphBox>
           </div>
         )
       )}

@@ -13,6 +13,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { AntiCheatKeyboard } from '../components/AntiCheatKeyboard';
+import { HydraulicCollapse } from '../components/FluidMotion';
 import {
   addOrGetFsrsCard,
   db,
@@ -562,15 +563,15 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   return (
     <div className="max-w-3xl mx-auto space-y-4 animate-fade-up" onClick={focusStageInput}>
       {/* Top Ergonomic Bar */}
-      <div className="surface-card rounded-2xl p-3 sm:px-4 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-        <div className="flex flex-wrap items-center gap-2.5">
+      <div className="surface-card rounded-2xl p-2.5 sm:px-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2 text-xs">
+        <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               setViewMode('chapters');
             }}
-            className="btn-editorial-secondary px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5"
+            className="btn-editorial-secondary px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>章节地图</span>
@@ -583,8 +584,11 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>
-          <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1">
+        <div
+          className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-w-full"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="inline-flex shrink-0 rounded-[10px] bg-[var(--surface-inset)] p-1">
             {(
               [
                 ['auto', '三档爬坡'],
@@ -600,7 +604,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                   setMode(mKey);
                   focusStageInput();
                 }}
-                className={`px-2.5 py-1 rounded-md font-medium inline-flex items-center gap-1 transition ${
+                className={`px-2.5 py-1 rounded-md font-medium inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
                   mode === mKey
                     ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -614,7 +618,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
             ))}
           </div>
 
-          <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1">
+          <div className="inline-flex shrink-0 rounded-[10px] bg-[var(--surface-inset)] p-1">
             {(['en-GB', 'en-AU'] as const).map((ac) => (
               <button
                 key={ac}
@@ -624,7 +628,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                   speakCurrent(speed, ac);
                   focusStageInput();
                 }}
-                className={`px-2.5 py-1 rounded-md font-medium transition ${
+                className={`px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition-colors ${
                   accent === ac
                     ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -635,7 +639,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
             ))}
           </div>
 
-          <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 font-mono tabular-nums">
+          <div className="inline-flex shrink-0 rounded-[10px] bg-[var(--surface-inset)] p-1 font-mono tabular-nums">
             {([1.0, 1.2, 1.4] as const).map((sp) => (
               <button
                 key={sp}
@@ -645,7 +649,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                   speakCurrent(sp, accent);
                   focusStageInput();
                 }}
-                className={`px-2 py-1 rounded-md font-medium transition ${
+                className={`px-2 py-1 rounded-md font-medium whitespace-nowrap transition-colors ${
                   speed === sp
                     ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -660,7 +664,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
 
       {/* Main Qwerty-Learner Center Stage */}
       <div
-        className={`surface-card rounded-2xl p-6 sm:p-10 text-center space-y-6 relative ${
+        className={`surface-card rounded-2xl p-4 sm:p-10 text-center space-y-4 sm:space-y-6 relative ${
           shakeError ? 'animate-shake border-[var(--status-danger)]' : ''
         }`}
       >
@@ -860,52 +864,57 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
         </div>
 
         {/* Muscle-Memory Error Feedback Callout (de-boxed scholarly left rule) */}
-        {needsRetype && diffFeedback && (
-          <div className="max-w-lg mx-auto border-l-2 border-[var(--status-warning)] pl-4 py-1.5 text-left text-xs space-y-1.5 animate-fade-up">
-            <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
-              刚才拼写差异：
-              {diffFeedback.segments.map((seg, sIdx) => {
-                if (seg.type === 'eq') {
-                  return (
-                    <span key={sIdx} className="text-[var(--status-success)]">
-                      {seg.ch}
-                    </span>
-                  );
-                }
-                if (seg.type === 'missing') {
+        <HydraulicCollapse
+          open={Boolean(needsRetype && diffFeedback)}
+          itemKey={currentItem.itemId}
+        >
+          {diffFeedback && (
+            <div className="max-w-lg mx-auto border-l-2 border-[var(--status-warning)] pl-4 py-1.5 text-left text-xs space-y-1.5">
+              <div className="font-mono font-semibold text-sm text-[var(--ink-primary)]">
+                刚才拼写差异：
+                {diffFeedback.segments.map((seg, sIdx) => {
+                  if (seg.type === 'eq') {
+                    return (
+                      <span key={sIdx} className="text-[var(--status-success)]">
+                        {seg.ch}
+                      </span>
+                    );
+                  }
+                  if (seg.type === 'missing') {
+                    return (
+                      <span
+                        key={sIdx}
+                        className="px-1 mx-0.5 rounded-md bg-[var(--status-danger)]/15 text-[var(--status-danger)] underline font-semibold"
+                      >
+                        [漏:{seg.ch}]
+                      </span>
+                    );
+                  }
                   return (
                     <span
                       key={sIdx}
-                      className="px-1 mx-0.5 rounded-md bg-[var(--status-danger)]/15 text-[var(--status-danger)] underline font-semibold"
+                      className="px-0.5 mx-0.5 rounded-md bg-[var(--status-warning)]/15 text-[var(--status-warning)] line-through"
                     >
-                      [漏:{seg.ch}]
+                      {seg.ch}
                     </span>
                   );
-                }
-                return (
-                  <span
-                    key={sIdx}
-                    className="px-0.5 mx-0.5 rounded-md bg-[var(--status-warning)]/15 text-[var(--status-warning)] line-through"
-                  >
-                    {seg.ch}
-                  </span>
-                );
-              })}
-            </div>
-            {retypeSyllables && (
-              <div className="font-mono text-xs text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5">
-                <Scissors className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
-                <span>音节切拍参考：{retypeSyllables}</span>
+                })}
               </div>
-            )}
-            <div className="font-medium text-[var(--ink-secondary)] flex items-center gap-1.5">
-              <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
-              <span>
-                已重播正确读音（{diffFeedback.reasons.join(' · ')}），请对照上方字母完整敲对一遍继续
-              </span>
+              {retypeSyllables && (
+                <div className="font-mono text-xs text-[var(--ink-secondary)] font-medium inline-flex items-center gap-1.5">
+                  <Scissors className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                  <span>音节切拍参考：{retypeSyllables}</span>
+                </div>
+              )}
+              <div className="font-medium text-[var(--ink-secondary)] flex items-center gap-1.5">
+                <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                <span>
+                  已重播正确读音（{diffFeedback.reasons.join(' · ')}），请对照上方字母完整敲对一遍继续
+                </span>
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </HydraulicCollapse>
 
         {/* Hidden / Transparent Desktop Keyboard Receiver vs Touch Anti-Cheat Keyboard */}
         {!useSoftKeyboard ? (

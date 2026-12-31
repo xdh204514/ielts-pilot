@@ -30,11 +30,21 @@ export interface WorkspaceShellUnit {
   tierLabel?: string;
 }
 
+export interface MasteryWorkspaceContextValue {
+  nextUnit: WorkspaceShellUnit | null;
+  onSelectNextUnit?: () => void;
+}
+
+export const MasteryWorkspaceContext =
+  React.createContext<MasteryWorkspaceContextValue | null>(null);
+
 export interface WorkspaceShellRenderApi {
   catalogCollapsed: boolean;
   expandCatalog: () => void;
   /** Present only while the desktop catalog is collapsed. */
   onExpandCatalog?: () => void;
+  nextUnit: WorkspaceShellUnit | null;
+  onSelectNextUnit?: () => void;
 }
 
 export interface MasteryCourseWorkspaceShellProps {
@@ -195,10 +205,27 @@ export const MasteryCourseWorkspaceShell: React.FC<MasteryCourseWorkspaceShellPr
   }, [units]);
 
   const expandCatalog = () => setCollapsed(false);
+  const nextUnit = activeIdx >= 0 && activeIdx + 1 < units.length ? units[activeIdx + 1] : null;
+  const onSelectNextUnit = useMemo(
+    () =>
+      nextUnit
+        ? () => {
+            onSelectUnit(nextUnit.unitId);
+            setMobileOpen(false);
+          }
+        : undefined,
+    [nextUnit, onSelectUnit]
+  );
+  const workspaceCtx = useMemo<MasteryWorkspaceContextValue>(
+    () => ({ nextUnit, onSelectNextUnit }),
+    [nextUnit, onSelectNextUnit]
+  );
   const api: WorkspaceShellRenderApi = {
     catalogCollapsed: collapsed,
     expandCatalog,
     onExpandCatalog: collapsed ? expandCatalog : undefined,
+    nextUnit,
+    onSelectNextUnit,
   };
 
   const handleSelect = (id: string) => {
@@ -374,13 +401,15 @@ export const MasteryCourseWorkspaceShell: React.FC<MasteryCourseWorkspaceShellPr
               type="button"
               data-workspace-expand-btn="true"
               onClick={expandCatalog}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[var(--surface-inset)] text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[var(--surface-inset)] text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors"
             >
               <PanelLeftOpen className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               <span>展开目录</span>
             </button>
           )}
-          {typeof children === 'function' ? children(api) : children}
+          <MasteryWorkspaceContext.Provider value={workspaceCtx}>
+            {typeof children === 'function' ? children(api) : children}
+          </MasteryWorkspaceContext.Provider>
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@ import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } fr
 import { ArrowLeft, ArrowRight, Eye, Mic, Volume2 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { navigateHash } from '../../app/Router';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { Tooltip } from '../../components/Tooltip';
 import { registerAudioStopHook, stopAllAudio } from '../../engine/audioEngine';
@@ -396,10 +397,10 @@ export const FamilyAlbumStage: React.FC<FamilyAlbumStageProps> = ({
                 lineRefs.current[idx] = el;
               }}
               data-fausa-line={idx}
-              className={`px-4 sm:px-5 py-3.5 transition ${
+              className={`px-4 sm:px-5 py-3.5 border-l-2 transition-colors ${
                 isCurrent || isShadowingLine
-                  ? 'bg-[var(--brand-subtle)] border-l-2 border-[var(--brand-text)]'
-                  : 'hover:bg-[var(--surface-inset)]/60'
+                  ? 'bg-[var(--brand-subtle)] border-l-[var(--brand-text)]'
+                  : 'border-l-transparent hover:bg-[var(--surface-inset)]/60'
               }`}
             >
               <div className="flex items-start gap-3">
@@ -424,11 +425,7 @@ export const FamilyAlbumStage: React.FC<FamilyAlbumStageProps> = ({
                   }`}
                 >
                   {!hideEn ? (
-                    <div
-                      className={`font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)] ${
-                        isCurrent ? 'font-semibold' : 'font-normal'
-                      }`}
-                    >
+                    <div className="font-editorial-serif font-normal text-[16.5px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)]">
                       <LookupText text={ln.en} />
                     </div>
                   ) : (
@@ -444,7 +441,7 @@ export const FamilyAlbumStage: React.FC<FamilyAlbumStageProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex items-center justify-end gap-1.5 shrink-0 sm:min-w-[108px]">
                   {(isCurrent || isShadowingLine) && (
                     <button
                       type="button"
@@ -492,7 +489,10 @@ export const FamilyAlbumStage: React.FC<FamilyAlbumStageProps> = ({
                 </div>
               </div>
 
-              {isShadowingLine && (
+              <HydraulicCollapse
+                open={isShadowingLine}
+                itemKey={`fausa_shadow:${act.actId}:${idx}`}
+              >
                 <div className="mt-3 sm:pl-14" data-fausa-shadow-panel={idx}>
                   <Suspense
                     fallback={
@@ -510,7 +510,7 @@ export const FamilyAlbumStage: React.FC<FamilyAlbumStageProps> = ({
                     />
                   </Suspense>
                 </div>
-              )}
+              </HydraulicCollapse>
             </div>
           );
         })}

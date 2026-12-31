@@ -19,6 +19,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
+import { HydraulicCollapse, LiquidMorphBox, OpticalClipTabs } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import {
   addOrGetFsrsCard,
@@ -121,6 +122,7 @@ export interface ByocCorpusPanelsProps {
   rawText: string;
   chunkIndex: number;
   onAnalysisReady?: (analysis: ByocCorpusAnalysis) => void;
+  onCuePlaybackStateChange?: (state: { activeCueIdx: number; isPlaying: boolean }) => void;
   activeSourceLabel: string;
   activeAudioSrc: string | null;
   activeCues: readonly ImmersionCue[];
@@ -130,10 +132,13 @@ export interface ByocCorpusPanelsProps {
   onNotify: (msg: string) => void;
 }
 
+const BYOC_TAB_ORDER = ['radar', 'syntax', 'dictogloss'] as const;
+
 export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
   rawText,
   chunkIndex,
   onAnalysisReady,
+  onCuePlaybackStateChange,
   activeSourceLabel,
   activeAudioSrc,
   activeCues,
@@ -143,6 +148,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
   onNotify,
 }) => {
   const [activeTab, setActiveTab] = useState<'radar' | 'syntax' | 'dictogloss'>('radar');
+  const [tabDir, setTabDir] = useState<1 | -1>(1);
   const [cefrFilter, setCefrFilter] = useState<'all' | 'B1' | 'B2' | 'C1+' | 'roots'>('all');
   const [selectedSentenceIds, setSelectedSentenceIds] = useState<string[]>([]);
   const [activeSyntaxSentenceId, setActiveSyntaxSentenceId] = useState<string | null>(null);
@@ -207,6 +213,10 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
     setLoopSingleCue(false);
     setAudioFallbackTts(false);
   }, [activeAudioSrc, initialDurationSec, mediaResetKey]);
+
+  useEffect(() => {
+    onCuePlaybackStateChange?.({ activeCueIdx, isPlaying });
+  }, [activeCueIdx, isPlaying, onCuePlaybackStateChange]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -561,7 +571,10 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
       nodes.push(<span key="t_end">{dgParagraph.text.slice(cursor)}</span>);
     }
     return (
-      <div className="pt-2 font-editorial-serif text-[17px] leading-[2.1] text-[var(--ink-primary)]">
+      <div
+        data-no-lookup={!dgReport ? 'true' : undefined}
+        className="pt-2 font-editorial-serif text-[17px] leading-[2.1] text-[var(--ink-primary)]"
+      >
         {nodes}
       </div>
     );
@@ -577,7 +590,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
       {(activeAudioSrc || activeCues.length > 0) && (
         <div
           data-byoc-audio-player="true"
-          className="surface-card rounded-2xl p-4 sm:p-5 space-y-3 text-xs"
+          className="sticky top-2 z-20 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)]/92 backdrop-blur-md shadow-[var(--shadow-card)] px-4 py-2.5 space-y-2 text-xs"
         >
           {activeAudioSrc && (
             <audio
@@ -761,44 +774,22 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="inline-flex rounded-[10px] bg-[var(--surface-inset)] p-1 text-xs font-medium">
-              <button
-                type="button"
-                onClick={() => setActiveTab('radar')}
-                className={`px-3 py-1.5 rounded-[8px] transition ${
-                  activeTab === 'radar'
-                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
-                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                生词与词根透视
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('syntax')}
-                className={`px-3 py-1.5 rounded-[8px] tabular-nums transition ${
-                  activeTab === 'syntax'
-                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
-                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                长难句拆解（{syntaxCandidates.length}）
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  if (!dgParagraph) handleGenerateDictogloss();
-                  else setActiveTab('dictogloss');
-                }}
-                className={`px-3 py-1.5 rounded-[8px] transition ${
-                  activeTab === 'dictogloss'
-                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
-                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                文章挖空复原练习
-              </button>
-            </div>
+            <OpticalClipTabs
+              items={[
+                { id: 'radar', label: '生词与词根透视' },
+                { id: 'syntax', label: `长难句拆解（${syntaxCandidates.length}）` },
+                { id: 'dictogloss', label: '文章挖空复原练习' },
+              ]}
+              value={activeTab}
+              onChange={(next) => {
+                setTabDir(BYOC_TAB_ORDER.indexOf(next) >= BYOC_TAB_ORDER.indexOf(activeTab) ? 1 : -1);
+                if (next === 'dictogloss' && !dgParagraph) handleGenerateDictogloss();
+                else setActiveTab(next);
+              }}
+              variant="elevated-card"
+              size="sm"
+              ariaLabel="语料精析视图"
+            />
 
             <button
               type="button"
@@ -814,6 +805,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
             </button>
           </div>
 
+          <LiquidMorphBox stageKey={activeTab} direction={tabDir}>
           {activeTab === 'radar' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
               <div className="lg:col-span-7 surface-card rounded-2xl overflow-hidden flex flex-col">
@@ -835,10 +827,10 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                       <div
                         key={s.id}
                         data-byoc-sentence-row={s.index}
-                        className={`px-5 py-3.5 transition ${
+                        className={`px-5 py-3.5 border-l-2 transition-colors ${
                           isCueActive || checked
-                            ? 'bg-[var(--brand-subtle)] border-l-2 border-[var(--brand-text)]'
-                            : 'hover:bg-[var(--surface-inset)]/60'
+                            ? 'bg-[var(--brand-subtle)] border-l-[var(--brand-text)]'
+                            : 'border-l-transparent hover:bg-[var(--surface-inset)]/60'
                         }`}
                       >
                         <div className="flex items-start gap-3">
@@ -1284,7 +1276,10 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                 </div>
               </div>
 
-              {(dgShowOriginal || Boolean(dgReport)) && (
+              <HydraulicCollapse
+                open={dgShowOriginal || Boolean(dgReport)}
+                itemKey={`${dgParagraph.paraId}:orig`}
+              >
                 <div
                   data-byoc-dictogloss-original="true"
                   className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1"
@@ -1297,7 +1292,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
                     <LookupText text={dgParagraph.text} sourceLabel={activeSourceLabel} />
                   </div>
                 </div>
-              )}
+              </HydraulicCollapse>
 
               {renderClozeSegments()}
 
@@ -1406,6 +1401,7 @@ export const ByocCorpusPanels: React.FC<ByocCorpusPanelsProps> = ({
               </div>
             </div>
           )}
+          </LiquidMorphBox>
         </>
       )}
     </div>

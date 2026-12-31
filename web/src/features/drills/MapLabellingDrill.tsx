@@ -179,13 +179,15 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
                   <div
                     key={cellIdx}
                     title={entry.label}
-                    className="min-h-[52px] px-2 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] text-center flex items-center justify-center gap-1 text-xs font-medium text-[var(--ink-secondary)] leading-tight"
+                    className="min-h-[52px] min-w-0 overflow-hidden px-2 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] text-center flex items-center justify-center gap-1 text-xs font-medium text-[var(--ink-secondary)] leading-tight"
                   >
                     <MapPin
                       className="w-3.5 h-3.5 shrink-0 stroke-[1.75] text-[var(--ink-muted)]"
                       aria-hidden="true"
                     />
-                    <span>{entry.label}</span>
+                    <span title={entry.label} className="min-w-0 line-clamp-2 break-words">
+                      {entry.label}
+                    </span>
                   </div>
                 );
               }
@@ -258,9 +260,12 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
                   type="button"
                   disabled={isFinal || status === 'retry' || Boolean(wasRight)}
                   onClick={() => setActiveQIdx(qIdx)}
-                  className="w-full min-h-[38px] flex items-center justify-between gap-3 text-left"
+                  className="w-full min-h-[44px] min-w-0 overflow-hidden flex items-center justify-between gap-3 text-left"
                 >
-                  <span className="text-[15px] leading-snug">
+                  <span
+                    title={`Q${qIdx + 1}. ${q.place}`}
+                    className="min-w-0 flex-1 text-[15px] leading-snug line-clamp-2 break-words"
+                  >
                     <span className="font-mono text-xs font-medium text-[var(--ink-muted)] mr-2">
                       Q{qIdx + 1}.
                     </span>

@@ -450,6 +450,7 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
+                    aria-label="向随堂微助教输入追问问题"
                     value={questionInput}
                     onChange={(e) => setQuestionInput(e.target.value)}
                     onKeyDown={(e) => {

@@ -34,6 +34,7 @@
   --brand-text: #1E3A5F;
   --brand-text-accent: #1E3A5F;
   --brand-subtle: rgba(30, 58, 95, 0.08);
+  --focus-ring: var(--brand-text);
 
   --border-hairline: rgba(24, 24, 27, 0.08);
   --border-strong: rgba(24, 24, 27, 0.16);
@@ -84,6 +85,7 @@
   --brand-text: #93B4F8;
   --brand-text-accent: #93B4F8;
   --brand-subtle: rgba(147, 180, 248, 0.12);
+  --focus-ring: var(--brand-text);
 
   --border-hairline: rgba(244, 244, 245, 0.08);
   --border-strong: rgba(244, 244, 245, 0.16);
@@ -96,6 +98,12 @@
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32);
   --shadow-focus: 0 10px 28px -6px rgba(0, 0, 0, 0.5);
   --shadow-popover: 0 18px 42px -4px rgba(0, 0, 0, 0.6);
+}
+
+html {
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -142,7 +150,7 @@ body {
 
   .btn-editorial-primary:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--surface-canvas), 0 0 0 4px var(--brand-primary);
+    box-shadow: 0 0 0 2px var(--surface-canvas), 0 0 0 4px var(--focus-ring);
   }
 
   .btn-editorial-primary:disabled {
@@ -169,7 +177,7 @@ body {
 
   .btn-editorial-secondary:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--surface-canvas), 0 0 0 4px var(--brand-primary);
+    box-shadow: 0 0 0 2px var(--surface-canvas), 0 0 0 4px var(--focus-ring);
   }
 
   .btn-editorial-secondary:disabled {
@@ -215,6 +223,15 @@ button:disabled,
 
   button:not(:disabled):not([data-no-press-scale="true"]):active {
     scale: 0.975;
+  }
+
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible,
+  a[href]:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 }
 

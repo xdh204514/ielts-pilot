@@ -13,7 +13,7 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
-import { HydraulicCollapse } from '../../components/FluidMotion';
+import { HydraulicCollapse, OpticalClipTabs } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import {
   addOrGetFsrsCard,
@@ -25,6 +25,7 @@ import {
   recordPracticeActivity,
 } from '../../db/db';
 import { formatUnifiedTopicLabel } from '../../engine/semanticTokens';
+import { isSafeQuizKeyEvent } from '../../engine/quizKeyboard';
 import { playErrorThud, playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
 import { getTrackDescriptor } from '../../tracks/registry';
 import type {
@@ -233,6 +234,43 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
     setActiveBlank(findNextOpenBlank(nextAssignments, targetBlank));
   };
 
+  useEffect(() => {
+    if (!activePassage || submitted) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!isSafeQuizKeyEvent(e)) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setActiveBlank((prev) => (prev <= 1 ? totalBlanks : prev - 1));
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setActiveBlank((prev) => (prev >= totalBlanks ? 1 : prev + 1));
+        return;
+      }
+      if (e.key === 'Backspace' || e.key === 'Delete') {
+        if (assignments[activeBlank]) {
+          e.preventDefault();
+          setAssignments((prev) => {
+            const copy = { ...prev };
+            delete copy[activeBlank];
+            return copy;
+          });
+        }
+        return;
+      }
+      if (/^[a-o]$/i.test(e.key)) {
+        const letter = e.key.toUpperCase() as BankedClozeLetter;
+        if (wordByLetter.has(letter)) {
+          e.preventDefault();
+          handleWordBankClick(letter);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
   const gradedBlanks = activePassage.blanks.map((b) => {
     const pickedLetter = assignments[b.blankNumber];
     const pickedWord = pickedLetter ? wordByLetter.get(pickedLetter) : undefined;
@@ -365,28 +403,20 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
       data-submitted={submitted ? 'true' : 'false'}
       className="space-y-4 text-xs sm:text-sm"
     >
-      {/* Passage Selector Pills */}
+      {/* Passage Selector Tabs */}
       {allPassages.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2">
-          {allPassages.map((p, idx) => {
-            const active = p.passageId === activePassage.passageId;
-            return (
-              <button
-                key={p.passageId}
-                type="button"
-                data-banked-cloze-passage-btn={p.passageId}
-                onClick={() => setSelectedPassageId(p.passageId)}
-                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-                  active
-                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
-                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                篇目 {idx + 1} · {p.title}
-              </button>
-            );
-          })}
-        </div>
+        <OpticalClipTabs
+          variant="elevated-card"
+          size="sm"
+          ariaLabel="切换 15 选 10 篇目"
+          items={allPassages.map((p, idx) => ({
+            id: p.passageId,
+            label: `篇目 ${idx + 1} · ${p.title}`,
+            dataAttrs: { 'data-banked-cloze-passage-btn': p.passageId },
+          }))}
+          value={activePassage.passageId}
+          onChange={(id) => setSelectedPassageId(id)}
+        />
       )}
 
       {/* Quiet Editorial Metadata & Progress Strip */}
@@ -488,7 +518,10 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
             )}
           </HydraulicCollapse>
 
-          <div className="space-y-4 font-editorial-serif text-[17px] leading-[1.75] text-[var(--ink-primary)]">
+          <div
+            data-no-context-ai={!submitted ? 'true' : undefined}
+            className="max-w-[68ch] space-y-4 font-editorial-serif text-[17px] leading-[1.75] text-[var(--ink-primary)]"
+          >
             {paragraphTokens.map((tokens, pIdx) => (
               <p key={pIdx} className="leading-[2]">
                 {tokens.map((tok, tIdx) => {
@@ -805,6 +838,34 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
                 </div>
               );
             })}
+          </div>
+
+          <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="btn-editorial-secondary min-h-[42px] px-4 py-2 rounded-[10px] text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+            >
+              <RotateCcw className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              <span>重做本篇</span>
+            </button>
+            {allPassages.length > 1 && (
+              <button
+                type="button"
+                data-banked-cloze-next-passage="true"
+                onClick={() => {
+                  const curIdx = allPassages.findIndex(
+                    (p) => p.passageId === activePassage.passageId
+                  );
+                  const nextIdx = (Math.max(0, curIdx) + 1) % allPassages.length;
+                  setSelectedPassageId(allPassages[nextIdx].passageId);
+                }}
+                className="min-h-[42px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>继续下一篇</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              </button>
+            )}
           </div>
         </div>
       )}

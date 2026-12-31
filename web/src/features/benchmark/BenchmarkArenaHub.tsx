@@ -1437,55 +1437,36 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
               {skill === 'reading' && (
                 <div data-track-reading-hub={track.trackId} className="space-y-4">
                   {track.trackId !== 'general' && (
-                    <div
-                      data-cet-reading-subtabs="true"
-                      className="inline-flex flex-wrap items-center rounded-xl bg-[var(--surface-inset)] p-1 gap-1 text-xs font-medium"
-                    >
-                      <button
-                        type="button"
-                        data-reading-subtab="banked_cloze"
-                        onClick={() => setCetReadingSubTab('banked_cloze')}
-                        className={`min-h-[36px] px-3 py-1.5 rounded-[10px] inline-flex items-center gap-1.5 tabular-nums transition ${
-                          cetReadingSubTab === 'banked_cloze'
-                            ? 'bg-[var(--surface-card)] text-[var(--brand-text)] font-medium shadow-2xs'
-                            : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                        }`}
-                      >
-                        <Layers className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
-                        <span>15 选 10 选词填空 ({trackPack.sections.bankedCloze.length})</span>
-                      </button>
-                      <button
-                        type="button"
-                        data-reading-subtab="paragraph_matching"
-                        onClick={() => setCetReadingSubTab('paragraph_matching')}
-                        className={`min-h-[36px] px-3 py-1.5 rounded-[10px] inline-flex items-center gap-1.5 tabular-nums transition ${
-                          cetReadingSubTab === 'paragraph_matching'
-                            ? 'bg-[var(--surface-card)] text-[var(--brand-text)] font-medium shadow-2xs'
-                            : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                        }`}
-                      >
-                        <FileText className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
-                        <span>长篇段落匹配 ({trackPack.sections.paragraphMatching.length})</span>
-                      </button>
-                      <button
-                        type="button"
-                        data-reading-subtab="careful_reading"
-                        onClick={() => setCetReadingSubTab('careful_reading')}
-                        className={`min-h-[36px] px-3 py-1.5 rounded-[10px] inline-flex items-center gap-1.5 tabular-nums transition ${
-                          cetReadingSubTab === 'careful_reading'
-                            ? 'bg-[var(--surface-card)] text-[var(--brand-text)] font-medium shadow-2xs'
-                            : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                        }`}
-                      >
-                        <BookOpen className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
-                        <span>
-                          {track.trackId === 'cet6' ? '深度学术阅读' : '仔细阅读'} (
-                          {trackPack.sections.carefulReading.length})
-                        </span>
-                      </button>
-                    </div>
+                    <SpringUnderlineTabs<CetReadingSubTab>
+                      ariaLabel="四六级阅读题型"
+                      dataAttrs={{ 'data-cet-reading-subtabs': 'true' }}
+                      items={[
+                        {
+                          id: 'banked_cloze',
+                          label: `15 选 10 选词填空 (${trackPack.sections.bankedCloze.length})`,
+                          icon: <Layers className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />,
+                          dataAttrs: { 'data-reading-subtab': 'banked_cloze' },
+                        },
+                        {
+                          id: 'paragraph_matching',
+                          label: `长篇段落匹配 (${trackPack.sections.paragraphMatching.length})`,
+                          icon: <FileText className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />,
+                          dataAttrs: { 'data-reading-subtab': 'paragraph_matching' },
+                        },
+                        {
+                          id: 'careful_reading',
+                          label: `${track.trackId === 'cet6' ? '深度学术阅读' : '仔细阅读'} (${trackPack.sections.carefulReading.length})`,
+                          icon: <BookOpen className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />,
+                          dataAttrs: { 'data-reading-subtab': 'careful_reading' },
+                        },
+                      ]}
+                      value={cetReadingSubTab}
+                      onChange={(id) => setCetReadingSubTab(id)}
+                    />
                   )}
 
+                  <LiquidMorphBox stageKey={`${track.trackId}:${cetReadingSubTab}`}>
+                  <div>
                   {track.trackId !== 'general' && cetReadingSubTab === 'banked_cloze' ? (
                     <BankedClozePlayer
                       trackId={track.trackId as NonIeltsTrackId}
@@ -1536,7 +1517,11 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                       return (
                         <div className="space-y-4">
                           {carefulList.length > 1 && (
-                            <div className="inline-flex flex-wrap items-center rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
+                            <div
+                              role="tablist"
+                              aria-label="切换阅读篇目"
+                              className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-0.5"
+                            >
                               {carefulList.map((p, idx) => {
                                 const active = p.passageId === activeCareful.passageId;
                                 const pillLabel = `篇目 ${idx + 1} · ${p.title}`;
@@ -1544,13 +1529,15 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                                   <button
                                     key={p.passageId}
                                     type="button"
+                                    role="tab"
+                                    aria-selected={active}
                                     data-careful-reading-btn={p.passageId}
                                     title={pillLabel}
                                     onClick={() => setSelectedCarefulReadingId(p.passageId)}
-                                    className={`min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium truncate max-w-[260px] transition ${
+                                    className={`min-h-[38px] px-3 py-1.5 rounded-[10px] text-[13px] font-medium whitespace-nowrap transition-colors duration-150 ${
                                       active
-                                        ? 'bg-[var(--brand-primary)] text-white shadow-2xs'
-                                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                                        ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-[var(--shadow-card)]'
+                                        : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                                     }`}
                                   >
                                     {pillLabel}
@@ -1559,16 +1546,20 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                               })}
                             </div>
                           )}
-                          <PassageExamPlayer
-                            passage={activeCareful}
-                            trackId={track.trackId}
-                            useSoftKeyboard={useSoftKeyboard}
-                            onNotify={onNotify}
-                          />
+                          <LiquidMorphBox stageKey={activeCareful.passageId} clipExit>
+                            <PassageExamPlayer
+                              passage={activeCareful}
+                              trackId={track.trackId}
+                              useSoftKeyboard={useSoftKeyboard}
+                              onNotify={onNotify}
+                            />
+                          </LiquidMorphBox>
                         </div>
                       );
                     })()
                   )}
+                  </div>
+                  </LiquidMorphBox>
                 </div>
               )}
 
@@ -1947,7 +1938,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                           : 'Task 1 图表首批词伙已全部在复习本中。'
                       );
                     }}
-                    className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium transition active:scale-[0.99]"
+                    className="btn-editorial-secondary min-h-[38px] px-3.5 py-1.5 rounded-[10px] font-medium transition-colors"
                   >
                     +20 加入复习
                   </button>
@@ -2291,7 +2282,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                             setActiveDrillIdx(idx);
                             setDrillSolved(false);
                           }}
-                          className={`px-2 py-1 rounded-md font-mono font-medium inline-flex items-center gap-1 transition ${
+                          className={`min-h-[34px] px-2.5 py-1 rounded-md font-mono font-medium inline-flex items-center gap-1 transition-colors ${
                             isCurrent
                               ? 'bg-[var(--brand-primary)] text-white'
                               : done
@@ -2309,7 +2300,8 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
               </div>
 
               {activeDrill ? (
-                <>
+                <LiquidMorphBox stageKey={activeDrill.drillId}>
+                <div className="space-y-4">
                   <div
                     data-active-drill-id={activeDrill.drillId}
                     className="surface-card flex flex-wrap items-center justify-between gap-2 px-4 py-3 rounded-2xl text-xs"
@@ -2431,25 +2423,28 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     />
                   </div>
 
-                  {drillSolved &&
-                    (() => {
-                      const meta = extractDrillTutorMeta(activeDrill.drill, skill);
-                      return (
-                        <ContextualTutorDrawer
-                          scene="ielts_review"
-                          trackId="ielts"
-                          baseCefr={hydratedProfile.baseCefr}
-                          contextId={activeDrill.drillId}
-                          title={`${DRILL_KIND_LABELS[activeDrill.drill.kind] || activeDrill.kind} · ${stripLegacyExamSuffix(activeDrill.lessonTitle)}`}
-                          content={`【题干】\n${meta.stem}${meta.passageOrTranscript ? `\n\n【原文 / 录音文本】\n${meta.passageOrTranscript}` : ''}`}
-                          exampleSentence={meta.passageOrTranscript || undefined}
-                          userAnswer={terminalDrillUserAnswer || undefined}
-                          officialExplanation={meta.officialExplanation}
-                          onNotify={onNotify}
-                        />
-                      );
-                    })()}
-                </>
+                  <HydraulicCollapse open={drillSolved} itemKey={activeDrill.drillId}>
+                    {drillSolved &&
+                      (() => {
+                        const meta = extractDrillTutorMeta(activeDrill.drill, skill);
+                        return (
+                          <ContextualTutorDrawer
+                            scene="ielts_review"
+                            trackId="ielts"
+                            baseCefr={hydratedProfile.baseCefr}
+                            contextId={activeDrill.drillId}
+                            title={`${DRILL_KIND_LABELS[activeDrill.drill.kind] || activeDrill.kind} · ${stripLegacyExamSuffix(activeDrill.lessonTitle)}`}
+                            content={`【题干】\n${meta.stem}${meta.passageOrTranscript ? `\n\n【原文 / 录音文本】\n${meta.passageOrTranscript}` : ''}`}
+                            exampleSentence={meta.passageOrTranscript || undefined}
+                            userAnswer={terminalDrillUserAnswer || undefined}
+                            officialExplanation={meta.officialExplanation}
+                            onNotify={onNotify}
+                          />
+                        );
+                      })()}
+                  </HydraulicCollapse>
+                </div>
+                </LiquidMorphBox>
               ) : (
                 <div className="surface-card p-8 rounded-2xl text-center text-xs text-[var(--ink-muted)]">
                   当前筛选条件下暂无题目，点击「全部」查看本科全部真题。

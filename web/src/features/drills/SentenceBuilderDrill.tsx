@@ -7,6 +7,7 @@ export const SentenceBuilderDrill: React.FC<DrillComponentProps<'dual_mode_sente
   drillIndex,
   lessonId,
   attemptNumber = 1,
+  deboxed = false,
   externalKeyboardDetected = false,
   forceKeyboardOnly = false,
   onResult,
@@ -28,6 +29,7 @@ export const SentenceBuilderDrill: React.FC<DrillComponentProps<'dual_mode_sente
       pattern={drill.pattern}
       length={drill.length}
       source={drill.source}
+      deboxed={deboxed}
       externalKeyboardDetected={externalKeyboardDetected}
       forceKeyboardOnly={forceKeyboardOnly}
       onResult={onResult}

@@ -12,8 +12,13 @@ import {
 } from 'lucide-react';
 import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
+import { isSafeQuizKeyEvent } from '../../engine/quizKeyboard';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
-import { openGlobalWordLookup } from '../../engine/wordLookup';
+import {
+  extractSentenceContainingWord,
+  inferLookupSourceLabelFromContext,
+  openGlobalWordLookup,
+} from '../../engine/wordLookup';
 import {
   findEvidenceTokenIndices,
   isEvidenceSelectionMatch,
@@ -46,6 +51,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
   drillIndex,
   lessonId,
   attemptNumber = 1,
+  isActive = true,
   deboxed = false,
   onResult,
 }) => {
@@ -177,6 +183,51 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
 
   const selectedSet = useMemo(() => new Set(selectedIndices), [selectedIndices]);
   const targetSet = useMemo(() => new Set(targetIndices), [targetIndices]);
+
+  const openTokenLookup = (tok: string, el: HTMLElement) => {
+    openGlobalWordLookup(tok, el.getBoundingClientRect(), {
+      contextSentence: extractSentenceContainingWord(drill.passageSnippet, tok),
+      sourceLabel: inferLookupSourceLabelFromContext(el),
+      forbidContextAi: !isJudgeFinal,
+    });
+  };
+
+  const keyActionRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  keyActionRef.current = (e: KeyboardEvent) => {
+    if (isJudgeFinal) return;
+    if (e.key === 'Enter') {
+      if (!isSafeQuizKeyEvent(e, { isEnterAction: true })) return;
+      if (!evidenceLocked && selectedIndices.length > 0) {
+        e.preventDefault();
+        handleConfirmEvidence();
+      } else if (evidenceLocked && judgeStatus === 'retry') {
+        e.preventDefault();
+        setChoice(null);
+        setJudgeStatus('idle');
+        setShowStep1Hint(false);
+      }
+      return;
+    }
+    if (!evidenceLocked || judgeStatus !== 'idle' || !isSafeQuizKeyEvent(e)) return;
+    const upper = e.key.toUpperCase();
+    let optIdx = -1;
+    if (upper === '1' || upper === 'T' || upper === 'Y') optIdx = 0;
+    else if (upper === '2' || upper === 'F' || upper === 'N') optIdx = 1;
+    else if (upper === '3' || upper === 'G') optIdx = 2;
+    const picked = optIdx >= 0 ? polarityOptions[optIdx]?.value : undefined;
+    if (picked) {
+      e.preventDefault();
+      handleSubmitTfng(picked);
+    }
+  };
+
+  useEffect(() => {
+    if (!isActive || isJudgeFinal) return;
+    const onKeyDown = (e: KeyboardEvent) => keyActionRef.current(e);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isActive, isJudgeFinal]);
+
   const outerCls = deboxed
     ? 'space-y-5'
     : 'surface-card rounded-2xl p-5 sm:p-6 space-y-5';
@@ -269,11 +320,14 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
           return (
             <span
               key={`${tok}_${idx}`}
+              role="button"
+              tabIndex={0}
+              aria-pressed={evidenceLocked ? showTarget : isSel || isAnchorStart}
               data-token-idx={idx}
               data-read-token={idx}
               onDoubleClick={(e) => {
                 e.stopPropagation();
-                openGlobalWordLookup(tok, e.currentTarget.getBoundingClientRect());
+                openTokenLookup(tok, e.currentTarget);
               }}
               onPointerDown={() => {
                 if (evidenceLocked) return;
@@ -289,10 +343,20 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
                   setSelectedIndices(makeRange(dragStartRef.current, idx));
                 }
               }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  if (evidenceLocked) {
+                    openTokenLookup(tok, e.currentTarget);
+                  } else {
+                    handleTapWord(idx);
+                  }
+                }
+              }}
               onClick={(e) => {
                 if (evidenceLocked) {
                   e.stopPropagation();
-                  openGlobalWordLookup(tok, e.currentTarget.getBoundingClientRect());
+                  openTokenLookup(tok, e.currentTarget);
                   return;
                 }
                 handleTapWord(idx);

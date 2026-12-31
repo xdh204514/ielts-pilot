@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, RotateCcw, ShieldCheck } from 'lucide-react';
 import { HydraulicCollapse, LiquidMorphBox } from '../../components/FluidMotion';
+import { isSafeQuizKeyEvent } from '../../engine/quizKeyboard';
 import type { DrillResult } from '../../types/curriculum';
 import type {
   DiagnosticQuickCheckStrict,
@@ -268,6 +269,32 @@ export const Stage3LadderPanel: React.FC<Stage3LadderPanelProps> = ({
     queueIndices.length > 0
       ? Math.round(((safeCursor + (currentSettled ? 1 : 0)) / queueIndices.length) * 100)
       : 100;
+
+  const enterCtaRef = useRef<(() => void) | null>(null);
+  enterCtaRef.current =
+    passedScorePct !== null
+      ? (onAdvanceNextStage ?? null)
+      : !needsNoMicFallback && currentSettled
+        ? handleAdvanceItem
+        : null;
+
+  const hasVisibleEnterCta =
+    passedScorePct !== null
+      ? Boolean(onAdvanceNextStage)
+      : !needsNoMicFallback && currentSettled;
+
+  useEffect(() => {
+    if (!hasVisibleEnterCta) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || !isSafeQuizKeyEvent(e, { isEnterAction: true })) return;
+      if (!enterCtaRef.current) return;
+      e.preventDefault();
+      enterCtaRef.current();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [hasVisibleEnterCta]);
+
   return (
     <div data-mastery-stage-panel={String(stageNumber)} className="space-y-5">
       <div className="space-y-2.5 pb-3 border-b border-[var(--border-hairline)]">

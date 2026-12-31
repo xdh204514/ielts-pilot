@@ -4,7 +4,7 @@ import { BookOpen, FilePlus2, Film } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { LiquidMorphBox, SpringUnderlineTabs } from '../../components/FluidMotion';
 import { navigateHash } from '../../app/Router';
-import { db } from '../../db/db';
+import { db, loadV8ImmersionLibrary } from '../../db/db';
 import type { ImmersionArticle } from '../../types/v8';
 import { FAUSA_TOTAL_ACTS, getCachedFausaTotalActs } from '../fausa/fausaStore';
 
@@ -33,6 +33,7 @@ export interface ImmersionStudioViewProps {
   initialSub?: string;
   activeActId?: string;
   onSelectFausaAct: (actId?: string) => void;
+  onSubTitleChange?: (subTitle?: string) => void;
   onNotify: (msg: string) => void;
 }
 
@@ -53,6 +54,7 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
   initialSub,
   activeActId,
   onSelectFausaAct,
+  onSubTitleChange,
   onNotify,
 }) => {
   const [activeTab, setActiveTab] = useState<ImmersionStudioTabId>(() =>
@@ -60,7 +62,36 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
   );
   const [tabDir, setTabDir] = useState<1 | -1>(1);
   const [activeArticle, setActiveArticle] = useState<ImmersionArticle | null>(null);
+  const [libraryArticles, setLibraryArticles] = useState<readonly ImmersionArticle[]>([]);
   const [fausaTotalActs, setFausaTotalActs] = useState<number>(() => getCachedFausaTotalActs());
+
+  useEffect(() => {
+    let alive = true;
+    void loadV8ImmersionLibrary()
+      .then((p) => {
+        if (alive && p?.articles) setLibraryArticles(p.articles);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    onSubTitleChange?.(
+      activeTab === 'articles' && activeArticle
+        ? activeArticle.zhTitle || activeArticle.title
+        : undefined
+    );
+  }, [activeArticle, activeTab, onSubTitleChange]);
+
+  useEffect(() => () => onSubTitleChange?.(undefined), [onSubTitleChange]);
+
+  const nextArticle = useMemo(() => {
+    if (!activeArticle || libraryArticles.length <= 1) return null;
+    const idx = libraryArticles.findIndex((a) => a.articleId === activeArticle.articleId);
+    return idx >= 0 && idx + 1 < libraryArticles.length ? libraryArticles[idx + 1] : null;
+  }, [activeArticle, libraryArticles]);
 
   const fausaProgressRows =
     useLiveQuery(() => db.itemProgress.where('module').equals('fausa').toArray(), []) ?? [];
@@ -89,27 +120,25 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
 
   return (
     <div data-foundation-studio="immersion" className="space-y-5">
-      <div className="overflow-x-auto">
-        <SpringUnderlineTabs
-          items={tabs.map((tab) => {
-            const TabIcon = tab.Icon;
-            return {
-              id: tab.id,
-              label: tab.label,
-              icon: <TabIcon className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />,
-              className: 'whitespace-nowrap tabular-nums',
-              dataAttrs: { 'data-immersion-studio-tab': tab.id },
-            };
-          })}
-          value={activeTab}
-          onChange={(id) => {
-            if (id !== 'articles') setActiveArticle(null);
-            setTabDir(TAB_ORDER.indexOf(id) >= TAB_ORDER.indexOf(activeTab) ? 1 : -1);
-            setActiveTab(id);
-          }}
-          ariaLabel="分级精读与视听馆分区"
-        />
-      </div>
+      <SpringUnderlineTabs
+        items={tabs.map((tab) => {
+          const TabIcon = tab.Icon;
+          return {
+            id: tab.id,
+            label: tab.label,
+            icon: <TabIcon className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />,
+            className: 'whitespace-nowrap tabular-nums',
+            dataAttrs: { 'data-immersion-studio-tab': tab.id },
+          };
+        })}
+        value={activeTab}
+        onChange={(id) => {
+          if (id !== 'articles') setActiveArticle(null);
+          setTabDir(TAB_ORDER.indexOf(id) >= TAB_ORDER.indexOf(activeTab) ? 1 : -1);
+          setActiveTab(id);
+        }}
+        ariaLabel="分级精读与视听馆分区"
+      />
 
       <LiquidMorphBox stageKey={activeTab === 'articles' && activeArticle ? `articles:${activeArticle.articleId ?? 'reader'}` : activeTab} direction={tabDir}>
       {activeTab === 'articles' && (
@@ -117,6 +146,8 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
           {activeArticle ? (
             <ImmersionArticleReader
               article={activeArticle}
+              nextArticleTitle={nextArticle ? nextArticle.zhTitle : undefined}
+              onNextArticle={nextArticle ? () => setActiveArticle(nextArticle) : undefined}
               onBackToLibrary={() => setActiveArticle(null)}
               onNotify={onNotify}
             />

@@ -320,7 +320,7 @@ export const ParagraphMatchingPlayer: React.FC<ParagraphMatchingPlayerProps> = (
             <p className="text-xs text-[var(--ink-muted)]">{activePassage.subtitle}</p>
           </div>
 
-          <div className="space-y-4 font-editorial-serif text-[17px] leading-[1.75] text-[var(--ink-primary)]">
+          <div className="max-w-[68ch] space-y-4 font-editorial-serif text-[17px] leading-[1.75] text-[var(--ink-primary)]">
             {activePassage.paragraphs.map((para) => {
               const isTargetPara =
                 highlightedStatement &&
@@ -519,7 +519,7 @@ export const ParagraphMatchingPlayer: React.FC<ParagraphMatchingPlayerProps> = (
             })}
           </div>
 
-          {!submitted && (
+          {!submitted ? (
             <div className="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-mono tabular-nums text-[var(--ink-muted)]">
                 已定位 {answeredCount} / {totalCount} 题
@@ -528,11 +528,39 @@ export const ParagraphMatchingPlayer: React.FC<ParagraphMatchingPlayerProps> = (
                 type="button"
                 data-matching-submit="true"
                 onClick={() => void handleSubmit()}
-                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm inline-flex items-center gap-1.5 transition active:scale-[0.99]"
+                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm inline-flex items-center gap-1.5 transition-colors"
               >
                 <span>交卷批改并解锁证据句核对</span>
                 <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
               </button>
+            </div>
+          ) : (
+            <div className="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="btn-editorial-secondary min-h-[42px] px-4 py-2 rounded-[10px] text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+              >
+                <RotateCcw className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                <span>重刷本篇</span>
+              </button>
+              {allPassages.length > 1 && (
+                <button
+                  type="button"
+                  data-matching-next-passage="true"
+                  onClick={() => {
+                    const curIdx = allPassages.findIndex(
+                      (p) => p.passageId === activePassage.passageId
+                    );
+                    const nextIdx = (Math.max(0, curIdx) + 1) % allPassages.length;
+                    setSelectedPassageId(allPassages[nextIdx].passageId);
+                  }}
+                  className="min-h-[42px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span>继续下一篇</span>
+                  <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                </button>
+              )}
             </div>
           )}
         </div>

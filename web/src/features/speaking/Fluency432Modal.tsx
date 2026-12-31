@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowRight,
   BarChart3,
   CheckCircle2,
   ChevronDown,
@@ -47,12 +48,14 @@ const PRESETS: Record<
 interface Fluency432ModalProps {
   topic: SpeakingItem;
   existingTakes: SpeakingTakeRecord[];
+  onBackToStudio?: () => void;
   onNotify: (msg: string) => void;
 }
 
 export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
   topic,
   existingTakes,
+  onBackToStudio,
   onNotify,
 }) => {
   const [preset, setPreset] = useState<PresetId>('ielts_compact');
@@ -408,6 +411,23 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+
+        {completedRoundsCount >= 3 && onBackToStudio && (
+          <div className="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-medium text-[var(--status-success)] inline-flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              <span>三轮提速已完成！趁热回到连考录音室正式录制完整模考版。</span>
+            </span>
+            <button
+              type="button"
+              onClick={onBackToStudio}
+              className="min-h-[42px] px-5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span>进入口语连考录音室</span>
+              <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+            </button>
           </div>
         )}
       </div>

@@ -210,7 +210,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
           />
       </header>
 
-      <LiquidMorphBox stageKey={section} direction={tabDir}>
+      <LiquidMorphBox stageKey={section} direction={tabDir} clipExit>
         <div className="space-y-6">
 
       {section === 'due' && (

@@ -282,7 +282,7 @@ export const BeforeAfterCritique: React.FC<BeforeAfterCritiqueProps> = ({
             <div
               key={pt.pointId}
               data-critique-point={idx + 1}
-              className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1.5 transition-[opacity,transform] duration-200 ease-out starting:opacity-0 starting:translate-y-1"
+              className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1.5 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 starting:translate-y-1"
             >
               <div className="flex flex-wrap items-center gap-2 text-[13px]">
                 <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono font-semibold text-[var(--ink-primary)]">

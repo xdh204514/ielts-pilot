@@ -815,6 +815,14 @@ export const WritingView: React.FC<WritingViewProps> = ({
                 promptCollocations={currentPrompt.collocations}
                 lessonId={activeLessonId}
                 onNotify={onNotify}
+                onNextParagraph={
+                  currentPrompt.modelParagraphs.length > 1
+                    ? () =>
+                        setSelectedParaIdx(
+                          (idx) => (idx + 1) % currentPrompt.modelParagraphs.length
+                        )
+                    : undefined
+                }
               />
             </div>
           )}
@@ -1006,7 +1014,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                 </div>
               </div>
 
-              {wordCount >= 20 &&
+              {wordCount >= 60 &&
                 (() => {
                   const localCheck = runLocalWritingCheck({
                     text: essayText,
@@ -1054,18 +1062,24 @@ export const WritingView: React.FC<WritingViewProps> = ({
               {wordCount >= 12 && <LocalGrammarHintsPanel text={essayText} />}
 
               {/* Passive direct links to V8 5 Chinese-Output Redline Clinic Cards (ADR-09 — NEVER auto-injected into Today) */}
-              <div
+              <details
                 data-writing-clinic-links="true"
-                className="pt-3 border-t border-[var(--border-hairline)] text-xs space-y-2"
+                className="group pt-3 border-t border-[var(--border-hairline)] text-xs"
               >
-                <div className="font-medium text-[var(--ink-secondary)] flex items-center gap-1.5">
-                  <FileText
-                    className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                <summary className="list-none cursor-pointer min-h-[36px] py-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] flex items-center justify-between gap-2 select-none [&::-webkit-details-marker]:hidden">
+                  <span className="inline-flex items-center gap-1.5">
+                    <FileText
+                      className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>常见中式写作纠错（按需点开，不打断当前写作）</span>
+                  </span>
+                  <ChevronDown
+                    className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform duration-200 group-open:rotate-180 shrink-0"
                     aria-hidden="true"
                   />
-                  <span>常见中式写作纠错（按需点开，不打断当前写作）：</span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
+                </summary>
+                <div className="pt-2 flex flex-wrap gap-1.5">
                   {[
                     { id: 'atom:clinic:out_tense_passive', label: '1. 时间与主被动' },
                     { id: 'atom:clinic:out_double_verb', label: '2. 一句一谓语' },
@@ -1076,13 +1090,13 @@ export const WritingView: React.FC<WritingViewProps> = ({
                     <a
                       key={c.id}
                       href={`#/clinic/${encodeURIComponent(c.id)}?from=ielts`}
-                      className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] font-medium transition"
+                      className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] font-medium transition-colors"
                     >
                       {c.label}
                     </a>
                   ))}
                 </div>
-              </div>
+              </details>
 
               {wordCount >= 40 && (
                 <div ref={revisionLoopAnchorRef}>
@@ -1114,6 +1128,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                       setEssayText(v2Content);
                       setSaveStatus('一稿 (v1) 与二稿 (v2) 已存档');
                     }}
+                    onOpenArchiveDiff={() => setSubMode('archive')}
                     onNotify={onNotify}
                   />
                 </div>
@@ -1159,22 +1174,43 @@ export const WritingView: React.FC<WritingViewProps> = ({
                     </div>
                   )}
 
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-sm sm:text-base font-semibold text-[var(--status-success)]">
-                      四项写作评分参考 · 预估总分 Band {review.overallBand}
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="px-3 py-1 rounded-[10px] bg-[var(--brand-primary)] text-white font-mono text-[15px] font-semibold tabular-nums shadow-2xs">
+                        Band {review.overallBand}
+                      </span>
+                      <span className="text-sm sm:text-base font-semibold text-[var(--ink-primary)]">
+                        四项写作评分参考 · 预估总分 Band {review.overallBand}
+                      </span>
                     </div>
                     <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-medium">
                       AI 分数仅供参考，误差可能达到 ±1 分
                     </span>
                   </div>
 
-                  <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
-                    <div className="py-3.5 space-y-1.5">
-                      <div className="font-semibold text-[var(--ink-primary)]">
+                  <div className="flex flex-wrap items-center gap-2 font-mono tabular-nums text-xs">
+                    {[
+                      { code: taskType === 'task1' ? 'TA' : 'TR', band: review.trOrTa.band },
+                      { code: 'CC', band: review.cc.band },
+                      { code: 'LR', band: review.lr.band },
+                      { code: 'GRA', band: review.gra.band },
+                    ].map((chip) => (
+                      <span
+                        key={chip.code}
+                        className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--ink-primary)] font-medium"
+                      >
+                        {chip.code} · {chip.band}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-3 border-y border-[var(--border-hairline)]">
+                    <div className="border-l-2 border-[var(--brand-text)] pl-3.5 space-y-1.5">
+                      <div className="text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
                         1. {taskType === 'task1' ? '任务完成度 (TA)' : '审题与任务回应 (TR)'}: Band{' '}
                         {review.trOrTa.band}
                       </div>
-                      <p className="text-[var(--ink-secondary)] leading-relaxed">
+                      <p className="text-[15px] leading-[1.72] text-[var(--ink-secondary)]">
                         {review.trOrTa.comment}
                       </p>
                       {review.trOrTa.evidence && (
@@ -1183,11 +1219,11 @@ export const WritingView: React.FC<WritingViewProps> = ({
                         </p>
                       )}
                     </div>
-                    <div className="py-3.5 space-y-1.5">
-                      <div className="font-semibold text-[var(--ink-primary)]">
+                    <div className="border-l-2 border-[var(--brand-text)] pl-3.5 space-y-1.5">
+                      <div className="text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
                         2. 连贯与衔接 (CC): Band {review.cc.band}
                       </div>
-                      <p className="text-[var(--ink-secondary)] leading-relaxed">
+                      <p className="text-[15px] leading-[1.72] text-[var(--ink-secondary)]">
                         {review.cc.comment}
                       </p>
                       {review.cc.evidence && (
@@ -1196,11 +1232,11 @@ export const WritingView: React.FC<WritingViewProps> = ({
                         </p>
                       )}
                     </div>
-                    <div className="py-3.5 space-y-1.5">
-                      <div className="font-semibold text-[var(--ink-primary)]">
+                    <div className="border-l-2 border-[var(--brand-text)] pl-3.5 space-y-1.5">
+                      <div className="text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
                         3. 词汇丰富度 (LR): Band {review.lr.band}
                       </div>
-                      <p className="text-[var(--ink-secondary)] leading-relaxed">
+                      <p className="text-[15px] leading-[1.72] text-[var(--ink-secondary)]">
                         {review.lr.comment}
                       </p>
                       {review.lr.evidence && (
@@ -1209,11 +1245,11 @@ export const WritingView: React.FC<WritingViewProps> = ({
                         </p>
                       )}
                     </div>
-                    <div className="py-3.5 space-y-1.5">
-                      <div className="font-semibold text-[var(--ink-primary)]">
+                    <div className="border-l-2 border-[var(--brand-text)] pl-3.5 space-y-1.5">
+                      <div className="text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
                         4. 语法多样性与准确性 (GRA): Band {review.gra.band}
                       </div>
-                      <p className="text-[var(--ink-secondary)] leading-relaxed">
+                      <p className="text-[15px] leading-[1.72] text-[var(--ink-secondary)]">
                         {review.gra.comment}
                       </p>
                       {review.gra.evidence && (
