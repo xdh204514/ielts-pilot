@@ -20,11 +20,19 @@
     "clinic_phonetics": "8.0.0-de1ea792e3d8b995",
     "graded_reading": "8.1.0-a17d0fbf8cdff2d1",
     "academic_listening": "v8.2-53fcebac",
-    "sentence_builder": "8.0.0-a60f198b4083ae9e",
+    "sentence_builder": "8.0.0-3d1123201d25d624",
     "immersion_library": "8.0.0-ac8bdcc03c5fee86",
     "track_cet4": "8.0.0-617f7ff4d5f0649e",
     "track_cet6": "8.0.0-4c31f66e166d584f",
-    "track_general": "8.0.0-583a03b5c4d84909"
+    "track_general": "8.0.0-583a03b5c4d84909",
+    "course_catalog_index": "10.0.0-fa7e7a08dd8b1448",
+    "l2_grammar_course": "10.0.0-bc2e84a04c3b97db",
+    "l2_sound_spelling_course": "10.0.0-2efddb2f9ab4b610",
+    "l2_morphology_paraphrase_course": "10.0.0-5349be2de3e091cd",
+    "ielts_listening_course": "10.0.0-599c1a333bdf21e0",
+    "ielts_reading_course": "10.0.0-fae9478814d6a218",
+    "ielts_writing_course": "10.0.0-6b7e92257bde9251",
+    "ielts_speaking_course": "10.0.0-c9cd5e9688ebe9ec"
   },
   "topicTags": [
     {
@@ -587,6 +595,522 @@
       "title": "句子骨架第 12 讲 · 情态委婉推测、虚拟假设与强调倒装",
       "catExemptDim": "grammar",
       "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:grammar_g01",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "五大基本句型与单句单谓语铁律",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:clinic:grammar_g02",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "名词可数/不可数、冠词特指泛指与代词一致",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:grammar_g03",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "介词短语后置“括号剥离法”与远距主谓一致",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:clinic:grammar_g04",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "动词及物/不及物配价铁律与 to do vs doing 宾语分工",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:grammar_g05",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "核心时态体系与时间轴边界",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:clinic:grammar_g06",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "主动与客观被动语态选型及禁被动红线",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:grammar_g07",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "非谓语浓缩器全景（to do / doing / done 判别三步法）",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:grammar_g08",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "句子边界、并列连词（FANBOYS）vs 逻辑副词",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:grammar_g09",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "定语从句拆解与关系词精准选型",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:grammar_g10",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "名词性从句、同位语从句与形式主语 It is...that",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:grammar_g11",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "状语从句逻辑骨架",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:grammar_g12",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "比较结构、倍数差距与程度修饰",
+      "catExemptDim": "grammar",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:grammar_g13",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "学术情态推测梯度与虚拟假设语气"
+    },
+    {
+      "atomId": "atom:clinic:grammar_g14",
+      "domain": "clinic",
+      "group": "l2_grammar_course",
+      "title": "强调句、否定半倒装与 25～35 词多重嵌套长难句总通关"
+    },
+    {
+      "atomId": "atom:clinic:phonetics_p01",
+      "domain": "clinic",
+      "group": "l2_phonetics_course",
+      "title": "音节切分、词重音规律与后缀吸重音铁律",
+      "catExemptDim": "listening",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:phonetics_p02",
+      "domain": "clinic",
+      "group": "l2_phonetics_course",
+      "title": "实词重读与虚词弱读缩约（Schwa /ə/ 听感破冰）",
+      "catExemptDim": "listening",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:phonetics_p03",
+      "domain": "clinic",
+      "group": "l2_phonetics_course",
+      "title": "辅元连读、元元滑音与英音连接 /r/",
+      "catExemptDim": "listening",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:phonetics_p04",
+      "domain": "clinic",
+      "group": "l2_phonetics_course",
+      "title": "爆破音失爆、辅音同化与复合省音",
+      "catExemptDim": "listening",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:phonetics_p05",
+      "domain": "clinic",
+      "group": "l2_phonetics_course",
+      "title": "意群切分（Thought Groups）与英语等时重音节拍",
+      "catExemptDim": "listening",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:phonetics_p06",
+      "domain": "clinic",
+      "group": "l2_phonetics_course",
+      "title": "句子焦点重音核（Nucleus）与升降语调表意",
+      "catExemptDim": "listening",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:spelling_sp01",
+      "domain": "clinic",
+      "group": "l2_spelling_course",
+      "title": "开闭音节 CVC 双写与词尾静音 -e 派生去留铁律",
+      "catExemptDim": "listening",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:spelling_sp02",
+      "domain": "clinic",
+      "group": "l2_spelling_course",
+      "title": "拉丁前缀辅音同化与双辅音边界（ad-/in-/com-/sub-）",
+      "catExemptDim": "listening",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:spelling_sp03",
+      "domain": "clinic",
+      "group": "l2_spelling_course",
+      "title": "历史静音字母拆源与学术易混后缀（-ance/-ence, -able/-ible）",
+      "catExemptDim": "listening",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:clinic:spelling_sp04",
+      "domain": "clinic",
+      "group": "l2_spelling_course",
+      "title": "辅音/元音 + y 派生、ie/ei 规则与学术特殊单复数",
+      "catExemptDim": "listening",
+      "catExemptMinCefr": 3
+    },
+    {
+      "atomId": "atom:vocab:morph_m00",
+      "domain": "vocab",
+      "group": "l2_morphology_course",
+      "title": "英语构词法总纲（词缀方向矩阵、同根双形容词与伪否定避坑）",
+      "catExemptDim": "vocab",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:vocab:para_pm00",
+      "domain": "vocab",
+      "group": "l2_paraphrase_course",
+      "title": "六大同义改写底层机制导学（打通听力/阅读定位与写作换词）",
+      "catExemptDim": "vocab",
+      "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:ielts:listening_il01",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 1 听音落笔基石（一）：数字、金额、英式邮编与人名街道拼读"
+    },
+    {
+      "atomId": "atom:ielts:listening_il02",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 1 听音落笔基石（二）：序数日期、星期月份、单复数与字数红线"
+    },
+    {
+      "atomId": "atom:ielts:listening_il03",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 1 高频场景精听（一）：租房住宿、押金设施与账单条款"
+    },
+    {
+      "atomId": "atom:ielts:listening_il04",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 1 高频场景精听（二）：校园注册、图书馆权限与社团招新"
+    },
+    {
+      "atomId": "atom:ielts:listening_il05",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 1 高频场景精听（三）：旅游预订、交通接驳与行程变更"
+    },
+    {
+      "atomId": "atom:ielts:listening_il06",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 1 高频场景精听（四）：医疗问诊、运动健康评估与保险理赔"
+    },
+    {
+      "atomId": "atom:ielts:listening_il07",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 1 金融银行、求职咨询与生活服务场景精听"
+    },
+    {
+      "atomId": "atom:ielts:listening_il08",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "听力干扰项总纲：自我修正、时态掉包与双人否决雷达"
+    },
+    {
+      "atomId": "atom:ielts:listening_il09",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 2 平面地图方位课：起始锚点复位、同侧紧邻与曲线路口追踪"
+    },
+    {
+      "atomId": "atom:ielts:listening_il10",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "流程图、表格与大纲填空节奏课：横纵表头预判、工序路标与断尾自救"
+    },
+    {
+      "atomId": "atom:ielts:listening_il11",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "听力同义转换核心密码：词汇换装、口语长句释义与语态极性翻转"
+    },
+    {
+      "atomId": "atom:ielts:listening_il12",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 2/3 单选题破局：黄金 30 秒审题与原词重现诱饵排雷"
+    },
+    {
+      "atomId": "atom:ielts:listening_il13",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 2/3 多选与配对破局：时态极性排除剪刀与选项同义速记法"
+    },
+    {
+      "atomId": "atom:ielts:listening_il14",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 3 学术三人研讨：赞同极性、英式委婉质疑与导师反馈追踪"
+    },
+    {
+      "atomId": "atom:ielts:listening_il15",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 4 学术独白（一）：小标题路标词空降、转折预警与词性单复数预判"
+    },
+    {
+      "atomId": "atom:ielts:listening_il16",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 4 学术独白（二）：深度结构改写拆解、连读弱读穿透与抽象学术词填空"
+    },
+    {
+      "atomId": "atom:ielts:listening_il17",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "全卷统筹冲刺：跨区黄金 30 秒抢读、跟丢瞬时止损与终场 120 秒拼写核验"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir01",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "学术阅读同义替换雷达与题干核心逻辑拆解"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir02",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "三级定位锚点体系与顺序/乱序题型作战总表"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir03",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "摘要与笔记填空全形态：原文原词直填 vs 带词库（Word Bank）同义选填"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir04",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "判断题手术刀（一）：事实类 TRUE / FALSE / NOT GIVEN 驳斥边界"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir05",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "判断题手术刀（二）：作者观点类 YES / NO / NOT GIVEN 态度情态与比较陷阱"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir06",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "段落标题配对（List of Headings）：段核转折锁重心与局部细节诱饵剥离"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir07",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "乱序段落细节信息配对（Which paragraph contains...）：抽象题干逆向还原与后置顺扫"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir08",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "人名观点与特征分类配对：全文锚点先圈定与“赞同 vs 批驳”极性甄别"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir09",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "阅读四选一单选（Single MCQ）：四大干扰项模具解剖与态度/主旨题破局"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir10",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "多项选择（Pick TWO）与句首配句尾（Sentence Endings）：并列区间锁与逻辑双筛"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir11",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "平行阅读法（Parallel Reading）：同篇跨题型双轨锚点联动与一遍过章法"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir12",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Passage 3 高阶抽象人文科研长文攻坚：指代链追踪、名词化剥壳与学者立场甄别"
+    },
+    {
+      "atomId": "atom:ielts:reading_ir13",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "雅思阅读全卷 60 分钟配速总纲：15-20-25 时间分配、90 秒止损铁律与终局抢分"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw01",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 1 破局首段改写与高分宏观综述（Overall 铁律：抓极值拐点、禁列孤立数字）"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw02",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 1 动态趋势图（线图/柱图/时间表）：趋势梯度句型、超越拐点与按轨迹分组"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw03",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 1 静态占比图与混合双图（Pie / Table + Mixed Dual Charts）：静态比较与双图切分"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw04",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 1 今昔与规划对比地图题（Maps）：方位坐标系、六大变迁动词与双时间轴时态"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw05",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 1 工业工序与自然循环流程图（Process Diagrams）：客观被动链与跨步衔接"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw06",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 2 审题防跑题红线与学术谨慎语气（锁定限定词范围、根治绝对化断语）"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw07",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 2 主体段四步因果推导链（Claim → 机制拆解 → 去私人化实证 → 扣题回环）"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw08",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 2 观点立场与价值判断类（Agree/Disagree + Positive or Negative Development）"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw09",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 2 双边讨论类（Discuss Both Views & Own Opinion）：客观归因与第三问显性落锤"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw10",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 2 利弊权衡类（Advantages Outweigh Disadvantages）：复数覆盖与显式称重机制"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw11",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 2 报告与混合双问类（纯客观 Causes & Solutions vs 半主观 Two-Part Questions）"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw12",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Task 2 十大高频母题底层逻辑核与高分学术词伙迁移网（告别万能空话模板）"
+    },
+    {
+      "atomId": "atom:ielts:writing_iw13",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "雅思写作 60 分钟配速战略与交卷前 180 秒五大语法硬伤排雷闭环"
+    },
+    {
+      "atomId": "atom:ielts:speaking_is01",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "口语四维评分破误区与 Pronunciation 25% 语调重音核（告别背书腔与过去时漏变）"
+    },
+    {
+      "atomId": "atom:ielts:speaking_is02",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 1 日常快答黄金三句式（直答态度 → 具象细节画面 → 今昔/场景微对比收束）"
+    },
+    {
+      "atomId": "atom:ielts:speaking_is03",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 2 四大母题深拆（一）：人物类（Person — 结识契机 → 一幕具象往事 → 对我的改变与跨题迁移）"
+    },
+    {
+      "atomId": "atom:ielts:speaking_is04",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 2 四大母题深拆（二）：地点与建筑空间类（Place — 五感空间白描 → 亲身活动叙事 → 心境解压落差）"
+    },
+    {
+      "atomId": "atom:ielts:speaking_is05",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 2 四大母题深拆（三）：物品、作品与实用技能类（Object & Skill — 入手痛点 → 真实使用场景 → 长期价值串题）"
+    },
+    {
+      "atomId": "atom:ielts:speaking_is06",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 2 四大母题深拆（四）：事件与经历类（Event — 背景铺垫 → 突发冲突转折 → 解决闭环与时态三叠浪）"
+    },
+    {
+      "atomId": "atom:ielts:speaking_is07",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 3 抽象深度追问（一）：去私人化群体切分法与深层社会动因链（告别“拿表弟举例”降维踩坑）"
+    },
+    {
+      "atomId": "atom:ielts:speaking_is08",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "Part 3 抽象深度追问（二）：口语化利弊让步、代际今昔对比与未来谨慎预测"
+    },
+    {
+      "atomId": "atom:ielts:speaking_is09",
+      "domain": "clinic",
+      "group": "ielts_strategy_course",
+      "title": "考场实战救场缓冲（Buying Time）、地道自我纠错（Self-Repair）与 14 分钟全真模考飞轮"
     }
   ],
   "stats": {
@@ -617,5 +1141,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-d71efad9f797e9af"
+  "version": "8.0.0-c533dd315494780b"
 }

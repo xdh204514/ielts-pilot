@@ -140,7 +140,11 @@ export default defineConfig({
       workbox: {
         // Keep atomic precache ultra-lean (app shell + V8 manifest);
         // large data/dictionary/vocabulary packs use StaleWhileRevalidate runtimeCaching below!
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webmanifest}', 'packs/v8/manifest.json'],
+        globPatterns: [
+          '**/*.{js,css,html,svg,png,ico,woff2,webmanifest}',
+          'packs/v8/manifest.json',
+          'packs/v8/course_catalog_index.json',
+        ],
         globIgnores: ['**/404.html', '**/wasm/**', '**/audio/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,

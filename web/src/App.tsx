@@ -338,6 +338,13 @@ export const App: React.FC = () => {
   const activeTrackId = hydratedProfile.activeTrackId || 'ielts';
   const activeTrack = useMemo(() => getTrackDescriptor(activeTrackId), [activeTrackId]);
   const topDestinations = useMemo(() => buildTopDestinations(activeTrackId), [activeTrackId]);
+  const [headerLabTracksOpen, setHeaderLabTracksOpen] = useState(activeTrackId !== 'ielts');
+
+  useEffect(() => {
+    if (activeTrackId !== 'ielts') {
+      setHeaderLabTracksOpen(true);
+    }
+  }, [activeTrackId]);
   const totalFsrsCardsCount = useLiveQuery(() => db.fsrsCards.count(), []) ?? 0;
   const dueStats = useLiveQuery(
     () => getDueFsrsStats(Date.now()),
@@ -670,6 +677,10 @@ export const App: React.FC = () => {
 
   const handleStartTodayStep = (step: PlaylistStep) => {
     setActiveFlowStepId(step.stepId);
+    if (step.targetHash) {
+      navigateHash(step.targetHash);
+      return;
+    }
     if (step.module === 'fsrs') {
       navigateHash(buildDeckHash({ from: 'today' }));
       return;
@@ -681,7 +692,7 @@ export const App: React.FC = () => {
     if (step.module === 'clinic') {
       navigateHash(
         step.atomId
-          ? buildClinicHash(step.atomId, 'today')
+          ? buildClinicHash(step.atomId, { from: 'today', stage: step.stageIndex })
           : '#/foundation'
       );
       return;
@@ -1012,36 +1023,64 @@ export const App: React.FC = () => {
                     data-header-track-popover="true"
                     className="absolute left-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] p-2 shadow-[var(--shadow-popover)] space-y-1"
                   >
-                    {TRACK_SWITCHER_ORDER.map((tid) => {
-                      const desc = getTrackDescriptor(tid);
-                      const scoreRaw =
-                        hydratedProfile.enrolledTracks?.[tid]?.targetScoreLabel ||
-                        DEFAULT_TRACK_TARGET_SCORES[tid];
-                      const selected = tid === activeTrackId;
+                    {(() => {
+                      const renderTrackOption = (tid: BenchmarkTrackId) => {
+                        const desc = getTrackDescriptor(tid);
+                        const scoreRaw =
+                          hydratedProfile.enrolledTracks?.[tid]?.targetScoreLabel ||
+                          DEFAULT_TRACK_TARGET_SCORES[tid];
+                        const selected = tid === activeTrackId;
+                        return (
+                          <button
+                            key={tid}
+                            type="button"
+                            role="menuitemradio"
+                            aria-checked={selected}
+                            data-header-track-option={tid}
+                            onClick={() => void handleQuickSwitchTrack(tid)}
+                            className={`w-full px-3 py-2 rounded-[10px] text-left text-xs font-medium flex items-center justify-between gap-2 transition ${
+                              selected
+                                ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                                : 'text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]'
+                            }`}
+                          >
+                            <span>{desc.navLabelZh}</span>
+                            <span className="inline-flex items-center gap-1.5 text-[var(--ink-muted)] tabular-nums">
+                              <span>目标 {formatTrackPillScore(tid, scoreRaw)}</span>
+                              {selected && (
+                                <Check
+                                  className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </span>
+                          </button>
+                        );
+                      };
+                      const labIds = TRACK_SWITCHER_ORDER.filter((t) => t !== 'ielts');
                       return (
-                        <button
-                          key={tid}
-                          type="button"
-                          role="menuitemradio"
-                          aria-checked={selected}
-                          data-header-track-option={tid}
-                          onClick={() => void handleQuickSwitchTrack(tid)}
-                          className={`w-full px-3 py-2 rounded-[10px] text-left text-xs font-medium flex items-center justify-between gap-2 transition ${
-                            selected
-                              ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
-                              : 'text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]'
-                          }`}
-                        >
-                          <span>{desc.navLabelZh}</span>
-                          <span className="inline-flex items-center gap-1.5 text-[var(--ink-muted)] tabular-nums">
-                            <span>目标 {formatTrackPillScore(tid, scoreRaw)}</span>
-                            {selected && (
-                              <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
-                            )}
-                          </span>
-                        </button>
+                        <>
+                          {renderTrackOption('ielts')}
+                          <details
+                            data-header-lab-tracks="true"
+                            open={headerLabTracksOpen}
+                            onToggle={(e) => setHeaderLabTracksOpen(e.currentTarget.open)}
+                            className="group rounded-[10px] bg-[var(--surface-inset)]/60 px-1.5 py-1"
+                          >
+                            <summary className="cursor-pointer list-none px-1.5 py-1 flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-secondary)] select-none [&::-webkit-details-marker]:hidden">
+                              <span>其他标尺预览</span>
+                              <ChevronDown
+                                className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
+                                aria-hidden="true"
+                              />
+                            </summary>
+                            <div className="pt-1 space-y-0.5">
+                              {labIds.map((tid) => renderTrackOption(tid))}
+                            </div>
+                          </details>
+                        </>
                       );
-                    })}
+                    })()}
                     <div className="mt-1 px-2.5 py-2 rounded-[10px] bg-[var(--surface-inset)] text-xs leading-4 text-[var(--ink-muted)]">
                       词库与记忆进度跨标尺 100% 共享
                     </div>
@@ -1205,6 +1244,8 @@ export const App: React.FC = () => {
                 course={route.course}
                 sub={route.sub}
                 lesson={route.lesson}
+                unit={route.unit}
+                stage={route.stage}
                 ptab={route.ptab}
                 from={route.from}
                 activeActId={route.actId}
@@ -1233,6 +1274,8 @@ export const App: React.FC = () => {
                 trackId={route.trackId}
                 skill={route.skill}
                 drillId={route.drillId}
+                unit={route.unit}
+                stage={route.stage}
                 profile={profile}
                 useSoftKeyboard={useSoftKeyboard}
                 externalKeyboardDetected={externalKeyboardDetected}

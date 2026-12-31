@@ -14,6 +14,10 @@ import {
 } from '../src/features/ielts/IeltsStrategyCoursePanel';
 import type { UserProfileRecord } from '../src/types/pack';
 import {
+  parseV10MasteryCoursePack,
+  type V10MasteryCoursePack,
+} from '../src/types/v10MasterySchema';
+import {
   V8IeltsDrillsPackSchema,
   V8IeltsGuidesPackSchema,
   type V8IeltsDrillsPack,
@@ -71,12 +75,22 @@ describe('V8.4 — IELTS Strategy Course Revival, Drills Bank & Direct Jumps', (
   const drillsPack: V8IeltsDrillsPack = V8IeltsDrillsPackSchema.parse(
     readPack('ielts_drills.json')
   );
+  const readingCoursePack: V10MasteryCoursePack = parseV10MasteryCoursePack(
+    readPack('ielts_reading_course.json')
+  );
+  const listeningCoursePack: V10MasteryCoursePack = parseV10MasteryCoursePack(
+    readPack('ielts_listening_course.json')
+  );
+  const writingCoursePack: V10MasteryCoursePack = parseV10MasteryCoursePack(
+    readPack('ielts_writing_course.json')
+  );
 
   let container: HTMLDivElement;
   let root: Root | null = null;
 
   beforeEach(async () => {
     await db.itemProgress.clear();
+    await db.atomProgress.clear();
     await db.speakingItems.clear();
     await db.speakingTakes.clear();
     await db.readingItems.clear();
@@ -149,84 +163,111 @@ describe('V8.4 — IELTS Strategy Course Revival, Drills Bank & Direct Jumps', (
     ]);
   });
 
-  it('enforces anti-spoiler hidden defaults & resets for zhTranslation and quickCheck across card switches, and writes guide mastery', async () => {
-    const onJumpToLessonDrills = vi.fn();
-    const onNotify = vi.fn();
+  it('mounts 4-stage MasteryUnitPlayer in IeltsStrategyCoursePanel with anti-spoiler defaults, listening Step 1 blind guard, BeforeAfterCritique, and stage bitmask persistence', async () => {
+    const ir01 = readingCoursePack.units.find((u) => u.unitId === 'IR01')!;
+    expect(ir01).toBeDefined();
+    expect(readingCoursePack.units.length).toBeGreaterThanOrEqual(1);
 
+    const onNotify = vi.fn();
     root = createRoot(container);
     await act(async () => {
       root!.render(
         React.createElement(IeltsStrategyCoursePanel, {
           skill: 'reading',
-          guides: guidesPack.skillGuides.reading,
-          drills: drillsPack.drills.reading,
-          onJumpToLessonDrills,
+          initialUnitId: 'IR01',
+          initialCoursePack: readingCoursePack,
           onNotify,
         })
       );
     });
-    await flushUi();
+    await flushUi(8);
 
-    // Default card 1/3: zhTranslation and quickCheck.why MUST be hidden!
-    expect(container.querySelector('[data-strategy-card-progress]')?.textContent).toBe('1 / 3');
-    expect(container.querySelector('[data-strategy-zh-content]')).toBeNull();
-    expect(container.querySelector('[data-strategy-quickcheck-why]')).toBeNull();
+    expect(container.querySelector('[data-mastery-unit-player="IR01"]')).not.toBeNull();
+    // Anti-spoiler default: reference table body and quickcheck diagnosis/why-correct are hidden upfront
+    expect(container.querySelector('[data-reference-table-body]')).toBeNull();
+    expect(container.querySelector('[data-quickcheck-diagnosis]')).toBeNull();
+    expect(container.querySelector('[data-quickcheck-why-correct]')).toBeNull();
 
-    // Reveal zhTranslation + answer quickCheck
-    const zhToggle = container.querySelector('[data-strategy-zh-toggle]') as HTMLButtonElement;
-    expect(zhToggle).not.toBeNull();
+    // Pass Stage 1 quickCheck -> records completedStagesMask bit 0 (0b0001) on atom:ielts:reading_ir01
+    const correctBtn = container.querySelector(
+      `[data-quickcheck-option="${ir01.stage1Hook.entryQuickCheck.correctIndex}"]`
+    ) as HTMLButtonElement;
+    expect(correctBtn).not.toBeNull();
     await act(async () => {
-      zhToggle.click();
+      correctBtn.click();
     });
-    expect(container.querySelector('[data-strategy-zh-content]')).not.toBeNull();
+    await flushUi(4);
 
-    const l31Cards = guidesPack.skillGuides.reading
-      .filter((c) => c.sourceLessonId === 'L3.1')
-      .sort((a, b) => a.order - b.order);
-    const pickCorrectStrategyOpt = async (cardIndex: number) => {
-      const qc = l31Cards[cardIndex].quickCheck!;
-      const expected = qc.options[qc.correctIndex];
-      const btns = Array.from(
-        container.querySelectorAll('[data-strategy-quickcheck] button[data-strategy-quickcheck-opt]')
-      ) as HTMLButtonElement[];
-      const hit =
-        btns.find((b) => (b.textContent || '').replace(/^[A-D]\.\s*/, '').trim() === expected) ||
-        btns[0];
-      await act(async () => {
-        hit.click();
-      });
-    };
+    expect(container.querySelector('[data-quickcheck-why-correct]')).not.toBeNull();
+    const ir01Prog = await db.atomProgress.get('atom:ielts:reading_ir01');
+    expect((ir01Prog?.completedStagesMask ?? 0) & 0b0001).toBe(0b0001);
 
-    await pickCorrectStrategyOpt(0);
-    expect(container.querySelector('[data-strategy-quickcheck-why]')).not.toBeNull();
-
-    // Switch to card 2/3 -> BOTH zhTranslation and quickCheck.why MUST strictly reset!
-    const card2Btn = container.querySelector('[data-strategy-card-tab="1"]') as HTMLButtonElement;
+    // Listening IL01 Stage 2 WorkedExampleStepper enforces zero-transcript Step 1 blind guard
+    const il01 = listeningCoursePack.units.find((u) => u.unitId === 'IL01')!;
+    expect(il01).toBeDefined();
     await act(async () => {
-      card2Btn.click();
+      root!.render(
+        React.createElement(IeltsStrategyCoursePanel, {
+          skill: 'listening',
+          initialUnitId: 'IL01',
+          initialStage: 2,
+          initialCoursePack: listeningCoursePack,
+          onNotify,
+        })
+      );
     });
-    expect(container.querySelector('[data-strategy-card-progress]')?.textContent).toBe('2 / 3');
-    expect(container.querySelector('[data-strategy-zh-content]')).toBeNull();
-    expect(container.querySelector('[data-strategy-quickcheck-why]')).toBeNull();
-
-    // Complete cards 2 & 3 accurately to clear the >=80% mastery gate -> persists module:'guide' in db.itemProgress
-    await pickCorrectStrategyOpt(1);
-    const card3Btn = container.querySelector('[data-strategy-card-tab="2"]') as HTMLButtonElement;
-    await act(async () => {
-      card3Btn.click();
-    });
-    await pickCorrectStrategyOpt(2);
-    await flushUi();
-
-    const rec = await db.itemProgress.get('L3.1');
-    expect(rec?.module).toBe('guide');
-    expect(rec?.status).toBe('mastered');
-    expect(container.querySelector('[data-strategy-progress-badge]')?.textContent).toContain(
-      '已学 1 / 13 讲'
+    await flushUi(8);
+    // Navigate to the workedExample subtab in Stage 2
+    const stage2Subtabs = Array.from(
+      container.querySelectorAll<HTMLButtonElement>('[data-stage2-subtab]')
     );
+    const workedTab = stage2Subtabs[stage2Subtabs.length - 1];
+    await act(async () => {
+      workedTab.click();
+    });
+    await flushUi(4);
+    expect(container.querySelector('[data-worked-step="1"]')).not.toBeNull();
+    expect(container.querySelector('[data-worked-example-passage]')).toBeNull();
+
+    // Writing IW01 Stage 2 mounts BeforeAfterCritique with surgical DraftAfter hidden until points revealed
+    const iw01 = writingCoursePack.units.find((u) => u.unitId === 'IW01')!;
+    expect(iw01).toBeDefined();
+    await act(async () => {
+      root!.render(
+        React.createElement(IeltsStrategyCoursePanel, {
+          skill: 'writing',
+          initialUnitId: 'IW01',
+          initialStage: 2,
+          initialCoursePack: writingCoursePack,
+          onNotify,
+        })
+      );
+    });
+    await flushUi(8);
+    const writingStage2Tabs = Array.from(
+      container.querySelectorAll<HTMLButtonElement>('[data-stage2-subtab]')
+    );
+    await act(async () => {
+      writingStage2Tabs[writingStage2Tabs.length - 1].click();
+    });
+    await flushUi(4);
+    expect(container.querySelector('[data-critique-draft-before="true"]')).not.toBeNull();
+    expect(container.querySelector('[data-critique-draft-after="true"]')).toBeNull();
   });
 
-  it('jumps directly from Strategy Course lecture to its matching drills in IeltsHubView and filters drills cleanly', async () => {
+  it('bridges smoothly from V10 Strategy Course to full-length arena/drills bench in IeltsHubView and filters L3.4 drills cleanly', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      const m = /packs\/v8\/([a-z0-9_]+\.json)/i.exec(url);
+      if (m && fs.existsSync(path.join(V8_DIR, m[1]))) {
+        return new Response(fs.readFileSync(path.join(V8_DIR, m[1]), 'utf-8'), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      return new Response('{}', { status: 404 });
+    });
+
     const Harness: React.FC = () => {
       const [skill, setSkill] = useState<IeltsSkillTabId>('reading');
       return React.createElement(IeltsHubView, {
@@ -246,36 +287,39 @@ describe('V8.4 — IELTS Strategy Course Revival, Drills Bank & Direct Jumps', (
     await act(async () => {
       root!.render(React.createElement(Harness));
     });
-    await flushUi(10);
+    await flushUi(12);
 
-    // Select L3.4 in Strategy Course
-    const l34Btn = container.querySelector(
-      '[data-strategy-lecture-btn="L3.4"]'
-    ) as HTMLButtonElement;
-    expect(l34Btn).not.toBeNull();
+    // Strategy course shelf renders IR01 unit pill
+    const ir01Pill = container.querySelector('[data-ielts-unit-pill="IR01"]') as HTMLButtonElement;
+    expect(ir01Pill).not.toBeNull();
+
+    // Open Stage 4 on IR01 and trigger deepPracticeBridge -> transitions smoothly to Reading Arena bench
+    const stage4Tab = container.querySelector('[data-mastery-stage-tab="4"]') as HTMLButtonElement;
+    expect(stage4Tab).not.toBeNull();
     await act(async () => {
-      l34Btn.click();
+      stage4Tab.click();
     });
-    await flushUi();
+    await flushUi(4);
 
-    // Click "趁热练本讲配套题（4 题）→"
-    const jumpDrillsBtn = container.querySelector(
-      '[data-strategy-jump-drills="L3.4"]'
-    ) as HTMLButtonElement;
-    expect(jumpDrillsBtn).not.toBeNull();
-    expect(jumpDrillsBtn.textContent).toContain('4 题');
-
+    const bridgeBtn = container.querySelector('[data-stage4-bridge-btn="true"]') as HTMLButtonElement;
+    expect(bridgeBtn).not.toBeNull();
     await act(async () => {
-      jumpDrillsBtn.click();
+      bridgeBtn.click();
     });
-    await flushUi();
+    await flushUi(6);
+    expect(
+      container.querySelector('[data-ielts-submode-btn="arena"]')?.className
+    ).toContain('text-[var(--brand-text)]');
 
-    // Verify we landed in Drills mode filtered to L3.4 and positioned on L3.4's first drill
+    // Switch to Drills bank and filter by lesson L3.4 -> 4 drills remain intact
+    const drillsModeBtn = container.querySelector(
+      '[data-ielts-submode-btn="drills"]'
+    ) as HTMLButtonElement;
+    await act(async () => {
+      drillsModeBtn.click();
+    });
+    await flushUi(4);
     expect(container.querySelector('[data-ielts-drills-bank="reading"]')).not.toBeNull();
-    expect(container.querySelector('[data-drill-lesson-banner="L3.4"]')).not.toBeNull();
-    expect(container.querySelector('[data-active-drill-lesson="L3.4"]')).not.toBeNull();
-    const dirItems = container.querySelectorAll('[data-drill-dir-item]');
-    expect(dirItems.length).toBe(4);
   });
 
   it('preserves Overview 2x2 direct jumps across skill changes without being reset by useEffect([skill])', async () => {

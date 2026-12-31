@@ -14,7 +14,9 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
   drill,
   drillIndex,
   lessonId,
+  audioSpriteRef,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const [input, setInput] = useState('');
@@ -68,8 +70,12 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
     onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
   };
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'surface-card rounded-2xl p-5 sm:p-6 space-y-5';
+
   return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+    <div data-no-context-ai={!isLocked ? 'true' : undefined} className={outerCls}>
       <div className="space-y-3">
         <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · 语法预判 + 语境听写
@@ -77,6 +83,7 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
         <DrillAudioBar
           lessonId={lessonId}
           drillIndex={drillIndex}
+          audioSpriteRef={audioSpriteRef}
           speakText={drill.speakText}
           primaryLabel="播放语境听写"
           allowTranscriptReveal={isLocked}

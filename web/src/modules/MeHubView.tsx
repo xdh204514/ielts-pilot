@@ -214,7 +214,12 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
   );
 
   const masteredAtomsCount = useMemo(
-    () => atomRows.filter((a) => a.status === 'mastered' || a.status === 'exempt_by_cat').length,
+    () =>
+      atomRows.filter(
+        (a) =>
+          !a.atomId.startsWith('atom:ielts:') &&
+          (a.status === 'mastered' || a.status === 'exempt_by_cat')
+      ).length,
     [atomRows]
   );
 

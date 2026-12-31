@@ -3,20 +3,20 @@ import { jsonrepair } from 'jsonrepair';
 import { z } from 'zod';
 import { setCachedTtsSourceMode } from '../engine/ttsProviders';
 import { getCloudAuthSession } from '../sync/authClient';
-import { ExternalResourceBookmarkSchema } from '../types/curriculum';
-import type {
-  AudioBlobRecord,
-  ByocDocumentRecord,
-  DailyActivityShardRecord,
-  ExamAttemptRecord,
-  FsrsCardRecord,
-  ItemProgressRecord,
-  MistakeEventRecord,
-  ReviewLogRecord,
-  SpeakingSessionRecord,
-  SpeakingTakeRecord,
-  UserProfileRecord,
-  WritingDraftRecord,
+import {
+  ExternalResourceBookmarkSchema,
+  type AudioBlobRecord,
+  type ByocDocumentRecord,
+  type DailyActivityShardRecord,
+  type ExamAttemptRecord,
+  type FsrsCardRecord,
+  type ItemProgressRecord,
+  type MistakeEventRecord,
+  type ReviewLogRecord,
+  type SpeakingSessionRecord,
+  type SpeakingTakeRecord,
+  type UserProfileRecord,
+  type WritingDraftRecord,
 } from '../types/pack';
 import {
   AtomProgressRecordSchema,
@@ -41,7 +41,11 @@ import {
   type AtomProgressRecord,
   type TimeMachineSnapshotRecord,
   type VocabScreeningRecord,
-} from '../types/v8';
+} from '../types/v8Entities';
+import {
+  ensureMasteryRuleVariantsForAtom,
+  mergeAtomProgress,
+} from './atomStore';
 import {
   aggregateDailyActivityForDay,
   db,
@@ -474,6 +478,7 @@ export async function applyValidatedBackupV8(
   let takesRestored = 0;
   let draftsRestored = 0;
   let bookmarksRestored = 0;
+  const newlyMasteredV10Atoms: string[] = [];
 
   await db.transaction(
     'rw',
@@ -789,13 +794,20 @@ export async function applyValidatedBackupV8(
         const toPut: AtomProgressRecord[] = [];
         for (const inc of snap.atomProgress) {
           const ex = curMap.get(inc.atomId);
-          const incTs = inc.updatedAt ?? inc.lastPracticedAt ?? 0;
-          const locTs = ex ? (ex.updatedAt ?? ex.lastPracticedAt ?? 0) : -1;
-          if (!ex || incTs > locTs) {
-            toPut.push({
-              ...inc,
-              updatedAt: inc.updatedAt ?? inc.lastPracticedAt ?? snap.exportedAt,
-            });
+          const normalizedInc: AtomProgressRecord = {
+            ...inc,
+            updatedAt: inc.updatedAt ?? inc.lastPracticedAt ?? snap.exportedAt,
+          };
+          const merged = mergeAtomProgress(ex, normalizedInc);
+          if (merged.shouldWrite) {
+            toPut.push(merged.record);
+            curMap.set(inc.atomId, merged.record);
+          }
+          if (
+            merged.newlyMastered &&
+            (merged.record.completedStagesMask ?? 0) === 0b1111
+          ) {
+            newlyMasteredV10Atoms.push(merged.record.atomId);
           }
         }
         if (toPut.length > 0) await db.atomProgress.bulkPut(toPut);
@@ -933,6 +945,10 @@ export async function applyValidatedBackupV8(
       }
     }
   );
+
+  for (const id of newlyMasteredV10Atoms) {
+    void ensureMasteryRuleVariantsForAtom(id);
+  }
 
   return {
     mode,

@@ -5,7 +5,8 @@ import { stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
 import { shuffleArray, shuffleOptions } from '../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
-import type { DrillResult, ScaffoldedDrill } from '../../types/curriculum';
+import type { AudioSpriteRef, DrillResult, ScaffoldedDrill } from '../../types/curriculum';
+import type { ErrorTag } from '../../types/pack';
 import { DrillAudioBar } from './DrillAudioBar';
 
 type McqDrillUnion = Extract<ScaffoldedDrill, { kind: 'mcq_single' | 'mcq_multi' }>;
@@ -14,7 +15,9 @@ interface McqDrillProps {
   drill: McqDrillUnion;
   drillIndex: number;
   lessonId: string;
+  audioSpriteRef?: AudioSpriteRef;
   attemptNumber?: number;
+  deboxed?: boolean;
   onResult: (result: DrillResult) => void;
 }
 
@@ -24,7 +27,9 @@ export const McqDrill: React.FC<McqDrillProps> = ({
   drill,
   drillIndex,
   lessonId,
+  audioSpriteRef,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const [singleChoices, setSingleChoices] = useState<Record<number, number>>({});
@@ -57,6 +62,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
         ...q,
         displayOptions: sh.options,
         displayCorrectIndex: sh.correctIndex,
+        rawIndices: sh.map,
       };
     });
   }, [drill, lessonId, drillIndex, attemptNumber]);
@@ -80,7 +86,24 @@ export const McqDrill: React.FC<McqDrillProps> = ({
   }, [drill, lessonId, drillIndex, attemptNumber]);
 
   const isFinal = status === 'solved' || status === 'revealed';
-  const hasAudio = Boolean(drill.audioScript && drill.audioScript.length > 0);
+  const hasAudio = Boolean(
+    (drill.audioScript && drill.audioScript.length > 0) || audioSpriteRef
+  );
+
+  const collectDiagnosticTagsForPicks = (): ErrorTag[] => {
+    if (drill.kind !== 'mcq_single') return [];
+    const tags: ErrorTag[] = [];
+    preparedSingle.forEach((q, idx) => {
+      const picked = singleChoices[idx];
+      if (picked === undefined || picked === q.displayCorrectIndex) return;
+      const rawIdx = q.rawIndices[picked];
+      const diag = (q.distractorDiagnoses || []).find((d) => d.optionIndex === rawIdx);
+      if (diag?.errorTag && !tags.includes(diag.errorTag)) {
+        tags.push(diag.errorTag);
+      }
+    });
+    return tags;
+  };
 
   const canSubmit =
     drill.kind === 'mcq_single'
@@ -120,12 +143,27 @@ export const McqDrill: React.FC<McqDrillProps> = ({
     }
 
     playErrorThud();
+    const diagnosticErrorTags = collectDiagnosticTagsForPicks();
     if (nextAttempts >= 2) {
       setStatus('revealed');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
+      onResult({
+        correct: false,
+        attempts: nextAttempts,
+        hintsUsed: 0,
+        revealed: true,
+        userAnswer,
+        ...(diagnosticErrorTags.length > 0 ? { diagnosticErrorTags } : {}),
+      });
     } else {
       setStatus('retry');
-      onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: false, userAnswer });
+      onResult({
+        correct: false,
+        attempts: nextAttempts,
+        hintsUsed: 0,
+        revealed: false,
+        userAnswer,
+        ...(diagnosticErrorTags.length > 0 ? { diagnosticErrorTags } : {}),
+      });
     }
   };
 
@@ -154,13 +192,25 @@ export const McqDrill: React.FC<McqDrillProps> = ({
         : (preparedMulti
             ? multiPicked.map((idx) => preparedMulti.options[idx] || '?').join(' + ')
             : '') || '(放弃未选)';
+    const diagnosticErrorTags = collectDiagnosticTagsForPicks();
     setAttempts(nextAttempts);
     setStatus('revealed');
-    onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
+    onResult({
+      correct: false,
+      attempts: nextAttempts,
+      hintsUsed: 0,
+      revealed: true,
+      userAnswer,
+      ...(diagnosticErrorTags.length > 0 ? { diagnosticErrorTags } : {}),
+    });
   };
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'surface-card rounded-2xl p-5 sm:p-6 space-y-5';
+
   return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+    <div data-no-context-ai={!isFinal ? 'true' : undefined} className={outerCls}>
       <div className="space-y-3">
         <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · {drill.title}
@@ -169,6 +219,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
           <DrillAudioBar
             lessonId={lessonId}
             drillIndex={drillIndex}
+            audioSpriteRef={audioSpriteRef}
             audioScript={drill.audioScript}
             primaryLabel="播放多人对话"
             allowTranscriptReveal={isFinal}
@@ -176,7 +227,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
         )}
       </div>
 
-      {drill.passage && (
+      {(!hasAudio || isFinal) && drill.passage && (
         <div className="pb-5 border-b border-[var(--border-hairline)] font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)]">
           <LookupText text={drill.passage} />
         </div>
@@ -268,6 +319,31 @@ export const McqDrill: React.FC<McqDrillProps> = ({
                     );
                   })}
                 </div>
+
+                {(status === 'retry' || isFinal) &&
+                  picked !== undefined &&
+                  picked !== q.displayCorrectIndex &&
+                  (() => {
+                    const rawPickedIdx = q.rawIndices[picked];
+                    const matchedDiag = (q.distractorDiagnoses || []).find(
+                      (d) => d.optionIndex === rawPickedIdx
+                    );
+                    if (!matchedDiag) return null;
+                    return (
+                      <div
+                        data-mcq-option-diagnosis={qIdx}
+                        className="mt-3 border-l-2 border-[var(--status-danger)] pl-4 py-1 space-y-1"
+                      >
+                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-danger)]">
+                          <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                          <span>错选干扰项病因诊断</span>
+                        </div>
+                        <p className="text-sm leading-relaxed text-[var(--ink-primary)]">
+                          <LookupText text={matchedDiag.diagnosisZh} />
+                        </p>
+                      </div>
+                    );
+                  })()}
 
                 {isFinal && (
                   <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">

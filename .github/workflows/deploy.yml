@@ -23,14 +23,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build starter_public.json, reading_vocab_core.json, V8 packs & V9 multi-track packs
+      - name: Build starter_public.json, reading_vocab_core.json, V8 packs, V9 multi-track packs & V10 mastery courses
         run: |
           python3 scripts/build_starter_pack.py
           python3 scripts/build_v8_packs.py
           python3 scripts/build_benchmark_packs.py
+          python3 scripts/build_v10_mastery_courses.py --assemble-all --strict-78
           git diff --exit-code web/public/packs
 
-      - name: Run V8/V9 content linter & quality system tests
+      - name: Run V8/V9/V10 content linter & quality system tests
         run: |
           python3 scripts/lint_content.py
           python3 -m unittest scripts/resources/quality/test_quality_system.py scripts/resources/quality/test_pipeline.py
@@ -42,10 +43,17 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
-      - name: Install dependencies, typecheck, run Vitest suite & build PWA
+      - name: Install dependencies in web
+        working-directory: ./web
+        run: npm ci
+
+      - name: Verify V10 mastery packs & Automattic Harper en-GB grammar gate
+        run: |
+          python3 scripts/build_v10_mastery_courses.py --verify-only --strict-78 --require-harper
+
+      - name: Typecheck, run Vitest suite & build PWA
         working-directory: ./web
         run: |
-          npm ci
           npm run typecheck
           npm test
           npm run build

@@ -10,7 +10,18 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const toolsRoot = path.resolve(__dirname, '../fetch/tools/node_modules/harper.js/dist');
+const candidateToolsRoots = [
+  path.resolve(__dirname, '../fetch/tools/node_modules/harper.js/dist'),
+  path.resolve(__dirname, '../../../web/node_modules/harper.js/dist'),
+];
+const toolsRoot = candidateToolsRoots.find((dir) =>
+  fs.existsSync(path.join(dir, 'index.js'))
+);
+if (!toolsRoot) {
+  throw new Error(
+    `harper.js/dist not found in any candidate path: ${candidateToolsRoots.join(', ')}`
+  );
+}
 const exemptionsPath = path.resolve(__dirname, 'harper_exemptions.json');
 
 const { LocalLinter, Dialect } = await import(pathToFileURL(path.join(toolsRoot, 'index.js')).href);

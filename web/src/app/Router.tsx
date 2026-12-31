@@ -1,4 +1,10 @@
 import { useEffect, useState } from 'react';
+import {
+  normalizeCanonicalUnitId,
+  resolveAtomRouteTarget,
+  resolveLegacyLessonToUnitId,
+  type MasteryStageIndex,
+} from '../engine/courseCatalogResolver';
 import { isValidBenchmarkTrackId, type SkillSlotId } from '../tracks/registry';
 import type { BenchmarkTrackId } from '../types/pack';
 
@@ -67,6 +73,8 @@ export type AppRoute =
       course?: FoundationStudioId;
       sub?: string;
       lesson?: string;
+      unit?: string;
+      stage?: MasteryStageIndex;
       ptab?: PhoneticsSubTabId;
       actId?: string;
       from?: PracticeOriginId;
@@ -76,6 +84,8 @@ export type AppRoute =
       trackId: BenchmarkTrackId;
       skill: BenchmarkSkillTabId;
       drillId?: string;
+      unit?: string;
+      stage?: MasteryStageIndex;
     }
   | {
       top: 'review';
@@ -400,13 +410,38 @@ export function resolveFoundationStudioTarget(params: {
   return null;
 }
 
+function isV10CourseAtomId(atomId?: string | null): boolean {
+  const a = (atomId || '').trim();
+  return (
+    a.startsWith('atom:root:') ||
+    /^atom:(?:ielts:(?:listening_il|reading_ir|writing_iw|speaking_is)|clinic:(?:grammar_g|phonetics_p|spelling_sp)|vocab:(?:morph_m|para_pm))\d\d$/i.test(
+      a
+    )
+  );
+}
+
+function parseMasteryStage(raw?: string | number | null): MasteryStageIndex | undefined {
+  const n = raw == null || raw === '' ? 0 : +raw;
+  return n === 1 || n === 2 || n === 3 || n === 4 ? n : undefined;
+}
+
+function normalizeExplicitUnitParam(raw?: string | null): string | undefined {
+  const s = (raw || '').trim();
+  if (!s) return undefined;
+  return normalizeCanonicalUnitId(s) || (s.startsWith('root:') ? s : s);
+}
+
 export function buildBenchmarkHash(
   trackId: BenchmarkTrackId,
   skill: BenchmarkSkillTabId = 'overview',
-  params?: { drillId?: string }
+  params?: { drillId?: string; unit?: string; stage?: number }
 ): string {
   const qs = new URLSearchParams();
   if (params?.drillId) qs.set('drillId', params.drillId);
+  const unit = normalizeExplicitUnitParam(params?.unit);
+  if (unit) qs.set('unit', unit);
+  const stage = parseMasteryStage(params?.stage);
+  if (stage) qs.set('stage', String(stage));
   const qStr = qs.toString();
   return `#/benchmark/${trackId}/${skill}${qStr ? `?${qStr}` : ''}`;
 }
@@ -482,6 +517,8 @@ export function buildFoundationCourseHash(
   params?: {
     sub?: string;
     lesson?: string;
+    unit?: string;
+    stage?: number;
     ptab?: PhoneticsSubTabId;
     actId?: string;
     from?: PracticeOriginId;
@@ -510,6 +547,10 @@ export function buildFoundationCourseHash(
   const qs = new URLSearchParams();
   if (resolved.sub) qs.set('sub', resolved.sub);
   if (resolved.lesson) qs.set('lesson', resolved.lesson);
+  const unit = normalizeExplicitUnitParam(params?.unit);
+  if (unit) qs.set('unit', unit);
+  const stage = parseMasteryStage(params?.stage);
+  if (stage) qs.set('stage', String(stage));
   if (resolved.ptab) qs.set('ptab', resolved.ptab);
   if (params?.from) qs.set('from', params.from);
   const qStr = qs.toString();
@@ -518,11 +559,36 @@ export function buildFoundationCourseHash(
 
 export const buildFoundationStudioHash = buildFoundationCourseHash;
 
+export interface BuildClinicHashOptions {
+  from?: PracticeOriginId;
+  ieltsSkill?: IeltsSkillTabId;
+  stage?: number;
+}
+
 export function buildClinicHash(
   atomId: string,
-  from?: PracticeOriginId,
-  ieltsSkill?: IeltsSkillTabId
+  fromOrOpts?: PracticeOriginId | BuildClinicHashOptions,
+  ieltsSkillArg?: IeltsSkillTabId
 ): string {
+  const opts: BuildClinicHashOptions =
+    typeof fromOrOpts === 'string'
+      ? { from: fromOrOpts, ieltsSkill: ieltsSkillArg }
+      : fromOrOpts || { ieltsSkill: ieltsSkillArg };
+  const { from, ieltsSkill, stage } = opts;
+
+  // V10 course & root atoms route directly to their Unified Studio or IELTS Strategy Course `?unit=...` hash
+  if (atomId === 'atom:vocab:paraphrase_bank') {
+    return buildFoundationCourseHash('vocab', { sub: 'paraphrase', from });
+  }
+  if (isV10CourseAtomId(atomId)) {
+    const target = resolveAtomRouteTarget(atomId, parseMasteryStage(stage));
+    if (target) {
+      return from && target.hash.startsWith('#/foundation/')
+        ? `${target.hash}&from=${from}`
+        : target.hash;
+    }
+  }
+
   // Syntax atoms (`atom:syntax:s100_l1..l6`) live in HundredSentencesView, never AtomUnitPlayer
   if (atomId.startsWith('atom:syntax:')) {
     return buildPracticeHash({
@@ -534,13 +600,14 @@ export function buildClinicHash(
   // Syntax spine micro-courses (`atom:clinic:spine_*`) live in Grammar Studio
   if (atomId.startsWith('atom:clinic:spine_')) {
     const lesson = spineAtomIdToLessonId(atomId);
-    return buildFoundationCourseHash('grammar', { sub: 'spine', lesson, from });
+    return buildFoundationCourseHash('grammar', { sub: 'spine', lesson, stage, from });
   }
   // Phonetics clinic atoms (`atom:clinic:phonetics_*`) live in Sound & Spelling Studio
   if (atomId === 'atom:clinic:phonetics_l1_1') {
     return buildFoundationCourseHash('sound_spelling', {
       sub: 'connected',
       ptab: 'connected',
+      stage,
       from,
     });
   }
@@ -557,6 +624,8 @@ export function buildClinicHash(
   const qs = new URLSearchParams();
   if (from) qs.set('from', from);
   if (ieltsSkill && VALID_IELTS_SKILLS.has(ieltsSkill)) qs.set('skill', ieltsSkill);
+  const parsedStage = parseMasteryStage(stage);
+  if (parsedStage) qs.set('stage', String(parsedStage));
   const qStr = qs.toString();
   return `#/clinic/${encodeURIComponent(atomId)}${qStr ? `?${qStr}` : ''}`;
 }
@@ -637,6 +706,8 @@ export function parseHashRoute(rawHash: string): AppRoute {
   if (head === 'foundation') {
     const sub = params.get('sub') || undefined;
     const lesson = params.get('lesson') || undefined;
+    const explicitUnit = normalizeExplicitUnitParam(params.get('unit'));
+    const stage = parseMasteryStage(params.get('stage'));
     const ptabRaw = params.get('ptab');
     const ptab: PhoneticsSubTabId | undefined =
       ptabRaw && VALID_PHONETICS_TABS.has(ptabRaw as PhoneticsSubTabId)
@@ -653,6 +724,9 @@ export function parseHashRoute(rawHash: string): AppRoute {
         ptab,
       });
       if (resolved) {
+        const unit =
+          explicitUnit ||
+          (resolved.lesson ? resolveLegacyLessonToUnitId(resolved.lesson) : undefined);
         return {
           top: 'foundation',
           tab: resolved.tab,
@@ -660,6 +734,8 @@ export function parseHashRoute(rawHash: string): AppRoute {
           course: resolved.studio,
           sub: resolved.sub,
           ...(resolved.lesson ? { lesson: resolved.lesson } : {}),
+          ...(unit ? { unit } : {}),
+          ...(stage ? { stage } : {}),
           ...(resolved.ptab ? { ptab: resolved.ptab } : {}),
           actId: resolved.actId,
           ...(from ? { from } : {}),
@@ -667,6 +743,8 @@ export function parseHashRoute(rawHash: string): AppRoute {
       }
     }
 
+    const fallbackUnit =
+      explicitUnit || (lesson ? resolveLegacyLessonToUnitId(lesson) : undefined);
     // Bare #/foundation -> 5-Studio Foundation Hub Lobby
     return {
       top: 'foundation',
@@ -675,30 +753,35 @@ export function parseHashRoute(rawHash: string): AppRoute {
       course: undefined,
       sub,
       ...(lesson ? { lesson } : {}),
+      ...(fallbackUnit ? { unit: fallbackUnit } : {}),
+      ...(stage ? { stage } : {}),
       ...(ptab ? { ptab } : {}),
       actId: undefined,
       ...(from ? { from } : {}),
     };
   }
 
-  if (head === 'benchmark') {
-    const trackId: BenchmarkTrackId = isValidBenchmarkTrackId(segs[1]) ? segs[1] : 'ielts';
+  if (head === 'benchmark' || head === 'ielts') {
+    const isBench = head === 'benchmark';
+    const trackId: BenchmarkTrackId =
+      isBench && isValidBenchmarkTrackId(segs[1]) ? segs[1] : 'ielts';
+    const skSeg = isBench ? segs[2] : segs[1];
+    const validSet = isBench ? VALID_BENCHMARK_SKILLS : VALID_IELTS_SKILLS;
     const skill: BenchmarkSkillTabId =
-      segs[2] && VALID_BENCHMARK_SKILLS.has(segs[2] as BenchmarkSkillTabId)
-        ? (segs[2] as BenchmarkSkillTabId)
-        : 'overview';
+      skSeg && validSet.has(skSeg as never) ? (skSeg as BenchmarkSkillTabId) : 'overview';
     const drillId = params.get('drillId') || undefined;
-    return { top: 'benchmark', trackId, skill, drillId };
-  }
-
-  // Seamless V8 -> V9 legacy `#/ielts/:skill` mapping to canonical `#/benchmark/ielts/:skill`
-  if (head === 'ielts') {
-    const skill: BenchmarkSkillTabId =
-      segs[1] && VALID_IELTS_SKILLS.has(segs[1] as IeltsSkillTabId)
-        ? (segs[1] as IeltsSkillTabId)
-        : 'overview';
-    const drillId = params.get('drillId') || undefined;
-    return { top: 'benchmark', trackId: 'ielts', skill, drillId };
+    const unit =
+      normalizeExplicitUnitParam(params.get('unit')) ||
+      (params.get('lesson') ? resolveLegacyLessonToUnitId(params.get('lesson')) : undefined);
+    const stage = parseMasteryStage(params.get('stage'));
+    return {
+      top: 'benchmark',
+      trackId,
+      skill,
+      drillId,
+      ...(unit ? { unit } : {}),
+      ...(stage ? { stage } : {}),
+    };
   }
 
   if (head === 'review') {
@@ -777,11 +860,17 @@ export function parseHashRoute(rawHash: string): AppRoute {
   if (head === 'clinic' && segs[1]) {
     const decodedAtomId = decodeURIComponent(segs[1]);
     const from = parseOrigin(params.get('from'));
+    const stage = parseMasteryStage(params.get('stage'));
     const skillRaw = params.get('skill');
     const ieltsSkill: IeltsSkillTabId | undefined =
       skillRaw && VALID_IELTS_SKILLS.has(skillRaw as IeltsSkillTabId)
         ? (skillRaw as IeltsSkillTabId)
         : undefined;
+
+    if (isV10CourseAtomId(decodedAtomId) || decodedAtomId === 'atom:vocab:paraphrase_bank') {
+      return parseHashRoute(buildClinicHash(decodedAtomId, { from, stage }));
+    }
+
     if (decodedAtomId.startsWith('atom:syntax:')) {
       return {
         top: 'practice',
@@ -792,6 +881,7 @@ export function parseHashRoute(rawHash: string): AppRoute {
     }
     if (decodedAtomId.startsWith('atom:clinic:spine_')) {
       const lesson = spineAtomIdToLessonId(decodedAtomId);
+      const unit = lesson ? resolveLegacyLessonToUnitId(lesson) : undefined;
       return {
         top: 'foundation',
         tab: 'clinic',
@@ -799,6 +889,8 @@ export function parseHashRoute(rawHash: string): AppRoute {
         course: 'grammar',
         sub: 'spine',
         ...(lesson ? { lesson } : {}),
+        ...(unit ? { unit } : {}),
+        ...(stage ? { stage } : {}),
         actId: undefined,
         ...(from ? { from } : {}),
       };
@@ -811,6 +903,7 @@ export function parseHashRoute(rawHash: string): AppRoute {
         course: 'sound_spelling',
         sub: 'connected',
         ptab: 'connected',
+        ...(stage ? { stage } : {}),
         actId: undefined,
         ...(from ? { from } : {}),
       };
@@ -908,11 +1001,16 @@ export function normalizeAppHash(rawHash: string): string {
   if (head === 'foundation') {
     if (!segs[1]) return withHash;
     if (isLegacyFoundationHash(withHash)) {
+      const [, qRaw = ''] = cleaned.split('?');
+      const rawParams = new URLSearchParams(qRaw);
+      const hasExplicitUnit = Boolean(rawParams.get('unit'));
       const parsed = parseHashRoute(withHash);
       if (parsed.top === 'foundation' && parsed.studio) {
         return buildFoundationCourseHash(parsed.studio, {
           sub: parsed.sub,
           lesson: parsed.lesson,
+          unit: hasExplicitUnit ? parsed.unit : undefined,
+          stage: parsed.stage,
           ptab: parsed.ptab,
           actId: parsed.actId,
           from: parsed.from,
@@ -926,7 +1024,11 @@ export function normalizeAppHash(rawHash: string): string {
   if (isLegacyIeltsHash(withHash)) {
     const parsed = parseHashRoute(withHash);
     if (parsed.top === 'benchmark') {
-      return buildBenchmarkHash(parsed.trackId, parsed.skill, { drillId: parsed.drillId });
+      return buildBenchmarkHash(parsed.trackId, parsed.skill, {
+        drillId: parsed.drillId,
+        unit: parsed.unit,
+        stage: parsed.stage,
+      });
     }
   }
 
@@ -940,7 +1042,11 @@ export function normalizeAppHash(rawHash: string): string {
     }
     const parsed = parseHashRoute(withHash);
     if (parsed.top === 'benchmark') {
-      return buildBenchmarkHash(parsed.trackId, parsed.skill, { drillId: parsed.drillId });
+      return buildBenchmarkHash(parsed.trackId, parsed.skill, {
+        drillId: parsed.drillId,
+        unit: parsed.unit,
+        stage: parsed.stage,
+      });
     }
   }
 
@@ -962,6 +1068,14 @@ export function normalizeAppHash(rawHash: string): string {
   }
 
   if (head === 'clinic' && segs[1]) {
+    const decodedAtomId = decodeURIComponent(segs[1]);
+    if (isV10CourseAtomId(decodedAtomId) || decodedAtomId === 'atom:vocab:paraphrase_bank') {
+      const [, qRaw = ''] = cleaned.split('?');
+      const rawParams = new URLSearchParams(qRaw);
+      const from = parseOrigin(rawParams.get('from'));
+      const stage = parseMasteryStage(rawParams.get('stage'));
+      return buildClinicHash(decodedAtomId, { from, stage });
+    }
     return withHash;
   }
 

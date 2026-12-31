@@ -10,6 +10,12 @@
       "linkedSpineIds": [
         "L1.4",
         "L1.5"
+      ],
+      "grammarUnitIds": [
+        "G01",
+        "G02",
+        "G03",
+        "G04"
       ]
     },
     {
@@ -19,6 +25,12 @@
       "linkedSpineIds": [
         "L1.6",
         "L2.5"
+      ],
+      "grammarUnitIds": [
+        "G05",
+        "G06",
+        "G07",
+        "G13"
       ]
     },
     {
@@ -29,6 +41,13 @@
         "L2.1",
         "L2.2",
         "L2.4"
+      ],
+      "grammarUnitIds": [
+        "G03",
+        "G07",
+        "G08",
+        "G09",
+        "G10"
       ]
     },
     {
@@ -38,6 +57,12 @@
       "linkedSpineIds": [
         "L2.3",
         "L2.6"
+      ],
+      "grammarUnitIds": [
+        "G02",
+        "G08",
+        "G11",
+        "G12"
       ]
     },
     {
@@ -47,6 +72,13 @@
       "linkedSpineIds": [
         "L2.5",
         "L2.2"
+      ],
+      "grammarUnitIds": [
+        "G01",
+        "G07",
+        "G10",
+        "G12",
+        "G13"
       ]
     },
     {
@@ -57,6 +89,14 @@
         "L1.6",
         "L2.3",
         "L2.6"
+      ],
+      "grammarUnitIds": [
+        "G05",
+        "G08",
+        "G10",
+        "G11",
+        "G12",
+        "G13"
       ]
     },
     {
@@ -66,6 +106,11 @@
       "linkedSpineIds": [
         "G10",
         "G11"
+      ],
+      "grammarUnitIds": [
+        "G01",
+        "G04",
+        "G07"
       ]
     },
     {
@@ -74,6 +119,10 @@
       "subtitle": "打通 G12：礼貌情态软化、过去推测、三档条件句与高亮倒装",
       "linkedSpineIds": [
         "G12"
+      ],
+      "grammarUnitIds": [
+        "G13",
+        "G14"
       ]
     }
   ],
@@ -104,7 +153,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G04"
     },
     {
       "itemId": "sb_core_verbs_02",
@@ -132,7 +182,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G04"
     },
     {
       "itemId": "sb_core_verbs_03",
@@ -160,7 +211,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G02"
     },
     {
       "itemId": "sb_core_verbs_04",
@@ -188,7 +240,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G04"
     },
     {
       "itemId": "sb_core_verbs_05",
@@ -216,7 +269,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G04"
     },
     {
       "itemId": "sb_core_verbs_06",
@@ -244,7 +298,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G02"
     },
     {
       "itemId": "sb_core_verbs_07",
@@ -272,7 +327,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G03"
     },
     {
       "itemId": "sb_core_verbs_08",
@@ -300,7 +356,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G01"
     },
     {
       "itemId": "sb_core_verbs_09",
@@ -328,7 +385,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G03"
     },
     {
       "itemId": "sb_core_verbs_10",
@@ -356,7 +414,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G02"
     },
     {
       "itemId": "sb_tense_voice_01",
@@ -384,7 +443,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G05"
     },
     {
       "itemId": "sb_tense_voice_02",
@@ -412,7 +472,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G05"
     },
     {
       "itemId": "sb_tense_voice_03",
@@ -440,7 +501,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G05"
     },
     {
       "itemId": "sb_tense_voice_04",
@@ -468,7 +530,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G06"
     },
     {
       "itemId": "sb_tense_voice_05",
@@ -496,7 +559,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G05"
     },
     {
       "itemId": "sb_tense_voice_06",
@@ -524,7 +588,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G13"
     },
     {
       "itemId": "sb_tense_voice_07",
@@ -552,7 +617,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G06"
     },
     {
       "itemId": "sb_tense_voice_08",
@@ -580,7 +646,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G06"
     },
     {
       "itemId": "sb_tense_voice_09",
@@ -608,7 +675,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G06"
     },
     {
       "itemId": "sb_tense_voice_10",
@@ -636,7 +704,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G07"
     },
     {
       "itemId": "sb_clauses_mod_01",
@@ -664,7 +733,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G09"
     },
     {
       "itemId": "sb_clauses_mod_02",
@@ -692,7 +762,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G09"
     },
     {
       "itemId": "sb_clauses_mod_03",
@@ -720,7 +791,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G09"
     },
     {
       "itemId": "sb_clauses_mod_04",
@@ -748,7 +820,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G09"
     },
     {
       "itemId": "sb_clauses_mod_05",
@@ -776,7 +849,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G03"
     },
     {
       "itemId": "sb_clauses_mod_06",
@@ -804,7 +878,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G07"
     },
     {
       "itemId": "sb_clauses_mod_07",
@@ -832,7 +907,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G10"
     },
     {
       "itemId": "sb_clauses_mod_08",
@@ -860,7 +936,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G10"
     },
     {
       "itemId": "sb_clauses_mod_09",
@@ -888,7 +965,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G08"
     },
     {
       "itemId": "sb_clauses_mod_10",
@@ -916,7 +994,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G10"
     },
     {
       "itemId": "sb_contrast_logic_01",
@@ -944,7 +1023,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G11"
     },
     {
       "itemId": "sb_contrast_logic_02",
@@ -972,7 +1052,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G11"
     },
     {
       "itemId": "sb_contrast_logic_03",
@@ -1000,7 +1081,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G02"
     },
     {
       "itemId": "sb_contrast_logic_04",
@@ -1028,7 +1110,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G08"
     },
     {
       "itemId": "sb_contrast_logic_05",
@@ -1056,7 +1139,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G11"
     },
     {
       "itemId": "sb_contrast_logic_06",
@@ -1084,7 +1168,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G11"
     },
     {
       "itemId": "sb_contrast_logic_07",
@@ -1112,7 +1197,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G11"
     },
     {
       "itemId": "sb_contrast_logic_08",
@@ -1140,7 +1226,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G11"
     },
     {
       "itemId": "sb_contrast_logic_09",
@@ -1168,7 +1255,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G11"
     },
     {
       "itemId": "sb_contrast_logic_10",
@@ -1195,7 +1283,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G12"
     },
     {
       "itemId": "sb_it_patterns_01",
@@ -1223,7 +1312,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G07"
     },
     {
       "itemId": "sb_it_patterns_02",
@@ -1251,7 +1341,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G10"
     },
     {
       "itemId": "sb_it_patterns_03",
@@ -1279,7 +1370,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G10"
     },
     {
       "itemId": "sb_it_patterns_04",
@@ -1307,7 +1399,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G07"
     },
     {
       "itemId": "sb_it_patterns_05",
@@ -1335,7 +1428,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G12"
     },
     {
       "itemId": "sb_it_patterns_06",
@@ -1363,7 +1457,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G10"
     },
     {
       "itemId": "sb_it_patterns_07",
@@ -1391,7 +1486,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G10"
     },
     {
       "itemId": "sb_it_patterns_08",
@@ -1419,7 +1515,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G07"
     },
     {
       "itemId": "sb_it_patterns_09",
@@ -1447,7 +1544,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G13"
     },
     {
       "itemId": "sb_it_patterns_10",
@@ -1475,7 +1573,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G01"
     },
     {
       "itemId": "sb_workplace_daily_01",
@@ -1503,7 +1602,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G10"
     },
     {
       "itemId": "sb_workplace_daily_02",
@@ -1531,7 +1631,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G13"
     },
     {
       "itemId": "sb_workplace_daily_03",
@@ -1559,7 +1660,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G05"
     },
     {
       "itemId": "sb_workplace_daily_04",
@@ -1587,7 +1689,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G11"
     },
     {
       "itemId": "sb_workplace_daily_05",
@@ -1615,7 +1718,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G13"
     },
     {
       "itemId": "sb_workplace_daily_06",
@@ -1643,7 +1747,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G12"
     },
     {
       "itemId": "sb_workplace_daily_07",
@@ -1671,7 +1776,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G08"
     },
     {
       "itemId": "sb_workplace_daily_08",
@@ -1699,7 +1805,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G08"
     },
     {
       "itemId": "sb_workplace_daily_09",
@@ -1727,7 +1834,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G11"
     },
     {
       "itemId": "sb_workplace_daily_10",
@@ -1755,7 +1863,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated)"
-      }
+      },
+      "grammarUnitId": "G11"
     },
     {
       "itemId": "sb_modals_valency_01",
@@ -1783,7 +1892,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G04"
     },
     {
       "itemId": "sb_modals_valency_02",
@@ -1812,7 +1922,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G07"
     },
     {
       "itemId": "sb_modals_valency_03",
@@ -1841,7 +1952,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G07"
     },
     {
       "itemId": "sb_modals_valency_04",
@@ -1869,7 +1981,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G04"
     },
     {
       "itemId": "sb_modals_valency_05",
@@ -1897,7 +2010,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G04"
     },
     {
       "itemId": "sb_modals_valency_06",
@@ -1925,7 +2039,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G04"
     },
     {
       "itemId": "sb_modals_valency_07",
@@ -1953,7 +2068,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G04"
     },
     {
       "itemId": "sb_modals_valency_08",
@@ -1981,7 +2097,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G01"
     },
     {
       "itemId": "sb_modals_valency_09",
@@ -2009,7 +2126,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G04"
     },
     {
       "itemId": "sb_modals_valency_10",
@@ -2037,7 +2155,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G07"
     },
     {
       "itemId": "sb_cond_compare_01",
@@ -2065,7 +2184,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G13"
     },
     {
       "itemId": "sb_cond_compare_02",
@@ -2093,7 +2213,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G13"
     },
     {
       "itemId": "sb_cond_compare_03",
@@ -2121,7 +2242,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G13"
     },
     {
       "itemId": "sb_cond_compare_04",
@@ -2149,7 +2271,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G13"
     },
     {
       "itemId": "sb_cond_compare_05",
@@ -2177,7 +2300,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G13"
     },
     {
       "itemId": "sb_cond_compare_06",
@@ -2205,7 +2329,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G13"
     },
     {
       "itemId": "sb_cond_compare_07",
@@ -2233,7 +2358,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G14"
     },
     {
       "itemId": "sb_cond_compare_08",
@@ -2261,7 +2387,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G14"
     },
     {
       "itemId": "sb_cond_compare_09",
@@ -2290,7 +2417,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G14"
     },
     {
       "itemId": "sb_cond_compare_10",
@@ -2318,7 +2446,8 @@
         "origin": "self_generated",
         "license": "CC BY-SA 4.0",
         "attribution": "IELTS Pilot Project (self_generated; aligned with CEFR-J Grammar Profile)"
-      }
+      },
+      "grammarUnitId": "G13"
     }
   ],
   "source": {
@@ -2326,5 +2455,5 @@
     "license": "CC BY-SA 4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-a60f198b4083ae9e"
+  "version": "8.0.0-3d1123201d25d624"
 }

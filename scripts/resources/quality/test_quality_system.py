@@ -112,5 +112,57 @@ class TestRegressionGate(unittest.TestCase):
         self.assertFalse(results["9.5 9.1 一次通过率 ≥ 80%"])
 
 
+class TestV10RedTeamTextGuards(unittest.TestCase):
+    def test_internal_ticket_and_dangling_clause_guards(self):
+        import json as _json
+
+        scripts_dir = QDIR.parent.parent
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        import lint_content as lc
+
+        # Guard 1: Synthetic internal ticket / WP / ADR leaks must be caught
+        bad_tickets = {
+            "subtitleZh": "攻克 P1-04 价值判断跑题重灾区",
+            "badge": "价值判断核（P0-09）",
+            "notes": ["参见 WP-5F 与 WP-Final 总装", "遵循 ADR-06 词源白名单", "修补 P2-01 排课"],
+        }
+        ticket_hits = lc.find_internal_ticket_leaks(bad_tickets)
+        self.assertEqual(len(ticket_hits), 5)
+        # Valid unit codes (P01..P06, G01..G14, IW08) must NOT false-positive
+        clean_codes = {
+            "unitId": "P04",
+            "labelZh": "回看 G01 单谓语切片与 IW08 价值判断核心",
+        }
+        self.assertEqual(lc.find_internal_ticket_leaks(clean_codes), [])
+
+        # Guard 2: Synthetic dangling truncated subordinate clauses must be caught
+        bad_dangling = {
+            "a": "当原文使用准否定词（rarely / seldom）时。",
+            "b": "讨论你不完全认同的那一方（通常放主体段一）时。",
+            "c": "如果题干只问趋势好坏而非原因时",
+            "d": "前一句完整结束。当“旧缺陷段”与“新对策段”共享同一话题词时。",
+            "e": "第一分句正常；一旦考生在第二段擅自改提政府立法对策时。",
+        }
+        dangling_hits = lc.find_dangling_subordinate_clauses(bad_dangling)
+        self.assertEqual(len(dangling_hits), 5)
+
+        good_sentences = {
+            "a": "当原文使用准否定词时，必须同步反转极性。",
+            "b": "讨论你不完全认同的那一方时，先作一分让步再转折反驳。",
+            "c": "前一句完整结束。当两个段落共享同一话题词时，优先抓转折后的主旨。",
+        }
+        self.assertEqual(lc.find_dangling_subordinate_clauses(good_sentences), [])
+
+        # Verify 0 hits across all compiled V10 JSON packs on disk
+        v8_dir = scripts_dir.parent / "web" / "public" / "packs" / "v8"
+        for pack_file in lc.V10_ALL_PACK_FILES:
+            p = v8_dir / pack_file
+            if p.exists():
+                data = _json.loads(p.read_text(encoding="utf-8"))
+                self.assertEqual(lc.find_internal_ticket_leaks(data), [], f"Ticket leak in {pack_file}")
+                self.assertEqual(lc.find_dangling_subordinate_clauses(data), [], f"Dangling clause in {pack_file}")
+
+
 if __name__ == "__main__":
     unittest.main()

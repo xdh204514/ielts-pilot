@@ -27,6 +27,7 @@ import {
   appendWordEncounter,
   db,
   inferBaseCefrFromLegacyProfile,
+  nextMonotonicTimestamp,
 } from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
 import { playSuccessDing } from '../engine/soundEffects';
@@ -534,7 +535,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     const nextDetail = prevDetail ? `${prevDetail}\n${contextAiBackNote}` : contextAiBackNote;
     await db.fsrsCards.put({
       ...existingCard,
-      updatedAt: Date.now(),
+      updatedAt: nextMonotonicTimestamp(existingCard.updatedAt),
       snapshot: {
         ...existingCard.snapshot,
         detail: nextDetail,
@@ -587,7 +588,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       const prevDetail = (res.card.snapshot.detail || baseDetail).trim();
       await db.fsrsCards.put({
         ...res.card,
-        updatedAt: Date.now(),
+        updatedAt: nextMonotonicTimestamp(res.card.updatedAt),
         snapshot: {
           ...res.card.snapshot,
           detail: `${prevDetail}\n${contextAiBackNote}`,

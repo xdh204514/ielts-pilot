@@ -63,6 +63,9 @@ import {
   CARD_TYPE_LABELS,
   resolveDeckCardSemanticToken,
 } from './FsrsDeckExplorer';
+import { maskAnswerInContextSentence } from '../../engine/clozeMask';
+
+export { maskAnswerInContextSentence };
 
 export function canPlayFsrsFrontAudio(params: {
   flipped: boolean;
@@ -71,27 +74,6 @@ export function canPlayFsrsFrontAudio(params: {
 }): boolean {
   if (params.flipped) return true;
   return params.isEnglishPromptCard || params.cardKind === 'listening_spell';
-}
-
-export function maskAnswerInContextSentence(
-  sentence: string,
-  answers: readonly string[],
-  fallbackWord?: string
-): string {
-  const candidates = [...answers, ...(fallbackWord ? [fallbackWord] : [])]
-    .map((s) => s.replace(/^\([^)]+\)\s*/, '').trim())
-    .filter((s) => s.length >= 2)
-    .sort((a, b) => b.length - a.length);
-  if (candidates.length === 0) return sentence;
-  let out = sentence;
-  for (const cand of candidates) {
-    const escaped = cand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const lead = /^\w/.test(cand) ? '\\b' : '';
-    const trail = /\w$/.test(cand) ? '\\b' : '';
-    const re = new RegExp(`${lead}${escaped}${trail}`, 'gi');
-    out = out.replace(re, '________');
-  }
-  return out;
 }
 
 function renderHighlightedWordInSentence(sentence: string, targetWord?: string): React.ReactNode {
@@ -822,6 +804,11 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
           card={currentCard}
           accent={profile?.accent || 'en-GB'}
           isPracticeAhead={isUnexpiredAheadCard}
+          practiceAheadRound={
+            isUnexpiredAheadCard
+              ? aheadDoneIds.filter((id) => id === currentCard.cardId).length + 1
+              : 0
+          }
           onCommitGrade={handleCommitConceptGrade}
         />
       ) : (

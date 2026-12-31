@@ -1,0 +1,402 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, Check, Clock } from 'lucide-react';
+import {
+  buildFlowStepId,
+  enrollMasteryRuleVariants,
+  firstUnfinishedStage,
+  getStudyDayKey,
+  markFlowStepDone,
+  recordMasteryStagePassed,
+  recordMistakeEvent,
+  recordPracticeActivity,
+} from '../../db/db';
+import { stopAllAudio } from '../../engine/audioEngine';
+import { stopSpriteAudio } from '../../engine/spriteAudio';
+import type { DrillResult } from '../../types/curriculum';
+import { ErrorTagSchema, type BenchmarkTrackId, type ErrorTag } from '../../types/pack';
+import type { MasteryUnit, StageDrillEntry } from '../../types/v10MasterySchema';
+import type { AtomProgressRecord } from '../../types/v8';
+import { countEnglishWords } from './courseShared';
+import { Stage1HookPanel } from './Stage1HookPanel';
+import { Stage2MechanismPanel } from './Stage2MechanismPanel';
+import { Stage3LadderPanel } from './Stage3LadderPanel';
+import { Stage4TransferPanel } from './Stage4TransferPanel';
+
+export interface MasteryUnitPlayerProps {
+  unit: MasteryUnit;
+  progress?: AtomProgressRecord | null;
+  initialStage?: 1 | 2 | 3 | 4;
+  initialSliceId?: string;
+  trackId?: BenchmarkTrackId;
+  accent?: 'en-GB' | 'en-US' | 'en-AU';
+  previewOnly?: boolean;
+  externalKeyboardDetected?: boolean;
+  onStagePassed?: (info: {
+    stageIndex: 1 | 2 | 3 | 4;
+    scorePct: number;
+    record: AtomProgressRecord | null;
+    newlyMastered: boolean;
+  }) => void;
+  onUnitMastered?: (record: AtomProgressRecord | null) => void;
+  onNavigateBridge?: (targetHash: string) => void;
+  onBackToCatalog?: () => void;
+}
+
+export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
+  unit,
+  progress,
+  initialStage,
+  initialSliceId,
+  trackId,
+  accent = 'en-GB',
+  previewOnly = false,
+  externalKeyboardDetected = false,
+  onStagePassed,
+  onUnitMastered,
+  onNavigateBridge,
+  onBackToCatalog,
+}) => {
+  const resolveDefaultStage = useCallback(
+    (): 1 | 2 | 3 | 4 => initialStage ?? firstUnfinishedStage(progress?.completedStagesMask),
+    [initialStage, progress?.completedStagesMask]
+  );
+
+  const resolveInitialStage2Index = useCallback((): number => {
+    if (!initialSliceId) return 0;
+    const found = unit.stage2Mechanism.slices.findIndex((s) => s.sliceId === initialSliceId);
+    return found >= 0 ? found : 0;
+  }, [initialSliceId, unit.stage2Mechanism.slices]);
+
+  const [activeStage, setActiveStage] = useState<1 | 2 | 3 | 4>(resolveDefaultStage);
+  const [activeItemIdx, setActiveItemIdx] = useState<number>(() =>
+    resolveDefaultStage() === 2 ? resolveInitialStage2Index() : 0
+  );
+  const [retryRound, setRetryRound] = useState(0);
+  const [visitNonce, setVisitNonce] = useState(0);
+  const [showRefTable, setShowRefTable] = useState(false);
+  const [localMask, setLocalMask] = useState<number>(progress?.completedStagesMask ?? 0);
+  const [reportedWordCount, setReportedWordCount] = useState(0);
+
+  useEffect(() => {
+    const targetStage = initialStage ?? firstUnfinishedStage(progress?.completedStagesMask);
+    setActiveStage(targetStage);
+    setActiveItemIdx(targetStage === 2 ? resolveInitialStage2Index() : 0);
+    setRetryRound(0);
+    setVisitNonce((n) => n + 1);
+    setLocalMask(progress?.completedStagesMask ?? 0);
+    setReportedWordCount(0);
+  }, [unit.unitId, initialStage, initialSliceId]);
+
+  useEffect(() => {
+    if (typeof progress?.completedStagesMask === 'number') {
+      setLocalMask((prev) => (prev | progress.completedStagesMask!) & 0b1111);
+    }
+  }, [progress?.completedStagesMask]);
+
+  // P0-09: Mandatory spoiler & audio reset on [unit.unitId, activeStage, activeItemIdx, retryRound]
+  useEffect(() => {
+    stopSpriteAudio();
+    stopAllAudio();
+    setShowRefTable(false);
+  }, [unit.unitId, activeStage, activeItemIdx, retryRound]);
+
+  const completedStagesMask = (localMask | (progress?.completedStagesMask ?? 0)) & 0b1111;
+  const isUnitMastered =
+    completedStagesMask === 0b1111 || progress?.status === 'mastered';
+
+  const stage2Total =
+    unit.stage2Mechanism.slices.length +
+    (unit.stage2Mechanism.workedExample ? 1 : 0) +
+    (unit.stage2Mechanism.beforeAfterCritique ? 1 : 0);
+  const stage3Total = unit.stage3Drills.length;
+  const stage4Total = unit.stage4Transfer.transferDrills.length;
+
+  const activeWordCount = useMemo(() => {
+    if (activeStage === 1) {
+      return countEnglishWords(
+        `${unit.stage1Hook.contrastivePair.wrongSentence} ${unit.stage1Hook.contrastivePair.rightSentence} ${unit.stage1Hook.entryQuickCheck.question}`
+      );
+    }
+    return reportedWordCount;
+  }, [activeStage, reportedWordCount, unit.stage1Hook]);
+
+  const isWideViewport = activeWordCount > 180;
+
+  const selectStage = (nextStage: 1 | 2 | 3 | 4) => {
+    setActiveStage(nextStage);
+    setActiveItemIdx(0);
+    setRetryRound(0);
+    setReportedWordCount(0);
+    setVisitNonce((n) => n + 1);
+  };
+
+  const handleStagePass = useCallback(
+    async (stageIndex: 1 | 2 | 3 | 4, scorePct: number) => {
+      const bit = 1 << (stageIndex - 1);
+      const nextMask = (completedStagesMask | bit) & 0b1111;
+      setLocalMask(nextMask);
+
+      if (previewOnly) {
+        onStagePassed?.({
+          stageIndex,
+          scorePct,
+          record: null,
+          newlyMastered: false,
+        });
+        return;
+      }
+
+      const { record, newlyMastered } = await recordMasteryStagePassed({
+        atomId: unit.atomId,
+        domain: unit.domain,
+        stageIndex,
+        scorePct,
+      });
+
+      try {
+        const dayKey = getStudyDayKey();
+        await markFlowStepDone(
+          buildFlowStepId('clinic', dayKey, { atomId: unit.atomId, stageIndex })
+        );
+        if (record.completedStagesMask === 0b1111 || record.status === 'mastered') {
+          await markFlowStepDone(buildFlowStepId('clinic', dayKey, unit.atomId));
+        }
+        const activityField =
+          unit.unitId.startsWith('IL') || unit.courseGroup === 'l2_phonetics_course'
+            ? 'listeningCount'
+            : unit.unitId.startsWith('IR')
+              ? 'readingCount'
+              : 'outputCount';
+        await recordPracticeActivity({ field: activityField, delta: 1 });
+      } catch {
+        // Non-blocking daily flow & activity checkoff
+      }
+
+      if (stageIndex === 4 || record.completedStagesMask === 0b1111) {
+        try {
+          await enrollMasteryRuleVariants({
+            atomId: unit.atomId,
+            badgeTitle: unit.titleZh,
+            deposits: unit.stage4Transfer.fsrsDeposits,
+          });
+        } catch {
+          // Non-blocking FSRS rule card consolidation
+        }
+      }
+
+      onStagePassed?.({ stageIndex, scorePct, record, newlyMastered });
+      if (newlyMastered || record.status === 'mastered') {
+        onUnitMastered?.(record);
+      }
+    },
+    [completedStagesMask, onStagePassed, onUnitMastered, previewOnly, unit]
+  );
+
+  // P0-11: Host-only Mistake Ledger attribution
+  const handleDrillMistake = useCallback(
+    (entry: StageDrillEntry, res: DrillResult) => {
+      if (previewOnly) return;
+      const candidateTags = [
+        ...(entry.errorTags ?? []),
+        ...(res.diagnosticErrorTags ?? []),
+      ];
+      const validTags: ErrorTag[] = [];
+      const seen = new Set<string>();
+      for (const rawTag of candidateTags) {
+        if (!rawTag || seen.has(rawTag)) continue;
+        const parsed = ErrorTagSchema.safeParse(rawTag);
+        if (parsed.success) {
+          seen.add(parsed.data);
+          validTags.push(parsed.data);
+        }
+      }
+
+      void recordMistakeEvent({
+        ...(trackId ? { trackId } : {}),
+        module: 'clinic',
+        itemId: `${unit.unitId}:${entry.drillId}`,
+        target: entry.drillId,
+        userInput: res.userAnswer || '(incorrect)',
+        errorTags: validTags,
+        atomIds: [unit.atomId],
+        deviceType: externalKeyboardDetected ? 'desktop-kb' : 'touch-pad',
+      }).catch(() => {});
+    },
+    [externalKeyboardDetected, previewOnly, trackId, unit.atomId, unit.unitId]
+  );
+
+  const stageVisitKey = `${unit.unitId}:s${activeStage}:v${visitNonce}`;
+
+  const stageTabs: ReadonlyArray<{
+    stage: 1 | 2 | 3 | 4;
+    label: string;
+  }> = [
+    { stage: 1, label: 'Stage 1 破冰' },
+    {
+      stage: 2,
+      label: `Stage 2 推演 (${activeStage === 2 ? Math.min(stage2Total, activeItemIdx + 1) : (completedStagesMask & 2) !== 0 ? stage2Total : 0} / ${stage2Total})`,
+    },
+    {
+      stage: 3,
+      label: `Stage 3 排雷 (${activeStage === 3 ? Math.min(stage3Total, activeItemIdx + 1) : (completedStagesMask & 4) !== 0 ? stage3Total : 0} / ${stage3Total})`,
+    },
+    {
+      stage: 4,
+      label: `Stage 4 通关 (${activeStage === 4 ? Math.min(stage4Total, activeItemIdx + 1) : (completedStagesMask & 8) !== 0 ? stage4Total : 0} / ${stage4Total})`,
+    },
+  ];
+
+  return (
+    <div
+      data-mastery-unit-player={unit.unitId}
+      data-viewport-mode={isWideViewport ? 'split-6xl' : 'single-3xl'}
+      className={`mx-auto w-full ${isWideViewport ? 'max-w-6xl' : 'max-w-3xl'} space-y-4`}
+    >
+      <div className="surface-card rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] p-5 sm:p-8 space-y-6">
+        <div className="space-y-3 pb-4 border-b border-[var(--border-hairline)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {onBackToCatalog && (
+                <button
+                  type="button"
+                  onClick={onBackToCatalog}
+                  className="min-h-[36px] px-3 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 transition"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>课程目录</span>
+                </button>
+              )}
+              <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] font-mono text-xs font-medium text-[var(--ink-secondary)]">
+                {unit.code || unit.unitId}
+              </span>
+              {previewOnly && (
+                <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-muted)]">
+                  预览体验态（不写入正式进度）
+                </span>
+              )}
+            </div>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+              <Clock className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>预计 {unit.estimatedMinutes} 分钟</span>
+            </span>
+          </div>
+
+          <div className="space-y-1">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--ink-primary)] leading-snug">
+              {unit.titleZh}
+            </h1>
+            <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+              {unit.subtitleZh}
+            </p>
+          </div>
+
+          {/* 4-Stage Free-Navigation Progress Rail (decoupled from blank attempt state) */}
+          <div
+            role="tablist"
+            aria-label="四阶掌握度进度导航"
+            data-mastery-stage-rail="true"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2"
+          >
+            {stageTabs.map(({ stage, label }) => {
+              const isCurrent = activeStage === stage;
+              const isPassed = (completedStagesMask & (1 << (stage - 1))) !== 0;
+              return (
+                <button
+                  key={stage}
+                  type="button"
+                  role="tab"
+                  aria-selected={isCurrent}
+                  data-mastery-stage-tab={stage}
+                  data-stage-passed={isPassed ? 'true' : 'false'}
+                  onClick={() => selectStage(stage)}
+                  className={`min-h-[44px] px-3 py-2 rounded-[10px] border text-xs sm:text-[13px] font-medium inline-flex items-center justify-center gap-1.5 transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
+                    isCurrent
+                      ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--surface-inset)]/60 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  {isPassed && (
+                    <Check
+                      data-stage-check-icon={stage}
+                      className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)] shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {activeStage === 1 && (
+          <Stage1HookPanel
+            spec={unit.stage1Hook}
+            referenceTable={unit.referenceTable}
+            showRefTable={showRefTable}
+            onToggleRefTable={() => setShowRefTable((v) => !v)}
+            resetKey={stageVisitKey}
+            accent={accent}
+            onStagePassed={(pct) => handleStagePass(1, pct)}
+            onAdvanceStage2={() => selectStage(2)}
+          />
+        )}
+
+        {activeStage === 2 && (
+          <Stage2MechanismPanel
+            unitId={unit.unitId}
+            atomId={unit.atomId}
+            spec={unit.stage2Mechanism}
+            unitReferenceTable={unit.referenceTable}
+            showRefTable={showRefTable}
+            onToggleRefTable={() => setShowRefTable((v) => !v)}
+            activeSubIdx={activeItemIdx}
+            onSubIdxChange={setActiveItemIdx}
+            resetKey={stageVisitKey}
+            accent={accent}
+            onActiveWordCountChange={setReportedWordCount}
+            onStagePassed={(pct) => handleStagePass(2, pct)}
+            onAdvanceStage3={() => selectStage(3)}
+          />
+        )}
+
+        {activeStage === 3 && (
+          <Stage3LadderPanel
+            unit={unit}
+            activeCursor={activeItemIdx}
+            onCursorChange={setActiveItemIdx}
+            retryRound={retryRound}
+            onRetryRoundChange={setRetryRound}
+            resetKey={stageVisitKey}
+            externalKeyboardDetected={externalKeyboardDetected}
+            accent={accent}
+            onActiveWordCountChange={setReportedWordCount}
+            onDrillMistake={handleDrillMistake}
+            onStagePassed={(pct) => handleStagePass(3, pct)}
+            onAdvanceNextStage={() => selectStage(4)}
+          />
+        )}
+
+        {activeStage === 4 && (
+          <Stage4TransferPanel
+            unit={unit}
+            activeCursor={activeItemIdx}
+            onCursorChange={setActiveItemIdx}
+            retryRound={retryRound}
+            onRetryRoundChange={setRetryRound}
+            resetKey={stageVisitKey}
+            isUnitMastered={isUnitMastered}
+            externalKeyboardDetected={externalKeyboardDetected}
+            accent={accent}
+            onActiveWordCountChange={setReportedWordCount}
+            onDrillMistake={handleDrillMistake}
+            onStagePassed={(pct) => handleStagePass(4, pct)}
+            onNavigateBridge={onNavigateBridge}
+          />
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default MasteryUnitPlayer;

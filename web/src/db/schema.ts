@@ -31,44 +31,29 @@ import {
   type WritingItem,
 } from '../types/pack';
 import type { ExternalResourceBookmark } from '../types/curriculum';
-import {
-  V8AcademicListeningPackSchema,
-  V8CatPlacementPackSchema,
-  V8ClinicOutputCardsPackSchema,
-  V8ClinicPhoneticsPackSchema,
-  V8ClinicSpellingPackSchema,
-  V8FoundationSpinePackSchema,
-  V8GeneralChunksPackSchema,
-  V8GradedReadingPackSchema,
-  V8IeltsDrillsPackSchema,
-  V8IeltsGuidesPackSchema,
-  V8ImmersionLibraryPackSchema,
-  V8ManifestSchema,
-  V8ParaphraseBankSchema,
-  V8RootsDrillsPackSchema,
-  V8SentenceBuilderPackSchema,
-  V8Sentences100PackSchema,
-  type AtomProgressRecord,
-  type NonIeltsTrackId,
-  type TimeMachineSnapshotRecord,
-  type V8AcademicListeningPack,
-  type V8CatPlacementPack,
-  type V8ClinicOutputCardsPack,
-  type V8ClinicPhoneticsPack,
-  type V8ClinicSpellingPack,
-  type V8FoundationSpinePack,
-  type V8GeneralChunksPack,
-  type V8GradedReadingPack,
-  type V8IeltsDrillsPack,
-  type V8IeltsGuidesPack,
-  type V8ImmersionLibraryPack,
-  type V8Manifest,
-  type V8ParaphraseBank,
-  type V8RootsDrillsPack,
-  type V8SentenceBuilderPack,
-  type V8Sentences100Pack,
-  type V8TrackBenchmarkPack,
-  type VocabScreeningRecord,
+import { V8ManifestSchema } from '../types/v8Entities';
+import type {
+  AtomProgressRecord,
+  NonIeltsTrackId,
+  TimeMachineSnapshotRecord,
+  V8AcademicListeningPack,
+  V8CatPlacementPack,
+  V8ClinicOutputCardsPack,
+  V8ClinicPhoneticsPack,
+  V8ClinicSpellingPack,
+  V8FoundationSpinePack,
+  V8GeneralChunksPack,
+  V8GradedReadingPack,
+  V8IeltsDrillsPack,
+  V8IeltsGuidesPack,
+  V8ImmersionLibraryPack,
+  V8Manifest,
+  V8ParaphraseBank,
+  V8RootsDrillsPack,
+  V8SentenceBuilderPack,
+  V8Sentences100Pack,
+  V8TrackBenchmarkPack,
+  VocabScreeningRecord,
 } from '../types/v8';
 import { getStudyDayKey } from '../engine/streak';
 import { extractAndRepairJson } from '../engine/parseDirtyAiJson';
@@ -1086,6 +1071,14 @@ let inflightStarterBootstrap: Promise<{
 }> | null = null;
 
 const DATA_PACK_CACHE_NAME_V8 = 'ielts-data-packs-v8-2';
+const v8CacheClearHooks = new Set<() => void>();
+
+export function registerV8CacheClearHook(hook: () => void): () => void {
+  v8CacheClearHooks.add(hook);
+  return () => {
+    v8CacheClearHooks.delete(hook);
+  };
+}
 
 export function clearV8MemoryCaches(): void {
   cachedManifestV8 = null;
@@ -1108,6 +1101,13 @@ export function clearV8MemoryCaches(): void {
   cachedImmersionLibraryV8 = null;
   cachedGeneralChunksV8 = null;
   cachedTrackPacksV8 = {};
+  for (const hook of v8CacheClearHooks) {
+    try {
+      hook();
+    } catch {
+      // Ignore isolated loader cache clear errors
+    }
+  }
 }
 
 async function readCachedPackJson(url: string): Promise<unknown | undefined> {
@@ -1125,7 +1125,7 @@ async function readCachedPackJson(url: string): Promise<unknown | undefined> {
   return undefined;
 }
 
-async function fetchJsonPack(relPath: string): Promise<unknown> {
+export async function fetchJsonPack(relPath: string): Promise<unknown> {
   const url = resolvePackUrl(relPath);
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     const cachedOffline = await readCachedPackJson(url);
@@ -1162,49 +1162,70 @@ export async function loadV8Manifest(forceReload = false): Promise<V8Manifest> {
 
 export async function loadV8CatPlacement(): Promise<V8CatPlacementPack> {
   if (cachedCatV8) return cachedCatV8;
-  const raw = await fetchJsonPack('v8/cat_placement.json');
+  const [raw, { V8CatPlacementPackSchema }] = await Promise.all([
+    fetchJsonPack('v8/cat_placement.json'),
+    import('../types/v8'),
+  ]);
   cachedCatV8 = V8CatPlacementPackSchema.parse(raw);
   return cachedCatV8;
 }
 
 export async function loadV8IeltsGuides(): Promise<V8IeltsGuidesPack> {
   if (cachedGuidesV8) return cachedGuidesV8;
-  const raw = await fetchJsonPack('v8/ielts_guides.json');
+  const [raw, { V8IeltsGuidesPackSchema }] = await Promise.all([
+    fetchJsonPack('v8/ielts_guides.json'),
+    import('../types/v8'),
+  ]);
   cachedGuidesV8 = V8IeltsGuidesPackSchema.parse(raw);
   return cachedGuidesV8;
 }
 
 export async function loadV8FoundationSpine(): Promise<V8FoundationSpinePack> {
   if (cachedFoundationSpineV8) return cachedFoundationSpineV8;
-  const raw = await fetchJsonPack('v8/foundation_spine.json');
+  const [raw, { V8FoundationSpinePackSchema }] = await Promise.all([
+    fetchJsonPack('v8/foundation_spine.json'),
+    import('../types/v8'),
+  ]);
   cachedFoundationSpineV8 = V8FoundationSpinePackSchema.parse(raw);
   return cachedFoundationSpineV8;
 }
 
 export async function loadV8IeltsDrills(): Promise<V8IeltsDrillsPack> {
   if (cachedDrillsV8) return cachedDrillsV8;
-  const raw = await fetchJsonPack('v8/ielts_drills.json');
+  const [raw, { V8IeltsDrillsPackSchema }] = await Promise.all([
+    fetchJsonPack('v8/ielts_drills.json'),
+    import('../types/v8'),
+  ]);
   cachedDrillsV8 = V8IeltsDrillsPackSchema.parse(raw);
   return cachedDrillsV8;
 }
 
 export async function loadV8ParaphraseBank(): Promise<V8ParaphraseBank> {
   if (cachedParaphraseV8) return cachedParaphraseV8;
-  const raw = await fetchJsonPack('v8/paraphrase_bank.json');
+  const [raw, { V8ParaphraseBankSchema }] = await Promise.all([
+    fetchJsonPack('v8/paraphrase_bank.json'),
+    import('../types/v8'),
+  ]);
   cachedParaphraseV8 = V8ParaphraseBankSchema.parse(raw);
   return cachedParaphraseV8;
 }
 
 export async function loadV8Sentences100(): Promise<V8Sentences100Pack> {
   if (cachedSentencesV8) return cachedSentencesV8;
-  const raw = await fetchJsonPack('v8/sentences_100.json');
+  const [raw, { V8Sentences100PackSchema }] = await Promise.all([
+    fetchJsonPack('v8/sentences_100.json'),
+    import('../types/v8'),
+  ]);
   cachedSentencesV8 = V8Sentences100PackSchema.parse(raw);
   return cachedSentencesV8;
 }
 
 export async function loadV8ClinicSpellingUnits(): Promise<V8ClinicSpellingPack> {
   if (cachedSpellingClinicV8) return cachedSpellingClinicV8;
-  const raw = await fetchJsonPack('v8/clinic_spelling_units.json');
+  const [raw, { V8ClinicSpellingPackSchema }] = await Promise.all([
+    fetchJsonPack('v8/clinic_spelling_units.json'),
+    import('../types/v8'),
+  ]);
   cachedSpellingClinicV8 = V8ClinicSpellingPackSchema.parse(raw);
   return cachedSpellingClinicV8;
 }
@@ -1212,7 +1233,10 @@ export async function loadV8ClinicSpellingUnits(): Promise<V8ClinicSpellingPack>
 export async function loadV8ClinicOutputCards(): Promise<V8ClinicOutputCardsPack | null> {
   if (cachedOutputCardsV8) return cachedOutputCardsV8;
   try {
-    const raw = await fetchJsonPack('v8/clinic_output_cards.json');
+    const [raw, { V8ClinicOutputCardsPackSchema }] = await Promise.all([
+      fetchJsonPack('v8/clinic_output_cards.json'),
+      import('../types/v8'),
+    ]);
     cachedOutputCardsV8 = V8ClinicOutputCardsPackSchema.parse(raw);
     return cachedOutputCardsV8;
   } catch {
@@ -1223,7 +1247,10 @@ export async function loadV8ClinicOutputCards(): Promise<V8ClinicOutputCardsPack
 export async function loadV8RootsDrills(): Promise<V8RootsDrillsPack | null> {
   if (cachedRootsDrillsV8) return cachedRootsDrillsV8;
   try {
-    const raw = await fetchJsonPack('v8/roots_drills.json');
+    const [raw, { V8RootsDrillsPackSchema }] = await Promise.all([
+      fetchJsonPack('v8/roots_drills.json'),
+      import('../types/v8'),
+    ]);
     cachedRootsDrillsV8 = V8RootsDrillsPackSchema.parse(raw);
     return cachedRootsDrillsV8;
   } catch {
@@ -1234,7 +1261,10 @@ export async function loadV8RootsDrills(): Promise<V8RootsDrillsPack | null> {
 export async function loadV8GradedReading(): Promise<V8GradedReadingPack | null> {
   if (cachedGradedReadingV8) return cachedGradedReadingV8;
   try {
-    const raw = await fetchJsonPack('v8/graded_reading.json');
+    const [raw, { V8GradedReadingPackSchema }] = await Promise.all([
+      fetchJsonPack('v8/graded_reading.json'),
+      import('../types/v8'),
+    ]);
     cachedGradedReadingV8 = V8GradedReadingPackSchema.parse(raw);
     return cachedGradedReadingV8;
   } catch {
@@ -1245,7 +1275,10 @@ export async function loadV8GradedReading(): Promise<V8GradedReadingPack | null>
 export async function loadV8ClinicPhonetics(): Promise<V8ClinicPhoneticsPack | null> {
   if (cachedPhoneticsClinicV8) return cachedPhoneticsClinicV8;
   try {
-    const raw = await fetchJsonPack('v8/clinic_phonetics.json');
+    const [raw, { V8ClinicPhoneticsPackSchema }] = await Promise.all([
+      fetchJsonPack('v8/clinic_phonetics.json'),
+      import('../types/v8'),
+    ]);
     cachedPhoneticsClinicV8 = V8ClinicPhoneticsPackSchema.parse(raw);
     return cachedPhoneticsClinicV8;
   } catch {
@@ -1256,7 +1289,10 @@ export async function loadV8ClinicPhonetics(): Promise<V8ClinicPhoneticsPack | n
 export async function loadV8AcademicListening(): Promise<V8AcademicListeningPack | null> {
   if (cachedAcademicListeningV8) return cachedAcademicListeningV8;
   try {
-    const raw = await fetchJsonPack('v8/academic_listening.json');
+    const [raw, { V8AcademicListeningPackSchema }] = await Promise.all([
+      fetchJsonPack('v8/academic_listening.json'),
+      import('../types/v8'),
+    ]);
     cachedAcademicListeningV8 = V8AcademicListeningPackSchema.parse(raw);
     return cachedAcademicListeningV8;
   } catch {
@@ -1267,7 +1303,10 @@ export async function loadV8AcademicListening(): Promise<V8AcademicListeningPack
 export async function loadV8SentenceBuilder(): Promise<V8SentenceBuilderPack | null> {
   if (cachedSentenceBuilderV8) return cachedSentenceBuilderV8;
   try {
-    const raw = await fetchJsonPack('v8/sentence_builder.json');
+    const [raw, { V8SentenceBuilderPackSchema }] = await Promise.all([
+      fetchJsonPack('v8/sentence_builder.json'),
+      import('../types/v8'),
+    ]);
     cachedSentenceBuilderV8 = V8SentenceBuilderPackSchema.parse(raw);
     return cachedSentenceBuilderV8;
   } catch {
@@ -1278,7 +1317,10 @@ export async function loadV8SentenceBuilder(): Promise<V8SentenceBuilderPack | n
 export async function loadV8ImmersionLibrary(): Promise<V8ImmersionLibraryPack | null> {
   if (cachedImmersionLibraryV8) return cachedImmersionLibraryV8;
   try {
-    const raw = await fetchJsonPack('v8/immersion_library.json');
+    const [raw, { V8ImmersionLibraryPackSchema }] = await Promise.all([
+      fetchJsonPack('v8/immersion_library.json'),
+      import('../types/v8'),
+    ]);
     cachedImmersionLibraryV8 = V8ImmersionLibraryPackSchema.parse(raw);
     return cachedImmersionLibraryV8;
   } catch {
@@ -1289,7 +1331,10 @@ export async function loadV8ImmersionLibrary(): Promise<V8ImmersionLibraryPack |
 export async function loadV8GeneralChunks(): Promise<V8GeneralChunksPack | null> {
   if (cachedGeneralChunksV8) return cachedGeneralChunksV8;
   try {
-    const raw = await fetchJsonPack('v8/general_chunks.json');
+    const [raw, { V8GeneralChunksPackSchema }] = await Promise.all([
+      fetchJsonPack('v8/general_chunks.json'),
+      import('../types/v8'),
+    ]);
     cachedGeneralChunksV8 = V8GeneralChunksPackSchema.parse(raw);
     return cachedGeneralChunksV8;
   } catch {

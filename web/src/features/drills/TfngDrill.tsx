@@ -24,9 +24,17 @@ function makeRange(a: number, b: number): number[] {
   return Array.from({ length: hi - lo + 1 }, (_, idx) => lo + idx);
 }
 
-const TFNG_OPTIONS: ReadonlyArray<{ value: 'TRUE' | 'FALSE' | 'NOT GIVEN'; keycap: string }> = [
+type TfngChoiceValue = 'TRUE' | 'FALSE' | 'NOT GIVEN' | 'YES' | 'NO';
+
+const TFNG_OPTIONS: ReadonlyArray<{ value: TfngChoiceValue; keycap: string }> = [
   { value: 'TRUE', keycap: 'T' },
   { value: 'FALSE', keycap: 'F' },
+  { value: 'NOT GIVEN', keycap: 'NG' },
+];
+
+const YNNG_OPTIONS: ReadonlyArray<{ value: TfngChoiceValue; keycap: string }> = [
+  { value: 'YES', keycap: 'Y' },
+  { value: 'NO', keycap: 'N' },
   { value: 'NOT GIVEN', keycap: 'NG' },
 ];
 
@@ -35,6 +43,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
   drillIndex,
   lessonId,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const tokens = useMemo(() => tokenizePassageWords(drill.passageSnippet), [drill.passageSnippet]);
@@ -54,10 +63,13 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
   const [hintsUsed, setHintsUsed] = useState(0);
   const [evidenceWarn, setEvidenceWarn] = useState<string | null>(null);
 
-  const [choice, setChoice] = useState<'TRUE' | 'FALSE' | 'NOT GIVEN' | null>(null);
+  const [choice, setChoice] = useState<TfngChoiceValue | null>(null);
   const [judgeAttempts, setJudgeAttempts] = useState(0);
   const [judgeStatus, setJudgeStatus] = useState<'idle' | 'retry' | 'solved' | 'revealed'>('idle');
   const [showStep1Hint, setShowStep1Hint] = useState(false);
+
+  const isYnng = drill.mode === 'YNNG' || drill.answer === 'YES' || drill.answer === 'NO';
+  const polarityOptions = isYnng ? YNNG_OPTIONS : TFNG_OPTIONS;
 
   useEffect(() => {
     setSelectedIndices([]);
@@ -109,7 +121,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
 
   const isJudgeFinal = judgeStatus === 'solved' || judgeStatus === 'revealed';
 
-  const handleSubmitTfng = (picked: 'TRUE' | 'FALSE' | 'NOT GIVEN') => {
+  const handleSubmitTfng = (picked: TfngChoiceValue) => {
     if (!evidenceLocked || isJudgeFinal || judgeStatus === 'retry') return;
     setChoice(picked);
     const nextAttempts = judgeAttempts + 1;
@@ -162,12 +174,15 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
 
   const selectedSet = useMemo(() => new Set(selectedIndices), [selectedIndices]);
   const targetSet = useMemo(() => new Set(targetIndices), [targetIndices]);
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'surface-card rounded-2xl p-5 sm:p-6 space-y-5';
 
   return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+    <div data-no-context-ai={!isJudgeFinal ? 'true' : undefined} className={outerCls}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
-          微练 {drillIndex + 1} · 真题两步法（1. 自主划选证据句 / 2. 逻辑极性判断）
+          微练 {drillIndex + 1} · {isYnng ? 'YNNG 观点极性两步法（YES / NO / NOT GIVEN）' : '真题两步法（1. 自主划选证据句 / 2. 逻辑极性判断）'}
         </span>
         {!evidenceLocked && (
           <span className="text-xs text-[var(--ink-muted)]">
@@ -325,7 +340,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
       ) : (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            {TFNG_OPTIONS.map(({ value: opt, keycap }) => {
+            {polarityOptions.map(({ value: opt, keycap }) => {
               const chosen = choice === opt;
               const isAns = drill.answer === opt;
               let rowCls =

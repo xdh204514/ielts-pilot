@@ -1,6 +1,7 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import {
   Calendar,
+  ChevronDown,
   HardDriveDownload,
   HelpCircle,
   Keyboard,
@@ -94,6 +95,13 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
     currentEnrollment?.targetScoreLabel || DEFAULT_TRACK_TARGET_SCORES[activeTrackId];
   const currentExamDate = currentEnrollment?.examDate || profile?.examDate || '';
   const currentReminderTime = hydrated.reminderTime || '20:00';
+  const [labTracksOpen, setLabTracksOpen] = useState(activeTrackId !== 'ielts');
+
+  useEffect(() => {
+    if (activeTrackId !== 'ielts') {
+      setLabTracksOpen(true);
+    }
+  }, [activeTrackId]);
 
   const applyDualAxisUpdate = async (
     opts: {
@@ -163,7 +171,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
             </div>
 
             <div className="divide-y divide-[var(--border-hairline)]">
-              {/* 4 Benchmark Tracks */}
+              {/* 4 Benchmark Tracks (Primary IELTS + Controlled <details> Lab Tracks) */}
               <div className="py-4 space-y-2.5">
                 <div>
                   <div className="font-medium text-[var(--ink-primary)]">
@@ -173,41 +181,90 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                     顶栏与移动端底栏第 3 槽位将随所选标尺自动切换实战题库与评分标准。
                   </p>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {ALL_TRACK_DESCRIPTORS.map((td) => {
-                    const selected = activeTrackId === td.trackId;
-                    const subtitle =
-                      td.trackId === 'general'
-                        ? '日常与职场实用 · 无考期倒计时'
-                        : td.titleZh;
-                    return (
+                {(() => {
+                  const ieltsTd =
+                    ALL_TRACK_DESCRIPTORS.find((t) => t.trackId === 'ielts') ||
+                    getTrackDescriptor('ielts');
+                  const labTracks = ALL_TRACK_DESCRIPTORS.filter((t) => t.trackId !== 'ielts');
+                  const ieltsSelected = activeTrackId === 'ielts';
+                  return (
+                    <div className="space-y-2">
                       <button
-                        key={td.trackId}
                         type="button"
-                        data-settings-track-btn={td.trackId}
+                        data-settings-track-btn="ielts"
                         onClick={() =>
                           void applyDualAxisUpdate(
-                            { activeTrackId: td.trackId },
-                            `已切换实战标尺：${td.navLabelZh}`
+                            { activeTrackId: 'ielts' },
+                            `已切换实战标尺：${ieltsTd.navLabelZh}`
                           )
                         }
-                        className={`p-3 min-h-[44px] rounded-[10px] border text-left transition ${
-                          selected
+                        className={`w-full p-3 min-h-[44px] rounded-[10px] border text-left transition ${
+                          ieltsSelected
                             ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
                             : 'border-[var(--border-hairline)] bg-[var(--surface-inset)]/60 hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)]'
                         }`}
                       >
-                        <div className="text-sm font-medium">{td.navLabelZh}</div>
+                        <div className="text-sm font-medium">{ieltsTd.navLabelZh}</div>
                         <div
-                          title={subtitle}
+                          title={ieltsTd.titleZh}
                           className="text-xs text-[var(--ink-secondary)] mt-0.5 line-clamp-1"
                         >
-                          {subtitle}
+                          {ieltsTd.titleZh}
                         </div>
                       </button>
-                    );
-                  })}
-                </div>
+
+                      <details
+                        data-settings-lab-tracks="true"
+                        open={labTracksOpen}
+                        onToggle={(e) => setLabTracksOpen(e.currentTarget.open)}
+                        className="group rounded-[10px] bg-[var(--surface-inset)] px-3.5 py-2.5"
+                      >
+                        <summary className="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-secondary)] select-none [&::-webkit-details-marker]:hidden">
+                          <span>其他实战标尺预览（综合实用 / 四级 / 六级）</span>
+                          <ChevronDown
+                            className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
+                            aria-hidden="true"
+                          />
+                        </summary>
+                        <div className="pt-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          {labTracks.map((td) => {
+                            const selected = activeTrackId === td.trackId;
+                            const subtitle =
+                              td.trackId === 'general'
+                                ? '日常与职场实用 · 无考期倒计时'
+                                : td.titleZh;
+                            return (
+                              <button
+                                key={td.trackId}
+                                type="button"
+                                data-settings-track-btn={td.trackId}
+                                onClick={() =>
+                                  void applyDualAxisUpdate(
+                                    { activeTrackId: td.trackId },
+                                    `已切换实战标尺：${td.navLabelZh}`
+                                  )
+                                }
+                                className={`p-3 min-h-[44px] rounded-[10px] border text-left transition ${
+                                  selected
+                                    ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--brand-text)]'
+                                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] text-[var(--ink-primary)]'
+                                }`}
+                              >
+                                <div className="text-sm font-medium">{td.navLabelZh}</div>
+                                <div
+                                  title={subtitle}
+                                  className="text-xs text-[var(--ink-secondary)] mt-0.5 line-clamp-1"
+                                >
+                                  {subtitle}
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </details>
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* 3 Target Score Tiers */}

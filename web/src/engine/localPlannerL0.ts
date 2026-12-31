@@ -2,11 +2,17 @@ import {
   buildFlowStepId,
   computeRealtimeAtomWeakWeights,
   db,
+  firstUnfinishedStage,
   getStudyDayKey,
   hydrateProfileV9Defaults,
   loadV8Manifest,
   PARAPHRASE_BANK_REFLOW_ATOM_ID,
 } from '../db/db';
+import {
+  resolveAtomRouteTarget,
+  resolveLegacyLessonToUnitId,
+  resolveUnitToAtomId,
+} from './courseCatalogResolver';
 import { getTrackDescriptor } from '../tracks/registry';
 import {
   PLAN_FOUNDATION_MODULE_IDS,
@@ -239,18 +245,43 @@ export const IELTS_ONLY_SPELLING_ATOMS = new Set<string>([
   'atom:clinic:spell_letters_postcodes',
 ]);
 
+export type FoundationClinicAtomGroup =
+  | 'phonetics_clinic'
+  | 'syntax_tree'
+  | 'output_redline'
+  | 'spelling_redline'
+  | 'l2_grammar_course'
+  | 'l2_phonetics_course'
+  | 'l2_spelling_course'
+  | 'l2_morphology_course'
+  | 'l2_paraphrase_course';
+
 export interface NextFoundationClinicChoice {
   atomId: string;
   title: string;
-  group: 'phonetics_clinic' | 'syntax_tree' | 'output_redline' | 'spelling_redline';
+  group: FoundationClinicAtomGroup;
+}
+
+export function resolveCanonicalFourStageAtomId(atomId?: string | null): string | undefined {
+  if (
+    !atomId ||
+    atomId === 'atom:clinic:phonetics_minimal_pairs' ||
+    atomId.startsWith('atom:root:') ||
+    atomId.startsWith('atom:syntax:')
+  ) {
+    return undefined;
+  }
+  const unitId = resolveLegacyLessonToUnitId(atomId);
+  return unitId ? resolveUnitToAtomId(unitId) : undefined;
 }
 
 /**
- * V8.4a Interleaved Foundation Clinic Scheduler (§2.2):
+ * V8.4a / V10 Interleaved Foundation Clinic Scheduler (§2.2 & V10 §3.4):
+ * 0) Priority 0: half-finished L2 4-stage mastery unit (`0 < (completedStagesMask & 0b1111) < 0b1111`);
  * 1) Up to 2 foundational starters: L1.1 phonetics (if pureEnglish/rehab/listening < C1) + spine_l1_4;
- * 2) Interleaved loop: alternates 1 syntax spine lecture <-> 1 practical clinic (5 redlines + 3 general spelling + minimal pairs);
+ * 2) Interleaved loop: alternates 1 syntax/grammar lecture <-> 1 practical clinic (redlines + general spelling + minimal pairs + V10 L2 units);
  * 3) IELTS Section 1 spelling formats ONLY when `!pureEnglishMode` and main queues are cleared;
- * 4) Fallback: least-recently-practiced practical redline/general spelling atom.
+ * 4) Fallback: least-recently-practiced practical L2 atom.
  */
 export function pickNextFoundationClinicStep(
   manifest: V8Manifest | null,
@@ -262,47 +293,94 @@ export function pickNextFoundationClinicStep(
     catProfile?: UserProfileRecord['catProfile'];
   }
 ): NextFoundationClinicChoice {
+  const progressById = new Map(atomProgressRows.map((a) => [a.atomId, a]));
   const statusMap = new Map(atomProgressRows.map((a) => [a.atomId, a.status]));
   const lastPracticedMap = new Map(atomProgressRows.map((a) => [a.atomId, a.lastPracticedAt || 0]));
   const isOpen = (atomId: string) => {
     const st = statusMap.get(atomId);
-    return st !== 'mastered' && st !== 'exempt_by_cat';
+    if (st === 'mastered' || st === 'exempt_by_cat') return false;
+    const canonical = resolveCanonicalFourStageAtomId(atomId);
+    if (canonical && canonical !== atomId && !canonical.startsWith('atom:ielts:')) {
+      const cst = statusMap.get(canonical);
+      if (cst === 'mastered' || cst === 'exempt_by_cat') return false;
+    }
+    return true;
   };
 
-  const clinicAtoms = (manifest?.clinicAtomRegistry || []).filter((a) => a.domain === 'clinic');
+  const isIeltsTrack =
+    (options.activeTrackId || (options.pureEnglishMode ? 'general' : 'ielts')) === 'ielts';
+
+  const clinicAtoms = (manifest?.clinicAtomRegistry || []).filter(
+    (a) =>
+      a.domain === 'clinic' &&
+      !a.atomId.startsWith('atom:ielts:') &&
+      a.group !== 'ielts_strategy_course'
+  );
   const byId = new Map(clinicAtoms.map((a) => [a.atomId, a]));
 
-  // Tier 1: Foundation starters (phonetics L1.1 -> spine L1.4)
+  // Tier 0 (V10 §3.4 P0-02 / P2-01): Prioritize half-finished L2 4-stage units (`0 < mask < 0b1111`)
+  const halfFinished = clinicAtoms.filter((a) => {
+    if ((options.pureEnglishMode || !isIeltsTrack) && IELTS_ONLY_SPELLING_ATOMS.has(a.atomId)) {
+      return false;
+    }
+    const st = statusMap.get(a.atomId);
+    if (st === 'mastered' || st === 'exempt_by_cat') return false;
+    const mask = (progressById.get(a.atomId)?.completedStagesMask ?? 0) & 0b1111;
+    return mask > 0 && mask < 0b1111;
+  });
+  if (halfFinished.length > 0) {
+    const picked = [...halfFinished].sort(
+      (a, b) => (lastPracticedMap.get(b.atomId) || 0) - (lastPracticedMap.get(a.atomId) || 0)
+    )[0];
+    return {
+      atomId: picked.atomId,
+      title: picked.title,
+      group: picked.group as FoundationClinicAtomGroup,
+    };
+  }
+
+  // Tier 1: Foundation starters (phonetics L1.1 / P04 -> spine L1.4 / G01)
   const needsPhoneticsStarter =
     options.pureEnglishMode ||
     options.targetLevel === 'rehab_55' ||
     (options.catProfile?.dimLevels.listening ?? 0) < 4;
-  const phoneticsL1 = byId.get('atom:clinic:phonetics_l1_1');
+  const phoneticsL1 =
+    byId.get('atom:clinic:phonetics_l1_1') ||
+    clinicAtoms.find((a) => a.group === 'l2_phonetics_course');
   if (needsPhoneticsStarter && phoneticsL1 && isOpen(phoneticsL1.atomId)) {
     return {
       atomId: phoneticsL1.atomId,
       title: phoneticsL1.title,
-      group: 'phonetics_clinic',
+      group: (phoneticsL1.group as FoundationClinicAtomGroup) || 'phonetics_clinic',
     };
   }
 
-  const spineL1_4 = byId.get('atom:clinic:spine_l1_4');
+  const spineL1_4 =
+    byId.get('atom:clinic:spine_l1_4') ||
+    clinicAtoms.find((a) => a.group === 'l2_grammar_course');
   const grammarBelowB2 = (options.catProfile?.dimLevels.grammar ?? 0) < 3;
   if (grammarBelowB2 && spineL1_4 && isOpen(spineL1_4.atomId)) {
     return {
       atomId: spineL1_4.atomId,
       title: spineL1_4.title,
-      group: 'syntax_tree',
+      group: (spineL1_4.group as FoundationClinicAtomGroup) || 'syntax_tree',
     };
   }
 
-  // Tier 2: Interleaved main loop (syntax spine micro-courses <-> practical redline / general spelling / minimal pairs)
-  const allSpine = clinicAtoms.filter((a) => a.atomId.startsWith('atom:clinic:spine_'));
+  // Tier 2: Interleaved main loop (syntax/grammar spine <-> practical clinic / spelling / phonetics)
+  const allSpine = clinicAtoms.filter(
+    (a) =>
+      a.atomId.startsWith('atom:clinic:spine_') ||
+      a.group === 'l2_grammar_course'
+  );
   const openSpine = allSpine.filter((a) => isOpen(a.atomId));
 
   const allOutputRedlines = clinicAtoms.filter((a) => a.group === 'output_redline');
   const allGeneralSpelling = clinicAtoms.filter(
-    (a) => a.group === 'spelling_redline' && !IELTS_ONLY_SPELLING_ATOMS.has(a.atomId)
+    (a) =>
+      (a.group === 'spelling_redline' && !IELTS_ONLY_SPELLING_ATOMS.has(a.atomId)) ||
+      a.group === 'l2_spelling_course' ||
+      a.group === 'l2_phonetics_course'
   );
   const minimalPairsAtom = byId.get('atom:clinic:phonetics_minimal_pairs');
   const allPractical = [
@@ -313,10 +391,8 @@ export function pickNextFoundationClinicStep(
   const openPractical = allPractical.filter((a) => isOpen(a.atomId));
 
   if (openSpine.length > 0 || openPractical.length > 0) {
-    const masteredSpineCount = allSpine.filter((a) => statusMap.get(a.atomId) === 'mastered').length;
-    const masteredPracticalCount = allPractical.filter(
-      (a) => statusMap.get(a.atomId) === 'mastered'
-    ).length;
+    const masteredSpineCount = allSpine.filter((a) => !isOpen(a.atomId)).length;
+    const masteredPracticalCount = allPractical.filter((a) => !isOpen(a.atomId)).length;
 
     // Parity & self-balancing alternation: after spine_l1_4 (masteredSpine=1, masteredPractical=0), pick practical next
     const preferPractical =
@@ -329,7 +405,7 @@ export function pickNextFoundationClinicStep(
       return {
         atomId: picked.atomId,
         title: picked.title,
-        group: picked.group as NextFoundationClinicChoice['group'],
+        group: picked.group as FoundationClinicAtomGroup,
       };
     }
     if (openSpine.length > 0) {
@@ -337,7 +413,7 @@ export function pickNextFoundationClinicStep(
       return {
         atomId: picked.atomId,
         title: picked.title,
-        group: 'syntax_tree',
+        group: (picked.group as FoundationClinicAtomGroup) || 'syntax_tree',
       };
     }
     if (openPractical.length > 0) {
@@ -345,13 +421,12 @@ export function pickNextFoundationClinicStep(
       return {
         atomId: picked.atomId,
         title: picked.title,
-        group: picked.group as NextFoundationClinicChoice['group'],
+        group: picked.group as FoundationClinicAtomGroup,
       };
     }
   }
 
   // Tier 3: IELTS-only Section 1 spelling formats (blocked on non-IELTS tracks and in pureEnglishMode)
-  const isIeltsTrack = (options.activeTrackId || (options.pureEnglishMode ? 'general' : 'ielts')) === 'ielts';
   if (!options.pureEnglishMode && isIeltsTrack) {
     const openIeltsSpelling = clinicAtoms.find(
       (a) => IELTS_ONLY_SPELLING_ATOMS.has(a.atomId) && isOpen(a.atomId)
@@ -366,7 +441,7 @@ export function pickNextFoundationClinicStep(
   }
 
   // Tier 4: Fallback to least-recently-practiced practical redline or general spelling atom
-  const fallbackPool = [...allOutputRedlines, ...allGeneralSpelling];
+  const fallbackPool = [...allOutputRedlines, ...allGeneralSpelling, ...allSpine];
   if (fallbackPool.length > 0) {
     const oldest = [...fallbackPool].sort(
       (a, b) => (lastPracticedMap.get(a.atomId) || 0) - (lastPracticedMap.get(b.atomId) || 0)
@@ -374,7 +449,7 @@ export function pickNextFoundationClinicStep(
     return {
       atomId: oldest.atomId,
       title: oldest.title,
-      group: oldest.group as NextFoundationClinicChoice['group'],
+      group: oldest.group as FoundationClinicAtomGroup,
     };
   }
 
@@ -467,8 +542,105 @@ export async function buildOrUpdateDailyPlan(
         : 25
     : normalFsrsMinutes;
 
+  const atomProgressMap = new Map(atomProgressRows.map((a) => [a.atomId, a]));
+  const nowCheckMs = Date.now();
+
+  const hydrateStageAwareClinicStep = (s: PlaylistStep): PlaylistStep => {
+    if (s.module !== 'clinic' || s.isRemediation || !s.atomId) return s;
+    const isDirectV10FourStageAtom =
+      /^atom:(?:clinic:(?:grammar_g|phonetics_p|spelling_sp)|vocab:(?:morph_m|para_pm))\d\d$/i.test(
+        s.atomId
+      );
+    const canonicalAtomId = resolveCanonicalFourStageAtomId(s.atomId);
+    if (!canonicalAtomId) return s;
+    const mask =
+      ((atomProgressMap.get(canonicalAtomId)?.completedStagesMask ??
+        atomProgressMap.get(s.atomId)?.completedStagesMask ??
+        0) &
+        0b1111);
+    if (!isDirectV10FourStageAtom && !(mask > 0 && mask < 0b1111)) {
+      return s;
+    }
+    const stageIdx = firstUnfinishedStage(mask);
+    const target = resolveAtomRouteTarget(canonicalAtomId, stageIdx);
+    const targetHash = target
+      ? target.hash.startsWith('#/foundation/')
+        ? `${target.hash}&from=today`
+        : target.hash
+      : undefined;
+    const baseBadge = s.badge.replace(/\s*·\s*Stage\s*[1-4]\s*\/\s*4（约\s*6\s*分钟）/g, '');
+    return {
+      ...s,
+      stepId: buildFlowStepId('clinic', dayKey, {
+        atomId: canonicalAtomId,
+        stageIndex: stageIdx,
+      }),
+      stageIndex: stageIdx,
+      targetHash,
+      badge: `${baseBadge} · Stage ${stageIdx} / 4（约 6 分钟）`,
+    };
+  };
+
+  const buildFsrsConceptRemediationStep = (): PlaylistStep | null => {
+    const candidate = dueCards
+      .filter((c) => {
+        const route = c.snapshot?.remediationRoute;
+        if (!route?.targetHash) return false;
+        if (
+          pureEnglishMode &&
+          (route.targetHash.includes('/benchmark/ielts/') ||
+            Boolean(route.atomId?.startsWith('atom:ielts:')))
+        ) {
+          return false;
+        }
+        const wrongSignal = Math.max(
+          c.lapses ?? 0,
+          c.consecutiveWrongCount ?? 0,
+          c.totalWrongCount ?? 0
+        );
+        if (wrongSignal < 2) return false;
+        if (route.atomId) {
+          const cooldownUntil = atomProgressMap.get(route.atomId)?.cooldownUntil ?? 0;
+          if (cooldownUntil > nowCheckMs) return false;
+        }
+        return true;
+      })
+      .sort(
+        (a, b) =>
+          Math.max(b.lapses ?? 0, b.consecutiveWrongCount ?? 0, b.totalWrongCount ?? 0) -
+          Math.max(a.lapses ?? 0, a.consecutiveWrongCount ?? 0, a.totalWrongCount ?? 0)
+      )[0];
+
+    if (!candidate || !candidate.snapshot.remediationRoute) return null;
+    const route = candidate.snapshot.remediationRoute;
+    const wrongSignal = Math.max(
+      candidate.lapses ?? 0,
+      candidate.consecutiveWrongCount ?? 0,
+      candidate.totalWrongCount ?? 0
+    );
+    const stageNo = route.stageIndex ?? 2;
+    return {
+      stepId: buildFlowStepId('clinic', dayKey, {
+        atomId: route.atomId,
+        isRemediation: true,
+        remediationCardId: candidate.cardId,
+      }),
+      module: 'clinic',
+      badge: '概念回炉 · 5 分钟',
+      title: route.labelZh || `概念切片回炉：${route.unitId} Stage ${stageNo} / 4`,
+      description: `到期复习卡「${candidate.snapshot.word}」累计答错 ${wrongSignal} 次，建议先花 5 分钟回看 ${route.unitId} 第 ${stageNo} 阶机制切片再继续刷卡。`,
+      targetCount: 1,
+      atomId: route.atomId,
+      stageIndex: stageNo,
+      targetHash: route.targetHash,
+      estimatedMinutes: 5,
+      isRemediation: true,
+    };
+  };
+
   const buildRemediationStep = (): PlaylistStep | null => {
-    if (!topRemediation) return null;
+    const fsrsRem = buildFsrsConceptRemediationStep();
+    if (!topRemediation) return fsrsRem;
     if (topRemediation.atomId === PARAPHRASE_BANK_REFLOW_ATOM_ID) {
       return {
         stepId: buildFlowStepId('paraphrase', dayKey, { isRemediation: true }),
@@ -484,6 +656,7 @@ export async function buildOrUpdateDailyPlan(
     }
     if (topRemMeta) {
       const isSyntaxAtom = topRemediation.atomId.startsWith('atom:syntax:');
+      const remTarget = !isSyntaxAtom ? resolveAtomRouteTarget(topRemediation.atomId, 2) : null;
       return {
         stepId: buildFlowStepId(isSyntaxAtom ? 'sentences100' : 'clinic', dayKey, {
           atomId: topRemediation.atomId,
@@ -498,11 +671,12 @@ export async function buildOrUpdateDailyPlan(
         targetCount: isSyntaxAtom ? 3 : 6,
         filterTag: isSyntaxAtom ? topRemediation.atomId : undefined,
         atomId: topRemediation.atomId,
+        ...(remTarget ? { stageIndex: 2 as const, targetHash: remTarget.hash } : {}),
         estimatedMinutes: 5,
         isRemediation: true,
       };
     }
-    return null;
+    return fsrsRem;
   };
 
   // V9 Daily Snapshot Lock: preserve existing main steps (atomId / itemIds) & L1 source mid-day!
@@ -525,7 +699,7 @@ export async function buildOrUpdateDailyPlan(
               targetCount: Math.max(dueCount, 10),
               estimatedMinutes: fsrsMinutes,
             }
-          : s
+          : hydrateStageAwareClinicStep(s)
       );
     const liveRemStep = buildRemediationStep();
     const preservedRecord: StudyPlanRecord = {
@@ -721,20 +895,28 @@ export async function buildOrUpdateDailyPlan(
           estimatedMinutes: mins,
         };
       case 'clinic': {
-        const isPhoneticsL1 = nextClinic.atomId === 'atom:clinic:phonetics_l1_1';
+        const isPhoneticsL1 =
+          nextClinic.atomId === 'atom:clinic:phonetics_l1_1' ||
+          nextClinic.group === 'l2_phonetics_course';
         const isMinimalPairs = nextClinic.atomId === 'atom:clinic:phonetics_minimal_pairs';
         const isSpine =
           nextClinic.atomId.startsWith('atom:clinic:spine_') ||
-          nextClinic.group === 'syntax_tree';
+          nextClinic.group === 'syntax_tree' ||
+          nextClinic.group === 'l2_grammar_course';
+        const isMorphOrPara =
+          nextClinic.group === 'l2_morphology_course' ||
+          nextClinic.group === 'l2_paraphrase_course';
         const badgeLabel = isPhoneticsL1
           ? '英语基础 · 真实语流微课'
           : isMinimalPairs
             ? '英语基础 · 易混音辨听'
             : isSpine
               ? '英语基础 · 语法骨架微课'
-              : nextClinic.group === 'output_redline'
-                ? '英语基础 · 中式表达纠错'
-                : '英语基础 · 高频拼写规律';
+              : isMorphOrPara
+                ? '英语基础 · 构词与改写母课'
+                : nextClinic.group === 'output_redline'
+                  ? '英语基础 · 中式表达纠错'
+                  : '英语基础 · 高频拼写规律';
         const stepTitle = isPhoneticsL1
           ? `语流微课：${nextClinic.title}`
           : isMinimalPairs
@@ -743,22 +925,23 @@ export async function buildOrUpdateDailyPlan(
               ? `骨架微课：${nextClinic.title}`
               : `专项练习：${nextClinic.title}`;
         const stepDesc = isPhoneticsL1
-          ? '精学 3 张真实语流微课卡片（连读失爆 · 重音移位 · 尾音辨析）并完成随堂自测，完课自动沉淀巩固卡。'
+          ? '按四阶渐进掌握真实语流连读弱读规律与听辨自测，完课自动沉淀巩固卡。'
           : isMinimalPairs
             ? '完成 10 组高频易混音辨听练习（共 14 组达标），打通元音/辅音听觉区分。'
             : isSpine
-              ? '精学本讲 3 张句子骨架微课卡片并完成随堂小测，完课自动沉淀 1 张规则巩固卡至复习本。'
-              : '先看要点速览 + 6~8 道针对性练习题，完课自动保存要点巩固卡到复习本。';
-        const targetCount = isPhoneticsL1
-          ? 3
-          : isMinimalPairs
-            ? 10
-            : isSpine
-              ? 3
-              : nextClinic.group === 'output_redline'
-                ? 7
-                : 8;
-        return {
+              ? '按四阶闭环精学句子骨架机制与错因诊断训练，完课自动沉淀三变式巩固卡至复习本。'
+              : '先看要点机制切片 + 针对性阶梯练习题，完课自动保存要点巩固卡到复习本。';
+        const targetCount =
+          nextClinic.atomId === 'atom:clinic:phonetics_l1_1'
+            ? 3
+            : isMinimalPairs
+              ? 10
+              : nextClinic.atomId.startsWith('atom:clinic:spine_')
+                ? 3
+                : nextClinic.group === 'output_redline'
+                  ? 7
+                  : 8;
+        return hydrateStageAwareClinicStep({
           stepId: buildFlowStepId('clinic', dayKey, nextClinic.atomId),
           module: 'clinic',
           badge: withPinnedBadge(badgeLabel),
@@ -767,7 +950,7 @@ export async function buildOrUpdateDailyPlan(
           targetCount,
           atomId: nextClinic.atomId,
           estimatedMinutes: mins,
-        };
+        });
       }
       case 'sentences100':
         return {

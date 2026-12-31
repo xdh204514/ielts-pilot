@@ -1,25 +1,47 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowRight,
   BarChart3,
   BookOpen,
   Check,
   CheckCircle2,
   ClipboardCopy,
+  MapPin,
   PenLine,
   SearchCheck,
+  Sparkles,
 } from 'lucide-react';
+import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { LocalGrammarHintsPanel } from '../../components/LocalGrammarHintsPanel';
 import { LookupText } from '../../components/LookupText';
 import { db, recordPracticeActivity } from '../../db/db';
+import { sanitizeSvgMarkup } from '../../engine/sanitizeSvg';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
 import { runLocalWritingCheck } from '../../engine/writingCheck';
 import {
-  buildEssayReviewPromptForClipboard,
-  parseDirtyEssayReviewText,
-} from '../../providers/aiCoach';
+  getAiCapabilityStatusSnapshot,
+  useAiCapabilityStatus,
+} from '../../hooks/useAiCapabilityStatus';
+import type { AiWritingEvalResult } from '../../services/aiGateway';
 import type { AiEssayReview } from '../../types/pack';
 import type { DrillComponentProps } from './types';
+
+const QuickCloudAuthSheet = lazyWithRetry(() =>
+  import('../../components/QuickCloudAuthSheet').then((m) => ({
+    default: m.QuickCloudAuthSheet,
+  }))
+);
+
+const CHART_TYPE_LABELS: Record<string, string> = {
+  line: '折线趋势图 (Line)',
+  bar: '柱状对比图 (Bar)',
+  table: '数据统计表 (Table)',
+  process: '工序流程图 (Process)',
+  pie: '饼图构成占比 (Pie)',
+  map: '今昔地图变迁 (Map)',
+  mixed: '复合双图关联 (Mixed)',
+};
 
 const TASK_BADGES: Record<string, string> = {
   task1_overview: 'Task 1 · 图表总览段 (Overview)',
@@ -36,8 +58,10 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
   drillIndex,
   lessonId,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
+  const aiStatus = useAiCapabilityStatus();
   const [text, setText] = useState('');
   const [checkedBoxes, setCheckedBoxes] = useState<Record<number, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -46,6 +70,9 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
   const [showAiRelay, setShowAiRelay] = useState(false);
   const [dirtyAiText, setDirtyAiText] = useState('');
   const [aiReview, setAiReview] = useState<AiEssayReview | null>(null);
+  const [gatewayResult, setGatewayResult] = useState<AiWritingEvalResult | null>(null);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [authSheetOpen, setAuthSheetOpen] = useState(false);
   const [aiMsg, setAiMsg] = useState('');
 
   useEffect(() => {
@@ -57,6 +84,9 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
     setShowAiRelay(false);
     setDirtyAiText('');
     setAiReview(null);
+    setGatewayResult(null);
+    setAiBusy(false);
+    setAuthSheetOpen(false);
     setAiMsg('');
   }, [lessonId, drillIndex, attemptNumber]);
 
@@ -81,23 +111,31 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
     setSubmitted(true);
 
     const passed = check.passed && allChecklistTicked;
-    await db.writingDrafts.put({
-      draftId,
-      taskType: baseTaskType,
-      paragraphSubtype: drill.taskType,
-      lessonId,
-      promptTitle: drill.title,
-      content: text,
-      wordCount: check.wordCount,
-      selfCheckPassed: passed,
-      updatedAt: Date.now(),
-      lastReview: aiReview || undefined,
-    });
+    try {
+      await db.writingDrafts.put({
+        draftId,
+        taskType: baseTaskType,
+        paragraphSubtype: drill.taskType,
+        lessonId,
+        promptTitle: drill.title,
+        content: text,
+        wordCount: check.wordCount,
+        selfCheckPassed: passed,
+        updatedAt: Date.now(),
+        lastReview: aiReview || undefined,
+      });
+    } catch {
+      // Non-blocking persistence
+    }
 
     if (passed) {
       playSuccessDing();
       setSolved(true);
-      await recordPracticeActivity({ field: 'outputCount', delta: 1 });
+      try {
+        await recordPracticeActivity({ field: 'outputCount', delta: 1 });
+      } catch {
+        // Non-blocking daily activity update
+      }
       onResult({ correct: true, attempts: nextAttempts, hintsUsed: 0, revealed: false });
     } else {
       playErrorThud();
@@ -105,7 +143,51 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
     }
   };
 
+  const executeLiveWritingEval = async () => {
+    if (!text.trim() || aiBusy) return;
+    setAiBusy(true);
+    setAiMsg('');
+    try {
+      const { aiGateway } = await import('../../services/aiGateway');
+      const res = await aiGateway.evaluateWriting({
+        trackId: 'ielts',
+        rubricId: 'ielts_band9_v1',
+        taskType: baseTaskType,
+        promptText: `${drill.prompt} (必须运用搭配: ${drill.mustUse.join(', ')})`,
+        visualSummary: drill.chartSpec?.title,
+        draftText: text,
+      });
+      setGatewayResult(res);
+      if (res.essayReview) {
+        setAiReview(res.essayReview);
+        try {
+          await db.writingDrafts.update(draftId, {
+            lastReview: res.essayReview,
+            updatedAt: Date.now(),
+          });
+        } catch {
+          // Non-blocking update
+        }
+      }
+      setAiMsg(`已完成在线四维精批（${res.overallScoreLabel}）`);
+    } catch (err) {
+      setAiMsg('AI 精批请求失败：' + (err instanceof Error ? err.message : String(err)));
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
+  const handleRequestLiveAi = () => {
+    const cap = getAiCapabilityStatusSnapshot();
+    if (!cap.hasLiveAi) {
+      setAuthSheetOpen(true);
+      return;
+    }
+    void executeLiveWritingEval();
+  };
+
   const handleCopyPrompt = async () => {
+    const { buildEssayReviewPromptForClipboard } = await import('../../providers/aiCoach');
     const promptStr = buildEssayReviewPromptForClipboard({
       taskType: baseTaskType,
       promptText: `${drill.prompt} (必须运用搭配: ${drill.mustUse.join(', ')})`,
@@ -118,6 +200,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
 
   const handleApplyAiReply = async () => {
     try {
+      const { parseDirtyEssayReviewText } = await import('../../providers/aiCoach');
       const parsed = parseDirtyEssayReviewText(dirtyAiText);
       setAiReview(parsed);
       await db.writingDrafts.update(draftId, { lastReview: parsed, updatedAt: Date.now() });
@@ -127,8 +210,135 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
     }
   };
 
+  const sanitizedMapBeforeSvg = useMemo(
+    () =>
+      drill.mapComparisonSpec?.svgBefore
+        ? sanitizeSvgMarkup(drill.mapComparisonSpec.svgBefore)
+        : '',
+    [drill.mapComparisonSpec?.svgBefore]
+  );
+  const sanitizedMapAfterSvg = useMemo(
+    () =>
+      drill.mapComparisonSpec?.svgAfter
+        ? sanitizeSvgMarkup(drill.mapComparisonSpec.svgAfter)
+        : '',
+    [drill.mapComparisonSpec?.svgAfter]
+  );
+
+  const renderSingleChartSpec = (
+    spec: NonNullable<typeof drill.chartSpec>,
+    subLabel?: string
+  ) => {
+    const typeLabel = CHART_TYPE_LABELS[spec.chartType] || spec.chartType;
+    return (
+      <div
+        data-writing-chart-type={spec.chartType}
+        className="p-4 rounded-[10px] bg-[var(--surface-inset)] space-y-2.5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+            <BarChart3 className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+            <span>
+              {subLabel ? `${subLabel} · ` : '原创图表数据：'}
+              {spec.title}
+            </span>
+          </span>
+          <span className="px-2 py-0.5 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] font-mono text-[var(--ink-muted)]">
+            {typeLabel}
+          </span>
+        </div>
+
+        {spec.steps.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-2">
+            {spec.steps.map((st, idx) => (
+              <React.Fragment key={idx}>
+                <span className="px-2.5 py-1 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] font-editorial-serif text-[15px] text-[var(--ink-primary)]">
+                  <span className="font-sans text-xs text-[var(--ink-muted)] mr-1">{idx + 1}.</span>
+                  <LookupText text={st} />
+                </span>
+                {idx < spec.steps.length - 1 && (
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)]" aria-hidden="true" />
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        ) : spec.chartType === 'pie' && spec.series.length > 0 ? (
+          <div className="space-y-2">
+            {spec.series.map((ser) => {
+              const total = ser.values.reduce((acc, v) => acc + Math.max(0, v), 0) || 1;
+              return (
+                <div key={ser.name} className="space-y-1.5">
+                  <div className="text-xs font-medium text-[var(--ink-secondary)]">{ser.name}</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {ser.values.map((v, vi) => {
+                      const pct = Math.round((Math.max(0, v) / total) * 100);
+                      return (
+                        <div
+                          key={vi}
+                          className="px-3 py-2 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] space-y-1"
+                        >
+                          <div className="flex items-center justify-between text-xs tabular-nums">
+                            <span className="font-medium text-[var(--ink-primary)]">
+                              {spec.xLabels[vi] || `分类 ${vi + 1}`}
+                            </span>
+                            <span className="font-mono text-[var(--ink-secondary)]">
+                              {v} ({pct}%)
+                            </span>
+                          </div>
+                          <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
+                            <div
+                              className="h-full bg-[var(--brand-primary)]"
+                              style={{ width: `${Math.min(100, pct)}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          spec.series.length > 0 && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs tabular-nums border-collapse">
+                <thead>
+                  <tr className="border-b border-[var(--border-strong)] text-[var(--ink-muted)]">
+                    <th className="py-1.5 pr-3 font-medium">类别</th>
+                    {spec.xLabels.map((xl) => (
+                      <th key={xl} className="py-1.5 px-2.5 font-medium">
+                        {xl}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {spec.series.map((ser) => (
+                    <tr key={ser.name} className="border-b border-[var(--border-hairline)] text-[var(--ink-primary)]">
+                      <td className="py-1.5 pr-3 font-medium">{ser.name}</td>
+                      {ser.values.map((v, vi) => (
+                        <td key={vi} className="py-1.5 px-2.5">
+                          {v}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        )}
+      </div>
+    );
+  };
+
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5';
+
   return (
-    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
+    <div data-no-context-ai={!submitted ? 'true' : undefined} className={outerCls}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           <PenLine className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
@@ -145,52 +355,64 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
           <LookupText text={drill.prompt} />
         </div>
 
-        {drill.chartSpec && (
-          <div className="p-4 rounded-[10px] bg-[var(--surface-inset)] space-y-2.5">
-            <div className="text-xs font-semibold text-[var(--ink-primary)] flex items-center gap-1.5">
-              <BarChart3 className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
-              <span>原创图表数据：{drill.chartSpec.title}</span>
+        {drill.chartSpec && renderSingleChartSpec(drill.chartSpec)}
+
+        {drill.secondChartSpec && renderSingleChartSpec(drill.secondChartSpec, '关联副图')}
+
+        {drill.mapComparisonSpec && (
+          <div
+            data-writing-map-comparison="true"
+            className="p-4 rounded-[10px] bg-[var(--surface-inset)] space-y-3"
+          >
+            <div className="text-xs font-semibold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+              <MapPin className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)]" aria-hidden="true" />
+              <span>地图今昔方位对照</span>
             </div>
-            {drill.chartSpec.steps.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-2">
-                {drill.chartSpec.steps.map((st, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2.5 py-1 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] font-editorial-serif text-[15px] text-[var(--ink-primary)]"
-                  >
-                    <span className="font-sans text-xs text-[var(--ink-muted)] mr-1">{idx + 1}.</span>
-                    <LookupText text={st} />
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs tabular-nums border-collapse">
-                  <thead>
-                    <tr className="border-b border-[var(--border-strong)] text-[var(--ink-muted)]">
-                      <th className="py-1.5 pr-3 font-medium">类别</th>
-                      {drill.chartSpec.xLabels.map((xl) => (
-                        <th key={xl} className="py-1.5 px-2.5 font-medium">
-                          {xl}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {drill.chartSpec.series.map((ser) => (
-                      <tr key={ser.name} className="border-b border-[var(--border-hairline)] text-[var(--ink-primary)]">
-                        <td className="py-1.5 pr-3 font-medium">{ser.name}</td>
-                        {ser.values.map((v, vi) => (
-                          <td key={vi} className="py-1.5 px-2.5">
-                            {v}
-                          </td>
-                        ))}
-                      </tr>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="p-3 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] space-y-2">
+                <div className="text-xs font-semibold text-[var(--ink-primary)]">
+                  {drill.mapComparisonSpec.beforeLabel}
+                </div>
+                {sanitizedMapBeforeSvg && (
+                  <div
+                    data-map-svg-before="true"
+                    className="overflow-x-auto"
+                    dangerouslySetInnerHTML={{ __html: sanitizedMapBeforeSvg }}
+                  />
+                )}
+                {drill.mapComparisonSpec.beforeFeatures.length > 0 && (
+                  <ul className="list-disc pl-4 space-y-1 text-xs font-editorial-serif text-[var(--ink-secondary)]">
+                    {drill.mapComparisonSpec.beforeFeatures.map((feat, fi) => (
+                      <li key={fi}>
+                        <LookupText text={feat} />
+                      </li>
                     ))}
-                  </tbody>
-                </table>
+                  </ul>
+                )}
               </div>
-            )}
+
+              <div className="p-3 rounded-md bg-[var(--surface-card)] border border-[var(--border-hairline)] space-y-2">
+                <div className="text-xs font-semibold text-[var(--ink-primary)]">
+                  {drill.mapComparisonSpec.afterLabel}
+                </div>
+                {sanitizedMapAfterSvg && (
+                  <div
+                    data-map-svg-after="true"
+                    className="overflow-x-auto"
+                    dangerouslySetInnerHTML={{ __html: sanitizedMapAfterSvg }}
+                  />
+                )}
+                {drill.mapComparisonSpec.afterFeatures.length > 0 && (
+                  <ul className="list-disc pl-4 space-y-1 text-xs font-editorial-serif text-[var(--ink-secondary)]">
+                    {drill.mapComparisonSpec.afterFeatures.map((feat, fi) => (
+                      <li key={fi}>
+                        <LookupText text={feat} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
           </div>
         )}
 
@@ -324,17 +546,53 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
           <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs text-[var(--ink-muted)] inline-flex items-center gap-1.5">
               <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-warning)] shrink-0" aria-hidden="true" />
-              <span>AI 分数仅供参考，误差可能达到 ±1 分（不影响本课完成状态）</span>
+              <span>当前引擎：{aiStatus.badgeLabel} · AI 分数仅供参考（不影响本课完成状态）</span>
             </span>
-            <button
-              type="button"
-              onClick={() => void handleCopyPrompt()}
-              className="min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 transition"
-            >
-              <ClipboardCopy className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-              <span>复制批改指令（免 Key 网页 AI 精批）</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-writing-ai-eval-btn="true"
+                disabled={aiBusy}
+                onClick={handleRequestLiveAi}
+                className="min-h-[40px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs font-medium inline-flex items-center gap-1.5 transition disabled:opacity-45"
+              >
+                <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>{aiBusy ? 'AI 考官精批中...' : 'AI 考官在线精批'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleCopyPrompt()}
+                className="min-h-[40px] px-3.5 py-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 transition"
+              >
+                <ClipboardCopy className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>复制批改指令（免 Key 网页 AI）</span>
+              </button>
+            </div>
           </div>
+
+          {aiMsg && !showAiRelay && (
+            <div className="text-xs text-[var(--brand-text)] font-medium">{aiMsg}</div>
+          )}
+
+          {gatewayResult && !aiReview && (
+            <div
+              data-writing-gateway-result="true"
+              className="border-l-2 border-[var(--ai-accent)] pl-4 py-1 space-y-1.5 text-sm text-[var(--ink-secondary)] leading-relaxed"
+            >
+              <div className="font-semibold text-[var(--ink-primary)]">
+                在线精批结果：{gatewayResult.overallScoreLabel}
+              </div>
+              {gatewayResult.feedbackZh && <p>{gatewayResult.feedbackZh}</p>}
+              {gatewayResult.dimensions.map((dim) => (
+                <div key={dim.id}>
+                  <strong className="text-[var(--ink-primary)]">
+                    {dim.labelZh} ({dim.scoreLabel}):
+                  </strong>{' '}
+                  {dim.comment}
+                </div>
+              ))}
+            </div>
+          )}
 
           {showAiRelay && (
             <div className="space-y-2.5 pt-1">
@@ -403,6 +661,20 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
           )}
         </button>
       </div>
+
+      {authSheetOpen && (
+        <Suspense fallback={null}>
+          <QuickCloudAuthSheet
+            open={authSheetOpen}
+            onClose={() => setAuthSheetOpen(false)}
+            onAuthenticated={() => {
+              setAuthSheetOpen(false);
+              void executeLiveWritingEval();
+            }}
+            contextHint="登录后即可原页免 Key 调用云端 AI 进行四维段落精批（你的段落草稿已原位保留）"
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

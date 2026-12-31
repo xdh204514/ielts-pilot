@@ -330,6 +330,18 @@ describe('V9 PR-2.3 — Non-Blocking Instant Cold Start, Idle Pack Prewarmer, Sa
     expect(ricSummary.schedulerUsed).toBe('requestIdleCallback');
     expect(ricSummary.skippedOffline).toBe(false);
     expect(ricSummary.warmedUrls[0]).toContain('packs/v8/ielts_drills.json?v=');
+    expect(
+      ricSummary.warmedUrls.some((u) => u.includes('packs/v8/ielts_listening_course.json?v='))
+    ).toBe(true);
+    expect(
+      ricSummary.warmedUrls.some((u) => u.includes('packs/v8/l2_grammar_course.json?v='))
+    ).toBe(true);
+    expect(
+      ricSummary.warmedUrls.some((u) => u.includes('packs/v8/foundation_spine.json'))
+    ).toBe(false);
+    expect(
+      ricSummary.warmedUrls.some((u) => u.includes('packs/v8/ielts_guides.json'))
+    ).toBe(false);
     expect(ricSummary.warmedUrls.some((u) => u.includes('packs/v8/general_chunks.json?v='))).toBe(
       true
     );

@@ -92,9 +92,13 @@ export function shuffleConceptOptionsForReview(
   correctIndex: number,
   seed: string,
   previousOrder?: readonly string[]
-): { options: string[]; correctIndex: number } {
+): { options: string[]; correctIndex: number; rawIndices: number[] } {
   if (options.length < 2) {
-    return { options: [...options], correctIndex };
+    return {
+      options: [...options],
+      correctIndex,
+      rawIndices: options.map((_, i) => i),
+    };
   }
   const base = shuffleOptions([...options], correctIndex, seed);
   const compareAgainst =
@@ -104,12 +108,13 @@ export function shuffleConceptOptionsForReview(
     compareAgainst &&
     base.options.every((opt, idx) => opt === compareAgainst[idx])
   ) {
-    // Deterministically rotate by 1 slot so consecutive reviews NEVER repeat the same order
+    // Deterministically rotate by 1 slot (and rawIndices in lockstep!) so consecutive reviews NEVER repeat the same order
     const rotated = [...base.options.slice(1), base.options[0]];
+    const rotatedRawIndices = [...base.map.slice(1), base.map[0]];
     const nextCorrect = (base.correctIndex - 1 + rotated.length) % rotated.length;
-    return { options: rotated, correctIndex: nextCorrect };
+    return { options: rotated, correctIndex: nextCorrect, rawIndices: rotatedRawIndices };
   }
-  return { options: base.options, correctIndex: base.correctIndex };
+  return { options: base.options, correctIndex: base.correctIndex, rawIndices: base.map };
 }
 
 export function requiresMandatoryTyping(cardKind: CardKind): boolean {
@@ -299,6 +304,15 @@ export async function gradeFsrsCard(
       )
     : null;
 
+  const nextTotalWrong =
+    ratingNum === 1 ? (rec.totalWrongCount ?? 0) + 1 : rec.totalWrongCount;
+  const nextConsecutiveWrong =
+    ratingNum === 1
+      ? (rec.consecutiveWrongCount ?? 0) + 1
+      : ratingNum >= 3
+        ? 0
+        : rec.consecutiveWrongCount;
+
   const updatedRecord: FsrsCardRecord = {
     ...rec,
     headword: rec.headword || normalizeFsrsHeadword(rec.snapshot.word, rec.snapshot.answers?.[0]),
@@ -314,6 +328,8 @@ export async function gradeFsrsCard(
     learning_steps: next.learning_steps ?? 0,
     reps: next.reps,
     lapses: next.lapses,
+    ...(nextTotalWrong !== undefined ? { totalWrongCount: nextTotalWrong } : {}),
+    ...(nextConsecutiveWrong !== undefined ? { consecutiveWrongCount: nextConsecutiveWrong } : {}),
     state: next.state,
     last_review: next.last_review ? next.last_review.getTime() : nowMs,
     updatedAt: nextMonotonicTimestamp(rec.updatedAt, nowMs),

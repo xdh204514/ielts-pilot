@@ -20,12 +20,14 @@ import {
   enrollUnitToFsrs,
   loadV8GeneralChunks,
 } from '../../db/db';
+import { loadV10MasteryPack } from '../../db/masteryCourseLoader';
 import { playPronunciation } from '../../engine/audioEngine';
 import {
   formatUnifiedTopicLabel,
   UNIFIED_TOPIC_LIST,
   type UnifiedTopicTag,
 } from '../../engine/semanticTokens';
+import type { V10ChunkPitfallAnnotation } from '../../types/v10MasterySchema';
 import type {
   GeneralChunkGroupId,
   GeneralChunkItem,
@@ -46,6 +48,7 @@ export interface CollocationsPanelProps {
   targetLevel?: TargetLevelV8;
   /** Optional pre-injected pack (used by unit tests) */
   initialGeneralChunksPack?: V8GeneralChunksPack;
+  chunkPitfallAnnotations?: readonly V10ChunkPitfallAnnotation[];
   onGoDeck?: () => void;
   onNotify: (msg: string) => void;
 }
@@ -66,6 +69,7 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
   hideParaphraseTab = false,
   targetLevel,
   initialGeneralChunksPack,
+  chunkPitfallAnnotations: externalPitfalls,
   onGoDeck,
   onNotify,
 }) => {
@@ -78,6 +82,9 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
     initialGeneralChunksPack ?? null
   );
   const [generalLoading, setGeneralLoading] = useState(!initialGeneralChunksPack);
+  const [fetchedPitfalls, setFetchedPitfalls] = useState<readonly V10ChunkPitfallAnnotation[]>(
+    () => externalPitfalls ?? []
+  );
   const [generalGroupFilter, setGeneralGroupFilter] = useState<'all' | GeneralChunkGroupId>('all');
   const [generalLevelFilter, setGeneralLevelFilter] = useState<GeneralLevelFilter>('all');
 
@@ -93,6 +100,44 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
       setMode(initialMode);
     }
   }, [initialMode]);
+
+  useEffect(() => {
+    if (externalPitfalls) {
+      setFetchedPitfalls(externalPitfalls);
+    }
+  }, [externalPitfalls]);
+
+  useEffect(() => {
+    if (!externalPitfalls && !initialGeneralChunksPack) {
+      let alive = true;
+      void loadV10MasteryPack('l2_morphology_paraphrase_course')
+        .then((p) => {
+          if (alive && p.chunkPitfallAnnotations && p.chunkPitfallAnnotations.length > 0) {
+            setFetchedPitfalls(p.chunkPitfallAnnotations);
+          }
+        })
+        .catch(() => {});
+      return () => {
+        alive = false;
+      };
+    }
+    return undefined;
+  }, [externalPitfalls, initialGeneralChunksPack]);
+
+  const pitfallLookup = useMemo(() => {
+    const byId = new Map<string, V10ChunkPitfallAnnotation>();
+    const byPhrase = new Map<string, V10ChunkPitfallAnnotation>();
+    for (const ann of externalPitfalls ?? fetchedPitfalls) {
+      byId.set(ann.chunkId, ann);
+      if (ann.phrase) {
+        byPhrase.set(ann.phrase.trim().toLowerCase(), ann);
+      }
+    }
+    return {
+      find: (id: string, phrase: string): V10ChunkPitfallAnnotation | undefined =>
+        byId.get(id) || byPhrase.get(phrase.trim().toLowerCase()),
+    };
+  }, [externalPitfalls, fetchedPitfalls]);
 
   useEffect(() => {
     if (initialGeneralChunksPack) {
@@ -560,12 +605,34 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
                           </div>
                         </div>
 
-                        <div className="pt-2.5 border-t border-[var(--border-hairline)] flex items-start gap-1.5 text-xs text-[var(--ink-secondary)] leading-relaxed">
-                          <Lightbulb
-                            className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0 mt-0.5"
-                            aria-hidden="true"
-                          />
-                          <span>{ch.patternNote}</span>
+                        <div className="pt-2.5 border-t border-[var(--border-hairline)] space-y-2">
+                          <div className="flex items-start gap-1.5 text-xs text-[var(--ink-secondary)] leading-relaxed">
+                            <Lightbulb
+                              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] shrink-0 mt-0.5"
+                              aria-hidden="true"
+                            />
+                            <span>{ch.patternNote}</span>
+                          </div>
+                          {(() => {
+                            const pitfall = pitfallLookup.find(ch.chunkId, ch.phrase);
+                            if (!pitfall) return null;
+                            return (
+                              <div
+                                data-chunk-pitfall={ch.chunkId}
+                                className="border-l-2 border-[var(--status-danger)] pl-3 py-0.5 space-y-0.5 text-xs"
+                              >
+                                <div className="flex items-center gap-1.5 text-[var(--status-danger)] font-medium">
+                                  <X className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
+                                  <span className="font-editorial-serif line-through">
+                                    {pitfall.pitfallWrong}
+                                  </span>
+                                </div>
+                                <div className="text-[var(--ink-secondary)] leading-relaxed">
+                                  {pitfall.pitfallTipZh}
+                                </div>
+                              </div>
+                            );
+                          })()}
                         </div>
                       </div>
                     );

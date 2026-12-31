@@ -173,27 +173,28 @@ async function runUploadPendingAudioBlobs(
         failed += 1;
       }
     }
-  } while (pendingUploadRequested && isCloudLoggedIn());
 
-  const endSession = getCloudAuthSession();
-  if (
-    updatedAnyTake &&
-    !opts?.skipPushAfterUpload &&
-    endSession?.token &&
-    endSession.user.userId === initialSession.user.userId &&
-    (await isLocalProfileAllowedForSession(endSession.user.userId))
-  ) {
-    try {
-      await syncNow({
-        apiBaseUrl: opts?.apiBaseUrl,
-        fetchImpl: opts?.fetchImpl,
-        signal: opts?.signal,
-        skipMediaSync: true,
-      });
-    } catch {
-      // Non-blocking follow-up metadata push
+    const endSession = getCloudAuthSession();
+    if (
+      updatedAnyTake &&
+      !opts?.skipPushAfterUpload &&
+      endSession?.token &&
+      endSession.user.userId === initialSession.user.userId &&
+      (await isLocalProfileAllowedForSession(endSession.user.userId))
+    ) {
+      updatedAnyTake = false;
+      try {
+        await syncNow({
+          apiBaseUrl: opts?.apiBaseUrl,
+          fetchImpl: opts?.fetchImpl,
+          signal: opts?.signal,
+          skipMediaSync: true,
+        });
+      } catch {
+        // Non-blocking follow-up metadata push
+      }
     }
-  }
+  } while (pendingUploadRequested && isCloudLoggedIn());
 
   return { uploaded, skipped, failed };
 }

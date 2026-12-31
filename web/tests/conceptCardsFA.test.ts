@@ -1,13 +1,17 @@
+// @vitest-environment happy-dom
 import fs from 'node:fs';
 import path from 'node:path';
-import React from 'react';
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   db,
   enrollClinicRuleCards,
+  enrollMasteryRuleVariants,
   serializeEmptyFsrsCard,
 } from '../src/db/db';
+import * as audioEngine from '../src/engine/audioEngine';
 import {
   buildMixedFsrsBatchQueue,
   computeConceptAutoRating,
@@ -268,5 +272,255 @@ describe('V8 Concept Cards (rule / root FSRS integration, auto-grading, mixed ba
     for (const count of posCounts) {
       expect(count / allSlides.length).toBeLessThanOrEqual(0.42);
     }
+  });
+
+  it('cycles V10 conceptVariants via (reps + practiceAheadRound) % N, mounts data-no-context-ai until answered, and plays speakText', async () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const playSpy = vi.spyOn(audioEngine, 'playPronunciation').mockImplementation(() => {});
+
+    await enrollMasteryRuleVariants({
+      atomId: 'atom:clinic:phonetics_p01',
+      badgeTitle: 'P01 语流重音核',
+      deposits: [
+        {
+          cardId: 'rule:atom:clinic:phonetics_p01:r1',
+          cardType: 'rule',
+          ruleTitleZh: '功能词弱读与实词重音核',
+          coreFormula: 'Content Words Stressed / Function Words Weakened',
+          pitfallSummaryZh: '切忌逐词等重朗读导致吞音听不出核心实词',
+          remediationRoute: {
+            unitId: 'P01',
+            atomId: 'atom:clinic:phonetics_p01',
+            stageIndex: 2,
+            sliceId: 'p01_s1',
+            targetHash: '#/foundation/sound_spelling?sub=connected&unit=P01&stage=2',
+          },
+          variants: [
+            {
+              variantId: 'v0',
+              question: 'Variant 0 stem: Which word carries the nuclear stress?',
+              options: ['Option V0 Right', 'Option V0 Trap1', 'Option V0 Trap2'],
+              correctIndex: 0,
+              whyCorrectZh: '句子末尾新信息实词承载核心重音。',
+              speakText: ' She bought a new umbrella yesterday.',
+              distractorDiagnoses: [
+                { optionIndex: 1, diagnosisZh: '代词属于功能词，常规语境下弱读不重读。' },
+                { optionIndex: 2, diagnosisZh: '不定冠词 a 弱读为央元音 schwa。' },
+              ],
+            },
+            {
+              variantId: 'v1',
+              question: 'Variant 1 stem: How is "to" pronounced before a consonant?',
+              options: ['Weak schwa /tə/', 'Full vowel /tuː/', 'Silent drop'],
+              correctIndex: 0,
+              whyCorrectZh: '辅音前介词 to 常规弱读为 /tə/。',
+              distractorDiagnoses: [
+                { optionIndex: 1, diagnosisZh: '非对比强调时不读强式长元音。' },
+                { optionIndex: 2, diagnosisZh: '介词 to 弱读但并非完全吞掉辅音 t。' },
+              ],
+            },
+            {
+              variantId: 'v2',
+              question: 'Variant 2 stem: Identify the linked consonant-vowel boundary.',
+              options: ['pick_it_up', 'good_boy', 'big_dog'],
+              correctIndex: 0,
+              whyCorrectZh: '辅音词尾遇元音词首自然连读成连贯音节。',
+              speakText: 'Please pick it up right away.',
+              distractorDiagnoses: [
+                { optionIndex: 1, diagnosisZh: '这是辅音失去爆破而非辅元连读。' },
+                { optionIndex: 2, diagnosisZh: '两个爆破辅音相邻属于不完全爆破。' },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+
+    const baseCard = (await db.fsrsCards.get('rule:atom:clinic:phonetics_p01:r1'))!;
+    expect(baseCard).toBeDefined();
+
+    // (reps=1 + ahead=0) % 3 => variant 1 (no speakText)
+    const htmlRep1 = renderToStaticMarkup(
+      React.createElement(ConceptCardReviewStage, {
+        card: { ...baseCard, reps: 1 },
+        practiceAheadRound: 0,
+        onCommitGrade: async () => {},
+      })
+    );
+    const plainRep1 = htmlRep1.replace(/<[^>]+>/g, '');
+    expect(plainRep1).toContain('Variant 1 stem');
+    expect(htmlRep1).toContain('data-no-context-ai="true"');
+    expect(htmlRep1).not.toContain('data-concept-speak-btn="true"');
+
+    // (reps=1 + ahead=1) % 3 => variant 2 (has speakText!)
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(
+        React.createElement(ConceptCardReviewStage, {
+          card: { ...baseCard, reps: 1 },
+          practiceAheadRound: 1,
+          onCommitGrade: async () => {},
+        })
+      );
+    });
+
+    expect(host.textContent).toContain('Variant 2 stem');
+    expect(host.querySelector('[data-no-context-ai="true"]')).not.toBeNull();
+    const speakBtn = host.querySelector('[data-concept-speak-btn="true"]') as HTMLButtonElement;
+    expect(speakBtn).not.toBeNull();
+
+    await act(async () => {
+      speakBtn.click();
+    });
+    expect(playSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ text: 'Please pick it up right away.' })
+    );
+
+    // Answer the card -> data-no-context-ai must clear
+    const optionBtns = Array.from(host.querySelectorAll('button')).filter(
+      (b) => b !== speakBtn
+    );
+    await act(async () => {
+      optionBtns[0].click();
+    });
+    expect(host.querySelector('[data-no-context-ai="true"]')).toBeNull();
+
+    await act(async () => {
+      root.unmount();
+    });
+    host.remove();
+    playSpy.mockRestore();
+  });
+
+  it('maps shuffled.rawIndices accurately under left-rotation and awaits onCommitGrade BEFORE navigating to remediationRoute', async () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    window.location.hash = '#/review/due';
+
+    const rawOptions = ['Correct Alpha', 'Trap Beta', 'Trap Gamma', 'Trap Delta'];
+    const baseCard = serializeEmptyFsrsCard({
+      cardId: 'rule:atom:clinic:grammar_g01:r1',
+      itemId: 'atom:clinic:grammar_g01:r1',
+      source: 'G01 单句单谓语',
+      cardType: 'rule',
+      snapshot: {
+        word: 'There be 禁接第二实义谓语',
+        cardKind: 'rule',
+        atomId: 'atom:clinic:grammar_g01',
+        headline: 'There be 禁接第二实义谓语',
+        prompt: 'Choose the grammatical sentence:',
+        answers: ['Correct Alpha'],
+        conceptVariants: [
+          {
+            variantId: 'g01_v0',
+            question: 'Choose the grammatical sentence:',
+            options: rawOptions,
+            correctIndex: 0,
+            whyCorrectZh: 'There be 后接实义动作须降级为非谓语现在分词或定语从句。',
+            distractorDiagnoses: [
+              { optionIndex: 1, errorTag: 'core:double_verb', diagnosisZh: 'DIAG_BETA_1: 典型 There be + 原形动词双谓语病句。' },
+              { optionIndex: 2, errorTag: 'core:sv_agreement', diagnosisZh: 'DIAG_GAMMA_2: 主谓单复数不一致。' },
+              { optionIndex: 3, errorTag: 'core:tense_boundary', diagnosisZh: 'DIAG_DELTA_3: 时间状语与完成时冲突。' },
+            ],
+          },
+        ],
+        remediationRoute: {
+          unitId: 'G01',
+          atomId: 'atom:clinic:grammar_g01',
+          stageIndex: 2,
+          sliceId: 'g01_there_be',
+          targetHash: '#/foundation/grammar?unit=G01&stage=2',
+        },
+      },
+    });
+
+    // Force the exact 1-slot left-rotation branch by setting lastOptionOrder equal to the unrotated shuffle
+    const seed = `${baseCard.cardId}:var_g01_v0:rep_1:ahead_0:lapses_0:due_${baseCard.due}`;
+    const firstPass = shuffleConceptOptionsForReview(rawOptions, 0, seed);
+    const rotatedPass = shuffleConceptOptionsForReview(rawOptions, 0, seed, firstPass.options);
+    expect(rotatedPass.options).toEqual([...firstPass.options.slice(1), firstPass.options[0]]);
+    expect(rotatedPass.rawIndices).toEqual([
+      ...firstPass.rawIndices.slice(1),
+      firstPass.rawIndices[0],
+    ]);
+
+    // consecutiveWrongCount = 1 => answering wrong makes (1 + 1 >= 2), triggering remediation CTA
+    const cardUnderTest: FsrsCardRecord = {
+      ...baseCard,
+      reps: 1,
+      lapses: 0,
+      consecutiveWrongCount: 1,
+      totalWrongCount: 1,
+      lastOptionOrder: firstPass.options,
+    };
+
+    let resolveGradePromise!: () => void;
+    const events: string[] = [];
+    const onCommitGrade = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          events.push('commit_started');
+          resolveGradePromise = () => {
+            events.push('commit_resolved');
+            resolve();
+          };
+        })
+    );
+
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(
+        React.createElement(ConceptCardReviewStage, {
+          card: cardUnderTest,
+          practiceAheadRound: 0,
+          onCommitGrade,
+        })
+      );
+    });
+
+    // Find the display button corresponding to rawIndex === 2 ('Trap Gamma' -> DIAG_GAMMA_2)
+    const targetDisplayIdx = rotatedPass.rawIndices.indexOf(2);
+    expect(targetDisplayIdx).toBeGreaterThanOrEqual(0);
+    const optionButtons = Array.from(host.querySelectorAll('button'));
+    await act(async () => {
+      optionButtons[targetDisplayIdx].click();
+    });
+
+    const diagEl = host.querySelector('[data-concept-option-diagnosis="true"]');
+    expect(diagEl).not.toBeNull();
+    expect(diagEl?.textContent).toContain('DIAG_GAMMA_2');
+
+    const remBtn = host.querySelector('[data-concept-remediation-btn="true"]') as HTMLButtonElement;
+    expect(remBtn).not.toBeNull();
+    expect(remBtn.textContent).toContain('没吃透？回看原课正反对比切片');
+
+    // Click remediation button -> MUST await onCommitGrade BEFORE changing window.location.hash!
+    act(() => {
+      remBtn.click();
+    });
+    expect(onCommitGrade).toHaveBeenCalledTimes(1);
+    expect(onCommitGrade).toHaveBeenCalledWith(
+      expect.objectContaining({
+        ratingNum: 1,
+        isCorrect: false,
+        pickedOptionText: 'Trap Gamma',
+      })
+    );
+    expect(events).toEqual(['commit_started']);
+    expect(window.location.hash).toBe('#/review/due');
+
+    await act(async () => {
+      resolveGradePromise();
+    });
+    expect(events).toEqual(['commit_started', 'commit_resolved']);
+    expect(window.location.hash).toBe('#/foundation/grammar?unit=G01&stage=2');
+
+    await act(async () => {
+      root.unmount();
+    });
+    host.remove();
   });
 });

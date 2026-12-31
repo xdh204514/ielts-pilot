@@ -1,31 +1,26 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { BookOpen, Check, ShieldCheck } from 'lucide-react';
+import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { navigateHash } from '../../app/Router';
+import { db } from '../../db/db';
+import { loadV10MasteryPack } from '../../db/masteryCourseLoader';
 import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  Check,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  GitBranch,
-  Headphones,
-  HelpCircle,
-  Lightbulb,
-  RotateCcw,
-  Sparkles,
-  Target,
-  Volume2,
-  X,
-} from 'lucide-react';
-import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
-import { LookupText } from '../../components/LookupText';
-import { Tooltip } from '../../components/Tooltip';
-import { db, recordItemOutcome } from '../../db/db';
-import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
-import { shuffleOptions } from '../../engine/shuffle';
+  normalizeCanonicalUnitId,
+  resolveLegacyLessonToUnitId,
+  type MasteryStageIndex,
+} from '../../engine/courseCatalogResolver';
 import type { UserProfileRecord } from '../../types/pack';
-import type { V8GuideCard, V8IeltsDrillEntry } from '../../types/v8';
+import type {
+  MasteryUnit,
+  V10CoursePackKey,
+  V10MasteryCoursePack,
+} from '../../types/v10MasterySchema';
+import type { AtomProgressRecord, V8GuideCard, V8IeltsDrillEntry } from '../../types/v8';
+
+const MasteryUnitPlayer = lazyWithRetry(() =>
+  import('../course/MasteryUnitPlayer').then((m) => ({ default: m.MasteryUnitPlayer }))
+);
 
 export type IeltsCourseSkill = 'listening' | 'reading' | 'writing' | 'speaking';
 
@@ -45,34 +40,55 @@ export interface IeltsCourseTier {
 
 export interface IeltsStrategyCoursePanelProps {
   skill: IeltsCourseSkill;
-  guides: V8GuideCard[];
-  drills: V8IeltsDrillEntry[];
+  guides?: V8GuideCard[];
+  drills?: V8IeltsDrillEntry[];
   profile?: UserProfileRecord;
+  initialUnitId?: string;
+  initialStage?: MasteryStageIndex;
   initialLessonId?: string;
-  /** Optional deterministic session seed for quickCheck option shuffling */
+  initialCoursePack?: V10MasteryCoursePack;
+  externalKeyboardDetected?: boolean;
   sessionSeed?: string;
-  onJumpToLessonDrills: (lessonId: string) => void;
+  onSelectUnit?: (unitId: string) => void;
+  onNavigateBridge?: (targetHash: string) => void;
+  onJumpToLessonDrills?: (lessonId: string) => void;
   onJumpToListeningDictation?: () => void;
   onJumpToSpeakingMotherTree?: () => void;
   onNotify: (msg: string) => void;
 }
 
-interface StrategyQuickCheckOutcome {
-  firstAttemptOk: boolean;
-  passed: boolean;
-  attempts: number;
-}
+const SKILL_TO_PACK_KEY: Record<IeltsCourseSkill, V10CoursePackKey> = {
+  listening: 'ielts_listening_course',
+  reading: 'ielts_reading_course',
+  writing: 'ielts_writing_course',
+  speaking: 'ielts_speaking_course',
+};
 
-const LISTENING_SURVIVAL_IDS = new Set([
-  'L1.7',
-  'L1.8',
-  'L2.7',
-  'L2.8',
-  'L2.9',
-  'L2.10',
-  'L2.11',
-  'L2.12',
-]);
+const SKILL_UNIT_PREFIX: Record<IeltsCourseSkill, string> = {
+  listening: 'IL',
+  reading: 'IR',
+  writing: 'IW',
+  speaking: 'IS',
+};
+
+const SKILL_DISPLAY_META: Record<IeltsCourseSkill, { titleZh: string; subtitleZh: string }> = {
+  listening: {
+    titleZh: '雅思听力四阶系统方法课',
+    subtitleZh: '从 Section 1 格式排雷到 Part 2–4 地图多选与学术跟桩，每讲配慢镜头跟听、混排阶梯训练与三变式沉淀卡。',
+  },
+  reading: {
+    titleZh: '雅思阅读四阶系统方法课',
+    subtitleZh: '打通硬锚点定位与六大同义密码，配 >180 词长段落慢镜头拆解、多题型混排与平行提速。',
+  },
+  writing: {
+    titleZh: '雅思写作四阶系统方法课',
+    subtitleZh: '每讲配 5.5→7.5 升格批改手术台、病句精修、段落实战与离线语法引擎即时核验。',
+  },
+  speaking: {
+    titleZh: '雅思口语四阶系统方法课',
+    subtitleZh: '按发音重音底盘 → Part 1 自然展开 → Part 2 母题串讲 → Part 3 思辨升维四阶推进。',
+  },
+};
 
 const SKILL_TIER_SPECS: Record<
   IeltsCourseSkill,
@@ -80,83 +96,57 @@ const SKILL_TIER_SPECS: Record<
 > = {
   listening: [
     {
-      label: '① 生存场景与基础排雷',
+      label: '第一阶 · 生存场景与基础排雷',
       lessonIds: ['L1.7', 'L1.8', 'L2.7', 'L2.8', 'L2.9', 'L2.10', 'L2.11', 'L2.12'],
     },
     {
-      label: '② Part 2–4 全题型破局',
+      label: '第二阶 · Part 2–4 全题型破局',
       lessonIds: ['L4.1', 'L4.2', 'L4.3', 'L4.4', 'L4.5', 'L4.6', 'L4.7', 'L4.8'],
     },
     {
-      label: '③ 考前压测与复盘',
+      label: '第三阶 · 考前压测与复盘',
       lessonIds: ['L6.5'],
     },
   ],
   reading: [
     {
-      label: '① 底层定位与同义密码',
+      label: '第一阶 · 底层定位与同义密码',
       lessonIds: ['L3.1', 'L3.2'],
     },
     {
-      label: '② 八大题型逐个击破',
+      label: '第二阶 · 八大题型逐个击破',
       lessonIds: ['L3.3', 'L3.4', 'L3.5', 'L3.6', 'L3.7', 'L3.8', 'L3.9', 'L3.10'],
     },
     {
-      label: '③ 平行提速与配速止损',
+      label: '第三阶 · 平行提速与配速止损',
       lessonIds: ['L3.11', 'L3.12', 'L6.6'],
     },
   ],
   writing: [
     {
-      label: '① Task 1 五大图表全解',
+      label: '第一阶 · Task 1 五大图表全解',
       lessonIds: ['L5.1', 'L5.2', 'L5.3', 'L5.4', 'L5.5'],
     },
     {
-      label: '② Task 2 审题、因果链与四大题型',
+      label: '第二阶 · Task 2 审题、因果链与四大题型',
       lessonIds: ['L5.6', 'L5.7', 'L5.8', 'L5.9', 'L5.10', 'L5.11', 'L5.12'],
     },
     {
-      label: '③ 考前盲打与排雷',
+      label: '第三阶 · 考前盲打与排雷',
       lessonIds: ['L6.7'],
     },
   ],
   speaking: [
     {
-      label: '口语 5 讲实战路径（底盘纠偏 → Part 1 → Part 2 母题树 → Part 3 升维 → 模考复盘）',
+      label: '口语实战路径（底盘纠偏 → Part 1 → Part 2 母题树 → Part 3 升维 → 模考复盘）',
       lessonIds: ['L6.1', 'L6.2', 'L6.3', 'L6.4', 'L6.8'],
     },
   ],
 };
 
-const SKILL_DISPLAY_META: Record<IeltsCourseSkill, { name: string; subtitle: string }> = {
-  listening: {
-    name: '听力系统方法课',
-    subtitle: '从生存场景排雷到 Part 2–4 全题型破局，每讲配结构图解、随堂测与配套真题。',
-  },
-  reading: {
-    name: '阅读系统方法课',
-    subtitle: '打通同义密码与三级定位，逐个击破八大题型，最后用平行阅读提速止损。',
-  },
-  writing: {
-    name: '写作系统方法课',
-    subtitle: '先拿下 Task 1 五大图表，再吃透 Task 2 审题、因果推导链与四大核心题型。',
-  },
-  speaking: {
-    name: '口语系统方法课',
-    subtitle: '按底盘纠偏 → Part 1 → Part 2 母题树 → Part 3 升维 → 模考复盘依次打通。',
-  },
-};
-
-const HIGHLIGHT_ROLE_CLS: Record<string, string> = {
-  subject: 'bg-[var(--brand-subtle)] text-[var(--ink-primary)] border-b-2 border-[var(--brand-text)]',
-  verb: 'bg-[var(--status-success)]/12 text-[var(--ink-primary)] border-b-2 border-[var(--status-success)] font-semibold',
-  object: 'bg-[var(--ai-accent)]/10 text-[var(--ink-primary)] border-b border-[var(--ai-accent)]',
-  modifier: 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]',
-  signal: 'bg-[var(--status-danger)]/10 text-[var(--ink-primary)] border-b-2 border-[var(--status-danger)] font-medium',
-};
-
 /**
  * Strips legacy V7 stage exam suffixes such as " & 第一阶通关考" / " & 第二阶通关考" / " & 第 5 阶通关考".
+ * Preserved as pure helper export for test & legacy title normalization.
  */
 export function cleanLegacyLessonTitle(rawTitle: string): string {
   return rawTitle
@@ -166,7 +156,7 @@ export function cleanLegacyLessonTitle(rawTitle: string): string {
 }
 
 /**
- * Groups flat skill guides into ordered 3-tier course lectures (or 5-lecture speaking path).
+ * Groups flat skill guides into ordered 3-tier course lectures (preserved pure helper export).
  */
 export function groupIeltsGuidesByTier(
   skill: IeltsCourseSkill,
@@ -217,7 +207,6 @@ export function groupIeltsGuidesByTier(
     };
   });
 
-  // Defensive fallback: never drop any extra lesson IDs present in pack data
   const extras: IeltsCourseLecture[] = [];
   for (const [lid, lec] of lectureMap.entries()) {
     if (!assigned.has(lid)) extras.push(lec);
@@ -229,835 +218,302 @@ export function groupIeltsGuidesByTier(
   return tiers.filter((t) => t.lectures.length > 0);
 }
 
-function renderHighlightedSentence(
-  sentence: string,
-  highlights: Array<{ text: string; role: string; label: string }>
-): React.ReactNode {
-  if (!highlights || highlights.length === 0) {
-    return <LookupText text={sentence} />;
-  }
-  const spans: Array<{ start: number; end: number; role: string; label: string; raw: string }> = [];
-  let cursor = 0;
-  for (const h of highlights) {
-    if (!h.text) continue;
-    const idx = sentence.indexOf(h.text, cursor);
-    const found = idx >= 0 ? idx : sentence.indexOf(h.text);
-    if (found < 0) continue;
-    const end = found + h.text.length;
-    if (spans.some((s) => !(end <= s.start || found >= s.end))) continue;
-    spans.push({ start: found, end, role: h.role, label: h.label, raw: h.text });
-    if (idx >= 0) cursor = end;
-  }
-  spans.sort((a, b) => a.start - b.start);
-
-  const nodes: React.ReactNode[] = [];
-  let pos = 0;
-  spans.forEach((sp, i) => {
-    if (sp.start > pos) {
-      nodes.push(
-        <span key={`plain-${i}`}>
-          <LookupText text={sentence.slice(pos, sp.start)} />
-        </span>
-      );
-    }
-    const cls = HIGHLIGHT_ROLE_CLS[sp.role] || HIGHLIGHT_ROLE_CLS.modifier;
-    nodes.push(
-      <span key={`hl-${i}`} className={`inline px-1 rounded-md ${cls}`}>
-        <LookupText text={sp.raw} />
-        {sp.label && (
-          <sup className="ml-1 px-1.5 py-0.5 rounded-md text-xs font-sans font-medium bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-muted)] select-none">
-            {sp.label}
-          </sup>
-        )}
-      </span>
-    );
-    pos = sp.end;
-  });
-  if (pos < sentence.length) {
-    nodes.push(
-      <span key="plain-tail">
-        <LookupText text={sentence.slice(pos)} />
-      </span>
-    );
-  }
-  return nodes;
+function countMaskBits(mask?: number): number {
+  const m = (mask ?? 0) & 0b1111;
+  return (m & 1) + ((m >> 1) & 1) + ((m >> 2) & 1) + ((m >> 3) & 1);
 }
 
-function getCompactLessonLabel(title: string): string {
-  const beforeColon = title.split('：')[0]?.trim() || title;
-  return beforeColon.length > 22 ? `${beforeColon.slice(0, 21)}…` : beforeColon;
+function resolveRequestedSkillUnitId(
+  skill: IeltsCourseSkill,
+  initialUnitId?: string,
+  initialLessonId?: string
+): string | undefined {
+  const expectedPrefix = SKILL_UNIT_PREFIX[skill];
+  const direct = normalizeCanonicalUnitId(initialUnitId);
+  if (direct && direct.startsWith(expectedPrefix)) return direct;
+  const fromAlias = resolveLegacyLessonToUnitId(initialUnitId || initialLessonId);
+  if (fromAlias && fromAlias.startsWith(expectedPrefix)) return fromAlias;
+  return undefined;
 }
 
+/**
+ * V10 L3 IELTS Strategy Course Panel (`#/benchmark/ielts/:skill?unit=IL01&stage=2`):
+ * - Cut over from legacy flat `ielts_guides.json` to `loadV10MasteryPack(\`ielts_\${skill}_course\`)`.
+ * - Renders `IL01..IL17`, `IR01..IR13`, `IW01..IW13`, `IS01..IS09` with 4-stage `completedStagesMask`
+ *   progress indicators and mounts `<MasteryUnitPlayer />` via `lazyWithRetry()` as a sibling card (`P0-12`).
+ */
 export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> = ({
   skill,
-  guides,
-  drills,
   profile,
+  initialUnitId,
+  initialStage,
   initialLessonId,
-  sessionSeed: externalSeed,
+  initialCoursePack,
+  externalKeyboardDetected = false,
+  onSelectUnit,
+  onNavigateBridge,
   onJumpToLessonDrills,
   onJumpToListeningDictation,
   onJumpToSpeakingMotherTree,
   onNotify,
 }) => {
-  const tiers = useMemo(
-    () => groupIeltsGuidesByTier(skill, guides, profile),
-    [skill, guides, profile]
-  );
-  const allLectures = useMemo(() => tiers.flatMap((t) => t.lectures), [tiers]);
-
-  const [activeLessonId, setActiveLessonId] = useState<string>(
-    () => initialLessonId || allLectures[0]?.lessonId || ''
-  );
-  const [cardIdx, setCardIdx] = useState(0);
-  // Strict anti-spoiler states: ALWAYS default hidden/unanswered and reset on card/lesson/skill change
-  const [showZhTranslation, setShowZhTranslation] = useState(false);
-  const [sessionSeed] = useState(() => externalSeed || `strategy_qc_${Date.now()}`);
-  const [selectedOptByCard, setSelectedOptByCard] = useState<Record<string, number | null>>({});
-  const [retryRoundByCard, setRetryRoundByCard] = useState<Record<string, number>>({});
-  const [outcomesByLesson, setOutcomesByLesson] = useState<
-    Record<string, Record<string, StrategyQuickCheckOutcome>>
-  >({});
-
-  const guideProgressRows = useLiveQuery(
-    () => db.itemProgress.where('module').equals('guide').toArray(),
-    []
-  );
-  const masteredGuideSet = useMemo(
-    () =>
-      new Set(
-        (guideProgressRows || [])
-          .filter((r) => r.status === 'mastered')
-          .map((r) => r.itemId)
-      ),
-    [guideProgressRows]
+  const packKey = SKILL_TO_PACK_KEY[skill];
+  const requestedUnitId = useMemo(
+    () => resolveRequestedSkillUnitId(skill, initialUnitId, initialLessonId),
+    [initialLessonId, initialUnitId, skill]
   );
 
-  // Reset active lesson and anti-spoiler states only when skill or initialLessonId changes
-  useEffect(() => {
-    stopAllAudio();
-    setActiveLessonId(initialLessonId || '');
-    setCardIdx(0);
-    setShowZhTranslation(false);
-  }, [skill, initialLessonId]);
+  const [coursePack, setCoursePack] = useState<V10MasteryCoursePack | null>(() =>
+    initialCoursePack && initialCoursePack.packKey === packKey ? initialCoursePack : null
+  );
+  const [loading, setLoading] = useState(
+    !(initialCoursePack && initialCoursePack.packKey === packKey)
+  );
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [selectedUnitId, setSelectedUnitId] = useState<string | undefined>(requestedUnitId);
 
   useEffect(() => {
-    return () => {
-      stopAllAudio();
-    };
-  }, []);
+    setSelectedUnitId(requestedUnitId);
+  }, [requestedUnitId, skill]);
 
-  const drillCountByLesson = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const d of drills) {
-      map.set(d.sourceLessonId, (map.get(d.sourceLessonId) || 0) + 1);
-    }
-    return map;
-  }, [drills]);
-
-  const activeLectureIdx = useMemo(() => {
-    if (!activeLessonId) return 0;
-    const idx = allLectures.findIndex((l) => l.lessonId === activeLessonId);
-    return idx >= 0 ? idx : 0;
-  }, [allLectures, activeLessonId]);
-
-  const activeLecture = allLectures[activeLectureIdx] || null;
-  const activeCard = activeLecture?.cards[cardIdx] || activeLecture?.cards[0] || null;
-  const activeCardKey =
-    activeLecture && activeCard ? `${activeLecture.lessonId}:${activeCard.guideId}` : '';
-  const selectedOpt = activeCardKey ? (selectedOptByCard[activeCardKey] ?? null) : null;
-  const activeRetryRound = activeCardKey ? (retryRoundByCard[activeCardKey] ?? 0) : 0;
-
-  const shuffledQuickCheck = useMemo(() => {
-    if (!activeCard?.quickCheck) return null;
-    return shuffleOptions(
-      activeCard.quickCheck.options,
-      activeCard.quickCheck.correctIndex,
-      `${sessionSeed}:${activeCard.guideId}:try${activeRetryRound}`
-    );
-  }, [activeCard, activeRetryRound, sessionSeed]);
-
-  const checkLectureQualifiesForMastery = (
-    lecture: IeltsCourseLecture,
-    lessonMap: Record<string, StrategyQuickCheckOutcome>
-  ): { qualifies: boolean; answeredAll: boolean; firstAttemptAccuracy: number } => {
-    const qcCards = lecture.cards.filter((c) => Boolean(c.quickCheck));
-    if (qcCards.length === 0) {
-      return { qualifies: true, answeredAll: true, firstAttemptAccuracy: 100 };
-    }
-    const answeredCount = qcCards.filter((c) => Boolean(lessonMap[c.guideId])).length;
-    const answeredAll = answeredCount >= qcCards.length;
-    const firstAttemptOkCount = qcCards.filter((c) => lessonMap[c.guideId]?.firstAttemptOk).length;
-    const firstAttemptAccuracy = Math.round((firstAttemptOkCount / qcCards.length) * 100);
-    const allCurrentlyPassed = answeredAll && qcCards.every((c) => lessonMap[c.guideId]?.passed);
-    return {
-      qualifies: answeredAll && (firstAttemptAccuracy >= 80 || allCurrentlyPassed),
-      answeredAll,
-      firstAttemptAccuracy,
-    };
-  };
-
-  const markLessonMastered = async (lessonId: string, silent = false): Promise<boolean> => {
-    const lec = allLectures.find((l) => l.lessonId === lessonId);
-    if (lec && !masteredGuideSet.has(lessonId)) {
-      const lessonMap = outcomesByLesson[lessonId] || {};
-      const gate = checkLectureQualifiesForMastery(lec, lessonMap);
-      if (!gate.qualifies) {
-        if (!silent) {
-          onNotify('请先完成本讲全部随堂小测并达到 80% 正确率（或重答错题通过）后再标记掌握！');
-        }
-        return false;
-      }
-    }
-    try {
-      await recordItemOutcome({
-        itemId: lessonId,
-        module: 'guide',
-        chapterId: skill,
-        isCorrect: true,
-      });
-      if (!silent) {
-        onNotify(`已将 ${lessonId} 标记为已掌握！`);
-      }
-      return true;
-    } catch {
-      return false;
-    }
-  };
-
-  const selectLecture = (lessonId: string) => {
-    stopAllAudio();
-    setActiveLessonId(lessonId);
-    setCardIdx(0);
-    setShowZhTranslation(false);
-  };
-
-  const switchCard = (nextIdx: number) => {
-    if (!activeLecture) return;
-    stopAllAudio();
-    const clamped = Math.max(0, Math.min(activeLecture.cards.length - 1, nextIdx));
-    setCardIdx(clamped);
-    setShowZhTranslation(false);
-  };
-
-  const handleRetryCard = (targetGuideId?: string, targetCardIndex?: number) => {
-    if (!activeLecture) return;
-    const guideId = targetGuideId || activeCard?.guideId;
-    if (!guideId) return;
-    const key = `${activeLecture.lessonId}:${guideId}`;
-    stopAllAudio();
-    if (typeof targetCardIndex === 'number') {
-      setCardIdx(targetCardIndex);
-      setShowZhTranslation(false);
-    }
-    setRetryRoundByCard((prev) => ({ ...prev, [key]: (prev[key] ?? 0) + 1 }));
-    setSelectedOptByCard((prev) => ({ ...prev, [key]: null }));
-  };
-
-  const handleSelectOption = async (optIndex: number) => {
-    if (
-      !activeLecture ||
-      !activeCard?.quickCheck ||
-      !shuffledQuickCheck ||
-      selectedOpt !== null
-    ) {
+  useEffect(() => {
+    if (initialCoursePack && initialCoursePack.packKey === packKey) {
+      setCoursePack(initialCoursePack);
+      setLoading(false);
+      setLoadError(null);
       return;
     }
-    const isCorrect = optIndex === shuffledQuickCheck.correctIndex;
-    setSelectedOptByCard((prev) => ({ ...prev, [activeCardKey]: optIndex }));
+    let alive = true;
+    setLoading(true);
+    setLoadError(null);
+    void loadV10MasteryPack(packKey)
+      .then((loaded) => {
+        if (!alive) return;
+        setCoursePack(loaded);
+      })
+      .catch((err: unknown) => {
+        if (!alive) return;
+        setLoadError(err instanceof Error ? err.message : '方法课数据包加载失败');
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [initialCoursePack, packKey]);
 
-    const prevMap = outcomesByLesson[activeLecture.lessonId] || {};
-    const prevMeta = prevMap[activeCard.guideId];
-    const nextMeta: StrategyQuickCheckOutcome = prevMeta
-      ? {
-          firstAttemptOk: prevMeta.firstAttemptOk,
-          passed: prevMeta.passed || isCorrect,
-          attempts: prevMeta.attempts + 1,
-        }
-      : {
-          firstAttemptOk: isCorrect,
-          passed: isCorrect,
-          attempts: 1,
-        };
-    const nextMap = { ...prevMap, [activeCard.guideId]: nextMeta };
-    setOutcomesByLesson((all) => ({ ...all, [activeLecture.lessonId]: nextMap }));
+  const atomRows = useLiveQuery(() => db.atomProgress.toArray(), []) ?? [];
+  const atomMap = useMemo(
+    () => new Map<string, AtomProgressRecord>(atomRows.map((a) => [a.atomId, a])),
+    [atomRows]
+  );
 
-    const gate = checkLectureQualifiesForMastery(activeLecture, nextMap);
-    if (!gate.answeredAll) return;
+  const sortedUnits: MasteryUnit[] = useMemo(() => {
+    if (!coursePack) return [];
+    return [...coursePack.units].sort((a, b) => a.order - b.order);
+  }, [coursePack]);
 
-    if (gate.qualifies) {
-      try {
-        await recordItemOutcome({
-          itemId: activeLecture.lessonId,
-          module: 'guide',
-          chapterId: skill,
-          isCorrect: true,
-        });
-      } catch {
-        // Non-blocking progress write
-      }
-    } else if (!masteredGuideSet.has(activeLecture.lessonId)) {
-      onNotify(
-        `本讲首答正确率 ${gate.firstAttemptAccuracy}%（需 ≥ 80% 或重答错题全部通过后方可达标），请重答错题！`
-      );
+  const activeUnit: MasteryUnit | null = useMemo(() => {
+    if (sortedUnits.length === 0) return null;
+    if (selectedUnitId) {
+      const hit = sortedUnits.find((u) => u.unitId === selectedUnitId);
+      if (hit) return hit;
     }
-  };
+    return sortedUnits[0];
+  }, [selectedUnitId, sortedUnits]);
 
-  if (allLectures.length === 0 || !activeLecture || !activeCard) {
+  const masteredUnitsCount = useMemo(
+    () =>
+      sortedUnits.filter((u) => {
+        const rec = atomMap.get(u.atomId);
+        return (
+          rec?.status === 'mastered' ||
+          rec?.status === 'exempt_by_cat' ||
+          ((rec?.completedStagesMask ?? 0) & 0b1111) === 0b1111
+        );
+      }).length,
+    [atomMap, sortedUnits]
+  );
+
+  const listeningSurvivalBypassSuggested =
+    skill === 'listening' && (profile?.catProfile?.dimLevels.listening ?? 0) >= 3;
+
+  if (loading) {
     return (
-      <div className="surface-card rounded-2xl p-8 text-center text-xs text-[var(--ink-muted)]">
-        正在加载系统方法课...
+      <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
+        正在加载雅思四阶系统方法课...
       </div>
     );
   }
 
-  const completedCount = allLectures.filter((l) => masteredGuideSet.has(l.lessonId)).length;
-  const isActiveLessonMastered = masteredGuideSet.has(activeLecture.lessonId);
-  const activeLessonOutcomes = outcomesByLesson[activeLecture.lessonId] || {};
-  const activeMasteryGate = checkLectureQualifiesForMastery(activeLecture, activeLessonOutcomes);
-  const unpassedCardEntry = activeLecture.cards
-    .map((c, idx) => ({ card: c, idx }))
-    .find(
-      ({ card }) =>
-        card.quickCheck &&
-        activeLessonOutcomes[card.guideId] &&
-        !activeLessonOutcomes[card.guideId].passed
+  if (loadError || !coursePack || !activeUnit) {
+    return (
+      <div className="p-6 rounded-2xl surface-card text-center text-sm text-[var(--ink-muted)]">
+        {loadError || '方法课数据包尚未就绪，请刷新重试。'}
+      </div>
     );
-  const matchingDrillCount = drillCountByLesson.get(activeLecture.lessonId) || 0;
-  const isListeningSurvival =
-    skill === 'listening' && LISTENING_SURVIVAL_IDS.has(activeLecture.lessonId);
-  const isSpeakingMotherTreeLesson =
-    skill === 'speaking' && activeLecture.lessonId === 'L6.3';
-  const nextLecture =
-    activeLectureIdx < allLectures.length - 1 ? allLectures[activeLectureIdx + 1] : null;
-  const meta = SKILL_DISPLAY_META[skill];
+  }
+
+  const activeProgress = atomMap.get(activeUnit.atomId) ?? null;
+  const effectiveStage =
+    !requestedUnitId || activeUnit.unitId === requestedUnitId ? initialStage : undefined;
+
+  const handleSelect = (nextUnitId: string) => {
+    setSelectedUnitId(nextUnitId);
+    onSelectUnit?.(nextUnitId);
+  };
+
+  const handleBridge = (targetHash: string) => {
+    if (onNavigateBridge) {
+      onNavigateBridge(targetHash);
+      return;
+    }
+    if (targetHash.includes('mother_tree') && onJumpToSpeakingMotherTree) {
+      onJumpToSpeakingMotherTree();
+      return;
+    }
+    if (
+      skill === 'listening' &&
+      targetHash === '#/benchmark/ielts/listening' &&
+      onJumpToListeningDictation
+    ) {
+      onJumpToListeningDictation();
+      return;
+    }
+    if (targetHash.includes('mode=drills') && onJumpToLessonDrills) {
+      onJumpToLessonDrills('all');
+      return;
+    }
+    navigateHash(targetHash);
+  };
 
   return (
-    <div
-      data-ielts-strategy-course={skill}
-      className="surface-card rounded-2xl overflow-hidden space-y-0"
-    >
-      {/* Course Header & 3-Tier Lecture Catalog */}
-      <div className="p-5 sm:p-6 border-b border-[var(--border-hairline)] space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-base font-semibold text-[var(--ink-primary)] inline-flex items-center gap-2">
-                <BookOpen
-                  className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{meta.name}</span>
-              </span>
-              <span
-                data-strategy-progress-badge="true"
-                className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] text-xs font-mono font-medium tabular-nums"
-              >
-                已学 {completedCount} / {allLectures.length} 讲
-              </span>
-            </div>
-            <p className="text-xs text-[var(--ink-secondary)]">{meta.subtitle}</p>
-          </div>
-        </div>
-
-        {/* 3-Tier Grouped Lecture Chips */}
-        <div className="space-y-3 text-xs">
-          {tiers.map((tier) => (
-            <div
-              key={tier.label}
-              data-strategy-tier={tier.tierIndex}
-              className="space-y-1.5"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold text-[var(--ink-secondary)]">
-                  {tier.label}（{tier.lectures.length} 讲）
-                </span>
-                {tier.badge && (
-                  <span
-                    data-strategy-tier-badge="true"
-                    className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] text-xs font-medium inline-flex items-center gap-1"
-                  >
-                    <Check className="w-3 h-3 stroke-[1.75] shrink-0" aria-hidden="true" />
-                    <span>{tier.badge}</span>
-                  </span>
-                )}
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {tier.lectures.map((lec) => {
-                  const isActive = lec.lessonId === activeLecture.lessonId;
-                  const done = masteredGuideSet.has(lec.lessonId);
-                  const linkedDrills = drillCountByLesson.get(lec.lessonId) || 0;
-                  return (
-                    <Tooltip
-                      key={lec.lessonId}
-                      content={`${lec.lessonId} · ${lec.title}${linkedDrills > 0 ? `（含 ${linkedDrills} 道配套题）` : ''}`}
-                      side="top"
-                    >
-                      <button
-                        type="button"
-                        data-strategy-lecture-btn={lec.lessonId}
-                        onClick={() => selectLecture(lec.lessonId)}
-                        className={`px-3 py-1.5 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition max-w-[240px] ${
-                          isActive
-                            ? 'bg-[var(--brand-primary)] text-white'
-                            : done
-                              ? 'bg-[var(--surface-inset)] text-[var(--ink-primary)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
-                              : 'bg-[var(--surface-card)] text-[var(--ink-secondary)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-                        }`}
-                      >
-                        {done && (
-                          <CheckCircle2
-                            className={`w-3.5 h-3.5 stroke-[1.75] shrink-0 ${
-                              isActive ? 'text-white' : 'text-[var(--status-success)]'
-                            }`}
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span className="font-mono text-xs shrink-0">{lec.lessonId}</span>
-                        <span className="truncate" title={lec.title}>
-                          {getCompactLessonLabel(lec.title)}
-                        </span>
-                      </button>
-                    </Tooltip>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Active Lecture Card Player */}
-      <div className="p-5 sm:p-6 space-y-5 animate-fade-up">
-        {/* Active Lecture Title + Card Step Switcher */}
-        <div className="space-y-2 pb-3.5 border-b border-[var(--border-hairline)]">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div data-ielts-strategy-course={skill} className="space-y-5">
+      {/* Single-layer Unit Catalog Shelf (sibling to MasteryUnitPlayer, P0-12) */}
+      <section
+        data-ielts-strategy-shelf={skill}
+        className="surface-card rounded-2xl p-4 sm:p-5 space-y-4"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-[var(--brand-text)] font-mono font-medium">
-                {activeLecture.lessonId}
-              </span>
-              <span
-                data-strategy-card-progress="true"
-                className="px-2 py-1 rounded-md bg-[var(--surface-inset)] font-mono font-medium text-[var(--ink-secondary)] tabular-nums"
-              >
-                {cardIdx + 1} / {activeLecture.cards.length}
-              </span>
-              <span className="text-[var(--ink-muted)] font-medium">{activeCard.badge}</span>
-              {isActiveLessonMastered && (
-                <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-success)] font-medium inline-flex items-center gap-1">
-                  <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  <span>本讲已掌握</span>
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              {activeLecture.cards.map((c, idx) => {
-                const outcome = activeLessonOutcomes[c.guideId];
-                const checked = Boolean(outcome?.passed);
-                const failed = Boolean(outcome && !outcome.passed);
-                return (
-                  <button
-                    key={c.guideId}
-                    type="button"
-                    data-strategy-card-tab={idx}
-                    onClick={() => switchCard(idx)}
-                    className={`px-2.5 py-1 rounded-md font-mono font-medium inline-flex items-center gap-1 transition ${
-                      idx === cardIdx
-                        ? 'bg-[var(--brand-primary)] text-white'
-                        : checked
-                          ? 'bg-[var(--status-success)]/12 text-[var(--status-success)]'
-                          : failed
-                            ? 'bg-[var(--status-danger)]/12 text-[var(--status-danger)]'
-                            : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                    }`}
-                  >
-                    {checked ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                        <span>{idx + 1}</span>
-                      </>
-                    ) : failed ? (
-                      <>
-                        <X className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                        <span>{idx + 1}</span>
-                      </>
-                    ) : (
-                      <span>卡 {idx + 1}</span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            data-strategy-lesson-title="true"
-            className="text-xs font-medium text-[var(--ink-muted)]"
-          >
-            {activeLecture.title}
-          </div>
-        </div>
-
-        {/* Headline & Explanation */}
-        <div className="space-y-2.5">
-          <h3 className="text-base sm:text-lg font-semibold text-[var(--ink-primary)] leading-snug">
-            <LookupText text={activeCard.headline} />
-          </h3>
-          <p className="text-[15px] text-[var(--ink-secondary)] whitespace-pre-line leading-[1.75]">
-            <LookupText text={activeCard.explanation} />
-          </p>
-        </div>
-
-        {/* Visual Example with Constituent Highlights + Anti-Spoiler Collapsed zhTranslation */}
-        {activeCard.visualExample && (
-          <div
-            data-strategy-visual-example="true"
-            className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-medium text-[var(--ink-muted)] inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                <span>结构图解例句 · 点任意词可离线查词</span>
-              </span>
-              <div className="flex items-center gap-2">
-                {activeCard.visualExample.zhTranslation && (
-                  <button
-                    type="button"
-                    data-strategy-zh-toggle="true"
-                    onClick={() => setShowZhTranslation((v) => !v)}
-                    className="btn-editorial-secondary px-2.5 py-1 rounded-[10px] font-medium inline-flex items-center gap-1.5"
-                  >
-                    {showZhTranslation ? (
-                      <>
-                        <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                        <span>隐藏中文译文</span>
-                      </>
-                    ) : (
-                      <>
-                        <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                        <span>查看中文译文</span>
-                      </>
-                    )}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() =>
-                    playPronunciation({
-                      text: activeCard.visualExample!.sentence,
-                      rate: 0.94,
-                      accent: 'en-GB',
-                    })
-                  }
-                  className="btn-editorial-secondary px-2.5 py-1 rounded-[10px] font-medium inline-flex items-center gap-1.5"
-                >
-                  <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  <span>朗读例句</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.85] text-[var(--ink-primary)]">
-              {renderHighlightedSentence(
-                activeCard.visualExample.sentence,
-                activeCard.visualExample.highlights || []
-              )}
-            </div>
-
-            {showZhTranslation && activeCard.visualExample.zhTranslation && (
-              <div
-                data-strategy-zh-content="true"
-                className="text-sm text-[var(--ink-secondary)] pt-2 border-t border-[var(--border-hairline)] animate-fade-up"
-              >
-                {activeCard.visualExample.zhTranslation}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Audio Compare Pair (if present in tutorGuide) */}
-        {activeCard.tutorGuide?.audioCompare && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 text-xs">
-            <button
-              type="button"
-              onClick={() =>
-                playPronunciation({
-                  text: activeCard.tutorGuide!.audioCompare!.sayLeft,
-                  rate: activeCard.tutorGuide!.audioCompare!.speedLeft ?? 0.85,
-                  accent: 'en-GB',
-                })
-              }
-              className="border-l-2 border-[var(--border-strong)] pl-3.5 py-2 pr-3 rounded-r-[10px] hover:bg-[var(--surface-inset)]/70 text-left space-y-1 transition"
-            >
-              <div className="flex items-center justify-between font-medium text-[var(--ink-muted)]">
-                <span>{activeCard.tutorGuide.audioCompare.labelLeft}</span>
-                <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
-              </div>
-              <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)]">
-                {activeCard.tutorGuide.audioCompare.sayLeft}
-              </div>
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                playPronunciation({
-                  text: activeCard.tutorGuide!.audioCompare!.sayRight,
-                  rate: activeCard.tutorGuide!.audioCompare!.speedRight ?? 1.0,
-                  accent: 'en-GB',
-                })
-              }
-              className="border-l-2 border-[var(--status-success)]/60 pl-3.5 py-2 pr-3 rounded-r-[10px] hover:bg-[var(--surface-inset)]/70 text-left space-y-1 transition"
-            >
-              <div className="flex items-center justify-between font-medium text-[var(--status-success)]">
-                <span>{activeCard.tutorGuide.audioCompare.labelRight}</span>
-                <Volume2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
-              </div>
-              <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)]">
-                {activeCard.tutorGuide.audioCompare.sayRight}
-              </div>
-            </button>
-          </div>
-        )}
-
-        {/* Strict Anti-Spoiler QuickCheck (shuffled with shared seed; why & correct highlight strictly hidden until clicked) */}
-        {activeCard.quickCheck && shuffledQuickCheck && (
-          <div
-            data-strategy-quickcheck="true"
-            className="border-t border-[var(--border-hairline)] pt-5 space-y-3.5"
-          >
-            <div className="text-[15px] sm:text-[16px] font-semibold text-[var(--ink-primary)] inline-flex items-start gap-2">
-              <HelpCircle
-                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0 mt-1"
+              <BookOpen
+                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
                 aria-hidden="true"
               />
-              <span>随堂小测：{activeCard.quickCheck.question}</span>
+              <h2 className="text-base font-semibold text-[var(--ink-primary)]">
+                {SKILL_DISPLAY_META[skill].titleZh}
+              </h2>
+              {listeningSurvivalBypassSuggested && (
+                <span
+                  data-cat-listening-bypass-tip="true"
+                  className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--brand-text)]"
+                >
+                  听力摸底 B2+ · 生存格式讲可快刷直奔 Part 2–4 题型讲
+                </span>
+              )}
             </div>
-            <div className="space-y-2.5">
-              {shuffledQuickCheck.options.map((opt, idx) => {
-                const answered = selectedOpt !== null;
-                const isCorrect = idx === shuffledQuickCheck.correctIndex;
-                const isChosen = idx === selectedOpt;
-                let btnCls =
-                  'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/40 text-[var(--ink-primary)]';
-                let keycapCls = 'bg-[var(--surface-inset)] text-[var(--ink-muted)]';
-                if (answered) {
-                  if (isCorrect) {
-                    btnCls =
-                      'border-[var(--status-success)] bg-[var(--status-success)]/[0.06] text-[var(--ink-primary)] font-medium';
-                    keycapCls = 'bg-[var(--status-success)]/15 text-[var(--status-success)]';
-                  } else if (isChosen) {
-                    btnCls =
-                      'border-[var(--status-danger)] bg-[var(--status-danger)]/[0.06] text-[var(--ink-primary)] font-medium';
-                    keycapCls = 'bg-[var(--status-danger)]/15 text-[var(--status-danger)]';
-                  } else {
-                    btnCls =
-                      'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-muted)] opacity-60';
-                  }
-                }
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    data-strategy-quickcheck-opt={idx}
-                    disabled={answered}
-                    onClick={() => void handleSelectOption(idx)}
-                    className={`min-h-[46px] w-full px-4 py-3 rounded-[10px] border text-left text-[15px] leading-[1.6] font-editorial-serif flex items-center gap-3 transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${btnCls}`}
-                  >
-                    <span
-                      className={`w-6 h-6 inline-flex items-center justify-center rounded-md font-sans font-mono text-xs font-medium shrink-0 ${keycapCls}`}
-                    >
-                      {String.fromCharCode(65 + idx)}
-                      <span className="sr-only">. </span>
-                    </span>
-                    <span className="min-w-0 flex-1">{opt}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+              {SKILL_DISPLAY_META[skill].subtitleZh}
+            </p>
+          </div>
+          <span
+            data-ielts-course-mastery-summary={skill}
+            className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] tabular-nums shrink-0"
+          >
+            已达标 {masteredUnitsCount} / {sortedUnits.length} 讲
+          </span>
+        </div>
 
-            {selectedOpt !== null && (
-              <div
-                data-strategy-quickcheck-why="true"
-                className={`border-l-2 pl-4 py-1 text-sm leading-relaxed space-y-2 animate-fade-up ${
-                  selectedOpt === shuffledQuickCheck.correctIndex
-                    ? 'border-[var(--status-success)]/60'
-                    : 'border-[var(--status-warning)]/60'
+        <div
+          role="tablist"
+          aria-label={`${SKILL_DISPLAY_META[skill].titleZh}单元列表`}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"
+        >
+          {sortedUnits.map((u) => {
+            const isActive = u.unitId === activeUnit.unitId;
+            const rec = atomMap.get(u.atomId);
+            const mask = (rec?.completedStagesMask ?? 0) & 0b1111;
+            const isExempt = rec?.status === 'exempt_by_cat';
+            const isMastered = rec?.status === 'mastered' || mask === 0b1111;
+            const stagesDone = isMastered || isExempt ? 4 : countMaskBits(mask);
+
+            return (
+              <button
+                key={u.unitId}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                data-ielts-unit-pill={u.unitId}
+                onClick={() => handleSelect(u.unitId)}
+                className={`min-h-[46px] px-3.5 py-2.5 rounded-[10px] border text-left flex items-center justify-between gap-2.5 transition ${
+                  isActive
+                    ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)]'
                 }`}
               >
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-medium">
-                    {selectedOpt === shuffledQuickCheck.correctIndex ? (
-                      <>
-                        <CheckCircle2
-                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span className="text-[var(--status-success)]">回答正确</span>
-                      </>
-                    ) : (
-                      <>
-                        <Lightbulb
-                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-warning)] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span className="text-[var(--status-warning)]">解析</span>
-                      </>
-                    )}
-                  </div>
-                  <div className="text-[var(--ink-secondary)]">{activeCard.quickCheck.why}</div>
+                <div className="min-w-0 flex items-center gap-2">
+                  <span
+                    className={`px-1.5 py-0.5 rounded font-mono text-xs font-semibold shrink-0 ${
+                      isActive
+                        ? 'bg-[var(--brand-primary)] text-white'
+                        : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                    }`}
+                  >
+                    {u.unitId}
+                  </span>
+                  <span
+                    className="text-xs sm:text-[13px] font-medium truncate"
+                    title={u.titleZh}
+                  >
+                    {u.titleZh}
+                  </span>
                 </div>
-                {selectedOpt !== shuffledQuickCheck.correctIndex && (
-                  <div className="pt-1">
-                    <button
-                      type="button"
-                      data-quickcheck-retry="true"
-                      onClick={() => handleRetryCard()}
-                      className="btn-editorial-secondary min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                      <span>重答本题</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
 
-            {activeMasteryGate.answeredAll && !isActiveLessonMastered && !activeMasteryGate.qualifies && unpassedCardEntry && (
-              <div className="border-l-2 border-[var(--status-danger)] pl-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--status-danger)]">
-                <span>本讲需首答 ≥ 80% 或错题全部重答通过后方可标记已掌握。</span>
-                <button
-                  type="button"
-                  data-lecture-retry-wrong="true"
-                  onClick={() =>
-                    handleRetryCard(unpassedCardEntry.card.guideId, unpassedCardEntry.idx)
-                  }
-                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--status-danger)] text-white font-medium inline-flex items-center gap-1.5"
-                >
-                  <span>去重答错题（卡 {unpassedCardEntry.idx + 1}）</span>
-                  <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Collapsible Contextual Tutor Drawer (defaults collapsed & auto-resets on contextId change) */}
-        <ContextualTutorDrawer
-          scene="guide_card"
-          contextId={activeCard.guideId}
-          title={activeCard.headline}
-          content={activeCard.explanation}
-          exampleSentence={activeCard.visualExample?.sentence}
-          staticGuide={activeCard.tutorGuide}
-          onNotify={onNotify}
-        />
-
-        {/* Study-Practice Loop Footer */}
-        <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2.5 text-xs">
-          <div className="flex flex-wrap items-center gap-2">
-            {matchingDrillCount > 0 && (
-              <button
-                type="button"
-                data-strategy-jump-drills={activeLecture.lessonId}
-                onClick={() => onJumpToLessonDrills(activeLecture.lessonId)}
-                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
-              >
-                <Target className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-                <span>趁热练本讲配套题（{matchingDrillCount} 题）</span>
-                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {isMastered ? (
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--status-success)]">
+                      <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                      <span className="font-mono">4/4</span>
+                    </span>
+                  ) : isExempt ? (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                      <ShieldCheck className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                      <span>免修</span>
+                    </span>
+                  ) : (
+                    <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+                      {stagesDone}/4
+                    </span>
+                  )}
+                </div>
               </button>
-            )}
-
-            {isListeningSurvival && onJumpToListeningDictation && (
-              <button
-                type="button"
-                data-strategy-jump-dictation="true"
-                onClick={onJumpToListeningDictation}
-                className="btn-editorial-secondary min-h-[44px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5"
-              >
-                <Headphones className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                <span>去练语境拼写听写</span>
-                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-              </button>
-            )}
-
-            {isSpeakingMotherTreeLesson && onJumpToSpeakingMotherTree && (
-              <button
-                type="button"
-                data-strategy-jump-mother-tree="true"
-                onClick={onJumpToSpeakingMotherTree}
-                className="btn-editorial-secondary min-h-[44px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5"
-              >
-                <GitBranch className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                <span>去练 Part 2 母题串题树</span>
-                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-              </button>
-            )}
-
-            <button
-              type="button"
-              data-strategy-mark-mastered={activeLecture.lessonId}
-              onClick={() => void markLessonMastered(activeLecture.lessonId)}
-              className={`min-h-[44px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5 transition ${
-                isActiveLessonMastered
-                  ? 'bg-[var(--surface-inset)] text-[var(--status-success)]'
-                  : 'btn-editorial-secondary'
-              }`}
-            >
-              <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-              <span>{isActiveLessonMastered ? '已掌握本讲' : '标记本讲已掌握'}</span>
-            </button>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              data-strategy-prev-card="true"
-              disabled={cardIdx <= 0}
-              onClick={() => switchCard(cardIdx - 1)}
-              className="btn-editorial-secondary min-h-[44px] px-3.5 py-2 rounded-[10px] font-medium inline-flex items-center gap-1.5"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-              <span>上一卡</span>
-            </button>
-            {cardIdx < activeLecture.cards.length - 1 ? (
-              <button
-                type="button"
-                data-strategy-next-card="true"
-                onClick={() => switchCard(cardIdx + 1)}
-                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
-              >
-                <span>下一卡</span>
-                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-              </button>
-            ) : nextLecture ? (
-              <button
-                type="button"
-                data-strategy-finish-and-next="true"
-                onClick={() => {
-                  void markLessonMastered(activeLecture.lessonId, true);
-                  selectLecture(nextLecture.lessonId);
-                }}
-                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
-              >
-                <span>完成本讲 · 下一讲 ({nextLecture.lessonId})</span>
-                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                data-strategy-finish-last="true"
-                onClick={() => void markLessonMastered(activeLecture.lessonId)}
-                className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
-              >
-                <Check className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-                <span>完成最后一讲</span>
-              </button>
-            )}
-          </div>
+            );
+          })}
         </div>
-      </div>
+      </section>
+
+      <Suspense
+        fallback={
+          <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
+            正在加载四阶学习台...
+          </div>
+        }
+      >
+        <MasteryUnitPlayer
+          unit={activeUnit}
+          progress={activeProgress}
+          initialStage={effectiveStage}
+          trackId="ielts"
+          accent={profile?.accent || 'en-GB'}
+          externalKeyboardDetected={externalKeyboardDetected}
+          onUnitMastered={() =>
+            onNotify(`恭喜通关「${activeUnit.unitId} · ${activeUnit.titleZh}」，方法规则卡已沉淀至复习本！`)
+          }
+          onNavigateBridge={handleBridge}
+        />
+      </Suspense>
     </div>
   );
 };

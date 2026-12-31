@@ -1,7 +1,7 @@
 {
   "name": "ielts-pilot-web",
   "private": true,
-  "version": "9.4.1",
+  "version": "10.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b --noEmit && tsc -p tsconfig.test.json --noEmit",
-    "verify-pack": "python3 ../scripts/build_starter_pack.py"
+    "verify-pack": "python3 ../scripts/build_starter_pack.py && python3 ../scripts/build_v8_packs.py && python3 ../scripts/build_benchmark_packs.py && python3 ../scripts/build_v10_mastery_courses.py --verify-only --strict-78 --require-harper && python3 ../scripts/lint_content.py"
   },
   "dependencies": {
     "dexie": "^4.0.11",

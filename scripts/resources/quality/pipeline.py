@@ -612,6 +612,7 @@ class ReviewCache:
     def __init__(self, path: Path = DEFAULT_CACHE_PATH) -> None:
         self.path = Path(path)
         self._data: Dict[str, Any] = {"version": 2, "entries": {}}
+        self._dirty: bool = False
         self.load()
 
     def load(self) -> None:
@@ -622,10 +623,14 @@ class ReviewCache:
                     self._data = loaded
             except Exception:
                 self._data = {"version": 2, "entries": {}}
+        self._dirty = False
 
     def save(self) -> None:
+        if not self._dirty:
+            return
         self._data["updatedAt"] = datetime.now(timezone.utc).isoformat()
         dump_json(self.path, self._data)
+        self._dirty = False
 
     def get(self, content_hash: str) -> Optional[Dict[str, Any]]:
         entry = self._data["entries"].get(content_hash)
@@ -650,7 +655,7 @@ class ReviewCache:
         # Never cache tool errors (§9.6)
         if verdict == "error":
             return
-        self._data["entries"][content_hash] = {
+        next_record = {
             "contentHash": content_hash,
             "itemId": item_id,
             "riskLevel": risk_level,
@@ -660,8 +665,17 @@ class ReviewCache:
             "sourceBatch": source_batch,
             "perspectives": perspectives or {},
             "metadata": metadata or {},
+        }
+        prev = self._data["entries"].get(content_hash)
+        if isinstance(prev, dict):
+            prev_comparable = {k: v for k, v in prev.items() if k != "cachedAt"}
+            if prev_comparable == next_record:
+                return
+        self._data["entries"][content_hash] = {
+            **next_record,
             "cachedAt": datetime.now(timezone.utc).isoformat(),
         }
+        self._dirty = True
 
     def __len__(self) -> int:
         return len(self._data["entries"])

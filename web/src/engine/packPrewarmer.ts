@@ -12,7 +12,9 @@ export const DATA_PACK_CACHE_NAME = 'ielts-data-packs-v8-2';
  */
 export const CORE_L2_PACK_REL_PATHS: readonly string[] = [
   'v8/cat_placement.json',
-  'v8/foundation_spine.json',
+  'v8/l2_grammar_course.json',
+  'v8/l2_sound_spelling_course.json',
+  'v8/l2_morphology_paraphrase_course.json',
   'v8/clinic_output_cards.json',
   'v8/clinic_spelling_units.json',
   'v8/clinic_phonetics.json',
@@ -27,9 +29,12 @@ export const CORE_L2_PACK_REL_PATHS: readonly string[] = [
   'lookup_dict.json',
 ];
 
-const IELTS_TRACK_PACK_REL_PATHS: readonly string[] = [
+export const IELTS_TRACK_PACK_REL_PATHS: readonly string[] = [
   'v8/ielts_drills.json',
-  'v8/ielts_guides.json',
+  'v8/ielts_listening_course.json',
+  'v8/ielts_reading_course.json',
+  'v8/ielts_writing_course.json',
+  'v8/ielts_speaking_course.json',
   'v8/graded_reading.json',
   'v8/academic_listening.json',
 ];

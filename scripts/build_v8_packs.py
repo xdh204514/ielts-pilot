@@ -1237,14 +1237,42 @@ def build_all_v8() -> None:
         gc_stats = _build_gc_pack()
         general_chunks_count = int(gc_stats.get("totalItems", 0))
 
-    # V8.4c deterministic sentence_builder.json rebuild from git-tracked single source (8 groups x 10 = 80 items)
+    # V8.4c + V10 deterministic sentence_builder.json rebuild from git-tracked single source (8 groups x 10 = 80 items)
     sb_source_path = ROOT / "scripts" / "resources" / "build" / "v83_sentence_builder_source.json"
     sb_total_items = 0
     sb_total_groups = 0
     if sb_source_path.exists():
+        sb_anchors: Dict[str, str] = {}
+        try:
+            from v10_mastery_data.l2_grammar.shard_03_g11_g14 import (
+                SENTENCE_BUILDER_GRAMMAR_ANCHORS,
+            )
+
+            sb_anchors = dict(SENTENCE_BUILDER_GRAMMAR_ANCHORS)
+        except Exception:
+            sb_anchors = {}
+
         sb_src = json.loads(sb_source_path.read_text(encoding="utf-8"))
-        sb_groups = sb_src.get("groups", [])
-        sb_items = sb_src.get("items", [])
+        raw_sb_groups = sb_src.get("groups", [])
+        raw_sb_items = sb_src.get("items", [])
+        sb_items: List[Dict[str, Any]] = []
+        units_by_group: Dict[str, set[str]] = {}
+        for raw_it in raw_sb_items:
+            it_copy = dict(raw_it)
+            g_uid = sb_anchors.get(str(it_copy.get("itemId", "")))
+            if g_uid:
+                it_copy["grammarUnitId"] = g_uid
+                units_by_group.setdefault(str(it_copy.get("groupId", "")), set()).add(g_uid)
+            sb_items.append(it_copy)
+
+        sb_groups: List[Dict[str, Any]] = []
+        for raw_grp in raw_sb_groups:
+            grp_copy = dict(raw_grp)
+            gid = str(grp_copy.get("groupId", ""))
+            if units_by_group.get(gid):
+                grp_copy["grammarUnitIds"] = sorted(units_by_group[gid])
+            sb_groups.append(grp_copy)
+
         sb_total_groups = len(sb_groups)
         sb_total_items = len(sb_items)
         write_pack(
@@ -1264,6 +1292,31 @@ def build_all_v8() -> None:
     if root_idx_path.exists():
         sanitize_root_lookup_index(root_idx_path)
 
+    v10_course_groups = {
+        "l2_grammar_course",
+        "l2_phonetics_course",
+        "l2_spelling_course",
+        "l2_morphology_course",
+        "l2_paraphrase_course",
+        "ielts_strategy_course",
+    }
+    prev_v10_atoms = []
+    existing_manifest_path = V8_DIR / "manifest.json"
+    if existing_manifest_path.exists():
+        try:
+            prev_manifest = json.loads(existing_manifest_path.read_text(encoding="utf-8"))
+            for entry in prev_manifest.get("clinicAtomRegistry", []):
+                if (
+                    isinstance(entry, dict)
+                    and (
+                        entry.get("group") in v10_course_groups
+                        or str(entry.get("atomId", "")).startswith("atom:ielts:")
+                    )
+                ):
+                    prev_v10_atoms.append(entry)
+        except Exception:
+            prev_v10_atoms = []
+
     for opt_key, opt_file in (
         ("root_lookup_index", "root_lookup_index.json"),
         ("word_usage_index", "word_usage_index.json"),
@@ -1278,6 +1331,14 @@ def build_all_v8() -> None:
         ("track_cet4", "track_cet4.json"),
         ("track_cet6", "track_cet6.json"),
         ("track_general", "track_general.json"),
+        ("course_catalog_index", "course_catalog_index.json"),
+        ("l2_grammar_course", "l2_grammar_course.json"),
+        ("l2_sound_spelling_course", "l2_sound_spelling_course.json"),
+        ("l2_morphology_paraphrase_course", "l2_morphology_paraphrase_course.json"),
+        ("ielts_listening_course", "ielts_listening_course.json"),
+        ("ielts_reading_course", "ielts_reading_course.json"),
+        ("ielts_writing_course", "ielts_writing_course.json"),
+        ("ielts_speaking_course", "ielts_speaking_course.json"),
     ):
         opt_path = V8_DIR / opt_file
         if opt_path.exists():
@@ -1340,8 +1401,15 @@ def build_all_v8() -> None:
             }
         )
 
+    seen_atom_ids = {ca["atomId"] for ca in clinic_atoms}
+    for v10_atom in prev_v10_atoms:
+        aid = v10_atom.get("atomId")
+        if aid and aid not in seen_atom_ids:
+            clinic_atoms.append(dict(v10_atom))
+            seen_atom_ids.add(aid)
+
     for ca in clinic_atoms:
-        if ca.get("group") in CAT_NON_EXEMPT_ATOM_GROUPS:
+        if ca.get("group") in (set(CAT_NON_EXEMPT_ATOM_GROUPS) | {"ielts_strategy_course"}):
             ca.pop("catExemptDim", None)
             ca.pop("catExemptMinCefr", None)
 

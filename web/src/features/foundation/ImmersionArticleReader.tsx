@@ -2,12 +2,16 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowLeft,
+  ArrowRight,
   CheckCircle2,
+  ChevronDown,
   FileText,
   HelpCircle,
+  Layers,
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
+import { navigateHash } from '../../app/Router';
 import { LookupText } from '../../components/LookupText';
 import {
   db,
@@ -16,6 +20,7 @@ import {
   recordItemOutcome,
   recordPracticeActivity,
 } from '../../db/db';
+import { loadV10MasteryPack } from '../../db/masteryCourseLoader';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { shuffleOptions } from '../../engine/shuffle';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
@@ -23,6 +28,7 @@ import {
   hasEverUsedWordLookup,
   WORD_LOOKUP_USED_EVENT,
 } from '../../engine/wordLookup';
+import type { V10ImmersionGrammarAnchor } from '../../types/v10MasterySchema';
 import type { ImmersionArticle } from '../../types/v8';
 import {
   ByocCorpusPanels,
@@ -35,6 +41,7 @@ export { matchSentenceToCueIndex };
 export interface ImmersionArticleReaderProps {
   article: ImmersionArticle;
   sessionSeed?: string;
+  grammarAnchors?: readonly V10ImmersionGrammarAnchor[];
   onBackToLibrary?: () => void;
   onNotify: (msg: string) => void;
 }
@@ -48,6 +55,7 @@ export interface ImmersionArticleReaderProps {
 export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
   article,
   sessionSeed: externalSeed,
+  grammarAnchors: externalGrammarAnchors,
   onBackToLibrary,
   onNotify,
 }) => {
@@ -56,6 +64,27 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
   const [selectedByQId, setSelectedByQId] = useState<Record<string, number | null>>({});
   const [retryRoundByQId, setRetryRoundByQId] = useState<Record<string, number>>({});
   const [lookupUsed, setLookupUsed] = useState<boolean>(() => hasEverUsedWordLookup());
+  const [fetchedGrammarAnchors, setFetchedGrammarAnchors] = useState<
+    readonly V10ImmersionGrammarAnchor[]
+  >(() => externalGrammarAnchors ?? []);
+
+  useEffect(() => {
+    if (externalGrammarAnchors) {
+      setFetchedGrammarAnchors(externalGrammarAnchors);
+      return undefined;
+    }
+    let alive = true;
+    void loadV10MasteryPack('l2_morphology_paraphrase_course')
+      .then((p) => {
+        if (alive && p.immersionGrammarAnchors && p.immersionGrammarAnchors.length > 0) {
+          setFetchedGrammarAnchors(p.immersionGrammarAnchors);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [externalGrammarAnchors]);
 
   useEffect(() => {
     setSelectedByQId({});
@@ -156,14 +185,35 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
 
   const activeSourceLabel = `精读库 · ${article.zhTitle}`;
   const activeAudioSrc = article.audioUrl ? resolvePublicAssetUrl(article.audioUrl) : null;
-  const articleParagraphs = useMemo(
+  const articleGrammarAnchors = useMemo(
     () =>
-      article.text
-        .split(/\n\s*\n/)
-        .map((p) => p.trim())
-        .filter(Boolean),
-    [article.text]
+      (externalGrammarAnchors ?? fetchedGrammarAnchors).filter(
+        (a) => a.articleId === article.articleId
+      ),
+    [article.articleId, externalGrammarAnchors, fetchedGrammarAnchors]
   );
+  const anchorBySentenceIndex = useMemo(() => {
+    const map = new Map<number, V10ImmersionGrammarAnchor>();
+    for (const a of articleGrammarAnchors) {
+      map.set(a.sentenceIndex, a);
+    }
+    return map;
+  }, [articleGrammarAnchors]);
+
+  const segmentedParagraphs = useMemo(() => {
+    const rawParas = article.text
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    let globalIdx = 0;
+    return rawParas.map((para) => {
+      const parts = para.match(/[^.!?]+[.!?]+["')]*\s*|[^.!?]+$/g) || [para];
+      return parts.map((text) => {
+        const sentenceIndex = globalIdx++;
+        return { sentenceIndex, text };
+      });
+    });
+  }, [article.text]);
 
   return (
     <div
@@ -248,12 +298,82 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
         </header>
 
         <div className="pt-5 border-t border-[var(--border-hairline)] font-editorial-serif text-[17px] sm:text-[17.5px] leading-[1.78] text-[var(--ink-primary)] space-y-4 max-w-[68ch]">
-          {articleParagraphs.map((para, pIdx) => (
+          {segmentedParagraphs.map((sentences, pIdx) => (
             <p key={pIdx}>
-              <LookupText text={para} sourceLabel={activeSourceLabel} />
+              {sentences.map(({ sentenceIndex, text }) => {
+                const anchor = anchorBySentenceIndex.get(sentenceIndex);
+                return (
+                  <React.Fragment key={sentenceIndex}>
+                    <LookupText text={text} sourceLabel={activeSourceLabel} />
+                    {anchor && (
+                      <button
+                        type="button"
+                        data-immersion-grammar-anchor={`${article.articleId}:${sentenceIndex}:${anchor.grammarUnitId}`}
+                        title={anchor.anchorNoteZh}
+                        onClick={() => {
+                          stopAllAudio();
+                          navigateHash(
+                            `#/foundation/grammar?unit=${encodeURIComponent(anchor.grammarUnitId)}`
+                          );
+                        }}
+                        className="mx-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-subtle)] font-sans text-xs font-medium text-[var(--brand-text)] align-baseline transition"
+                      >
+                        <Layers className="w-3 h-3 stroke-[1.75] shrink-0" aria-hidden="true" />
+                        <span>{anchor.grammarUnitId} 句法点</span>
+                      </button>
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </p>
           ))}
         </div>
+
+        {articleGrammarAnchors.length > 0 && (
+          <details
+            data-immersion-grammar-notes="true"
+            className="group pt-4 border-t border-[var(--border-hairline)] space-y-3"
+          >
+            <summary className="list-none cursor-pointer inline-flex items-center gap-2 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]">
+              <Layers className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
+              <span>本文 {articleGrammarAnchors.length} 处真实语境句法锚点拆解</span>
+              <ChevronDown
+                className="w-3.5 h-3.5 stroke-[1.75] transition-transform group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] text-xs">
+              {articleGrammarAnchors.map((anchor) => (
+                <div
+                  key={`${anchor.articleId}:${anchor.sentenceIndex}:${anchor.grammarUnitId}`}
+                  className="py-3 flex flex-wrap items-center justify-between gap-3"
+                >
+                  <div className="space-y-0.5 min-w-0 flex-1">
+                    <div className="font-mono font-semibold text-[var(--brand-text)]">
+                      第 {anchor.sentenceIndex + 1} 句 · 对应 {anchor.grammarUnitId}
+                    </div>
+                    <div className="text-[var(--ink-secondary)] leading-relaxed">
+                      {anchor.anchorNoteZh}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      stopAllAudio();
+                      navigateHash(
+                        `#/foundation/grammar?unit=${encodeURIComponent(anchor.grammarUnitId)}`
+                      );
+                    }}
+                    className="min-h-[34px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1 shrink-0 transition"
+                  >
+                    <span>打开 {anchor.grammarUnitId}</span>
+                    <ArrowRight className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
       </article>
 
       {!lookupUsed && (

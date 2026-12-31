@@ -1,5 +1,23 @@
 import { z } from 'zod';
-import { SourceMetaSchema } from './pack';
+import {
+  ErrorTagSchema,
+  ExternalResourceBookmarkSchema,
+  ResourceSkillTagSchema,
+  SlideHighlightSchema,
+  SourceMetaSchema,
+  TtsAccentSchema,
+  type ErrorTag,
+  type ExternalResourceBookmark,
+  type ResourceSkillTag,
+} from './pack';
+
+export {
+  ExternalResourceBookmarkSchema,
+  ResourceSkillTagSchema,
+  SlideHighlightSchema,
+  type ExternalResourceBookmark,
+  type ResourceSkillTag,
+};
 
 export const StageIdSchema = z.enum([
   'stage_1',
@@ -10,16 +28,6 @@ export const StageIdSchema = z.enum([
   'stage_6',
 ]);
 export type StageId = z.infer<typeof StageIdSchema>;
-
-export const ResourceSkillTagSchema = z.enum([
-  'overview',
-  'grammar_vocab',
-  'listening',
-  'reading',
-  'writing',
-  'speaking',
-]);
-export type ResourceSkillTag = z.infer<typeof ResourceSkillTagSchema>;
 
 export const StageMetaSchema = z.object({
   stageId: StageIdSchema,
@@ -45,12 +53,6 @@ export const StudyHoursLedgerSchema = z.object({
 export type StudyHoursLedger = z.infer<typeof StudyHoursLedgerSchema>;
 
 // ==================== 1. Lesson 4-Step & 9-Drill Engine Schemas ====================
-export const SlideHighlightSchema = z.object({
-  text: z.string(),
-  role: z.enum(['subject', 'verb', 'object', 'modifier', 'signal']),
-  label: z.string(),
-});
-
 export const TutorAudioPairSchema = z.object({
   labelLeft: z.string(),
   sayLeft: z.string(),
@@ -132,11 +134,29 @@ export const MicroReadingPassageSchema = z.object({
 });
 export type MicroReadingPassage = z.infer<typeof MicroReadingPassageSchema>;
 
+export const AudioSpriteRefSchema = z.object({
+  stageId: z.string().min(1),
+  lessonId: z.string().min(1),
+  sourceDrillIndex: z.number().int().nonnegative(),
+});
+export type AudioSpriteRef = z.infer<typeof AudioSpriteRefSchema>;
+
 export const DialogueLineSchema = z.object({
   speaker: z.enum(['A', 'B', 'C']),
   text: z.string().min(1),
+  ttsText: z.string().min(1).optional(),
+  accent: TtsAccentSchema.optional(),
+  gender: z.enum(['female', 'male']).optional(),
+  pauseMs: z.number().int().min(0).max(3000).optional(),
 });
 export type DialogueLine = z.infer<typeof DialogueLineSchema>;
+
+export const OptionDiagnosisLooseSchema = z.object({
+  optionIndex: z.number().int().nonnegative(),
+  errorTag: ErrorTagSchema.optional(),
+  diagnosisZh: z.string().min(1),
+});
+export type OptionDiagnosis = z.infer<typeof OptionDiagnosisLooseSchema>;
 
 export const GapWordLimitSchema = z.enum([
   'ONE WORD ONLY',
@@ -181,6 +201,14 @@ export const EnduranceSubQuestionSchema = z.discriminatedUnion('subKind', [
 ]);
 export type EnduranceSubQuestion = z.infer<typeof EnduranceSubQuestionSchema>;
 
+const WritingChartSpecSchema = z.object({
+  chartType: z.enum(['line', 'bar', 'table', 'process', 'pie', 'map', 'mixed']),
+  title: z.string(),
+  xLabels: z.array(z.string()).default([]),
+  series: z.array(z.object({ name: z.string(), values: z.array(z.number()) })).default([]),
+  steps: z.array(z.string()).default([]),
+});
+
 export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
   // V6 New #1: Earthworm + iPad Touch Dual-Mode Chinese->English Whole-Sentence Builder
   z.object({
@@ -211,6 +239,9 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
           ipaB: z.string().default(''),
           zhB: z.string().default(''),
           targetSide: z.union([z.literal(0), z.literal(1)]),
+          tier: z.enum(['word', 'phrase', 'sentence']).optional(),
+          contextTemplate: z.string().optional(),
+          speakSentence: z.string().optional(),
         })
       )
       .min(2),
@@ -276,15 +307,17 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
   }),
   z.object({
     kind: z.literal('tfng_guided'),
+    mode: z.enum(['TFNG', 'YNNG']).optional(),
     passageSnippet: z.string(),
     evidencePhrase: z.string(),
     statement: z.string(),
-    answer: z.enum(['TRUE', 'FALSE', 'NOT GIVEN']),
+    answer: z.enum(['TRUE', 'FALSE', 'NOT GIVEN', 'YES', 'NO']),
     step1Hint: z.string(),
     explanation: z.string(),
   }),
   z.object({
     kind: z.literal('causal_chain_builder'),
+    skillLabel: z.string().optional(),
     theme: z.string(),
     zhChain: z.array(z.string()).min(2),
     sentenceTemplate: z.string(),
@@ -347,6 +380,7 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
           options: z.array(z.string()).min(3),
           correctIndex: z.number().int().nonnegative(),
           explanation: z.string(),
+          distractorDiagnoses: z.array(OptionDiagnosisLooseSchema).optional(),
         })
       )
       .min(1),
@@ -372,6 +406,7 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
     items: z.array(z.string()).min(2),
     options: z.array(z.string()).min(3),
     answer: z.array(z.number().int().nonnegative()).min(2),
+    preserveOptionOrder: z.boolean().optional(),
     explanation: z.string().default(''),
   }),
   // D8: List of Headings Matching (reuses MatchingDrill component)
@@ -393,6 +428,7 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
     passage: z.string().optional(),
     audioScript: z.array(DialogueLineSchema).optional(),
     wordLimit: GapWordLimitSchema,
+    wordBank: z.array(z.string().min(1)).optional(),
     template: z.string(),
     answers: z.array(z.array(z.string().min(1)).min(1)).min(1),
     explanation: z.string().default(''),
@@ -420,20 +456,16 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
       'task2_full',
     ]),
     prompt: z.string(),
-    chartSpec: z
+    chartSpec: WritingChartSpecSchema.optional(),
+    secondChartSpec: WritingChartSpecSchema.optional(),
+    mapComparisonSpec: z
       .object({
-        chartType: z.enum(['line', 'bar', 'table', 'process']),
-        title: z.string(),
-        xLabels: z.array(z.string()).default([]),
-        series: z
-          .array(
-            z.object({
-              name: z.string(),
-              values: z.array(z.number()),
-            })
-          )
-          .default([]),
-        steps: z.array(z.string()).default([]),
+        beforeLabel: z.string().min(1),
+        afterLabel: z.string().min(1),
+        beforeFeatures: z.array(z.string().min(1)).default([]),
+        afterFeatures: z.array(z.string().min(1)).default([]),
+        svgBefore: z.string().optional(),
+        svgAfter: z.string().optional(),
       })
       .optional(),
     mustUse: z.array(z.string()).min(1),
@@ -475,6 +507,57 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
         .min(8)
         .max(12),
     }),
+  }),
+  // V10 #20: In-sentence error spotting + micro-rewrite drill (pure UI, zero direct DB writes)
+  z.object({
+    kind: z.literal('spot_and_fix'),
+    title: z.string().default('病灶定位与升格改写'),
+    zhIntent: z.string().min(1),
+    segments: z.array(z.string().min(1)).min(4).max(8),
+    flawedSegmentIndex: z.number().int().nonnegative(),
+    grammarHint: z.string().default(''),
+    fixMode: z.enum(['choice', 'input']).default('choice'),
+    fixOptions: z.array(z.string().min(1)).optional(),
+    correctFixIndex: z.number().int().nonnegative().optional(),
+    distractorDiagnoses: z.array(OptionDiagnosisLooseSchema).default([]),
+    acceptedFixes: z.array(z.string().min(1)).default([]),
+    correctedFullSentence: z.string().min(1),
+    explanationZh: z.string().min(1),
+    errorTag: ErrorTagSchema.optional(),
+    source: SourceMetaSchema.optional(),
+  }),
+  // V10 #21: Stage 4 active Chinese->English micro sentence composition
+  z.object({
+    kind: z.literal('micro_sentence_compose'),
+    title: z.string().default('汉译英主动微造句'),
+    zhPrompt: z.string().min(1),
+    scene: z.string().default(''),
+    keySkeleton: z.string().default(''),
+    hintKeywords: z.array(z.string()).default([]),
+    requiredPatterns: z.array(z.string().min(1)).min(1),
+    acceptableAnswers: z.array(z.string().min(1)).min(1),
+    naturalRef: z.string().min(1),
+    formalRef: z.string().default(''),
+    pitfallTip: z.string().min(1),
+    errorTag: ErrorTagSchema.optional(),
+    source: SourceMetaSchema.optional(),
+  }),
+  // V10 #22: Stage 4 keyword-cued unscripted speaking response with local VAD check
+  z.object({
+    kind: z.literal('speaking_cue_response'),
+    title: z.string().default('提示词脱稿开口自述'),
+    partLabel: z.enum(['Part 1', 'Part 2', 'Part 3']).default('Part 1'),
+    promptEn: z.string().min(1),
+    promptZh: z.string().min(1),
+    cueKeywords: z.array(z.string().min(1)).min(2).max(6),
+    targetSeconds: z.number().int().min(10).max(120).default(25),
+    minVoicedRatio: z.number().min(0.2).max(0.8).default(0.35),
+    modelResponseEn: z.string().min(15),
+    modelResponseZh: z.string().min(5),
+    upgradedChunks: z
+      .array(z.object({ phrase: z.string().min(1), zh: z.string().min(1) }))
+      .default([]),
+    source: SourceMetaSchema.optional(),
   }),
 ]);
 export type ScaffoldedDrill = z.infer<typeof ScaffoldedDrillSchema>;
@@ -744,11 +827,13 @@ export interface PersonalizedStudyRoadmap {
 
 export interface DrillResult {
   correct: boolean;
+  score?: number;
   attempts: number;
   hintsUsed: number;
   revealed: boolean;
   skipped?: 'no_mic' | 'self_report' | 'user_skip';
   userAnswer?: string;
+  diagnosticErrorTags?: ErrorTag[];
 }
 
 export interface LessonAttemptRecord {
@@ -780,22 +865,6 @@ export interface LessonProgressRecord {
 
 export type ResourcePlatform = 'bilibili' | 'douyin' | 'xiaohongshu' | 'wechat' | 'web';
 export type BookmarkScopeStageId = 'inbox' | 'stage_0' | StageId;
-
-export const ExternalResourceBookmarkSchema = z.object({
-  bookmarkId: z.string().min(1),
-  title: z.string().min(1),
-  cleanUrl: z.string().min(4),
-  platform: z.enum(['bilibili', 'douyin', 'xiaohongshu', 'wechat', 'web']).default('web'),
-  stageId: z
-    .enum(['inbox', 'stage_0', 'stage_1', 'stage_2', 'stage_3', 'stage_4', 'stage_5', 'stage_6'])
-    .default('inbox'),
-  lessonId: z.string().optional(),
-  skillTag: ResourceSkillTagSchema.default('overview'),
-  takeawayNote: z.string().default(''),
-  consumed: z.boolean().default(false),
-  createdAt: z.string(),
-});
-export type ExternalResourceBookmark = z.infer<typeof ExternalResourceBookmarkSchema>;
 
 export const ExternalResourcePackSchema = z.object({
   packType: z.literal('ielts_pilot_resource_bookmarks_v1'),

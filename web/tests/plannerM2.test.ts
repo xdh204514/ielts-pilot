@@ -845,4 +845,88 @@ describe('V8 Planner (15m/30m Cross-Day Rotation, 60m/90m Dual-Track, pureEnglis
       buildFlowStepId('fsrs', todayKey)
     );
   });
+
+  it('V10 §3.4: prioritizes half-finished L2 4-stage units (0 < completedStagesMask < 0b1111), excludes atom:ielts:*, and surfaces FSRS concept remediation CTA on lapses >= 2', async () => {
+    const manifest = V8ManifestSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(PACKS_DIR, 'v8/manifest.json'), 'utf-8'))
+    );
+    await db.atomProgress.put({
+      atomId: 'atom:clinic:grammar_g01',
+      domain: 'clinic',
+      status: 'in_progress',
+      masteryScore: 25,
+      attempts: 1,
+      completedStagesMask: 0b0011,
+      lastStageIndex: 3,
+      lastPracticedAt: Date.now(),
+    });
+    // Also inject a half-finished IELTS atom to verify zero leakage into L2 foundation scheduler
+    await db.atomProgress.put({
+      atomId: 'atom:ielts:listening_il01',
+      domain: 'clinic',
+      status: 'in_progress',
+      masteryScore: 25,
+      attempts: 1,
+      completedStagesMask: 0b0001,
+      lastStageIndex: 2,
+      lastPracticedAt: Date.now() + 5000,
+    });
+
+    await seedProfile({
+      targetLevel: 'rehab_55',
+      pureEnglishMode: false,
+      dailyMinutes: 30,
+      pinnedPlanModule: 'clinic',
+      pinnedAtDayKey: '2026-12-30',
+    });
+
+    // Inject a due FSRS concept card with lapses >= 2 and remediationRoute
+    await db.fsrsCards.put({
+      cardId: 'rule:atom:clinic:grammar_g01:1',
+      itemId: 'rule:atom:clinic:grammar_g01:1',
+      source: 'V10',
+      cardType: 'rule',
+      due: Date.now() - 10_000,
+      stability: 1,
+      difficulty: 6,
+      elapsed_days: 1,
+      scheduled_days: 1,
+      learning_steps: 0,
+      reps: 3,
+      lapses: 2,
+      consecutiveWrongCount: 2,
+      totalWrongCount: 2,
+      state: 2,
+      snapshot: {
+        word: 'There be 双谓语禁令',
+        cardKind: 'rule',
+        prompt: '请选择无双谓语病灶的一项',
+        answers: ['There are thousands of tourists visiting...'],
+        remediationRoute: {
+          unitId: 'G01',
+          atomId: 'atom:clinic:grammar_g01',
+          stageIndex: 2,
+          sliceId: 'g01_sl2_there_be',
+          targetHash: '#/foundation/grammar?unit=G01&stage=2',
+          labelZh: '回看 G01 There be 双谓语拆解切片',
+        },
+      },
+    });
+
+    const plan = await buildOrUpdateDailyPlan(undefined, {
+      manifest,
+      dayKey: '2026-12-30',
+    });
+    const clinicMain = plan.playlist.find((s) => s.module === 'clinic' && !s.isRemediation)!;
+    expect(clinicMain.atomId).toBe('atom:clinic:grammar_g01');
+    expect(clinicMain.stageIndex).toBe(3);
+    expect(clinicMain.stepId).toBe('step_clinic_atom:clinic:grammar_g01_s3_2026-12-30');
+    expect(clinicMain.badge).toContain('Stage 3 / 4（约 6 分钟）');
+    expect(clinicMain.targetHash).toBe('#/foundation/grammar?unit=G01&stage=3&from=today');
+
+    const remStep = plan.playlist.find((s) => s.isRemediation)!;
+    expect(remStep).toBeDefined();
+    expect(remStep.estimatedMinutes).toBe(5);
+    expect(remStep.targetHash).toBe('#/foundation/grammar?unit=G01&stage=2');
+  });
 });

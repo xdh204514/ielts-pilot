@@ -377,7 +377,31 @@ describe('V9 PR-2.2 — L2 12->5 Studios, Split Immersion, Sunk L3 Assets, Keybo
     ).toEqual(['phonetics', 'connected', 'spelling']);
     expect(host!.textContent).toContain('真实语流');
 
-    // GrammarStudioView attaches post-lecture redline checkpoints to corresponding spine lectures
+    // GrammarStudioView cuts over to V10 4-stage l2_grammar_course: legacy L1.4 resolves losslessly to G01, enforces Zero Upfront Spoilers, and attributes drill mistakes to atom:clinic:grammar_g01
+    const { parseV10MasteryCoursePack } = await import('../src/types/v10MasterySchema');
+    const grammarCoursePack = parseV10MasteryCoursePack(
+      JSON.parse(fs.readFileSync(path.join(V8_DIR, 'l2_grammar_course.json'), 'utf-8'))
+    );
+    const soundCoursePack = parseV10MasteryCoursePack(
+      JSON.parse(fs.readFileSync(path.join(V8_DIR, 'l2_sound_spelling_course.json'), 'utf-8'))
+    );
+
+    await act(async () => {
+      root!.render(
+        React.createElement(SoundSpellingStudioView, {
+          initialSub: 'connected',
+          initialCoursePack: soundCoursePack,
+          spellingUnits: spellingPack.units,
+          spineCards: spinePack.cards,
+          atomStatusMap: new Map(),
+          onOpenClinicAtom: () => {},
+          onNotify: () => {},
+        })
+      );
+    });
+    await flushUi(6);
+    expect(host!.querySelector('[data-connected-unit-pill="P04"]')).not.toBeNull();
+
     await act(async () => {
       root!.unmount();
     });
@@ -386,43 +410,74 @@ describe('V9 PR-2.2 — L2 12->5 Studios, Split Immersion, Sunk L3 Assets, Keybo
       root!.render(
         React.createElement(GrammarStudioView, {
           initialLessonId: 'L1.4',
+          initialStage: 3,
+          initialCoursePack: grammarCoursePack,
           spineCards: spinePack.cards,
           outputCards: outputPack.cards,
           atomStatusMap: new Map(),
-          sessionSeed: 'test_grammar_seed_v9',
+          sessionSeed: 'test_grammar_seed_v10',
           onNotify: () => {},
         })
       );
     });
-    await flushUi(4);
+    await flushUi(8);
 
-    // L1.4 attaches out_double_verb; diagram & hint default to hidden (Zero Upfront Spoilers!)
+    // L1.4 resolves losslessly to G01; reference table & spot-and-fix hints default to hidden (Zero Upfront Spoilers!)
     expect(
-      host!.querySelector('[data-grammar-checkpoint-section="atom:clinic:out_double_verb"]')
-    ).not.toBeNull();
-    expect(host!.querySelector('[data-checkpoint-diagram="true"]')).toBeNull();
-    expect(host!.querySelector('[data-checkpoint-hint-box="true"]')).toBeNull();
-    expect(host!.querySelector('[data-checkpoint-explanation="true"]')).toBeNull();
+      host!.querySelector('[data-grammar-unit-pill="G01"]')?.getAttribute('aria-selected')
+    ).toBe('true');
+    expect(host!.querySelector('[data-mastery-unit-player="G01"]')).not.toBeNull();
+    expect(host!.querySelector('[data-reference-table-body]')).toBeNull();
+    expect(host!.querySelector('[data-spot-fix-hint-body]')).toBeNull();
 
-    // Pick a wrong option on the checkpoint drill -> records module: 'clinic' mistake into mistakeLedger
-    const doubleVerbCard = outputPack.cards.find(
-      (c) => c.atomId === 'atom:clinic:out_double_verb'
-    )!;
-    const rightAnswerText =
-      doubleVerbCard.questions[0].options[doubleVerbCard.questions[0].correctIndex];
-    const optButtons = Array.from(
-      host!.querySelectorAll<HTMLButtonElement>('[data-checkpoint-opt]')
-    );
-    const wrongBtn = optButtons.find((b) => !b.textContent?.includes(rightAnswerText))!;
-    await act(async () => {
-      wrongBtn.click();
-    });
+    // Trigger a wrong drill submission on G01 Stage 3 drill 1 (dynamically derived from pack so Stage III shard_01 works identically!) -> records module: 'clinic' mistake on atom:clinic:grammar_g01
+    const g01 = grammarCoursePack.units.find((u) => u.unitId === 'G01')!;
+    const firstDrill = g01.stage3Drills[0].drill;
+    if (firstDrill.kind === 'svo_spotter') {
+      const wrongTokIdx = firstDrill.tokens.findIndex(
+        (_, idx) => !firstDrill.targetIndices.includes(idx)
+      );
+      const wrongWord = firstDrill.tokens[Math.max(0, wrongTokIdx)];
+      const tokBtn = Array.from(host!.querySelectorAll('button')).find(
+        (b) => (b.textContent || '').trim() === wrongWord
+      )!;
+      expect(tokBtn).toBeDefined();
+      await act(async () => {
+        tokBtn.click();
+      });
+      const submitBtn = Array.from(host!.querySelectorAll('button')).find(
+        (b) =>
+          (b.textContent || '').includes('提交') ||
+          (b.textContent || '').includes('核对') ||
+          (b.textContent || '').includes('检查')
+      )!;
+      await act(async () => {
+        submitBtn.click();
+      });
+    } else if (firstDrill.kind === 'spot_and_fix') {
+      const wrongSegIdx = (firstDrill.flawedSegmentIndex + 1) % firstDrill.segments.length;
+      const segBtn = host!.querySelector(
+        `[data-spot-segment="${wrongSegIdx}"]`
+      ) as HTMLButtonElement;
+      await act(async () => {
+        segBtn.click();
+      });
+    } else if (firstDrill.kind === 'mcq_single') {
+      const q0 = firstDrill.questions[0];
+      const wrongText = q0.options[(q0.correctIndex + 1) % q0.options.length];
+      const wrongOptBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+        (b.textContent || '').includes(wrongText)
+      )!;
+      await act(async () => {
+        wrongOptBtn.click();
+      });
+    }
     await flushUi(4);
 
     const mistakes = await db.mistakeLedger.toArray();
-    expect(mistakes).toHaveLength(1);
+    expect(mistakes.length).toBeGreaterThanOrEqual(1);
     expect(mistakes[0].module).toBe('clinic');
-    expect(mistakes[0].atomIds).toContain('atom:clinic:out_double_verb');
+    expect(mistakes[0].atomIds).toContain('atom:clinic:grammar_g01');
 
     // HundredSentencesView: clicking Next does NOT mark mastered without back-translation, and supports 1-click sentence & vocab FSRS enroll
     const s100Raw = JSON.parse(

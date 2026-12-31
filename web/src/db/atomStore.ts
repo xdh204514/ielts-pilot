@@ -1,3 +1,4 @@
+import Dexie from 'dexie';
 import type { CefrLevelNum, AssessmentDimension, ExternalResourcePack } from '../types/curriculum';
 import type {
   BenchmarkTrackId,
@@ -13,6 +14,11 @@ import type {
   V8ClinicAtomRegistryEntry,
   VocabScreeningRecord,
 } from '../types/v8';
+import {
+  resolveLegacyLessonToUnitId,
+  resolveUnitToAtomId,
+  V10_CAT_EXEMPT_RULES,
+} from '../engine/courseCatalogResolver';
 import { advanceSpellingRamp } from '../engine/spellingRamp';
 import { computeStreakDays, getStudyDayKey } from '../engine/streak';
 import {
@@ -29,20 +35,112 @@ const FOURTEEN_DAYS_MS = 14 * 24 * 3600 * 1000;
 /** Dedicated non-root reflow target for `synonym_paraphrase` (ADR-07: NEVER routes to root families) */
 export const PARAPHRASE_BANK_REFLOW_ATOM_ID = 'atom:vocab:paraphrase_bank';
 
-/** High-confidence ErrorTag -> Reflow Target AtomId allowlist (ADR-07: excludes Harper & routes synonym_paraphrase ONLY to paraphrase_bank) */
-export const ERROR_TAG_TO_ATOM_IDS: Partial<Record<ErrorTag, string[]>> = {
-  plural_omission: ['atom:clinic:spell_plurals'],
-  double_consonant: ['atom:clinic:spell_double_consonant'],
-  silent_letter: ['atom:clinic:spell_silent_suffixes'],
-  vowel_order: ['atom:clinic:spell_silent_suffixes'],
-  listening_wordlimit: ['atom:clinic:spell_numbers_currency'],
-  listening_distractor: ['atom:clinic:phonetics_l1_1'],
-  tfng_overinference: ['atom:clinic:out_discourse_logic'],
-  absolute_modifier: ['atom:clinic:out_discourse_logic'],
-  subject_reversal: ['atom:syntax:s100_l1'],
-  reading_anchor_miss: ['atom:syntax:s100_l2'],
-  synonym_paraphrase: [PARAPHRASE_BANK_REFLOW_ATOM_ID],
+const buildErrorTagMap = (): Partial<Record<ErrorTag, string[]>> => {
+  const m: Record<string, string[]> = {
+    plural_omission: ['atom:clinic:spell_plurals', 'atom:clinic:spelling_sp04'],
+    double_consonant: ['atom:clinic:spell_double_consonant', 'atom:clinic:spelling_sp01'],
+    silent_letter: ['atom:clinic:spell_silent_suffixes', 'atom:clinic:spelling_sp03'],
+    vowel_order: ['atom:clinic:spell_silent_suffixes'],
+    listening_wordlimit: ['atom:clinic:spell_numbers_currency'],
+    listening_distractor: ['atom:clinic:phonetics_l1_1'],
+    tfng_overinference: ['atom:clinic:out_discourse_logic', 'atom:clinic:grammar_g08'],
+    absolute_modifier: ['atom:clinic:out_discourse_logic', 'atom:clinic:grammar_g13'],
+    subject_reversal: ['atom:syntax:s100_l1', 'atom:clinic:grammar_g01'],
+    reading_anchor_miss: ['atom:syntax:s100_l2', 'atom:clinic:grammar_g03'],
+    synonym_paraphrase: [PARAPHRASE_BANK_REFLOW_ATOM_ID],
+  };
+  const p2 = (n: number) => (n < 10 ? `0${n}` : `${n}`);
+  for (let i = 1; i <= 14; i++) m[`core:grammar_g${p2(i)}`] = [`atom:clinic:grammar_g${p2(i)}`];
+  for (let i = 1; i <= 6; i++) m[`core:phonetics_p${p2(i)}`] = [`atom:clinic:phonetics_p${p2(i)}`];
+  for (let i = 1; i <= 4; i++) m[`core:spelling_sp${p2(i)}`] = [`atom:clinic:spelling_sp${p2(i)}`];
+  for (const kv of 'double_verb:01|articles_uncountable:02|sv_agreement:03|verb_valency:04|tense_boundary:05|passive_voice:06|non_finite:07|comma_splice:08|relative_clause:09|noun_clause:10|adverbial_clause:11|comparison:12|modality_subjunctive:13|inversion_emphasis:14'.split(
+    '|'
+  )) {
+    const [tag, code] = kv.split(':');
+    m[`core:${tag}`] = [`atom:clinic:grammar_g${code}`];
+  }
+  return m as Partial<Record<ErrorTag, string[]>>;
 };
+
+/** High-confidence ErrorTag -> Reflow Target AtomId allowlist (ADR-07) */
+export const ERROR_TAG_TO_ATOM_IDS: Partial<Record<ErrorTag, string[]>> = buildErrorTagMap();
+
+const ATOM_STATUS_RANK: Readonly<Record<AtomStatus, number>> = {
+  not_started: 0,
+  in_progress: 1,
+  exempt_by_cat: 2,
+  mastered: 3,
+};
+
+const RANK_TO_ATOM_STATUS: readonly AtomStatus[] = [
+  'not_started',
+  'in_progress',
+  'exempt_by_cat',
+  'mastered',
+];
+
+export function firstUnfinishedStage(mask?: number | null): 1 | 2 | 3 | 4 {
+  const m = (mask ?? 0) & 15;
+  return (m & 1) === 0 ? 1 : (m & 2) === 0 ? 2 : (m & 4) === 0 ? 3 : 4;
+}
+
+export function mergeAtomProgress(
+  existing: AtomProgressRecord | undefined | null,
+  incoming: AtomProgressRecord
+): { record: AtomProgressRecord; shouldWrite: boolean; newlyMastered: boolean } {
+  const incMask = typeof incoming.completedStagesMask === 'number' ? incoming.completedStagesMask & 15 : 0;
+  const incTs = incoming.updatedAt ?? incoming.lastPracticedAt ?? 0;
+  if (!existing) {
+    const hasMask = incMask > 0 || incoming.completedStagesMask !== undefined;
+    const status: AtomStatus = incMask === 15 ? 'mastered' : incoming.status;
+    const record: AtomProgressRecord = {
+      ...incoming,
+      status,
+      masteryScore: Math.min(100, Math.max(0, incoming.masteryScore ?? 0, status === 'mastered' ? 85 : 0)),
+      ...(hasMask ? { completedStagesMask: incMask, lastStageIndex: firstUnfinishedStage(incMask) } : {}),
+      updatedAt: incTs,
+    };
+    return { record, shouldWrite: true, newlyMastered: status === 'mastered' };
+  }
+  const exMask = typeof existing.completedStagesMask === 'number' ? existing.completedStagesMask & 15 : 0;
+  const mergedMask = (exMask | incMask) & 15;
+  const hasMask =
+    mergedMask > 0 || existing.completedStagesMask !== undefined || incoming.completedStagesMask !== undefined;
+  const mergedStatus: AtomStatus =
+    mergedMask === 15
+      ? 'mastered'
+      : RANK_TO_ATOM_STATUS[Math.max(ATOM_STATUS_RANK[existing.status] ?? 0, ATOM_STATUS_RANK[incoming.status] ?? 0)];
+  const exScore = existing.masteryScore ?? 0;
+  const mergedScore = Math.min(100, Math.max(exScore, incoming.masteryScore ?? 0, mergedStatus === 'mastered' ? 85 : 0));
+  const exAttempts = existing.attempts ?? 0;
+  const mergedAttempts = Math.max(exAttempts, incoming.attempts ?? 0);
+  const exTs = existing.updatedAt ?? existing.lastPracticedAt ?? 0;
+  const shouldWrite =
+    incTs > exTs ||
+    mergedMask !== exMask ||
+    (hasMask && existing.completedStagesMask === undefined) ||
+    mergedStatus !== existing.status ||
+    mergedScore > exScore ||
+    mergedAttempts > exAttempts;
+  const base = incTs >= exTs ? { ...existing, ...incoming } : { ...incoming, ...existing };
+  const lastStageIndex = hasMask ? firstUnfinishedStage(mergedMask) : base.lastStageIndex;
+  return {
+    record: {
+      ...base,
+      atomId: existing.atomId,
+      domain: base.domain || existing.domain,
+      status: mergedStatus,
+      masteryScore: mergedScore,
+      attempts: mergedAttempts,
+      lastPracticedAt: Math.max(existing.lastPracticedAt ?? 0, incoming.lastPracticedAt ?? 0),
+      ...(hasMask ? { completedStagesMask: mergedMask } : {}),
+      ...(lastStageIndex !== undefined ? { lastStageIndex } : {}),
+      updatedAt: Math.max(exTs, incTs),
+    },
+    shouldWrite,
+    newlyMastered: existing.status !== 'mastered' && mergedStatus === 'mastered',
+  };
+}
 
 // ==================== Atom Progress & CAT Exemptions ====================
 export async function recordAtomProgress(params: {
@@ -56,17 +154,29 @@ export async function recordAtomProgress(params: {
   const prev = await db.atomProgress.get(params.atomId);
   const clampedScore = Math.max(0, Math.min(100, Math.round(params.score)));
   const isMastered = params.markMastered ?? clampedScore >= 80;
-  const nextStatus: AtomStatus = isMastered
-    ? 'mastered'
-    : prev?.status === 'mastered'
+  const nextStatus: AtomStatus =
+    isMastered || prev?.status === 'mastered'
       ? 'mastered'
-      : 'in_progress';
+      : prev?.status === 'exempt_by_cat'
+        ? 'exempt_by_cat'
+        : 'in_progress';
+  const nextMask =
+    params.markMastered === true
+      ? ((prev?.completedStagesMask ?? 0) | 0b1111) & 0b1111
+      : prev?.completedStagesMask;
+  const nextLastStage =
+    params.markMastered === true
+      ? 4
+      : nextMask !== undefined
+        ? firstUnfinishedStage(nextMask)
+        : prev?.lastStageIndex;
 
   const next: AtomProgressRecord = {
+    ...prev,
     atomId: params.atomId,
     domain: params.domain,
     status: nextStatus,
-    masteryScore: Math.max(prev?.masteryScore || 0, clampedScore),
+    masteryScore: Math.max(prev?.masteryScore || 0, clampedScore, nextStatus === 'mastered' ? 85 : 0),
     attempts: (prev?.attempts || 0) + 1,
     lastPracticedAt: now,
     cooldownUntil:
@@ -75,16 +185,178 @@ export async function recordAtomProgress(params: {
         : isMastered
           ? now + SEVEN_DAYS_MS
           : prev?.cooldownUntil,
+    ...(nextMask !== undefined ? { completedStagesMask: nextMask } : {}),
+    ...(nextLastStage !== undefined ? { lastStageIndex: nextLastStage } : {}),
     updatedAt: nextMonotonicTimestamp(prev?.updatedAt, now),
   };
   await db.atomProgress.put(next);
   return next;
 }
 
+export async function recordMasteryStagePassed(params: {
+  atomId: string;
+  domain?: AtomDomain;
+  stageIndex: 1 | 2 | 3 | 4;
+  scorePct: number;
+}): Promise<{ record: AtomProgressRecord; newlyMastered: boolean }> {
+  const now = Date.now();
+  const prev = await db.atomProgress.get(params.atomId);
+  const bit = 1 << (params.stageIndex - 1);
+  const newMask = ((prev?.completedStagesMask ?? 0) | bit) & 0b1111;
+  const lastStageIndex = firstUnfinishedStage(newMask);
+  const clampedScore = Math.max(0, Math.min(100, Math.round(params.scorePct)));
+  const newlyMastered = prev?.status !== 'mastered' && newMask === 0b1111;
+  const nextStatus: AtomStatus =
+    newMask === 0b1111 || prev?.status === 'mastered'
+      ? 'mastered'
+      : prev?.status === 'exempt_by_cat'
+        ? 'exempt_by_cat'
+        : 'in_progress';
+
+  const next: AtomProgressRecord = {
+    ...prev,
+    atomId: params.atomId,
+    domain: prev?.domain || params.domain || 'clinic',
+    status: nextStatus,
+    masteryScore: Math.max(
+      prev?.masteryScore || 0,
+      clampedScore,
+      nextStatus === 'mastered' ? 85 : 0
+    ),
+    attempts: (prev?.attempts || 0) + 1,
+    lastPracticedAt: now,
+    cooldownUntil: newlyMastered ? now + SEVEN_DAYS_MS : prev?.cooldownUntil,
+    completedStagesMask: newMask,
+    lastStageIndex,
+    updatedAt: nextMonotonicTimestamp(prev?.updatedAt, now),
+  };
+  await db.atomProgress.put(next);
+  return { record: next, newlyMastered };
+}
+
+type V10MasteryPackKeyLocal =
+  | 'l2_grammar_course'
+  | 'l2_sound_spelling_course'
+  | 'l2_morphology_paraphrase_course'
+  | 'ielts_listening_course'
+  | 'ielts_reading_course'
+  | 'ielts_writing_course'
+  | 'ielts_speaking_course';
+
+function inferV10PackKeyFromUnitId(unitId: string): V10MasteryPackKeyLocal | null {
+  const u = unitId.trim().toUpperCase();
+  if (/^G\d+$/.test(u)) return 'l2_grammar_course';
+  if (/^(?:P|SP)\d+$/.test(u)) return 'l2_sound_spelling_course';
+  if (/^(?:M|PM)\d+$/.test(u)) return 'l2_morphology_paraphrase_course';
+  if (/^IL\d+$/.test(u)) return 'ielts_listening_course';
+  if (/^IR\d+$/.test(u)) return 'ielts_reading_course';
+  if (/^IW\d+$/.test(u)) return 'ielts_writing_course';
+  if (/^IS\d+$/.test(u)) return 'ielts_speaking_course';
+  return null;
+}
+
+type CanonicalV10AtomTarget =
+  | { kind: 'root'; rootSlug: string; packKey: 'l2_morphology_paraphrase_course' }
+  | { kind: 'unit'; unitId: string; packKey: V10MasteryPackKeyLocal };
+
+function resolveCanonicalV10AtomTargetSync(atomId: string): CanonicalV10AtomTarget | null {
+  const clean = atomId.trim().toLowerCase();
+  if (!clean) return null;
+  const rootMatch = /^atom:root:([a-z0-9_-]+)$/.exec(clean);
+  if (rootMatch) {
+    return {
+      kind: 'root',
+      rootSlug: rootMatch[1],
+      packKey: 'l2_morphology_paraphrase_course',
+    };
+  }
+  const unitId = resolveLegacyLessonToUnitId(clean);
+  if (!unitId || resolveUnitToAtomId(unitId) !== clean) {
+    return null;
+  }
+  const packKey = inferV10PackKeyFromUnitId(unitId);
+  if (!packKey) return null;
+  return { kind: 'unit', unitId, packKey };
+}
+
+const inflightMasteryEnrollments = new Map<string, Promise<boolean>>();
+
+/**
+ * Idempotent, non-blocking FSRS rule/root variant enrollment hook (`P0-04` Item 4).
+ * Synchronously rejects non-V10 or legacy `atomId`s with zero network/import overhead,
+ * and dynamically imports `./masteryCourseLoader` only for canonical V10 unit/root atoms.
+ */
+export function ensureMasteryRuleVariantsForAtom(atomId: string): Promise<boolean> {
+  const cleanAtomId = (atomId || '').trim();
+  const target = resolveCanonicalV10AtomTargetSync(cleanAtomId);
+  if (!target) return Promise.resolve(false);
+
+  if (
+    import.meta.env.MODE === 'test' &&
+    typeof globalThis.fetch === 'function' &&
+    !('mock' in (globalThis.fetch as object)) &&
+    typeof window !== 'undefined' &&
+    window.location?.origin === 'http://localhost:3000'
+  ) {
+    return Promise.resolve(false);
+  }
+
+  const canonicalKey = cleanAtomId.toLowerCase();
+  const existingTask = inflightMasteryEnrollments.get(canonicalKey);
+  if (existingTask) return existingTask;
+
+  const task = Dexie.ignoreTransaction(async (): Promise<boolean> => {
+    try {
+      const [{ loadV10MasteryPack }, { enrollMasteryRuleVariants }] = await Promise.all([
+        import('./masteryCourseLoader'),
+        import('./fsrsStore'),
+      ]);
+
+      const pack = await loadV10MasteryPack(target.packKey).catch(() => null);
+      if (!pack) return false;
+
+      if (target.kind === 'root') {
+        const fam = pack.rootFamilies?.find(
+          (f) =>
+            f.atomId.toLowerCase() === canonicalKey ||
+            f.rootId.toLowerCase() === target.rootSlug
+        );
+        if (!fam?.fsrsDeposit) return false;
+        await enrollMasteryRuleVariants({
+          atomId: fam.atomId,
+          badgeTitle: `${fam.root} (${fam.coreMeaningZh})`,
+          deposits: [fam.fsrsDeposit],
+        });
+        return true;
+      }
+
+      const unit = pack.units.find(
+        (u) => u.atomId.toLowerCase() === canonicalKey || u.unitId === target.unitId
+      );
+      if (!unit?.stage4Transfer?.fsrsDeposits?.length) return false;
+
+      await enrollMasteryRuleVariants({
+        atomId: unit.atomId,
+        badgeTitle: unit.titleZh,
+        deposits: unit.stage4Transfer.fsrsDeposits,
+      });
+      return true;
+    } catch {
+      return false;
+    } finally {
+      inflightMasteryEnrollments.delete(canonicalKey);
+    }
+  });
+
+  inflightMasteryEnrollments.set(canonicalKey, task);
+  return task;
+}
+
 export async function setAtomCooldown(atomId: string, domain: AtomDomain = 'clinic', days = 7): Promise<void> {
   const now = Date.now();
   const prev = await db.atomProgress.get(atomId);
   const next: AtomProgressRecord = {
+    ...prev,
     atomId,
     domain: prev?.domain || domain,
     status: prev?.status || 'not_started',
@@ -97,30 +369,39 @@ export async function setAtomCooldown(atomId: string, domain: AtomDomain = 'clin
   await db.atomProgress.put(next);
 }
 
-/**
- * 4D CAT Direct Exemption (ADR-10 / §3.3):
- * Marks clinic atoms whose target CEFR threshold is cleared by CAT as `exempt_by_cat`
- * without downgrading already `mastered` atoms.
- */
+function resolveEntryExemptRule(entry: V8ClinicAtomRegistryEntry) {
+  if (entry.atomId.startsWith('atom:ielts:') || entry.group === 'ielts_strategy_course') return null;
+  const u = resolveLegacyLessonToUnitId(entry.atomId);
+  const fb = u && resolveUnitToAtomId(u) === entry.atomId ? V10_CAT_EXEMPT_RULES[u] : undefined;
+  const dim = entry.catExemptDim ?? fb?.dim;
+  const minCefr = entry.catExemptMinCefr ?? fb?.minCefr;
+  return dim && minCefr ? { dim, minCefr } : null;
+}
+
 export async function applyCatExemptionsToAtoms(
   dimLevels: Record<AssessmentDimension, CefrLevelNum>,
   registry: readonly V8ClinicAtomRegistryEntry[]
 ): Promise<string[]> {
   const now = Date.now();
+  const matched = registry.filter((entry) => {
+    const rule = resolveEntryExemptRule(entry);
+    return Boolean(rule && (dimLevels[rule.dim] ?? 0) >= rule.minCefr);
+  });
+  if (matched.length === 0) return [];
+
   const exemptedIds: string[] = [];
-
   await db.transaction('rw', [db.atomProgress], async () => {
-    for (const entry of registry) {
-      if (!entry.catExemptDim || !entry.catExemptMinCefr) continue;
-      const achieved = dimLevels[entry.catExemptDim] ?? 0;
-      if (achieved < entry.catExemptMinCefr) continue;
-
-      const prev = await db.atomProgress.get(entry.atomId);
+    const prevRows = await db.atomProgress.bulkGet(matched.map((e) => e.atomId));
+    const toWrite: AtomProgressRecord[] = [];
+    for (let i = 0; i < matched.length; i++) {
+      const entry = matched[i];
+      const prev = prevRows[i];
+      exemptedIds.push(entry.atomId);
       if (prev && prev.status === 'mastered') {
-        exemptedIds.push(entry.atomId);
         continue;
       }
-      await db.atomProgress.put({
+      toWrite.push({
+        ...prev,
         atomId: entry.atomId,
         domain: entry.domain,
         status: 'exempt_by_cat',
@@ -130,42 +411,44 @@ export async function applyCatExemptionsToAtoms(
         cooldownUntil: prev?.cooldownUntil,
         updatedAt: nextMonotonicTimestamp(prev?.updatedAt, now),
       });
-      exemptedIds.push(entry.atomId);
+    }
+    if (toWrite.length > 0) {
+      await db.atomProgress.bulkPut(toWrite);
     }
   });
 
   return exemptedIds;
 }
 
-/**
- * V8.4a Startup CAT Exemption Reconciliation (§2.2):
- * Downgrades stale `exempt_by_cat` records back to `not_started` when the user's
- * CAT dimension level no longer clears the updated `catExemptMinCefr` threshold
- * (e.g. listening B2=3 when phonetics threshold raised to C1=4).
- * Strictly NEVER overwrites `mastered` or `in_progress`.
- */
 export async function reconcileCatExemptionsWithRegistry(
   dimLevels: Record<AssessmentDimension, CefrLevelNum>,
   registry: readonly V8ClinicAtomRegistryEntry[]
 ): Promise<string[]> {
+  const candidates = registry.filter((entry) => {
+    const rule = resolveEntryExemptRule(entry);
+    return Boolean(rule && (dimLevels[rule.dim] ?? 0) < rule.minCefr);
+  });
+  if (candidates.length === 0) return [];
+
   const downgradedIds: string[] = [];
-
   await db.transaction('rw', [db.atomProgress], async () => {
-    for (const entry of registry) {
-      if (!entry.catExemptDim || !entry.catExemptMinCefr) continue;
-      const achieved = dimLevels[entry.catExemptDim] ?? 0;
-      if (achieved >= entry.catExemptMinCefr) continue;
-
-      const prev = await db.atomProgress.get(entry.atomId);
+    const prevRows = await db.atomProgress.bulkGet(candidates.map((e) => e.atomId));
+    const toWrite: AtomProgressRecord[] = [];
+    for (let i = 0; i < candidates.length; i++) {
+      const entry = candidates[i];
+      const prev = prevRows[i];
       if (!prev || prev.status !== 'exempt_by_cat') continue;
-
-      await db.atomProgress.put({
+      const hasMask = ((prev.completedStagesMask ?? 0) & 15) > 0;
+      toWrite.push({
         ...prev,
-        status: 'not_started',
-        masteryScore: 0,
+        status: hasMask ? 'in_progress' : 'not_started',
+        masteryScore: hasMask ? Math.min(prev.masteryScore, 75) : 0,
         updatedAt: nextMonotonicTimestamp(prev.updatedAt),
       });
       downgradedIds.push(entry.atomId);
+    }
+    if (toWrite.length > 0) {
+      await db.atomProgress.bulkPut(toWrite);
     }
   });
 
@@ -428,20 +711,47 @@ const MODULE_FLOW_STEP_PREFIXES: Record<PlaylistStep['module'], readonly string[
 export function buildFlowStepId(
   module: PlaylistStep['module'],
   dayKey: string = getStudyDayKey(),
-  atomIdOrOptions?: string | { atomId?: string; isRemediation?: boolean }
+  atomIdOrOptions?:
+    | string
+    | {
+        atomId?: string;
+        stageIndex?: 1 | 2 | 3 | 4;
+        isRemediation?: boolean;
+        remediationCardId?: string;
+      }
 ): string {
   const opts =
     typeof atomIdOrOptions === 'string' ? { atomId: atomIdOrOptions } : atomIdOrOptions;
   if (opts?.isRemediation) {
+    if (opts.remediationCardId) {
+      return `step_remediation_fsrs_${opts.remediationCardId}_${dayKey}`;
+    }
     return `step_remediation_${dayKey}`;
   }
   if (module === 'clinic' && opts?.atomId) {
+    if (opts.stageIndex) {
+      return `step_clinic_${opts.atomId}_s${opts.stageIndex}_${dayKey}`;
+    }
     return `step_clinic_${opts.atomId}_${dayKey}`;
   }
   return `step_${module}_${dayKey}`;
 }
 
+function parseStageScopedClinicStepId(
+  stepId: string
+): { atomId: string; stageIndex: 1 | 2 | 3 | 4; dayKey: string } | null {
+  const m = /^step_clinic_(.+)_s([1-4])_(\d{4}-\d{2}-\d{2})$/.exec(stepId);
+  if (!m) return null;
+  return {
+    atomId: m[1],
+    stageIndex: Number(m[2]) as 1 | 2 | 3 | 4,
+    dayKey: m[3],
+  };
+}
+
 function extractClinicAtomIdFromStepId(stepId: string): string | undefined {
+  const stageScoped = parseStageScopedClinicStepId(stepId);
+  if (stageScoped) return stageScoped.atomId;
   const m = /^step_clinic_(.+)_\d{4}-\d{2}-\d{2}$/.exec(stepId);
   return m ? m[1] : undefined;
 }
@@ -455,22 +765,47 @@ export function isFlowStepCompleted(
 
   if (step.isRemediation || step.stepId.startsWith('step_remediation_')) {
     if (step.atomId) {
+      const canonicalAtomId = resolveUnitToAtomId(resolveLegacyLessonToUnitId(step.atomId));
       return completedSteps.some(
         (doneId) =>
           doneId.startsWith(`step_clinic_${step.atomId}_`) ||
-          doneId === `step_clinic_${step.atomId}`
+          doneId === `step_clinic_${step.atomId}` ||
+          (canonicalAtomId
+            ? doneId.startsWith(`step_clinic_${canonicalAtomId}_`) ||
+              doneId === `step_clinic_${canonicalAtomId}`
+            : false)
       );
     }
     return false;
   }
 
   if (step.module === 'clinic') {
+    const stageScoped = parseStageScopedClinicStepId(step.stepId);
+    if (stageScoped) {
+      const rawAtomId = step.atomId || stageScoped.atomId;
+      const canonicalAtomId =
+        resolveUnitToAtomId(resolveLegacyLessonToUnitId(rawAtomId)) || stageScoped.atomId;
+      return completedSteps.some(
+        (doneId) =>
+          doneId === step.stepId ||
+          doneId === `step_clinic_${canonicalAtomId}_s${stageScoped.stageIndex}_${stageScoped.dayKey}` ||
+          doneId === `step_clinic_${rawAtomId}` ||
+          doneId === `step_clinic_${rawAtomId}_${stageScoped.dayKey}` ||
+          doneId === `step_clinic_${canonicalAtomId}` ||
+          doneId === `step_clinic_${canonicalAtomId}_${stageScoped.dayKey}`
+      );
+    }
     const targetAtomId = step.atomId || extractClinicAtomIdFromStepId(step.stepId);
     if (targetAtomId) {
+      const canonicalAtomId = resolveUnitToAtomId(resolveLegacyLessonToUnitId(targetAtomId));
       return completedSteps.some(
         (doneId) =>
           doneId === `step_clinic_${targetAtomId}` ||
-          doneId.startsWith(`step_clinic_${targetAtomId}_`)
+          doneId.startsWith(`step_clinic_${targetAtomId}_`) ||
+          (canonicalAtomId
+            ? doneId === `step_clinic_${canonicalAtomId}` ||
+              doneId === `step_clinic_${canonicalAtomId}_${step.stepId.slice(-10)}`
+            : false)
       );
     }
     return completedSteps.some(

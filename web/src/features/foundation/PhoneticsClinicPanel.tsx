@@ -19,10 +19,12 @@ import {
   recordItemOutcome,
   recordPracticeActivity,
 } from '../../db/db';
+import { loadV10MasteryPack } from '../../db/masteryCourseLoader';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
 import { MinimalPairDrill } from '../drills/MinimalPairDrill';
 import type { DrillResult } from '../../types/curriculum';
+import type { V10MinimalPairGroup } from '../../types/v10MasterySchema';
 import type { V8ClinicPhoneticsPack } from '../../types/v8';
 
 const GrammarSpinePanel = lazyWithRetry(() =>
@@ -33,6 +35,7 @@ export interface PhoneticsClinicPanelProps {
   initialSubTab?: 'pairs' | 'stress' | 'connected';
   hideConnectedTab?: boolean;
   initialPack?: V8ClinicPhoneticsPack;
+  v10MinimalPairGroups?: readonly V10MinimalPairGroup[];
   onBack?: () => void;
   onNotify: (msg: string) => void;
 }
@@ -43,10 +46,14 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
   initialSubTab,
   hideConnectedTab = false,
   initialPack,
+  v10MinimalPairGroups: externalV10Pairs,
   onBack,
   onNotify,
 }) => {
   const [pack, setPack] = useState<V8ClinicPhoneticsPack | null>(() => initialPack ?? null);
+  const [fetchedV10Pairs, setFetchedV10Pairs] = useState<
+    readonly V10MinimalPairGroup[] | undefined
+  >(() => externalV10Pairs);
   const [loading, setLoading] = useState(!initialPack);
   const [subTab, setSubTab] = useState<'pairs' | 'stress' | 'connected'>(initialSubTab || 'pairs');
   const [groupIdx, setGroupIdx] = useState(0);
@@ -64,25 +71,39 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
   }, [initialSubTab]);
 
   useEffect(() => {
+    if (externalV10Pairs) {
+      setFetchedV10Pairs(externalV10Pairs);
+    }
+  }, [externalV10Pairs]);
+
+  useEffect(() => {
     if (initialPack) {
       setPack(initialPack);
       setLoading(false);
       return;
     }
     let alive = true;
-    void loadV8ClinicPhonetics()
-      .then((p) => {
-        if (alive) setPack(p);
-      })
-      .finally(() => {
-        if (alive) setLoading(false);
-      });
+    const p1 = loadV8ClinicPhonetics().then((p) => {
+      if (alive) setPack(p);
+    });
+    const p2 = externalV10Pairs
+      ? Promise.resolve()
+      : loadV10MasteryPack('l2_sound_spelling_course')
+          .then((cp) => {
+            if (alive && cp.minimalPairGroups && cp.minimalPairGroups.length > 0) {
+              setFetchedV10Pairs(cp.minimalPairGroups);
+            }
+          })
+          .catch(() => {});
+    void Promise.all([p1, p2]).finally(() => {
+      if (alive) setLoading(false);
+    });
     return () => {
       alive = false;
       stopSpriteAudio();
       stopAllAudio();
     };
-  }, [initialPack]);
+  }, [externalV10Pairs, initialPack]);
 
   const passedGroupIdSet = useMemo(() => {
     const set = new Set<string>();
@@ -113,9 +134,15 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
     );
   }
 
-  const activeGroup = pack.groups[groupIdx] || pack.groups[0];
-  const masteryTarget = Math.min(PHONETICS_MASTERY_MIN_GROUPS, pack.groups.length);
-  const solvedCount = pack.groups.filter((g) => passedGroupIdSet.has(g.groupId)).length;
+  const activePairGroups: ReadonlyArray<
+    V10MinimalPairGroup | V8ClinicPhoneticsPack['groups'][number]
+  > =
+    fetchedV10Pairs && fetchedV10Pairs.length > 0 ? fetchedV10Pairs : pack.groups;
+
+  const safeGroupIdx = Math.min(groupIdx, Math.max(0, activePairGroups.length - 1));
+  const activeGroup = activePairGroups[safeGroupIdx] || activePairGroups[0];
+  const masteryTarget = Math.min(PHONETICS_MASTERY_MIN_GROUPS, activePairGroups.length);
+  const solvedCount = activePairGroups.filter((g) => passedGroupIdSet.has(g.groupId)).length;
 
   const handleDrillResult = async (res: DrillResult) => {
     if (!activeGroup) return;
@@ -129,9 +156,9 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
       const nextSet = new Set(passedGroupIdSet);
       nextSet.add(activeGroup.groupId);
       setSolvedGroups((prev) => ({ ...prev, [activeGroup.groupId]: true }));
-      const count = pack.groups.filter((g) => nextSet.has(g.groupId)).length;
+      const count = activePairGroups.filter((g) => nextSet.has(g.groupId)).length;
       const isMastered = count >= masteryTarget;
-      const pct = Math.round((count / pack.groups.length) * 100);
+      const pct = Math.round((count / Math.max(1, activePairGroups.length)) * 100);
       await recordAtomProgress({
         atomId: pack.atomId,
         domain: 'clinic',
@@ -148,7 +175,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
       await recordPracticeActivity({ field: 'listeningCount', delta: activeGroup.items.length });
       onNotify(
         isMastered
-          ? `辨音练习「${activeGroup.contrastLabel}」已达标（已完成 ${count}/${pack.groups.length} 组）`
+          ? `辨音练习「${activeGroup.contrastLabel}」已达标（已完成 ${count}/${activePairGroups.length} 组）`
           : `辨音练习「${activeGroup.contrastLabel}」通过（已通 ${count}/${masteryTarget} 达标组）`
       );
     }
@@ -194,7 +221,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            易混音辨听（{pack.totalGroups} 组）
+            易混音辨听（{activePairGroups.length} 组）
           </button>
           <button
             type="button"
@@ -232,7 +259,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
               <div className="flex flex-wrap items-center gap-2 font-medium text-[var(--ink-secondary)]">
                 <span>辨音进度</span>
                 <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono tabular-nums text-[var(--ink-primary)]">
-                  {groupIdx + 1} / {pack.groups.length}
+                  {safeGroupIdx + 1} / {activePairGroups.length}
                 </span>
                 {solvedCount > 0 && (
                   <span className="text-[var(--status-success)] font-medium">
@@ -243,7 +270,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  disabled={groupIdx <= 0}
+                  disabled={safeGroupIdx <= 0}
                   onClick={() => setGroupIdx((i) => Math.max(0, i - 1))}
                   className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] disabled:opacity-40 font-medium transition"
                 >
@@ -251,8 +278,8 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                 </button>
                 <button
                   type="button"
-                  disabled={groupIdx >= pack.groups.length - 1}
-                  onClick={() => setGroupIdx((i) => Math.min(pack.groups.length - 1, i + 1))}
+                  disabled={safeGroupIdx >= activePairGroups.length - 1}
+                  onClick={() => setGroupIdx((i) => Math.min(activePairGroups.length - 1, i + 1))}
                   className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] disabled:opacity-40 font-medium transition"
                 >
                   下一组
@@ -261,8 +288,8 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
             </div>
 
             <div className="flex flex-wrap gap-1.5">
-              {pack.groups.map((g, idx) => {
-                const active = idx === groupIdx;
+              {activePairGroups.map((g, idx) => {
+                const active = idx === safeGroupIdx;
                 const done = passedGroupIdSet.has(g.groupId);
                 return (
                   <button
@@ -296,9 +323,17 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
               audioType: activeGroup.audioType,
               items: activeGroup.items,
             }}
-            drillIndex={groupIdx}
-            lessonId={pack.spriteLessonId}
-            spriteStageId={pack.spriteStageId}
+            drillIndex={safeGroupIdx}
+            lessonId={
+              'spriteLessonId' in activeGroup && activeGroup.spriteLessonId
+                ? activeGroup.spriteLessonId
+                : pack.spriteLessonId
+            }
+            spriteStageId={
+              'spriteStageId' in activeGroup && activeGroup.spriteStageId
+                ? activeGroup.spriteStageId
+                : pack.spriteStageId
+            }
             onResult={(r) => void handleDrillResult(r)}
           />
         </div>

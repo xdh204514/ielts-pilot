@@ -13,20 +13,18 @@ import {
 import {
   db,
   hydrateProfileV9Defaults,
-  loadV8ClinicOutputCards,
   loadV8ClinicSpellingUnits,
-  loadV8FoundationSpine,
   loadV8GeneralChunks,
   loadV8ImmersionLibrary,
   loadV8SentenceBuilder,
   migrateLocalStorageIslandsToDexie,
 } from '../../db/db';
-import { IELTS_ONLY_SPELLING_ATOMS } from '../../engine/localPlannerL0';
-import { groupFoundationGuidesByLesson } from '../../engine/sentenceBuilderEngine';
+import { loadV10CourseCatalogIndex } from '../../db/masteryCourseLoader';
+import type { MasteryStageIndex } from '../../engine/courseCatalogResolver';
+import type { V10CourseCatalogIndex } from '../../types/v10MasterySchema';
 import type {
-  ClinicOutputCard,
+  AtomProgressRecord,
   ClinicSpellingUnit,
-  V8GuideCard,
 } from '../../types/v8';
 import { CourseStudioShell } from './CourseStudioShell';
 import { getCachedFausaTotalActs } from '../fausa/fausaStore';
@@ -69,12 +67,30 @@ function readLastStudioId(): FoundationStudioId {
   return 'grammar';
 }
 
+function countCompletedStages(rec?: AtomProgressRecord): number {
+  if (!rec) return 0;
+  if (rec.status === 'mastered' || rec.status === 'exempt_by_cat') return 4;
+  const m = (rec.completedStagesMask ?? 0) & 0b1111;
+  return (m & 1) + ((m >> 1) & 1) + ((m >> 2) & 1) + ((m >> 3) & 1);
+}
+
+function isUnitDone(rec?: AtomProgressRecord): boolean {
+  if (!rec) return false;
+  return (
+    rec.status === 'mastered' ||
+    rec.status === 'exempt_by_cat' ||
+    ((rec.completedStagesMask ?? 0) & 0b1111) === 0b1111
+  );
+}
+
 export interface FoundationHubViewProps {
   tab: FoundationTabId;
   studio?: FoundationStudioId;
   course?: FoundationCourseId;
   sub?: string;
   lesson?: string;
+  unit?: string;
+  stage?: MasteryStageIndex;
   ptab?: PhoneticsSubTabId;
   from?: PracticeOriginId;
   activeActId?: string;
@@ -85,6 +101,8 @@ export interface FoundationHubViewProps {
     opts?: {
       sub?: string;
       lesson?: string;
+      unit?: string;
+      stage?: number;
       ptab?: PhoneticsSubTabId;
       actId?: string;
       from?: PracticeOriginId;
@@ -109,6 +127,8 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   course,
   sub,
   lesson,
+  unit,
+  stage,
   ptab,
   from,
   activeActId,
@@ -140,6 +160,8 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   const [localLesson, setLocalLesson] = useState<string | undefined>(
     incomingResolved?.lesson ?? lesson
   );
+  const [localUnit, setLocalUnit] = useState<string | undefined>(unit);
+  const [localStage, setLocalStage] = useState<MasteryStageIndex | undefined>(stage);
   const [localPtab, setLocalPtab] = useState<PhoneticsSubTabId | undefined>(
     incomingResolved?.ptab ?? ptab
   );
@@ -147,9 +169,8 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   const [activeBuilderGroupId, setActiveBuilderGroupId] = useState<string | undefined>(undefined);
   const [activeS100Category, setActiveS100Category] = useState<string | undefined>(undefined);
 
+  const [catalogIndex, setCatalogIndex] = useState<V10CourseCatalogIndex | null>(null);
   const [spellingUnits, setSpellingUnits] = useState<ClinicSpellingUnit[]>([]);
-  const [outputCards, setOutputCards] = useState<ClinicOutputCard[]>([]);
-  const [spineCards, setSpineCards] = useState<V8GuideCard[]>([]);
   const [sentenceBuilderTotal, setSentenceBuilderTotal] = useState(80);
   const [generalChunksTotal, setGeneralChunksTotal] = useState(0);
   const [immersionArticlesTotal, setImmersionArticlesTotal] = useState(18);
@@ -158,12 +179,16 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     setLocalStudio(incomingResolved?.studio);
     setLocalSub(incomingResolved?.sub ?? sub);
     setLocalLesson(incomingResolved?.lesson ?? lesson);
+    setLocalUnit(unit);
+    setLocalStage(stage);
     setLocalPtab(incomingResolved?.ptab ?? ptab);
-  }, [incomingResolved, lesson, ptab, sub]);
+  }, [incomingResolved, lesson, ptab, stage, sub, unit]);
 
   const activeStudio = onSelectCourse ? incomingResolved?.studio : localStudio;
   const effectiveSub = onSelectCourse ? (incomingResolved?.sub ?? sub) : localSub;
   const effectiveLesson = onSelectCourse ? (incomingResolved?.lesson ?? lesson) : localLesson;
+  const effectiveUnit = onSelectCourse ? unit : localUnit;
+  const effectiveStage = onSelectCourse ? stage : localStage;
   const effectivePtab = onSelectCourse ? (incomingResolved?.ptab ?? ptab) : localPtab;
 
   useEffect(() => {
@@ -179,19 +204,14 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   useEffect(() => {
     let alive = true;
     void migrateLocalStorageIslandsToDexie().catch(() => {});
+    void loadV10CourseCatalogIndex()
+      .then((idx) => {
+        if (alive) setCatalogIndex(idx);
+      })
+      .catch(() => {});
     void loadV8ClinicSpellingUnits()
       .then((p) => {
         if (alive) setSpellingUnits(p.units);
-      })
-      .catch(() => {});
-    void loadV8ClinicOutputCards()
-      .then((p) => {
-        if (alive && p) setOutputCards(p.cards);
-      })
-      .catch(() => {});
-    void loadV8FoundationSpine()
-      .then((p) => {
-        if (alive && p) setSpineCards(p.cards);
       })
       .catch(() => {});
     void loadV8SentenceBuilder()
@@ -238,11 +258,6 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     [atomRows]
   );
 
-  const spineLectures = useMemo(
-    () => groupFoundationGuidesByLesson(spineCards, 'syntax_spine'),
-    [spineCards]
-  );
-
   const shelfMetrics: Partial<Record<FoundationStudioId, FoundationCourseMetric>> = useMemo(() => {
     const screenedKnown = screeningRows.filter((r) => r.decision === 'known').length;
     const l2CollocTotal =
@@ -250,28 +265,52 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
         .filter((c) => c.chapterId !== 'wcolloc_d01' && c.examScope !== 'ielts')
         .reduce((sum, c) => sum + c.itemCount, 0) + generalChunksTotal;
     const masteredRoots = atomRows.filter(
-      (a) => a.domain === 'vocab' && a.atomId.startsWith('atom:root:') && a.status === 'mastered'
+      (a) => a.domain === 'vocab' && a.atomId.startsWith('atom:root:') && isUnitDone(a)
     ).length;
 
-    const phoneticsDone = ['atom:clinic:phonetics_l1_1', 'atom:clinic:phonetics_minimal_pairs'].filter(
-      (id) => atomStatusMap.get(id)?.status === 'mastered'
-    ).length;
-    const generalSpelling = spellingUnits.filter((u) => !IELTS_ONLY_SPELLING_ATOMS.has(u.atomId));
-    const generalSpellingTotal = generalSpelling.length || 3;
-    const generalSpellingDone = generalSpelling.filter(
-      (u) => atomStatusMap.get(u.atomId)?.status === 'mastered'
-    ).length;
-    const soundTotal = 2 + generalSpellingTotal;
-    const soundDone = phoneticsDone + generalSpellingDone;
+    const l2Entries = (catalogIndex?.entries || []).filter(
+      (e) => e.trackScope === 'l2_shared' && !e.atomId.startsWith('atom:ielts:')
+    );
+    const findPackUnits = (packKey: string) =>
+      l2Entries.filter((e) => e.packKey === packKey);
 
-    const spineTotal = spineLectures.length || 12;
-    const spineDone = spineLectures.filter(
-      (l) => atomStatusMap.get(l.atomId)?.status === 'mastered'
+    const morphParaUnits = findPackUnits('l2_morphology_paraphrase_course');
+    const morphParaDone = morphParaUnits.filter((u) =>
+      isUnitDone(atomStatusMap.get(u.atomId))
     ).length;
-    const checkpointsTotal = outputCards.length || 5;
-    const checkpointsDone = outputCards.filter(
-      (c) => atomStatusMap.get(c.atomId)?.status === 'mastered'
+
+    const soundUnits = findPackUnits('l2_sound_spelling_course');
+    const phoneticsUnits = soundUnits.filter((u) => u.courseGroup === 'l2_phonetics_course');
+    const spellingCourseUnits = soundUnits.filter((u) => u.courseGroup === 'l2_spelling_course');
+    const phoneticsTotal = phoneticsUnits.length || 1;
+    const phoneticsDone = phoneticsUnits.filter((u) =>
+      isUnitDone(atomStatusMap.get(u.atomId))
     ).length;
+    const spellingCourseTotal = spellingCourseUnits.length || 1;
+    const spellingCourseDone = spellingCourseUnits.filter((u) =>
+      isUnitDone(atomStatusMap.get(u.atomId))
+    ).length;
+    const minimalPairsDone = isUnitDone(atomStatusMap.get('atom:clinic:phonetics_minimal_pairs'))
+      ? 1
+      : 0;
+    const soundStageEarned =
+      soundUnits.reduce(
+        (sum, u) => sum + countCompletedStages(atomStatusMap.get(u.atomId)),
+        0
+      ) +
+      minimalPairsDone * 4;
+    const soundStageTotal = Math.max(1, (phoneticsTotal + spellingCourseTotal + 1) * 4);
+
+    const grammarUnits = findPackUnits('l2_grammar_course');
+    const grammarTotal = grammarUnits.length || 1;
+    const grammarDone = grammarUnits.filter((u) =>
+      isUnitDone(atomStatusMap.get(u.atomId))
+    ).length;
+    const grammarStagesDone = grammarUnits.reduce(
+      (sum, u) => sum + countCompletedStages(atomStatusMap.get(u.atomId)),
+      0
+    );
+    const grammarStagesTotal = Math.max(1, grammarTotal * 4);
 
     const sbMastered = itemProgressRows.filter(
       (r) => r.module === 'sentence_builder' && r.status === 'mastered'
@@ -289,25 +328,31 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
       (r) => r.module === 'immersion_library' && r.status === 'mastered'
     ).length;
 
+    const morphSummary =
+      morphParaUnits.length > 0 ? ` · 母课 ${morphParaDone}/${morphParaUnits.length}` : '';
+
     return {
       vocab: {
-        metaText: `已收 ${enrolledVocabCards.length} 词 · 词块 ${enrolledCollocCards.length}/${l2CollocTotal || 500} · 词根 ${masteredRoots}/45${screenedKnown > 0 ? ` · 熟词 ${screenedKnown}` : ''}`,
+        metaText: `已收 ${enrolledVocabCards.length} 词 · 词块 ${enrolledCollocCards.length}/${l2CollocTotal || 500} · 词根 ${masteredRoots}/45${morphSummary}${screenedKnown > 0 ? ` · 熟词 ${screenedKnown}` : ''}`,
         progressPct: Math.min(
           100,
           Math.round(
-            ((enrolledVocabCards.length + enrolledCollocCards.length + masteredRoots * 5) / 600) * 100
+            ((enrolledVocabCards.length +
+              enrolledCollocCards.length +
+              masteredRoots * 5 +
+              morphParaDone * 10) /
+              600) *
+              100
           )
         ),
       },
       sound_spelling: {
-        metaText: `语音 ${phoneticsDone}/2 · 通用拼写 ${generalSpellingDone}/${generalSpellingTotal}`,
-        progressPct: Math.round((soundDone / soundTotal) * 100),
+        metaText: `语流 ${phoneticsDone}/${phoneticsTotal} 讲 · 构词拼写 ${spellingCourseDone}/${spellingCourseTotal} 讲 · 辨音 ${minimalPairsDone}/1`,
+        progressPct: Math.min(100, Math.round((soundStageEarned / soundStageTotal) * 100)),
       },
       grammar: {
-        metaText: `骨架 ${spineDone}/${spineTotal} 讲 · 实战检 ${checkpointsDone}/${checkpointsTotal} 组`,
-        progressPct: Math.round(
-          ((spineDone + checkpointsDone) / (spineTotal + checkpointsTotal)) * 100
-        ),
+        metaText: `四阶语法 ${grammarDone}/${grammarTotal} 讲 · 已通 ${grammarStagesDone}/${grammarStagesTotal} 阶`,
+        progressPct: Math.min(100, Math.round((grammarStagesDone / grammarStagesTotal) * 100)),
       },
       sentences: {
         metaText: `造句 ${sbMastered}/${sentenceBuilderTotal || 80} · 长难句 ${s100Solved}/100`,
@@ -328,17 +373,15 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     atomRows,
     atomStatusMap,
     byocDocsCount,
+    catalogIndex,
     collocChapters,
     enrolledCollocCards.length,
     enrolledVocabCards.length,
     generalChunksTotal,
     immersionArticlesTotal,
     itemProgressRows,
-    outputCards,
     screeningRows,
     sentenceBuilderTotal,
-    spellingUnits,
-    spineLectures,
   ]);
 
   const openStudio = (
@@ -346,6 +389,8 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     opts?: {
       sub?: string;
       lesson?: string;
+      unit?: string;
+      stage?: MasteryStageIndex;
       ptab?: PhoneticsSubTabId;
       actId?: string;
       from?: PracticeOriginId;
@@ -362,6 +407,8 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     const nextOpts = {
       sub: resolved?.sub ?? opts?.sub,
       lesson: resolved?.lesson ?? opts?.lesson,
+      unit: opts?.unit,
+      stage: opts?.stage,
       ptab: resolved?.ptab ?? opts?.ptab,
       actId: resolved?.actId ?? opts?.actId,
       from: opts?.from,
@@ -372,6 +419,8 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
       setLocalStudio(targetStudio);
       setLocalSub(nextOpts.sub);
       setLocalLesson(nextOpts.lesson);
+      setLocalUnit(nextOpts.unit);
+      setLocalStage(nextOpts.stage);
       setLocalPtab(nextOpts.ptab);
     }
   };
@@ -412,6 +461,8 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
         {activeStudio === 'vocab' && (
           <VocabStudioView
             initialSub={effectiveSub}
+            initialUnitId={effectiveUnit}
+            initialStage={effectiveStage}
             pureEnglishMode={pureEnglishMode}
             targetLevel={profile?.targetLevel}
             onGoDeck={onGoDeck}
@@ -423,8 +474,10 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
           <SoundSpellingStudioView
             initialSub={effectiveSub}
             initialPtab={effectivePtab}
+            initialUnitId={effectiveUnit}
+            initialStage={effectiveStage}
+            initialLessonId={effectiveLesson}
             spellingUnits={spellingUnits}
-            spineCards={spineCards}
             atomStatusMap={atomStatusMap}
             pureEnglishMode={pureEnglishMode}
             onOpenClinicAtom={onOpenClinicAtom}
@@ -435,10 +488,11 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
         {activeStudio === 'grammar' && (
           <GrammarStudioView
             initialSub={effectiveSub}
+            initialUnitId={effectiveUnit}
+            initialStage={effectiveStage}
             initialLessonId={effectiveLesson}
-            spineCards={spineCards}
-            outputCards={outputCards}
             atomStatusMap={atomStatusMap}
+            onSelectUnit={(nextUnitId) => openStudio('grammar', { unit: nextUnitId, from })}
             onJumpToSentencesCategory={(cat) => {
               setActiveS100Category(cat);
               openStudio('sentences', { sub: 's100' });
@@ -457,7 +511,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
             initialBuilderGroupId={activeBuilderGroupId}
             initialS100Category={activeS100Category}
             initialLessonId={effectiveLesson}
-            onJumpToGrammarLesson={(lid) => openStudio('grammar', { sub: 'spine', lesson: lid })}
+            onJumpToGrammarLesson={(lid) => openStudio('grammar', { lesson: lid })}
             onNotify={onNotify}
           />
         )}

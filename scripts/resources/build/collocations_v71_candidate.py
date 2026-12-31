@@ -416,7 +416,10 @@ WRITING_COLLOCATION_DOMAINS: List[Tuple[str, str, List[Tuple[str, str]]]] = [
 def _load_banned_re_from_lint() -> re.Pattern[str]:
     """Extract the official L-BANNED regex from scripts/lint_content.py without duplicating banned literals."""
     lint_src = (SCRIPTS_DIR / "lint_content.py").read_text(encoding="utf-8")
-    m = re.search(r'banned_re\s*=\s*re\.compile\(\s*r"([^"]+)"\s*\)', lint_src)
+    m = re.search(
+        r'(?:banned_re|BANNED_COMMERCIAL_RE)\s*=\s*re\.compile\(\s*r"([^"]+)"\s*\)',
+        lint_src,
+    )
     if not m:
         raise RuntimeError("Could not locate banned_re in scripts/lint_content.py")
     return re.compile(m.group(1))

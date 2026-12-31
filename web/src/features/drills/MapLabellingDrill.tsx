@@ -11,7 +11,9 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
   drill,
   drillIndex,
   lessonId,
+  audioSpriteRef,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const [activeQIdx, setActiveQIdx] = useState(0);
@@ -119,8 +121,12 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
     cellMap.set(`${sl.x},${sl.y}`, { type: 'slot', label: sl.letter });
   }
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'surface-card rounded-2xl p-5 sm:p-6 space-y-5';
+
   return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+    <div data-no-context-ai={!isFinal ? 'true' : undefined} className={outerCls}>
       <div className="space-y-3">
         <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · {drill.title}
@@ -128,6 +134,7 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
         <DrillAudioBar
           lessonId={lessonId}
           drillIndex={drillIndex}
+          audioSpriteRef={audioSpriteRef}
           audioScript={drill.audioScript}
           primaryLabel="播放导览录音"
           allowTranscriptReveal={isFinal}

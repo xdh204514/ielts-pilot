@@ -10,12 +10,20 @@ import {
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
 import type { DrillComponentProps } from './types';
 
+const TIER_BADGES: Record<'word' | 'phrase' | 'sentence', string> = {
+  word: '词对辨音',
+  phrase: '短语辨音',
+  sentence: '语境整句辨音',
+};
+
 export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = ({
   drill,
   drillIndex,
   lessonId,
   spriteStageId,
+  audioSpriteRef,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const [spriteMeta, setSpriteMeta] = useState<LessonAudioSpriteMeta | null>(null);
@@ -25,6 +33,10 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
   const [status, setStatus] = useState<'answering' | 'retry' | 'solved' | 'revealed'>('answering');
   const [showTip, setShowTip] = useState(false);
 
+  const targetSpriteLessonId = audioSpriteRef ? audioSpriteRef.lessonId : lessonId;
+  const targetSpriteStageId = audioSpriteRef ? audioSpriteRef.stageId : spriteStageId;
+  const targetCueDrillIdx = audioSpriteRef ? audioSpriteRef.sourceDrillIndex : drillIndex;
+
   useEffect(() => {
     let alive = true;
     setPicks({});
@@ -32,7 +44,7 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
     setAttempts(0);
     setStatus('answering');
     setShowTip(false);
-    void loadLessonAudioSprite(lessonId, spriteStageId).then((m) => {
+    void loadLessonAudioSprite(targetSpriteLessonId, targetSpriteStageId).then((m) => {
       if (alive) setSpriteMeta(m);
     });
     return () => {
@@ -40,7 +52,15 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
       stopSpriteAudio();
       stopAllAudio();
     };
-  }, [lessonId, spriteStageId, drillIndex, attemptNumber]);
+  }, [
+    lessonId,
+    spriteStageId,
+    drillIndex,
+    attemptNumber,
+    targetSpriteLessonId,
+    targetSpriteStageId,
+    targetCueDrillIdx,
+  ]);
 
   const isFinal = status === 'solved' || status === 'revealed';
   const allPicked = drill.items.every((_, idx) => picks[idx] !== undefined);
@@ -48,11 +68,13 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
   const playTargetWord = async (itemIdx: number, overrideWord?: string) => {
     const it = drill.items[itemIdx];
     if (!it) return;
-    const targetWord = overrideWord ?? (it.targetSide === 0 ? it.wordA : it.wordB);
+    const defaultSpoken =
+      it.speakSentence || (it.targetSide === 0 ? it.wordA : it.wordB);
+    const targetText = overrideWord ?? defaultSpoken;
 
     if (!overrideWord && spriteMeta) {
       const cue = spriteMeta.cues.find(
-        (c) => c.drillIndex === drillIndex && c.turnIndex === itemIdx
+        (c) => c.drillIndex === targetCueDrillIdx && c.turnIndex === itemIdx
       );
       if (cue) {
         const ok = await playSpriteCueRange({
@@ -64,7 +86,7 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
         if (ok) return;
       }
     }
-    playPronunciation({ text: targetWord, rate: 0.96, accent: 'en-GB' });
+    playPronunciation({ text: targetText, rate: 0.96, accent: 'en-GB' });
   };
 
   const handleSubmit = () => {
@@ -121,8 +143,12 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
       ? '真人语音（Common Voice CC0）'
       : '合成语音（Kokoro）';
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'surface-card rounded-2xl p-5 sm:p-6 space-y-5';
+
   return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+    <div data-no-context-ai={!isFinal ? 'true' : undefined} className={outerCls}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
@@ -172,10 +198,18 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
           const picked = picks[idx];
           const wasRight = lockedRight[idx];
           const locked = isFinal || status === 'retry' || Boolean(wasRight);
+          const itemTier = it.tier || 'word';
+          const playLabel =
+            itemTier === 'sentence' || it.speakSentence
+              ? '听语境整句辨音'
+              : itemTier === 'phrase'
+                ? '听短语辨音'
+                : '听音辨词';
 
           return (
             <div
               key={`${it.wordA}_${it.wordB}_${idx}`}
+              data-minimal-pair-tier={itemTier}
               className="py-4 first:pt-0 last:pb-0 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -183,13 +217,19 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
                   <span className="font-mono text-xs font-medium text-[var(--ink-muted)]">
                     #{idx + 1}
                   </span>
+                  {it.tier && (
+                    <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                      {TIER_BADGES[itemTier]}
+                    </span>
+                  )}
                   <button
                     type="button"
+                    data-minimal-pair-play={idx}
                     onClick={() => void playTargetWord(idx)}
                     className="min-h-[40px] px-3.5 py-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] text-xs font-medium inline-flex items-center gap-1.5 transition active:scale-[0.99]"
                   >
                     <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                    <span>听音辨词</span>
+                    <span>{playLabel}</span>
                   </button>
                   {isFinal && (
                     <button
@@ -200,7 +240,7 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
                       className="min-h-[36px] px-3 py-1 rounded-[10px] bg-[var(--surface-inset)] hover:opacity-85 text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center gap-1.5 transition"
                     >
                       <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                      <span>对比读另一词</span>
+                      <span>对比读另一项</span>
                     </button>
                   )}
                 </div>
@@ -224,6 +264,15 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
                   </span>
                 )}
               </div>
+
+              {it.contextTemplate && (
+                <div
+                  data-minimal-pair-context={idx}
+                  className="px-3.5 py-2.5 rounded-[10px] bg-[var(--surface-inset)]/70 font-editorial-serif text-[16px] leading-relaxed text-[var(--ink-primary)]"
+                >
+                  {isFinal && it.speakSentence ? it.speakSentence : it.contextTemplate}
+                </div>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {([0, 1] as const).map((side) => {

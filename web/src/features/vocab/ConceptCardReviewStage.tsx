@@ -1,22 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Volume2 } from 'lucide-react';
+import { AlertTriangle, ArrowUpRight, Volume2 } from 'lucide-react';
+import { navigateHash } from '../../app/Router';
 import { LookupText } from '../../components/LookupText';
 import { playPronunciation } from '../../engine/audioEngine';
 import {
   computeConceptAutoRating,
   shuffleConceptOptionsForReview,
 } from '../../engine/fsrsScheduler';
-import { SEMANTIC_TOKENS } from '../../engine/semanticTokens';
+import { HIGHLIGHT_ROLE_CLS, SEMANTIC_TOKENS, type HighlightRole } from '../../engine/semanticTokens';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
 import type { FsrsCardRecord, SlideHighlightItem } from '../../types/pack';
-
-const HIGHLIGHT_INLINE_CLS: Record<string, string> = {
-  subject: 'bg-[var(--brand-subtle)] text-[var(--brand-text)] px-1 rounded-sm font-semibold',
-  verb: 'bg-[var(--surface-inset)] text-[var(--ink-primary)] underline decoration-[var(--brand-text)]/60 underline-offset-4 px-1 rounded-sm font-semibold',
-  object: 'bg-[var(--brand-subtle)] text-[var(--brand-text)] px-1 rounded-sm font-semibold',
-  modifier: 'bg-[var(--surface-inset)] text-[var(--ink-primary)] px-1 rounded-sm font-medium',
-  signal: 'bg-[var(--surface-inset)] text-[var(--brand-text)] underline decoration-dotted underline-offset-4 px-1 rounded-sm font-semibold',
-};
 
 export function renderHighlightedExampleSentence(
   sentence: string,
@@ -54,12 +47,13 @@ export function renderHighlightedExampleSentence(
         <LookupText key={`plain_${i}`} text={sentence.slice(cursor, sp.start)} />
       );
     }
-    const cls = HIGHLIGHT_INLINE_CLS[sp.item.role] || HIGHLIGHT_INLINE_CLS.subject;
+    const cls =
+      HIGHLIGHT_ROLE_CLS[sp.item.role as HighlightRole] || HIGHLIGHT_ROLE_CLS.subject;
     nodes.push(
       <mark
         key={`hl_${i}`}
         title={sp.item.label}
-        className={`not-italic ${cls}`}
+        className={`not-italic px-1 rounded-sm ${cls}`}
       >
         <LookupText text={sentence.slice(sp.start, sp.end)} />
       </mark>
@@ -73,10 +67,11 @@ export function renderHighlightedExampleSentence(
   return <>{nodes}</>;
 }
 
-interface ConceptCardReviewStageProps {
+export interface ConceptCardReviewStageProps {
   card: FsrsCardRecord;
   accent?: 'en-GB' | 'en-US' | 'en-AU';
   isPracticeAhead?: boolean;
+  practiceAheadRound?: number;
   onCommitGrade: (params: {
     ratingNum: 1 | 3;
     isCorrect: boolean;
@@ -90,6 +85,7 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
   card,
   accent = 'en-GB',
   isPracticeAhead = false,
+  practiceAheadRound = 0,
   onCommitGrade,
 }) => {
   const shownAtRef = useRef<number>(Date.now());
@@ -97,18 +93,33 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
   const [elapsedMs, setElapsedMs] = useState<number>(0);
   const [submitting, setSubmitting] = useState(false);
 
-  const rawOptions = card.snapshot.options || card.snapshot.answers;
-  const rawCorrectIdx = card.snapshot.correctIndex ?? 0;
+  const variants = card.snapshot.conceptVariants;
+  const hasVariants = Array.isArray(variants) && variants.length > 0;
+  const safeAheadRound = Math.max(0, Math.floor(practiceAheadRound));
+  const activeVariantIdx = hasVariants
+    ? (Math.max(0, card.reps) + safeAheadRound) % variants.length
+    : -1;
+  const activeVariant = hasVariants ? variants[activeVariantIdx] : undefined;
+
+  const rawOptions = activeVariant
+    ? activeVariant.options
+    : card.snapshot.options || card.snapshot.answers;
+  const rawCorrectIdx = activeVariant
+    ? activeVariant.correctIndex
+    : card.snapshot.correctIndex ?? 0;
+  const shuffleSeed = activeVariant
+    ? `${card.cardId}:var_${activeVariant.variantId || activeVariantIdx}:rep_${card.reps}:ahead_${safeAheadRound}:lapses_${card.lapses}:due_${card.due}`
+    : `${card.cardId}:rep_${card.reps}:lapses_${card.lapses}:due_${card.due}`;
 
   const shuffled = useMemo(
     () =>
       shuffleConceptOptionsForReview(
         rawOptions,
         rawCorrectIdx,
-        `${card.cardId}:rep_${card.reps}:lapses_${card.lapses}:due_${card.due}`,
+        shuffleSeed,
         card.lastOptionOrder
       ),
-    [card.cardId, card.due, card.lapses, card.lastOptionOrder, card.reps, rawCorrectIdx, rawOptions]
+    [card.lastOptionOrder, rawCorrectIdx, rawOptions, shuffleSeed]
   );
 
   useEffect(() => {
@@ -116,11 +127,26 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
     setPickedIdx(null);
     setElapsedMs(0);
     setSubmitting(false);
-  }, [card.cardId, card.reps, card.lapses]);
+  }, [card.cardId, card.reps, card.lapses, safeAheadRound]);
 
   const answered = pickedIdx !== null;
   const isCorrect = answered && pickedIdx === shuffled.correctIndex;
   const autoRating = computeConceptAutoRating(isCorrect, elapsedMs);
+
+  const rawPickedIdx =
+    answered && pickedIdx !== null ? shuffled.rawIndices[pickedIdx] : undefined;
+  const matchedOptionDiagnosis =
+    answered && !isCorrect && rawPickedIdx !== undefined && activeVariant?.distractorDiagnoses
+      ? activeVariant.distractorDiagnoses.find((d) => d.optionIndex === rawPickedIdx)
+      : undefined;
+
+  const shouldOfferRemediation =
+    answered &&
+    !isCorrect &&
+    Boolean(card.snapshot.remediationRoute?.targetHash) &&
+    (card.lapses >= 2 ||
+      (card.consecutiveWrongCount ?? 0) + 1 >= 2 ||
+      (card.totalWrongCount ?? 0) + 1 >= 2);
 
   const handlePickOption = (idx: number) => {
     if (answered || submitting) return;
@@ -146,6 +172,20 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
     });
   };
 
+  const handleRemediationJump = async () => {
+    const targetHash = card.snapshot.remediationRoute?.targetHash;
+    if (pickedIdx === null || submitting || !targetHash) return;
+    setSubmitting(true);
+    await onCommitGrade({
+      ratingNum: autoRating,
+      isCorrect: false,
+      elapsedMs,
+      shownOptions: shuffled.options,
+      pickedOptionText: shuffled.options[pickedIdx] || '',
+    });
+    navigateHash(targetHash);
+  };
+
   useEffect(() => {
     if (!answered || !isCorrect || submitting) return;
     const onKey = (e: KeyboardEvent) => {
@@ -160,16 +200,21 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
 
   const badgeText = card.snapshot.conceptBadge || (card.cardType === 'root' ? '核心词根' : '规则巩固');
   const headline = card.snapshot.headline || card.snapshot.word;
-  const question = card.snapshot.question || card.snapshot.prompt;
-  const why = card.snapshot.why || card.snapshot.detail || '';
-  const exampleSentence = card.snapshot.exampleSentence;
+  const question = activeVariant?.question || card.snapshot.question || card.snapshot.prompt;
+  const why = activeVariant?.whyCorrectZh || card.snapshot.why || card.snapshot.detail || '';
+  const exampleSentence = activeVariant?.exampleSentence ?? card.snapshot.exampleSentence;
+  const exampleZh = activeVariant?.exampleZh ?? card.snapshot.exampleZh;
+  const stemSpeakText = activeVariant?.speakText;
   const semanticToken =
     card.cardType === 'root' ? SEMANTIC_TOKENS.core_word : SEMANTIC_TOKENS.sentence_pattern;
   const hasCjkHeadline = /[\u4e00-\u9fff]/.test(headline);
 
   return (
     <div className="max-w-2xl mx-auto space-y-4">
-      <div className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-9 space-y-6">
+      <div
+        data-no-context-ai={!answered ? 'true' : undefined}
+        className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-9 space-y-6"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
@@ -216,8 +261,24 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
           >
             {headline}
           </div>
-          <div className="text-[15px] sm:text-base font-medium text-[var(--ink-secondary)] leading-relaxed">
-            <LookupText text={question} />
+          <div className="flex items-start justify-between gap-3">
+            <div className="text-[15px] sm:text-base font-medium text-[var(--ink-secondary)] leading-relaxed">
+              <LookupText text={question} />
+            </div>
+            {stemSpeakText && (
+              <button
+                type="button"
+                data-concept-speak-btn="true"
+                aria-label="朗读题干语音"
+                onClick={() =>
+                  playPronunciation({ text: stemSpeakText, rate: 0.96, accent })
+                }
+                className="min-h-[38px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:bg-[var(--brand-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-text)] inline-flex items-center gap-1.5 shrink-0 transition"
+              >
+                <Volume2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                <span>听音</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -257,6 +318,21 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
 
         {answered && (
           <div className="pt-5 border-t border-[var(--border-hairline)] space-y-4 animate-fade-up">
+            {matchedOptionDiagnosis && (
+              <div
+                data-concept-option-diagnosis="true"
+                className="border-l-2 border-[var(--status-danger)] pl-3.5 py-1 text-sm leading-relaxed text-[var(--ink-primary)] space-y-1"
+              >
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-danger)]">
+                  <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>错项病因诊断</span>
+                </div>
+                <p className="text-[var(--ink-secondary)]">
+                  <LookupText text={matchedOptionDiagnosis.diagnosisZh} />
+                </p>
+              </div>
+            )}
+
             <div className="border-l-2 border-[var(--brand-text)]/40 pl-3.5 text-sm leading-relaxed text-[var(--ink-secondary)] space-y-1.5">
               <div className="font-semibold text-[var(--status-success)]">
                 正确答案：{shuffled.options[shuffled.correctIndex]}
@@ -291,15 +367,28 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
                     card.snapshot.exampleHighlights
                   )}
                 </div>
-                {card.snapshot.exampleZh && (
+                {exampleZh && (
                   <div className="text-xs text-[var(--ink-muted)]">
-                    译文：{card.snapshot.exampleZh}
+                    译文：{exampleZh}
                   </div>
                 )}
               </div>
             )}
 
-            <div className="pt-1">
+            <div className="pt-1 space-y-2.5">
+              {shouldOfferRemediation && (
+                <button
+                  type="button"
+                  data-concept-remediation-btn="true"
+                  disabled={submitting}
+                  onClick={() => void handleRemediationJump()}
+                  className="w-full min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition disabled:opacity-45"
+                >
+                  <span>没吃透？回看原课正反对比切片</span>
+                  <ArrowUpRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                </button>
+              )}
+
               {isCorrect ? (
                 <button
                   type="button"

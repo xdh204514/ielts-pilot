@@ -29,14 +29,20 @@ import {
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { navigateHash } from '../app/Router';
 import {
+  buildFlowStepId,
   db,
+  firstUnfinishedStage,
   getStudyDayKey,
   hydrateProfileV9Defaults,
   isFlowStepCompleted,
 } from '../db/db';
+import { resolveAtomRouteTarget } from '../engine/courseCatalogResolver';
 import { getTrackDescriptor } from '../tracks/registry';
 import { isWithinFirstDayTomorrowPreviewWindow } from '../engine/firstDayFlow';
-import { humanizePlannerText } from '../engine/localPlannerL0';
+import {
+  humanizePlannerText,
+  resolveCanonicalFourStageAtomId,
+} from '../engine/localPlannerL0';
 import type {
   BenchmarkTrackId,
   PlanConfigurableModuleId,
@@ -246,14 +252,33 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   const [savingPool, setSavingPool] = useState(false);
 
   const activityRows = useLiveQuery(() => db.dailyActivity.toArray(), []);
-  const masteredAtomsCount =
-    useLiveQuery(
-      async () =>
-        (await db.atomProgress.toArray()).filter(
-          (a) => a.status === 'mastered' || a.status === 'exempt_by_cat'
-        ).length,
-      []
-    ) ?? 0;
+  const liveAtomRows = useLiveQuery(() => db.atomProgress.toArray(), []) ?? [];
+  const liveDueRemediationCards =
+    useLiveQuery(async () => {
+      const now = Date.now();
+      const due = await db.fsrsCards.where('due').belowOrEqual(now).toArray();
+      return due.filter(
+        (c) =>
+          Boolean(c.snapshot?.remediationRoute?.targetHash) &&
+          ((c.lapses ?? 0) >= 2 ||
+            (c.consecutiveWrongCount ?? 0) >= 2 ||
+            (c.totalWrongCount ?? 0) >= 2)
+      );
+    }, []) ?? [];
+
+  const liveAtomMap = useMemo(
+    () => new Map(liveAtomRows.map((a) => [a.atomId, a])),
+    [liveAtomRows]
+  );
+  const masteredAtomsCount = useMemo(
+    () =>
+      liveAtomRows.filter(
+        (a) =>
+          !a.atomId.startsWith('atom:ielts:') &&
+          (a.status === 'mastered' || a.status === 'exempt_by_cat')
+      ).length,
+    [liveAtomRows]
+  );
 
   const todayKey = getStudyDayKey();
   const todayCompletedSteps = useMemo(() => {
@@ -346,21 +371,114 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
     );
   }
 
-  const mainSteps = plan.playlist.filter((s) => !s.isRemediation);
-  const remediationStep = plan.playlist.find((s) => s.isRemediation) || null;
+  const rawMainSteps = plan.playlist.filter((s) => !s.isRemediation);
+  const mainSteps = rawMainSteps.map((s) => {
+    if (s.module !== 'clinic' || !s.atomId) return s;
+    const canonicalAtomId = resolveCanonicalFourStageAtomId(s.atomId);
+    if (!canonicalAtomId) return s;
+    const liveRec = liveAtomMap.get(canonicalAtomId) || liveAtomMap.get(s.atomId);
+    const liveMask = (liveRec?.completedStagesMask ?? 0) & 0b1111;
+    const isAllFourDone =
+      liveMask === 0b1111 ||
+      liveRec?.status === 'mastered' ||
+      liveRec?.status === 'exempt_by_cat';
+    const liveStage: 1 | 2 | 3 | 4 = isAllFourDone ? 4 : firstUnfinishedStage(liveMask);
+    const target = resolveAtomRouteTarget(canonicalAtomId, liveStage);
+    const targetHash = target
+      ? target.hash.startsWith('#/foundation/')
+        ? `${target.hash}&from=today`
+        : target.hash
+      : s.targetHash;
+    const cleanBaseBadge = s.badge.replace(/\s*·\s*Stage\s*[1-4]\s*\/\s*4（约\s*6\s*分钟）/g, '');
+    return {
+      ...s,
+      stepId: isAllFourDone
+        ? buildFlowStepId('clinic', todayKey, canonicalAtomId)
+        : buildFlowStepId('clinic', todayKey, {
+            atomId: canonicalAtomId,
+            stageIndex: liveStage,
+          }),
+      stageIndex: liveStage,
+      targetHash,
+      badge: isAllFourDone
+        ? `${cleanBaseBadge} · 全 4 阶已达标`
+        : `${cleanBaseBadge} · Stage ${liveStage} / 4（约 6 分钟）`,
+    };
+  });
+
+  const liveFsrsRemediationStep: PlaylistStep | null = (() => {
+    const now = Date.now();
+    const candidate = [...liveDueRemediationCards]
+      .filter((c) => {
+        const route = c.snapshot.remediationRoute;
+        if (!route?.targetHash) return false;
+        if (
+          isPureEnglish &&
+          (route.targetHash.includes('/benchmark/ielts/') ||
+            Boolean(route.atomId?.startsWith('atom:ielts:')))
+        ) {
+          return false;
+        }
+        if (route.atomId) {
+          const cd = liveAtomMap.get(route.atomId)?.cooldownUntil ?? 0;
+          if (cd > now) return false;
+        }
+        return true;
+      })
+      .sort(
+        (a, b) =>
+          Math.max(b.lapses ?? 0, b.consecutiveWrongCount ?? 0, b.totalWrongCount ?? 0) -
+          Math.max(a.lapses ?? 0, a.consecutiveWrongCount ?? 0, a.totalWrongCount ?? 0)
+      )[0];
+    if (!candidate || !candidate.snapshot.remediationRoute) return null;
+    const route = candidate.snapshot.remediationRoute;
+    const wrongSignal = Math.max(
+      candidate.lapses ?? 0,
+      candidate.consecutiveWrongCount ?? 0,
+      candidate.totalWrongCount ?? 0
+    );
+    const stageNo = route.stageIndex ?? 2;
+    return {
+      stepId: buildFlowStepId('clinic', todayKey, {
+        atomId: route.atomId,
+        isRemediation: true,
+        remediationCardId: candidate.cardId,
+      }),
+      module: 'clinic',
+      badge: '概念回炉 · 5 分钟',
+      title: route.labelZh || `概念切片回炉：${route.unitId} Stage ${stageNo} / 4`,
+      description: `到期复习卡「${candidate.snapshot.word}」累计答错 ${wrongSignal} 次，建议先花 5 分钟回看 ${route.unitId} 第 ${stageNo} 阶机制切片再继续刷卡。`,
+      targetCount: 1,
+      atomId: route.atomId,
+      stageIndex: stageNo,
+      targetHash: route.targetHash,
+      estimatedMinutes: 5,
+      isRemediation: true,
+    };
+  })();
+
+  const remediationStep =
+    plan.playlist.find((s) => s.isRemediation) || liveFsrsRemediationStep;
   const totalMinutes = mainSteps.reduce((acc, s) => acc + s.estimatedMinutes, 0);
-  const doneStepsCount = mainSteps.filter((s) =>
-    isFlowStepCompleted(s, todayCompletedSteps)
-  ).length;
-  const firstUnfinishedIdx = mainSteps.findIndex(
-    (s) => !isFlowStepCompleted(s, todayCompletedSteps)
-  );
+  const isMainStepDone = (s: PlaylistStep) => {
+    if (isFlowStepCompleted(s, todayCompletedSteps)) return true;
+    if (s.module === 'clinic' && s.atomId) {
+      const canonical = resolveCanonicalFourStageAtomId(s.atomId);
+      if (canonical) {
+        const rec = liveAtomMap.get(canonical);
+        if (rec && ((rec.completedStagesMask ?? 0) & 0b1111) === 0b1111) return true;
+      }
+    }
+    return false;
+  };
+  const doneStepsCount = mainSteps.filter(isMainStepDone).length;
+  const firstUnfinishedIdx = mainSteps.findIndex((s) => !isMainStepDone(s));
   const progressPct = Math.round((doneStepsCount / Math.max(1, mainSteps.length)) * 100);
 
   const indexedMainSteps = mainSteps.map((step, idx) => ({
     step,
     idx,
-    done: isFlowStepCompleted(step, todayCompletedSteps),
+    done: isMainStepDone(step),
   }));
   const focusEntry =
     firstUnfinishedIdx >= 0 ? indexedMainSteps[firstUnfinishedIdx] : null;
@@ -830,7 +948,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
       <Suspense fallback={null}>
         <Day1MissionStrip
           profile={profile}
-          firstTaskCompleted={doneStepsCount >= 1}
+          firstTaskCompleted={doneStepsCount >= 1 || todayCompletedSteps.length >= 1}
           onOpenGuide={() => navigateHash('#/me/guide')}
         />
       </Suspense>

@@ -93,6 +93,7 @@ const LEVEL_TO_BAND: Record<CefrLevelNum, EstimatedBandV7> = {
 const NON_EXEMPT_ATOM_GROUPS = new Set<V8ClinicAtomRegistryEntry['group']>([
   'root_family',
   'output_redline',
+  'ielts_strategy_course',
 ]);
 
 let autoSeedSeq = 1;
@@ -468,6 +469,7 @@ export function computeCatProfileV8(params: {
 
   const exemptedAtomIds: string[] = [];
   for (const entry of params.clinicAtomRegistry || []) {
+    if (entry.atomId.startsWith('atom:ielts:')) continue;
     if (NON_EXEMPT_ATOM_GROUPS.has(entry.group)) continue;
     if (!entry.catExemptDim || !entry.catExemptMinCefr) continue;
     if (!testedSet.has(entry.catExemptDim)) continue;

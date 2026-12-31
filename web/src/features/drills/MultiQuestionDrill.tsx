@@ -5,23 +5,26 @@ import { shuffleOptions } from '../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
 import type { DrillComponentProps } from './types';
 
-function isTfngOptions(opts: readonly string[]): boolean {
-  return (
-    opts.length === 3 &&
-    opts[0].toUpperCase() === 'TRUE' &&
-    opts[1].toUpperCase() === 'FALSE' &&
-    opts[2].toUpperCase() === 'NOT GIVEN'
-  );
+function detectPolarityMode(opts: readonly string[]): 'TFNG' | 'YNNG' | null {
+  if (opts.length !== 3) return null;
+  const u0 = opts[0].toUpperCase();
+  const u1 = opts[1].toUpperCase();
+  const u2 = opts[2].toUpperCase();
+  if (u0 === 'TRUE' && u1 === 'FALSE' && u2 === 'NOT GIVEN') return 'TFNG';
+  if (u0 === 'YES' && u1 === 'NO' && u2 === 'NOT GIVEN') return 'YNNG';
+  return null;
 }
 
 const OPTION_KEYS = 'ABCDEFGHIJKL';
 const TFNG_KEYS = ['T', 'F', 'NG'];
+const YNNG_KEYS = ['Y', 'N', 'NG'];
 
 export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_passage'>> = ({
   drill,
   drillIndex,
   lessonId,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const [draftChoices, setDraftChoices] = useState<Record<string, number>>({});
@@ -38,7 +41,7 @@ export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_pa
 
   const preparedQuestions = useMemo(() => {
     return drill.questions.map((q) => {
-      if (isTfngOptions(q.options)) {
+      if (detectPolarityMode(q.options)) {
         return {
           ...q,
           displayOptions: q.options,
@@ -112,32 +115,44 @@ export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_pa
     onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
   };
 
-  return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
-          微练 {drillIndex + 1} · 多段混合题型平行阅读（{drill.title}）
-        </span>
-      </div>
+  const passageWordCount = useMemo(
+    () =>
+      drill.paragraphs
+        .map((p) => p.text)
+        .join(' ')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length,
+    [drill.paragraphs]
+  );
+  const isSplitDesk = passageWordCount > 180;
 
-      <div className="pb-5 border-b border-[var(--border-hairline)] space-y-3.5 font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)]">
-        {drill.paragraphs.map((para) => (
-          <p key={para.label}>
-            <strong className="inline-flex items-center justify-center px-1.5 py-0.5 mr-2 rounded-md bg-[var(--surface-inset)] font-sans font-mono text-xs font-medium text-[var(--ink-secondary)] align-baseline">
-              {para.label}
-            </strong>
-            <LookupText text={para.text} />
-          </p>
-        ))}
-      </div>
+  const passageBlock = (
+    <div
+      className={`${
+        isSplitDesk ? '' : 'pb-5 border-b border-[var(--border-hairline)]'
+      } space-y-3.5 font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)]`}
+    >
+      {drill.paragraphs.map((para) => (
+        <p key={para.label}>
+          <strong className="inline-flex items-center justify-center px-1.5 py-0.5 mr-2 rounded-md bg-[var(--surface-inset)] font-sans font-mono text-xs font-medium text-[var(--ink-secondary)] align-baseline">
+            {para.label}
+          </strong>
+          <LookupText text={para.text} />
+        </p>
+      ))}
+    </div>
+  );
 
+  const questionsBlock = (
+    <div className="space-y-5">
       <div className="divide-y divide-[var(--border-hairline)]">
         {preparedQuestions.map((q, qIdx) => {
           const picked = draftChoices[q.qId];
           const isQuestionLocked =
             isFinal || status === 'retry' || Boolean(lockedRight[q.qId]);
           const qWasRight = lockedRight[q.qId];
-          const tfngMode = isTfngOptions(q.displayOptions);
+          const polarityMode = detectPolarityMode(q.displayOptions);
 
           return (
             <div key={q.qId} className="py-5 first:pt-0 last:pb-0 space-y-3.5">
@@ -198,9 +213,12 @@ export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_pa
                       'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]';
                   }
 
-                  const keycap = tfngMode
-                    ? TFNG_KEYS[oIdx] || String(oIdx + 1)
-                    : OPTION_KEYS[oIdx] || String(oIdx + 1);
+                  const keycap =
+                    polarityMode === 'TFNG'
+                      ? TFNG_KEYS[oIdx] || String(oIdx + 1)
+                      : polarityMode === 'YNNG'
+                        ? YNNG_KEYS[oIdx] || String(oIdx + 1)
+                        : OPTION_KEYS[oIdx] || String(oIdx + 1);
 
                   return (
                     <button
@@ -275,6 +293,39 @@ export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_pa
           )
         )}
       </div>
+    </div>
+  );
+
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'surface-card rounded-2xl p-5 sm:p-6 space-y-5';
+
+  return (
+    <div data-no-context-ai={!isFinal ? 'true' : undefined} className={outerCls}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+          微练 {drillIndex + 1} · 多段混合题型平行阅读（{drill.title}）
+        </span>
+      </div>
+
+      {isSplitDesk ? (
+        <div
+          data-multi-question-split-desk="true"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+        >
+          <div className="lg:col-span-7 lg:max-h-[72vh] lg:overflow-y-auto lg:pr-2">
+            {passageBlock}
+          </div>
+          <div className="lg:col-span-5 lg:max-h-[72vh] lg:overflow-y-auto lg:pl-1">
+            {questionsBlock}
+          </div>
+        </div>
+      ) : (
+        <>
+          {passageBlock}
+          {questionsBlock}
+        </>
+      )}
     </div>
   );
 };

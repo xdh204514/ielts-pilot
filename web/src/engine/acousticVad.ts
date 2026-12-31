@@ -112,3 +112,167 @@ export function createLiveAcousticVad(
     dispose,
   };
 }
+
+export interface AnalyzeAudioBlobVadOptions {
+  frameDurationMs?: number;
+  threshold?: number;
+  fallbackMetrics?: LocalAcousticVadMetrics | null;
+  fallbackDurationSec?: number;
+}
+
+function computeVadFromPcmChannel(
+  samples: Float32Array,
+  sampleRate: number,
+  frameMs: number,
+  threshold: number
+): LocalAcousticVadMetrics {
+  if (samples.length === 0 || sampleRate <= 0) {
+    return {
+      totalDurationSec: 0,
+      voicedDurationSec: 0,
+      voicedRatio: 0,
+      pauseCountOver350Ms: 0,
+      maxPauseMs: 0,
+    };
+  }
+  const frameSamples = Math.max(1, Math.round((sampleRate * frameMs) / 1000));
+  const rmsFrames: number[] = [];
+  for (let offset = 0; offset < samples.length; offset += frameSamples) {
+    const end = Math.min(samples.length, offset + frameSamples);
+    rmsFrames.push(computeTimeDomainRms(samples.subarray(offset, end)));
+  }
+  const actualFrameMs = (frameSamples / sampleRate) * 1000;
+  return computeVadFromRmsFrames(rmsFrames, actualFrameMs, threshold);
+}
+
+function tryDecodeRiffWavMono(buf: ArrayBuffer): { samples: Float32Array; sampleRate: number } | null {
+  if (buf.byteLength < 44) return null;
+  const view = new DataView(buf);
+  const readTag = (off: number) =>
+    String.fromCharCode(
+      view.getUint8(off),
+      view.getUint8(off + 1),
+      view.getUint8(off + 2),
+      view.getUint8(off + 3)
+    );
+  if (readTag(0) !== 'RIFF' || readTag(8) !== 'WAVE') return null;
+
+  let audioFormat = 1;
+  let numChannels = 1;
+  let sampleRate = 16000;
+  let bitsPerSample = 16;
+  let dataOffset = -1;
+  let dataLength = 0;
+
+  let pos = 12;
+  while (pos + 8 <= buf.byteLength) {
+    const chunkId = readTag(pos);
+    const chunkSize = view.getUint32(pos + 4, true);
+    const chunkDataStart = pos + 8;
+    if (chunkId === 'fmt ' && chunkSize >= 16 && chunkDataStart + 16 <= buf.byteLength) {
+      audioFormat = view.getUint16(chunkDataStart, true);
+      numChannels = Math.max(1, view.getUint16(chunkDataStart + 2, true));
+      sampleRate = view.getUint32(chunkDataStart + 4, true);
+      bitsPerSample = view.getUint16(chunkDataStart + 14, true);
+    } else if (chunkId === 'data') {
+      dataOffset = chunkDataStart;
+      dataLength = Math.min(chunkSize, buf.byteLength - chunkDataStart);
+      break;
+    }
+    pos = chunkDataStart + chunkSize + (chunkSize % 2);
+  }
+
+  if (dataOffset < 0 || dataLength <= 0 || sampleRate <= 0) return null;
+  const bytesPerSample = Math.max(1, bitsPerSample >> 3);
+  const blockAlign = numChannels * bytesPerSample;
+  const frameCount = Math.floor(dataLength / blockAlign);
+  if (frameCount <= 0) return null;
+
+  const out = new Float32Array(frameCount);
+  for (let i = 0; i < frameCount; i++) {
+    const base = dataOffset + i * blockAlign;
+    let sum = 0;
+    for (let ch = 0; ch < numChannels; ch++) {
+      const sOff = base + ch * bytesPerSample;
+      if (audioFormat === 3 && bitsPerSample === 32) {
+        sum += view.getFloat32(sOff, true);
+      } else if (bitsPerSample === 16) {
+        sum += view.getInt16(sOff, true) / 32768;
+      } else if (bitsPerSample === 8) {
+        sum += (view.getUint8(sOff) - 128) / 128;
+      }
+    }
+    out[i] = sum / numChannels;
+  }
+  return { samples: out, sampleRate };
+}
+
+/**
+ * Decodes an audio `Blob` offline via WebAudio `decodeAudioData` (or pure-JS RIFF/WAV
+ * fallback in headless environments) and computes `LocalAcousticVadMetrics` (`P0-10`).
+ */
+export async function analyzeAudioBlobVad(
+  blob: Blob | null | undefined,
+  options?: AnalyzeAudioBlobVadOptions
+): Promise<LocalAcousticVadMetrics> {
+  const frameMs = options?.frameDurationMs ?? DEFAULT_VAD_FRAME_MS;
+  const threshold = options?.threshold ?? DEFAULT_VAD_RMS_THRESHOLD;
+  const fallbackSec = Math.max(0, Math.round((options?.fallbackDurationSec ?? 0) * 100) / 100);
+  const emptyMetrics = (sec = 0): LocalAcousticVadMetrics => ({
+    totalDurationSec: sec,
+    voicedDurationSec: 0,
+    voicedRatio: 0,
+    pauseCountOver350Ms: 0,
+    maxPauseMs: 0,
+  });
+
+  if (!blob || blob.size === 0) {
+    return emptyMetrics(0);
+  }
+
+  let buf: ArrayBuffer | null = null;
+  try {
+    buf =
+      typeof blob.arrayBuffer === 'function'
+        ? await blob.arrayBuffer()
+        : await new Response(blob).arrayBuffer();
+  } catch {
+    buf = null;
+  }
+
+  if (buf && buf.byteLength > 0) {
+    const wavDecoded = tryDecodeRiffWavMono(buf);
+    if (wavDecoded) {
+      return computeVadFromPcmChannel(wavDecoded.samples, wavDecoded.sampleRate, frameMs, threshold);
+    }
+
+    const g = globalThis as unknown as {
+      AudioContext?: typeof AudioContext;
+      webkitAudioContext?: typeof AudioContext;
+    };
+    const AudioCtx = g.AudioContext || g.webkitAudioContext;
+    if (AudioCtx) {
+      let ctx: AudioContext | null = null;
+      try {
+        ctx = new AudioCtx();
+        const audioBuffer = await ctx.decodeAudioData(buf.slice(0));
+        if (audioBuffer && audioBuffer.length > 0 && audioBuffer.numberOfChannels > 0) {
+          const channel0 = audioBuffer.getChannelData(0);
+          return computeVadFromPcmChannel(channel0, audioBuffer.sampleRate, frameMs, threshold);
+        }
+      } catch {
+        // Degrade to live stream fallbackMetrics if codec cannot be decoded offline
+      } finally {
+        if (ctx && ctx.state !== 'closed') {
+          void ctx.close().catch(() => {});
+        }
+      }
+    }
+  }
+
+  if (options?.fallbackMetrics && options.fallbackMetrics.totalDurationSec > 0) {
+    return options.fallbackMetrics;
+  }
+
+  return emptyMetrics(fallbackSec);
+}

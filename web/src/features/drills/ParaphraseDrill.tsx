@@ -10,6 +10,7 @@ export const ParaphraseDrill: React.FC<DrillComponentProps<'paraphrase_reflex'>>
   drillIndex,
   lessonId,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const [selectedStemIdx, setSelectedStemIdx] = useState<number | null>(null);
@@ -33,8 +34,12 @@ export const ParaphraseDrill: React.FC<DrillComponentProps<'paraphrase_reflex'>>
   const allMatched = drill.pairs.every((_, i) => matchedSet[i]);
   const cleanTitle = drill.title || '核心英英同义改写快反配对';
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5';
+
   return (
-    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
+    <div data-no-context-ai={!allMatched ? 'true' : undefined} className={outerCls}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · {cleanTitle}

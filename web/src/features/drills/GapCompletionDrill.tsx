@@ -4,7 +4,7 @@ import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
 import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
-import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
+import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
 import { checkGapWordLimit } from './grading';
 import { DrillAudioBar } from './DrillAudioBar';
 import type { DrillComponentProps } from './types';
@@ -17,14 +17,19 @@ const VARIANT_LABELS: Record<string, string> = {
   flowchart: '工序流程图填空 (Flowchart)',
 };
 
+const BANK_KEYS = 'ABCDEFGHIJKLMNOP';
+
 export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>> = ({
   drill,
   drillIndex,
   lessonId,
+  audioSpriteRef,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const [inputs, setInputs] = useState<string[]>(() => drill.answers.map(() => ''));
+  const [activeGapIdx, setActiveGapIdx] = useState<number>(0);
   const [lockedRight, setLockedRight] = useState<Record<number, boolean>>({});
   const [overLimitSlots, setOverLimitSlots] = useState<Record<number, boolean>>({});
   const [attempts, setAttempts] = useState(0);
@@ -32,6 +37,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
 
   useEffect(() => {
     setInputs(drill.answers.map(() => ''));
+    setActiveGapIdx(0);
     setLockedRight({});
     setOverLimitSlots({});
     setAttempts(0);
@@ -105,6 +111,20 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
     onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
   };
 
+  const handlePickBankChip = (word: string) => {
+    if (isFinal || status === 'retry') return;
+    playKeyClick();
+    let targetSlot = activeGapIdx;
+    if (targetSlot < 0 || targetSlot >= inputs.length || lockedRight[targetSlot]) {
+      const firstEmpty = inputs.findIndex((val, i) => !lockedRight[i] && !val.trim());
+      targetSlot = firstEmpty !== -1 ? firstEmpty : inputs.findIndex((_, i) => !lockedRight[i]);
+    }
+    if (targetSlot < 0) return;
+    setInputs((prev) => prev.map((x, i) => (i === targetSlot ? word : x)));
+    const nextOpen = inputs.findIndex((val, i) => i > targetSlot && !lockedRight[i] && !val.trim());
+    if (nextOpen !== -1) setActiveGapIdx(nextOpen);
+  };
+
   // Render template lines with inline input boxes for [0], [1], ...
   const renderTemplateWithGaps = () => {
     const lines = drill.template.split('\n');
@@ -141,8 +161,10 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
                   autoCorrect="off"
                   autoCapitalize="off"
                   placeholder={`空 ${slotIdx + 1}`}
+                  onFocus={() => setActiveGapIdx(slotIdx)}
                   onChange={(e) => {
                     const val = e.target.value;
+                    setActiveGapIdx(slotIdx);
                     setInputs((prev) => prev.map((x, i) => (i === slotIdx ? val : x)));
                   }}
                   onKeyDown={(e) => {
@@ -172,8 +194,12 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
     });
   };
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'surface-card rounded-2xl p-5 sm:p-6 space-y-5';
+
   return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+    <div data-no-context-ai={!isFinal ? 'true' : undefined} className={outerCls}>
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
@@ -184,10 +210,11 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
           </span>
         </div>
 
-        {drill.source === 'listening' && drill.audioScript && (
+        {drill.source === 'listening' && (Boolean(drill.audioScript?.length) || Boolean(audioSpriteRef)) && (
           <DrillAudioBar
             lessonId={lessonId}
             drillIndex={drillIndex}
+            audioSpriteRef={audioSpriteRef}
             audioScript={drill.audioScript}
             primaryLabel="播放录音"
             allowTranscriptReveal={isFinal}
@@ -198,6 +225,43 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
       {drill.source === 'reading' && drill.passage && (
         <div className="pb-5 border-b border-[var(--border-hairline)] font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)]">
           <LookupText text={drill.passage} />
+        </div>
+      )}
+
+      {drill.wordBank && drill.wordBank.length > 0 && (
+        <div
+          data-word-bank="true"
+          className="p-3.5 rounded-[10px] bg-[var(--surface-inset)] space-y-2"
+        >
+          <div className="text-xs font-medium text-[var(--ink-muted)]">
+            候选词库（点击词块填入当前激活空位 #{activeGapIdx + 1}）：
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {drill.wordBank.map((word, wIdx) => {
+              const used = inputs.some(
+                (inp) => inp.trim().toLowerCase() === word.trim().toLowerCase()
+              );
+              return (
+                <button
+                  key={`${word}_${wIdx}`}
+                  type="button"
+                  data-word-bank-chip={word}
+                  disabled={isFinal || status === 'retry'}
+                  onClick={() => handlePickBankChip(word)}
+                  className={`min-h-[40px] px-3 py-1.5 rounded-[10px] border text-left inline-flex items-center gap-2 transition active:scale-[0.99] ${
+                    used
+                      ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--brand-text)] text-[var(--ink-primary)]'
+                  }`}
+                >
+                  <span className="w-5 h-5 rounded-md bg-[var(--surface-inset)] font-mono text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
+                    {BANK_KEYS[wIdx] || wIdx + 1}
+                  </span>
+                  <span className="font-editorial-serif text-[15px]">{word}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 

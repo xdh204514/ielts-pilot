@@ -9,6 +9,8 @@ import {
 
 let sharedAudio: HTMLAudioElement | null = null;
 let activeObjectUrl: string | null = null;
+let activeUtterance: SpeechSynthesisUtterance | null = null;
+let lastCancelAtMs = 0;
 let activePlaySeq = 0;
 let ttsTimer: number | null = null;
 let candidateWatchdogTimer: number | null = null;
@@ -120,115 +122,335 @@ export function stopAllAudio(): void {
     sharedAudio.pause();
   }
   revokeActiveObjectUrl();
+  activeUtterance = null;
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
       window.speechSynthesis.cancel();
+      lastCancelAtMs = Date.now();
     }
   }
 }
 
-export function speakViaTts(
-  text: string,
-  rate = 1.0,
-  accent: TtsAccent = 'en-GB',
-  options?: { voiceIndexOffset?: number; pitch?: number; onEnd?: () => void }
-): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    options?.onEnd?.();
-    return;
-  }
-  updateAudioDebug({ lastText: text, lastUrl: 'speechSynthesis', lastStatus: 'fallback_tts' });
-  const synth = window.speechSynthesis;
-  const wasBusy = synth.speaking || synth.pending;
-  if (wasBusy) {
-    synth.cancel();
-  }
+const FEMALE_VOICE_HINT_RE =
+  /female|woman|girl|samantha|victoria|kate|serena|karen|moira|tessa|fiona|susan|hazel|libby|sonia|natasha|aria|jenny|zira|ava|allison/i;
+const MALE_VOICE_HINT_RE =
+  /male|man|boy|daniel|alex|oliver|arthur|fred|tom|gordon|lee|rishi|ryan|guy|david|mark|james|george|aaron/i;
 
-  const startSpeak = () => {
-    try {
-      synth.resume();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.rate = rate;
-      if (options?.pitch) utter.pitch = options.pitch;
-      const normLang = (lang: string) => (lang || '').replace(/_/g, '-').toLowerCase();
-      const targetNorm = normLang(accent);
-      const voices = synth.getVoices();
-      const enVoices = voices.filter((v) => normLang(v.lang).startsWith('en'));
-      const exactMatches = enVoices.filter(
-        (v) => normLang(v.lang) === targetNorm || normLang(v.lang).startsWith(`${targetNorm}-`)
-      );
-      // For 'en-AU' offline without an installed en-AU voice, gracefully fall back to 'en-GB' before other en* voices
-      const gbFallbackMatches =
-        accent === 'en-AU' && exactMatches.length === 0
-          ? enVoices.filter(
-              (v) => normLang(v.lang) === 'en-gb' || normLang(v.lang).startsWith('en-gb-')
-            )
-          : [];
-      const offset = options?.voiceIndexOffset ?? 0;
-      const pool =
-        exactMatches.length > 0
-          ? exactMatches
-          : gbFallbackMatches.length > 0
-            ? gbFallbackMatches
-            : enVoices;
-      const chosen = pool.length > 0 ? pool[offset % pool.length] : undefined;
-      if (chosen) {
-        utter.voice = chosen;
-        utter.lang = chosen.lang || accent;
-      } else {
-        utter.lang = accent === 'en-AU' && voices.length > 0 ? 'en-GB' : accent;
+function normVoiceLang(lang?: string): string {
+  return (lang || '').replace(/_/g, '-').toLowerCase();
+}
+
+function inferVoiceGender(v: SpeechSynthesisVoice): 'female' | 'male' | 'unknown' {
+  const label = `${v.name || ''} ${v.voiceURI || ''}`;
+  // Check female first so "female" doesn't match "male"
+  if (FEMALE_VOICE_HINT_RE.test(label)) return 'female';
+  if (MALE_VOICE_HINT_RE.test(label)) return 'male';
+  return 'unknown';
+}
+
+export async function waitForSpeechVoices(timeoutMs = 250): Promise<SpeechSynthesisVoice[]> {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  const synth = window.speechSynthesis;
+  const initial = synth.getVoices();
+  if (initial.length > 0) return initial;
+
+  return await new Promise<SpeechSynthesisVoice[]>((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      if (typeof synth.removeEventListener === 'function') {
+        try {
+          synth.removeEventListener('voiceschanged', onVoicesChanged);
+        } catch {
+          // Ignore unsupported environments
+        }
       }
-      let ended = false;
-      const finishOnce = () => {
-        if (ended) return;
-        ended = true;
-        clearCandidateWatchdog();
-        options?.onEnd?.();
-      };
-      clearCandidateWatchdog();
-      candidateWatchdogTimer = window.setTimeout(
-        finishOnce,
-        Math.max(2500, Math.min(18000, text.length * 110))
-      );
-      utter.onend = finishOnce;
-      utter.onerror = finishOnce;
-      synth.speak(utter);
-    } catch {
-      options?.onEnd?.();
+      resolve(synth.getVoices());
+    };
+    const onVoicesChanged = () => {
+      if (synth.getVoices().length > 0) finish();
+    };
+    if (typeof synth.addEventListener === 'function') {
+      try {
+        synth.addEventListener('voiceschanged', onVoicesChanged);
+      } catch {
+        // Ignore unsupported environments
+      }
     }
+    window.setTimeout(finish, timeoutMs);
+  });
+}
+
+export interface DialogueTurnSpec {
+  speaker: 'A' | 'B' | 'C';
+  text: string;
+  ttsText?: string;
+  accent?: TtsAccent;
+  gender?: 'female' | 'male';
+  pauseMs?: number;
+}
+
+export interface AssignedDialogueVoice {
+  voice?: SpeechSynthesisVoice;
+  accent: TtsAccent;
+  pitch: number;
+}
+
+/**
+ * P0-08: Assigns distinct English `SpeechSynthesisVoice` instances + differentiated pitch
+ * across Speaker A / B / C so multi-speaker listening dialogues never collapse into 1 voice
+ * even on machines without preinstalled `en-AU`.
+ */
+export function assignDistinctDialogueVoices(
+  voices: readonly SpeechSynthesisVoice[],
+  script?: readonly Pick<DialogueTurnSpec, 'speaker' | 'accent' | 'gender'>[]
+): Record<'A' | 'B' | 'C', AssignedDialogueVoice> {
+  const enVoices = voices.filter((v) => normVoiceLang(v.lang).startsWith('en'));
+  const hasNativeAu = enVoices.some((v) => normVoiceLang(v.lang).startsWith('en-au'));
+
+  const defaultSpecs: Record<'A' | 'B' | 'C', { accent: TtsAccent; gender: 'female' | 'male'; basePitch: number }> = {
+    A: { accent: 'en-GB', gender: 'female', basePitch: 1.0 },
+    B: { accent: 'en-AU', gender: 'male', basePitch: hasNativeAu ? 0.96 : 0.9 },
+    C: { accent: 'en-US', gender: 'female', basePitch: 1.08 },
   };
 
-  if (wasBusy) {
-    ttsTimer = window.setTimeout(startSpeak, 60);
-  } else {
-    startSpeak();
+  if (script) {
+    for (const turn of script) {
+      const cur = defaultSpecs[turn.speaker];
+      if (turn.accent) cur.accent = turn.accent;
+      if (turn.gender) cur.gender = turn.gender;
+    }
   }
+
+  const usedUris = new Set<string>();
+  const out = {} as Record<'A' | 'B' | 'C', AssignedDialogueVoice>;
+
+  for (const sp of ['A', 'B', 'C'] as const) {
+    const pref = defaultSpecs[sp];
+    const targetAccent = normVoiceLang(pref.accent);
+
+    let best: SpeechSynthesisVoice | undefined;
+    let bestScore = -1;
+    for (const v of enVoices) {
+      const uri = v.voiceURI || v.name;
+      const isUnused = !usedUris.has(uri);
+      if (!isUnused && enVoices.length > usedUris.size) continue;
+      const vLang = normVoiceLang(v.lang);
+      const exactAccent = vLang === targetAccent || vLang.startsWith(`${targetAccent}-`);
+      const gbFallback =
+        pref.accent === 'en-AU' && (vLang === 'en-gb' || vLang.startsWith('en-gb-'));
+      const vg = inferVoiceGender(v);
+      const score =
+        (isUnused ? 100 : 0) +
+        (exactAccent ? 40 : gbFallback ? 20 : 10) +
+        (vg === pref.gender ? 15 : vg === 'unknown' ? 5 : 0);
+      if (score > bestScore) {
+        bestScore = score;
+        best = v;
+      }
+    }
+
+    if (best) {
+      usedUris.add(best.voiceURI || best.name);
+    }
+    out[sp] = {
+      voice: best,
+      accent: pref.accent,
+      pitch: pref.basePitch,
+    };
+  }
+
+  return out;
 }
 
-function splitIntoPlayableSentences(text: string, maxLen = 240): string[] {
-  const normalized = text
+export function splitIntoPlayableSentences(text: string, maxLen = 200): string[] {
+  const normalized = (text || '')
     .replace(/[`*_#]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
   if (!normalized) return [];
   if (normalized.length <= maxLen) return [normalized];
 
-  const rawSentences = normalized.replace(/([.!?])\s+/g, '$1\n').split('\n').filter(Boolean);
+  // Zero regex lookbehind (Safari compatibility rule): use capture group replacement!
+  const rawSentences = normalized
+    .replace(/([.!?])\s+/g, '$1\n')
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const splitLongSegment = (seg: string): string[] => {
+    if (seg.length <= maxLen) return [seg];
+    const subParts = seg
+      .replace(/([,;:])\s+/g, '$1\n')
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const out: string[] = [];
+    let cur = '';
+    for (const part of subParts) {
+      if (part.length > maxLen) {
+        if (cur) {
+          out.push(cur);
+          cur = '';
+        }
+        const words = part.split(' ');
+        let wBuf = '';
+        for (const w of words) {
+          if (!wBuf) wBuf = w;
+          else if (wBuf.length + 1 + w.length <= maxLen) wBuf += ` ${w}`;
+          else {
+            out.push(wBuf);
+            wBuf = w;
+          }
+        }
+        if (wBuf) cur = wBuf;
+      } else if (!cur) {
+        cur = part;
+      } else if (cur.length + 1 + part.length <= maxLen) {
+        cur += ` ${part}`;
+      } else {
+        out.push(cur);
+        cur = part;
+      }
+    }
+    if (cur) out.push(cur);
+    return out;
+  };
+
   const chunks: string[] = [];
   let buf = '';
-
   for (const s of rawSentences) {
-    if (!buf) {
-      buf = s;
-    } else if ((buf + ' ' + s).length <= maxLen) {
-      buf += ' ' + s;
-    } else {
-      chunks.push(buf);
-      buf = s;
+    for (const piece of splitLongSegment(s)) {
+      if (!buf) {
+        buf = piece;
+      } else if (buf.length + 1 + piece.length <= maxLen) {
+        buf += ` ${piece}`;
+      } else {
+        chunks.push(buf);
+        buf = piece;
+      }
     }
   }
   if (buf) chunks.push(buf);
   return chunks;
+}
+
+export function computeDynamicUtteranceWatchdogMs(chunkText: string, rate = 1.0): number {
+  const safeRate = Math.max(0.5, Number.isFinite(rate) && rate > 0 ? rate : 1.0);
+  return Math.max(8000, Math.ceil((chunkText.length / (11 * safeRate)) * 1000) + 4000);
+}
+
+export function speakViaTts(
+  text: string,
+  rate = 1.0,
+  accent: TtsAccent = 'en-GB',
+  options?: {
+    voice?: SpeechSynthesisVoice;
+    voiceIndexOffset?: number;
+    pitch?: number;
+    onEnd?: () => void;
+  }
+): void {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    options?.onEnd?.();
+    return;
+  }
+  const chunks = splitIntoPlayableSentences(text, 200);
+  if (chunks.length === 0) {
+    options?.onEnd?.();
+    return;
+  }
+
+  updateAudioDebug({ lastText: text, lastUrl: 'speechSynthesis', lastStatus: 'fallback_tts' });
+  const synth = window.speechSynthesis;
+  const seq = activePlaySeq;
+  const wasBusy = synth.speaking || synth.pending;
+  if (wasBusy) {
+    synth.cancel();
+    lastCancelAtMs = Date.now();
+  }
+  const needsCancelCooldown = wasBusy || Date.now() - lastCancelAtMs < 80;
+
+  const chooseFallbackVoice = (): SpeechSynthesisVoice | undefined => {
+    if (options?.voice) return options.voice;
+    const targetNorm = normVoiceLang(accent);
+    const voices = synth.getVoices();
+    const enVoices = voices.filter((v) => normVoiceLang(v.lang).startsWith('en'));
+    const exactMatches = enVoices.filter(
+      (v) => normVoiceLang(v.lang) === targetNorm || normVoiceLang(v.lang).startsWith(`${targetNorm}-`)
+    );
+    const gbFallbackMatches =
+      accent === 'en-AU' && exactMatches.length === 0
+        ? enVoices.filter(
+            (v) => normVoiceLang(v.lang) === 'en-gb' || normVoiceLang(v.lang).startsWith('en-gb-')
+          )
+        : [];
+    const offset = options?.voiceIndexOffset ?? 0;
+    const pool =
+      exactMatches.length > 0
+        ? exactMatches
+        : gbFallbackMatches.length > 0
+          ? gbFallbackMatches
+          : enVoices;
+    return pool.length > 0 ? pool[offset % pool.length] : undefined;
+  };
+
+  const speakChunkAt = (chunkIdx: number) => {
+    if (seq !== activePlaySeq) return;
+    if (chunkIdx >= chunks.length) {
+      activeUtterance = null;
+      options?.onEnd?.();
+      return;
+    }
+    const chunk = chunks[chunkIdx];
+    try {
+      synth.resume();
+      const utter = new SpeechSynthesisUtterance(chunk);
+      activeUtterance = utter;
+      utter.rate = rate;
+      if (options?.pitch) utter.pitch = options.pitch;
+
+      const chosen = chooseFallbackVoice();
+      const voices = synth.getVoices();
+      if (chosen) {
+        utter.voice = chosen;
+        utter.lang = chosen.lang || accent;
+      } else {
+        utter.lang = accent === 'en-AU' && voices.length > 0 ? 'en-GB' : accent;
+      }
+
+      let ended = false;
+      const finishChunkOnce = () => {
+        if (ended) return;
+        ended = true;
+        if (activeUtterance === utter) {
+          activeUtterance = null;
+        }
+        clearCandidateWatchdog();
+        if (seq !== activePlaySeq) return;
+        speakChunkAt(chunkIdx + 1);
+      };
+
+      clearCandidateWatchdog();
+      candidateWatchdogTimer = window.setTimeout(
+        finishChunkOnce,
+        computeDynamicUtteranceWatchdogMs(chunk, rate)
+      );
+      utter.onend = finishChunkOnce;
+      utter.onerror = finishChunkOnce;
+      synth.speak(utter);
+    } catch {
+      activeUtterance = null;
+      options?.onEnd?.();
+    }
+  };
+
+  if (needsCancelCooldown) {
+    ttsTimer = window.setTimeout(() => speakChunkAt(0), 60);
+  } else {
+    speakChunkAt(0);
+  }
 }
 
 // G5: Play CORS-enabled URLs (/api/tts & audio.204514.xyz) via fetch -> blob -> objectURL
@@ -325,6 +547,7 @@ export function playPronunciation(params: {
   audioUrl?: string;
   rate?: number;
   accent?: TtsAccent;
+  voice?: SpeechSynthesisVoice;
   voiceIndexOffset?: number;
   pitch?: number;
   onEnd?: () => void;
@@ -335,6 +558,7 @@ export function playPronunciation(params: {
     audioUrl,
     rate = 1.0,
     accent = 'en-GB',
+    voice,
     voiceIndexOffset,
     pitch,
     onEnd,
@@ -351,7 +575,7 @@ export function playPronunciation(params: {
 
   // H2: Pure offline system voice mode bypasses all external endpoints
   if (getTtsSourceMode() === 'system_only') {
-    speakViaTts(cleanTarget, rate, accent, { voiceIndexOffset, pitch, onEnd });
+    speakViaTts(cleanTarget, rate, accent, { voice, voiceIndexOffset, pitch, onEnd });
     return;
   }
 
@@ -364,14 +588,22 @@ export function playPronunciation(params: {
       () => onEnd?.(),
       () => {
         if (seq === activePlaySeq) {
-          playPronunciation({ text: cleanTarget, rate, accent, voiceIndexOffset, pitch, onEnd });
+          playPronunciation({
+            text: cleanTarget,
+            rate,
+            accent,
+            voice,
+            voiceIndexOffset,
+            pitch,
+            onEnd,
+          });
         }
       }
     );
     return;
   }
 
-  const chunks = splitIntoPlayableSentences(cleanTarget, 240);
+  const chunks = splitIntoPlayableSentences(cleanTarget, 200);
   if (chunks.length === 0) {
     onEnd?.();
     return;
@@ -396,6 +628,7 @@ export function playPronunciation(params: {
       if (seq !== activePlaySeq) return;
       if (candIdx >= candidates.length) {
         speakViaTts(chunk, rate, accent, {
+          voice,
           voiceIndexOffset,
           pitch,
           onEnd: () => {
@@ -488,46 +721,94 @@ export function playPronunciation(params: {
   playChunkAt(0);
 }
 
-// D2: Multi-Speaker Dialogue Playback (Speaker A -> en-GB, Speaker B -> en-AU, Speaker C -> en-GB distinct voice/pitch, 300ms pause)
+export interface PlayDialogueScriptOptions {
+  onComplete?: () => void;
+  onTurnChange?: (turnIdx: number, total: number) => void;
+}
+
+// D2 + V10 P0-08: Multi-Speaker Dialogue Playback (online A->en-GB, B->en-AU, C->en-US; offline distinct voices + pitch)
 export function playDialogueScript(
-  script: ReadonlyArray<{ speaker: 'A' | 'B' | 'C'; text: string }>,
+  script: readonly DialogueTurnSpec[],
   rate = 1.0,
-  onComplete?: () => void
+  onCompleteOrOptions?: (() => void) | PlayDialogueScriptOptions,
+  onTurnChangeArg?: (turnIdx: number, total: number) => void
 ): void {
   stopAllAudio();
   const initialSeq = activePlaySeq;
+  const onComplete =
+    typeof onCompleteOrOptions === 'function'
+      ? onCompleteOrOptions
+      : onCompleteOrOptions?.onComplete;
+  const onTurnChange =
+    typeof onCompleteOrOptions === 'function'
+      ? onTurnChangeArg
+      : onCompleteOrOptions?.onTurnChange ?? onTurnChangeArg;
 
-  const playTurn = (idx: number, expectedSeq: number) => {
-    if (activePlaySeq !== expectedSeq) return;
-    if (idx >= script.length) {
-      onComplete?.();
-      return;
-    }
-    const turn = script[idx];
-    const accent: 'en-GB' | 'en-AU' = turn.speaker === 'B' ? 'en-AU' : 'en-GB';
-    const voiceIndexOffset = turn.speaker === 'C' ? 1 : 0;
-    const pitch = turn.speaker === 'C' ? 0.9 : 1.0;
+  if (script.length === 0) {
+    onComplete?.();
+    return;
+  }
 
-    playPronunciation({
-      text: turn.text,
-      rate,
-      accent,
-      voiceIndexOffset,
-      pitch,
-      onEnd: () => {
-        const afterSeq = activePlaySeq;
-        if (idx + 1 < script.length) {
-          ttsTimer = window.setTimeout(() => {
-            playTurn(idx + 1, afterSeq);
-          }, 300);
-        } else {
-          onComplete?.();
-        }
-      },
-    });
+  const startWithVoices = (voices: readonly SpeechSynthesisVoice[]) => {
+    if (activePlaySeq !== initialSeq) return;
+    const assigned = assignDistinctDialogueVoices(voices, script);
+
+    const playTurn = (idx: number, expectedSeq: number) => {
+      if (activePlaySeq !== expectedSeq) return;
+      if (idx >= script.length) {
+        onComplete?.();
+        return;
+      }
+      onTurnChange?.(idx, script.length);
+      const turn = script[idx];
+      const speakerProfile = assigned[turn.speaker];
+      const accent: TtsAccent =
+        turn.accent ??
+        (turn.speaker === 'B' ? 'en-AU' : turn.speaker === 'C' ? 'en-US' : 'en-GB');
+      const spokenText = (turn.ttsText || turn.text || '').trim();
+      const pauseMs =
+        typeof turn.pauseMs === 'number' && Number.isFinite(turn.pauseMs)
+          ? Math.max(0, Math.min(3000, turn.pauseMs))
+          : 300;
+
+      playPronunciation({
+        text: spokenText,
+        rate,
+        accent,
+        voice: speakerProfile?.voice,
+        voiceIndexOffset: turn.speaker === 'C' ? 2 : turn.speaker === 'B' ? 1 : 0,
+        pitch:
+          speakerProfile?.pitch ??
+          (turn.speaker === 'B' ? 0.9 : turn.speaker === 'C' ? 1.08 : 1.0),
+        onEnd: () => {
+          const afterSeq = activePlaySeq;
+          if (idx + 1 < script.length) {
+            ttsTimer = window.setTimeout(() => {
+              playTurn(idx + 1, afterSeq);
+            }, pauseMs);
+          } else {
+            onComplete?.();
+          }
+        },
+      });
+    };
+
+    playTurn(0, initialSeq);
   };
 
-  if (script.length > 0) {
-    playTurn(0, initialSeq);
+  const immediateVoices =
+    typeof window !== 'undefined' && 'speechSynthesis' in window
+      ? window.speechSynthesis.getVoices()
+      : [];
+  const canWaitVoicesChanged =
+    immediateVoices.length === 0 &&
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    typeof window.speechSynthesis.addEventListener === 'function';
+
+  if (canWaitVoicesChanged) {
+    void waitForSpeechVoices(250).then(startWithVoices);
+  } else {
+    startWithVoices(immediateVoices);
   }
 }

@@ -83,6 +83,121 @@ function normalizeOp(op) {
   return 'upsert';
 }
 
+const ATOM_STATUS_RANK = Object.freeze({
+  not_started: 0,
+  in_progress: 1,
+  exempt_by_cat: 2,
+  mastered: 3,
+});
+
+const RANK_TO_ATOM_STATUS = Object.freeze([
+  'not_started',
+  'in_progress',
+  'exempt_by_cat',
+  'mastered',
+]);
+
+function firstUnfinishedStage(mask) {
+  const m = (Number(mask) || 0) & 0b1111;
+  if ((m & 0b0001) === 0) return 1;
+  if ((m & 0b0010) === 0) return 2;
+  if ((m & 0b0100) === 0) return 3;
+  return 4;
+}
+
+export function mergeAtomProgressPayload(exPayload, incPayload, exUpdatedAt = 0, incUpdatedAt = 0) {
+  const incMask =
+    typeof incPayload?.completedStagesMask === 'number'
+      ? incPayload.completedStagesMask & 0b1111
+      : 0;
+  if (!exPayload) {
+    const hasMask = incMask > 0 || incPayload?.completedStagesMask !== undefined;
+    const rawStatus = ATOM_STATUS_RANK[incPayload?.status] !== undefined ? incPayload.status : 'not_started';
+    const status = incMask === 0b1111 ? 'mastered' : rawStatus;
+    const masteryScore = Math.min(
+      100,
+      Math.max(0, Number(incPayload?.masteryScore || 0), status === 'mastered' ? 85 : 0)
+    );
+    const payloadObj = {
+      ...incPayload,
+      status,
+      masteryScore,
+      ...(hasMask
+        ? {
+            completedStagesMask: incMask,
+            lastStageIndex: firstUnfinishedStage(incMask),
+          }
+        : {}),
+      updatedAt: incUpdatedAt,
+    };
+    return { shouldWrite: true, payloadObj, updatedAt: incUpdatedAt };
+  }
+
+  const exMask =
+    typeof exPayload.completedStagesMask === 'number'
+      ? exPayload.completedStagesMask & 0b1111
+      : 0;
+  const mergedMask = (exMask | incMask) & 0b1111;
+  const hasMask =
+    mergedMask > 0 ||
+    exPayload.completedStagesMask !== undefined ||
+    incPayload?.completedStagesMask !== undefined;
+
+  const maxRank = Math.max(
+    ATOM_STATUS_RANK[exPayload.status] ?? 0,
+    ATOM_STATUS_RANK[incPayload?.status] ?? 0
+  );
+  const mergedStatus =
+    mergedMask === 0b1111 ? 'mastered' : RANK_TO_ATOM_STATUS[maxRank];
+  const exScore = Math.max(0, Number(exPayload.masteryScore || 0));
+  const incScore = Math.max(0, Number(incPayload?.masteryScore || 0));
+  const mergedScore = Math.min(
+    100,
+    Math.max(exScore, incScore, mergedStatus === 'mastered' ? 85 : 0)
+  );
+  const exAttempts = Math.max(0, Number(exPayload.attempts || 0));
+  const incAttempts = Math.max(0, Number(incPayload?.attempts || 0));
+  const mergedAttempts = Math.max(exAttempts, incAttempts);
+  const mergedUpdatedAt = Math.max(exUpdatedAt, incUpdatedAt);
+  const mergedLastPracticedAt = Math.max(
+    toFiniteNumber(exPayload.lastPracticedAt, 0),
+    toFiniteNumber(incPayload?.lastPracticedAt, 0)
+  );
+
+  const maskChanged =
+    mergedMask !== exMask || (hasMask && exPayload.completedStagesMask === undefined);
+  const statusChanged = mergedStatus !== exPayload.status;
+  const statsGrew = mergedScore > exScore || mergedAttempts > exAttempts;
+  const shouldWrite = incUpdatedAt > exUpdatedAt || maskChanged || statusChanged || statsGrew;
+
+  if (!shouldWrite) {
+    return { shouldWrite: false, payloadObj: exPayload, updatedAt: exUpdatedAt };
+  }
+
+  const base =
+    incUpdatedAt >= exUpdatedAt
+      ? { ...exPayload, ...incPayload }
+      : { ...incPayload, ...exPayload };
+  const lastStageIndex = hasMask
+    ? firstUnfinishedStage(mergedMask)
+    : base.lastStageIndex;
+
+  const payloadObj = {
+    ...base,
+    atomId: exPayload.atomId || incPayload?.atomId,
+    domain: base.domain || exPayload.domain,
+    status: mergedStatus,
+    masteryScore: mergedScore,
+    attempts: mergedAttempts,
+    lastPracticedAt: mergedLastPracticedAt,
+    ...(hasMask ? { completedStagesMask: mergedMask } : {}),
+    ...(lastStageIndex !== undefined ? { lastStageIndex } : {}),
+    updatedAt: mergedUpdatedAt,
+  };
+
+  return { shouldWrite: true, payloadObj, updatedAt: mergedUpdatedAt };
+}
+
 /**
  * Merges an incoming mutation against an existing `sync_entities` row.
  * Returns `{ shouldWrite, op, payloadObj, updatedAt, revokedAt }`.
@@ -95,6 +210,16 @@ export function mergeEntityPayload(entityTable, existingRow, incoming) {
     toFiniteNumber(incoming?.revokedAt, null) ?? toFiniteNumber(incPayload.revokedAt, null);
 
   if (!existingRow) {
+    if (entityTable === 'atomProgress') {
+      const merged = mergeAtomProgressPayload(null, incPayload, 0, incUpdatedAt);
+      return {
+        shouldWrite: true,
+        op: incOp,
+        payloadObj: merged.payloadObj,
+        updatedAt: merged.updatedAt,
+        revokedAt: incRevokedAt,
+      };
+    }
     if (entityTable === 'reviewLogs' || entityTable === 'mistakeLedger') {
       const effectiveRevokedAt =
         incRevokedAt ?? (incOp === 'revoke' ? incUpdatedAt : null);
@@ -302,6 +427,27 @@ export function mergeEntityPayload(entityTable, existingRow, incoming) {
       op: incOp,
       payloadObj: mergedPayload,
       updatedAt: incUpdatedAt,
+      revokedAt: null,
+    };
+  }
+
+  // 4.5. Monotonic stage-mask & status-lattice merge for atomProgress (`P0-04`)
+  if (entityTable === 'atomProgress') {
+    const merged = mergeAtomProgressPayload(exPayload, incPayload, exUpdatedAt, incUpdatedAt);
+    if (!merged.shouldWrite) {
+      return {
+        shouldWrite: false,
+        op: exOp,
+        payloadObj: exPayload,
+        updatedAt: exUpdatedAt,
+        revokedAt: exRevokedAt,
+      };
+    }
+    return {
+      shouldWrite: true,
+      op: 'upsert',
+      payloadObj: merged.payloadObj,
+      updatedAt: merged.updatedAt,
       revokedAt: null,
     };
   }

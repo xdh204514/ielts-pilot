@@ -6,6 +6,8 @@ import {
   hydrateProfileV9Defaults,
   isTransactionSuppressed,
   markTransactionSuppressed,
+  mergeAtomProgress,
+  ensureMasteryRuleVariantsForAtom,
   normalizeFsrsHeadword,
   repairCardSnapshotCloze,
 } from '../db/db';
@@ -41,7 +43,7 @@ import {
   type SyncOutboxRecord,
   type TimeMachineSnapshotRecord,
   type VocabScreeningRecord,
-} from '../types/v8';
+} from '../types/v8Entities';
 import {
   CloudAuthError,
   cloudAuthedFetch,
@@ -636,6 +638,7 @@ export async function applyRemoteChangesLocally(changes: readonly PullChangeItem
 
   const session = getCloudAuthSession();
   const includeByoc = session?.includeByoc !== false;
+  const newlyMasteredV10Atoms: string[] = [];
 
   await runWithoutOutbox(async () => {
     await db.transaction(
@@ -998,17 +1001,23 @@ export async function applyRemoteChangesLocally(changes: readonly PullChangeItem
                 if (typeof inc.atomId !== 'string' || !inc.atomId) break;
                 const ex = await db.atomProgress.get(inc.atomId);
                 const incTs = inc.updatedAt ?? inc.lastPracticedAt ?? change.updatedAt ?? 0;
-                const locTs = ex ? (ex.updatedAt ?? ex.lastPracticedAt ?? 0) : -1;
-                if (!ex || incTs > locTs) {
-                  const parsed = AtomProgressRecordSchema.safeParse({ ...inc, updatedAt: incTs });
-                  if (!parsed.success) {
-                    console.warn(
-                      '[syncEngine] Skipping malformed remote atomProgress row',
-                      inc.atomId
-                    );
-                    break;
-                  }
-                  await db.atomProgress.put(parsed.data);
+                const parsed = AtomProgressRecordSchema.safeParse({ ...inc, updatedAt: incTs });
+                if (!parsed.success) {
+                  console.warn(
+                    '[syncEngine] Skipping malformed remote atomProgress row',
+                    inc.atomId
+                  );
+                  break;
+                }
+                const merged = mergeAtomProgress(ex, parsed.data);
+                if (merged.shouldWrite) {
+                  await db.atomProgress.put(merged.record);
+                }
+                if (
+                  merged.newlyMastered &&
+                  (merged.record.completedStagesMask ?? 0) === 0b1111
+                ) {
+                  newlyMasteredV10Atoms.push(merged.record.atomId);
                 }
                 break;
               }
@@ -1171,6 +1180,10 @@ export async function applyRemoteChangesLocally(changes: readonly PullChangeItem
       }
     );
   });
+
+  for (const id of newlyMasteredV10Atoms) {
+    void ensureMasteryRuleVariantsForAtom(id);
+  }
 }
 
 async function clearLocalUserTablesForAccountSwitch(

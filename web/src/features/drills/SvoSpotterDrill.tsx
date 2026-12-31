@@ -9,6 +9,7 @@ export const SvoSpotterDrill: React.FC<DrillComponentProps<'svo_spotter'>> = ({
   drillIndex,
   lessonId,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const [pickedIndices, setPickedIndices] = useState<number[]>([]);
@@ -58,8 +59,12 @@ export const SvoSpotterDrill: React.FC<DrillComponentProps<'svo_spotter'>> = ({
     onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
   };
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5';
+
   return (
-    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
+    <div data-no-context-ai={!isLocked ? 'true' : undefined} className={outerCls}>
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · 句子主干点选

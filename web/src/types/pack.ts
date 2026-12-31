@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import type { SlideHighlightSchema } from './curriculum';
 import type {
   AudioBlobRecord,
   AudioUploadStatus,
@@ -10,14 +9,11 @@ import type {
   CardSnapshotV8Schema,
   DailyActivityRecordSchema,
   DailyActivityShardRecord,
-  ErrorTagV9,
   ExamAttemptRecord,
   FsrsCardRecordSchema,
   ItemProgressRecordSchema,
-  LegacyErrorTag,
   LocalAcousticVadMetrics,
   MistakeEventRecordSchema,
-  NamespacedErrorTag,
   ReviewLogRecordSchema,
   SpeakingSessionRecordSchema,
   SpeakingTakeRecordSchema,
@@ -27,6 +23,41 @@ import type {
   WritingDraftRecordSchema,
   WritingSentenceRevisionSchema,
 } from './v8';
+
+export const LEGACY_ERROR_TAGS = [
+  'plural_omission',
+  'double_consonant',
+  'silent_letter',
+  'vowel_order',
+  'slow_reflex',
+  'listening_distractor',
+  'listening_wordlimit',
+  'tfng_overinference',
+  'absolute_modifier',
+  'subject_reversal',
+  'reading_anchor_miss',
+  'synonym_paraphrase',
+] as const;
+
+export type LegacyErrorTag = (typeof LEGACY_ERROR_TAGS)[number];
+export type NamespacedErrorTag =
+  `${'core' | 'ielts' | 'cet' | 'cet4' | 'cet6' | 'general'}:${string}`;
+export type ErrorTagV9 = LegacyErrorTag | NamespacedErrorTag;
+
+const LEGACY_ERROR_TAG_SET = new Set<string>(LEGACY_ERROR_TAGS);
+
+export const ErrorTagSchema = z
+  .string()
+  .min(1)
+  .refine(
+    (s): s is ErrorTagV9 =>
+      LEGACY_ERROR_TAG_SET.has(s) ||
+      /^(?:core|ielts|cet|cet4|cet6|general):[A-Za-z0-9_.-]+$/.test(s),
+    {
+      message:
+        '错因标签必须为既有 12 类枚举或带命名空间字符串（core:* / ielts:* / cet:* / cet4:* / cet6:* / general:*）',
+    }
+  );
 
 export const TtsAccentSchema = z.enum(['en-GB', 'en-US', 'en-AU']);
 export type TtsAccent = z.infer<typeof TtsAccentSchema>;
@@ -42,14 +73,43 @@ export type {
   ByocDocumentRecord,
   DailyActivityShardRecord,
   ExamAttemptRecord,
-  LegacyErrorTag,
   LocalAcousticVadMetrics,
-  NamespacedErrorTag,
   SyncOutboxRecord,
   TrackEnrollment,
 };
 
+export const SlideHighlightSchema = z.object({
+  text: z.string(),
+  role: z.enum(['subject', 'verb', 'object', 'modifier', 'signal']),
+  label: z.string(),
+});
 export type SlideHighlightItem = z.infer<typeof SlideHighlightSchema>;
+
+export const ResourceSkillTagSchema = z.enum([
+  'overview',
+  'grammar_vocab',
+  'listening',
+  'reading',
+  'writing',
+  'speaking',
+]);
+export type ResourceSkillTag = z.infer<typeof ResourceSkillTagSchema>;
+
+export const ExternalResourceBookmarkSchema = z.object({
+  bookmarkId: z.string().min(1),
+  title: z.string().min(1),
+  cleanUrl: z.string().min(4),
+  platform: z.enum(['bilibili', 'douyin', 'xiaohongshu', 'wechat', 'web']).default('web'),
+  stageId: z
+    .enum(['inbox', 'stage_0', 'stage_1', 'stage_2', 'stage_3', 'stage_4', 'stage_5', 'stage_6'])
+    .default('inbox'),
+  lessonId: z.string().optional(),
+  skillTag: ResourceSkillTagSchema.default('overview'),
+  takeawayNote: z.string().default(''),
+  consumed: z.boolean().default(false),
+  createdAt: z.string(),
+});
+export type ExternalResourceBookmark = z.infer<typeof ExternalResourceBookmarkSchema>;
 
 // ==================== Provenance & Chapter / 3-Tier Lexical Schemas ====================
 export const SourceMetaSchema = z.object({
@@ -400,6 +460,8 @@ export interface PlaylistStep {
   targetCount: number;
   filterTag?: string;
   atomId?: string;
+  stageIndex?: 1 | 2 | 3 | 4;
+  targetHash?: string;
   itemIds?: string[];
   reason?: string;
   estimatedMinutes: number;

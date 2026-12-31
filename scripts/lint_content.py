@@ -27,12 +27,13 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import os
 import re
 import statistics
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKS_DIR = ROOT / "web" / "public" / "packs"
@@ -42,6 +43,181 @@ SCRIPTS_DIR = ROOT / "scripts"
 AFFIX_WHITELIST_PATH = SCRIPTS_DIR / "resources" / "quality" / "affix_whitelist.json"
 
 CAT_UNSURE_LABEL = "不确定 / 没听清"
+
+BANNED_COMMERCIAL_RE = re.compile(
+    r"(?<![0-9])(?:538|179|1420|1,420|4480|4,480)(?![0-9])|王陆|刘洪波|顾家北|剑桥真题"
+)
+
+INTERNAL_TICKET_LEAK_RE = re.compile(
+    r"\b(?:P[012]-\d{2}|WP-[1-6][A-F]?|WP-Final|ADR-\d+)\b"
+)
+
+DANGLING_SUBORDINATE_HEAD_RE = re.compile(
+    r"^(?:当|如果|若|虽然|尽管|一旦|讨论)[^，,；;。！？!?]{4,}时[。.]?$"
+)
+
+DANGLING_SUBORDINATE_TAIL_RE = re.compile(
+    r"(?:^|(?<=[。；！？\n]))\s*(?:当|如果|若|虽然|尽管|一旦|讨论)[^，,；;。！？!?]{4,}时[。.]?\s*$"
+)
+
+
+def find_internal_ticket_leaks(obj: Any, path_prefix: str = "") -> List[Tuple[str, str, str]]:
+    """Recursively scans an object for internal ticket/WP/ADR identifiers leaked into strings."""
+    hits: List[Tuple[str, str, str]] = []
+
+    def _walk(node: Any, cur_path: str) -> None:
+        if isinstance(node, dict):
+            for k, v in node.items():
+                next_p = f"{cur_path}.{k}" if cur_path else str(k)
+                _walk(v, next_p)
+        elif isinstance(node, (list, tuple)):
+            for idx, v in enumerate(node):
+                _walk(v, f"{cur_path}[{idx}]")
+        elif isinstance(node, str):
+            m = INTERNAL_TICKET_LEAK_RE.search(node)
+            if m:
+                hits.append((cur_path or "$", m.group(0), node))
+
+    _walk(obj, path_prefix)
+    return hits
+
+
+def match_dangling_subordinate_clause(text: str) -> Optional[str]:
+    """Returns the matched dangling subordinate clause (`当...时。`) if present, else None."""
+    s = text.strip()
+    if not s:
+        return None
+    m_head = DANGLING_SUBORDINATE_HEAD_RE.search(s)
+    if m_head:
+        return m_head.group(0).strip()
+    m_tail = DANGLING_SUBORDINATE_TAIL_RE.search(s)
+    if m_tail:
+        return m_tail.group(0).strip()
+    return None
+
+
+def find_dangling_subordinate_clauses(obj: Any, path_prefix: str = "") -> List[Tuple[str, str, str]]:
+    """Recursively scans an object for truncated/dangling Chinese subordinate clauses."""
+    hits: List[Tuple[str, str, str]] = []
+
+    def _walk(node: Any, cur_path: str) -> None:
+        if isinstance(node, dict):
+            for k, v in node.items():
+                next_p = f"{cur_path}.{k}" if cur_path else str(k)
+                _walk(v, next_p)
+        elif isinstance(node, (list, tuple)):
+            for idx, v in enumerate(node):
+                _walk(v, f"{cur_path}[{idx}]")
+        elif isinstance(node, str):
+            matched = match_dangling_subordinate_clause(node)
+            if matched:
+                hits.append((cur_path or "$", matched, node))
+
+    _walk(obj, path_prefix)
+    return hits
+
+V10_COURSE_PACK_FILES = (
+    "l2_grammar_course.json",
+    "l2_sound_spelling_course.json",
+    "l2_morphology_paraphrase_course.json",
+    "ielts_listening_course.json",
+    "ielts_reading_course.json",
+    "ielts_writing_course.json",
+    "ielts_speaking_course.json",
+)
+
+V10_ALL_PACK_FILES = (
+    "course_catalog_index.json",
+    *V10_COURSE_PACK_FILES,
+)
+
+V10_LEGACY_ERROR_TAGS = {
+    "plural_omission",
+    "double_consonant",
+    "silent_letter",
+    "vowel_order",
+    "slow_reflex",
+    "listening_distractor",
+    "listening_wordlimit",
+    "tfng_overinference",
+    "absolute_modifier",
+    "subject_reversal",
+    "reading_anchor_miss",
+    "synonym_paraphrase",
+}
+
+V10_NAMESPACED_ERROR_TAG_RE = re.compile(
+    r"^(?:core|ielts|cet|cet4|cet6|general):[A-Za-z0-9_.-]+$"
+)
+
+V10_CANONICAL_L2_UNIT_IDS = (
+    *{f"G{i:02d}" for i in range(1, 15)},
+    *{f"P{i:02d}" for i in range(1, 7)},
+    *{f"SP{i:02d}" for i in range(1, 5)},
+    "M00",
+    "PM00",
+)
+
+V10_CANONICAL_IELTS_UNIT_IDS = (
+    *{f"IL{i:02d}" for i in range(1, 18)},
+    *{f"IR{i:02d}" for i in range(1, 14)},
+    *{f"IW{i:02d}" for i in range(1, 14)},
+    *{f"IS{i:02d}" for i in range(1, 10)},
+)
+
+V10_RESERVED_COURSE_ATOMS = {
+    *{f"atom:clinic:grammar_g{i:02d}" for i in range(1, 15)},
+    *{f"atom:clinic:phonetics_p{i:02d}" for i in range(1, 7)},
+    *{f"atom:clinic:spelling_sp{i:02d}" for i in range(1, 5)},
+    "atom:vocab:morph_m00",
+    "atom:vocab:para_pm00",
+    *{f"atom:ielts:listening_il{i:02d}" for i in range(1, 18)},
+    *{f"atom:ielts:reading_ir{i:02d}" for i in range(1, 14)},
+    *{f"atom:ielts:writing_iw{i:02d}" for i in range(1, 14)},
+    *{f"atom:ielts:speaking_is{i:02d}" for i in range(1, 10)},
+}
+
+V10_SHORT_FUNCTION_WORDS = {
+    "a", "an", "the", "to", "in", "on", "at", "of", "by", "for",
+    "is", "am", "are", "was", "were", "be", "it", "he", "she", "we",
+    "as", "if", "or", "so", "do", "did",
+}
+
+
+def is_valid_v10_error_tag(tag: str) -> bool:
+    s = (tag or "").strip()
+    return bool(s) and (
+        s in V10_LEGACY_ERROR_TAGS or bool(V10_NAMESPACED_ERROR_TAG_RE.match(s))
+    )
+
+
+def has_exact_nth_occurrence(haystack: str, needle: str, occurrence: int) -> bool:
+    if not needle or occurrence < 1:
+        return False
+    start_idx = 0
+    found_cnt = 0
+    while start_idx <= len(haystack) - len(needle):
+        pos = haystack.find(needle, start_idx)
+        if pos == -1:
+            return False
+        found_cnt += 1
+        if found_cnt == occurrence:
+            return True
+        start_idx = pos + len(needle)
+    return False
+
+
+def compute_v10_effective_items(drill: Dict[str, Any]) -> int:
+    kind = str(drill.get("kind") or "")
+    if kind in {"multi_question_passage", "map_labelling", "mcq_single", "reading_endurance_sprint"}:
+        return max(1, len(drill.get("questions") or []))
+    if kind in {"matching", "matching_headings"}:
+        return max(1, len(drill.get("items") or []))
+    if kind == "dictogloss":
+        return 3
+    if kind in {"paragraph_writing", "speaking_cue_response"}:
+        return 2
+    return 1
 
 PROPER_NOUN_WHITELIST = {
     "I", "I'm", "I've", "I'd", "I'll",
@@ -154,6 +330,7 @@ def load_v8_packs() -> Dict[str, Tuple[Path, Any]]:
         V8_DIR / "immersion_library.json",
         V8_DIR / "word_usage_index.json",
         V8_DIR / "general_chunks.json",
+        *(V8_DIR / fn for fn in V10_ALL_PACK_FILES),
     ]
     packs: Dict[str, Tuple[Path, Any]] = {}
     for p in required:
@@ -388,9 +565,195 @@ def collect_v8_mcqs(packs: Dict[str, Tuple[Path, Any]]) -> List[Dict[str, Any]]:
     return items
 
 
-def run_all_rules() -> List[RuleReport]:
+def collect_v10_mcqs_and_drills(
+    packs: Dict[str, Tuple[Path, Any]]
+) -> Dict[str, List[Dict[str, Any]]]:
+    v10_mcqs: List[Dict[str, Any]] = []
+    v10_drills: List[Dict[str, Any]] = []
+    v10_units: List[Dict[str, Any]] = []
+    v10_roots: List[Dict[str, Any]] = []
+    v10_pair_groups: List[Dict[str, Any]] = []
+
+    def append_drill_mcqs(
+        file_rel: str,
+        cat_prefix: str,
+        drill_id: str,
+        drill: Dict[str, Any],
+    ) -> None:
+        kind = drill.get("kind")
+        if kind == "mcq_single":
+            for qi, q in enumerate(drill.get("questions", [])):
+                if isinstance(q.get("options"), list):
+                    v10_mcqs.append({
+                        "category": f"{cat_prefix}_mcq",
+                        "file": file_rel,
+                        "itemId": f"{drill_id}:mcq{qi}",
+                        "prompt": q.get("prompt", ""),
+                        "rawOptions": q["options"],
+                        "rawCorrectIndex": int(q.get("correctIndex", 0)),
+                        "isCat": False,
+                    })
+        elif kind == "multi_question_passage":
+            for q in drill.get("questions", []):
+                opts = q.get("options", [])
+                if q.get("qType") == "tfng" or opts in (
+                    ["TRUE", "FALSE", "NOT GIVEN"],
+                    ["YES", "NO", "NOT GIVEN"],
+                ):
+                    continue
+                if isinstance(opts, list):
+                    v10_mcqs.append({
+                        "category": f"{cat_prefix}_passage_mcq",
+                        "file": file_rel,
+                        "itemId": f"{drill_id}:{q.get('qId', 'q')}",
+                        "prompt": q.get("prompt", ""),
+                        "rawOptions": opts,
+                        "rawCorrectIndex": int(q.get("correctIndex", 0)),
+                        "isCat": False,
+                    })
+        elif kind == "spot_and_fix" and drill.get("fixMode", "choice") == "choice":
+            opts = drill.get("fixOptions")
+            if isinstance(opts, list) and len(opts) >= 2:
+                v10_mcqs.append({
+                    "category": f"{cat_prefix}_spot_fix",
+                    "file": file_rel,
+                    "itemId": f"{drill_id}:spot_fix",
+                    "prompt": drill.get("zhIntent", ""),
+                    "rawOptions": opts,
+                    "rawCorrectIndex": int(drill.get("correctFixIndex", 0)),
+                    "isCat": False,
+                })
+
+    for pack_file in V10_COURSE_PACK_FILES:
+        if pack_file not in packs:
+            continue
+        p_path, p_data = packs[pack_file]
+        p_rel = rel_path(p_path)
+        pack_key = pack_file[:-5]
+        cat_prefix = f"v10_{pack_key}"
+
+        for unit in p_data.get("units", []):
+            uid = str(unit.get("unitId") or "unit")
+            v10_units.append({"file": p_rel, "packKey": pack_key, "unit": unit})
+
+            qc1 = (unit.get("stage1Hook") or {}).get("entryQuickCheck")
+            if isinstance(qc1, dict) and isinstance(qc1.get("options"), list):
+                v10_mcqs.append({
+                    "category": f"{cat_prefix}_quickCheck",
+                    "file": p_rel,
+                    "itemId": f"{uid}:s1:{qc1.get('questionId', 'entry')}",
+                    "prompt": qc1.get("question", ""),
+                    "rawOptions": qc1["options"],
+                    "rawCorrectIndex": int(qc1.get("correctIndex", 0)),
+                    "isCat": False,
+                })
+
+            s2 = unit.get("stage2Mechanism") or {}
+            for si, sl in enumerate(s2.get("slices", [])):
+                mc = sl.get("microCheck")
+                if isinstance(mc, dict) and isinstance(mc.get("options"), list):
+                    v10_mcqs.append({
+                        "category": f"{cat_prefix}_quickCheck",
+                        "file": p_rel,
+                        "itemId": f"{uid}:s2:{sl.get('sliceId', si)}",
+                        "prompt": mc.get("question", ""),
+                        "rawOptions": mc["options"],
+                        "rawCorrectIndex": int(mc.get("correctIndex", 0)),
+                        "isCat": False,
+                    })
+
+            we = s2.get("workedExample")
+            if isinstance(we, dict):
+                for sti, st in enumerate(we.get("steps", [])):
+                    sqc = st.get("stepQuickCheck")
+                    if isinstance(sqc, dict) and isinstance(sqc.get("options"), list):
+                        v10_mcqs.append({
+                            "category": f"{cat_prefix}_quickCheck",
+                            "file": p_rel,
+                            "itemId": f"{uid}:we:{st.get('stepId', sti)}",
+                            "prompt": sqc.get("question", ""),
+                            "rawOptions": sqc["options"],
+                            "rawCorrectIndex": int(sqc.get("correctIndex", 0)),
+                            "isCat": False,
+                        })
+
+            for stage_no, entry_list in (
+                (3, unit.get("stage3Drills", [])),
+                (4, (unit.get("stage4Transfer") or {}).get("transferDrills", [])),
+            ):
+                for di, entry in enumerate(entry_list):
+                    did = str(entry.get("drillId") or f"{uid}_s{stage_no}_{di}")
+                    drill = entry.get("drill") or {}
+                    v10_drills.append({
+                        "file": p_rel,
+                        "packKey": pack_key,
+                        "unitId": uid,
+                        "stage": stage_no,
+                        "drillId": did,
+                        "entry": entry,
+                        "drill": drill,
+                    })
+                    append_drill_mcqs(p_rel, cat_prefix, did, drill)
+
+            for dep in (unit.get("stage4Transfer") or {}).get("fsrsDeposits", []):
+                cid = str(dep.get("cardId") or uid)
+                for vi, var in enumerate(dep.get("variants", [])):
+                    if isinstance(var.get("options"), list):
+                        v10_mcqs.append({
+                            "category": f"{cat_prefix}_variant",
+                            "file": p_rel,
+                            "itemId": f"{cid}:{var.get('variantId', vi)}",
+                            "prompt": var.get("question", ""),
+                            "rawOptions": var["options"],
+                            "rawCorrectIndex": int(var.get("correctIndex", 0)),
+                            "isCat": False,
+                        })
+
+        for fam in p_data.get("rootFamilies", []):
+            rid = str(fam.get("rootId") or fam.get("atomId") or "root")
+            v10_roots.append({"file": p_rel, "packKey": pack_key, "family": fam})
+            for di, entry in enumerate(fam.get("tieredDrills", [])):
+                did = str(entry.get("drillId") or f"{rid}_d{di}")
+                drill = entry.get("drill") or {}
+                v10_drills.append({
+                    "file": p_rel,
+                    "packKey": pack_key,
+                    "unitId": rid,
+                    "stage": 3,
+                    "drillId": did,
+                    "entry": entry,
+                    "drill": drill,
+                })
+                append_drill_mcqs(p_rel, "v10_roots", did, drill)
+            fdep = fam.get("fsrsDeposit") or {}
+            for vi, var in enumerate(fdep.get("variants", [])):
+                if isinstance(var.get("options"), list):
+                    v10_mcqs.append({
+                        "category": "v10_roots_variant",
+                        "file": p_rel,
+                        "itemId": f"{rid}:var{vi}",
+                        "prompt": var.get("question", ""),
+                        "rawOptions": var["options"],
+                        "rawCorrectIndex": int(var.get("correctIndex", 0)),
+                        "isCat": False,
+                    })
+
+        for grp in p_data.get("minimalPairGroups", []):
+            v10_pair_groups.append({"file": p_rel, "packKey": pack_key, "group": grp})
+
+    return {
+        "mcqs": v10_mcqs,
+        "drills": v10_drills,
+        "units": v10_units,
+        "roots": v10_roots,
+        "pairGroups": v10_pair_groups,
+    }
+
+
+def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
     packs = load_v8_packs()
-    mcqs = collect_v8_mcqs(packs)
+    v10_collected = collect_v10_mcqs_and_drills(packs)
+    mcqs = collect_v8_mcqs(packs) + v10_collected["mcqs"]
     reports: List[RuleReport] = []
 
     # -------------------------------------------------------------------------
@@ -535,7 +898,16 @@ def run_all_rules() -> List[RuleReport]:
         last_c = chunks[-1].strip()
         if re.search(r"[.?!]$", last_c):
             r_chunk.add_hit(s100_rel, sent["sentenceId"], f"末块含句末标点: {last_c!r}")
-    r_chunk.total_count = len(sent_list)
+    v10_chunk_cnt = 0
+    for vd in v10_collected["drills"]:
+        drill = vd["drill"]
+        if drill.get("kind") == "dual_mode_sentence_builder":
+            chunks = drill.get("chunks", [])
+            if chunks:
+                v10_chunk_cnt += 1
+                if re.search(r"[.?!]$", str(chunks[-1]).strip()):
+                    r_chunk.add_hit(vd["file"], vd["drillId"], f"V10 连词成句末块含句末标点: {chunks[-1]!r}")
+    r_chunk.total_count = len(sent_list) + v10_chunk_cnt
     r_chunk.hit_count = len(r_chunk.hits)
     r_chunk.passed = r_chunk.hit_count == 0
     r_chunk.summary_note = f"核查 {len(sent_list)} 条长难句回译块，违规 {r_chunk.hit_count} 处"
@@ -582,6 +954,47 @@ def run_all_rules() -> List[RuleReport]:
                 for st in extract_word_stems(ans):
                     if contains_answer_word(hay, st):
                         r_leak.add_hit(cat_rel, q["questionId"], f"audio_spell 题干泄露答案词 {st!r}")
+
+    for vd in v10_collected["drills"]:
+        did = vd["drillId"]
+        drill = vd["drill"]
+        kind = drill.get("kind")
+        if kind == "sentence_dictation":
+            tip = str(drill.get("phoneticTip") or "")
+            if tip:
+                leak_checked += 1
+                for ans in drill.get("expectedWords", []):
+                    for st in extract_word_stems(ans):
+                        if contains_answer_word(tip, st):
+                            r_leak.add_hit(vd["file"], did, f"V10 phoneticTip 泄露答案词 {st!r}")
+        elif kind == "guided_listening_cloze":
+            tip = str(drill.get("grammarTip") or "")
+            if tip:
+                leak_checked += 1
+                for ans in drill.get("answers", []):
+                    for st in extract_word_stems(ans):
+                        if contains_answer_word(tip, st):
+                            r_leak.add_hit(vd["file"], did, f"V10 grammarTip 泄露答案词 {st!r}")
+        elif kind == "tfng_guided":
+            h1 = str(drill.get("step1Hint") or "")
+            if h1:
+                leak_checked += 1
+                if re.search(r"\b(TRUE|FALSE|NOT GIVEN|YES|NO)\b", h1):
+                    r_leak.add_hit(vd["file"], did, f"V10 step1Hint 泄露极性答案: {h1[:50]}")
+        elif kind == "spot_and_fix":
+            gh = str(drill.get("grammarHint") or "")
+            if gh:
+                leak_checked += 1
+                targets = list(drill.get("acceptedFixes") or [])
+                if drill.get("fixMode", "choice") == "choice":
+                    opts = drill.get("fixOptions") or []
+                    ci = int(drill.get("correctFixIndex") or 0)
+                    if 0 <= ci < len(opts):
+                        targets.append(str(opts[ci]))
+                for ans in targets:
+                    for st in extract_word_stems(ans):
+                        if contains_answer_word(gh, st):
+                            r_leak.add_hit(vd["file"], did, f"V10 spot_and_fix grammarHint 泄露修正词 {st!r}")
 
     r_leak.total_count = leak_checked
     r_leak.hit_count = len(r_leak.hits)
@@ -645,12 +1058,41 @@ def run_all_rules() -> List[RuleReport]:
                     ans = str(q.get("answer", "")).strip().upper()
                     if ans in {"TRUE", "FALSE", "NOT GIVEN"}:
                         tfng_counts[ans] += 1
+    ynng_counts: Counter[str] = Counter()
+    for vd in v10_collected["drills"]:
+        if vd["packKey"] != "ielts_reading_course":
+            continue
+        drill = vd["drill"]
+        k = drill.get("kind")
+        if k == "tfng_guided":
+            mode = str(drill.get("mode") or "TFNG").upper()
+            ans = str(drill.get("answer") or "").strip().upper()
+            if mode == "YNNG" and ans in {"YES", "NO", "NOT GIVEN"}:
+                ynng_counts[ans] += 1
+            elif ans in {"TRUE", "FALSE", "NOT GIVEN"}:
+                tfng_counts[ans] += 1
+        elif k == "multi_question_passage":
+            for q in drill.get("questions", []):
+                opts = q.get("options", [])
+                ci = int(q.get("correctIndex", 0))
+                if q.get("qType") == "tfng" or opts == ["TRUE", "FALSE", "NOT GIVEN"]:
+                    if 0 <= ci < len(opts):
+                        tfng_counts[opts[ci]] += 1
+                elif opts == ["YES", "NO", "NOT GIVEN"]:
+                    if 0 <= ci < len(opts):
+                        ynng_counts[opts[ci]] += 1
     tfng_tot = sum(tfng_counts.values())
     for label in ("TRUE", "FALSE", "NOT GIVEN"):
         pct = tfng_counts[label] / max(1, tfng_tot)
         if tfng_tot >= 20 and (pct < 0.25 or pct > 0.42):
             r_tfng.add_hit("v8/reading", label, f"{label} 占比 {pct*100:.1f}% 超出 [25%, 42%]")
-    r_tfng.total_count = tfng_tot
+    ynng_tot = sum(ynng_counts.values())
+    if ynng_tot >= 12:
+        for label in ("YES", "NO", "NOT GIVEN"):
+            pct = ynng_counts[label] / max(1, ynng_tot)
+            if pct < 0.22 or pct > 0.45:
+                r_tfng.add_hit("v8/ielts_reading_course", f"YNNG:{label}", f"YNNG {label} 占比 {pct*100:.1f}% 超出 [22%, 45%]")
+    r_tfng.total_count = tfng_tot + ynng_tot
     r_tfng.hit_count = len(r_tfng.hits)
     r_tfng.passed = r_tfng.hit_count == 0
     r_tfng.summary_note = (
@@ -713,6 +1155,22 @@ def run_all_rules() -> List[RuleReport]:
                         r_ans.add_hit(gr_rel, f"{p['passageId']}:{q['questionId']}", f"分级阅读填空超出字数上限 {max_w}: {ans_txt!r}")
                     if passage_low and ans_txt.lower() not in passage_low:
                         r_ans.add_hit(gr_rel, f"{p['passageId']}:{q['questionId']}", f"分级阅读填空答案未原样出现在原文: {ans_txt!r}")
+    for vd in v10_collected["drills"]:
+        drill = vd["drill"]
+        if drill.get("kind") == "gap_completion" and drill.get("source") == "reading":
+            passage_low = (drill.get("passage") or "").lower()
+            word_bank = drill.get("wordBank")
+            wb_low = {str(w).strip().lower() for w in word_bank} if isinstance(word_bank, list) and word_bank else None
+            max_w = limit_caps.get(drill.get("wordLimit", "NO MORE THAN TWO WORDS"), 2)
+            for si, alts in enumerate(drill.get("answers", [])):
+                ans_slots += 1
+                if not any(count_en_words(a) <= max_w for a in alts):
+                    r_ans.add_hit(vd["file"], f"{vd['drillId']}#gap{si}", f"V10 阅读填空超出字数上限 {drill.get('wordLimit')}: {alts}")
+                if wb_low is not None:
+                    if not any(str(a).strip().lower() in wb_low for a in alts):
+                        r_ans.add_hit(vd["file"], f"{vd['drillId']}#gap{si}", f"V10 带词库 Summary 答案未出现在 wordBank: {alts}")
+                elif passage_low and not any(str(a).strip().lower() in passage_low for a in alts):
+                    r_ans.add_hit(vd["file"], f"{vd['drillId']}#gap{si}", f"V10 阅读填空答案未原样出现在原文: {alts}")
     r_ans.total_count = ans_slots
     r_ans.hit_count = len(r_ans.hits)
     r_ans.passed = r_ans.hit_count == 0
@@ -836,6 +1294,21 @@ def run_all_rules() -> List[RuleReport]:
                 for row in tk_data.get("sections", {}).get(sec_name, []):
                     check_source_obj(tk_rel, row.get(id_key, sec_name), row)
 
+    for v10_file in V10_ALL_PACK_FILES:
+        if v10_file in packs:
+            vp_path, vp_data = packs[v10_file]
+            vp_rel = rel_path(vp_path)
+            check_source_obj(vp_rel, vp_data.get("packId", v10_file), vp_data)
+    for vu in v10_collected["units"]:
+        check_source_obj(vu["file"], vu["unit"].get("unitId", "v10_unit"), vu["unit"])
+    for vr in v10_collected["roots"]:
+        check_source_obj(vr["file"], vr["family"].get("atomId", "v10_root"), vr["family"])
+    for vg in v10_collected["pairGroups"]:
+        check_source_obj(vg["file"], vg["group"].get("groupId", "v10_pair_group"), vg["group"])
+    for vd in v10_collected["drills"]:
+        if "source" in vd["drill"] and isinstance(vd["drill"].get("source"), dict):
+            check_source_obj(vd["file"], vd["drillId"], vd["drill"])
+
     r_src.total_count = src_checked
     r_src.hit_count = len(r_src.hits)
     r_src.passed = r_src.hit_count == 0
@@ -843,18 +1316,17 @@ def run_all_rules() -> List[RuleReport]:
     reports.append(r_src)
 
     # -------------------------------------------------------------------------
-    # 11. L-BANNED: Zero banned numbers / commercial book / author references
+    # 11. L-BANNED: Zero banned numbers / commercial book / author references & internal ticket leaks
     # -------------------------------------------------------------------------
     r_banned = RuleReport(
         "L-BANNED",
-        "违禁词与商业来源暗示数字扫描（538/179/1420/4480/王陆/刘洪波/顾家北/剑桥真题）",
-        "0 处（web/src、web/public/packs、scripts 全量零命中）",
+        "违禁词与商业来源暗示数字扫描（538/179/1420/4480/王陆/刘洪波/顾家北/剑桥真题）及数据包零内部工单号泄露（P0/P1/P2/WP/ADR）",
+        "0 处（全仓零违禁词 + web/public/packs 全量 JSON 零内部工单/WP/ADR 编号泄露）",
     )
-    banned_re = re.compile(
-        r"(?<![0-9])(?:538|179|1420|1,420|4480|4,480)(?![0-9])|王陆|刘洪波|顾家北|剑桥真题"
-    )
+    banned_re = BANNED_COMMERCIAL_RE
+    pack_json_files = sorted(PACKS_DIR.rglob("*.json"))
     banned_files: List[Path] = []
-    banned_files.extend(sorted(PACKS_DIR.rglob("*.json")))
+    banned_files.extend(pack_json_files)
     banned_files.extend(sorted(WEB_SRC_DIR.rglob("*.ts")))
     banned_files.extend(sorted(WEB_SRC_DIR.rglob("*.tsx")))
     self_path = Path(__file__).resolve()
@@ -885,10 +1357,24 @@ def run_all_rules() -> List[RuleReport]:
                 snippet = line[start : start + 72].strip()
                 r_banned.add_hit(f_rel, f"L{line_no}", f"命中违禁词 {m_b.group(0)!r}: {snippet}")
 
+    # Guard 1: Zero internal ticket / WP / ADR identifiers leaked into any compiled JSON pack
+    for jp in pack_json_files:
+        jp_rel = rel_path(jp)
+        try:
+            jp_data = json.loads(jp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for j_path, tok, full_str in find_internal_ticket_leaks(jp_data):
+            r_banned.add_hit(
+                jp_rel,
+                j_path,
+                f"数据包文案泄露内部工单/架构编号 {tok!r}: {full_str[:80]!r}",
+            )
+
     r_banned.total_count = len(banned_files)
     r_banned.hit_count = len(r_banned.hits)
     r_banned.passed = r_banned.hit_count == 0
-    r_banned.summary_note = f"扫描 {len(banned_files)} 个文件，命中 {r_banned.hit_count} 处违禁词"
+    r_banned.summary_note = f"扫描 {len(banned_files)} 个文件（含 {len(pack_json_files)} 个 JSON 数据包工单号防泄扫描），命中 {r_banned.hit_count} 处违规"
     reports.append(r_banned)
 
     # -------------------------------------------------------------------------
@@ -926,6 +1412,14 @@ def run_all_rules() -> List[RuleReport]:
                 a, b = norm_up(pair.get("stem", "")), norm_up(pair.get("paraphrase", ""))
                 if a and b and (min(a, b), max(a, b)) in up_pairs:
                     r_up.add_hit(rel_path(p_path), pair.get("pairId", a), f"与 my-ielts 词对完全重合: {a!r} <-> {b!r}")
+        for vd in v10_collected["drills"]:
+            drill = vd["drill"]
+            if drill.get("kind") == "paraphrase_reflex":
+                for pair in drill.get("pairs", []):
+                    up_checked += 1
+                    a, b = norm_up(pair.get("stem", "")), norm_up(pair.get("paraphrase", ""))
+                    if a and b and (min(a, b), max(a, b)) in up_pairs:
+                        r_up.add_hit(vd["file"], vd["drillId"], f"V10 同义词对与 my-ielts 完全重合: {a!r} <-> {b!r}")
         r_up.total_count = up_checked
         r_up.hit_count = len(r_up.hits)
         r_up.passed = r_up.hit_count == 0
@@ -1099,7 +1593,11 @@ def run_all_rules() -> List[RuleReport]:
         "atom:clinic:out_punctuation_splice",
         "atom:clinic:out_discourse_logic",
     }
-    valid_atoms = registered_atoms | (reserved_m3_atoms if "clinic_output_cards.json" not in packs else set())
+    valid_atoms = (
+        registered_atoms
+        | (reserved_m3_atoms if "clinic_output_cards.json" not in packs else set())
+        | (set() if strict_78 else V10_RESERVED_COURSE_ATOMS)
+    )
     atom_refs_checked = 0
 
     # Check sentences_100.json atomIds
@@ -1133,12 +1631,26 @@ def run_all_rules() -> List[RuleReport]:
             if sp_aid not in registered_atoms:
                 r_atom.add_hit(rel_path(fs_atom_path), gc.get("guideId", sp_aid), f"骨架微课 spineAtomId 未注册至 manifest: {sp_aid!r}")
 
+    # Check V10 compiled mastery units & root families against manifest clinicAtomRegistry
+    for vu in v10_collected["units"]:
+        aid = str(vu["unit"].get("atomId") or "")
+        atom_refs_checked += 1
+        if aid not in registered_atoms:
+            r_atom.add_hit(vu["file"], vu["unit"].get("unitId", aid), f"V10 课程单元 atomId 未注册至 manifest: {aid!r}")
+    for vr in v10_collected["roots"]:
+        aid = str(vr["family"].get("atomId") or "")
+        atom_refs_checked += 1
+        if aid not in registered_atoms:
+            r_atom.add_hit(vr["file"], vr["family"].get("rootId", aid), f"V10 词根族 atomId 未注册至 manifest: {aid!r}")
+
     # Check atomStore.ts ERROR_TAG_TO_ATOM_IDS references
     atom_store_path = WEB_SRC_DIR / "db" / "atomStore.ts"
     if atom_store_path.exists():
         store_txt = atom_store_path.read_text(encoding="utf-8")
         for m_aid in re.finditer(r"'(atom:[a-z0-9_:]+)'", store_txt):
             aid = m_aid.group(1)
+            if aid.endswith(":"):
+                continue
             atom_refs_checked += 1
             if aid not in valid_atoms:
                 r_atom.add_hit(rel_path(atom_store_path), aid, f"atomStore.ts 引用了悬空 atomId: {aid!r}")
@@ -1300,6 +1812,7 @@ def run_all_rules() -> List[RuleReport]:
     valid_spine_ids = {
         "L1.4", "L1.5", "L1.6", "L2.1", "L2.2", "L2.3", "L2.4", "L2.5", "L2.6",
         "G10", "G11", "G12",
+        *(f"G{i:02d}" for i in range(1, 15)),
     }
     sb_checked = 0
     if "sentence_builder.json" in packs:
@@ -1309,6 +1822,8 @@ def run_all_rules() -> List[RuleReport]:
         seen_ids: Set[str] = set()
         seen_zh: Set[str] = set()
         seen_refs: Set[str] = set()
+        seen_grammar_units: Set[str] = set()
+        valid_v10_grammar_units = {f"G{i:02d}" for i in range(1, 15)}
         group_counts: Counter[str] = Counter()
 
         for it in sb_items:
@@ -1329,6 +1844,15 @@ def run_all_rules() -> List[RuleReport]:
             l_spine = it.get("linkedSpineId")
             if l_spine is not None and l_spine not in valid_spine_ids:
                 r_sb.add_hit(sb_rel, iid, f"非法 linkedSpineId: {l_spine!r}")
+
+            g_unit = it.get("grammarUnitId")
+            if g_unit is not None:
+                if g_unit not in valid_v10_grammar_units:
+                    r_sb.add_hit(sb_rel, iid, f"非法 grammarUnitId: {g_unit!r}")
+                else:
+                    seen_grammar_units.add(str(g_unit))
+            elif strict_78:
+                r_sb.add_hit(sb_rel, iid, "V10 总装态缺少 grammarUnitId (G01..G14)")
 
             ttag = str(it.get("topicTag") or "")
             if ttag not in valid_topic_tags:
@@ -1396,6 +1920,9 @@ def run_all_rules() -> List[RuleReport]:
             for g in sorted(valid_sb_groups):
                 if group_counts[g] != 10:
                     r_sb.add_hit(sb_rel, f"group:{g}", f"分组 {g} 应为 10 句，当前为 {group_counts[g]} 句")
+            if strict_78 and seen_grammar_units != valid_v10_grammar_units:
+                missing_g = sorted(valid_v10_grammar_units - seen_grammar_units)
+                r_sb.add_hit(sb_rel, "grammar_anchors", f"grammarUnitId 未完整覆盖 G01..G14，缺失: {missing_g}")
     else:
         r_sb.add_hit("web/public/packs/v8/sentence_builder.json", "missing", "缺少 V8.3a 微造句数据包 sentence_builder.json")
 
@@ -2337,18 +2864,535 @@ def run_all_rules() -> List[RuleReport]:
     )
     reports.append(r_ta)
 
+    # -------------------------------------------------------------------------
+    # 28. L-V10-STAGE: V10 4-Stage Mastery Units, 45 Roots & 14 3-Tier Minimal Pairs
+    # -------------------------------------------------------------------------
+    r_v10_stage = RuleReport(
+        "L-V10-STAGE",
+        "V10 四阶课程结构、有效子题点配额（L2 ≥6~8 / L3 6~12 且 ≥3 组 drill）、45 词根与 14 组三级辨音完整性",
+        "已挂载分片 100% 满足四阶配额与三变式 FSRS 沉淀（--strict-78 要求 78 讲 + 45 词根 + 14 组辨音全齐）",
+    )
+    v10_stage_checked = 0
+    seen_v10_unit_ids: Set[str] = set()
+
+    if strict_78:
+        for req_v10_file in V10_ALL_PACK_FILES:
+            if req_v10_file not in packs:
+                r_v10_stage.add_hit(f"web/public/packs/v8/{req_v10_file}", "missing_pack", "缺少 V10 必选总装数据包")
+
+    for vu in v10_collected["units"]:
+        v10_stage_checked += 1
+        u = vu["unit"]
+        uid = str(u.get("unitId") or "?")
+        f_rel = vu["file"]
+        if uid in seen_v10_unit_ids:
+            r_v10_stage.add_hit(f_rel, uid, f"重复的 V10 unitId: {uid}")
+        seen_v10_unit_ids.add(uid)
+
+        s1 = u.get("stage1Hook") or {}
+        if not isinstance(s1.get("contrastivePair"), dict) or not isinstance(s1.get("entryQuickCheck"), dict):
+            r_v10_stage.add_hit(f_rel, uid, "Stage 1 缺少 contrastivePair 或 entryQuickCheck")
+
+        s2 = u.get("stage2Mechanism") or {}
+        slices = s2.get("slices") or []
+        if not (1 <= len(slices) <= 4):
+            r_v10_stage.add_hit(f_rel, uid, f"Stage 2 切片数 {len(slices)} 超出 [1, 4]")
+
+        s3_entries = u.get("stage3Drills") or []
+        s3_eff = sum(compute_v10_effective_items(e.get("drill") or {}) for e in s3_entries)
+        track_scope = str(u.get("trackScope") or "l2_shared")
+        c_group = str(u.get("courseGroup") or "")
+        if len(s3_entries) < 3:
+            r_v10_stage.add_hit(f_rel, uid, f"Stage 3 顶层 drill 组数 {len(s3_entries)} < 3")
+        if track_scope == "ielts":
+            if not (6 <= s3_eff <= 12):
+                r_v10_stage.add_hit(f_rel, uid, f"L3 Stage 3 有效题点数 {s3_eff} 超出 [6, 12]")
+        else:
+            min_l2_eff = 8 if c_group == "l2_grammar_course" else 6
+            if s3_eff < min_l2_eff or s3_eff > 14:
+                r_v10_stage.add_hit(f_rel, uid, f"L2 Stage 3 有效题点数 {s3_eff} 超出 [{min_l2_eff}, 14]")
+
+        s4 = u.get("stage4Transfer") or {}
+        s4_entries = s4.get("transferDrills") or []
+        s4_eff = sum(compute_v10_effective_items(e.get("drill") or {}) for e in s4_entries)
+        if track_scope == "ielts":
+            if not (2 <= s4_eff <= 4):
+                r_v10_stage.add_hit(f_rel, uid, f"L3 Stage 4 有效题点数 {s4_eff} 超出 [2, 4]")
+        else:
+            if not (2 <= s4_eff <= 8):
+                r_v10_stage.add_hit(f_rel, uid, f"L2 Stage 4 有效题点数 {s4_eff} 超出 [2, 8]")
+
+        deposits = s4.get("fsrsDeposits") or []
+        if not deposits:
+            r_v10_stage.add_hit(f_rel, uid, "Stage 4 缺少 fsrsDeposits 沉淀卡")
+        for dep in deposits:
+            vars_list = dep.get("variants") or []
+            if len(vars_list) < 3:
+                r_v10_stage.add_hit(f_rel, f"{uid}:{dep.get('cardId', 'card')}", f"FSRS 变式题数 {len(vars_list)} < 3")
+            rem = dep.get("remediationRoute") or {}
+            if not str(rem.get("targetHash") or "").startswith("#/"):
+                r_v10_stage.add_hit(f_rel, f"{uid}:{dep.get('cardId', 'card')}", "remediationRoute.targetHash 非法")
+
+    for vr in v10_collected["roots"]:
+        v10_stage_checked += 1
+        fam = vr["family"]
+        rid = str(fam.get("rootId") or "?")
+        if len(fam.get("members") or []) < 6:
+            r_v10_stage.add_hit(vr["file"], rid, "词根族 members < 6")
+        tdrills = fam.get("tieredDrills") or []
+        if not (6 <= len(tdrills) <= 8):
+            r_v10_stage.add_hit(vr["file"], rid, f"词根族 tieredDrills 数量 {len(tdrills)} 超出 [6, 8]")
+        fdep = fam.get("fsrsDeposit") or {}
+        if len(fdep.get("variants") or []) < 3:
+            r_v10_stage.add_hit(vr["file"], rid, "词根族 fsrsDeposit.variants < 3")
+
+    for vg in v10_collected["pairGroups"]:
+        v10_stage_checked += 1
+        grp = vg["group"]
+        gid = str(grp.get("groupId") or "?")
+        p_items = grp.get("items") or []
+        if len(p_items) < 8:
+            r_v10_stage.add_hit(vg["file"], gid, f"三级辨音组题数 {len(p_items)} < 8")
+        tiers = {str(it.get("tier") or "word") for it in p_items}
+        if not {"word", "phrase", "sentence"}.issubset(tiers):
+            r_v10_stage.add_hit(vg["file"], gid, f"三级辨音未完整覆盖 word/phrase/sentence: {sorted(tiers)}")
+
+    if strict_78:
+        expected_units = set(V10_CANONICAL_L2_UNIT_IDS) | set(V10_CANONICAL_IELTS_UNIT_IDS)
+        missing_units = sorted(expected_units - seen_v10_unit_ids)
+        if missing_units:
+            r_v10_stage.add_hit("packs/v8", "strict_78_units", f"缺失 {len(missing_units)} 门必修课: {missing_units[:10]}")
+        if len(v10_collected["roots"]) != 45:
+            r_v10_stage.add_hit("packs/v8", "strict_78_roots", f"词根族总数 {len(v10_collected['roots'])} != 45")
+        if len(v10_collected["pairGroups"]) != 14:
+            r_v10_stage.add_hit("packs/v8", "strict_78_pairs", f"三级辨音组数 {len(v10_collected['pairGroups'])} != 14")
+
+    r_v10_stage.total_count = v10_stage_checked
+    r_v10_stage.hit_count = len(r_v10_stage.hits)
+    r_v10_stage.passed = r_v10_stage.hit_count == 0
+    r_v10_stage.summary_note = (
+        f"核查 {len(v10_collected['units'])} 讲课程、{len(v10_collected['roots'])} 个词根族、{len(v10_collected['pairGroups'])} 组三级辨音，违规 {r_v10_stage.hit_count} 处"
+        if v10_stage_checked > 0
+        else "当前挂载 0 个 V10 课程包（非 --strict-78 分片准备态通过）"
+    )
+    reports.append(r_v10_stage)
+
+    # -------------------------------------------------------------------------
+    # 29. L-V10-DIAG: 100% Distractor Diagnoses (>=6 chars), >=85% Per-Unit Uniqueness, ErrorTagSchema & Zero Dangling Clauses
+    # -------------------------------------------------------------------------
+    r_v10_diag = RuleReport(
+        "L-V10-DIAG",
+        "V10 选择题/找错题/变式题 100% 错项病因诊断（≥6 字、单讲唯一率 ≥85%、合法 ErrorTagSchema、零悬空残缺从句）",
+        "0 漏配、0 套话刷屏（唯一率 ≥85%）、0 非法 errorTag、0 处『当…时。』截断残句",
+    )
+    v10_diag_checked = 0
+
+    def check_v10_choice_diag(
+        file_rel: str,
+        item_label: str,
+        options: List[Any],
+        correct_idx: int,
+        diagnoses: List[Dict[str, Any]],
+        unit_bucket: List[str],
+    ) -> None:
+        nonlocal v10_diag_checked
+        v10_diag_checked += 1
+        if not (0 <= correct_idx < len(options)):
+            r_v10_diag.add_hit(file_rel, item_label, f"correctIndex {correct_idx} 越界 (len={len(options)})")
+            return
+        seen_opt_idx: Set[int] = set()
+        for d in diagnoses:
+            oidx = int(d.get("optionIndex", -1))
+            dz = str(d.get("diagnosisZh") or "").strip()
+            etag = d.get("errorTag")
+            if oidx == correct_idx or not (0 <= oidx < len(options)):
+                r_v10_diag.add_hit(file_rel, item_label, f"非法的 distractorDiagnoses.optionIndex={oidx}")
+            elif oidx in seen_opt_idx:
+                r_v10_diag.add_hit(file_rel, item_label, f"重复的 distractorDiagnoses.optionIndex={oidx}")
+            else:
+                seen_opt_idx.add(oidx)
+            if len(dz) < 6:
+                r_v10_diag.add_hit(file_rel, item_label, f"diagnosisZh 过短 (<6 字): {dz!r}")
+            else:
+                unit_bucket.append(re.sub(r"\s+", "", dz))
+            if etag is not None and not is_valid_v10_error_tag(str(etag)):
+                r_v10_diag.add_hit(file_rel, item_label, f"非法 errorTag: {etag!r}")
+        for idx in range(len(options)):
+            if idx != correct_idx and idx not in seen_opt_idx:
+                r_v10_diag.add_hit(file_rel, item_label, f"漏配错误选项 #{idx} 的 distractorDiagnosis")
+
+    def check_v10_drill_diag(file_rel: str, did: str, entry: Dict[str, Any], unit_bucket: List[str]) -> None:
+        for et in entry.get("errorTags") or []:
+            if not is_valid_v10_error_tag(str(et)):
+                r_v10_diag.add_hit(file_rel, did, f"StageDrillEntry 含非法 errorTag: {et!r}")
+        drill = entry.get("drill") or {}
+        if drill.get("errorTag") is not None and not is_valid_v10_error_tag(str(drill.get("errorTag"))):
+            r_v10_diag.add_hit(file_rel, did, f"drill.errorTag 非法: {drill.get('errorTag')!r}")
+        kind = drill.get("kind")
+        if kind == "mcq_single":
+            for qi, q in enumerate(drill.get("questions") or []):
+                check_v10_choice_diag(
+                    file_rel,
+                    f"{did}:q{qi}",
+                    q.get("options") or [],
+                    int(q.get("correctIndex", -1)),
+                    q.get("distractorDiagnoses") or [],
+                    unit_bucket,
+                )
+        elif kind == "spot_and_fix" and drill.get("fixMode", "choice") == "choice":
+            check_v10_choice_diag(
+                file_rel,
+                f"{did}:spot_choice",
+                drill.get("fixOptions") or [],
+                int(drill.get("correctFixIndex", -1)),
+                drill.get("distractorDiagnoses") or [],
+                unit_bucket,
+            )
+
+    for vu in v10_collected["units"]:
+        u = vu["unit"]
+        uid = str(u.get("unitId") or "?")
+        f_rel = vu["file"]
+        bucket: List[str] = []
+
+        eqc = (u.get("stage1Hook") or {}).get("entryQuickCheck") or {}
+        check_v10_choice_diag(
+            f_rel, f"{uid}:s1", eqc.get("options") or [], int(eqc.get("correctIndex", -1)),
+            eqc.get("distractorDiagnoses") or [], bucket,
+        )
+        s2 = u.get("stage2Mechanism") or {}
+        for si, sl in enumerate(s2.get("slices") or []):
+            mc = sl.get("microCheck") or {}
+            check_v10_choice_diag(
+                f_rel, f"{uid}:s2:{si}", mc.get("options") or [], int(mc.get("correctIndex", -1)),
+                mc.get("distractorDiagnoses") or [], bucket,
+            )
+        we = s2.get("workedExample")
+        if isinstance(we, dict):
+            for sti, st in enumerate(we.get("steps") or []):
+                sqc = st.get("stepQuickCheck")
+                if isinstance(sqc, dict):
+                    check_v10_choice_diag(
+                        f_rel, f"{uid}:we:{sti}", sqc.get("options") or [], int(sqc.get("correctIndex", -1)),
+                        sqc.get("distractorDiagnoses") or [], bucket,
+                    )
+        for entry in u.get("stage3Drills") or []:
+            check_v10_drill_diag(f_rel, str(entry.get("drillId") or uid), entry, bucket)
+        for entry in (u.get("stage4Transfer") or {}).get("transferDrills") or []:
+            check_v10_drill_diag(f_rel, str(entry.get("drillId") or uid), entry, bucket)
+        for dep in (u.get("stage4Transfer") or {}).get("fsrsDeposits") or []:
+            for vi, var in enumerate(dep.get("variants") or []):
+                check_v10_choice_diag(
+                    f_rel, f"{uid}:{dep.get('cardId', 'card')}:v{vi}",
+                    var.get("options") or [], int(var.get("correctIndex", -1)),
+                    var.get("distractorDiagnoses") or [], bucket,
+                )
+
+        if len(bucket) >= 4:
+            uniq_ratio = len(set(bucket)) / len(bucket)
+            if uniq_ratio < 0.85:
+                r_v10_diag.add_hit(
+                    f_rel, uid, f"单讲 diagnosisZh 唯一率 {uniq_ratio*100:.1f}% < 85% ({len(set(bucket))}/{len(bucket)})"
+                )
+
+    for vr in v10_collected["roots"]:
+        fam = vr["family"]
+        rid = str(fam.get("rootId") or "?")
+        bucket = []
+        for entry in fam.get("tieredDrills") or []:
+            check_v10_drill_diag(vr["file"], str(entry.get("drillId") or rid), entry, bucket)
+        for vi, var in enumerate((fam.get("fsrsDeposit") or {}).get("variants") or []):
+            check_v10_choice_diag(
+                vr["file"], f"{rid}:v{vi}", var.get("options") or [], int(var.get("correctIndex", -1)),
+                var.get("distractorDiagnoses") or [], bucket,
+            )
+        if len(bucket) >= 4:
+            uniq_ratio = len(set(bucket)) / len(bucket)
+            if uniq_ratio < 0.85:
+                r_v10_diag.add_hit(vr["file"], rid, f"词根族 diagnosisZh 唯一率 {uniq_ratio*100:.1f}% < 85%")
+
+    # Guard 2: Zero dangling truncated subordinate clauses (`当...时。` / `讨论...时。`) across all V10 + curriculum/drill packs
+    dangling_pack_count = 0
+    for pk_name, (pk_path, pk_data) in sorted(packs.items()):
+        if pk_name == "lookup_dict.json":
+            continue
+        dangling_pack_count += 1
+        pk_rel = rel_path(pk_path)
+        for j_path, matched_cl, full_str in find_dangling_subordinate_clauses(pk_data):
+            r_v10_diag.add_hit(
+                pk_rel,
+                j_path,
+                f"疑似截断的残缺从句 {matched_cl!r}: {full_str[:90]!r}",
+            )
+
+    r_v10_diag.total_count = v10_diag_checked
+    r_v10_diag.hit_count = len(r_v10_diag.hits)
+    r_v10_diag.passed = r_v10_diag.hit_count == 0
+    r_v10_diag.summary_note = (
+        f"核查 {v10_diag_checked} 道 V10 诊断选择题与 {dangling_pack_count} 个课程/题库 JSON 包完整句法，违规 {r_v10_diag.hit_count} 处"
+    )
+    reports.append(r_v10_diag)
+
+    # -------------------------------------------------------------------------
+    # 30. L-V10-INTERLEAVE: Branch Interleaving (max 2 consecutive) & Short Function-Word Leak Guard
+    # -------------------------------------------------------------------------
+    r_v10_inter = RuleReport(
+        "L-V10-INTERLEAVE",
+        "V10 Stage 3 跨切片混排（覆盖 ≥2 branchTag、连续同分支 ≤2）与短功能词（a/the/to/is）防泄题扫描",
+        "100% 混排达标且 0 短答案词泄露",
+    )
+    v10_inter_checked = 0
+
+    for vu in v10_collected["units"]:
+        v10_inter_checked += 1
+        u = vu["unit"]
+        uid = str(u.get("unitId") or "?")
+        f_rel = vu["file"]
+        slices = (u.get("stage2Mechanism") or {}).get("slices") or []
+        s3_entries = u.get("stage3Drills") or []
+        tags = [str(e.get("branchTag") or "").strip() for e in s3_entries]
+        if len(slices) >= 2 and len(s3_entries) >= 3:
+            if len({t for t in tags if t}) < 2:
+                r_v10_inter.add_hit(f_rel, uid, f"Stage 3 未做跨分支混排，branchTag 仅覆盖: {sorted(set(tags))}")
+            run_len = 0
+            prev_t = ""
+            for t in tags:
+                if t and t == prev_t:
+                    run_len += 1
+                    if run_len > 2:
+                        r_v10_inter.add_hit(f_rel, uid, f"Stage 3 连续 >2 题停留在同一 branchTag={t!r}")
+                        break
+                else:
+                    prev_t = t
+                    run_len = 1
+
+    for vd in v10_collected["drills"]:
+        drill = vd["drill"]
+        kind = drill.get("kind")
+        hint_text = ""
+        short_targets: List[str] = []
+        if kind == "guided_listening_cloze":
+            hint_text = str(drill.get("grammarTip") or "")
+            short_targets = [str(a).strip().lower() for a in (drill.get("answers") or [])]
+        elif kind == "sentence_dictation":
+            hint_text = str(drill.get("phoneticTip") or "")
+            short_targets = [str(a).strip().lower() for a in (drill.get("expectedWords") or [])]
+        elif kind == "spot_and_fix":
+            hint_text = str(drill.get("grammarHint") or "")
+            short_targets = [str(a).strip().lower() for a in (drill.get("acceptedFixes") or [])]
+
+        if hint_text:
+            for sw in short_targets:
+                if sw in V10_SHORT_FUNCTION_WORDS:
+                    v10_inter_checked += 1
+                    leak_pat = re.compile(
+                        r"(?:填|用|写|改为|答案[是为]?|['\"`“‘])\s*" + re.escape(sw) + r"(?![a-z])",
+                        re.IGNORECASE,
+                    )
+                    if leak_pat.search(hint_text):
+                        r_v10_inter.add_hit(vd["file"], vd["drillId"], f"提示文案直接泄露短功能答案词 {sw!r}: {hint_text[:60]}")
+
+    r_v10_inter.total_count = v10_inter_checked
+    r_v10_inter.hit_count = len(r_v10_inter.hits)
+    r_v10_inter.passed = r_v10_inter.hit_count == 0
+    r_v10_inter.summary_note = f"核查 {v10_inter_checked} 项混排与短词防泄题约束，违规 {r_v10_inter.hit_count} 处"
+    reports.append(r_v10_inter)
+
+    # -------------------------------------------------------------------------
+    # 31. L-V10-DRILL-ALIGN: IELTS Drill Alignment & 100% Verbatim Highlight/Surgery Span Hit
+    # -------------------------------------------------------------------------
+    r_v10_align = RuleReport(
+        "L-V10-DRILL-ALIGN",
+        "V10 题型考纲对齐（Stage 4 零阻塞长篇冲刺、IR07 锁序、Task 1 skillLabel）及慢镜头/升格卡片段 100% 原文命中",
+        "0 错配题型、0 脱靶高亮或手术片段",
+    )
+    v10_align_checked = 0
+
+    for vu in v10_collected["units"]:
+        v10_align_checked += 1
+        u = vu["unit"]
+        uid = str(u.get("unitId") or "?")
+        f_rel = vu["file"]
+        s2 = u.get("stage2Mechanism") or {}
+
+        we = s2.get("workedExample")
+        if isinstance(we, dict):
+            combined = f"{we.get('contextPassageOrTranscript', '')}\n{we.get('questionStem', '')}"
+            for sti, st in enumerate(we.get("steps") or []):
+                for hi, hl in enumerate(st.get("focusHighlights") or []):
+                    v10_align_checked += 1
+                    htxt = str(hl.get("text") or "")
+                    if not htxt or htxt not in combined:
+                        r_v10_align.add_hit(f_rel, f"{uid}:we:step{sti}:hl{hi}", f"WorkedExample 高亮脱靶: {htxt!r}")
+
+        bac = s2.get("beforeAfterCritique")
+        if isinstance(bac, dict):
+            d_before = str(bac.get("draftBefore") or "")
+            d_after = str(bac.get("draftAfter") or "")
+            for pi, pt in enumerate(bac.get("surgeryPoints") or []):
+                v10_align_checked += 1
+                f_span = str(pt.get("flawedSpan") or "")
+                f_occ = int(pt.get("occurrence") or 1)
+                u_span = str(pt.get("upgradedSpan") or "")
+                u_occ = int(pt.get("upgradedOccurrence") or 1)
+                if not has_exact_nth_occurrence(d_before, f_span, f_occ):
+                    r_v10_align.add_hit(f_rel, f"{uid}:critique:p{pi}", f"flawedSpan (occ={f_occ}) 未在 draftBefore 命中: {f_span!r}")
+                if not has_exact_nth_occurrence(d_after, u_span, u_occ):
+                    r_v10_align.add_hit(f_rel, f"{uid}:critique:p{pi}", f"upgradedSpan (occ={u_occ}) 未在 draftAfter 命中: {u_span!r}")
+
+        if uid.startswith("SP"):
+            for e in u.get("stage3Drills") or []:
+                if (e.get("drill") or {}).get("kind") == "mcq_single":
+                    r_v10_align.add_hit(f_rel, f"{uid}:{e.get('drillId')}", "SP01~SP04 Stage 3 禁用错拼词四选一 mcq_single (P1-02)")
+
+        if uid == "IR07":
+            for e in [*(u.get("stage3Drills") or []), *((u.get("stage4Transfer") or {}).get("transferDrills") or [])]:
+                dr = e.get("drill") or {}
+                if dr.get("kind") == "matching" and not dr.get("preserveOptionOrder"):
+                    r_v10_align.add_hit(f_rel, f"IR07:{e.get('drillId')}", "IR07 段落配对必须设置 preserveOptionOrder=True (P0-10)")
+
+        if uid in {"IW01", "IW02", "IW03", "IW04", "IW05"}:
+            for e in [*(u.get("stage3Drills") or []), *((u.get("stage4Transfer") or {}).get("transferDrills") or [])]:
+                dr = e.get("drill") or {}
+                if dr.get("kind") == "causal_chain_builder" and not str(dr.get("skillLabel") or "").strip():
+                    r_v10_align.add_hit(f_rel, f"{uid}:{e.get('drillId')}", "Task 1 causal_chain_builder 必须配置非因果 skillLabel (P1-04)")
+
+        for e in (u.get("stage4Transfer") or {}).get("transferDrills") or []:
+            dr = e.get("drill") or {}
+            if dr.get("kind") == "reading_endurance_sprint":
+                r_v10_align.add_hit(f_rel, f"{uid}:{e.get('drillId')}", "课内 Stage 4 严禁内嵌 20 分钟 reading_endurance_sprint (P1-03)")
+
+    r_v10_align.total_count = v10_align_checked
+    r_v10_align.hit_count = len(r_v10_align.hits)
+    r_v10_align.passed = r_v10_align.hit_count == 0
+    r_v10_align.summary_note = f"核查 {v10_align_checked} 项题型对齐与原文定位锚点，违规 {r_v10_align.hit_count} 处"
+    reports.append(r_v10_align)
+
+    # -------------------------------------------------------------------------
+    # 32. L-V10-AUDIO: V10 AudioSpriteRef Physical Cue Integrity & Audio Payload Coverage
+    # -------------------------------------------------------------------------
+    r_v10_audio = RuleReport(
+        "L-V10-AUDIO",
+        "V10 听力/辨音/语流/口语题音频完备性及 audioSpriteRef 物理精灵图 cue 100% 真实存在",
+        "100% 有声源且 audioSpriteRef 零悬空",
+    )
+    v10_audio_checked = 0
+    v10_sprite_json_cache: Dict[str, Any] = {}
+
+    def verify_v10_sprite_ref(file_rel: str, item_label: str, ref: Dict[str, Any]) -> bool:
+        st_id = str(ref.get("stageId") or "").strip()
+        ls_id = str(ref.get("lessonId") or "").strip()
+        s_idx = ref.get("sourceDrillIndex")
+        if not st_id or not ls_id or not isinstance(s_idx, int) or s_idx < 0:
+            r_v10_audio.add_hit(file_rel, item_label, f"非法 audioSpriteRef 结构: {ref}")
+            return False
+        sp_json = audio_dir / st_id / f"{ls_id}.json"
+        key = str(sp_json)
+        if not sp_json.exists():
+            r_v10_audio.add_hit(file_rel, item_label, f"audioSpriteRef 指向不存在的 Sprite JSON: {st_id}/{ls_id}.json")
+            return False
+        if key not in v10_sprite_json_cache:
+            v10_sprite_json_cache[key] = json.loads(sp_json.read_text(encoding="utf-8"))
+        meta = v10_sprite_json_cache[key]
+        audio_file = str(meta.get("audioFile") or "")
+        if not audio_file or not (sp_json.parent / audio_file).exists():
+            r_v10_audio.add_hit(file_rel, item_label, f"Sprite 缺少对应物理音频文件: {audio_file!r}")
+            return False
+        cues = meta.get("cues") or []
+        if not any(c.get("drillIndex") == s_idx for c in cues):
+            r_v10_audio.add_hit(file_rel, item_label, f"{st_id}/{ls_id}.json 中不存在 drillIndex={s_idx} 的 cue")
+            return False
+        return True
+
+    for vu in v10_collected["units"]:
+        u = vu["unit"]
+        uid = str(u.get("unitId") or "?")
+        f_rel = vu["file"]
+        we = (u.get("stage2Mechanism") or {}).get("workedExample")
+        if isinstance(we, dict):
+            if isinstance(we.get("audioSpriteRef"), dict):
+                v10_audio_checked += 1
+                verify_v10_sprite_ref(f_rel, f"{uid}:workedExample", we["audioSpriteRef"])
+            elif we.get("modality") == "listening":
+                v10_audio_checked += 1
+                if not (we.get("audioScript") or str(we.get("speakText") or "").strip()):
+                    r_v10_audio.add_hit(f_rel, f"{uid}:workedExample", "听力慢镜头缺少 audioSpriteRef / audioScript / speakText")
+
+    for vd in v10_collected["drills"]:
+        entry = vd["entry"]
+        drill = vd["drill"]
+        uid = vd["unitId"]
+        did = vd["drillId"]
+        f_rel = vd["file"]
+        ref = entry.get("audioSpriteRef")
+        has_valid_ref = False
+        if isinstance(ref, dict):
+            v10_audio_checked += 1
+            has_valid_ref = verify_v10_sprite_ref(f_rel, did, ref)
+
+        needs_audio = (
+            uid.startswith(("IL", "IS"))
+            or (uid.startswith("P") and uid != "PM00")
+            or drill.get("kind") in {
+                "minimal_pair",
+                "sentence_dictation",
+                "guided_listening_cloze",
+                "map_labelling",
+                "speaking_short_shadow",
+                "speaking_cue_response",
+            }
+            or (drill.get("kind") == "gap_completion" and drill.get("source") == "listening")
+        )
+        if needs_audio and not has_valid_ref:
+            v10_audio_checked += 1
+            has_inline_audio = bool(
+                drill.get("audioScript")
+                or str(drill.get("speakText") or "").strip()
+                or drill.get("shortSentences")
+                or str(drill.get("promptEn") or "").strip()
+                or drill.get("items")
+            )
+            if not has_inline_audio:
+                r_v10_audio.add_hit(f_rel, did, "有声练习缺少 audioSpriteRef 或内联语音字段")
+
+    for vg in v10_collected["pairGroups"]:
+        grp = vg["group"]
+        gid = str(grp.get("groupId") or "?")
+        for ii, it in enumerate(grp.get("items") or []):
+            v10_audio_checked += 1
+            if str(it.get("tier") or "word") in {"phrase", "sentence"} and not str(it.get("speakSentence") or it.get("wordA") or "").strip():
+                r_v10_audio.add_hit(vg["file"], f"{gid}:item{ii}", "短语/整句辨音缺少可朗读文本")
+
+    r_v10_audio.total_count = v10_audio_checked
+    r_v10_audio.hit_count = len(r_v10_audio.hits)
+    r_v10_audio.passed = r_v10_audio.hit_count == 0
+    r_v10_audio.summary_note = f"核查 {v10_audio_checked} 项 V10 音频指针与发声载荷，违规 {r_v10_audio.hit_count} 处"
+    reports.append(r_v10_audio)
+
     return reports
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="IELTS Pilot V8 Content, Copyright & Atom Integrity Linter")
+    parser = argparse.ArgumentParser(description="IELTS Pilot V8/V10 Content, Copyright & Atom Integrity Linter")
     parser.add_argument("--warn-only", action="store_true")
     parser.add_argument("--max-hits", type=int, default=10)
     parser.add_argument("--rules", type=str, default="")
+    parser.add_argument(
+        "--strict-78",
+        action="store_true",
+        help="Require all 78 V10 mastery units, 45 root families, and 14 minimal-pair groups (enabled by default)",
+    )
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="Allow partial V10 unit/root/pair counts during shard authoring",
+    )
     args = parser.parse_args()
 
+    allow_partial = bool(args.allow_partial or os.environ.get("V10_ALLOW_PARTIAL") == "1")
+    strict_78 = bool(args.strict_78 or os.environ.get("V10_STRICT_78") == "1" or not allow_partial)
     selected = {r.strip().upper() for r in args.rules.split(",") if r.strip()} if args.rules else None
-    reports = run_all_rules()
+    reports = run_all_rules(strict_78=strict_78)
 
     print("=" * 92)
     print(f"IELTS Pilot V8 全量 {len(reports)} 条内容与合规校验规则报告")

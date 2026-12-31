@@ -11,6 +11,7 @@ export const CausalChainDrill: React.FC<DrillComponentProps<'causal_chain_builde
   drillIndex,
   lessonId,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const [filledSlots, setFilledSlots] = useState<Record<number, string>>({});
@@ -80,11 +81,15 @@ export const CausalChainDrill: React.FC<DrillComponentProps<'causal_chain_builde
     onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true });
   };
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5';
+
   return (
-    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
+    <div data-no-context-ai={!isLocked ? 'true' : undefined} className={outerCls}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
-          微练 {drillIndex + 1} · 搭梯子因果链造句（{drill.theme}）
+          微练 {drillIndex + 1} · {drill.skillLabel || '因果逻辑链'}（{drill.theme}）
         </span>
         <button
           type="button"

@@ -10,7 +10,9 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
   drill,
   drillIndex,
   lessonId,
+  audioSpriteRef,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const [inputs, setInputs] = useState<Record<number, string>>({});
@@ -78,8 +80,12 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
     onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
   };
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5';
+
   return (
-    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
+    <div data-no-context-ai={!locked ? 'true' : undefined} className={outerCls}>
       <div className="space-y-3">
         <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · 连读语流逐句精听挖空
@@ -87,6 +93,7 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
         <DrillAudioBar
           lessonId={lessonId}
           drillIndex={drillIndex}
+          audioSpriteRef={audioSpriteRef}
           speakText={drill.speakText}
           primaryLabel="播放精听语流"
           allowTranscriptReveal={locked}

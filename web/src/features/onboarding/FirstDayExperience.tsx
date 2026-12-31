@@ -175,6 +175,13 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
 
   const activeTrack = getTrackDescriptor(activeTrackId);
   const pureEnglishMode = activeTrackId === 'general';
+  const [labTracksOpen, setLabTracksOpen] = useState(activeTrackId !== 'ielts');
+
+  useEffect(() => {
+    if (activeTrackId !== 'ielts') {
+      setLabTracksOpen(true);
+    }
+  }, [activeTrackId]);
 
   const handleSelectTrack = (nextTrack: BenchmarkTrackId) => {
     setActiveTrackId(nextTrack);
@@ -574,39 +581,88 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
               </div>
             </div>
 
-            {/* 1. Learning Direction (4 Tracks) */}
-            <div className="space-y-2">
+            {/* 1. Learning Direction (Primary IELTS + Controlled <details> Lab Tracks) */}
+            <div className="space-y-2.5">
               <div className="text-sm font-semibold text-[var(--ink-primary)]">
                 1. 选学习方向（词库与记忆进度跨标尺 100% 共享）
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-sm">
-                {orderedTracks.map((td) => {
-                  const selected = activeTrackId === td.trackId;
-                  const subtitle =
-                    td.trackId === 'general' ? '日常与职场 · 无考期' : td.titleZh;
-                  return (
+              {(() => {
+                const ieltsTd =
+                  orderedTracks.find((t) => t.trackId === 'ielts') ||
+                  getTrackDescriptor('ielts');
+                const labTracks = orderedTracks.filter((t) => t.trackId !== 'ielts');
+                const ieltsSelected = activeTrackId === 'ielts';
+                return (
+                  <div className="space-y-2 text-sm">
                     <button
-                      key={td.trackId}
                       type="button"
-                      data-onboarding-track-btn={td.trackId}
-                      onClick={() => handleSelectTrack(td.trackId)}
-                      className={`p-3.5 rounded-[10px] border text-left transition ${
-                        selected
+                      data-onboarding-track-btn="ielts"
+                      onClick={() => handleSelectTrack('ielts')}
+                      className={`w-full p-3.5 rounded-[10px] border text-left transition ${
+                        ieltsSelected
                           ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
                           : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-inset)]/60 text-[var(--ink-primary)]'
                       }`}
                     >
-                      <div className="font-semibold">{td.navLabelZh}</div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold">{ieltsTd.navLabelZh}</span>
+                        <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+                          主航道
+                        </span>
+                      </div>
                       <div
                         className="text-xs text-[var(--ink-secondary)] mt-0.5 line-clamp-1"
-                        title={subtitle}
+                        title="52 讲全科深度方法与实战体系"
                       >
-                        {subtitle}
+                        52 讲全科深度方法与实战体系
                       </div>
                     </button>
-                  );
-                })}
-              </div>
+
+                    <details
+                      data-onboarding-lab-tracks="true"
+                      open={labTracksOpen}
+                      onToggle={(e) => setLabTracksOpen(e.currentTarget.open)}
+                      className="group rounded-[10px] bg-[var(--surface-inset)] px-3.5 py-2.5"
+                    >
+                      <summary className="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-secondary)] select-none [&::-webkit-details-marker]:hidden">
+                        <span>其他实战标尺预览（综合实用 / 四级 / 六级）</span>
+                        <ChevronDown
+                          className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="pt-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        {labTracks.map((td) => {
+                          const selected = activeTrackId === td.trackId;
+                          const subtitle =
+                            td.trackId === 'general' ? '日常与职场 · 无考期' : td.titleZh;
+                          return (
+                            <button
+                              key={td.trackId}
+                              type="button"
+                              data-onboarding-track-btn={td.trackId}
+                              onClick={() => handleSelectTrack(td.trackId)}
+                              className={`p-3 rounded-[10px] border text-left transition ${
+                                selected
+                                  ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
+                                  : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] text-[var(--ink-primary)]'
+                              }`}
+                            >
+                              <div className="font-semibold">{td.navLabelZh}</div>
+                              <div
+                                className="text-xs text-[var(--ink-secondary)] mt-0.5 line-clamp-1"
+                                title={subtitle}
+                              >
+                                {subtitle}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </details>
+                  </div>
+                );
+              })()}
             </div>
 
             {/* 2. Daily Focus Duration */}

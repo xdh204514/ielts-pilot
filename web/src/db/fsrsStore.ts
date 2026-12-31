@@ -444,6 +444,118 @@ export async function enrollClinicRuleCards(params: {
   return createdCount;
 }
 
+/**
+ * V10 Stage 4 Rule/Root Variant Consolidation (`P0-05`):
+ * Enrolls multi-variant rule/root cards into FSRS and hot-upgrades existing same-`cardId`
+ * cards in place without overwriting `due / stability / reps / lapses / consecutiveWrongCount`.
+ */
+export interface MasteryRuleDepositInput {
+  cardId: string;
+  cardType?: 'rule' | 'root';
+  ruleTitleZh: string;
+  coreFormula: string;
+  pitfallSummaryZh: string;
+  variants: NonNullable<CardSnapshot['conceptVariants']>;
+  remediationRoute: NonNullable<CardSnapshot['remediationRoute']>;
+}
+
+export async function enrollMasteryRuleVariants(params: {
+  atomId: string;
+  badgeTitle: string;
+  deposits: readonly MasteryRuleDepositInput[];
+}): Promise<{ createdCount: number; upgradedCount: number }> {
+  let createdCount = 0;
+  let upgradedCount = 0;
+
+  for (const dep of params.deposits) {
+    const type: 'rule' | 'root' =
+      dep.cardType || (dep.cardId.startsWith('root:') ? 'root' : 'rule');
+    const cardId = makeFsrsCardId(type, dep.cardId);
+    const itemId = cardId.slice(type.length + 1);
+    const v0 = dep.variants[0];
+    const clonedVariants = dep.variants.map((v) => ({
+      ...v,
+      options: [...v.options],
+      ...(v.distractorDiagnoses
+        ? { distractorDiagnoses: v.distractorDiagnoses.map((d) => ({ ...d })) }
+        : {}),
+    }));
+    const clonedRoute = { ...dep.remediationRoute };
+    const detailText = `${dep.coreFormula}｜避坑：${dep.pitfallSummaryZh}`;
+
+    const existing =
+      (await db.fsrsCards.get(cardId)) ||
+      (await db.fsrsCards
+        .where('[cardType+itemId]')
+        .equals([type, itemId])
+        .first());
+
+    if (existing) {
+      const upgraded: FsrsCardRecord = {
+        ...existing,
+        headword:
+          existing.headword ||
+          normalizeFsrsHeadword(dep.ruleTitleZh, v0?.options?.[v0.correctIndex]),
+        updatedAt: nextMonotonicTimestamp(existing.updatedAt),
+        snapshot: {
+          ...existing.snapshot,
+          word: dep.ruleTitleZh || existing.snapshot.word,
+          atomId: params.atomId,
+          conceptBadge: params.badgeTitle || existing.snapshot.conceptBadge,
+          headline: dep.ruleTitleZh || existing.snapshot.headline,
+          detail: detailText,
+          ...(v0
+            ? {
+                prompt: v0.question,
+                answers: [v0.options[v0.correctIndex] || v0.options[0] || dep.coreFormula],
+                question: v0.question,
+                options: [...v0.options],
+                correctIndex: v0.correctIndex,
+                why: v0.whyCorrectZh,
+                exampleSentence: v0.exampleSentence ?? existing.snapshot.exampleSentence,
+                exampleZh: v0.exampleZh ?? existing.snapshot.exampleZh,
+              }
+            : {}),
+          conceptVariants: clonedVariants,
+          remediationRoute: clonedRoute,
+        },
+      };
+      await db.fsrsCards.put(upgraded);
+      upgradedCount++;
+      continue;
+    }
+
+    const fresh = serializeEmptyFsrsCard({
+      cardId,
+      itemId,
+      source: params.badgeTitle,
+      cardType: type,
+      snapshot: {
+        word: dep.ruleTitleZh,
+        cardKind: type,
+        prompt: v0?.question || dep.ruleTitleZh,
+        answers: [v0?.options?.[v0.correctIndex] || v0?.options?.[0] || dep.coreFormula],
+        atomId: params.atomId,
+        conceptBadge: params.badgeTitle,
+        headline: dep.ruleTitleZh,
+        detail: detailText,
+        question: v0?.question,
+        options: v0 ? [...v0.options] : undefined,
+        correctIndex: v0?.correctIndex,
+        why: v0?.whyCorrectZh,
+        exampleSentence: v0?.exampleSentence,
+        exampleZh: v0?.exampleZh,
+        conceptVariants: clonedVariants,
+        remediationRoute: clonedRoute,
+      },
+    });
+    await db.fsrsCards.put(fresh);
+    createdCount++;
+  }
+
+  return { createdCount, upgradedCount };
+}
+
 /** Indexed due query (strictly avoids full-table scan per Guardrails §2.3) */
 export async function getDueFsrsStats(nowMs: number = Date.now()): Promise<{
   total: number;

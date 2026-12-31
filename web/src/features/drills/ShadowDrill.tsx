@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Info, Mic, Square, Volume2 } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
+import { analyzeAudioBlobVad } from '../../engine/acousticVad';
 import { playPronunciation } from '../../engine/audioEngine';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
 import { useAudioRecorder } from '../../engine/useAudioRecorder';
@@ -12,6 +13,7 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
   drillIndex,
   lessonId,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const { targetRecordSec, minRequiredSec } = useMemo(
@@ -40,36 +42,59 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
   } = useAudioRecorder({
     itemKey,
     maxSeconds: targetRecordSec,
-    onRecorded: ({ durationSec: durSec }) => {
-      const nextAttempts = attemptsRef.current + 1;
-      attemptsRef.current = nextAttempts;
+    onRecorded: ({ blob, durationSec: durSec, vadMetrics }) => {
+      void (async () => {
+        const nextAttempts = attemptsRef.current + 1;
+        attemptsRef.current = nextAttempts;
 
-      // B3: Require >= 60% of estimated speaking duration at 2.5 words/sec
-      if (durSec < minRequiredSec) {
-        playErrorThud();
-        setFinalState('too_short');
-        setStatusMessage(
-          `录音仅 ${durSec}s，未达到完整读出短句的最小时长（${minRequiredSec}s），请重录完整句子`
-        );
+        // B3: Require >= 60% of estimated speaking duration at 2.5 words/sec
+        if (durSec < minRequiredSec) {
+          playErrorThud();
+          setFinalState('too_short');
+          setStatusMessage(
+            `录音仅 ${durSec}s，未达到完整读出短句的最小时长（${minRequiredSec}s），请重录完整句子`
+          );
+          onResult({
+            correct: false,
+            attempts: nextAttempts,
+            hintsUsed: 0,
+            revealed: false,
+          });
+          return;
+        }
+
+        const analyzedVad = await analyzeAudioBlobVad(blob, {
+          fallbackMetrics: vadMetrics,
+          fallbackDurationSec: durSec,
+        });
+        if (analyzedVad.voicedRatio < 0.25) {
+          playErrorThud();
+          setFinalState('too_short');
+          setStatusMessage(
+            `检测到录音发声占比仅 ${Math.round(
+              analyzedVad.voicedRatio * 100
+            )}%（低于 25% 有效开口阈值），请出声朗读后重录，或点击无麦跳过`
+          );
+          onResult({
+            correct: false,
+            attempts: nextAttempts,
+            hintsUsed: 0,
+            revealed: false,
+          });
+          return;
+        }
+
+        // Pure in-memory transient playback: NEVER write ephemeral shadow-reading takes to IndexedDB!
+        playSuccessDing();
+        setFinalState('solved');
+        setStatusMessage(`跟读录音已就绪（${durSec}s，仅内存临时回听，不写入本地数据库）`);
         onResult({
-          correct: false,
+          correct: true,
           attempts: nextAttempts,
           hintsUsed: 0,
           revealed: false,
         });
-        return;
-      }
-
-      // Pure in-memory transient playback: NEVER write ephemeral shadow-reading takes to IndexedDB!
-      playSuccessDing();
-      setFinalState('solved');
-      setStatusMessage(`跟读录音已就绪（${durSec}s，仅内存临时回听，不写入本地数据库）`);
-      onResult({
-        correct: true,
-        attempts: nextAttempts,
-        hintsUsed: 0,
-        revealed: false,
-      });
+      })();
     },
   });
 
@@ -96,8 +121,12 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
     }
   };
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5';
+
   return (
-    <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] space-y-5">
+    <div className={outerCls}>
       <div>
         <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · 自然口语短句跟读开口（至少录满 {minRequiredSec}s）

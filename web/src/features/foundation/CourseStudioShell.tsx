@@ -64,7 +64,7 @@ export const FOUNDATION_STUDIOS: readonly FoundationCourseMeta[] = [
     groupTitle: '语音与拼写',
     icon: 'headphones',
     title: '语音与拼写工坊',
-    desc: '14 组易混音与音节重音规律、L1.1 真实语流连读弱读微课与 3 组通用拼写规律',
+    desc: '三级语境易混音与音节重音规律、四阶真实语流连读弱读课与构词拼写派生课',
     tag: '听说拼写底座',
     highlight: true,
   },
@@ -75,8 +75,8 @@ export const FOUNDATION_STUDIOS: readonly FoundationCourseMeta[] = [
     groupTitle: '句法与输出',
     icon: 'layers',
     title: '语法骨架与纠错工坊',
-    desc: '12 讲句法骨架体系微课深度融合 5 组 35 道中式病句课后通关实战检',
-    tag: '骨架 + 实战检',
+    desc: '四阶句法骨架与中式病句排雷体系课（错因精诊断 · 找错快改 · 综合迁移沉淀）',
+    tag: '四阶语法闭环',
     highlight: true,
   },
   {
@@ -121,7 +121,7 @@ export const FOUNDATION_COURSE_GROUPS: readonly FoundationCourseGroupMeta[] = [
     id: 'grammar_group',
     index: '03',
     title: '句法与句子输出',
-    subtitle: '学透 12 讲句法骨架与课后病句实战检，衔接 80 句主动造句与 100 句长难句拆解',
+    subtitle: '学透四阶句法骨架与中式病句排雷机制，无缝衔接 80 句主动造句与 100 句长难句拆解',
     courses: [FOUNDATION_STUDIOS[2], FOUNDATION_STUDIOS[3]],
   },
   {

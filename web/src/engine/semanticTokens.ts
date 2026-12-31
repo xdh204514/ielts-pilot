@@ -98,3 +98,23 @@ export function formatUnifiedTopicLabel(tag?: string): string {
   if (!tag) return '综合话题';
   return UNIFIED_TOPIC_LABELS[tag as UnifiedTopicTag] || tag;
 }
+
+export type HighlightRole = 'subject' | 'verb' | 'object' | 'modifier' | 'signal';
+
+/**
+ * Editorial Studio restrained inline syntax/focus highlight tokens (`P1-11`).
+ * Uses subtle hairline/underline accents and `--surface-inset` / `--brand-subtle` washes
+ * with zero legacy `*-50` pastel card backgrounds.
+ */
+export const HIGHLIGHT_ROLE_CLS: Record<HighlightRole, string> = {
+  subject:
+    'bg-[var(--brand-subtle)] text-[var(--ink-primary)] border-b-2 border-[var(--brand-text)]',
+  verb:
+    'bg-[var(--status-success)]/12 text-[var(--ink-primary)] border-b-2 border-[var(--status-success)] font-medium',
+  object:
+    'bg-[var(--ai-accent)]/10 text-[var(--ink-primary)] border-b border-[var(--ai-accent)]',
+  modifier:
+    'bg-[var(--surface-inset)] text-[var(--ink-secondary)] border-b border-[var(--border-strong)]',
+  signal:
+    'bg-[var(--status-danger)]/10 text-[var(--ink-primary)] border-b-2 border-[var(--status-danger)] font-medium',
+};

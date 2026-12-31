@@ -37,7 +37,6 @@ import {
   enrollUnitToFsrs,
   hydrateProfileV9Defaults,
   loadV8IeltsDrills,
-  loadV8IeltsGuides,
   loadV8TrackPack,
   recordItemOutcome,
   recordMistakeEvent,
@@ -45,6 +44,8 @@ import {
 } from '../../db/db';
 import { playPronunciation } from '../../engine/audioEngine';
 import { getCatProfileCefrLabel } from '../../engine/catPlacementEngine';
+import type { MasteryStageIndex } from '../../engine/courseCatalogResolver';
+import type { V10CourseCatalogIndex } from '../../types/v10MasterySchema';
 import {
   ALL_TRACK_DESCRIPTORS,
   getTrackDescriptor,
@@ -318,6 +319,9 @@ export interface BenchmarkArenaHubProps {
   skill: BenchmarkSkillTabId;
   /** Genuinely consumed from `#/benchmark/:trackId/:skill?drillId=...` */
   drillId?: string;
+  /** V10 canonical course unit & stage query params (`?unit=IL01&stage=2`) */
+  unit?: string;
+  stage?: MasteryStageIndex;
   profile?: UserProfileRecord;
   useSoftKeyboard: boolean;
   externalKeyboardDetected?: boolean;
@@ -517,6 +521,8 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
   trackId = 'ielts',
   skill,
   drillId,
+  unit,
+  stage,
   profile,
   useSoftKeyboard,
   externalKeyboardDetected = false,
@@ -539,6 +545,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
   const [guidesPack, setGuidesPack] = useState<V8IeltsGuidesPack | null>(
     initialGuidesPack ?? null
   );
+  const [catalogIndex, setCatalogIndex] = useState<V10CourseCatalogIndex | null>(null);
   const [drillsPack, setDrillsPack] = useState<V8IeltsDrillsPack | null>(
     initialDrillsPack ?? null
   );
@@ -553,6 +560,13 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
   );
 
   const [skillMode, setSkillMode] = useState<SkillMode>(() => (drillId ? 'drills' : 'course'));
+  const [labTracksOpen, setLabTracksOpen] = useState(track.trackId !== 'ielts');
+
+  useEffect(() => {
+    if (track.trackId !== 'ielts') {
+      setLabTracksOpen(true);
+    }
+  }, [track.trackId]);
   const [courseLessonId, setCourseLessonId] = useState<string | undefined>(undefined);
   const [drillKindFilter, setDrillKindFilter] = useState<string>('all');
   const [drillLessonFilter, setDrillLessonFilter] = useState<string>('all');
@@ -611,9 +625,12 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
 
     let alive = true;
     if (!initialGuidesPack) {
-      void loadV8IeltsGuides().then((g) => {
-        if (alive) setGuidesPack(g);
-      });
+      void import('../../db/masteryCourseLoader')
+        .then((m) => m.loadV10CourseCatalogIndex())
+        .then((idx) => {
+          if (alive) setCatalogIndex(idx);
+        })
+        .catch(() => {});
     }
     if (!initialDrillsPack) {
       void loadV8IeltsDrills().then((d) => {
@@ -719,6 +736,12 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
     setSpeakingSubMode(undefined);
   }, [skill, track.trackId]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    if (unit && track.trackId === 'ielts' && !drillId) {
+      setSkillMode('course');
+    }
+  }, [drillId, track.trackId, unit]);
+
   // Genuine consumption of `route.drillId`: auto-switch to target skill / subtab & focus the exact drill!
   useEffect(() => {
     if (!drillId) {
@@ -789,9 +812,13 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
 
   const currentLectureCount = useMemo(() => {
     if (!isIeltsRealSkill(skill)) return 0;
+    const catUnits = (catalogIndex?.entries || []).filter(
+      (e) => e.packKey === `ielts_${skill}_course`
+    );
+    if (catUnits.length > 0) return catUnits.length;
     const ids = uniqueLessonIds(currentGuides);
     return ids.length > 0 ? ids.length : FALLBACK_LECTURE_COUNTS[skill];
-  }, [skill, currentGuides]);
+  }, [catalogIndex, currentGuides, skill]);
 
   const currentDrillCount = !isIeltsRealSkill(skill)
     ? 0
@@ -893,10 +920,27 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
       { guidesDone: number; guidesTotal: number; drillsDone: number; drillsTotal: number }
     >;
     for (const s of skills) {
-      const gCards = guidesPack?.skillGuides[s] || [];
-      const lessonIds = uniqueLessonIds(gCards);
-      const guidesTotal = lessonIds.length > 0 ? lessonIds.length : FALLBACK_LECTURE_COUNTS[s];
-      const guidesDone = lessonIds.filter((id) => masteredGuideSet.has(id)).length;
+      const catUnits = (catalogIndex?.entries || []).filter(
+        (e) => e.packKey === `ielts_${s}_course`
+      );
+      let guidesTotal: number;
+      let guidesDone: number;
+      if (catUnits.length > 0) {
+        guidesTotal = catUnits.length;
+        guidesDone = catUnits.filter((u) => {
+          const rec = atomStatusMap.get(u.atomId);
+          return (
+            rec?.status === 'mastered' ||
+            rec?.status === 'exempt_by_cat' ||
+            ((rec?.completedStagesMask ?? 0) & 0b1111) === 0b1111
+          );
+        }).length;
+      } else {
+        const gCards = guidesPack?.skillGuides[s] || [];
+        const lessonIds = uniqueLessonIds(gCards);
+        guidesTotal = lessonIds.length > 0 ? lessonIds.length : FALLBACK_LECTURE_COUNTS[s];
+        guidesDone = lessonIds.filter((id) => masteredGuideSet.has(id)).length;
+      }
 
       const dList = drillsPack?.drills[s] || [];
       const drillsTotal = dList.length > 0 ? dList.length : FALLBACK_DRILL_COUNTS[s];
@@ -905,7 +949,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
       result[s] = { guidesDone, guidesTotal, drillsDone, drillsTotal };
     }
     return result;
-  }, [guidesPack, drillsPack, masteredGuideSet, masteredDrillSet]);
+  }, [atomStatusMap, catalogIndex, drillsPack, guidesPack, masteredDrillSet, masteredGuideSet]);
 
   const defaultReadingToMedium =
     (profile?.catProfile?.dimLevels.vocab ?? 0) >= 2 &&
@@ -996,25 +1040,65 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
           </span>
           {onSelectTrack && (
             <div className="inline-flex flex-wrap items-center rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
-              {ALL_TRACK_DESCRIPTORS.map((td) => {
-                const active = td.trackId === track.trackId;
+              {(() => {
+                const ieltsTd =
+                  ALL_TRACK_DESCRIPTORS.find((t) => t.trackId === 'ielts') ||
+                  getTrackDescriptor('ielts');
+                const labTracks = ALL_TRACK_DESCRIPTORS.filter((t) => t.trackId !== 'ielts');
+                const ieltsActive = track.trackId === 'ielts';
                 return (
-                  <button
-                    key={td.trackId}
-                    type="button"
-                    data-benchmark-track-btn={td.trackId}
-                    data-benchmark-track-pill={td.trackId}
-                    onClick={() => onSelectTrack(td.trackId)}
-                    className={`px-2.5 py-1 rounded-[10px] font-medium transition ${
-                      active
-                        ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                    }`}
-                  >
-                    {td.navLabelZh}
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      data-benchmark-track-btn="ielts"
+                      data-benchmark-track-pill="ielts"
+                      onClick={() => onSelectTrack('ielts')}
+                      className={`px-2.5 py-1 rounded-[10px] font-medium transition ${
+                        ieltsActive
+                          ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {ieltsTd.navLabelZh}
+                    </button>
+                    <details
+                      data-benchmark-lab-tracks="true"
+                      open={labTracksOpen}
+                      onToggle={(e) => setLabTracksOpen(e.currentTarget.open)}
+                      className="group inline-flex flex-wrap items-center gap-1"
+                    >
+                      <summary className="cursor-pointer list-none px-2 py-1 rounded-[10px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] font-medium inline-flex items-center gap-1 select-none [&::-webkit-details-marker]:hidden">
+                        <span>其他标尺</span>
+                        <ChevronDown
+                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <span className="inline-flex flex-wrap items-center gap-1">
+                        {labTracks.map((td) => {
+                          const active = td.trackId === track.trackId;
+                          return (
+                            <button
+                              key={td.trackId}
+                              type="button"
+                              data-benchmark-track-btn={td.trackId}
+                              data-benchmark-track-pill={td.trackId}
+                              onClick={() => onSelectTrack(td.trackId)}
+                              className={`px-2.5 py-1 rounded-[10px] font-medium transition ${
+                                active
+                                  ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
+                                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                              }`}
+                            >
+                              {td.navLabelZh}
+                            </button>
+                          );
+                        })}
+                      </span>
+                    </details>
+                  </>
                 );
-              })}
+              })()}
             </div>
           )}
         </div>
@@ -1041,6 +1125,23 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
           </button>
         </div>
       </div>
+
+      {onSelectTrack && track.trackId !== 'ielts' && (
+        <div
+          data-benchmark-preview-banner="true"
+          className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-inset)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]"
+        >
+          <span>当前处于实验室样卷预览，完整四阶深度方法课请切换至雅思实战主航道</span>
+          <button
+            type="button"
+            onClick={() => onSelectTrack('ielts')}
+            className="px-3 py-1.5 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1 transition"
+          >
+            <span>切回雅思实战</span>
+            <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {/* Dynamic Monochrome Segmented Skill Tabs per TrackDescriptor */}
       <div className="overflow-x-auto">
@@ -1898,7 +1999,33 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                 guides={currentGuides}
                 drills={currentDrills}
                 profile={profile}
+                initialUnitId={unit}
+                initialStage={stage}
                 initialLessonId={courseLessonId}
+                externalKeyboardDetected={externalKeyboardDetected}
+                onNavigateBridge={(targetHash) => {
+                  const mBench =
+                    /^#\/benchmark\/ielts\/(listening|reading|writing|speaking)(?:\?(.*))?$/.exec(
+                      targetHash
+                    );
+                  if (mBench) {
+                    const targetSkill = mBench[1] as RealIeltsSkillId;
+                    const qs = new URLSearchParams(mBench[2] || '');
+                    if (!qs.get('unit')) {
+                      if (qs.get('drillId')) {
+                        navigateHash(targetHash);
+                        return;
+                      }
+                      const wantsDrills = qs.get('mode') === 'drills';
+                      triggerJump({
+                        targetSkill,
+                        skillMode: wantsDrills ? 'drills' : 'arena',
+                      });
+                      return;
+                    }
+                  }
+                  navigateHash(targetHash);
+                }}
                 onJumpToLessonDrills={(lessonId) =>
                   triggerJump({
                     targetSkill: skill,

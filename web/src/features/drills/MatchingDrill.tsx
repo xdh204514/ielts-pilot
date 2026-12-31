@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
 import { shuffleArray } from '../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
-import type { DrillResult, ScaffoldedDrill } from '../../types/curriculum';
+import type { AudioSpriteRef, DrillResult, ScaffoldedDrill } from '../../types/curriculum';
 import { DrillAudioBar } from './DrillAudioBar';
 
 type MatchingDrillUnion = Extract<ScaffoldedDrill, { kind: 'matching' | 'matching_headings' }>;
@@ -14,7 +14,9 @@ interface MatchingDrillProps {
   drill: MatchingDrillUnion;
   drillIndex: number;
   lessonId: string;
+  audioSpriteRef?: AudioSpriteRef;
   attemptNumber?: number;
+  deboxed?: boolean;
   onResult: (result: DrillResult) => void;
 }
 
@@ -24,7 +26,9 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
   drill,
   drillIndex,
   lessonId,
+  audioSpriteRef,
   attemptNumber = 1,
+  deboxed = false,
   onResult,
 }) => {
   const [activeItemIdx, setActiveItemIdx] = useState(0);
@@ -45,20 +49,26 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
     };
   }, [lessonId, drillIndex, attemptNumber]);
 
+  const preserveOrder = Boolean(drill.kind === 'matching' && drill.preserveOptionOrder);
+
   const shuffledPool = useMemo(() => {
     const tagged = drill.options.map((text, origOptIdx) => ({ text, origOptIdx }));
-    const sh = shuffleArray(tagged, `${lessonId}:match:${drillIndex}:att_${attemptNumber}`).items;
+    const sh = preserveOrder
+      ? tagged
+      : shuffleArray(tagged, `${lessonId}:match:${drillIndex}:att_${attemptNumber}`).items;
     const origToDisplay = new Map<number, number>();
     sh.forEach((entry, dispIdx) => origToDisplay.set(entry.origOptIdx, dispIdx));
     return {
       displayOptions: sh.map((x) => x.text),
       expectedDisplayAnswers: drill.answer.map((origIdx) => origToDisplay.get(origIdx) ?? 0),
     };
-  }, [drill.options, drill.answer, lessonId, drillIndex, attemptNumber]);
+  }, [drill.options, drill.answer, preserveOrder, lessonId, drillIndex, attemptNumber]);
 
   const isFinal = status === 'solved' || status === 'revealed';
   const allPicked = drill.items.every((_, idx) => draftPicks[idx] !== undefined);
-  const hasAudio = Boolean(drill.kind === 'matching' && drill.audioScript?.length);
+  const hasAudio = Boolean(
+    drill.kind === 'matching' && (drill.audioScript?.length || audioSpriteRef)
+  );
 
   const handlePickOption = (dispOptIdx: number) => {
     if (isFinal || status === 'retry' || lockedRight[activeItemIdx]) return;
@@ -135,8 +145,12 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
     onResult({ correct: false, attempts: nextAttempts, hintsUsed: 0, revealed: true, userAnswer });
   };
 
+  const outerCls = deboxed
+    ? 'space-y-5'
+    : 'surface-card rounded-2xl p-5 sm:p-6 space-y-5';
+
   return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+    <div data-no-context-ai={!isFinal ? 'true' : undefined} className={outerCls}>
       <div className="space-y-3">
         <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
           微练 {drillIndex + 1} · {drill.title}
@@ -145,6 +159,7 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
           <DrillAudioBar
             lessonId={lessonId}
             drillIndex={drillIndex}
+            audioSpriteRef={audioSpriteRef}
             audioScript={drill.audioScript}
             primaryLabel="播放讨论录音"
             allowTranscriptReveal={isFinal}
@@ -152,7 +167,7 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
         )}
       </div>
 
-      {drill.paragraphs && drill.paragraphs.length > 0 && (
+      {(!hasAudio || isFinal) && drill.paragraphs && drill.paragraphs.length > 0 && (
         <div className="pb-5 border-b border-[var(--border-hairline)] space-y-3.5 font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)]">
           {drill.paragraphs.map((p) => (
             <p key={p.label}>
@@ -265,6 +280,31 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
             <LookupText text={drill.explanation} />
           </p>
         </div>
+      )}
+
+      {isFinal && hasAudio && drill.kind === 'matching' && drill.audioScript && (
+        <details
+          data-matching-transcript-drawer="true"
+          className="group rounded-[10px] bg-[var(--surface-inset)] px-4 py-3"
+        >
+          <summary className="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-secondary)] select-none [&::-webkit-details-marker]:hidden">
+            <span>查看听力对话原文</span>
+            <ChevronDown
+              className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="pt-3 space-y-2 font-editorial-serif text-[15px] leading-relaxed text-[var(--ink-primary)]">
+            {drill.audioScript.map((line, lIdx) => (
+              <p key={lIdx}>
+                <span className="font-sans font-mono text-xs font-medium text-[var(--ink-muted)] mr-2">
+                  Speaker {line.speaker}:
+                </span>
+                <LookupText text={line.text} />
+              </p>
+            ))}
+          </div>
+        </details>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">

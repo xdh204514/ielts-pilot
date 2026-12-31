@@ -19,4 +19,5 @@ __pycache__/
 scripts/resources/fetch/cache/
 scripts/resources/fetch/tools/
 scripts/resources/build/lookup_staging/
+scripts/resources/review/cache/v10_shards/
 

@@ -36,8 +36,6 @@ import {
   V8ClinicSpellingPackSchema,
   V8FoundationSpinePackSchema,
   V8GradedReadingPackSchema,
-  V8IeltsDrillsPackSchema,
-  V8IeltsGuidesPackSchema,
   V8RootsDrillsPackSchema,
 } from '../src/types/v8';
 
@@ -588,81 +586,49 @@ describe('V9 PR-1.4: Full-Path Step Check-ins, 4 Reflow Pipelines, True Mastery 
     spineAtom = await db.atomProgress.get('atom:clinic:spine_l1_4');
     expect(spineAtom?.status).toBe('mastered');
 
-    // (b) IeltsStrategyCoursePanel: blocks manual mastery button & auto-mastery at 2/3, grants mastery after wrong-item retry
-    const guidesPack = V8IeltsGuidesPackSchema.parse(readPackJson('v8/ielts_guides.json'));
-    const drillsPack = V8IeltsDrillsPackSchema.parse(readPackJson('v8/ielts_drills.json'));
-    const l31Cards = guidesPack.skillGuides.reading
-      .filter((c) => c.sourceLessonId === 'L3.1')
-      .sort((a, b) => a.order - b.order);
+    // (b) IeltsStrategyCoursePanel (V10 4-Stage MasteryUnitPlayer): legacy L3.1 alias resolves to IR01; passing Stage 1 alone sets mask=0b0001 (in_progress, NOT mastered!), and full 0b1111 grants mastered!
+    const { parseV10MasteryCoursePack } = await import('../src/types/v10MasterySchema');
+    const readingCoursePack = parseV10MasteryCoursePack(
+      readPackJson('v8/ielts_reading_course.json')
+    );
+    const ir01 = readingCoursePack.units.find((u) => u.unitId === 'IR01')!;
 
     await act(async () => {
       root!.render(
         React.createElement(IeltsStrategyCoursePanel, {
           skill: 'reading',
-          guides: guidesPack.skillGuides.reading,
-          drills: drillsPack.drills.reading,
           initialLessonId: 'L3.1',
-          sessionSeed: 'seed_strategy_verify',
-          onJumpToLessonDrills: () => {},
+          initialCoursePack: readingCoursePack,
           onNotify: () => {},
         })
       );
     });
-    await flushUi(4);
+    await flushUi(8);
 
-    // Try clicking manual "标记本讲已掌握" before passing quickChecks -> BLOCKED!
-    const manualMasterBtn = host!.querySelector(
-      '[data-strategy-mark-mastered="L3.1"]'
+    expect(host!.querySelector('[data-mastery-unit-player="IR01"]')).not.toBeNull();
+    // Pick a WRONG option first -> shows diagnosis, zero premature atom mastery
+    const wrongIdx = (ir01.stage1Hook.entryQuickCheck.correctIndex + 1) % 4;
+    const wrongQcBtn = host!.querySelector(
+      `[data-quickcheck-option="${wrongIdx}"]`
     ) as HTMLButtonElement;
     await act(async () => {
-      manualMasterBtn.click();
-    });
-    await flushUi(2);
-    expect(await db.itemProgress.get('L3.1')).toBeUndefined();
-
-    // Answer Card 1 WRONG, Card 2 RIGHT, Card 3 RIGHT -> 2/3 (67% < 80%) -> still NOT mastered!
-    for (let idx = 0; idx < 3; idx++) {
-      const qc = l31Cards[idx].quickCheck!;
-      const rightText = qc.options[qc.correctIndex];
-      const btns = Array.from(
-        host!.querySelectorAll('[data-strategy-quickcheck] button[data-strategy-quickcheck-opt]')
-      ) as HTMLButtonElement[];
-      const targetBtn =
-        idx === 0
-          ? btns.find((b) => stripOptPrefix(b.textContent) !== rightText)!
-          : btns.find((b) => stripOptPrefix(b.textContent) === rightText)!;
-      await act(async () => {
-        targetBtn.click();
-      });
-      await flushUi(2);
-      if (idx < 2) {
-        const tabBtn = host!.querySelector(
-          `[data-strategy-card-tab="${idx + 1}"]`
-        ) as HTMLButtonElement;
-        await act(async () => {
-          tabBtn.click();
-        });
-        await flushUi(2);
-      }
-    }
-    expect(await db.itemProgress.get('L3.1')).toBeUndefined();
-
-    // Retry Card 1 and answer RIGHT -> 100% retry pass -> mastered!
-    const stratRetryBtn = host!.querySelector('[data-lecture-retry-wrong]') as HTMLButtonElement;
-    expect(stratRetryBtn).toBeTruthy();
-    await act(async () => {
-      stratRetryBtn.click();
-    });
-    await flushUi(2);
-    const l31Card1Right = l31Cards[0].quickCheck!.options[l31Cards[0].quickCheck!.correctIndex];
-    const stratRetryOpts = Array.from(
-      host!.querySelectorAll('[data-strategy-quickcheck] button[data-strategy-quickcheck-opt]')
-    ) as HTMLButtonElement[];
-    await act(async () => {
-      stratRetryOpts.find((b) => stripOptPrefix(b.textContent) === l31Card1Right)!.click();
+      wrongQcBtn.click();
     });
     await flushUi(3);
-    expect((await db.itemProgress.get('L3.1'))?.status).toBe('mastered');
+    expect(host!.querySelector('[data-quickcheck-diagnosis="true"]')).not.toBeNull();
+    expect((await db.atomProgress.get('atom:ielts:reading_ir01'))?.status).not.toBe('mastered');
+
+    // Pick CORRECT option on Stage 1 -> completedStagesMask === 0b0001, status === 'in_progress' (NOT mastered until all 4 stages pass!)
+    const rightQcBtn = host!.querySelector(
+      `[data-quickcheck-option="${ir01.stage1Hook.entryQuickCheck.correctIndex}"]`
+    ) as HTMLButtonElement;
+    await act(async () => {
+      rightQcBtn.click();
+    });
+    await flushUi(4);
+    const afterStage1 = await db.atomProgress.get('atom:ielts:reading_ir01');
+    expect(afterStage1?.completedStagesMask).toBe(0b0001);
+    expect(afterStage1?.status).toBe('in_progress');
 
     // (c) RootsWorkshopView: 1/2 (50%) -> in_progress (NOT mastered); retry 2/2 (100%) -> mastered!
     const rootsPack = V8RootsDrillsPackSchema.parse(readPackJson('v8/roots_drills.json'));

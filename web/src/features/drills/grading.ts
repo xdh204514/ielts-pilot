@@ -28,14 +28,21 @@ export function checkGapWordLimit(
   if (!trimmed) {
     return { withinLimit: true, wordCount: 0, maxWords: 1 };
   }
-  const tokens = trimmed.split(/\s+/).filter(Boolean);
+  // P0-10: Merge standard UK two-part postcodes (e.g. "SW1A 2AA", "EC1A 1BB", "M1 1AE") into 1 word token before counting
+  const collapsedPostcodes = trimmed.replace(
+    /\b([A-Za-z]{1,2}\d[A-Za-z\d]?)\s+(\d[A-Za-z]{2})\b/g,
+    '$1_$2'
+  );
+  const tokens = collapsedPostcodes.split(/\s+/).filter(Boolean);
   const wordCount = tokens.length;
 
   if (wordLimit === 'ONE WORD ONLY') {
     return { withinLimit: wordCount <= 1, wordCount, maxWords: 1 };
   }
   if (wordLimit === 'ONE WORD AND/OR A NUMBER') {
-    const nonNumberTokens = tokens.filter((t) => !/^\$?£?€?\d+(?:[.,:/]\d+)*%?$/.test(t));
+    const nonNumberTokens = tokens.filter(
+      (t) => !/^(?:\$?£?€?\d+(?:[.,:/-]\d+)*%?|\d+(?:st|nd|rd|th))$/i.test(t)
+    );
     const withinLimit = wordCount <= 2 && nonNumberTokens.length <= 1;
     return { withinLimit, wordCount, maxWords: 2 };
   }

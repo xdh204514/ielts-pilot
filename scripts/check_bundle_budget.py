@@ -17,6 +17,16 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "web" / "dist" / "assets"
 ROOT_INDEX_PATH = ROOT / "web" / "public" / "packs" / "v8" / "root_lookup_index.json"
 WORD_USAGE_INDEX_PATH = ROOT / "web" / "public" / "packs" / "v8" / "word_usage_index.json"
+COURSE_CATALOG_INDEX_PATH = ROOT / "web" / "public" / "packs" / "v8" / "course_catalog_index.json"
+V10_COURSE_PACK_NAMES = (
+    "l2_grammar_course.json",
+    "l2_sound_spelling_course.json",
+    "l2_morphology_paraphrase_course.json",
+    "ielts_listening_course.json",
+    "ielts_reading_course.json",
+    "ielts_writing_course.json",
+    "ielts_speaking_course.json",
+)
 
 MAX_ENTRY_RAW_KB = 250.0
 MAX_ENTRY_GZIP_KB = 90.0
@@ -24,6 +34,9 @@ MAX_CHUNK_RAW_KB = 200.0
 WARN_CHUNK_RAW_KB = 195.0
 MAX_ROOT_INDEX_RAW_KB = 30.0
 MAX_WORD_USAGE_INDEX_RAW_KB = 60.0
+MAX_COURSE_CATALOG_RAW_KB = 30.0
+MAX_V10_COURSE_PACK_RAW_KB = 850.0
+MAX_V10_COURSE_PACK_GZIP_KB = 220.0
 
 
 def main() -> None:
@@ -85,6 +98,39 @@ def main() -> None:
         if usage_kb > MAX_WORD_USAGE_INDEX_RAW_KB:
             failures.append(
                 f"word_usage_index.json raw {usage_kb:.1f}KB > {MAX_WORD_USAGE_INDEX_RAW_KB}KB"
+            )
+
+    if COURSE_CATALOG_INDEX_PATH.exists():
+        cat_idx_bytes = COURSE_CATALOG_INDEX_PATH.read_bytes()
+        cat_idx_kb = len(cat_idx_bytes) / 1024.0
+        cat_idx_gz_kb = len(gzip.compress(cat_idx_bytes, compresslevel=9)) / 1024.0
+        print(
+            f"  [PACK ] {'v8/course_catalog_index.json':36s} | raw: {cat_idx_kb:6.1f} KB | gzip: {cat_idx_gz_kb:5.1f} KB (limit <= {MAX_COURSE_CATALOG_RAW_KB:.0f} KB)"
+        )
+        if cat_idx_kb > MAX_COURSE_CATALOG_RAW_KB:
+            failures.append(
+                f"course_catalog_index.json raw {cat_idx_kb:.1f}KB > {MAX_COURSE_CATALOG_RAW_KB}KB"
+            )
+
+    v8_packs_dir = ROOT / "web" / "public" / "packs" / "v8"
+    for pack_name in V10_COURSE_PACK_NAMES:
+        pack_path = v8_packs_dir / pack_name
+        if not pack_path.exists():
+            continue
+        pack_bytes = pack_path.read_bytes()
+        pack_kb = len(pack_bytes) / 1024.0
+        pack_gz_kb = len(gzip.compress(pack_bytes, compresslevel=9)) / 1024.0
+        rel_lbl = f"v8/{pack_name}"
+        print(
+            f"  [PACK ] {rel_lbl:36s} | raw: {pack_kb:6.1f} KB | gzip: {pack_gz_kb:5.1f} KB (limit <= {MAX_V10_COURSE_PACK_RAW_KB:.0f} KB raw / {MAX_V10_COURSE_PACK_GZIP_KB:.0f} KB gzip)"
+        )
+        if pack_kb > MAX_V10_COURSE_PACK_RAW_KB:
+            failures.append(
+                f"{rel_lbl} raw {pack_kb:.1f}KB > {MAX_V10_COURSE_PACK_RAW_KB}KB"
+            )
+        if pack_gz_kb > MAX_V10_COURSE_PACK_GZIP_KB:
+            failures.append(
+                f"{rel_lbl} gzip {pack_gz_kb:.1f}KB > {MAX_V10_COURSE_PACK_GZIP_KB}KB"
             )
 
     print("=================================================================")
