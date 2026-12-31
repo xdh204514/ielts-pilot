@@ -61,6 +61,16 @@
   4. **视口自适应单/双栏法则**：一屏可完整容纳的短语料（原文 `<= ~180` 词且单题）、单题练习（`drills/*`）、今日主台与 FSRS 词卡采用 **`max-w-3xl` 居中单流书页**；一屏放不下的长篇多段阅读 + 多题对照场景（如 `PassageExamPlayer`、`ParagraphMatchingPlayer`、`BankedClozePlayer`、长篇 `ReadingView`）在桌面宽屏（`lg: >= 1024px`）启用 **`7:5` 左文右题独立滚动双栏台**（`lg:grid-cols-12`，窄屏自动回退上下单流）。
   5. **零功能性 Emoji、截断防呆与移动端安全区**：全站 UI 禁用 Emoji 充当结构图标或按钮前缀，100% 统一为 `lucide-react` 矢量图标（`stroke-[1.75]`，装饰图标加 `aria-hidden="true"`，纯图标按钮配 `aria-label`）；**任何 `truncate` / `line-clamp-*` 元素**必须 100% 配 `<Tooltip>` 或原生 `title`；移动端固定底栏必须带 `pb-[env(safe-area-inset-bottom)]`，动效遵守 `prefers-reduced-motion`；面向新用户的首日完成页避免裸露 `FSRS` / `CEFR` 等英文缩写行话。
 
+### 1.6 V10.1 聚焦排版与物理级丝滑交互铁律（Fluid Focus）
+- **踩过的坑**：多讲课程页正上方铺满 `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3` 单元胶囊墙吃掉首屏 `400px+`；`BenchmarkArenaHub` 顶部 5～7 层横条套娃；全站 `0ms` 硬切、外框高度咔哒瞬跳、浮层 `return null` 瞬灭；连点切换时动画速度清零重播。
+- **硬性规则**（由 [`web/tests/v101FluidFocusContract.test.ts`](../web/tests/v101FluidFocusContract.test.ts) 以数学积分、源码扫描与 `happy-dom` DOM 断言锁死）：
+  1. **唯一物理内核**：动效只允许使用 `web/src/engine/springPhysics.ts`（`240Hz` 固定子步半隐式欧拉、`dt <= 64ms` 钳制、`setTarget` 绝不清零速度、静止即停 `rAF`）与 `SPRING_PRESETS.shell / glider / spatial / tactileDeck` 四组常数；**严禁引入 `framer-motion` / `motion` / `gsap` 等外部动效包**，严禁在业务组件手捏刚度/阻尼。
+  2. **测试态零异步**：测试环境检测统一写 `import.meta.env.MODE === 'test' || '__vitest_worker__' in globalThis`（`isTestRuntime()`，禁止 `import.meta.env.VITEST`）；测试态与 `prefers-reduced-motion` 下所有弹簧 `snap` 同步到位、`<LiquidMorphBox>` 零残影、`useDelayedPresence` / `<HydraulicCollapse>` `0ms` 卸载。
+  3. **声明式原语优先**：切单元/切阶/切题用 `<LiquidMorphBox stageKey>`；一级分段用 `<OpticalClipTabs>`，二级子模式用 `<SpringUnderlineTabs>`；可收起内容用 `<HydraulicCollapse open itemKey>`（防透题内容必传 `itemKey`，切题瞬间归零）；绝对定位下拉的 `<details>` 必加 `.details-popover` 豁免高度裁剪。
+  4. **镜像/残影纯净**：`<OpticalClipTabs>` 裁剪镜像层与 `<LiquidMorphBox>` 退场残影必须 `aria-hidden="true"` + `pointer-events-none`，且递归剥离 `id` / `data-*` / `role` / `tabindex` / `name` / `for`，保证 `querySelectorAll('[data-*]')` 计数永远等于真实按钮数。
+  5. **多讲课程统一外壳**：`IeltsStrategyCoursePanel` / `GrammarStudioView` / `SoundSpellingStudioView` 必须接入 `<MasteryCourseWorkspaceShell>`（`256–272px` 可弹簧折叠左大纲 + 右书卷台；单一单元按钮 DOM 树，收起目录不卸载；外层网格零 `.surface-card`），**禁止复活顶部 3 列单元胶囊墙**。
+  6. **首屏包体**：`FluidMotionCore.tsx`（顶栏所需 `OpticalClipTabs` / `useDelayedPresence` / `RouteTransitionStage`）随入口加载，其余重型原语留在 `FluidMotion.tsx` 懒加载共享分包；`App.tsx` 五大主入口预热复用同一 `loadXxx()` 动态导入工厂。
+
 ---
 
 ## 二、架构、导航与状态边界铁律（Architecture & State）
