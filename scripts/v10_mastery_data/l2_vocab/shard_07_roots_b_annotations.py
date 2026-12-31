@@ -1176,11 +1176,11 @@ _register_root(
         make_variant(
             "root_pend_v1",
             "为什么表示“悬挂”的词根 pend / pens 会同时派生出 expense（费用）与 compensate（赔偿）？",
-            "古代交易把金属货币挂上天平称重：向外称出支付即 expense，把天平另一头配平弥补即 compensate",
+            "古时将金属货币挂上天平称重：向外称出支付即 expense，把另一端配平弥补即 compensate",
             [
-                ("因为昂贵商品都必须悬挂在商店橱窗高处展示，暂停营业时再取下来统一销毁", "属于望文生义的民间臆测，pens 的经济义源自拉丁语 pēnsāre（用天平称量银钱重量）。", "core:vocab_morphology"),
-                ("因为 expense 原义是向父母申请经济独立，compensate 原义是把债务无限期挂起停付", "经济独立是 financial independence，把事项挂起暂停是 suspend，均非称重支付线。", "core:vocab_morphology"),
-                ("因为凡是依赖进口的物资都叫 expense，凡是本地自给自足的免费的物资都叫 compensate", "依赖进口用 dependent on imports，与词根“称重支付（ex- 付出 / com- 配平）”构词机理无关。", "core:vocab_morphology"),
+                ("因为两词实则借自拉丁词根 pon（放置），分别指把账单摆在柜台外与合放在档案夹里", "混淆了词根 pend/pens（悬挂·天平称量）与 pon/pos（放置）的构词源头。", "core:vocab_morphology"),
+                ("因为前缀 ex- 表脱离资金依附实现独立，com- 表把待审预算暂时挂起中止拨付", "摆脱依附是 independent，把事项挂起暂停是 suspend，均偏离了称重支付支线。", "core:vocab_morphology"),
+                ("因为 pend 专表时间延期推迟，expense 指逾期罚息而 compensate 指按期免息偿还", "时间上向后推迟是 postpone（词根 pon），并非 pend/pens 的天平称量计价机制。", "core:vocab_morphology"),
             ],
             "天平悬挂称重打通了“空间悬挂（depend/suspend）”与“衡量支付（expense/compensate）”两条派生支线。",
             example_sentence="Generous overtime pay failed to compensate for the loss of weekend rest.",
@@ -2190,7 +2190,7 @@ _register_root(
             "词根 fact 在前缀后元音弱化为 fect：af-（把作用施加过去）、ef-（做出来呈现出的结果）、de-（做得不完整有残缺）。据此判断 affect、effect、defect 在常规学术写作中的词性与分工？",
             "affect 常作及物动词“影响”；effect 常作名词“效果、影响”；defect 作名词“结构缺陷、瑕疵”",
             [
-                ("affect 常作可数名词“显著成效”；effect 常作不及物动词“彻底坏掉”；defect 作形容词“完美无瑕”", "把最核心的名动分工（affect 动词 vs effect 名词）说反，且 de- + fect 是残缺瑕疵而非完美无瑕。", "core:vocab_morphology"),
+                ("affect 常作可数名词“显著成效”；effect 常作及物动词“日常波及影响”；defect 作形容词“毫无瑕疵”", "把最核心的名动分工（affect 动词 vs effect 名词）说反，且 de- + fect 是名词“残缺瑕疵”而非形容词“毫无瑕疵”。", "core:vocab_morphology"),
                 ("affect 表手工打磨青铜文物；effect 表扩建室内体育场馆；defect 表用自动化流水线大批量制造", "手工文物是 artifact/artefact，体育场所设施是 facility，大批量生产制造是 manufacture。", "core:vocab_morphology"),
                 ("affect 表使跨区贸易变得便利；effect 表决定幼苗存活的关键要素；defect 表有立竿见影成效的", "使过程便利顺畅是动词 facilitate，关键因素是 factor，有成效的是形容词 effective。", "core:vocab_morphology"),
             ],
@@ -2953,8 +2953,8 @@ _register_root(
             "拼写与构词双重检验：为什么 expel 的过去式双写 ll（expelled），而其派生名词却拼作 expulsion？",
             "动词尾音节重读加 -ed 须双写 l；派生名词改用词干 puls 加 -ion 故单写 l",
             [
-                ("因为英语规定凡是名词都必须删掉一个字母，所以形容词也拼成 compullsorry", "胡乱杜撰规则且拼写错误：形容词同样基于 puls 词干加 -ory 拼作单 l 的 compulsory。", "core:vocab_morphology"),
-                ("因为 expelled 源自表示悬挂的词根 pend，而 expulsion 源自表示放置的词根 pos", "两者百分之百同源，均来自拉丁动词 expellere（ex- 向外 + pellere/pulsus 推赶）。", "core:vocab_morphology"),
+                ("因为加过去式时主重音前移到首音节，而派生名词时主重音留在词尾后缀 -sion 上", "重音规律理解错位：expel 主重音在第二音节故加 -ed 双写 ll，而 expulsion 换用了拉丁分词干 puls-。", "core:vocab_morphology"),
+                ("因为 expelled 源自表示悬挂的词根 pend，而 expulsion 源自表示放置的词根 pos", "两者完全同源，均来自拉丁动词 expellere（ex- 向外 + pellere/pulsus 推赶）。", "core:vocab_morphology"),
                 ("因为 expelled 只指肺部呼出空气，而 expulsion 只指超市收银台前的冲动消费", "expel / expulsion 均可指“排出、驱逐或开除”；收银台冲动消费是 impulse buying。", "core:vocab_morphology"),
             ],
             "掌握 pel / puls 双词干交替：动词四兄弟（compel/expel/propel/repel）+ed 双写 ll；转 puls（compulsory / expulsion / impulse）全单 l。",
@@ -3493,7 +3493,7 @@ _register_root(
     variants=[
         make_variant(
             "root_stat_v1",
-            "批改图表作文（Task 1）草稿时，下列哪一句对 consist、static、consistent 的语法使用百分之百规范？",
+            "批改图表作文（Task 1）草稿时，下列哪一句对 consist、static、consistent 的语法与搭配完全规范？",
             "The sample consists of three coastal towns where winter ferry fares remained static for five years.",
             [
                 ("The sample is consisted of three coastal towns where ferry fares remained consistent at £12.", "经典语法硬伤：consist of 绝无被动语态 *is consisted of！且数值纹丝不动钉死在 £12 用 remained static / constant 比 consistent 更地道。", "core:grammar_pos"),

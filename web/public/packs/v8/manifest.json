@@ -25,14 +25,14 @@
     "track_cet4": "8.0.0-617f7ff4d5f0649e",
     "track_cet6": "8.0.0-4c31f66e166d584f",
     "track_general": "8.0.0-583a03b5c4d84909",
-    "course_catalog_index": "10.0.0-fa7e7a08dd8b1448",
-    "l2_grammar_course": "10.0.0-bc2e84a04c3b97db",
-    "l2_sound_spelling_course": "10.0.0-2efddb2f9ab4b610",
-    "l2_morphology_paraphrase_course": "10.0.0-5349be2de3e091cd",
-    "ielts_listening_course": "10.0.0-599c1a333bdf21e0",
-    "ielts_reading_course": "10.0.0-fae9478814d6a218",
-    "ielts_writing_course": "10.0.0-6b7e92257bde9251",
-    "ielts_speaking_course": "10.0.0-c9cd5e9688ebe9ec"
+    "course_catalog_index": "10.0.1-da7cd204ed15bccb",
+    "l2_grammar_course": "10.0.1-16bfb46e23241ab4",
+    "l2_sound_spelling_course": "10.0.1-223c2343876cc263",
+    "l2_morphology_paraphrase_course": "10.0.1-1853de20be7fb0d9",
+    "ielts_listening_course": "10.0.1-4d342bdd7928f33e",
+    "ielts_reading_course": "10.0.1-b816c9742eb24dcf",
+    "ielts_writing_course": "10.0.1-334b67f6fd042038",
+    "ielts_speaking_course": "10.0.1-33ff1e116205cbce"
   },
   "topicTags": [
     {
@@ -1050,7 +1050,7 @@
       "atomId": "atom:ielts:writing_iw12",
       "domain": "clinic",
       "group": "ielts_strategy_course",
-      "title": "Task 2 十大高频母题底层逻辑核与高分学术词伙迁移网（告别万能空话模板）"
+      "title": "Task 2 十大高频母题底层逻辑核与高分学术词伙迁移网（告别空洞套话模板）"
     },
     {
       "atomId": "atom:ielts:writing_iw13",
@@ -1141,5 +1141,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-c533dd315494780b"
+  "version": "8.0.0-5bf8c5e6c1b58f9e"
 }

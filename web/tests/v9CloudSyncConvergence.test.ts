@@ -616,12 +616,30 @@ describe('PR-4.1 — Cloud Sync Convergence (Mac ⇄ iPad Offline Edits, Cmd+Z R
     });
 
     // Wait for background uploads or invoke syncNow() (which now includes media upload by default!)
-    await syncNow();
-    await new Promise((r) => setTimeout(r, 60));
+    const waitForCondition = async (
+      predicate: () => boolean | Promise<boolean>,
+      timeoutMs = 2500,
+      intervalMs = 15
+    ): Promise<void> => {
+      const deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        if (await predicate()) return;
+        await new Promise((r) => setTimeout(r, intervalMs));
+      }
+    };
 
     const key1 = `users/${reg.user.userId}/audio/${t1.mediaId}`;
     const key2 = `users/${reg.user.userId}/audio/${t2.mediaId}`;
     const key3 = `users/${reg.user.userId}/audio/${t3.mediaId}`;
+    await syncNow();
+    await waitForCondition(
+      async () =>
+        env.USER_AUDIO_BUCKET.store.has(key1) &&
+        env.USER_AUDIO_BUCKET.store.has(key2) &&
+        env.USER_AUDIO_BUCKET.store.has(key3) &&
+        (await db.speakingTakes.get(t2.takeId))?.remoteAudioKey === key2
+    );
+
     expect(env.USER_AUDIO_BUCKET.store.has(key1)).toBe(true);
     expect(env.USER_AUDIO_BUCKET.store.has(key2)).toBe(true);
     expect(env.USER_AUDIO_BUCKET.store.has(key3)).toBe(true);
@@ -637,9 +655,15 @@ describe('PR-4.1 — Cloud Sync Convergence (Mac ⇄ iPad Offline Edits, Cmd+Z R
       keepLatest: 2,
       recordedAt: 1_798_800_004_000,
     });
-    await new Promise((r) => setTimeout(r, 80));
-
     const key4 = `users/${reg.user.userId}/audio/${t4.mediaId}`;
+    await waitForCondition(
+      () =>
+        !env.USER_AUDIO_BUCKET.store.has(key2) &&
+        env.USER_AUDIO_BUCKET.store.has(key1) &&
+        env.USER_AUDIO_BUCKET.store.has(key3) &&
+        env.USER_AUDIO_BUCKET.store.has(key4)
+    );
+
     expect(env.USER_AUDIO_BUCKET.store.has(key2)).toBe(false); // R2 orphan reclaimed!
     expect(env.USER_AUDIO_BUCKET.store.has(key1)).toBe(true); // Pinned baseline preserved
     expect(env.USER_AUDIO_BUCKET.store.has(key3)).toBe(true);

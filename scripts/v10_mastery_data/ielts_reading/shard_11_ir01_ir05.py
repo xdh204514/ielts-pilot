@@ -79,8 +79,8 @@ IR01: Dict[str, Any] = {
                     "synonym_paraphrase",
                 ),
                 (
-                    "不审任何题干逻辑，先花十二分钟把整篇八百词植物学论文逐句默译成流畅中文再看选项",
-                    "无目标全文逐句精译会严重透支单篇二十分钟配速，违背检索式学术阅读原则。",
+                    "先不划任何题干定位词，从首段首句起逐句通读翻译整篇植物学文章后再凭印象选答案",
+                    "不带题干锚点逐句通读译文会严重透支单篇二十分钟配速，且凭模糊印象极易误选拼贴项。",
                     "slow_reflex",
                 ),
             ],
@@ -118,9 +118,9 @@ IR01: Dict[str, Any] = {
                             "absolute_modifier",
                         ),
                         (
-                            "Cellar builders deliberately burned oak and chestnut beams to reduce dampness.",
-                            "原文仅陈述木梁在潮湿地下室迅速腐坏，从未提及工匠主动焚烧木梁除湿。",
-                            "tfng_overinference",
+                            "Softwood pine planks resisted fungal rot when stored inside ventilated cellars.",
+                            "上下义范畴与极性双错：橡木与栗木属硬木而非松木软材，且原文为迅速腐朽而非抗腐。",
+                            "synonym_paraphrase",
                         ),
                     ],
                     "oak and chestnut 概括为上位词 hardwood，beams 对位 structural supports，动词+副词 deteriorated rapidly 词性转换为名词短语 suffered swift decay。",
@@ -150,13 +150,13 @@ IR01: Dict[str, Any] = {
                             "synonym_paraphrase",
                         ),
                         (
-                            "Deep tree roots completely destroy compacted clay layers whenever winter floods arrive.",
-                            "主客体颠倒且无中生有：受抑制的是树根缺氧，而非树根彻底摧毁黏土层。",
+                            "Deep tree roots draw residual oxygen out of compacted clay layers before winter floods peak.",
+                            "施受与语义曲解：starve X of oxygen 指板结黏土阻断树根获氧，而非树根抽走黏土层氧气。",
                             "subject_reversal",
                         ),
                         (
-                            "Winter floods never affect oxygen levels around tree roots planted in dense clay soil.",
-                            "滥用绝对否定 never affect，与原文洪涝期黏土层阻断氧气供给的事实直接冲突。",
+                            "Dense clay soil restricts root air supply only when summer droughts follow winter floods.",
+                            "无据嫁接唯一条件：原文明确指出冬季洪涝期即阻断根系氧气，并未限定须叠加夏季干旱。",
                             "absolute_modifier",
                         ),
                     ],
@@ -512,8 +512,8 @@ IR01: Dict[str, Any] = {
                                     "reading_anchor_miss",
                                 ),
                                 (
-                                    "Wild oysters eliminate every winter storm surge across deep offshore ocean basins.",
-                                    "eliminate every（消除每一场风暴潮）极端夸大，且偷换浅海河口为深海盆地。",
+                                    "Wild oyster beds prevent tidal flooding across deep offshore basins throughout the year.",
+                                    "范围与地点双重越界：原文仅指浅水河口冬季削弱风浪，并非全年防止深海盆地潮汐洪涝。",
                                     "absolute_modifier",
                                 ),
                             ],
@@ -625,7 +625,7 @@ IR01: Dict[str, Any] = {
                             "prompt": "What difference did engineers observe after installing porous paving slabs around avenue trees?",
                             "options": [
                                 "Identical cooling drops of twelve degrees occurred across both dry sealed pits and porous streets.",
-                                "Air temperatures across the entire city dropped by thirty-eight degrees after sunset.",
+                                "Midday air temperatures across surrounding districts dropped by twelve degrees after sunset.",
                                 "Tree roots cracked porous paving slabs whenever storm runoff entered narrow kerbs.",
                                 "Leaves continued releasing water vapour during heatwaves, sharply lowering pavement heat.",
                             ],
@@ -641,7 +641,7 @@ IR01: Dict[str, Any] = {
                                 "Replacing all urban avenue trees with pale concrete slabs that reflect midday sunlight.",
                                 "Restricting elderly residents from walking outdoors during Melbourne and Madrid summers.",
                                 "Pairing street tree planting with pavement designs that allow rainwater to soak underground.",
-                                "Widening dark asphalt roads so overnight warmth can escape before afternoon heatwaves.",
+                                "Resurfacing wide asphalt avenues so trapped solar heat dissipates rapidly after sunset.",
                             ],
                             "correctIndex": 2,
                             "explanation": "B 段末句 combining urban forestry with water-permeable street surfaces 完整同义改写为 Pairing street tree planting with pavement designs that allow rainwater to soak underground。",
@@ -677,8 +677,8 @@ IR01: Dict[str, Any] = {
                                 "synonym_paraphrase",
                             ),
                             (
-                                "Upland farmers abandoned every cereal crop permanently due to steep hills.",
-                                "abandoned every... permanently 属于极端绝对化臆测，原文仅陈述收成骤减。",
+                                "High-altitude farmers reduced wheat and rye planting areas slightly on gentle slopes.",
+                                "程度与对象双重偏离：原文是收成急剧下滑（declined steeply），而非微调缓坡播种面积。",
                                 "absolute_modifier",
                             ),
                             (
@@ -695,8 +695,8 @@ IR01: Dict[str, Any] = {
                         "cracked hulls on cargo ships and fishing boats",
                         [
                             (
-                                "annual salary increases for harbour customs clerks",
-                                "港口海关文员涨薪与海洋船只受损毫无语义关联。",
+                                "freight tariffs charged on imported timber cargoes",
+                                "港口进口木材货运费率虽属海运贸易语境，但涉及费用而非船体本身物理受损。",
                                 "reading_anchor_miss",
                             ),
                             (
@@ -705,8 +705,8 @@ IR01: Dict[str, Any] = {
                                 "synonym_paraphrase",
                             ),
                             (
-                                "calm summer breezes across inland freshwater lakes",
-                                "内陆淡水湖微风既非 marine（海洋）也无任何 damage（受损）含义。",
+                                "seasonal migration routes of coastal whales and seabirds",
+                                "海洋鲸类与海鸟迁徙虽含海洋语境，但对象是野生动物而非人工船舶受损。",
                                 "reading_anchor_miss",
                             ),
                         ],
@@ -723,8 +723,8 @@ IR01: Dict[str, Any] = {
                                 "synonym_paraphrase",
                             ),
                             (
-                                "Engineers banned all copper pipes from dry above-ground buildings.",
-                                "无中生有的禁令推断，且把酸性地下水环境偷换为干燥地上建筑。",
+                                "Acidic groundwater flowed swiftly through corroded copper supply pipes.",
+                                "副词修饰错位：swiftly 在原文修饰腐蚀速度极快，而非地下水在锈管内流动速度快。",
                                 "tfng_overinference",
                             ),
                             (
@@ -809,8 +809,8 @@ IR01: Dict[str, Any] = {
                                 "reading_anchor_miss",
                             ),
                             (
-                                "Shade nets completely block all afternoon airflow and ruin every ripening grape harvest.",
-                                "把 slightly（轻微下降）极端夸大为 completely block all 并捏造毁掉收成。",
+                                "Protective netting severely restricts afternoon ventilation and delays grape ripening.",
+                                "程度篡改与无据延伸：把原文气流轻微下降（drops slightly）夸大为严重阻碍通风并推迟成熟。",
                                 "absolute_modifier",
                             ),
                             (
@@ -867,13 +867,13 @@ IR02: Dict[str, Any] = {
                     "slow_reflex",
                 ),
                 (
-                    "不看任何题干要求，先花十分钟给每一段写详细中文段落大意，再凭记忆盲选所有题目",
-                    "脱离具体定位锚点精读全篇并靠记忆做题，既耗时又极易在细节判断题上失分。",
+                    "先不看任何题目，花八分钟从头到尾精读全文理清脉络后，再按题号从 ① 依次往后作答",
+                    "不带锚点先行精读全文再回头做乱序配对，会导致定位时仍需二次重扫，严重透支配速。",
                     "slow_reflex",
                 ),
                 (
-                    "只挑题干里的常见抽象动词（如 improve / affect）去扫读，完全忽略年份和人名锚点",
-                    "抽象软动词在原文几乎百分之百被同义替换，放弃年份与专名铁锚等于自废雷达。",
+                    "按题号提取 ① 中抽象概括词回文逐行扫读，暂不理会后两组顺序题里的年份与人名专名",
+                    "抽象概括词在原文几乎必被同义替换，搁置后两组题的年份与专名铁锚会大幅拖慢首轮定位。",
                     "reading_anchor_miss",
                 ),
             ],
@@ -938,18 +938,18 @@ IR02: Dict[str, Any] = {
                     "严格聚焦在 B 段第 4 行之后至 C 段第 6 行之间的夹逼区间内逐句精读核对",
                     [
                         (
-                            "直接跳过 B 段与 C 段，翻到文章最后两段 F 段和 G 段寻找是否有 Q2 的同义词",
-                            "违背 TFNG 严格顺序原则，跑到 Q3 之后的末尾段落找 Q2 必被干扰词误导。",
+                            "跳出 B、C 两段范围，继续往 D 段之后扫读全文寻找是否印有与 Q2 完全相同的抽象动词",
+                            "违背 TFNG 严格顺序原则，越过 Q3 下界往后段找重词极易被无关段落的同形词误导。",
                             "reading_anchor_miss",
                         ),
                         (
-                            "只要十秒内没在 A 段第一行看到 Q2 原词，立刻不看上下文直接盲猜 FALSE",
-                            "A 段位于 Q1 之前根本不是 Q2 证据区，且无据也绝不能乱判 FALSE。",
+                            "因夹逼区间内未出现 Q2 题干的字面原词，不核查是否存在同义改写就直接判定为 FALSE",
+                            "未见原词可能存在同义转换或属信息未提及（NOT GIVEN），绝不可因缺字面原词直接判 FALSE。",
                             "tfng_overinference",
                         ),
                         (
-                            "推翻已找到的 Q1 和 Q3 坐标，把整篇文章从头到尾逐字重读两遍再决定",
-                            "放弃现成的夹逼坐标盲读全文，会白白损失三至四分钟宝贵时间。",
+                            "认为无专名题不受顺序原则约束，倒回 A 段首句起重新逐段通读以排查早期背景铺垫",
+                            "无专名判断题同样受上下题顺序约束，倒回 Q1 之前的 A 段重读只会白白损耗定位时间。",
                             "slow_reflex",
                         ),
                     ],
@@ -967,7 +967,7 @@ IR02: Dict[str, Any] = {
                     "wrongSentence": "做人名观点配对时，按选项观点一句句回全文找，忘了同一学者在 B 段和 F 段各发了一次言。",
                     "wrongNoteZh": "漏圈该学者第二次出场的位置，导致恰好处在 F 段的真正观点句被直接漏掉。",
                     "rightSentence": "Circle every appearance of listed researchers across all paragraphs before matching their claims.",
-                    "rightNoteZh": "人名是一级铁锚，先花 20 秒把名单上所有学者的全部出场位置圈全，再只读其观点句即可秒杀。",
+                    "rightNoteZh": "人名是一级铁锚，先花 20 秒把名单上所有学者的全部出场位置圈全，再只读其观点句即可精准锁定。",
                 },
                 "microCheck": make_quick_check(
                     "ir02_s2_qc3",
@@ -980,8 +980,8 @@ IR02: Dict[str, Any] = {
                             "reading_anchor_miss",
                         ),
                         (
-                            "完全不圈原文里的大写人名，而是背诵六个长选项观点去全文逐行通读寻找原词",
-                            "舍弃零改写的大写人名铁锚不用，反而背高度改写的观点句扫读，完全本末倒置。",
+                            "不圈原文学者姓名，按选项 A 到 F 的顺序逐条提取观点关键词回全文从头检索对应句",
+                            "舍弃零改写的大写人名铁锚不用，反拿已被高度同义改写的选项词逐条扫全文，极易漏解超时。",
                             "slow_reflex",
                         ),
                         (
@@ -1071,8 +1071,8 @@ IR02: Dict[str, Any] = {
                                 "reading_anchor_miss",
                             ),
                             (
-                                "放弃原文定位，直接把题干里的 North Sea 原封不动抄进填空横线里",
-                                "题干已印出的定位词绝非待填答案，盲抄题干词必得零分。",
+                                "因 1811 句已提及灯塔亮灯，不再往后看 1874 句，直接从 1811 句中抽取 reflectors 填入",
+                                "1811 句仅交代红白反光镜区分航标，并未涉及北海浓雾射程升级，属未扫到下界后方即提前止步。",
                                 "reading_anchor_miss",
                             ),
                         ],
@@ -1224,8 +1224,8 @@ IR02: Dict[str, Any] = {
                                     "slow_reflex",
                                 ),
                                 (
-                                    "Answer Questions 14–18 by reading only the first five words of each paragraph and ignoring the rest.",
-                                    "段落细节配对（Which paragraph contains）常考段中具体例证或数据，只看首五词必漏解。",
+                                    "Answer Questions 14–18 first by skimming only each paragraph's opening topic sentence before moving on.",
+                                    "把段落细节配对误作标题主旨题：细节信息常藏在段中例证或转折句内，只扫首句必漏核心证据。",
                                     "reading_anchor_miss",
                                 ),
                                 (
@@ -1411,8 +1411,8 @@ IR02: Dict[str, Any] = {
                                 "reading_anchor_miss",
                             ),
                             (
-                                "只看介词 above 并在整篇文章里逐行圈出每一个空间方位介词",
-                                "介词满篇皆是且随时可被替换为 over 或 atop，扫读效率为零。",
+                                "单抓泛化人物词 builders 全文检索，忽略建筑史文章每段都会反复提及工匠与建造者",
+                                "全文主题词在各段高频复现而缺乏单段锁定区分度，必须配合具象建筑构件铜锚。",
                                 "reading_anchor_miss",
                             ),
                             (
@@ -1439,8 +1439,8 @@ IR02: Dict[str, Any] = {
                                 "reading_anchor_miss",
                             ),
                             (
-                                "did 与 the 两个毫无语义区分度的语法助动词与定冠词",
-                                "语法功能词在每句话中重复出现，完全不具备定位价值。",
+                                "warehouses 单一普通名词，忽略同句更醒目且零改写的四位年份与大写河流专名",
+                                "普通名词虽可作辅助铜锚，但搁置零改写的 1962 与 Thames 一级铁锚会显著拉慢扫读速度。",
                                 "reading_anchor_miss",
                             ),
                         ],
@@ -1457,8 +1457,8 @@ IR02: Dict[str, Any] = {
                                 "reading_anchor_miss",
                             ),
                             (
-                                "做题全过程彻底划掉不看，哪怕已经找到定位句也完全不核对动词和形容词",
-                                "定位后若不核对软核谓语与态度词，极易在肯定/否定极性上选反。",
+                                "定位到原句后只要核对专名与具象名词吻合即可选定，无需再耗费时间比对软核动词与态度词",
+                                "定位后若只对名词不核软核谓语与态度词，极易落入主谓极性相反的原词拼贴干扰项。",
                                 "synonym_paraphrase",
                             ),
                             (
@@ -1515,8 +1515,8 @@ IR02: Dict[str, Any] = {
                         "继续往后段快速扫读该学者姓氏及指代词，核查其二次出场的真正论断",
                         [
                             (
-                                "既然 B 段第 2 行没对应任何选项，立刻断定名单里的 Dr Lin 是废项或随便蒙一个选项",
-                                "学术篇章极爱在首段介绍学者身份、在后段二次点名时才亮出核心反驳观点。",
+                                "围绕 B 段第 2 行介绍其任职院系的研究领域名词，在选项池里挑话题最接近的一项配给 Dr Lin",
+                                "把首处介绍学者任职领域的背景词强配选项极易中招；学术篇章常在后段单姓复现处才亮出真论断。",
                                 "reading_anchor_miss",
                             ),
                             (
@@ -2186,8 +2186,8 @@ IR03: Dict[str, Any] = {
                                 "reading_anchor_miss",
                             ),
                             (
-                                "长度超过八个字母的学术专业词汇，只保留四个字母以内的简单词",
-                                "冠词 an 只约束后接词的首音素为元音且中心词为单数可数，与单词长短无关。",
+                                "两词上限下所有由元音开头形容词加单数可数名词构成的名词短语",
+                                "在允许填两词时，元音音素开头的形容词加单数可数名词完全契合不定冠词 an 的语法槽位。",
                                 "reading_anchor_miss",
                             ),
                         ],
@@ -2267,8 +2267,8 @@ IR03: Dict[str, Any] = {
                                 "synonym_paraphrase",
                             ),
                             (
-                                "improvement —— 同样是抽象单数名词，接在 caused swift 后面构成完美动宾短语",
-                                "同词性反义词陷阱：语法虽完美，但与原文影子词 suffered rapid degradation（迅速退化受损）极性相反。",
+                                "improvement —— 同样是抽象单数名词，接在 caused swift 后面构成通顺动宾短语",
+                                "同词性反义词陷阱：语法虽严密契合，但与原文影子词 suffered rapid degradation（迅速退化受损）极性相反。",
                                 "synonym_paraphrase",
                             ),
                             (
@@ -2546,7 +2546,7 @@ IR04: Dict[str, Any] = {
                                 "tfng_overinference",
                             ),
                             (
-                                "事实一致：原文同一小段既出现了 amber-tinted corridor lighting 又出现了 overnight melatonin secretion",
+                                "事实一致：原文同一小段同时印出了 amber-tinted corridor lighting 与 melatonin secretion 两组原词",
                                 "双名词跨句同框绝不等于目的状语 in order to 成立。",
                                 "reading_anchor_miss",
                             ),
@@ -2743,14 +2743,14 @@ IR04: Dict[str, Any] = {
                                     "absolute_modifier",
                                 ),
                                 (
-                                    "Because examiners ignore quantifiers completely and grade TFNG solely on whether proper nouns match.",
-                                    "量词与频次恰恰是事实类判断题最核心的判分标尺之一，绝不会被忽略。",
-                                    "reading_anchor_miss",
+                                    "Because when a passage states a general fact without mentioning exceptions, ALL statements are inferred as FALSE.",
+                                    "无比例或无例外说明时既证不出全部也推不翻全部，应判 NOT GIVEN 而非自行脑补例外判 FALSE。",
+                                    "tfng_overinference",
                                 ),
                                 (
-                                    "Because ALL and ONLY statements never appear in factual TFNG sets and belong exclusively to Matching Headings.",
-                                    "限定量词 all / only / always 在事实类 TFNG 中出现频率极高。",
-                                    "reading_anchor_miss",
+                                    "Because restrictive modifiers like ONLY can only be judged TRUE when the exact word ONLY appears in the text.",
+                                    "原文无需印出 only 原词，若出现 exclusively / sole / entirely 等同义排他表达同样可判 TRUE。",
+                                    "synonym_paraphrase",
                                 ),
                             ],
                             "盲猜必死：若原文写 runs entirely on wind 则 all 判 TRUE；若原文写 runs partly on wind 则 all 判 FALSE；若原文只写 uses wind power 未提是否还有其他电源，则 all 判 NOT GIVEN！",
@@ -3072,7 +3072,7 @@ IR05: Dict[str, Any] = {
                     "明确反对：作者在转折后指出树皮纤维基质育苗效果同样优良，直接驳斥了泥炭不可或缺说",
                     [
                         (
-                            "明确赞同：原文首句使用了 indispensable（不可或缺），与题干中的 essential 构成完美近义替换",
+                            "明确赞同：原文首句使用了 indispensable（不可或缺），与题干中的 essential 构成严密近义替换",
                             "只做局部近义词连线而不看句首归属 Popular columns 与下句 In practice, however 的反驳。",
                             "reading_anchor_miss",
                         ),

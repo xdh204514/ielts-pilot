@@ -94,15 +94,15 @@ def _build_dictogloss_paragraph(
 # 1. IW01 — Task 1 Intro Restructuring & Macroscopic Overall Formula
 # =============================================================================
 _IW01_BEFORE = (
-    "The graph beneath demonstrates the percent of folks commuted by three vehicles in the UK "
-    "from 2000 to 2020. In my opinion, metro riders rose from 14.2% to 38.6%, and private cars "
-    "dropped to 41.5% because petrol prices became too expensive."
+    "The graph below shows the percent of commuters used three transport tools in the UK "
+    "between 2000 to 2020. In my opinion, rail and metro commuters rose from 14.2% to 38.6%, "
+    "and private cars dropped to 41.5% because fuel prices became too high."
 )
 _IW01_AFTER = (
-    "The line graph compares the proportion of British commuters travelling by three modes of "
-    "transport over a twenty-year period between 2000 and 2020. Overall, ridership on rail and "
-    "metro networks expanded markedly throughout the two decades, whereas private car usage "
-    "declined steadily despite remaining the single most common commuting option."
+    "The line graph compares the proportion of UK commuters travelling by three modes of "
+    "transport over a twenty-year period between 2000 and 2020. Overall, ridership on rail "
+    "and metro lines grew markedly over the two decades, whereas private car use declined "
+    "steadily despite remaining the single most common commuting mode."
 )
 
 IW01: Dict[str, Any] = {
@@ -189,8 +189,8 @@ IW01: Dict[str, Any] = {
                             "core:articles_uncountable",
                         ),
                         (
-                            "From the line graph, we can clearly witness that four nations loved generating clean renewable electricity over fifteen years.",
-                            "we can witness 与 loved 带有强烈口语主观色彩，且彻底丢失了“发电量占比（proportion）”这一核心计量维度。",
+                            "From the line graph, we can clearly see how renewable electricity developed across four countries over fifteen years.",
+                            "套用口语化主语 we can clearly see，且笼统写 how renewable electricity developed 丢失了“发电量占比（proportion）”这一核心计量维度。",
                             "ielts:task1_intro_paraphrase",
                         ),
                     ],
@@ -227,7 +227,7 @@ IW01: Dict[str, Any] = {
                         ),
                         (
                             "Overall, all three retail channels fluctuated wildly throughout the twenty-year period before reaching a dramatic peak at the end.",
-                            "背诵万能套话 fluctuated wildly 却与图面“一升两降”的清晰单向走势严重不符，直接触发数据失真扣分。",
+                            "套用空泛模板词 fluctuated wildly 却与图面“一升两降”的清晰单向走势严重不符，直接触发数据失真扣分。",
                             "ielts:task1_overview",
                         ),
                     ],
@@ -263,8 +263,8 @@ IW01: Dict[str, Any] = {
                             "ielts:task1_speculation",
                         ),
                         (
-                            "Overall, recycling rates climbed steadily until 2020, which proves every city will definitely eliminate landfill waste by 2040.",
-                            "脱离图表给定终点 2020 年，擅自向 2040 年做绝对化未来预测，属于无依据过度外推。",
+                            "Overall, recycling rates climbed steadily until 2020, suggesting that municipal landfill waste will continue falling over the next decade.",
+                            "脱离图表给定终点 2020 年，擅自对未来十年作出趋势延续预测，违背了仅限图面统计周期的客观边界。",
                             "ielts:task1_speculation",
                         ),
                     ],
@@ -276,7 +276,7 @@ IW01: Dict[str, Any] = {
             "critiqueId": "iw01_bac_commuter_overview",
             "title": "英国通勤方式二十年变迁图：首段 + Overall 从 5.5 到 7.5 逐刀手术",
             "promptContextZh": "图表题干：The graph below shows the percentage of commuters using three modes of transport in the UK from 2000 to 2020.（地铁铁路大幅上升；私家车持续下滑但期末仍居第一。）",
-            "beforeLabel": "Band 5.5 逐词硬替 + 数字原因混杂原稿",
+            "beforeLabel": "Band 5.5 照抄方位词 + 双谓语 + 数字原因混杂原稿",
             "draftBefore": _IW01_BEFORE,
             "afterLabel": "Band 7.5 句法重构 + 双核零数字综述稿",
             "draftAfter": _IW01_AFTER,
@@ -285,41 +285,41 @@ IW01: Dict[str, Any] = {
                     "iw01_sp1",
                     _IW01_BEFORE,
                     _IW01_AFTER,
-                    "The graph beneath demonstrates the percent of folks commuted",
-                    "The line graph compares the proportion of British commuters travelling",
-                    "LR + GRA 首段硬替与双谓语",
-                    "把 below 机械换成 beneath、commuters 换成俚语 folks，且 demonstrates... folks commuted 构成无连词双谓语。",
+                    "The graph below shows the percent of commuters used",
+                    "The line graph compares the proportion of UK commuters travelling",
+                    "LR + GRA 首段重构与双谓语消除",
+                    "照抄试卷词 below，误用 the percent of + 名词，且 shows ... commuters used 构成无连词双谓语硬伤。",
                     "删去方位词，明确图表类型 line graph，用 compares the proportion of + 现在分词 travelling 后置修饰消除双谓语。",
                 ),
                 make_surgery_point(
                     "iw01_sp2",
                     _IW01_BEFORE,
                     _IW01_AFTER,
-                    "by three vehicles in the UK from 2000 to 2020.",
+                    "three transport tools in the UK between 2000 to 2020.",
                     "by three modes of transport over a twenty-year period between 2000 and 2020.",
-                    "LR 学术搭配与时间跨度",
-                    "vehicles 不能统称步行/轨道系统等交通方式，且直接照抄 from 2000 to 2020 缺乏跨度概括。",
-                    "升级为学术固定搭配 modes of transport，并补充 over a twenty-year period between 2000 and 2020。",
+                    "LR 学术搭配与时间介词配对",
+                    "transport tools 属于中式直译词汇，且 between 2000 to 2020 犯了常见的时间介词杂交错误。",
+                    "升级为学术固定搭配 by three modes of transport，并补全 over a twenty-year period between 2000 and 2020。",
                 ),
                 make_surgery_point(
                     "iw01_sp3",
                     _IW01_BEFORE,
                     _IW01_AFTER,
-                    "In my opinion, metro riders rose from 14.2% to 38.6%,",
-                    "Overall, ridership on rail and metro networks expanded markedly throughout the two decades,",
+                    "In my opinion, rail and metro commuters rose from 14.2% to 38.6%,",
+                    "Overall, ridership on rail and metro lines grew markedly over the two decades,",
                     "TA 综述禁主观与孤立小数",
-                    "违规使用议论文词组 In my opinion，并在 Overall 段直接倾倒 14.2% 到 38.6% 的局部精确小数。",
-                    "用标准路标词 Overall, 领起，剥离具体数字，将主语抽象为 ridership 并概括二十年显著扩张趋势。",
+                    "违规使用议论文短语 In my opinion，并在 Overall 段直接罗列 14.2% 到 38.6% 的局部精确小数。",
+                    "用标准路标词 Overall, 领起，剥离具体数字，以 ridership on rail and metro lines 概括二十年显著增长趋势。",
                 ),
                 make_surgery_point(
                     "iw01_sp4",
                     _IW01_BEFORE,
                     _IW01_AFTER,
-                    "and private cars dropped to 41.5% because petrol prices became too expensive.",
-                    "whereas private car usage declined steadily despite remaining the single most common commuting option.",
+                    "and private cars dropped to 41.5% because fuel prices became too high.",
+                    "whereas private car use declined steadily despite remaining the single most common commuting mode.",
                     "TA 禁脑补成因 + 补极值洞察",
-                    "再次报孤立数字 41.5%，凭空捏造“油价太贵”场外原因，却漏掉了“私家车虽降仍居首位”的关键极值。",
-                    "删去油价臆测与小数，用 whereas + despite remaining... 一石二鸟点明“持续下滑但霸主地位未变”。",
+                    "再次报出孤立数字 41.5%，凭空捏造“燃油涨价”场外原因，却漏掉了“私家车虽降仍居首位”的关键极值。",
+                    "删去油价臆测与小数，用 whereas + despite remaining... 同时点明“持续下滑但首要地位未变”。",
                 ),
             ],
             "reusableChunks": [
@@ -361,8 +361,8 @@ IW01: Dict[str, Any] = {
                             "The table compares freshwater consumption across agricultural, industrial, and domestic sectors in five nations in 2020.",
                             [
                                 (
-                                    "The chart underneath supplies intelligence concerning how many liquids were drunk by three departments in five lands in 2020.",
-                                    "underneath / supplies intelligence / liquids drunk 属于典型机械查词典拼凑出的荒诞中式英语。",
+                                    "The chart underneath provides details concerning how much liquid was consumed by three departments in five nations in 2020.",
+                                    "underneath / liquid / departments 属于机械查词典产出的失当替换，偏离了淡水消耗（freshwater consumption）与经济部门（sectors）的学术搭配。",
                                     "ielts:task1_intro_paraphrase",
                                 ),
                                 (
@@ -406,8 +406,8 @@ IW01: Dict[str, Any] = {
                                     "ielts:task1_speculation",
                                 ),
                                 (
-                                    "Overall, we can observe three colourful lines representing starting salaries for university graduates from 1995 to 2020.",
-                                    "只描述图表外观有三条线，完全没有给出“普遍上涨”或“甲国反超夺冠”的实质数据特征。",
+                                    "Overall, we can clearly see three separate lines showing starting salaries for university graduates from 1995 to 2020.",
+                                    "只描述图面有三条折线及统计起止年份，完全没有提炼“普遍上涨”或“甲国反超居首”的实质数据特征。",
                                     "ielts:task1_overview",
                                 ),
                             ],
@@ -609,8 +609,8 @@ IW01: Dict[str, Any] = {
                             "ielts:task1_overview",
                         ),
                         (
-                            "which will surely bankrupt domestic airlines soon.",
-                            "对图表时间轴之外的航空业破产作出无根据的主观臆断，严重违背客观报告准则。",
+                            "and this trend will likely continue over the next decade.",
+                            "脱离图表统计终点对未来十年作出无依据的主观外推预测，违背 Task 1 仅陈述图面周期事实的客观准则。",
                             "ielts:task1_speculation",
                         ),
                     ],
@@ -863,13 +863,13 @@ IW01: Dict[str, Any] = {
 # =============================================================================
 _IW02_BEFORE = (
     "In 2005, fibre broadband was 12%. In 2010, it increased to 24%. In 2015, it increased "
-    "dramatically and rose by 58%, overtaking DSL. By contrast, dial-up internet experienced "
-    "a sharply drop from 46% to 3%."
+    "dramatically and rose by 58%, and overtook DSL to become the biggest type. By contrast, "
+    "dial-up internet experienced a sharply drop from 46% to 3%."
 )
 _IW02_AFTER = (
     "Starting at just 12% in 2005, fibre broadband doubled to 24% in 2010 before surging by "
     "34 percentage points to reach 58% in 2015, thereby overtaking DSL as the leading connection "
-    "type. By contrast, dial-up access experienced a precipitous drop from 46% to a negligible 3%."
+    "type. By contrast, dial-up access experienced a steep drop from 46% to a negligible 3%."
 )
 
 IW02: Dict[str, Any] = {
@@ -1071,21 +1071,21 @@ IW02: Dict[str, Any] = {
                     "iw02_sp3",
                     _IW02_BEFORE,
                     _IW02_AFTER,
-                    "overtaking DSL.",
+                    "and overtook DSL to become the biggest type.",
                     "thereby overtaking DSL as the leading connection type.",
-                    "TA 点明反超后的极值地位",
-                    "仅写 overtaking DSL 略显干瘪，未能点明这次反超使其跃升为全图第一大接入方式的宏观意义。",
-                    "补充副词 thereby 与身份补语 as the leading connection type，强化交点拐点的分析深度。",
+                    "CC + LR 结果分词衔接与极值定性",
+                    "用并列连词 and 机械续尾，且 the biggest type 用尺寸形容词修饰接入类别，语域不够地道精准。",
+                    "改用结果分词短语 thereby overtaking DSL as the leading connection type，紧凑点明反超后的主导地位。",
                 ),
                 make_surgery_point(
                     "iw02_sp4",
                     _IW02_BEFORE,
                     _IW02_AFTER,
                     "experienced a sharply drop from 46% to 3%.",
-                    "experienced a precipitous drop from 46% to a negligible 3%.",
+                    "experienced a steep drop from 46% to a negligible 3%.",
                     "GRA + LR 名词化词性与极小值修饰",
                     "不定冠词 a 与名词 drop 之间误塞入副词 sharply，犯下经典词性错配硬伤。",
-                    "将副词改为高分形容词 precipitous（陡峭的/断崖式的），并在 3% 前加 a negligible 凸显期末极小值。",
+                    "将副词改为自然贴切的形容词 steep（大幅的），并在 3% 前加 a negligible 凸显期末极小占比。",
                 ),
             ],
             "reusableChunks": [
@@ -1102,10 +1102,10 @@ IW02: Dict[str, Any] = {
                     "exampleZh": "热泵普及率急剧加速，净增 22 个百分点，于 2022 年达到 41%。",
                 },
                 {
-                    "phrase": "experienced a precipitous drop from ... to a negligible ...",
-                    "zh": "经历了从……到微乎其微的……的断崖式下跌",
-                    "exampleEn": "Printed directory sales experienced a precipitous drop from 38% to a negligible 2% by 2020.",
-                    "exampleZh": "到 2020 年，纸质黄页销量经历了从 38% 跌至微乎其微的 2% 的断崖式下滑。",
+                    "phrase": "experienced a steep drop from ... to a negligible ...",
+                    "zh": "经历了从……到微乎其微的……的大幅下跌",
+                    "exampleEn": "Printed directory sales experienced a steep drop from 38% to a negligible 2% by 2020.",
+                    "exampleZh": "到 2020 年，纸质黄页销量经历了从 38% 跌至微乎其微的 2% 的大幅下滑。",
                 },
             ],
         },
@@ -1395,16 +1395,16 @@ IW02: Dict[str, Any] = {
                     "maxWords": 120,
                     "modelParagraph": (
                         "Turning to the expanding sectors, clean energy research started at just 14% in 2005 "
-                        "before tripling to 42% by 2020, overtaking traditional automotive research after 2012 "
+                        "before tripling to 42% by 2020, overtaking the traditional car sector after 2012 "
                         "to claim the largest budget share. Biotechnology funding followed a steadier upward "
                         "path, climbing by 13 percentage points from 18% to 31% over the fifteen-year period. "
-                        "By contrast, traditional automotive research experienced a pronounced contraction from its "
-                        "initial peak of 46% to 19% in 2020, while the textiles sector shrank consistently from "
+                        "By contrast, research into traditional cars experienced a marked decline from its "
+                        "2005 peak of 46% to 19% in 2020, while the textiles share shrank steadily from "
                         "22% to a modest 8%."
                     ),
                     "checklist": [
                         "严格按“扩张双行业（清洁能源+生物科技）vs 萎缩双行业（传统汽车+纺织）”轨迹聚类，彻底摒弃按 2005/2012/2020 年份横切报账",
-                        "同时包含动词+副词/倍数结构（tripling to 42% / climbing by 13 percentage points）与名词化结构（experienced a pronounced contraction）",
+                        "同时包含动词+副词/倍数结构（tripling to 42% / climbing by 13 percentage points）与名词化结构（experienced a marked decline）",
                         "to（终点）、by（差值 31-18=13）、of/at（极值起点）全部算术自洽，并用 overtaking 点出清洁能源反超登顶",
                     ],
                 },
@@ -1574,18 +1574,18 @@ IW02: Dict[str, Any] = {
                         "remained broadly stable, hovering within a narrow band between 24% and 26% throughout the period",
                         [
                             (
-                                "fluctuated wildly and dramatically between a massive peak of 26% and a trough of 24%",
-                                "仅 2 个百分点的微幅起伏却滥用 wildly / massive peak，属于严重夸大事实的模板套话病。",
+                                "fluctuated noticeably between a peak of 26% and a low of 24% over the twenty-year period",
+                                "把仅 2 个百分点的窄幅微调误判为明显波动（fluctuated noticeably）并冠以峰值低谷，夸大了微弱变化。",
                                 "ielts:task1_trend_syntax",
                             ),
                             (
-                                "remained completely unchanged at the exact same percentage every single year across the two decades",
-                                "既然存在 24% 到 26% 的细微浮动，写 completely unchanged at the exact same percentage 就违背了数据精度。",
+                                "remained static at a fixed figure of 25% without recording any annual variation across the two decades",
+                                "既然图面存在 24% 至 26% 的细微浮动，写成固定在 25% 零变化（without any annual variation）便违背了数据精度。",
                                 "ielts:task1_trend_syntax",
                             ),
                             (
-                                "experienced a precipitous collapse from 26% down to 24% before skyrocketing back to 25%",
-                                "对 1–2 个百分点的正常微调滥用崩盘（precipitous collapse）与暴涨（skyrocketing），造成严重语义失真。",
+                                "experienced a steady decline from 26% to 24% before recovering sharply to 25% at the end",
+                                "把 1–2 个百分点的横盘微幅起伏拆解成“稳步下跌再急剧反弹”的阶段趋势，丧失了宏观平稳判断。",
                                 "ielts:task1_trend_syntax",
                             ),
                         ],
@@ -1607,13 +1607,13 @@ IW02: Dict[str, Any] = {
 # =============================================================================
 _IW03_BEFORE = (
     "In the 2022 pie chart, agricultural water use rose dramatically to 68%, while domestic "
-    "water plummeted to 11%. Therefore, in the bar chart, Industrialised Country A spent "
-    "twice higher than Country B on water recycling."
+    "water fell to 11%. Therefore, in the bar chart, the water-recycling rate in Country A "
+    "(44%) was twice higher than Country B (23%)."
 )
 _IW03_AFTER = (
-    "In the 2022 pie chart, agriculture accounted for the lion's share of freshwater withdrawal "
-    "at 68%, whereas domestic consumption represented just over a tenth at 11%. Turning to the "
-    "bar chart, municipal water-recycling investment in Country A stood at 44%, nearly twice "
+    "In the 2022 pie chart, agriculture accounted for the lion's share of freshwater use "
+    "at 68%, whereas domestic use represented just over a tenth at 11%. Turning to the "
+    "bar chart, water-recycling investment in Country A stood at 44%, nearly twice "
     "the proportion recorded in Country B (23%)."
 )
 
@@ -1733,8 +1733,8 @@ IW03: Dict[str, Any] = {
                             "core:comparative_referent",
                         ),
                         (
-                            "Norway's electric vehicle share climbed to twice bigger than Denmark's share from 38% to 79% in 2022.",
-                            "把两国同一年份的横向差距误写成从 38% 涨到 79% 的时间动态攀升（climbed），且百分比高低不用 bigger。",
+                            "Norway's electric vehicle share rose steadily from Denmark's 38% to a peak of 79% during 2022.",
+                            "把同一年份两国之间的横向静态比例差距误写成“从丹麦的 38% 一路攀升至 79%”的时间动态过程（rose / peak）。",
                             "ielts:task1_static_dynamic_mix",
                         ),
                         (
@@ -1770,8 +1770,8 @@ IW03: Dict[str, Any] = {
                             "ielts:task1_dual_chart_causality",
                         ),
                         (
-                            "Because the pie chart fluctuated wildly, the second bar chart also experienced a steady upward trend across halls.",
-                            "既捏造了虚假的跨图因果关系 because，又对两张静态图表同时滥用了 fluctuated 与 upward trend 动态词。",
+                            "Because visitor satisfaction varied across the pie chart, dwell times rose steadily from Hall D to Hall A in the bar chart.",
+                            "既用 Because 强行捏造了两张独立图表间的因果关系，又把静态展厅横向对比错写成随时间稳步上升（rose steadily）。",
                             "ielts:task1_static_dynamic_mix",
                         ),
                         (
@@ -1798,19 +1798,19 @@ IW03: Dict[str, Any] = {
                     _IW03_BEFORE,
                     _IW03_AFTER,
                     "agricultural water use rose dramatically to 68%,",
-                    "agriculture accounted for the lion's share of freshwater withdrawal at 68%,",
+                    "agriculture accounted for the lion's share of freshwater use at 68%,",
                     "TA 根治静态图假动态硬伤",
                     "2022 单年饼图根本没有时间变化，写 rose dramatically to 68% 属于把静态大头误写成动态暴涨。",
-                    "换用静态主导份额黄金表达 accounted for the lion's share of ... at 68%。",
+                    "换用静态主导份额核心表达 accounted for the lion's share of ... at 68%。",
                 ),
                 make_surgery_point(
                     "iw03_sp2",
                     _IW03_BEFORE,
                     _IW03_AFTER,
-                    "while domestic water plummeted to 11%.",
-                    "whereas domestic consumption represented just over a tenth at 11%.",
+                    "while domestic water fell to 11%.",
+                    "whereas domestic use represented just over a tenth at 11%.",
                     "TA + LR 静态分数近似替换",
-                    "再次对单年静态占比误用暴跌动词 plummeted，且单纯报 11% 缺乏分数概括。",
+                    "再次对单年静态占比误用下跌动词 fell，且仅报 11% 缺乏分数近似概括。",
                     "改用静态动词 represented 搭配分数近似短语 just over a tenth at 11%（略高于十分之一）。",
                 ),
                 make_surgery_point(
@@ -1820,18 +1820,18 @@ IW03: Dict[str, Any] = {
                     "Therefore, in the bar chart,",
                     "Turning to the bar chart,",
                     "CC + TA 斩断跨图虚假因果",
-                    "全球农业用水占比高与 A 国市政水循环投资比例之间并无图面因果，滥用 Therefore 属强行逻辑臆造。",
+                    "全球农业用水占比高与 A 国水循环投资比例之间并无图面因果，滥用 Therefore 属强行逻辑臆造。",
                     "替换为零因果暗示的中立切图过渡短语 Turning to the bar chart,。",
                 ),
                 make_surgery_point(
                     "iw03_sp4",
                     _IW03_BEFORE,
                     _IW03_AFTER,
-                    "Industrialised Country A spent twice higher than Country B on water recycling.",
-                    "municipal water-recycling investment in Country A stood at 44%, nearly twice the proportion recorded in Country B (23%).",
+                    "the water-recycling rate in Country A (44%) was twice higher than Country B (23%).",
+                    "water-recycling investment in Country A stood at 44%, nearly twice the proportion recorded in Country B (23%).",
                     "GRA + TA 倍数比较对象对齐",
-                    "spent twice higher than 语法不通（spend 不配 higher，且未交代任何具体百分比支撑）。",
-                    "先用 stood at 44% 给出精确锚点，再用同位语 nearly twice the proportion recorded in Country B (23%) 完成严密倍数对照。",
+                    "拿主语 rate（比例）直接与国家名 Country B 比较造成指代错位，且 twice higher than 属于中式倍数杂交。",
+                    "先用 stood at 44% 锚定主值，再用同位语 nearly twice the proportion recorded in Country B (23%) 完成同类比例严密对照。",
                 ),
             ],
             "reusableChunks": [
@@ -2009,8 +2009,8 @@ IW03: Dict[str, Any] = {
                     "nearly twice the share recorded among",
                     [
                         (
-                            "which grew more than twice faster than",
-                            "单次静态支出对比不存在“增长速度更快（grew faster）”的时间维度，且比较对象依旧与家庭错位。",
+                            "which increased more than double compared to",
+                            "单年度静态家庭预算对比不存在“增长（increased）”的时间推进维度，且仍把支出占比直接拿去与“农村家庭”做跨类比较。",
                             "ielts:task1_static_dynamic_mix",
                         ),
                         (
@@ -2224,8 +2224,8 @@ IW03: Dict[str, Any] = {
                                 "ielts:task1_static_dynamic_mix",
                             ),
                             (
-                                "The proportion of corporate sponsorship (48%) was over twice higher than alumni donations (19%) in 2023.",
-                                "主语是 proportion，than 后直接接校友捐赠而漏了指代词 that of，且 twice higher than 不符合地道倍数语法。",
+                                "The proportion of corporate sponsorship (48%) was more than double alumni donations (19%) across the entire 2023 university budget.",
+                                "主语核心词是 proportion（占比），直接与名词短语 alumni donations 对接比较而漏掉指代词 that of，造成“比例与捐款本体相比”的指代错位。",
                                 "core:comparative_referent",
                             ),
                         ],
@@ -2396,7 +2396,7 @@ _IW04_AFTER = (
     "In the north-western corner of the site, the dense pine woodland has been cleared to make "
     "way for an expanded car park. Along the southern bank of the river, the historic shoe "
     "factory has remained intact. Furthermore, under the 2035 redevelopment plan, a new "
-    "pedestrian footbridge is scheduled to be erected across the harbour."
+    "pedestrian bridge is scheduled to be erected across the harbour."
 )
 
 IW04: Dict[str, Any] = {
@@ -2520,8 +2520,8 @@ IW04: Dict[str, Any] = {
                             "ielts:task1_map_collocation",
                         ),
                         (
-                            "The southern orchard was vanished, the old gymnasium was expanded into arts paintings, and the clock tower fluctuated.",
-                            "不及物动词 vanish 无被动语态，体育馆变成“艺术画作”类别错位，建筑物更不可能 fluctuated（波动）。",
+                            "The southern orchard was disappeared, the old gym was expanded into an arts centre, and the clock tower was kept intact.",
+                            "不及物动词 disappear 无被动语态（不能写 was disappeared），旧馆改作他用应写 converted into 而非原地扩建 expanded，且保留原貌宜用主动 remained intact。",
                             "core:passive_voice",
                         ),
                     ],
@@ -2610,7 +2610,7 @@ IW04: Dict[str, Any] = {
                     _IW04_BEFORE,
                     _IW04_AFTER,
                     "in the 2035 future plan, workers constructed a new pedestrian bridge across the harbour.",
-                    "under the 2035 redevelopment plan, a new pedestrian footbridge is scheduled to be erected across the harbour.",
+                    "under the 2035 redevelopment plan, a new pedestrian bridge is scheduled to be erected across the harbour.",
                     "GRA 未来规划被动时态纠偏",
                     "2035 年属于尚未实施的未来规划，误用一般过去时 constructed 构成严重时态硬伤，且 workers 施事冗余。",
                     "改为 under the 2035 redevelopment plan + 规划将来被动式 is scheduled to be erected。",
@@ -2688,9 +2688,9 @@ IW04: Dict[str, Any] = {
                                     "ielts:task1_map_collocation",
                                 ),
                                 (
-                                    "The post office was vanished forever from the town map and permanently replaced by an eastern town hall.",
-                                    "vanish 无被动语态，且东侧明明新标出了邮局图标，写“永远从镇上消失”属于严重漏看图例。",
-                                    "core:passive_voice",
+                                    "The western post office was demolished completely, leaving the redeveloped town centre without any postal facility.",
+                                    "只看到西侧原址被咖啡馆取代，却漏看了东侧市政厅旁重新标出的邮局图例，误判为全镇彻底取消了邮政设施。",
+                                    "ielts:task1_overview",
                                 ),
                             ],
                             "原址改作他用、同功能设施在另一方位重现，对应六大家族中的“迁移挪位”：has been relocated from A to B。",
@@ -2994,8 +2994,8 @@ IW04: Dict[str, Any] = {
                                 "ielts:task1_map_spatial",
                             ),
                             (
-                                "Under the western path of the park, the fruit trees were vanished and erected an open-air amphitheatre.",
-                                "under 产生“小路地底下”歧义，vanish 无被动语态，且果树不能充当 erected（建造剧场）的施事主语。",
+                                "Below the western path of the park, the fruit trees were disappeared to construct an open-air amphitheatre.",
+                                "below 易产生高低海拔或图纸下方歧义，且不及物动词 disappear 绝对不能使用被动语态 were disappeared。",
                                 "core:passive_voice",
                             ),
                         ],
@@ -3158,14 +3158,14 @@ IW04: Dict[str, Any] = {
 # 5. IW05 — Task 1 Industrial Manufacturing & Natural Cycle Process Diagrams
 # =============================================================================
 _IW05_BEFORE = (
-    "Overall, the diagram shows how to make cement. First, workers put limestone and clay into "
-    "a crusher. Second, workers mix the powder. Third, it goes into a hot heater. Fourth, "
-    "workers grind it and pack cement into bags. Meanwhile, in nature, rainwater is evaporated "
-    "into the sky."
+    "Overall, the diagram shows five steps about how workers make cement from rocks to bags. "
+    "First, workers put limestone and clay into a crusher. Second, workers mix the powder. "
+    "Third, it goes into a hot heater. Fourth, workers grind it and pack cement into bags. "
+    "Meanwhile, in nature, surface water is evaporated into the sky."
 )
 _IW05_AFTER = (
-    "Overall, cement production is a five-stage linear industrial process beginning with the "
-    "crushing of raw minerals and culminating in bagged cement. Initially, limestone and clay "
+    "Overall, cement production is a five-stage linear industrial process beginning with "
+    "crushing raw minerals and culminating in bagged cement. Initially, limestone and clay "
     "are fed into a crusher to form fine powder. Once thoroughly blended, the mixture passes "
     "through a rotating kiln before being ground and packed into bags. By contrast, in natural "
     "cycles, surface water evaporates directly into the atmosphere."
@@ -3287,8 +3287,8 @@ IW05: Dict[str, Any] = {
                             "core:passive_voice",
                         ),
                         (
-                            "Clever factory guys throw the dirty plastic bottles into a big washing machine to clean them up.",
-                            "Clever factory guys / throw / clean them up 属于极端非正式口语，严重违背学术工业流程图语域。",
+                            "Factory workers put the used plastic bottles into a large washing machine and clean them up carefully.",
+                            "工业流程图重复引入人为施事主语 Factory workers 并使用口语化动词 put / clean up，违背了客观无施事被动语态的技术报告规范。",
                             "ielts:task1_process_voice",
                         ),
                         (
@@ -3351,11 +3351,11 @@ IW05: Dict[str, Any] = {
                     "iw05_sp1",
                     _IW05_BEFORE,
                     _IW05_AFTER,
-                    "Overall, the diagram shows how to make cement.",
-                    "Overall, cement production is a five-stage linear industrial process beginning with the crushing of raw minerals and culminating in bagged cement.",
+                    "Overall, the diagram shows five steps about how workers make cement from rocks to bags.",
+                    "Overall, cement production is a five-stage linear industrial process beginning with crushing raw minerals and culminating in bagged cement.",
                     "TA 补齐流程图三要素综述",
-                    "shows how to make cement 只是复读题干，未提供步数、线性/循环属性及首尾工序边界。",
-                    "补齐 five-stage linear industrial process + beginning with... and culminating in... 完整宏观骨架。",
+                    "机械照抄 the diagram shows 并用口语词 workers make / from rocks to bags，缺失“线性工业流程”拓扑定性。",
+                    "升级为 five-stage linear industrial process + beginning with crushing... and culminating in... 完整宏观骨架。",
                 ),
                 make_surgery_point(
                     "iw05_sp2",
@@ -3381,7 +3381,7 @@ IW05: Dict[str, Any] = {
                     "iw05_sp4",
                     _IW05_BEFORE,
                     _IW05_AFTER,
-                    "rainwater is evaporated into the sky.",
+                    "surface water is evaporated into the sky.",
                     "surface water evaporates directly into the atmosphere.",
                     "GRA 根治自然现象不及物被动硬伤",
                     "自然界水分自发蒸发是不及物动作，误写被动 is evaporated 违背自然循环语态铁律，into the sky 偏口语。",
@@ -3467,13 +3467,13 @@ IW05: Dict[str, Any] = {
                                     "core:passive_voice",
                                 ),
                                 (
-                                    "After approximately two weeks, nature workers pull tadpoles out of the spawn and attach hind legs.",
-                                    "自然发育过程不存在人为施事者 nature workers，凭空捏造外力干预荒诞不通。",
+                                    "After approximately two weeks, tadpoles have been hatched from the spawn and start growing hind legs.",
+                                    "普遍生物生命周期图应统一使用一般现在时陈述恒常规律，误用现在完成被动 have been hatched 偏离了标准流程图时态与自发孵化语态。",
                                     "ielts:task1_process_voice",
                                 ),
                                 (
-                                    "Two weeks ago, tadpoles emerged from the spawn and were developing hind legs yesterday.",
-                                    "生物通用生命周期图必须使用一般现在时陈述普遍规律，误用过去时间状语 ago / yesterday 破坏恒常时态。",
+                                    "After approximately two weeks, tadpoles emerged from the spawn and gradually developed hind legs.",
+                                    "自然生命周期图陈述的是周而复始的普遍生物规律而非某次过去事件，全文误用一般过去时 emerged / developed 会触发时态扣分。",
                                     "ielts:task1_process_voice",
                                 ),
                             ],
@@ -3485,8 +3485,8 @@ IW05: Dict[str, Any] = {
                             "Once rinsed with cold water, the olives are fed into a mechanical crusher and ground into a thick paste.",
                             [
                                 (
-                                    "After factory men wash the olives with cold water, they throw them into a machine and smash a thick paste.",
-                                    "factory men / throw / smash 词汇极度口语粗鄙，且人称代词 they 与 them 指代混杂。",
+                                    "After factory workers wash the olives with cold water, they put them into a large crusher to make a thick paste.",
+                                    "连续以 factory workers / they 充当施事主语并搭配口语动词 put / make，缺乏工业流程图所需的客观无施事被动结构。",
                                     "ielts:task1_process_voice",
                                 ),
                                 (
@@ -3528,8 +3528,8 @@ IW05: Dict[str, Any] = {
                             "ielts:task1_process_voice",
                         ),
                         (
-                            "water vapour has been rising yesterday upward,",
-                            "现在完成进行时不能与过去时间副词 yesterday 混搭，且普遍自然水循环应使用一般现在时。",
+                            "water vapour was rising steadily upward,",
+                            "普遍自然水循环展示的是恒常物理规律，误用过去进行时 was rising 会把常规循环降格为单次历史观察。",
                             "ielts:task1_process_voice",
                         ),
                         (
@@ -3762,8 +3762,8 @@ IW05: Dict[str, Any] = {
                                 "core:passive_voice",
                             ),
                             (
-                                "Underground workers pump all the natural rainwater through rock layers into the ocean yesterday.",
-                                "自然地下水循环并无人工施事者 workers，且普遍自然规律严禁使用过去时间状语 yesterday。",
+                                "Groundwater seeped through porous rock layers and eventually flowed back into the ocean.",
+                                "水循环流程图呈现的是周而复始的恒常自然规律，误用一般过去时 seeped / flowed 会把普遍物理过程错写成已结束的往事。",
                                 "ielts:task1_process_voice",
                             ),
                             (
@@ -3782,8 +3782,8 @@ IW05: Dict[str, Any] = {
                         "Wood chips are fed into a pressure vessel, where they are cooked with high-temperature steam.",
                         [
                             (
-                                "Factory staff throw wood chips inside a pot and boil them hard until becoming soft soup.",
-                                "Factory staff / throw / pot / soft soup 语域极度口语幼稚，依旧保留了冗余的人为施事主语。",
+                                "Factory workers put wood chips into a large container and boil them with hot steam.",
+                                "保留冗余的人为施事主语 Factory workers 并使用 put / container 等泛化日常词汇，未能建立客观无施事的工业被动链。",
                                 "ielts:task1_process_voice",
                             ),
                             (
@@ -3879,9 +3879,9 @@ IW05: Dict[str, Any] = {
                                 "ielts:task1_process_sequencing",
                             ),
                             (
-                                "Because butter is delicious, skimmed milk is therefore punished by drying into powder.",
-                                "强行捏造荒诞因果与拟人褒贬词 delicious / punished，完全曲解了分流并行工艺。",
-                                "ielts:task1_speculation",
+                                "Because the cream is churned into butter first, the remaining skimmed milk is consequently dried into powder.",
+                                "离心机分出的两条支线属于同步并行的独立加工工序，误用 Because...consequently 强加了并不存在的因果依赖关系。",
+                                "ielts:task1_process_sequencing",
                             ),
                             (
                                 "Step three separates cream, and step four dries milk by centrifuge workers.",
@@ -3931,24 +3931,25 @@ IW05: Dict[str, Any] = {
 # 6. IW06 — Task 2 Prompt Qualifier Locking, Clear TR Position & Academic Hedging
 # =============================================================================
 _IW06_BEFORE = (
-    "Every coin has two sides about raising petrol prices. Pollution is very terrible in big "
-    "cities today. If governments raise fuel prices, all drivers will immediately stop driving "
-    "cars forever, which completely solves every environmental problem."
+    "Raising petrol prices has both advantages and disadvantages for solving city traffic and "
+    "pollution problems. Because all suburban commuters have no public transit choices, higher "
+    "petrol costs never bring any reductions in daily car traffic if governments do not build "
+    "more rail networks."
 )
 _IW06_AFTER = (
-    "While raising fuel duties can discourage unnecessary car journeys, it is rarely the most "
-    "effective standalone remedy for urban congestion and emissions. Because many suburban "
+    "While raising petrol duties can curb unnecessary car trips, it is rarely the most "
+    "effective standalone remedy for urban traffic and pollution. Because many suburban "
     "commuters lack viable public transit alternatives, higher petrol costs alone tend to yield "
     "only modest reductions in traffic unless paired with expanded rail networks."
 )
 
 _IW06_DICTOGLOSS_TEXT = (
-    "While mandatory unpaid community service is often praised for fostering civic responsibility, "
-    "making such programmes compulsory for all secondary pupils can prove counterproductive. "
-    "Adolescents facing heavy academic workloads tend to view forced volunteering as an extra burden, "
-    "which may breed resentment rather than genuine empathy. Instead, schools could integrate "
-    "flexible, credit-bearing service options that encourage sustained participation without "
-    "compromising essential study time."
+    "While mandatory unpaid service in local schools is often praised for building civic duty, "
+    "making it compulsory for all high-school pupils can prove counterproductive. "
+    "Teenagers facing heavy exam loads tend to view forced volunteering as an extra burden, "
+    "which may breed resentment rather than real empathy. Instead, schools could offer "
+    "flexible service options for credit that foster lasting engagement without "
+    "compromising core study time."
 )
 
 IW06: Dict[str, Any] = {
@@ -3966,13 +3967,13 @@ IW06: Dict[str, Any] = {
     "legacyAliases": ["L5.6"],
     "stage1Hook": {
         "misconceptionHeadlineZh": "为什么大作文洋洋洒洒写了 290 词、高级从句一堆，Task Response 却只拿到惨淡的 5.5 分？",
-        "scenarioContextZh": "大作文 TR 5.5 两大头号杀手：① 审题漏掉缩小范围的“限定钉子”（题目问“强制无偿社区服务对高中生的利弊”，考生却泛泛大谈“成年人做慈善多么高尚”——直接判 tangential 偏题！）；② 满篇绝对化武断全称判断（All workers will lose jobs / Screen time destroys every child）加骑墙万能废话（Every coin has two sides），被考官认定论证粗糙失真（over-generalised）！",
+        "scenarioContextZh": "大作文 TR 5.5 两大头号杀手：① 审题漏掉缩小范围的“限定钉子”（题目问“强制无偿社区服务对高中生的利弊”，考生却泛泛大谈“成年人做慈善多么高尚”——直接判 tangential 偏题！）；② 满篇缺乏边界限定的武断全称判断（All commuters will abandon cars / Screen time ruins academic performance）加首尾骑墙空泛套话，被考官认定立场模糊且论证失真（over-generalised）！",
         "contrastivePair": {
             "wrongSentence": (
-                "Every coin has two sides. Undoubtedly, artificial intelligence will definitely destroy "
-                "all human jobs and leave everybody unemployed."
+                "Artificial intelligence has both pros and cons, and it will inevitably replace all "
+                "office workers across modern companies."
             ),
-            "wrongNoteZh": "陈腐套话 Every coin has two sides 毫无有效立场；Undoubtedly / definitely / all / everybody 连环绝对化断语不堪一击，逻辑漏洞百出。",
+            "wrongNoteZh": "前半句仅泛泛声明利弊兼有而无明确权重立场；后半句 inevitably replace all office workers 陷入缺乏行业与岗位限定的绝对化全称判断。",
             "rightSentence": (
                 "While generative artificial intelligence may displace a considerable share of routine "
                 "clerical roles, it is unlikely to eliminate human employment altogether, particularly in "
@@ -3997,8 +3998,8 @@ IW06: Dict[str, Any] = {
                     "ielts:task2_qualifier_drift",
                 ),
                 (
-                    "首段写 Every coin has two sides，主体段一段说涨油价绝对完美、一段说涨油价彻底毁灭经济，结尾说由读者自己决定。",
-                    "首尾骑墙不表态且两段极端自相矛盾，违反 TR 7 分“全文贯彻清晰一致立场（a clear position throughout）”的硬指标。",
+                    "首段仅声明涨油价政策利弊兼有却不表态，主体段先说涨油价能显著治堵、后说涨油价收效甚微，结尾总结说完全取决于各国具体国情。",
+                    "首尾骑墙回避核心权重判断且两段结论相互抵消，违反 TR 7 分“全文贯彻清晰一致立场（a clear position throughout）”的硬指标。",
                     "ielts:task2_unclear_position",
                 ),
             ],
@@ -4049,11 +4050,11 @@ IW06: Dict[str, Any] = {
                 "branchTag": "clear_position_tr",
                 "badge": "写作机制 2 · 全文清晰有层次的立场（TR 7+）",
                 "headlineZh": "扔掉骑墙废话模板：用“While 让步合理内核 + 主句亮明权重倾向”贯穿首尾",
-                "explanationZh": "很多考生误以为“两边都讨论=不能表态”，于是首段写 'Every coin has two sides. This essay will discuss both views.'，结尾写 'It depends on different people.'——这在官方评分表里叫 **no clear position throughout（TR 封顶 5–6 分）**！真正的 Band 7.5 辩证立场（Qualified Position）从首段第二句就旗帜鲜明：'While X offers [局部合理性], I contend that [核心倾向与条件边界].'，并在主体段和结论段始终维持同一权重天平！",
+                "explanationZh": "很多考生误以为“两边都讨论=不能表态”，于是首段只写 'This topic has both advantages and disadvantages. This essay will discuss both views.'，结尾写 'It depends on different situations.'——这在官方评分表里叫 **no clear position throughout（TR 封顶 5–6 分）**！真正的 Band 7.5 辩证立场（Qualified Position）从首段第二句就旗帜鲜明：'While X offers [局部合理性], I contend that [核心倾向与条件边界].'，并在主体段和结论段始终维持同一权重天平！",
                 "formulaText": "While [concession to minor merit / short-term effect], I maintain that [nuanced primary position + boundary condition].",
                 "contrastivePair": {
                     "wrongSentence": "This is a controversial topic and different people have different opinions, so let us analyse both sides equally.",
-                    "wrongNoteZh": "万金油空话模板：可以套进地球上任何一道题，零信息量、零个人立场，考官读完首段仍不知你赞同哪边。",
+                    "wrongNoteZh": "空泛骑墙模板：可以套进任何一道议论文考题，零信息量、零个人立场，考官读完首段仍不知作者赞同哪一方。",
                     "rightSentence": "While strict prison sentences remain indispensable for violent offenders, I maintain that vocational rehabilitation is far more effective in curbing repeat nonviolent crime.",
                     "rightNoteZh": "开篇即按“暴力重罪 vs 非暴力再犯”精准切分边界，既做理性让步，又亮出毫不含糊的权重立场。",
                 },
@@ -4063,22 +4064,22 @@ IW06: Dict[str, Any] = {
                     "Although remote work can blur boundaries and weaken team cohesion, its gains in autonomy and saved commuting time clearly outweigh these drawbacks.",
                     [
                         (
-                            "Every coin has two sides: working from home brings several advantages, and it also brings several disadvantages, both of which will be discussed below.",
-                            "只复读了“既有利又有弊”，完全没有回答题干核心追问 outweigh（究竟利大于弊还是弊大于利），立场悬空。",
+                            "Remote working brings notable benefits for daily commuters as well as drawbacks for team managers, and both aspects will be examined below.",
+                            "只平铺直叙声明“既有利又有弊并将分别讨论”，完全回避了题干核心追问 outweigh（究竟利大于弊还是弊大于利），导致首段立场悬空。",
                             "ielts:task2_unclear_position",
                         ),
                         (
-                            "Working from home has 100% advantages and zero disadvantages for every single company and worker on Earth.",
-                            "立场虽然极端，但完全无视任何客观弊端（如制造业/医疗岗无法远程、沟通孤立），在论证展开时会陷入片面武断。",
+                            "Remote working benefits all modern employees and businesses equally, eliminating office operating expenses without creating any management challenges.",
+                            "用 all / equally / without any 作出全称武断结论，完全无视制造业一线岗位无法远程以及跨部门协作损耗等现实边界。",
                             "ielts:task2_overgeneralisation",
                         ),
                         (
-                            "In the introduction I strongly believe remote working is terrible, whereas in my conclusion I will prove it is wonderful.",
-                            "首段与结尾段立场前后倒戈自相矛盾，直接触发 TR 项 position is unclear / inconsistent 扣分。",
+                            "Modern cloud software has transformed corporate communication over the past decade, prompting more urban professionals to work from home regularly.",
+                            "仅陈述了技术推动居家办公普及的背景事实，整句未对利弊权重（outweigh）作出任何价值判断，以现象描述取代了中心论点。",
                             "ielts:task2_unclear_position",
                         ),
                     ],
-                    "Although 让步具体弊端（且点明 manageable 可控），主句用 clearly outweigh 正面给出明确天平倾向，直击 TR 7.5+。",
+                    "Although 让步具体弊端，主句用 clearly outweigh 正面给出明确天平倾向，直击 TR 7.5+。",
                 ),
             },
             {
@@ -4100,18 +4101,18 @@ IW06: Dict[str, Any] = {
                     "Frequent intake of ultra-processed fast food contributes to obesity, yet an outright ban is less practical than clearer labelling.",
                     [
                         (
-                            "Without a shadow of a doubt, anyone who eats one burger will inevitably suffer severe heart failure tomorrow.",
-                            "Without a shadow of a doubt / anyone / inevitably 变本加厉地堆砌极端绝对化词汇与荒谬的医学滑坡断言。",
+                            "Closing fast-food chains across major cities will immediately eliminate obesity and restore healthy eating habits among urban residents.",
+                            "把多因素导致的慢性代谢问题简化为单一行政关停即可立即根除（immediately eliminate），犯下忽视替代饮食与生活方式的武断因果谬误。",
                             "ielts:task2_overgeneralisation",
                         ),
                         (
-                            "My uncle ate fast food twice last week and gained three kilos, which proves fast food ruins every single citizen across our entire country.",
-                            "用单一个体亲属轶事（My uncle）直接跳步推导出全国每一个公民的普遍结论，属于典型的以偏概全。",
-                            "ielts:task2_overgeneralisation",
+                            "Traditional home-cooked meals provide essential vitamins and family warmth, proving that restaurant dining harms public nutrition across society.",
+                            "把题干聚焦的“高加工快餐（fast food）”泛化偷换成了整个“外出餐饮业（restaurant dining）”，论域失焦且推理跳步。",
+                            "ielts:task2_qualifier_drift",
                         ),
                         (
-                            "Perhaps fast food maybe might or might not possibly have some tiny connection to health, nobody can ever know.",
-                            "在同一谓语前叠加四个模糊词（Perhaps + maybe + might + possibly）并陷入不可知论，属于过度软弱失去论点。",
+                            "Fast food might perhaps affect certain individuals in some situations, although its health impact remains impossible to evaluate.",
+                            "叠加双重模糊词 might perhaps 并滑向“根本无法评估健康影响”的不可知论，过度退让导致核心论点彻底蒸发。",
                             "ielts:task2_unclear_position",
                         ),
                     ],
@@ -4132,41 +4133,41 @@ IW06: Dict[str, Any] = {
                     "iw06_sp1",
                     _IW06_BEFORE,
                     _IW06_AFTER,
-                    "Every coin has two sides about raising petrol prices.",
-                    "While raising fuel duties can discourage unnecessary car journeys, it is rarely the most effective standalone remedy for urban congestion and emissions.",
-                    "TR 铲除骑墙套话 + 咬死最高级",
-                    "Every coin has two sides 属陈腐零立场废话，且完全没回应题干核心限定词 the best way。",
-                    "用 While 让步承认涨税能抑制非必要出行，主句用 rarely the most effective standalone remedy 正面回应 the best way！",
+                    "Raising petrol prices has both advantages and disadvantages for solving city traffic and pollution problems.",
+                    "While raising petrol duties can curb unnecessary car trips, it is rarely the most effective standalone remedy for urban traffic and pollution.",
+                    "TR 消除骑墙表态 + 咬死最高级",
+                    "仅写 has both advantages and disadvantages 回避核心权重判断，且漏掉了题干最高级限定词 the best way。",
+                    "用 While 让步承认提高燃油税能抑制非必要出行，主句以 rarely the most effective standalone remedy 正面回应 the best way。",
                 ),
                 make_surgery_point(
                     "iw06_sp2",
                     _IW06_BEFORE,
                     _IW06_AFTER,
-                    "Pollution is very terrible in big cities today.",
+                    "Because all suburban commuters have no public transit choices,",
                     "Because many suburban commuters lack viable public transit alternatives,",
-                    "TR + CC 删背景废话转入机制拆解",
-                    "“大城市污染很糟糕”只是无意义的题干背景复读，完全没有推进任何因果说理。",
-                    "直接切入刚需通勤痛点：许多远郊通勤者缺乏可行的公共交通替代方案（解释为何单靠涨油价失灵）。",
+                    "TR + LR 前提范围量化降调",
+                    "all ... have no 对全体远郊通勤者作出无例外的全称否定断语，容易被单一反例推翻。",
+                    "将全称限定 all 收缩为 many，并用学术动词短语 lack viable public transit alternatives 精准替代口语 have no choices。",
                 ),
                 make_surgery_point(
                     "iw06_sp3",
                     _IW06_BEFORE,
                     _IW06_AFTER,
-                    "If governments raise fuel prices, all drivers will immediately stop driving cars forever,",
+                    "higher petrol costs never bring any reductions in daily car traffic",
                     "higher petrol costs alone tend to yield only modest reductions in traffic",
-                    "TR + LR 学术降调根治绝对化断语",
-                    "all drivers / immediately / stop...forever 属于一眼假的全称绝对化臆断，现实中刚需司机根本不可能全部永久弃车。",
-                    "引入限定词 alone 与倾向动词 tend to yield only modest reductions，客观刻画燃油需求缺乏弹性的真实效应。",
+                    "TR + LR 主句因果降调防自相矛盾",
+                    "never bring any reductions 陷入绝对化全盘否定，既与现实不符，也会否定掉涨油价对弹性出行的局部抑制作用。",
+                    "补入排他限定词 alone 与倾向动词 tend to yield only modest reductions，客观刻画刚需通勤缺乏价格弹性的真实效应。",
                 ),
                 make_surgery_point(
                     "iw06_sp4",
                     _IW06_BEFORE,
                     _IW06_AFTER,
-                    "which completely solves every environmental problem.",
+                    "if governments do not build more rail networks.",
                     "unless paired with expanded rail networks.",
-                    "TR 建立替代/配套比较闭环",
-                    "completely solves every... 再次陷入极端夸大，且漏掉了与公共交通方案的横向对比。",
-                    "用条件状语 unless paired with expanded rail networks 点明须与轨道交通扩建配套，完美闭环“非最佳单一手段”论点。",
+                    "GRA + CC 条件分词压缩与政策闭环",
+                    "if governments do not build more... 从句略显松散口语化，政策协同感不强。",
+                    "压缩为省略被动条件状语 unless paired with expanded rail networks，严密闭环“非最佳单一手段”的核心论点。",
                 ),
             ],
             "reusableChunks": [
@@ -4241,8 +4242,8 @@ IW06: Dict[str, Any] = {
                                     "ielts:task2_qualifier_drift",
                                 ),
                                 (
-                                    "武断声称只要全面禁播电视广告，全世界所有儿童的体重都会在一周之内自动恢复标准健康水平，无需考虑其他因素。",
-                                    "无视饮食结构与缺乏运动等多重成因，用荒谬的极端全称断言强行撑起单一手段，说服力崩塌。",
+                                    "直接断言只要全面禁播相关商业广告，青少年群体的超重率就会迅速自然回落，无需再介入学校体育或日常饮食管理。",
+                                    "无视家庭膳食结构与校园久坐缺乏运动等多重诱因，用排他性的单一归因替代了最高级题干要求的跨方案效力对比。",
                                     "ielts:task2_overgeneralisation",
                                 ),
                             ],
@@ -4261,7 +4262,7 @@ IW06: Dict[str, Any] = {
                     "生成式人工智能的普及可能会取代相当一部分重复性的文书岗位，尤其是在行政支持领域。",
                     [
                         "The rapid adoption of generative artificial intelligence",
-                        "will definitely destroy every single human job forever,",
+                        "will inevitably replace all human office employees,",
                         "particularly within routine clerical",
                         "and administrative support sectors.",
                     ],
@@ -4269,24 +4270,24 @@ IW06: Dict[str, Any] = {
                     "may displace a considerable proportion of routine roles,",
                     [
                         (
-                            "undeniably ruins 100% of global workers immediately,",
-                            "继续堆砌 undeniably / 100% / immediately 极端绝对词，且与后半句“尤其是在文书领域”的局部限定自相矛盾。",
+                            "will certainly eliminate white-collar employment entirely,",
+                            "仍用 will certainly eliminate ... entirely 作出无保留的全称断语，且与后半句“尤其是在文书支持岗位”的局部限定自相矛盾。",
                             "ielts:task2_overgeneralisation",
                         ),
                         (
-                            "maybe perhaps might possibly affect zero or some jobs,",
-                            "四个模糊词病态堆叠导致句意支离破碎、立场蒸发，并非规范的学术降调。",
+                            "might perhaps marginally affect a few uncertain tasks,",
+                            "在谓语前后过度堆叠 might perhaps marginally 等多重弱化词，导致正常的风险判断被稀释得含糊不清。",
                             "ielts:task2_unclear_position",
                         ),
                         (
-                            "was destroying all factory workers in the nineteenth century,",
-                            "生成式人工智能属于当代议题，突然跳回十九世纪过去进行时与主语完全错乱。",
+                            "has already replaced clerical workers decades ago,",
+                            "现在完成时 has already replaced 与过去时间状语 decades ago 发生时态冲突，且违背生成式人工智能的当代背景。",
                             "core:double_verb",
                         ),
                     ],
                     "The rapid adoption of generative artificial intelligence may displace a considerable proportion of routine roles, particularly within routine clerical and administrative support sectors.",
-                    "用情态动词 may displace + 量化缓和词 a considerable proportion of 取代 will definitely destroy every single... forever 武断黑话。",
-                    grammar_hint="第二个语块使用了毫无事实依据的全称毁灭性断语，请替换为情态动词加有限比例的学术谨慎表达。",
+                    "用情态动词 may displace + 量化缓和词 a considerable proportion of 取代 will inevitably replace all... 的武断全称判断。",
+                    grammar_hint="第二个语块对白领就业作出了无保留的全称替代断语，请替换为情态动词加有限比例的学术谨慎表达。",
                     error_tag="ielts:task2_overgeneralisation",
                 ),
             },
@@ -4299,7 +4300,7 @@ IW06: Dict[str, Any] = {
                     "iw06_s3_d3_spot",
                     "尽管国际旅游业可能给脆弱的生态系统带来压力，但在严格监管下，其对当地就业的经济拉动作用总体上利大于弊。",
                     [
-                        "Every coin has two sides and people hold different views,",
+                        "International tourism has both pros and cons in society,",
                         "regulated international tourism",
                         "generates vital local employment",
                         "that outweighs its manageable environmental pressures.",
@@ -4308,24 +4309,24 @@ IW06: Dict[str, Any] = {
                     "While mass visitor inflows can strain fragile ecosystems,",
                     [
                         (
-                            "This is a hot debate with fifty-fifty pros and cons,",
-                            "口语词 hot debate 与五五开骑墙表态既无法构成从属连词引导从句（导致逗号粘连），又与后半句利大于弊立场冲突。",
+                            "This topic is widely debated with equal pros and cons,",
+                            "完整独立主句直接用逗号连接后方主句构成 Comma Splice（逗号粘连），且“利弊五五开”与后半句利大于弊立场自相矛盾。",
                             "ielts:task2_unclear_position",
                         ),
                         (
-                            "In conclusion, nobody knows which side is right,",
-                            "首段立论句误用结尾标志词且陷入不可知论，彻底摧毁了全文立场的一致性。",
+                            "Although tourism brings neither benefits nor drawbacks,",
+                            "全盘否定旅游业存在任何利弊与后文“创造关键就业、压力可控”的核心论据正面冲突。",
                             "ielts:task2_unclear_position",
                         ),
                         (
-                            "Because international tourists destroy every beach on Earth,",
-                            "因果连词与主句“利大于弊”逻辑完全相反，且陷入了 destroy every beach 的绝对化谬误。",
+                            "Because international tourists inevitably ruin coastal habitats,",
+                            "因果连词 Because 与主句“经济收益大于环境压力”无法构成合理因果，且 inevitably ruin 陷入绝对化断语。",
                             "ielts:task2_overgeneralisation",
                         ),
                     ],
                     "While mass visitor inflows can strain fragile ecosystems, regulated international tourism generates vital local employment that outweighs its manageable environmental pressures.",
-                    "铲除零立场的陈腐独立句 Every coin has two sides...（与后句还会构成逗号粘连），换用 While 让步状语从句精准铺垫主句立场。",
-                    grammar_hint="句首套用了空洞骑墙的独立陈词滥调且造成双主句逗号粘连，请替换为带学术降调的让步状语从句。",
+                    "移除零立场的独立分句 International tourism has both pros and cons...（与后句还会构成逗号粘连），换用 While 让步状语从句精准铺垫主句立场。",
+                    grammar_hint="句首独立主句既缺乏实质让步内容又造成双主句逗号粘连，请替换为带学术降调的让步状语从句。",
                     error_tag="ielts:task2_unclear_position",
                 ),
             },
@@ -4344,18 +4345,18 @@ IW06: Dict[str, Any] = {
                             "Prolonged exposure to short-video feeds tends to fragment attention spans, making adolescents less inclined to read long-form books.",
                             [
                                 (
-                                    "Watching one short video instantly destroys the human brain forever and guarantees that no teenager will ever read a single page again.",
-                                    "one video / instantly destroys / guarantees / no teenager will ever 四重极端夸张，逻辑脆弱不堪一击。",
+                                    "Algorithmic short-video apps inevitably erode concentration among all students, preventing young readers from finishing printed books.",
+                                    "未限定“长时间沉迷”这一前提条件，直接用 inevitably / all students / preventing 作出无差别的绝对化全称断言。",
                                     "ielts:task2_overgeneralisation",
                                 ),
                                 (
-                                    "My younger brother watched short videos last night and forgot his homework, so short videos must be banned across every country.",
-                                    "以家庭个案（My younger brother）替代普遍社会机制分析，且跳步推导出全球一刀切封禁令。",
-                                    "ielts:task2_overgeneralisation",
+                                    "Short-video platforms expose primary pupils to commercial advertisements, proving that smartphones should be prohibited on school premises.",
+                                    "将题干要求的“青少年长文本阅读习惯影响”偷换成了“小学生商业广告与校园禁手机”，发生明显的论域与人群漂移。",
+                                    "ielts:task2_qualifier_drift",
                                 ),
                                 (
-                                    "Short videos have good things and bad things for kids, every coin has two sides depending on each kid.",
-                                    "good things and bad things / kids 词汇极度贫乏口语化，且套用陈腐骑墙句拒绝展开具体认知机制。",
+                                    "Short-video applications bring both positive entertainment and negative study habits to teenagers, depending largely on individual character.",
+                                    "仅泛泛贴上“既有娱乐好处又有学习坏处、取决于个人性格”的空泛标签，完全未拆解碎片化推送如何削弱专注力的具体机制。",
                                     "ielts:task2_unclear_position",
                                 ),
                             ],
@@ -4387,9 +4388,9 @@ IW06: Dict[str, Any] = {
                         "While",
                         "rarely the most effective",
                         "tend to",
-                        "Undoubtedly",
-                        "every coin",
-                        "destroy all",
+                        "Because",
+                        "always the sole",
+                        "will definitely",
                     ],
                     "expectedSlots": ["While", "rarely the most effective", "tend to"],
                     "fullModelSentence": (
@@ -4421,7 +4422,7 @@ IW06: Dict[str, Any] = {
                         "tend to",
                         "alternatives",
                         "undoubtedly",
-                        "forever",
+                        "inevitably",
                     ],
                     "template": (
                         "Making unpaid service ____ for final-year pupils can prove ____. Exam-stressed students "
@@ -4558,17 +4559,17 @@ IW06: Dict[str, Any] = {
                     ),
                     make_variant(
                         "iw06_dep1_v3",
-                        "为什么首段套用 'Every coin has two sides. This essay will discuss both views and give my opinion later.' 会严重拖累 TR 与 CC 分数？",
-                        "陈腐万能套话既属于机械背诵模板，又使首段缺失实质立场，导致考官读完引言仍不知作者究竟倾向哪一方。",
+                        "为什么首段只写 'This is a widely debated issue. This essay will discuss both views and give my opinion later.' 会严重拖累 TR 与 CC 分数？",
+                        "空泛骑墙套话既属于零信息量的机械模板，又使首段缺失实质立场，导致考官读完引言仍不知作者究竟倾向哪一方。",
                         [
                             (
                                 "因为雅思官方规定首段字数必须超过 90 词，这句话太短导致首段字数不够才被扣分。",
-                                "雅思首段并无 90 词下限（精炼的 40–55 词首段反而更受青睐），扣分根源是空洞套话与立场缺失。",
+                                "雅思首段并无 90 词下限（精炼的 40–55 词首段反而更受青睐），扣分根源是空泛套话与立场缺失。",
                                 "ielts:task2_unclear_position",
                             ),
                             (
-                                "因为 coin（硬币）属于经济学专属词汇，一旦用在教育或环保类题目中就会被判跨学科用词错误。",
-                                "扣分并非因为跨学科名词，而是该谚语已被滥用成零信息量的机械模板句且逃避直接表态。",
+                                "因为 debated 属于口语辩论赛专属词汇，一旦用在书面学术议论文首段就会被判跨语域用词错误。",
+                                "debated 本身是合法书面词汇；扣分根源在于整句只是零信息量的机械骑墙模板且逃避直接表态。",
                                 "ielts:task2_unclear_position",
                             ),
                             (
@@ -4588,7 +4589,7 @@ IW06: Dict[str, Any] = {
                 "cardType": "rule",
                 "ruleTitleZh": "学术谨慎降调（Hedging）三阶公式（情态降调 · 倾向动词 · 高危子集锁界）",
                 "coreFormula": "[Conditioned Subject] + [can / may / tends to] + [erode / displace / contribute to] + [Object], particularly among [specific subgroup].",
-                "pitfallSummaryZh": "严禁出现 all / every / never / definitely / undoubtedly / destroy everything 及 *My cousin failed his exam 个案以偏概全！",
+                "pitfallSummaryZh": "严禁出现 all / every / never / definitely / undoubtedly 等全称武断词，也切忌用单一家庭亲友轶事以偏概全！",
                 "remediationRoute": {
                     "unitId": "IW06",
                     "atomId": "atom:ielts:writing_iw06",
@@ -4600,22 +4601,22 @@ IW06: Dict[str, Any] = {
                 "variants": [
                     make_variant(
                         "iw06_dep2_v1",
-                        "把 Band 5.5 武断句 'Remote work destroys all team spirit and makes every employee lazy.' 升格为 Band 7.5 学术表达，最恰当的是？",
+                        "把 Band 5.5 武断句 'Remote work destroys team spirit and makes employees lazy.' 升格为 Band 7.5 学术表达，最恰当的是？",
                         "Prolonged full-time remote work can weaken informal team cohesion, particularly in roles requiring close collaboration.",
                         [
                             (
-                                "Undoubtedly, working from home 100% ruins corporate loyalty forever and turns every single staff member into a lazy slacker.",
-                                "Undoubtedly / 100% / forever / every single / slacker 集结了绝对化断语与非正式俚语双重硬伤。",
+                                "Full-time remote working inevitably erodes corporate loyalty across all industries and reduces daily staff productivity.",
+                                "未区分岗位协作属性，直接用 inevitably / across all industries 对所有行业作出无保留的负面全称论断。",
                                 "ielts:task2_overgeneralisation",
                             ),
                             (
-                                "My neighbour worked at home last month and watched television all afternoon, proving remote work fails everywhere.",
-                                "以邻居偷懒的个人轶事直接归纳出“在任何地方都必败”的全称结论，犯下严重的以偏概全逻辑谬误。",
-                                "ielts:task2_overgeneralisation",
+                                "Remote arrangements eliminate daily commuting expenses for suburban staff, proving that office attendance is unnecessary.",
+                                "偏离了原句“远程办公对团队凝聚力与工作状态的影响”这一改写目标，跑题去谈通勤开销并得出反向极端结论。",
+                                "ielts:task2_qualifier_drift",
                             ),
                             (
-                                "Maybe remote work possibly could perhaps slightly hurt or help some teams or maybe not at all.",
-                                "在同一句内无节制堆砌五个模糊限定词并自我消解观点，导致论点彻底丧失确定性与说服力。",
+                                "Remote work might perhaps slightly affect workplace relationships in certain cases, though its outcome remains unclear.",
+                                "叠加 might perhaps slightly 多重退让词并以 outcome remains unclear 放弃判断，使原本应当严谨限定的论点变得含糊无力。",
                                 "ielts:task2_unclear_position",
                             ),
                         ],
@@ -4629,47 +4630,47 @@ IW06: Dict[str, Any] = {
                         "tends to undermine / may disproportionately affect / is unlikely to eliminate / particularly among",
                         [
                             (
-                                "will definitely destroy / without any doubt proves / every single citizen / 100% impossible forever",
-                                "全部属于破坏论证严密性的极端全称武断词（sweeping absolutes），在评分标准中直接触发 over-generalises。",
+                                "will inevitably eliminate / proves beyond any doubt / across all industries / under all circumstances",
+                                "全部属于把结论推向极端的全称武断词块（sweeping absolutes），在社会科学论证中极易因存在反例而触发 over-generalises。",
                                 "ielts:task2_overgeneralisation",
                             ),
                             (
-                                "every coin has two sides / with the development of modern technology / as far as I am concerned nowadays",
-                                "全部属于早已被阅卷官列入陈词滥调名单的空洞凑字数万能废话，毫无学术降调功能。",
+                                "as is widely known today / in this modern society / from my personal point of view / to be honest",
+                                "全部属于空泛背景套话或口语化主观表态短语，只能拖慢行文节奏，毫无收缩论断适用范围的学术降调功能。",
                                 "ielts:task2_unclear_position",
                             ),
                             (
-                                "my best friend told me / last Sunday I saw on social media / kids these days are super crazy",
-                                "全部属于私人闲聊轶事与非正式口语俚语（super crazy / kids），严重违背 Task 2 学术议论文语域。",
+                                "for instance in my family / according to a recent online post / most young kids nowadays prefer",
+                                "全部属于私人家庭个案引语、无据网络传闻或非正式口语词（kids），不符合学术议论文的客观机制论证语域。",
                                 "ielts:task2_overgeneralisation",
                             ),
                         ],
-                        "倾向动词（tends to）+ 情态受限副词（may disproportionately / unlikely...altogether）+ 人群锁界（particularly among）是 TR 与 LR 双 7.5+ 的标配。",
+                        "倾向动词（tends to）+ 情态受限副词（may disproportionately / is unlikely to）+ 人群锁界（particularly among）是 TR 与 LR 双 7.5+ 的标配。",
                         example_sentence="Higher consumption taxes may disproportionately affect low-income households.",
                         example_zh="提高消费税可能会对低收入家庭造成不成比例的更大冲击。",
                     ),
                     make_variant(
                         "iw06_dep2_v3",
-                        "在大作文主体段举例支撑论点时，如何避免写出 'For example, my cousin addicted to games and dropped out' 这类低分私人故事？",
+                        "在大作文主体段举例支撑论点时，如何避免写出以家庭亲友个案充当普遍论据的低分叙事？",
                         "去个人化、转向群体层面的机制性例证，如描绘深夜刷自动播放视频的青少年群体普遍面临睡眠时长缩短的客观现象。",
                         [
                             (
-                                "为了显得权威真实，编造一个虚假的精确百分比：'According to a 2023 survey, 94.73% of teenagers failed exams.'",
-                                "官方明确提醒不要编造虚假的精确统计调查百分比（fake statistics），考官一眼识破且毫无逻辑推理含金量。",
+                                "为了显得权威真实，自行编造一个精确到小数点后两位的全国官方抽样调查失败率与具体受访人数。",
+                                "官方明确提醒切勿编造虚假的精确统计调查百分比（fake statistics），考官一眼即可识破且无法替代因果机制推演。",
                                 "ielts:task2_overgeneralisation",
                             ),
                             (
-                                "把 my cousin 换成 my grandfather、my neighbour 和 my teacher，连讲三个亲友故事凑够段落字数。",
-                                "连讲三个私人亲友故事依然属于个人轶事堆砌（anecdotal evidence），缺乏社会层面的普遍代表性与因果机制。",
+                                "把单一家庭个案扩充为连续罗列邻居、同学与亲属的三段日常生活故事，试图依靠叠加亲友个案数量来填满主体段论证篇幅。",
+                                "连续堆砌多段私人生活轶事（anecdotal evidence）依然停留在个体叙事层面，缺乏社会群体的普遍代表性与因果机制分析。",
                                 "ielts:task2_overgeneralisation",
                             ),
                             (
-                                "彻底删除一切具体例证与场景说明，整段只重复把中心句换三种同义词车轱辘抄写三遍。",
-                                "没有具体场景与因果机制延展的同义反复属于论证原地踏步（unexpanded main ideas），TR 无法突破 6 分。",
+                                "彻底删除一切具体例证与场景说明，整段只重复把中心句换三种同义词反复改写三遍以维持学术抽象感。",
+                                "缺少具体场景与因果链延展的同义反复属于论证原地踏步（unexpanded main ideas），TR 维度难以突破 6 分。",
                                 "ielts:task2_unclear_position",
                             ),
                         ],
-                        "高分例证不编假数据、不讲七大姑八大姨，而是描绘特定社会群体的典型真实处境与可验证因果机制！",
+                        "高分例证不编假数据、不讲私人亲友轶事，而是描绘特定社会群体的典型真实处境与可验证因果机制！",
                         example_sentence="For instance, outer-suburban commuters without rail access often have little choice but to drive.",
                         example_zh="例如，没有轨道交通覆盖的远郊通勤者往往别无选择，只能驾车出行。",
                     ),

@@ -58,6 +58,24 @@ async function flushUi(cycles = 5): Promise<void> {
   }
 }
 
+async function waitForSelector(
+  el: ParentNode,
+  selector: string,
+  timeoutMs = 3500
+): Promise<Element | null> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (el.querySelector(selector)) {
+      await flushUi(2);
+      return el.querySelector(selector);
+    }
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 20));
+    });
+  }
+  return el.querySelector(selector);
+}
+
 describe('V9 PR-2.2 — L2 12->5 Studios, Split Immersion, Sunk L3 Assets, Keyboard & writingCheck', () => {
   let host: HTMLDivElement | null = null;
   let root: Root | null = null;
@@ -420,7 +438,7 @@ describe('V9 PR-2.2 — L2 12->5 Studios, Split Immersion, Sunk L3 Assets, Keybo
         })
       );
     });
-    await flushUi(8);
+    await waitForSelector(host!, '[data-mastery-unit-player="G01"]');
 
     // L1.4 resolves losslessly to G01; reference table & spot-and-fix hints default to hidden (Zero Upfront Spoilers!)
     expect(

@@ -55,6 +55,25 @@ async function flushUi(rounds = 12): Promise<void> {
   }
 }
 
+async function waitForSelector(
+  container: ParentNode,
+  selector: string,
+  timeoutMs = 3500
+): Promise<Element | null> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const found = container.querySelector(selector);
+    if (found) {
+      await flushUi(2);
+      return container.querySelector(selector);
+    }
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 20));
+    });
+  }
+  return container.querySelector(selector);
+}
+
 describe('V10 Stage I · WP-2B One-Shot Host View Cutover, Planner, Prewarmer & Forward-78 Compatibility', () => {
   const manifest = V8ManifestSchema.parse(readV8Json('manifest.json'));
   const catalogIndex = parseV10CourseCatalogIndex(readV8Json('course_catalog_index.json'));
@@ -211,7 +230,7 @@ describe('V10 Stage I · WP-2B One-Shot Host View Cutover, Planner, Prewarmer & 
         })
       );
     });
-    await flushUi(8);
+    await waitForSelector(host, '[data-mastery-unit-player="G01"]');
     expect(host.querySelector('[data-mastery-unit-player="G01"]')).not.toBeNull();
     expect(
       host.querySelector('[data-mastery-stage-tab="3"]')?.getAttribute('aria-selected')
@@ -259,7 +278,7 @@ describe('V10 Stage I · WP-2B One-Shot Host View Cutover, Planner, Prewarmer & 
         })
       );
     });
-    await flushUi(8);
+    await waitForSelector(host, '[data-mastery-unit-player="P04"]');
     expect(host.querySelector('[data-mastery-unit-player="P04"]')).not.toBeNull();
 
     // (b) Generative spelling SP01 Stage 3 enforces data-no-lookup="true"
@@ -295,7 +314,7 @@ describe('V10 Stage I · WP-2B One-Shot Host View Cutover, Planner, Prewarmer & 
         })
       );
     });
-    await flushUi(10);
+    await waitForSelector(host, '[data-minimal-pair-tier="word"]');
     expect(host.querySelector('[data-minimal-pair-tier="word"]')).not.toBeNull();
     expect(host.querySelector('[data-minimal-pair-tier="phrase"]')).not.toBeNull();
     expect(host.querySelector('[data-minimal-pair-tier="sentence"]')).not.toBeNull();
@@ -322,7 +341,7 @@ describe('V10 Stage I · WP-2B One-Shot Host View Cutover, Planner, Prewarmer & 
         })
       );
     });
-    await flushUi(10);
+    await waitForSelector(host, '[data-mastery-unit-player="M00"]');
     expect(host.querySelector('[data-mastery-unit-player="M00"]')).not.toBeNull();
 
     // (b) ?unit=root:spect opens upgraded spect family with V10 tiered ladder and 3-variant root: FSRS deposit
@@ -336,7 +355,7 @@ describe('V10 Stage I · WP-2B One-Shot Host View Cutover, Planner, Prewarmer & 
         })
       );
     });
-    await flushUi(10);
+    await waitForSelector(host, '[data-v10-root-tiered-ladder="spect"]');
     expect(host.querySelector('[data-v10-root-tiered-ladder="spect"]')).not.toBeNull();
 
     const enrollRootBtn = Array.from(host.querySelectorAll('button')).find((b) =>
@@ -363,7 +382,7 @@ describe('V10 Stage I · WP-2B One-Shot Host View Cutover, Planner, Prewarmer & 
         })
       );
     });
-    await flushUi(10);
+    await waitForSelector(host, '[data-mastery-unit-player="PM00"]');
     expect(host.querySelector('[data-mastery-unit-player="PM00"]')).not.toBeNull();
 
     // (d) sub=chunks merges chunkPitfallAnnotations onto matching general chunks
@@ -379,7 +398,7 @@ describe('V10 Stage I · WP-2B One-Shot Host View Cutover, Planner, Prewarmer & 
           })
         );
       });
-      await flushUi(10);
+      await waitForSelector(host, `[data-chunk-pitfall="${sampleChunkId}"]`);
       expect(host.querySelector(`[data-chunk-pitfall="${sampleChunkId}"]`)).not.toBeNull();
     }
 
@@ -450,7 +469,7 @@ describe('V10 Stage I · WP-2B One-Shot Host View Cutover, Planner, Prewarmer & 
           })
         );
       });
-      await flushUi(8);
+      await waitForSelector(host, '[data-stage2-subtab]');
       const il01Tabs = Array.from(
         host.querySelectorAll<HTMLButtonElement>('[data-stage2-subtab]')
       );
@@ -466,7 +485,7 @@ describe('V10 Stage I · WP-2B One-Shot Host View Cutover, Planner, Prewarmer & 
         const stSpec = il01We.steps[stepNo - 1];
         if (stSpec?.stepQuickCheck) {
           const qcBtn = host.querySelector(
-            `[data-quickcheck-option="${stSpec.stepQuickCheck.correctIndex}"]`
+            `[data-worked-step="${stepNo}"] [data-quickcheck-option="${stSpec.stepQuickCheck.correctIndex}"]`
           ) as HTMLButtonElement;
           await act(async () => {
             qcBtn.click();

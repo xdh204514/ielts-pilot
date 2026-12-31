@@ -399,7 +399,7 @@ UNIT_P01: Dict[str, Any] = {
                 "pos_stress_shift",
                 ["core:word_stress", "core:phonetics_p01"],
                 "双音节名动重音定位",
-                "Our team will export fresh produce to northern markets next month.",
+                "Well, our team will export fresh produce to northern markets next month.",
                 "A",
                 "female",
                 "p01_mcq_01",
@@ -440,7 +440,7 @@ UNIT_P01: Dict[str, Any] = {
                 "syllable_peak",
                 ["core:syllable_epenthesis", "core:phonetics_p01"],
                 "常速弱元音省拍与单音节听辨",
-                "The wooden benches in the courtyard felt surprisingly comfortable after the walk.",
+                "Honestly, the wooden benches in the courtyard felt surprisingly comfortable after the walk.",
                 "B",
                 "male",
                 "p01_mcq_02",
@@ -481,7 +481,7 @@ UNIT_P01: Dict[str, Any] = {
                 "suffix_stress_magnet",
                 ["core:suffix_stress", "core:phonetics_p01"],
                 "后缀吸重音与元音央化辨析",
-                "Rapid economic shifts sparked intense curiosity among urban planners.",
+                "Lately, rapid economic shifts have sparked intense curiosity among urban planners.",
                 "A",
                 "female",
                 "p01_mcq_03",
@@ -998,7 +998,7 @@ UNIT_P02: Dict[str, Any] = {
                 "can_vs_cant_polarity",
                 ["core:weak_form_schwa", "listening_distractor"],
                 "肯定弱读与否定重读极性听辨",
-                "Students can reserve a study room online, but they can't bring hot food inside.",
+                "Just a reminder, students can reserve a study room online, but they can't bring hot food inside.",
                 "A",
                 "female",
                 "p02_mcq_01",
@@ -1039,7 +1039,7 @@ UNIT_P02: Dict[str, Any] = {
                 "content_vs_function",
                 ["core:weak_form_schwa", "core:phonetics_p02"],
                 "实词重拍与代词弱化听辨",
-                "The tutor gave them a clear checklist before the field trip.",
+                "Luckily, the tutor gave them a clear checklist before the field trip.",
                 "B",
                 "male",
                 "p02_mcq_02",
@@ -1080,7 +1080,7 @@ UNIT_P02: Dict[str, Any] = {
                 "can_vs_cant_polarity",
                 ["core:weak_form_schwa", "listening_distractor"],
                 "失爆环境下 can 与 can't 盲听判别",
-                "Commuters can catch the express ferry from Pier Four every half hour.",
+                "On weekdays, commuters can catch the express ferry from Pier Four every half hour.",
                 "B",
                 "male",
                 "p02_mcq_03",
@@ -1628,7 +1628,7 @@ UNIT_P03: Dict[str, Any] = {
                 "british_linking_r",
                 ["core:linking_r", "listening_distractor"],
                 "英音连接 /r/ 词界拆解还原",
-                "Please bring a pair of indoor shoes to the sports hall.",
+                "Don't forget to bring a pair of indoor shoes to the sports hall.",
                 "B",
                 "male",
                 "p03_mcq_02",
@@ -1641,8 +1641,8 @@ UNIT_P03: Dict[str, Any] = {
                         "core:linking_r",
                     ),
                     (
-                        "因为介词 of 原本就以辅音字母 r 拼写开头，只是在现代拼写改革中被省去了首字母",
-                        "of 从古至今均以元音开头（弱读 /əv/），听到的 /r/ 100% 来自前方名词 pair 的词尾复活。",
+                        "因为介词 of 在弱读为央元音时自带前置过渡音 /r/，无论前面接什么单词都会读作 /rəv/",
+                        "of 弱读仅为 /əv/（如 cup of tea /kʌp əv/ 无 /r/），此处 /r/ 完全来自前词 pair 词尾字母 -r 复活。",
                         "listening_distractor",
                     ),
                     (
@@ -1692,8 +1692,8 @@ UNIT_P03: Dict[str, Any] = {
                         "core:linking_r",
                     ),
                     (
-                        "只有句首物主限定词 Her 单处发卷舌音，后面所有多音节学术词之间一律断开朗读",
-                        "漏掉了最核心的 more + academic（/mɔːr ˌækəˈdemɪk/）连接 /r/，以及 academic_approach 的 /k/ 连读。",
+                        "只有句首物主限定词 Her 与 essay 之间触发连接 /r/，而 more 与 academic 之间必须断开停顿",
+                        "more 以 -re 结尾且紧接元音起首的 academic，在同一修饰意群内同样触发连接 /r/（/mɔːr ˌækəˈdemɪk/）。",
                         "core:catenation_linking",
                     ),
                     (
@@ -1735,7 +1735,7 @@ UNIT_P03: Dict[str, Any] = {
                 "跟读打通辅元跨界重组（pi-ki-tup / no-ta-tall）与元元滑音（go-wout / see-yit）（无麦克风可豁免）",
                 [
                     (
-                        "Please pick it up right away, as it is not at all heavy.",
+                        "Please pick it up right away, as it's not at all heavy.",
                         "请马上把它捡起来，因为它一点儿也不重。",
                     ),
                     (
@@ -1851,8 +1851,8 @@ UNIT_P03: Dict[str, Any] = {
                             ),
                         ],
                         "扁唇前高舌位收尾的 /eɪ, iː, aɪ, ɔɪ/ 后接元音时，舌面下落过程必然自然滑出过渡半元音 /j/。",
-                        speak_text="Let us lay out the maps on the workbench.",
-                        example_sentence="Let us lay out the maps on the workbench.",
+                        speak_text="Let's lay out the maps on the workbench.",
+                        example_sentence="Let's lay out the maps on the workbench.",
                         example_zh="让我们把地图摊开在工作台上。",
                     ),
                 ],
@@ -2227,7 +2227,7 @@ UNIT_P04: Dict[str, Any] = {
                 "cluster_elision",
                 ["core:cluster_elision", "plural_omission"],
                 "三辅音丛省音与复数还原",
-                "The restoration project lasted eight months and finished on schedule.",
+                "Thankfully, the restoration project lasted eight months and finished on schedule.",
                 "B",
                 "male",
                 "p04_mcq_02",
@@ -2268,7 +2268,7 @@ UNIT_P04: Dict[str, Any] = {
                 "unreleased_plosive",
                 ["core:unreleased_plosive", "core:tense_boundary"],
                 "同部位叠合塞音时态综合判别",
-                "The ferry landed twenty minutes late because of thick coastal fog.",
+                "I'm afraid the ferry landed twenty minutes late because of thick coastal fog.",
                 "A",
                 "female",
                 "p04_mcq_03",
@@ -2276,8 +2276,8 @@ UNIT_P04: Dict[str, Any] = {
                 "若是一般现在时三单必发出清晰尾擦音 /z/，此处多出的弱元音拍加同位闭塞锁定过去式",
                 [
                     (
-                        "单数主语 The ferry 在一般现在时原本就使用不加 -s 的动词原形 land，只能靠猜上下文",
-                        "单数可数名词 The ferry 若用一般现在时必须加 -s 读 /lændz/，绝不可能用原形 land。",
+                        "单数主语 the ferry 在一般现在时原本就使用不加 -s 的动词原形 land，只能靠猜上下文",
+                        "单数可数名词 the ferry 若用一般现在时必须加 -s 读 /lændz/，绝不可能用原形 land。",
                         "core:tense_boundary",
                     ),
                     (
@@ -2631,8 +2631,8 @@ UNIT_P05: Dict[str, Any] = {
                     "夹在重读实词之间的多音节虚词串被重音等时机制像弹簧一样极速折叠滑过",
                     [
                         (
-                            "播音员在录音室故意随机拨动倍速旋钮，用来人为制造听力考试的干扰难度",
-                            "母语者并未刻意变速，主观上的“忽快忽慢”正是实词拉长重读、多虚词簇压缩快滑的自然节律。",
+                            "母语者在句首习惯慢速逐词强读，越往句尾语速越呈线性加快直至收尾",
+                            "语速变化并非句首慢句尾快，而是全句每个重读实词舒展清晰、夹在重拍间的虚词簇被同步折叠快滑。",
                             "core:stress_timing",
                         ),
                         (
@@ -2727,8 +2727,8 @@ UNIT_P05: Dict[str, Any] = {
                             "core:thought_group",
                         ),
                         (
-                            "预判说话人忘记了讲稿准备中途放弃该话题，后半句跟前半句没有任何逻辑关联",
-                            "从属状语意群 + 微停顿 + 主句意群是最严密的学术口语双意群结构，前后逻辑高度咬合。",
+                            "预判后半句只是顺着前半句补充冻雨成因的平行细节，而不会出现评价方向的转折",
+                            "句首让步连词 While 搭配未完悬停调 ↗ 专门预告主从句之间的对比反差，而非顺向罗列同向细节。",
                             "core:phonetics_p05",
                         ),
                     ],
@@ -2774,8 +2774,8 @@ UNIT_P05: Dict[str, Any] = {
                         "core:thought_group",
                     ),
                     (
-                        "整句话十个多音节词必须以完全均等的逐词停顿切成九段独立单字碎片",
-                        "逐词切断会彻底摧毁英语意群包装与重音等时节律。",
+                        "前置分词短语与主句连读不停顿，专门留到限定词 every 与形容词 statistical 之间换气",
+                        "忽略了逗号处最核心的状语从句边界，反而劈开了宾语名词短语 every statistical table 内部。",
                         "core:stress_timing",
                     ),
                 ],
@@ -2977,7 +2977,7 @@ UNIT_P05: Dict[str, Any] = {
                                 "core:stress_timing",
                             ),
                         ],
-                        "[In the middle of the nineteenth century,] / [railways transformed urban trade.] 完美契合语法与呼吸节奏。",
+                        "[In the middle of the nineteenth century,] / [railways transformed urban trade.] 精准契合语法与呼吸节奏。",
                         speak_text="In the middle of the nineteenth century, railways transformed urban trade.",
                         example_sentence="In the middle of the nineteenth century, railways transformed urban trade.",
                         example_zh="十九世纪中叶，铁路改变了城市贸易。",
@@ -2993,8 +2993,8 @@ UNIT_P05: Dict[str, Any] = {
                                 "core:phonetics_p05",
                             ),
                             (
-                                "因为英式口语规定每句话不管长短都必须在两秒整之内读完，否则就算违反语法",
-                                "英语并无固定两秒句长规定，耗时紧凑源于“重音等时（stress-timed）”对非重读虚词簇的自然折叠。",
+                                "因为英语口语在遇到十词以上长句时，会把每个实词与虚词的音节时长按相同比例整体减半",
+                                "实词重音节（ONE / reSEARCHers / WORKing / vacCINE）依然保持清晰饱满时长，被大幅压缩的只是拍间虚词簇。",
                                 "core:stress_timing",
                             ),
                             (
@@ -3067,8 +3067,8 @@ UNIT_P05: Dict[str, Any] = {
                                 "core:thought_group",
                             ),
                             (
-                                "转向讨论与建筑毫无关系的海洋生物话题，因为停顿代表彻底推翻前文主题",
-                                "同一句内的意群停顿服务于“否定旧方案 -> 抛出新方案”的紧密句法衔接，主题高度一致。",
+                                "继续说明旧仓库因年久失修无法保留的原因，并重申最终仍决定将其按期拆除",
+                                "Instead of 引导的前置介词意群已明确排除了拆除方案，停顿后的主句必定转向替代性的改造利用举措。",
                                 "core:phonetics_p05",
                             ),
                         ],
@@ -3312,8 +3312,8 @@ UNIT_P06: Dict[str, Any] = {
                             "ielts:listening_attitude",
                         ),
                         (
-                            "完全听不懂男生提到的历史数据是什么意思，请求导师过来逐行翻译论文摘要",
-                            "女生已具体评价 historical data is detailed，说明她不仅读懂了论文，还在委婉指出“除了数据细之外另有硬伤”。",
+                            "认为只要历史数据足够详实即可弥补其他不足，同意直接将该论文列为核心参考",
+                            "降升调 ↘↗ 悬停传递的正是“局部肯定但整体不予采纳”的委婉保留，而非以优点掩盖硬伤。",
                             "listening_distractor",
                         ),
                         (
@@ -3336,7 +3336,7 @@ UNIT_P06: Dict[str, Any] = {
                 "default_vs_contrastive_nucleus",
                 ["core:nuclear_stress", "listening_distractor"],
                 "对比焦点重音核移位听辨",
-                "We ordered fourteen laptops for the media room, not forty.",
+                "Actually, we ordered fourteen laptops for the media room, not forty.",
                 "A",
                 "female",
                 "p06_mcq_01",
@@ -3344,8 +3344,8 @@ UNIT_P06: Dict[str, Any] = {
                 "焦点核精准钉在前半句后重读的十四与句末前重读的纠偏数词四十上",
                 [
                     (
-                        "钉在句首复数主格代词 We 与介词 for 上，其余名词与数词一律轻声弱读",
-                        "本句纠正的是采购台数而非采购人，代词 We 与介词 for 均为常规弱读背景词。",
+                        "钉在复数主格代词 we 与介词 for 上，其余名词与数词一律轻声弱读",
+                        "本句纠正的是采购台数而非采购人，代词 we 与介词 for 均为常规弱读背景词。",
                         "core:weak_form_schwa",
                     ),
                     (
@@ -3385,7 +3385,7 @@ UNIT_P06: Dict[str, Any] = {
                 "认为该方案看似简单实则难以在高峰期奏效，持明确的保留与质疑态度",
                 [
                     (
-                        "认为车站拦访是最高效省力的完美方案，强烈建议立刻去车站分发调查问卷",
+                        "认为车站拦访简便易行且省时高效，赞成按原计划在车站开展问卷抽样",
                         "被前半句字面词 straightforward 骗了！Well + 降升调 ↘↗ 早已预告不满，but 后明确指出高峰人群根本不会停下受访。",
                         "ielts:listening_attitude",
                     ),
@@ -3438,7 +3438,7 @@ UNIT_P06: Dict[str, Any] = {
                 "default_vs_contrastive_nucleus",
                 ["core:nuclear_stress", "ielts:listening_attitude"],
                 "旧信息退重音与隐含对比推理",
-                "Most coastal towns lost tourists in winter, yet Brighton attracted extra visitors.",
+                "Interestingly, most coastal towns lost tourists in winter, yet Brighton attracted extra visitors.",
                 "A",
                 "female",
                 "p06_mcq_03",
@@ -3652,8 +3652,8 @@ UNIT_P06: Dict[str, Any] = {
                                 "ielts:listening_attitude",
                             ),
                             (
-                                "正在向男生询问“五百”这个英文数字的拼写方法，请求对方在白板上写下阿拉伯数字",
-                                "回应句针对的是整个扩样方案 that 的可行性态度，与数字拼写毫无关系。",
+                                "原则上赞同五百人的扩样目标，只是顺带提醒同伴尽早把最终问卷打印出来",
+                                "I suppose we could... 搭配降升调 ↘↗ 表达的是对五百人规模本身难以落地的强烈怀疑，而非原则同意。",
                                 "listening_distractor",
                             ),
                             (
@@ -3709,8 +3709,8 @@ UNIT_P06: Dict[str, Any] = {
                                 "ielts:listening_attitude",
                             ),
                             (
-                                "表示维修费用为零元免费，因为高升调在英语商业谈判中专门代表免除一切收费",
-                                "语调只标记信息确信度、情绪反应或话轮状态，绝不存在“升调等于免费”的词汇绑定。",
+                                "表示这只是一句无需对方作答的常规开场寒暄，说话人并不关心具体维修金额",
+                                "Wh- 疑问句改用高升调 ↗ 恰恰聚焦于刚听到的金额信息（求重复确认或震惊反问），具有强烈的互动追问意图。",
                                 "listening_distractor",
                             ),
                         ],

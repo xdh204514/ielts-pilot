@@ -132,8 +132,8 @@ IR10: Dict[str, Any] = {
                     "reading_anchor_miss",
                 ),
                 (
-                    "不读原文也不审句首限定词，只挑 A–F 选项箱里包含最多原文专有名词原词的两条句尾作答",
-                    "高密度照抄原文专名原词的句尾常篡改否定或因果方向，真答案多为谓语层面的同义转述。",
+                    "先拿 A–F 六条句尾去全文逐一反搜原词，哪个句尾在文中出现的专名原词最多就优先配给第 1 题",
+                    "句尾箱含大量冗余干扰项且高密度照抄专名原词的句尾常篡改因果极性，反向拿句尾扫全文耗时且易中招。",
                     "synonym_paraphrase",
                 ),
             ],
@@ -203,8 +203,8 @@ IR10: Dict[str, Any] = {
                             "listening_distractor",
                         ),
                         (
-                            "认为句中同时出现了三项设备名词所以题目出错，放弃核对谓语直接随机盲猜最后两项",
-                            "三项设备中前一项是废弃旧原型、后两项才是现行替代方案，谓语极性清晰可辨。",
+                            "按设备名词在句中出场的先后顺序，直接截取排在最前面的鼓风机与被动屋顶通风口两项入袋",
+                            "只按出场顺序点名词人头而不看同位语 later dropped in favour of 的废旧立新逻辑，必误选已淘汰方案。",
                             "slow_reflex",
                         ),
                         (
@@ -748,7 +748,7 @@ IR10: Dict[str, Any] = {
                 "cardType": "rule",
                 "ruleTitleZh": "句首配句尾（Sentence Endings）正序锁主语、禁盲拼语法铁律",
                 "coreFormula": "题干1->2->3严格正序 | 先捂句尾箱拿句首回文锁原句 -> 读懂谓语极性 -> 进箱配同义句尾",
-                "pitfallSummaryZh": "句尾箱 A–F 在语法词性上故意写成“万能插头”，未定位原文前绝不可拿句首跟句尾硬拼通顺度或靠常识猜答案。",
+                "pitfallSummaryZh": "句尾箱 A–F 在语法词性上故意写成“百搭同构短语”，未定位原文前绝不可拿句首跟句尾硬拼通顺度或靠常识猜答案。",
                 "remediationRoute": {
                     "unitId": "IR10",
                     "atomId": "atom:ielts:reading_ir10",
@@ -869,8 +869,8 @@ IR11: Dict[str, Any] = {
             "速圈 Q1–Q4 特征词备查，装入正序 Q5 与备胎 Q6 双锚开始读 A 段",
             [
                 (
-                    "先把 Q1–Q4 和 Q5–Q9 共九道题的所有英文完整题干一字不差背诵下来，再去从头通读全文",
-                    "人类工作记忆无法同时精准保持九道长题干，强背九题只会导致读文章时大脑一片空白。",
+                    "试图把 Q1–Q4 与 Q5–Q9 共九道题的完整题干细节一次性全部记在脑中，再从头到尾通读全文",
+                    "同时挂载九道长题干会直接击穿短时工作记忆上限，导致读正文时顾此失彼、被迫反复回看题干。",
                     "slow_reflex",
                 ),
                 (
@@ -1429,8 +1429,8 @@ IR11: Dict[str, Any] = {
                                 "tfng_overinference",
                             ),
                             (
-                                "为了在遇到生僻学术名词时直接跳过 Qn 不做，永远只挑字数更短的下一题作答",
-                                "备胎锚不是用来逃避前题的，而是用来界定前题证据区间是否已经结束。",
+                                "因为相邻两道正序判断题必然合并在同一句话里考察，不把两题绑在一起就无法拆清句子语法",
+                                "相邻正序题通常分布在依次推进的不同句子甚至相邻段落中，挂备胎锚是为了界定前题搜索下界而非合句。",
                                 "slow_reflex",
                             ),
                         ],
@@ -1528,8 +1528,8 @@ IR11: Dict[str, Any] = {
                         "确认 D 段轮空后不恋战，携新双锚 Q9、Q10 直接进入下一段",
                         [
                             (
-                                "强行从剩余两道乱序细节题里随便挑一道填上 D，因为绝不允许任何一个自然段在乱序题里轮空",
-                                "七个自然段考四道段落信息题时，必然有至少三个自然段完全轮空，强行摊派必错。",
+                                "因担心漏选 D 段而将剩余细节题中含有相似话题背景词的一道勉强配给 D，避免出现轮空段落",
+                                "七个自然段考四道段落信息题时必然有至少三个自然段完全轮空，受“每段必选”执念驱使勉强摊派必错。",
                                 "tfng_overinference",
                             ),
                             (
@@ -1610,8 +1610,8 @@ IR12: Dict[str, Any] = {
             "立即回看紧邻前句，查明馆长究竟不情愿做哪件事以绑定指代真身",
             [
                 (
-                    "绝对不看前一句，只在本句十几个单词内部凭个人常识猜测馆长们大概率是不情愿降低门票价格",
-                    "this reluctance 是典型的跨句回指外壳名词，脱离前句先行命题靠常识瞎猜必落入出题人预设毒饵。",
+                    "仅在当前定位句内部推敲词汇，将 this reluctance 直接按博物馆常规语境理解为馆长不愿更新展陈设备",
+                    "this reluctance 是典型的跨句回指外壳名词，不回退前句绑定具体先行事件而靠常规语境臆测必中干扰项。",
                     "tfng_overinference",
                 ),
                 (
@@ -2012,7 +2012,7 @@ IR12: Dict[str, Any] = {
                             "What does 'a classic file-drawer distortion' in Paragraph B refer to?",
                             "Journals publishing studies with positive bilingual gains while rejecting zero-difference trials.",
                             [
-                                "Bilingual pupils hiding unfinished colour-shape sorting puzzles inside classroom desk drawers.",
+                                "School districts archiving early small-sample bilingual reports without checking classroom test scores.",
                                 "Dr Fiona Brooks excluding low-income households from her four-thousand-child replication database.",
                                 "Popular journalists misquoting monolingual reaction times from nineteenth-century archive folders.",
                             ],
@@ -2202,8 +2202,8 @@ IR12: Dict[str, Any] = {
                                 "listening_distractor",
                             ),
                             (
-                                "因为本句没写 1990s 年份数字，立刻放弃本句转去文章第一段盲猜一个跟体育场无关的答案",
-                                "This blind faith 正是紧承前句 1990s 政策的总括回指句，弃真证据而乱翻首段必错。",
+                                "因该句未重复印出 1990s 年份，便跳过此句只从前一句描述九十年代场馆兴建规模的背景词里拼凑原因",
+                                "前句仅交代九十年代兴建旗舰场馆的政策背景，紧随其后的 This blind faith... drained 才是揭示失败原因的回指结论句。",
                                 "reading_anchor_miss",
                             ),
                             (
@@ -2288,7 +2288,7 @@ IR12: Dict[str, Any] = {
                                 "synonym_paraphrase",
                             ),
                             (
-                                "高度赞扬拟议中的碳关税是一把锋利果断、能立刻完美解决生态危机的精准利器",
+                                "高度赞扬拟议中的碳关税是一把锋利果断、能精准高效化解生态危机的政策利器",
                                 "习语 a blunt instrument 指“笨拙粗糙、易误伤的一刀切工具”，并非褒义的锋利利器。",
                                 "synonym_paraphrase",
                             ),
@@ -2455,7 +2455,7 @@ IR13: Dict[str, Any] = {
                     "先用 90 秒扫硬锚拿下两道填空实分，再快排填满 Q39–Q40 零留空",
                     [
                         (
-                            "严格按题号放弃思考从 Q36 到 Q40 全部空着不填，以免胡乱作答触发倒扣分惩罚机制",
+                            "宁可把来不及细核的 Q36–Q40 留空不填，担心仓促猜错会触发阅读客观题的倒扣分机制",
                             "雅思阅读答错零倒扣分！任何留空都是主动放弃概率得分，更不该放弃 90 秒即可稳拿的填空实分。",
                             "tfng_overinference",
                         ),
@@ -2465,8 +2465,8 @@ IR13: Dict[str, Any] = {
                             "slow_reflex",
                         ),
                         (
-                            "不回原文看任何一句话，在 Q36–Q37 填空栏里随意拼写两个与文章主题无关的中文拼音或超字数长句",
-                            "有年份器物硬锚点的局部填空在 45 秒内极易回原文抽中精准原词，轻言放弃等同白送 2 分。",
+                            "先花两分钟通读全文凑 Q39–Q40 主旨，最后十秒不查定位句直接从 Q36–Q37 题干里摘词填入空格",
+                            "把高确定性的年份器物硬锚填空拖到最后十秒盲摘题干词，等于白丢 90 秒内即可稳拿的 2 分实分。",
                             "reading_anchor_miss",
                         ),
                     ],
@@ -2538,8 +2538,8 @@ IR13: Dict[str, Any] = {
                                 "tfng_overinference",
                             ),
                             (
-                                "因为只要题干里同时出现两个欧洲城市专有名词，不用看原文也百分之百可以盲猜是 NOT GIVEN",
-                                "真题完全可能在原文明确写出 Munich tariffs dropped twice as fast as Reykjavik's，必须核查夹层句而非靠迷信盲猜。",
+                                "因为凡是题干出现双城市专名搭配 more... than 比较级的题目，无需回查夹层句也必定属于 NOT GIVEN",
+                                "切忌迷信“见比较级必判 NG”伪口诀：原文完全可能在夹层句明确比较两城费率降速，必须实查夹层确认无比较后才判 NG。",
                                 "absolute_modifier",
                             ),
                             (
@@ -2630,7 +2630,7 @@ IR13: Dict[str, Any] = {
                     ),
                     "answers": [["sediment"], ["impact"]],
                     "explanation": (
-                        "带词库 Summary 两步秒杀："
+                        "带词库 Summary 两步精准锁定："
                         "空 [0] `capture drifting river [0]` 对位原文 `trap suspended estuary silt`（拦截悬浮河口淤泥），词库中 `silt` 的精准上位同义名词为 `sediment`；"
                         "空 [1] `absorb over half of approaching wave [1]` 对位原文 `dissipating up to sixty percent of incoming wave force`（消解六成波浪冲击力），词库中 `wave force` 同义名词为 `impact`。"
                     ),
@@ -2732,8 +2732,8 @@ IR13: Dict[str, Any] = {
                                     "slow_reflex",
                                 ),
                                 (
-                                    "Spend two full minutes guessing random spellings for Q35–Q36 without scrolling to Paragraph C's '1884 Glasgow' anchor.",
-                                    "C 段有年份加地名顶级铁锚，扫一眼花不了 40 秒即可抽到真原词，盲猜拼写命中率几乎为零。",
+                                    "Spend two full minutes dissecting every complex clause in Paragraph E first, leaving items 35–36 until the final seconds.",
+                                    "先在第五段复杂长难句上耗尽两分钟会导致来不及回第三段提取 1884 Glasgow 铁锚旁的两道单字原词实分。",
                                     "reading_anchor_miss",
                                 ),
                                 (
@@ -3084,8 +3084,8 @@ IR13: Dict[str, Any] = {
                                 "tfng_overinference",
                             ),
                             (
-                                "在 Q37–Q38 填空框里直接填入四个单词组成的长短语，完全不顾题干 ONE WORD ONLY 字数红线",
-                                "超字数上限在机器或人工判分中一律直接判零分，最后抢分也必须严守字数红线。",
+                                "定位到人名年份句后匆忙把前置形容词与核心名词两词一并抄入 Q37–Q38，忽略题头 ONE WORD ONLY 上限",
+                                "终局抢分时最易漏看 ONE WORD ONLY 字数上限而多抄前置修饰词，超字数在判分中会直接归零。",
                                 "listening_wordlimit",
                             ),
                         ],
@@ -3107,8 +3107,8 @@ IR13: Dict[str, Any] = {
                                 "slow_reflex",
                             ),
                             (
-                                "无视词库字母要求或单复数配价，遇到名词槽位随便挑一个形容词填进去凑满格数",
-                                "语法词性失配（如动词宾语槽填副词/形容词）必然错误，词性初筛恰恰能一秒砍掉六成干扰词。",
+                                "只看词根词义与原文接近就不顾空格冠词槽位选入错词性同根词，或未按指令填写词库字母代号",
+                                "词库常同时埋伏同根名词与形容词，不卡语法词性或不看清填字母指令极易白丢分。",
                                 "synonym_paraphrase",
                             ),
                         ],

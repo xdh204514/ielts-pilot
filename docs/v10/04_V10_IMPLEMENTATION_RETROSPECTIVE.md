@@ -1,6 +1,6 @@
 # English Pilot V10 教学深度重构项目实施复盘与终验报告（Implementation & Audit Retrospective）
 
-- **报告版本**：`v10.0.0` Final Delivery Retrospective（供带回原顶层设计会话 `aa8439bb-0746-490c-9281-3564681491e1` 独立终审）
+- **报告版本**：`v10.0.1` Final Delivery Retrospective（含 `v10.0.1` 独立终审 6 P1 + 3 P2 全量修复与门禁复验，供带回原顶层设计会话 `aa8439bb-0746-490c-9281-3564681491e1` 签收合入）
 - **实施总控会话（Implementation Orchestrator）**：`24416eab-3d0b-4ed8-890b-605f62bf94c5`
 - **工作区与施工分支**：`/Users/xudehui/code/IELTS` · 分支 `feat/v10-pedagogical-depth`（基于 `main` 基线提交 `14bdc72`）
 - **对齐唯一施工真相源**：
@@ -13,21 +13,21 @@
 
 ## 一、总控执行摘要与硬红线兑现总览
 
-本项目全程严格履行 **「总控仅负责拆包、监理、源码级 Code Review、教学深度抽检与门禁复验，绝不亲自手写业务代码或题库分片」** 的职责隔离原则，按 `02_V10_TECHNICAL_SPECIFICATION.md` §7 三阶段路线图及原架构会话红队复审意见，调度 **23 个专职子智能体（Sub-bots，含定向修复包 `WP-RedTeam-Fix`）** 完成全链路无损交付：
+本项目全程严格履行 **「总控仅负责拆包、监理、源码级 Code Review、教学深度抽检与门禁复验，绝不亲自手写业务代码或题库分片」** 的职责隔离原则，按 `02_V10_TECHNICAL_SPECIFICATION.md` §7 三阶段路线图及原架构会话两轮独立终审意见，累计调度 **31 个专职子智能体（Sub-bots，含 `v10.0.1` 工程+门禁包 `WP-10.1-Eng` 与 7 路零冲突并发内容精修包）** 完成全链路无损交付：
 
-| 核心验收维度 | 规格书硬红线 / 目标阈值 | `10.0.0` 终装实测值 | 结论 |
+| 核心验收维度 | 规格书硬红线 / 目标阈值 | `10.0.1` 终装实测值 | 结论 |
 | :--- | :--- | :--- | :---: |
-| **首屏入口 `app-v8-*.js`** | `<= 250.0 KB` raw / `<= 90.0 KB` gzip（基线 `241.4 KB`） | **`237.4 KB` raw / `75.0 KB` gzip**（较 V9.4 基线**净降 `4.0 KB`**） | PASS |
+| **首屏入口 `app-v8-*.js`** | `<= 250.0 KB` raw / `<= 90.0 KB` gzip（基线 `241.4 KB`） | **`237.3 KB` raw / `75.0 KB` gzip**（较 V9.4 基线**净降 `4.1 KB`**） | PASS |
 | **`vendor-react-client` 分包** | `<= 200.0 KB` raw（`vite.config.ts` `manualChunks` 禁动） | **`198.9 KB` raw / `62.1 KB` gzip**（`0.0 KB` 膨胀） | PASS |
 | **最大异步懒加载分包** | 任意单 chunk `<= 200.0 KB` raw | **`169.5 KB` raw / `35.3 KB` gzip**（全站 151 个 chunk 100% 达标） | PASS |
 | **`courseCatalogResolver.ts`** | `<= 1.5 KB`（`1,536 B`）minified，零中文标题硬编码 | **`1,525 B`（`1.49 KB`）minified**（单测硬门禁锁死） | PASS |
-| **前端 `.tsx` 视图冻结纪律** | `WP-2B` 后全仓 `web/src/**/*.tsx` 硬冻结零改写 | **`117 / 117` 个 `.tsx` 文件 SHA-256 逐字节零漂移** | PASS |
+| **前端 `.tsx` 视图冻结纪律** | `WP-10.1-Eng` 工程修复后全仓 `117` 个 `.tsx` 硬冻结零改写 | **`117 / 117` 个 `.tsx` 文件 SHA-256 逐字节零漂移** | PASS |
 | **旧物理包与全局缓存冻结** | `foundation_spine / ielts_guides / ielts_drills / clinic_spelling_units / review_cache` 零改动 | **`git diff --exit-code` 实测 `0` 字节差异** | PASS |
-| **V10 全量课程与资产交付** | `26 L2 + 52 L3 = 78` 门课 + `45` 词根族 + `14` 组三级辨音 | **`78` 门课 + `45` 词根族 + `14` 组辨音（`63,692` 行分片源码）** | PASS |
-| **`lint_content.py` 全量门禁** | 存量 27 条 + 新增 5 条 `L-V10-*` = **32 条**全绿 | **`32 / 32` 条规则全部 `[PASS]`（`0` 违规）** | PASS |
-| **Automattic Harper `en-GB`** | `--require-harper` 零语法/正字法错误 | **V10 `2,033` 段 + V9 `486` 段 = `2,519` 段英文 `0` 错误** | PASS |
-| **TypeScript & Vitest 全量单测** | `v94EditorialStudioContract` & `bundleBudgetI2` 零改动全绿 | **`0` TS 错误 · `75 / 75` 套测试（`380 / 380` 用例）全绿** | PASS |
-| **质量管线 Python 单测** | `test_quality_system.py` + `test_pipeline.py` 全绿无脏缓存 | **`19 / 19` 用例 `OK`（含 `TestV10RedTeamTextGuards`，`review_cache.json` 零时间戳污染）** | PASS |
+| **V10 全量课程与资产交付** | `26 L2 + 52 L3 = 78` 门课 + `45` 词根族 + `14` 组三级辨音 | **`78` 门课 + `45` 词根族 + `14` 组辨音（`100%` 真手术 + 零稻草人 + 盲听初判）** | PASS |
+| **`lint_content.py` 全量门禁** | 存量 27 条 + V10 新增 7 条（含 `L-V10-SURGERY` & `L-V10-BLIND-LISTEN`）= **34 条**全绿 | **`34 / 34` 条规则全部 `[PASS]`（`0` 违规）** | PASS |
+| **Automattic Harper `en-GB`** | `--require-harper` 零语法/正字法错误 | **全量 V10 + V9 英文段落 `0` 错误** | PASS |
+| **TypeScript & Vitest 全量单测** | `v94EditorialStudioContract` & `bundleBudgetI2` 零改动全绿 | **`0` TS 错误 · `75 / 75` 套测试（`383 / 383` 用例）全绿** | PASS |
+| **质量管线 Python 单测** | `test_quality_system.py` + `test_pipeline.py` 全绿无脏缓存 | **`20 / 20` 用例 `OK`（含 `v10.0.1` 4 项新门禁单测，`review_cache.json` 零污染）** | PASS |
 
 ---
 
@@ -122,23 +122,23 @@
 
 | 资产类型 | 构建产物 / 数据包路径（带内容哈希版本） | Raw 体积 | Gzip (L9) 体积 | 门禁上限 | 状态 |
 | :--- | :--- | ---: | ---: | :--- | :---: |
-| **首屏入口 JS** | `web/dist/assets/app-v8-BeK48Biz.js` | **`237.4 KB`** | **`75.0 KB`** | `<= 250.0 KB` raw / `<= 90.0 KB` gz | PASS |
+| **首屏入口 JS** | `web/dist/assets/app-v8-Bqvhq50j.js` | **`237.3 KB`** | **`75.0 KB`** | `<= 250.0 KB` raw / `<= 90.0 KB` gz | PASS |
 | **React 核心包** | `chunk-v8-XLnuBtOy.js`（`vendor-react-client`） | **`198.9 KB`** | **`62.1 KB`** | `<= 200.0 KB` raw | PASS |
 | **异步分包 Top 1** | `chunk-v8-JiYYIaxp.js`（`BenchmarkArenaHub + drills/registry`） | **`169.5 KB`** | **`35.3 KB`** | `<= 200.0 KB` raw | PASS |
-| **异步分包 Top 2** | `chunk-v8-BSnjVEUj.js` | **`120.2 KB`** | **`24.7 KB`** | `<= 200.0 KB` raw | PASS |
+| **异步分包 Top 2** | `chunk-v8-C78FnF1O.js` | **`120.2 KB`** | **`24.7 KB`** | `<= 200.0 KB` raw | PASS |
 | **异步分包 Top 3** | `chunk-v8-DqoXmhSx.js` | **`97.7 KB`** | **`30.8 KB`** | `<= 200.0 KB` raw | PASS |
 | **异步分包 Top 4** | `chunk-v8-EwO0sfls.js` | **`84.6 KB`** | **`21.9 KB`** | `<= 200.0 KB` raw | PASS |
-| **V10 目录索引** | `v8/course_catalog_index.json`（`10.0.0-fa7e7a08dd8b1448`） | **`26.7 KB`** | **`6.6 KB`** | `<= 30.0 KB` raw（Workbox 原子预缓存） | PASS |
-| **V10 课程包 1** | `v8/l2_grammar_course.json`（`10.0.0-bc2e84a04c3b97db`） | **`498.2 KB`** | **`138.6 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
-| **V10 课程包 2** | `v8/l2_sound_spelling_course.json`（`10.0.0-2efddb2f9ab4b610`） | **`329.5 KB`** | **`98.9 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
-| **V10 课程包 3** | `v8/l2_morphology_paraphrase_course.json`（`10.0.0-5349be2de3e091cd`） | **`701.3 KB`** | **`209.3 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
-| **V10 课程包 4** | `v8/ielts_listening_course.json`（`10.0.0-599c1a333bdf21e0`） | **`642.7 KB`** | **`204.5 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
-| **V10 课程包 5** | `v8/ielts_reading_course.json`（`10.0.0-fae9478814d6a218`） | **`546.5 KB`** | **`209.1 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
-| **V10 课程包 6** | `v8/ielts_writing_course.json`（`10.0.0-6b7e92257bde9251`） | **`565.1 KB`** | **`201.3 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
-| **V10 课程包 7** | `v8/ielts_speaking_course.json`（`10.0.0-c9cd5e9688ebe9ec`） | **`404.7 KB`** | **`137.8 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
+| **V10 目录索引** | `v8/course_catalog_index.json`（`10.0.1-da7cd204ed15bccb`） | **`26.7 KB`** | **`6.6 KB`** | `<= 30.0 KB` raw（Workbox 原子预缓存） | PASS |
+| **V10 课程包 1** | `v8/l2_grammar_course.json`（`10.0.1-16bfb46e23241ab4`） | **`499.6 KB`** | **`138.9 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
+| **V10 课程包 2** | `v8/l2_sound_spelling_course.json`（`10.0.1-223c2343876cc263`） | **`331.1 KB`** | **`99.4 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
+| **V10 课程包 3** | `v8/l2_morphology_paraphrase_course.json`（`10.0.1-1853de20be7fb0d9`） | **`701.6 KB`** | **`209.3 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
+| **V10 课程包 4** | `v8/ielts_listening_course.json`（`10.0.1-4d342bdd7928f33e`） | **`657.4 KB`** | **`210.5 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
+| **V10 课程包 5** | `v8/ielts_reading_course.json`（`10.0.1-b816c9742eb24dcf`） | **`548.3 KB`** | **`209.7 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
+| **V10 课程包 6** | `v8/ielts_writing_course.json`（`10.0.1-334b67f6fd042038`） | **`569.5 KB`** | **`201.7 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
+| **V10 课程包 7** | `v8/ielts_speaking_course.json`（`10.0.1-33ff1e116205cbce`） | **`409.2 KB`** | **`139.2 KB`** | `<= 850.0 KB` raw / `<= 220.0 KB` gz | PASS |
 | **既有轻量索引** | `v8/root_lookup_index.json` / `v8/word_usage_index.json` | `22.9 KB` / `57.9 KB` | — / `12.8 KB` | `<= 30 KB` / `<= 60 KB` raw | PASS |
 
-- **8 个 V10 新增无损 JSON 数据包总计**：**`3,714.7 KB`（`3.63 MB`）raw / `1,206.1 KB`（`1.18 MB`）gzip**（100% 逐字无损保留全部 `48,437` 条分片中文深度解析）；同时因从 `packPrewarmer.ts` 预热列表移除了已退役不再被主视图读取的旧 `ielts_guides.json`（`792 KB`）与 `foundation_spine.json`（`196 KB`），彻底杜绝了双份重复预热浪费。
+- **8 个 V10.0.1 无损 JSON 数据包总计**：**`3,743.4 KB`（`3.66 MB`）raw / `1,215.3 KB`（`1.19 MB`）gzip**（全部稳居 `220.0 KB` gzip 上限以内，零放宽预算；`manifest.json` 版本 `8.0.0-5bf8c5e6c1b58f9e`）；同时因从 `packPrewarmer.ts` 预热列表移除了已退役不再被主视图读取的旧 `ielts_guides.json`（`792 KB`）与 `foundation_spine.json`（`196 KB`），彻底杜绝了双份重复预热浪费。
 
 ---
 
@@ -158,22 +158,24 @@
 
 ---
 
-### 4.3 `scripts/lint_content.py` 全量 32 条门禁实测摘要（`32 / 32 PASS`）
+### 4.3 `scripts/lint_content.py` 全量 34 条门禁实测摘要（`34 / 34 PASS`）
 
 - **通用反作弊与溯源门禁（覆盖 V8 + V9 + V10 全包）**：
-  - `L-LEN`：`163 / 1995`（全部 45 个题类正确项唯一最长占比均远低于 `35% / 43%` 阈值）；
-  - `L-LEN2`：`0 / 1995` 超标（单题正确项 ÷ 干扰项中位长度 `<= 1.30`）；
-  - `L-POS`：`0 / 1995` 偏斜（全部 `>= 12` 题样本的题类 `A/B/C/D` 分布严格处于 `15% ~ 40%`）；
-  - `L-PAREN`：`0 / 7590` 个选项出现括注自证；
-  - `L-LEAK`：`0 / 278` 处提示词泄题；`L-HINT`：`0 / 1995` 处喂答案线索；
+  - `L-LEN`：`163 / 2012`（全部 45 个题类正确项唯一最长占比均远低于 `35% / 43%` 阈值）；
+  - `L-LEN2`：`0 / 2012` 超标（单题正确项 ÷ 干扰项中位长度 `<= 1.30`）；
+  - `L-POS`：`0 / 2012` 偏斜（全部 `>= 12` 题样本的题类 `A/B/C/D` 分布严格处于 `15% ~ 40%`）；
+  - `L-PAREN`：`0 / 7658` 个选项出现括注自证；
+  - `L-LEAK`：`0 / 278` 处提示词泄题；`L-HINT`：`0 / 2012` 处喂答案线索；
   - `L-TFNG`：`0 / 177` 偏斜（全库 `TRUE/YES: 33%`, `FALSE/NO: 33%`, `NOT GIVEN: 32%`）；
-  - `L-ANS`：`0 / 234` 处阅读填空脱靶；`L-SRC`：`0 / 5192` 处版权溯源缺失；`L-BANNED`：`0 / 277` 个文件命中商业违禁词或内部仲裁工单号（`P0/P1/P2-xx`、`WP-*`、`ADR-*`）；`L-ATOM-REF`：`155` 个注册原子、`291` 处跨包/错因引用 `0` 悬空；`L-SENTENCE-BUILDER`：`80 / 80` 句 `100%` 覆盖 `G01..G14`。
-- **V10 专属 5 条深度教学门禁**：
+  - `L-ANS`：`0 / 234` 处阅读填空脱靶；`L-SRC`：`0 / 5192` 处版权溯源缺失；`L-BANNED`：`0 / 285`（全仓零违禁词 + 全量 JSON 零工单号泄露 + 8 个 V10 包零 `通杀/一键/完美/秒杀/万能` 夸张词）；`L-ATOM-REF`：`155` 个注册原子、`291` 处跨包/错因引用 `0` 悬空；`L-SENTENCE-BUILDER`：`80 / 80` 句 `100%` 覆盖 `G01..G14`。
+- **V10 专属 7 条深度教学门禁**：
   - `L-V10-STAGE`（#28）：`0 / 137` 违规（`78` 课 + `45` 词根 + `14` 组三级辨音 `100%` 齐备达标）；
-  - `L-V10-DIAG`（#29）：`0 / 1442` 违规（全部 `1,442` 道选择题/找错题/变式题 `100%` 具备每个错项 `>= 6` 字独立病因诊断、单讲去重唯一率 `>= 85%`、`errorTag` 合法，且全量 31 个课程/题库 JSON 包 `0` 处 `当…时。` 悬垂半截从句）；
+  - `L-V10-DIAG`（#29）：`0 / 1459` 违规（全部 `1,459` 道诊断题 `100%` 具备 `>= 6` 字独立病因诊断、单讲唯一率 `>= 85%`、`errorTag` 合法、零悬垂残句、零稻草人假干扰项）；
   - `L-V10-INTERLEAVE`（#30）：`0 / 100` 违规（Stage 3 跨分支交错 `<= 2` 连排且零短功能词答案泄露）；
   - `L-V10-DRILL-ALIGN`（#31）：`0 / 365` 违规（分科题型对齐、零课内阻塞冲刺、`WorkedExample` `focusHighlights` 与 `BeforeAfterCritique` `(span, occurrence)` `100%` 原文精确命中）；
-  - `L-V10-AUDIO`（#32）：`0 / 455` 违规（听力/语流/辨音/口语 `455` 项音频完备，`35` 处 `audioSpriteRef` 物理音轨 cue 100% 真实存在）。
+  - `L-V10-AUDIO`（#32）：`0 / 455` 违规（听力/语流/辨音/口语 `455` 项音频完备，`35` 处 `audioSpriteRef` 物理音轨 cue 100% 真实存在）；
+  - `L-V10-SURGERY`（#33）：`0 / 100` 违规（22 张 `beforeAfterCritique` 零恶俗套话、词数比 `[0.55, 2.60]`、核心实体词干保留率 `75% ~ 100% >= 35%`、Task 2 首段显式立场、零 C2 4 长词堆叠与生造搭配）；
+  - `L-V10-BLIND-LISTEN`（#34）：`0 / 68` 违规（17 组听力 `WorkedExample` 100% 配备 Step 1 强制盲听 `stepQuickCheck` 且台词揭晓前零原文 5-gram / 连字符拼写剧透）。
 
 ---
 
@@ -217,3 +219,23 @@ python3 -m unittest scripts/resources/quality/test_quality_system.py scripts/res
 python3 scripts/check_bundle_budget.py
 git diff --exit-code web/public/packs/v8/foundation_spine.json web/public/packs/v8/ielts_guides.json web/public/packs/v8/ielts_drills.json web/public/packs/v8/clinic_spelling_units.json scripts/resources/review/cache/review_cache.json
 ```
+
+---
+
+## 七、`v10.0.1` 独立终审返工（6 P1 + 3 P2）核销与新增门禁修前→修后实测台账
+
+基于 `@ 40d5a15` 基线，按“先上 Linter 规则采集修前基线 → 7 路零冲突分片并发修订 → 单点总装复验”完成全部 10 项终审意见闭环：
+
+| 门禁规则 ID | 核查内容 | `@ 40d5a15` 修前实测违规数 | `v10.0.1` 修后实测违规数 |
+| :--- | :--- | :---: | :---: |
+| **`L-BANNED`（扩容）** | V10 8 个课程包禁用夸张词（`通杀 / 一键 / 完美 / 秒杀 / 万能`） | **`92 / 285`（FAIL）** | **`0 / 285`（PASS）** |
+| **`L-V10-DIAG`（扩容）** | 诊断选择题反恶俗套话、反 L3 低级时态病句、反词数坍缩稻草人干扰项 | **`16 / 1442`（FAIL）** | **`0 / 1459`（PASS）** |
+| **`L-V10-SURGERY`（新增 #33）** | 22 张手术卡反恶俗套话、词数比 `[0.55, 2.60]`、实体词干保留 `>=35%`、Task 2 首段显式立场、反 C2 堆词与生造词伙 | **`79 / 100`（FAIL）** | **`0 / 100`（PASS）** |
+| **`L-V10-BLIND-LISTEN`（新增 #34）** | 17 组听力带做卡 Step 1 必答盲听 `stepQuickCheck` + 揭晓前零 5-gram / 连字符拼写剧透 | **`56 / 68`（FAIL）** | **`0 / 68`（PASS）** |
+
+- **工程修复核销**：
+  1. `MasteryUnitPlayer.tsx:79-107, 137-170, 209`：修复 `useLiveQuery` 异步 `progress` 首次到达且用户未交互时自动重定位至 `firstUnfinishedStage(mask)`，并将 `enrollMasteryRuleVariants` 触发条件收紧为 `record.completedStagesMask === 0b1111`；
+  2. `Stage3LadderPanel.tsx:136-156`：重修轮（`retryRound > 0`）中 `no_mic / self_report` 不再记为已订正，阻断录音未过 VAD 后的无麦跳过绕过；
+  3. `atomStore.ts:163-170`：`recordAtomProgress` 只要 `isMastered` 为真（含 `score >= 80` 推断），同步将 `completedStagesMask` 补满为 `0b1111`、`lastStageIndex` 置 `4`；
+  4. 新增单测（`v10Wp2aCoursePrimitives.test.ts:1713-2000`、`v10Wp1Foundation.test.ts:865-875`）全量覆盖上述 4 项行为；
+  5. **单测全隔离零网络与 `CI=1` 高并发稳定性加固**（`web/tests/setup.ts:3-83`、`web/src/db/atomStore.ts:292-301`、`v9RedTeamServerlessFixes.test.ts:424-429`、`v9CloudSyncConvergence.test.ts:619-666` 及懒加载视图单测 `waitForSelector`）：彻底封堵 `happy-dom` 默认 `http://localhost:3000` 真实 TCP `fetch`（每轮 `133 -> 0` 次 `ECONNREFUSED`），消除 20 并发 `crypto.subtle.verify` 线程池乱序竞态与冷加载固定 `setTimeout` 竞态，清空 `.vite` 缓存后连续 4 轮 `CI=1 npm test` 均 `75/75`（`383/383`）全绿且 `:3000 / ECONNREFUSED = 0`。

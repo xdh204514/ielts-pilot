@@ -20,6 +20,7 @@ import { shuffleOptions } from '../src/engine/shuffle';
 import { clearSpriteCachesForTest, type LessonAudioSpriteMeta } from '../src/engine/spriteAudio';
 import { BeforeAfterCritique, findNthOccurrenceRange } from '../src/features/course/BeforeAfterCritique';
 import { MasteryUnitPlayer } from '../src/features/course/MasteryUnitPlayer';
+import { Stage3LadderPanel } from '../src/features/course/Stage3LadderPanel';
 import { WorkedExampleStepper } from '../src/features/course/WorkedExampleStepper';
 import { CausalChainDrill } from '../src/features/drills/CausalChainDrill';
 import { DrillAudioBar } from '../src/features/drills/DrillAudioBar';
@@ -1706,6 +1707,294 @@ describe('V10 WP-2A Course Player, Pedagogical Primitives, VAD & Drill Upgrades'
       await new Promise((r) => setTimeout(r, 25));
     });
     expect(shadowOutcomes).toEqual([false, true]);
+
+    recSpy.mockRestore();
+  });
+
+  it('relocates MasteryUnitPlayer activeStage when async useLiveQuery progress arrives (undefined/null -> 0b0011) unless user already interacted', async () => {
+    const unit = makeFixtureMasteryUnit();
+    const hydratedProgress = {
+      atomId: unit.atomId,
+      domain: 'clinic' as const,
+      status: 'in_progress' as const,
+      masteryScore: 60,
+      attempts: 2,
+      lastPracticedAt: 1,
+      completedStagesMask: 0b0011,
+      updatedAt: 1,
+    };
+
+    // 1. Mount with progress={undefined}, then hydrate before interaction -> relocates to Stage 3
+    let el = await mountNode(
+      React.createElement(MasteryUnitPlayer, {
+        unit,
+        progress: undefined,
+      })
+    );
+    expect(el.querySelector('[data-mastery-stage-panel="1"]')).not.toBeNull();
+
+    el = await mountNode(
+      React.createElement(MasteryUnitPlayer, {
+        unit,
+        progress: hydratedProgress,
+      })
+    );
+    expect(el.querySelector('[data-mastery-stage-panel="3"]')).not.toBeNull();
+
+    // Unmount and remount fresh with progress={null} -> also relocates to Stage 3 on hydration
+    await act(async () => {
+      root!.unmount();
+    });
+    root = null;
+    el = await mountNode(
+      React.createElement(MasteryUnitPlayer, {
+        unit,
+        progress: null,
+      })
+    );
+    expect(el.querySelector('[data-mastery-stage-panel="1"]')).not.toBeNull();
+
+    el = await mountNode(
+      React.createElement(MasteryUnitPlayer, {
+        unit,
+        progress: hydratedProgress,
+      })
+    );
+    expect(el.querySelector('[data-mastery-stage-panel="3"]')).not.toBeNull();
+
+    // 2. If user clicked Stage 2 tab before progress arrived, stays on Stage 2!
+    await act(async () => {
+      root!.unmount();
+    });
+    root = null;
+    el = await mountNode(
+      React.createElement(MasteryUnitPlayer, {
+        unit,
+        progress: undefined,
+      })
+    );
+    await act(async () => {
+      (el.querySelector('[data-mastery-stage-tab="2"]') as HTMLButtonElement).click();
+    });
+    expect(el.querySelector('[data-mastery-stage-panel="2"]')).not.toBeNull();
+
+    el = await mountNode(
+      React.createElement(MasteryUnitPlayer, {
+        unit,
+        progress: hydratedProgress,
+      })
+    );
+    expect(el.querySelector('[data-mastery-stage-panel="2"]')).not.toBeNull();
+    expect(el.querySelector('[data-stage-check-icon="1"]')).not.toBeNull();
+    expect(el.querySelector('[data-stage-check-icon="2"]')).not.toBeNull();
+  });
+
+  it('defers FSRS rule card enrollment when Stage 4 is passed early via free navigation until completedStagesMask reaches 0b1111', async () => {
+    const unit = makeFixtureMasteryUnit();
+    const el = await mountNode(
+      React.createElement(MasteryUnitPlayer, {
+        unit,
+        trackId: 'ielts',
+      })
+    );
+
+    // Free-navigate directly to Stage 4 while Stages 1..3 are still incomplete
+    await act(async () => {
+      (el.querySelector('[data-mastery-stage-tab="4"]') as HTMLButtonElement).click();
+    });
+    const s4SkipBtn = Array.from(el.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('不便开麦')
+    )!;
+    await act(async () => {
+      s4SkipBtn.click();
+    });
+    await act(async () => {
+      (el.querySelector('[data-stage-next-drill-btn="true"]') as HTMLButtonElement).click();
+    });
+    await act(async () => {
+      (el.querySelector('[data-quickcheck-option="0"]') as HTMLButtonElement).click();
+    });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 25));
+    });
+
+    const afterEarlyS4 = await db.atomProgress.get(unit.atomId);
+    expect(afterEarlyS4?.completedStagesMask).toBe(0b1000);
+    expect(afterEarlyS4?.status).toBe('in_progress');
+    expect(await db.fsrsCards.get('rule:atom:clinic:grammar_g01:r1')).toBeUndefined();
+
+    // Now complete Stages 1, 2, and 3 to reach 0b1111 -> FSRS rule card must enroll!
+    await act(async () => {
+      (el.querySelector('[data-mastery-stage-tab="1"]') as HTMLButtonElement).click();
+    });
+    await act(async () => {
+      (el.querySelector('[data-quickcheck-option="0"]') as HTMLButtonElement).click();
+      await new Promise((r) => setTimeout(r, 20));
+    });
+
+    await act(async () => {
+      (el.querySelector('[data-mastery-stage-tab="2"]') as HTMLButtonElement).click();
+    });
+    await act(async () => {
+      (el.querySelector('[data-quickcheck-option="0"]') as HTMLButtonElement).click();
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    expect(await db.fsrsCards.get('rule:atom:clinic:grammar_g01:r1')).toBeUndefined();
+
+    await act(async () => {
+      (el.querySelector('[data-mastery-stage-tab="3"]') as HTMLButtonElement).click();
+    });
+    const s3SkipBtn = Array.from(el.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('不便开麦')
+    )!;
+    await act(async () => {
+      s3SkipBtn.click();
+    });
+    await act(async () => {
+      (el.querySelector('[data-stage-next-drill-btn="true"]') as HTMLButtonElement).click();
+    });
+
+    const rightMcqBtn = Array.from(el.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Public transit remains affordable')
+    )!;
+    await act(async () => {
+      rightMcqBtn.click();
+    });
+    const lockMcqBtn = Array.from(el.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('锁定并提交答案')
+    )!;
+    await act(async () => {
+      lockMcqBtn.click();
+    });
+    await act(async () => {
+      (el.querySelector('[data-stage-next-drill-btn="true"]') as HTMLButtonElement).click();
+    });
+
+    const gapInput = el.querySelector('input[type="text"]') as HTMLInputElement;
+    await act(async () => {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+      setter?.call(gapInput, 'taking');
+      gapInput.dispatchEvent(new Event('input', { bubbles: true }));
+      gapInput.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    const gapSubmit = Array.from(el.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('核对字数与拼写')
+    )!;
+    await act(async () => {
+      gapSubmit.click();
+    });
+    await act(async () => {
+      (el.querySelector('[data-stage-next-drill-btn="true"]') as HTMLButtonElement).click();
+      await new Promise((r) => setTimeout(r, 25));
+    });
+
+    expect((await db.atomProgress.get(unit.atomId))?.completedStagesMask).toBe(0b1111);
+    const deposited = await db.fsrsCards.get('rule:atom:clinic:grammar_g01:r1');
+    expect(deposited).toBeDefined();
+    expect(deposited?.snapshot.conceptVariants).toHaveLength(3);
+  });
+
+  it('prevents clearing a failed round-0 item via no_mic skip during Stage3LadderPanel retry rounds', async () => {
+    let capturedOnRecorded: ((res: recorderMod.RecordedAudioResult) => void) | undefined;
+    let allowStartRecording = true;
+    const recSpy = vi.spyOn(recorderMod, 'useAudioRecorder').mockImplementation((opts) => {
+      capturedOnRecorded = opts?.onRecorded;
+      return {
+        isSupported: true,
+        isRecording: false,
+        activeTag: null,
+        elapsedSeconds: 0,
+        remainingSeconds: opts?.maxSeconds ?? 30,
+        isWarningLast10s: false,
+        maxSeconds: opts?.maxSeconds ?? 30,
+        audioUrl: null,
+        audioBlob: null,
+        durationSeconds: 0,
+        mimeType: 'audio/wav',
+        vadMetrics: null,
+        liveTranscript: '',
+        wakeLockActive: false,
+        degradedMessage: null,
+        startRecording: async () => allowStartRecording,
+        stopRecording: () => {},
+        clearRecording: () => {},
+      };
+    });
+
+    const unit = makeFixtureMasteryUnit();
+    const shadowOnlyEntries = [unit.stage3Drills[0]];
+    const passedScores: number[] = [];
+
+    const StatefulLadderHarness: React.FC = () => {
+      const [cursor, setCursor] = React.useState(0);
+      const [round, setRound] = React.useState(0);
+      return React.createElement(Stage3LadderPanel, {
+        unit,
+        entries: shadowOnlyEntries,
+        activeCursor: cursor,
+        onCursorChange: setCursor,
+        retryRound: round,
+        onRetryRoundChange: setRound,
+        resetKey: 'retry-nomic-guard',
+        onDrillMistake: () => {},
+        onStagePassed: (pct) => {
+          passedScores.push(pct);
+        },
+      });
+    };
+
+    const el = await mountNode(React.createElement(StatefulLadderHarness));
+    const silentWav = buildMonoPcmWavBlob({ durationSec: 6.0, amplitude: 0 });
+    const voicedWav = buildMonoPcmWavBlob({ durationSec: 6.0, amplitude: 0.45 });
+
+    // Round 0: 1st attempt fails (silent WAV -> correct: false), 2nd attempt settles (voiced WAV -> correct: true, cleanFirstTry: false)
+    await act(async () => {
+      capturedOnRecorded?.({
+        blob: silentWav,
+        url: 'blob:r0-silent',
+        durationSec: 6.0,
+        mimeType: 'audio/wav',
+        vadMetrics: { totalDurationSec: 6, voicedDurationSec: 0, voicedRatio: 0, pauseCountOver350Ms: 1, maxPauseMs: 6000 },
+        transcript: '',
+      });
+      await new Promise((r) => setTimeout(r, 25));
+    });
+    await act(async () => {
+      capturedOnRecorded?.({
+        blob: voicedWav,
+        url: 'blob:r0-voiced',
+        durationSec: 6.0,
+        mimeType: 'audio/wav',
+        vadMetrics: { totalDurationSec: 6, voicedDurationSec: 5.5, voicedRatio: 0.92, pauseCountOver350Ms: 0, maxPauseMs: 0 },
+        transcript: '',
+      });
+      await new Promise((r) => setTimeout(r, 25));
+    });
+
+    // Advance out of Round 0 -> 0/1 first-attempt correct (0% < 80%), enters Retry Round #1
+    await act(async () => {
+      (el.querySelector('[data-stage-next-drill-btn="true"]') as HTMLButtonElement).click();
+    });
+    expect(el.querySelector('[data-stage-retry-banner="true"]')?.textContent).toContain('#1');
+    expect(passedScores).toEqual([]);
+
+    // Retry Round #1: mic denied -> emits { correct: false, skipped: 'no_mic' }
+    allowStartRecording = false;
+    const recordBtn = Array.from(el.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('不看稿跟读录')
+    )!;
+    await act(async () => {
+      recordBtn.click();
+      await new Promise((r) => setTimeout(r, 15));
+    });
+    await act(async () => {
+      (el.querySelector('[data-stage-next-drill-btn="true"]') as HTMLButtonElement).click();
+    });
+
+    // MUST NOT pass stage; MUST trigger Retry Round #2!
+    expect(passedScores).toEqual([]);
+    expect(el.querySelector('[data-stage-passed-summary="3"]')).toBeNull();
+    expect(el.querySelector('[data-stage-retry-banner="true"]')?.textContent).toContain('#2');
 
     recSpy.mockRestore();
   });

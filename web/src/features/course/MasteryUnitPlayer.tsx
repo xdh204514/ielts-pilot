@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Check, Clock } from 'lucide-react';
 import {
   buildFlowStepId,
@@ -76,8 +76,12 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
   const [showRefTable, setShowRefTable] = useState(false);
   const [localMask, setLocalMask] = useState<number>(progress?.completedStagesMask ?? 0);
   const [reportedWordCount, setReportedWordCount] = useState(0);
+  const hasUserInteractedRef = useRef(false);
+  const hasHydratedProgressRef = useRef(progress != null);
 
   useEffect(() => {
+    hasUserInteractedRef.current = false;
+    hasHydratedProgressRef.current = progress != null;
     const targetStage = initialStage ?? firstUnfinishedStage(progress?.completedStagesMask);
     setActiveStage(targetStage);
     setActiveItemIdx(targetStage === 2 ? resolveInitialStage2Index() : 0);
@@ -91,7 +95,15 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
     if (typeof progress?.completedStagesMask === 'number') {
       setLocalMask((prev) => (prev | progress.completedStagesMask!) & 0b1111);
     }
-  }, [progress?.completedStagesMask]);
+    if (progress != null && !hasHydratedProgressRef.current) {
+      hasHydratedProgressRef.current = true;
+      if (!initialStage && !hasUserInteractedRef.current) {
+        const targetStage = firstUnfinishedStage(progress.completedStagesMask);
+        setActiveStage(targetStage);
+        setActiveItemIdx(targetStage === 2 ? resolveInitialStage2Index() : 0);
+      }
+    }
+  }, [progress, initialStage, resolveInitialStage2Index]);
 
   // P0-09: Mandatory spoiler & audio reset on [unit.unitId, activeStage, activeItemIdx, retryRound]
   useEffect(() => {
@@ -123,6 +135,7 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
   const isWideViewport = activeWordCount > 180;
 
   const selectStage = (nextStage: 1 | 2 | 3 | 4) => {
+    hasUserInteractedRef.current = true;
     setActiveStage(nextStage);
     setActiveItemIdx(0);
     setRetryRound(0);
@@ -130,8 +143,29 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
     setVisitNonce((n) => n + 1);
   };
 
+  const handleToggleRefTable = useCallback(() => {
+    hasUserInteractedRef.current = true;
+    setShowRefTable((v) => !v);
+  }, []);
+
+  const handleSubIdxChange = useCallback((idx: number) => {
+    hasUserInteractedRef.current = true;
+    setActiveItemIdx(idx);
+  }, []);
+
+  const handleCursorChange = useCallback((idx: number) => {
+    hasUserInteractedRef.current = true;
+    setActiveItemIdx(idx);
+  }, []);
+
+  const handleRetryRoundChange = useCallback((round: number) => {
+    hasUserInteractedRef.current = true;
+    setRetryRound(round);
+  }, []);
+
   const handleStagePass = useCallback(
     async (stageIndex: 1 | 2 | 3 | 4, scorePct: number) => {
+      hasUserInteractedRef.current = true;
       const bit = 1 << (stageIndex - 1);
       const nextMask = (completedStagesMask | bit) & 0b1111;
       setLocalMask(nextMask);
@@ -172,7 +206,7 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
         // Non-blocking daily flow & activity checkoff
       }
 
-      if (stageIndex === 4 || record.completedStagesMask === 0b1111) {
+      if (record.completedStagesMask === 0b1111) {
         try {
           await enrollMasteryRuleVariants({
             atomId: unit.atomId,
@@ -195,6 +229,7 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
   // P0-11: Host-only Mistake Ledger attribution
   const handleDrillMistake = useCallback(
     (entry: StageDrillEntry, res: DrillResult) => {
+      hasUserInteractedRef.current = true;
       if (previewOnly) return;
       const candidateTags = [
         ...(entry.errorTags ?? []),
@@ -334,7 +369,7 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
             spec={unit.stage1Hook}
             referenceTable={unit.referenceTable}
             showRefTable={showRefTable}
-            onToggleRefTable={() => setShowRefTable((v) => !v)}
+            onToggleRefTable={handleToggleRefTable}
             resetKey={stageVisitKey}
             accent={accent}
             onStagePassed={(pct) => handleStagePass(1, pct)}
@@ -349,9 +384,9 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
             spec={unit.stage2Mechanism}
             unitReferenceTable={unit.referenceTable}
             showRefTable={showRefTable}
-            onToggleRefTable={() => setShowRefTable((v) => !v)}
+            onToggleRefTable={handleToggleRefTable}
             activeSubIdx={activeItemIdx}
-            onSubIdxChange={setActiveItemIdx}
+            onSubIdxChange={handleSubIdxChange}
             resetKey={stageVisitKey}
             accent={accent}
             onActiveWordCountChange={setReportedWordCount}
@@ -364,9 +399,9 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
           <Stage3LadderPanel
             unit={unit}
             activeCursor={activeItemIdx}
-            onCursorChange={setActiveItemIdx}
+            onCursorChange={handleCursorChange}
             retryRound={retryRound}
-            onRetryRoundChange={setRetryRound}
+            onRetryRoundChange={handleRetryRoundChange}
             resetKey={stageVisitKey}
             externalKeyboardDetected={externalKeyboardDetected}
             accent={accent}
@@ -381,9 +416,9 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
           <Stage4TransferPanel
             unit={unit}
             activeCursor={activeItemIdx}
-            onCursorChange={setActiveItemIdx}
+            onCursorChange={handleCursorChange}
             retryRound={retryRound}
-            onRetryRoundChange={setRetryRound}
+            onRetryRoundChange={handleRetryRoundChange}
             resetKey={stageVisitKey}
             isUnitMastered={isUnitMastered}
             externalKeyboardDetected={externalKeyboardDetected}

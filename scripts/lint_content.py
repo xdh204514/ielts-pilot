@@ -116,6 +116,495 @@ def find_dangling_subordinate_clauses(obj: Any, path_prefix: str = "") -> List[T
     _walk(obj, path_prefix)
     return hits
 
+
+V10_BANNED_HYPERBOLE_RE = re.compile(r"(?:通杀|一键|完美|秒杀|万能)")
+
+_V10_EN_WORD_RE = re.compile(r"[A-Za-z0-9]+(?:'[A-Za-z0-9]+)?")
+_V10_EN_ALPHA_WORD_RE = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
+_V10_CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
+
+V10_SURGERY_CLICHE_RE = re.compile(
+    r"\b(?:every\s+coin\s+has\s+two\s+sides|double-edged\s+sword|in\s+a\s+nutshell|"
+    r"last\s+but\s+not\s+least|with\s+the\s+rapid\s+development\s+of|"
+    r"dark\s+caves?|ancient\s+human\s+beings?)\b",
+    re.IGNORECASE,
+)
+
+V10_SURGERY_UNNATURAL_COLLOC_RE = re.compile(
+    r"\b(?:scrutiny\s+over|orbital\s+research|prudent\s+pathway\s+towards|"
+    r"enduring\s+national\s+energy\s+resilience)\b",
+    re.IGNORECASE,
+)
+
+V10_STRAWMAN_CARTOON_RE = re.compile(
+    r"\b(?:dark\s+caves?|ancient\s+human\s+beings?|wash\s+his\s+bowl|"
+    r"every\s+coin\s+has\s+two\s+sides)\b",
+    re.IGNORECASE,
+)
+
+V10_STRAWMAN_BROKEN_TENSE_RE = re.compile(
+    r"\b(?:takes|goes|eats|buys|walks)\b[^.?!]{0,35}\byesterday\b",
+    re.IGNORECASE,
+)
+
+V10_TASK2_STANCE_UNITS = {"IW07", "IW08", "IW09", "IW10", "IW11", "IW12"}
+
+V10_TASK2_STANCE_RE = re.compile(
+    r"\b(?:I\s+(?:contend|argue|maintain|believe|hold)|"
+    r"this\s+essay\s+(?:argues|contends|maintains|will\s+argue)|"
+    r"outweigh(?:s|ed)?|largely\s+(?:positive|negative|beneficial)|"
+    r"predominantly\s+(?:positive|negative)|"
+    r"requires?\s+(?:both|joint|coordinated)|"
+    r"should\s+be|ought\s+to|must\s+be)\b",
+    re.IGNORECASE,
+)
+
+V10_TASK2_INTRO_DRAFT_RE = re.compile(
+    r"^\s*(?:nowadays|in\s+recent\s+(?:years|decades)|"
+    r"with\s+the\s+(?:rapid\s+)?(?:development|rise|growth|advancement)|"
+    r"today\s*,|in\s+modern\s+society|it\s+is\s+(?:often|widely)\s+(?:argued|believed)|"
+    r"some\s+people\s+(?:think|believe|argue)|many\s+(?:supermarkets|countries|people)\b)",
+    re.IGNORECASE,
+)
+
+_V10_SURGERY_STOPWORDS = {
+    "about", "above", "across", "after", "again", "against", "almost", "along",
+    "also", "although", "always", "among", "another", "anyone", "anything", "around",
+    "because", "become", "becomes", "became", "been", "before", "being", "below",
+    "beneath", "beside", "besides", "between", "beyond", "both", "cannot", "could",
+    "despite", "different", "does", "doing", "done", "down", "during", "each",
+    "either", "else", "enough", "even", "ever", "every", "everyone", "everything",
+    "exceedingly", "example", "finally", "first", "firstly", "forever", "fourth",
+    "from", "further", "furthermore", "give", "given", "gives", "going", "good",
+    "great", "have", "having", "here", "hers", "herself", "himself", "however",
+    "immediately", "into", "itself", "just", "keep", "keeps", "kept", "know",
+    "knows", "last", "later", "least", "less", "like", "liked", "likes", "likely",
+    "made", "make", "makes", "many", "maybe", "meanwhile", "might", "more",
+    "moreover", "most", "mostly", "much", "must", "myself", "near", "need", "needs",
+    "neither", "never", "nevertheless", "next", "nowadays", "nutshell", "often",
+    "once", "only", "opinion", "other", "others", "otherwise", "ought", "ours",
+    "ourselves", "over", "partly", "people", "perhaps", "quite", "rather", "really",
+    "same", "second", "secondly", "seem", "seems", "several", "shall", "should",
+    "since", "some", "someone", "something", "sometimes", "soon", "still", "such",
+    "super", "take", "taken", "takes", "tell", "tells", "than", "that", "their",
+    "theirs", "them", "themselves", "then", "there", "therefore", "these", "they",
+    "thing", "things", "think", "thinks", "third", "thirdly", "this", "those",
+    "though", "through", "throughout", "thus", "today", "together", "toward",
+    "towards", "under", "unless", "until", "upon", "used", "using", "usually",
+    "very", "want", "wanted", "wants", "well", "were", "what", "whatever", "when",
+    "whenever", "where", "whereas", "wherever", "whether", "which", "while", "whom",
+    "whose", "will", "with", "within", "without", "would", "your", "yours",
+    "yourself", "conclusion",
+}
+
+_V10_LONG_FUNCTION_WORDS = {
+    "against", "already", "although", "another", "because", "between", "despite",
+    "further", "herself", "himself", "however", "instead", "neither", "nothing",
+    "outside", "perhaps", "several", "someone", "something", "through", "throughout",
+    "together", "towards", "whether", "without", "whereas", "whoever", "yourself",
+}
+
+_V10_CONCLUSION_START_RE = re.compile(
+    r"^\s*(?:(?:so|and|therefore|thus)\s*,?\s+)?(?:in\s+conclusion|overall|to\s+sum\s+up|"
+    r"all\s+in\s+all|in\s+a\s+nutshell|in\s+summary|to\s+conclude)\b",
+    re.IGNORECASE,
+)
+
+_V10_CONCLUSION_AFTER_RE = re.compile(
+    r"\b(?:in\s+conclusion|overall|to\s+sum\s+up|all\s+in\s+all|in\s+summary|to\s+conclude|"
+    r"ultimately|on\s+balance|taken\s+together|from\s+my\s+perspective|in\s+my\s+view|"
+    r"i\s+(?:contend|argue|maintain|believe|hold)|looking\s+back|all\s+things\s+considered)\b",
+    re.IGNORECASE,
+)
+
+_V10_BODY_CONCESSION_START_RE = re.compile(
+    r"^\s*(?:nevertheless|nonetheless|admittedly|granted|however|conversely|"
+    r"on\s+the\s+other\s+hand)\b",
+    re.IGNORECASE,
+)
+
+_V10_DISCOURSE_ANCHOR_PAIRS: Tuple[Tuple[re.Pattern[str], re.Pattern[str]], ...] = (
+    (_V10_CONCLUSION_START_RE, _V10_CONCLUSION_AFTER_RE),
+    (
+        re.compile(r"\b(?:therefore|thus|hence|consequently|as\s+a\s+result|so\b)", re.IGNORECASE),
+        re.compile(r"\b(?:therefore|thus|hence|consequently|as\s+a\s+result|thereby)\b", re.IGNORECASE),
+    ),
+    (
+        re.compile(r"\b(?:because|since|due\s+to|owing\s+to|reason)\b", re.IGNORECASE),
+        re.compile(r"\b(?:because|since|due\s+to|owing\s+to|stems?\s+from|driven\s+by)\b", re.IGNORECASE),
+    ),
+    (
+        re.compile(
+            r"\b(?:however|while|whereas|although|though|despite|on\s+the\s+other\s+hand|"
+            r"by\s+contrast|in\s+contrast|yet)\b",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            r"\b(?:however|while|whereas|although|though|despite|conversely|on\s+the\s+other\s+hand|"
+            r"by\s+contrast|in\s+contrast|nevertheless|nonetheless|admittedly|granted|that\s+said|yet)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        re.compile(r"^\s*(?:first|firstly|second|secondly|third|thirdly|fourth|finally|meanwhile)\b", re.IGNORECASE),
+        re.compile(r"^\s*(?:first|initially|once|subsequently|next|finally|by\s+contrast|turning\s+to)\b", re.IGNORECASE),
+    ),
+    (
+        re.compile(r"\b(?:for\s+example|for\s+instance|such\s+as)\b", re.IGNORECASE),
+        re.compile(r"\b(?:for\s+example|for\s+instance|such\s+as|as\s+an\s+illustration|take\b)", re.IGNORECASE),
+    ),
+    (
+        re.compile(r"\b(?:umm|wait\s+a\s+second|start\s+again|do\s+i\s+think)\b", re.IGNORECASE),
+        re.compile(
+            r"\b(?:tough\s+question|off\s+the\s+top\s+of\s+my\s+head|or\s+rather|"
+            r"to\s+put\s+it\s+more\s+precisely)\b",
+            re.IGNORECASE,
+        ),
+    ),
+)
+
+_V10_HYPHEN_SPELLING_RE = re.compile(r"\b[A-Za-z](?:-[A-Za-z]){3,}\b")
+_V10_SPEAKER_PREFIX_RE = re.compile(r"^[A-Za-z0-9 _.-]{1,28}:\s*")
+
+
+def find_v10_banned_hyperbole(obj: Any, path_prefix: str = "") -> List[Tuple[str, str, str]]:
+    """Recursively scans user-facing strings in a V10 pack or shard for banned hyperbole."""
+    hits: List[Tuple[str, str, str]] = []
+
+    def _walk(node: Any, cur_path: str) -> None:
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k == "source":
+                    continue
+                next_p = f"{cur_path}.{k}" if cur_path else str(k)
+                _walk(v, next_p)
+        elif isinstance(node, (list, tuple)):
+            for idx, v in enumerate(node):
+                _walk(v, f"{cur_path}[{idx}]")
+        elif isinstance(node, str):
+            for m in V10_BANNED_HYPERBOLE_RE.finditer(node):
+                hits.append((cur_path or "$", m.group(0), node))
+
+    _walk(obj, path_prefix)
+    return hits
+
+
+def extract_v10_surgery_stems(text: str, prefix_len: int = 5) -> Set[str]:
+    r"""Extracts normalized lowercase content word prefix stems ([a-z]{4,}) plus numbers (\d+)."""
+    stems: Set[str] = set()
+    for num in re.findall(r"\d+", text or ""):
+        stems.add(num)
+    for w in re.findall(r"[a-z]{4,}", (text or "").lower()):
+        if w in _V10_SURGERY_STOPWORDS:
+            continue
+        stems.add(w[:prefix_len])
+    return stems
+
+
+def shares_v10_discourse_anchor(flawed_span: str, upgraded_span: str) -> bool:
+    for pat_before, pat_after in _V10_DISCOURSE_ANCHOR_PAIRS:
+        if pat_before.search(flawed_span) and pat_after.search(upgraded_span):
+            return True
+    return False
+
+
+def audit_v10_before_after_critique(unit_id: str, bac: Dict[str, Any]) -> List[Tuple[str, str]]:
+    """Audits a BeforeAfterCritique card for L-V10-SURGERY (Items #3 & #5)."""
+    issues: List[Tuple[str, str]] = []
+    uid = str(unit_id or "?").strip().upper()
+    d_before = str(bac.get("draftBefore") or "")
+    d_after = str(bac.get("draftAfter") or "")
+    title_txt = str(bac.get("title") or "")
+    prompt_txt = str(bac.get("promptContextZh") or "")
+    pts = bac.get("surgeryPoints") or []
+
+    # (a) No cartoon cliches in draftBefore
+    for m_cl in V10_SURGERY_CLICHE_RE.finditer(d_before):
+        issues.append(
+            (f"{uid}:critique:draftBefore", f"draftBefore 含恶俗模板套话 {m_cl.group(0)!r}")
+        )
+
+    # (b) Span surgical length ratio & (c2) Per-span stem / functional discourse anchor continuity
+    for pi, pt in enumerate(pts):
+        f_span = str(pt.get("flawedSpan") or "")
+        u_span = str(pt.get("upgradedSpan") or "")
+        w_before = len(_V10_EN_WORD_RE.findall(f_span))
+        w_after = len(_V10_EN_WORD_RE.findall(u_span))
+        ratio = w_after / max(1, w_before)
+        if not (0.55 <= ratio <= 2.60) or abs(w_after - w_before) > 28:
+            issues.append(
+                (
+                    f"{uid}:critique:p{pi}",
+                    f"手术片段词数失衡 ({w_before}w -> {w_after}w, ratio={ratio:.2f} 须在 [0.55, 2.60] 且 |Δ|<=28)",
+                )
+            )
+
+        if _V10_CONCLUSION_START_RE.search(f_span):
+            if _V10_BODY_CONCESSION_START_RE.search(u_span) or not _V10_CONCLUSION_AFTER_RE.search(u_span):
+                issues.append(
+                    (
+                        f"{uid}:critique:p{pi}",
+                        f"结尾总结句被篡改为非结尾/主体让步句: {f_span[:44]!r} -> {u_span[:44]!r}",
+                    )
+                )
+        else:
+            shared_4 = extract_v10_surgery_stems(f_span, prefix_len=4) & extract_v10_surgery_stems(
+                u_span, prefix_len=4
+            )
+            if not shared_4 and not shares_v10_discourse_anchor(f_span, u_span):
+                issues.append(
+                    (
+                        f"{uid}:critique:p{pi}",
+                        f"手术片段零共享核心词干/数字且无对位语篇锚点: {f_span[:42]!r} -> {u_span[:42]!r}",
+                    )
+                )
+
+    # (c1) Core entity / topic retention across full draftBefore -> draftAfter
+    stems_before = extract_v10_surgery_stems(d_before, prefix_len=5)
+    stems_after = extract_v10_surgery_stems(d_after, prefix_len=5)
+    if stems_before:
+        denom = max(1, min(len(stems_before), 12))
+        retention = len(stems_before & stems_after) / denom
+        if retention < 0.35:
+            issues.append(
+                (
+                    f"{uid}:critique:retention",
+                    f"核心话题词干保留率 {retention*100:.1f}% < 35% ({len(stems_before & stems_after)}/{denom})，疑似掉包故事或场景",
+                )
+            )
+
+    # (d) Task 2 Intro explicit stance (IW07..IW12)
+    if uid in V10_TASK2_STANCE_UNITS:
+        is_intro = (
+            "开头" in title_txt
+            or "开头" in prompt_txt
+            or "首段" in title_txt
+            or bool(V10_TASK2_INTRO_DRAFT_RE.search(d_before))
+        )
+        if is_intro and not V10_TASK2_STANCE_RE.search(d_after):
+            issues.append(
+                (
+                    f"{uid}:critique:stance",
+                    "Task 2 开头/全段升格稿缺少显式立场标记 (I contend/argue / outweigh / largely positive|negative / should be 等)",
+                )
+            )
+
+    # (e) Anti-vocabulary-stuffing & unnatural collocations in draftAfter
+    for m_col in V10_SURGERY_UNNATURAL_COLLOC_RE.finditer(d_after):
+        issues.append(
+            (f"{uid}:critique:collocation", f"draftAfter 含非自然生造词伙 {m_col.group(0)!r}")
+        )
+
+    is_spoken = uid.startswith("IS")
+    max_avg_len = 5.8 if is_spoken else 6.6
+    min_sent_words = 8 if is_spoken else 15
+
+    for si, raw_sent in enumerate(re.split(r"[.!?]+", d_after)):
+        sent = raw_sent.strip()
+        if not sent:
+            continue
+        for clause in re.split(r"[,;:—–\-()/\"“”‘’]+", sent):
+            run: List[str] = []
+            for tok in clause.split():
+                clean_tok = tok.strip("'")
+                if re.fullmatch(r"[A-Za-z]{7,}", clean_tok) and clean_tok.lower() not in _V10_LONG_FUNCTION_WORDS:
+                    run.append(clean_tok)
+                else:
+                    if len(run) >= 4:
+                        stacked_txt = " ".join(run)
+                        issues.append(
+                            (
+                                f"{uid}:critique:sent{si}",
+                                f"draftAfter 连续堆砌 >=4 个长词 ({stacked_txt!r})",
+                            )
+                        )
+                    run = []
+            if len(run) >= 4:
+                stacked_txt = " ".join(run)
+                issues.append(
+                    (
+                        f"{uid}:critique:sent{si}",
+                        f"draftAfter 连续堆砌 >=4 个长词 ({stacked_txt!r})",
+                    )
+                )
+
+        alpha_words = _V10_EN_ALPHA_WORD_RE.findall(sent)
+        if len(alpha_words) >= min_sent_words:
+            avg_len = sum(len(w.replace("'", "")) for w in alpha_words) / len(alpha_words)
+            if avg_len > max_avg_len:
+                issues.append(
+                    (
+                        f"{uid}:critique:sent{si}",
+                        f"draftAfter 单句词均长度 {avg_len:.2f} > {max_avg_len:.1f} ({len(alpha_words)}w，疑似 C2 大词堆砌)",
+                    )
+                )
+
+    return issues
+
+
+def audit_v10_blind_listening_worked_example(
+    unit_id: str, we: Dict[str, Any]
+) -> List[Tuple[str, str]]:
+    """Audits a listening WorkedExample for L-V10-BLIND-LISTEN (Item #6 Option A)."""
+    issues: List[Tuple[str, str]] = []
+    if str(we.get("modality") or "reading") != "listening":
+        return issues
+
+    uid = str(unit_id or "?").strip().upper()
+    steps = we.get("steps") or []
+    if not steps:
+        return issues
+
+    reveal_raw = we.get("revealTranscriptAtStep")
+    reveal_step = int(reveal_raw) if isinstance(reveal_raw, int) and reveal_raw >= 1 else len(steps)
+
+    # (a) Mandatory Step 1 blind-listening stepQuickCheck when revealTranscriptAtStep > 1
+    if reveal_step > 1:
+        sqc0 = steps[0].get("stepQuickCheck")
+        if (
+            not isinstance(sqc0, dict)
+            or not str(sqc0.get("question") or "").strip()
+            or not isinstance(sqc0.get("options"), list)
+            or len(sqc0.get("options") or []) < 3
+        ):
+            issues.append(
+                (
+                    f"{uid}:we:step1",
+                    f"revealTranscriptAtStep={reveal_step} > 1 时，steps[0] 缺少盲听初判 stepQuickCheck",
+                )
+            )
+
+    # (b) Build transcript 5-gram pool & hyphenated spelling pool
+    raw_pieces: List[str] = []
+    passage_txt = str(we.get("contextPassageOrTranscript") or "").strip()
+    if passage_txt:
+        raw_pieces.append(passage_txt)
+    for line in we.get("audioScript") or []:
+        if isinstance(line, dict):
+            t_val = str(line.get("text") or "").strip()
+            if t_val:
+                raw_pieces.append(t_val)
+        elif isinstance(line, str) and line.strip():
+            raw_pieces.append(line.strip())
+
+    transcript_5grams: Set[str] = set()
+    transcript_spellings: Set[str] = set()
+    for piece in raw_pieces:
+        cleaned_lines = [
+            _V10_SPEAKER_PREFIX_RE.sub("", ln.strip())
+            for ln in piece.splitlines()
+            if ln.strip()
+        ]
+        cleaned_piece = " ".join(cleaned_lines)
+        for m_sp in _V10_HYPHEN_SPELLING_RE.finditer(cleaned_piece):
+            transcript_spellings.add(m_sp.group(0).lower())
+        piece_no_sp = _V10_HYPHEN_SPELLING_RE.sub(" ", cleaned_piece)
+        toks = re.findall(r"[a-z0-9']+", piece_no_sp.lower())
+        for idx in range(max(0, len(toks) - 4)):
+            transcript_5grams.add(" ".join(toks[idx : idx + 5]))
+
+    for s_idx, st in enumerate(steps):
+        step_num = s_idx + 1
+        if step_num >= reveal_step:
+            continue
+        rendered_fields: List[Tuple[str, str]] = [
+            ("instructionZh", str(st.get("instructionZh") or "")),
+            ("takeawayRuleZh", str(st.get("takeawayRuleZh") or "")),
+        ]
+        for ei, ed in enumerate(st.get("eliminatedDistractors") or []):
+            if isinstance(ed, dict):
+                rendered_fields.append((f"elim{ei}.trapTypeZh", str(ed.get("trapTypeZh") or "")))
+                rendered_fields.append((f"elim{ei}.reasonZh", str(ed.get("reasonZh") or "")))
+        sqc = st.get("stepQuickCheck")
+        if isinstance(sqc, dict):
+            rendered_fields.append(("qc.question", str(sqc.get("question") or "")))
+            rendered_fields.append(("qc.whyCorrectZh", str(sqc.get("whyCorrectZh") or "")))
+            for di, dd in enumerate(sqc.get("distractorDiagnoses") or []):
+                if isinstance(dd, dict):
+                    rendered_fields.append((f"qc.diag{di}", str(dd.get("diagnosisZh") or "")))
+
+        for fname, fval in rendered_fields:
+            if not fval.strip():
+                continue
+            leaked_sp: Optional[str] = None
+            for m_cand in _V10_HYPHEN_SPELLING_RE.finditer(fval):
+                cand_sp = m_cand.group(0).lower()
+                if any(cand_sp in tsp or tsp in cand_sp for tsp in transcript_spellings):
+                    leaked_sp = m_cand.group(0)
+                    break
+            if leaked_sp:
+                issues.append(
+                    (
+                        f"{uid}:we:step{step_num}:{fname}",
+                        f"盲听阶段 (step {step_num} < {reveal_step}) 提前泄露连字符拼写答案 {leaked_sp!r}",
+                    )
+                )
+                continue
+
+            f_no_sp = _V10_HYPHEN_SPELLING_RE.sub(" ", fval)
+            ftoks = re.findall(r"[a-z0-9']+", f_no_sp.lower())
+            leaked_ng: Optional[str] = None
+            for idx in range(max(0, len(ftoks) - 4)):
+                cand_ng = " ".join(ftoks[idx : idx + 5])
+                if cand_ng in transcript_5grams:
+                    leaked_ng = cand_ng
+                    break
+            if leaked_ng:
+                issues.append(
+                    (
+                        f"{uid}:we:step{step_num}:{fname}",
+                        f"盲听阶段 (step {step_num} < {reveal_step}) 提前剧透原文 5-gram {leaked_ng!r}",
+                    )
+                )
+
+    return issues
+
+
+def audit_v10_strawman_options(
+    unit_id: str,
+    is_ielts_pack: bool,
+    options: List[Any],
+    correct_idx: int,
+) -> List[str]:
+    """Checks candidate MCQ options for cartoon/broken-tense strawmen and extreme length collapse (Item #4)."""
+    issues: List[str] = []
+    if len(options) < 3 or not (0 <= correct_idx < len(options)):
+        return issues
+    opts_str = [str(o).strip() for o in options]
+    corr_words = len(_V10_EN_WORD_RE.findall(opts_str[correct_idx]))
+    uid_up = str(unit_id or "").strip().upper()
+
+    if corr_words >= 7:
+        for oi, o_txt in enumerate(opts_str):
+            m_c = V10_STRAWMAN_CARTOON_RE.search(o_txt)
+            if m_c:
+                issues.append(
+                    f"选项 #{oi} 含荒谬稻草人套话 {m_c.group(0)!r}: {o_txt[:68]!r}"
+                )
+            if is_ielts_pack:
+                m_t = V10_STRAWMAN_BROKEN_TENSE_RE.search(o_txt)
+                if m_t:
+                    issues.append(
+                        f"L3 雅思选项 #{oi} 用低级时态病句充当假干扰项 {m_t.group(0)!r}: {o_txt[:68]!r}"
+                    )
+
+    is_word_gap_unit = uid_up.startswith(("SP", "M0", "ROOT")) or uid_up.startswith("M") and uid_up != "PM00"
+    if (
+        corr_words >= 5
+        and not is_word_gap_unit
+        and all(len(_V10_CJK_CHAR_RE.findall(o)) < 2 for o in opts_str)
+    ):
+        for oi, o_txt in enumerate(opts_str):
+            if oi == correct_idx:
+                continue
+            d_words = len(_V10_EN_WORD_RE.findall(o_txt))
+            if d_words < 0.35 * corr_words or d_words > 2.5 * corr_words:
+                issues.append(
+                    f"英文全句选项 #{oi} 词数失衡 ({d_words}w vs 正确项 {corr_words}w, 超出 [0.35x, 2.5x]): {o_txt[:60]!r}"
+                )
+
+    return issues
+
 V10_COURSE_PACK_FILES = (
     "l2_grammar_course.json",
     "l2_sound_spelling_course.json",
@@ -1320,8 +1809,8 @@ def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
     # -------------------------------------------------------------------------
     r_banned = RuleReport(
         "L-BANNED",
-        "违禁词与商业来源暗示数字扫描（538/179/1420/4480/王陆/刘洪波/顾家北/剑桥真题）及数据包零内部工单号泄露（P0/P1/P2/WP/ADR）",
-        "0 处（全仓零违禁词 + web/public/packs 全量 JSON 零内部工单/WP/ADR 编号泄露）",
+        "违禁词与商业来源暗示数字扫描（538/179/1420/4480/王陆/刘洪波/顾家北/剑桥真题）、零内部工单号泄露及 V10 禁用夸大词（通杀/一键/完美/秒杀/万能）",
+        "0 处（全仓零商业违禁词 + 全量 JSON 零工单号泄露 + 8 个 V10 包零夸大营销词）",
     )
     banned_re = BANNED_COMMERCIAL_RE
     pack_json_files = sorted(PACKS_DIR.rglob("*.json"))
@@ -1371,10 +1860,31 @@ def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
                 f"数据包文案泄露内部工单/架构编号 {tok!r}: {full_str[:80]!r}",
             )
 
-    r_banned.total_count = len(banned_files)
+    # Guard 2 (Item #5): Zero banned hyperbole buzzwords inside the 8 V10 JSON packs (legacy V8 packs stay frozen)
+    v10_hyperbole_pack_cnt = 0
+    for v10_fn in V10_ALL_PACK_FILES:
+        v10_fp = V8_DIR / v10_fn
+        if not v10_fp.exists():
+            continue
+        v10_hyperbole_pack_cnt += 1
+        v10_rel = rel_path(v10_fp)
+        try:
+            v10_data = json.loads(v10_fp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for j_path, tok, full_str in find_v10_banned_hyperbole(v10_data):
+            r_banned.add_hit(
+                v10_rel,
+                j_path,
+                f"V10 课程包命中禁用夸大词 {tok!r}: {full_str[:80]!r}",
+            )
+
+    r_banned.total_count = len(banned_files) + v10_hyperbole_pack_cnt
     r_banned.hit_count = len(r_banned.hits)
     r_banned.passed = r_banned.hit_count == 0
-    r_banned.summary_note = f"扫描 {len(banned_files)} 个文件（含 {len(pack_json_files)} 个 JSON 数据包工单号防泄扫描），命中 {r_banned.hit_count} 处违规"
+    r_banned.summary_note = (
+        f"扫描 {len(banned_files)} 个文件（含 {len(pack_json_files)} 个 JSON 工单号防泄 + {v10_hyperbole_pack_cnt} 个 V10 包去夸大词扫描），命中 {r_banned.hit_count} 处违规"
+    )
     reports.append(r_banned)
 
     # -------------------------------------------------------------------------
@@ -2982,8 +3492,8 @@ def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
     # -------------------------------------------------------------------------
     r_v10_diag = RuleReport(
         "L-V10-DIAG",
-        "V10 选择题/找错题/变式题 100% 错项病因诊断（≥6 字、单讲唯一率 ≥85%、合法 ErrorTagSchema、零悬空残缺从句）",
-        "0 漏配、0 套话刷屏（唯一率 ≥85%）、0 非法 errorTag、0 处『当…时。』截断残句",
+        "V10 选择题/找错题/变式题 100% 错项病因诊断（≥6 字、唯一率 ≥85%、合法 ErrorTagSchema、零残缺从句、零稻草人假干扰项）",
+        "0 漏配、0 套话刷屏（唯一率 ≥85%）、0 非法 errorTag、0 截断残句、0 恶俗/低级时态病句/词数坍缩假干扰项",
     )
     v10_diag_checked = 0
 
@@ -2994,6 +3504,7 @@ def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
         correct_idx: int,
         diagnoses: List[Dict[str, Any]],
         unit_bucket: List[str],
+        unit_id: str = "",
     ) -> None:
         nonlocal v10_diag_checked
         v10_diag_checked += 1
@@ -3021,7 +3532,18 @@ def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
             if idx != correct_idx and idx not in seen_opt_idx:
                 r_v10_diag.add_hit(file_rel, item_label, f"漏配错误选项 #{idx} 的 distractorDiagnosis")
 
-    def check_v10_drill_diag(file_rel: str, did: str, entry: Dict[str, Any], unit_bucket: List[str]) -> None:
+        is_ielts_pack = Path(file_rel).name.startswith("ielts_") and Path(file_rel).name.endswith("_course.json")
+        eff_uid = unit_id or item_label.split(":", 1)[0]
+        for straw_msg in audit_v10_strawman_options(eff_uid, is_ielts_pack, options, correct_idx):
+            r_v10_diag.add_hit(file_rel, item_label, straw_msg)
+
+    def check_v10_drill_diag(
+        file_rel: str,
+        did: str,
+        entry: Dict[str, Any],
+        unit_bucket: List[str],
+        unit_id: str = "",
+    ) -> None:
         for et in entry.get("errorTags") or []:
             if not is_valid_v10_error_tag(str(et)):
                 r_v10_diag.add_hit(file_rel, did, f"StageDrillEntry 含非法 errorTag: {et!r}")
@@ -3038,6 +3560,7 @@ def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
                     int(q.get("correctIndex", -1)),
                     q.get("distractorDiagnoses") or [],
                     unit_bucket,
+                    unit_id=unit_id,
                 )
         elif kind == "spot_and_fix" and drill.get("fixMode", "choice") == "choice":
             check_v10_choice_diag(
@@ -3047,6 +3570,7 @@ def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
                 int(drill.get("correctFixIndex", -1)),
                 drill.get("distractorDiagnoses") or [],
                 unit_bucket,
+                unit_id=unit_id,
             )
 
     for vu in v10_collected["units"]:
@@ -3058,14 +3582,14 @@ def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
         eqc = (u.get("stage1Hook") or {}).get("entryQuickCheck") or {}
         check_v10_choice_diag(
             f_rel, f"{uid}:s1", eqc.get("options") or [], int(eqc.get("correctIndex", -1)),
-            eqc.get("distractorDiagnoses") or [], bucket,
+            eqc.get("distractorDiagnoses") or [], bucket, unit_id=uid,
         )
         s2 = u.get("stage2Mechanism") or {}
         for si, sl in enumerate(s2.get("slices") or []):
             mc = sl.get("microCheck") or {}
             check_v10_choice_diag(
                 f_rel, f"{uid}:s2:{si}", mc.get("options") or [], int(mc.get("correctIndex", -1)),
-                mc.get("distractorDiagnoses") or [], bucket,
+                mc.get("distractorDiagnoses") or [], bucket, unit_id=uid,
             )
         we = s2.get("workedExample")
         if isinstance(we, dict):
@@ -3074,18 +3598,18 @@ def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
                 if isinstance(sqc, dict):
                     check_v10_choice_diag(
                         f_rel, f"{uid}:we:{sti}", sqc.get("options") or [], int(sqc.get("correctIndex", -1)),
-                        sqc.get("distractorDiagnoses") or [], bucket,
+                        sqc.get("distractorDiagnoses") or [], bucket, unit_id=uid,
                     )
         for entry in u.get("stage3Drills") or []:
-            check_v10_drill_diag(f_rel, str(entry.get("drillId") or uid), entry, bucket)
+            check_v10_drill_diag(f_rel, str(entry.get("drillId") or uid), entry, bucket, unit_id=uid)
         for entry in (u.get("stage4Transfer") or {}).get("transferDrills") or []:
-            check_v10_drill_diag(f_rel, str(entry.get("drillId") or uid), entry, bucket)
+            check_v10_drill_diag(f_rel, str(entry.get("drillId") or uid), entry, bucket, unit_id=uid)
         for dep in (u.get("stage4Transfer") or {}).get("fsrsDeposits") or []:
             for vi, var in enumerate(dep.get("variants") or []):
                 check_v10_choice_diag(
                     f_rel, f"{uid}:{dep.get('cardId', 'card')}:v{vi}",
                     var.get("options") or [], int(var.get("correctIndex", -1)),
-                    var.get("distractorDiagnoses") or [], bucket,
+                    var.get("distractorDiagnoses") or [], bucket, unit_id=uid,
                 )
 
         if len(bucket) >= 4:
@@ -3100,11 +3624,11 @@ def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
         rid = str(fam.get("rootId") or "?")
         bucket = []
         for entry in fam.get("tieredDrills") or []:
-            check_v10_drill_diag(vr["file"], str(entry.get("drillId") or rid), entry, bucket)
+            check_v10_drill_diag(vr["file"], str(entry.get("drillId") or rid), entry, bucket, unit_id="ROOT")
         for vi, var in enumerate((fam.get("fsrsDeposit") or {}).get("variants") or []):
             check_v10_choice_diag(
                 vr["file"], f"{rid}:v{vi}", var.get("options") or [], int(var.get("correctIndex", -1)),
-                var.get("distractorDiagnoses") or [], bucket,
+                var.get("distractorDiagnoses") or [], bucket, unit_id="ROOT",
             )
         if len(bucket) >= 4:
             uniq_ratio = len(set(bucket)) / len(bucket)
@@ -3368,6 +3892,71 @@ def run_all_rules(strict_78: bool = True) -> List[RuleReport]:
     r_v10_audio.passed = r_v10_audio.hit_count == 0
     r_v10_audio.summary_note = f"核查 {v10_audio_checked} 项 V10 音频指针与发声载荷，违规 {r_v10_audio.hit_count} 处"
     reports.append(r_v10_audio)
+
+    # -------------------------------------------------------------------------
+    # 33. L-V10-SURGERY: BeforeAfterCritique True Surgical Continuity, Stance & Anti-Stuffing
+    # -------------------------------------------------------------------------
+    r_v10_surgery = RuleReport(
+        "L-V10-SURGERY",
+        "V10 升格批改卡（IW01..13 / IS01..09）真手术对位校验（零恶俗套话、词数比 [0.55, 2.60]、核心实体保留率 ≥35%、Task 2 首段显式立场、反 C2 堆词与生造搭配）",
+        "0 恶俗套话、0 整段重写/掉包换故事、0 结尾变让步、0 骑墙无立场、0 大词堆砌",
+    )
+    v10_surgery_cards = 0
+    v10_surgery_checked = 0
+
+    for vu in v10_collected["units"]:
+        u = vu["unit"]
+        uid = str(u.get("unitId") or "?")
+        f_rel = vu["file"]
+        bac = (u.get("stage2Mechanism") or {}).get("beforeAfterCritique")
+        if not isinstance(bac, dict):
+            continue
+        v10_surgery_cards += 1
+        v10_surgery_checked += 1 + len(bac.get("surgeryPoints") or [])
+        for sub_label, reason in audit_v10_before_after_critique(uid, bac):
+            r_v10_surgery.add_hit(f_rel, sub_label, reason)
+
+    r_v10_surgery.total_count = v10_surgery_checked
+    r_v10_surgery.hit_count = len(r_v10_surgery.hits)
+    r_v10_surgery.passed = r_v10_surgery.hit_count == 0
+    r_v10_surgery.summary_note = (
+        f"核查 {v10_surgery_cards} 张升格批改卡（共 {v10_surgery_checked} 项手术与文风检查点），违规 {r_v10_surgery.hit_count} 处"
+    )
+    reports.append(r_v10_surgery)
+
+    # -------------------------------------------------------------------------
+    # 34. L-V10-BLIND-LISTEN: Listening WorkedExample Step 1 QuickCheck & Zero Pre-Reveal Transcript Leak
+    # -------------------------------------------------------------------------
+    r_v10_blind = RuleReport(
+        "L-V10-BLIND-LISTEN",
+        "V10 听力慢镜头带做（IL01..17）Step 1 盲听初判微检与台词揭晓前零原文 5-gram / 连字符拼写剧透",
+        "100% 配备 steps[0].stepQuickCheck 且 step < revealTranscriptAtStep 零 5-gram / 连字符拼写泄露",
+    )
+    v10_blind_cards = 0
+    v10_blind_checked = 0
+
+    for vu in v10_collected["units"]:
+        u = vu["unit"]
+        uid = str(u.get("unitId") or "?")
+        f_rel = vu["file"]
+        we = (u.get("stage2Mechanism") or {}).get("workedExample")
+        if not isinstance(we, dict) or str(we.get("modality") or "reading") != "listening":
+            continue
+        v10_blind_cards += 1
+        steps = we.get("steps") or []
+        rev_raw = we.get("revealTranscriptAtStep")
+        rev_step = int(rev_raw) if isinstance(rev_raw, int) and rev_raw >= 1 else len(steps)
+        v10_blind_checked += 1 + max(0, rev_step - 1)
+        for sub_label, reason in audit_v10_blind_listening_worked_example(uid, we):
+            r_v10_blind.add_hit(f_rel, sub_label, reason)
+
+    r_v10_blind.total_count = v10_blind_checked
+    r_v10_blind.hit_count = len(r_v10_blind.hits)
+    r_v10_blind.passed = r_v10_blind.hit_count == 0
+    r_v10_blind.summary_note = (
+        f"核查 {v10_blind_cards} 个听力慢镜头例题（共 {v10_blind_checked} 项盲听门禁与防剧透检查点），违规 {r_v10_blind.hit_count} 处"
+    )
+    reports.append(r_v10_blind)
 
     return reports
 

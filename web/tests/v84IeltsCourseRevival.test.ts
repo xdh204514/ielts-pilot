@@ -40,6 +40,24 @@ async function flushUi(rounds = 6): Promise<void> {
   }
 }
 
+async function waitForSelector(
+  el: ParentNode,
+  selector: string,
+  timeoutMs = 3500
+): Promise<Element | null> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (el.querySelector(selector)) {
+      await flushUi(2);
+      return el.querySelector(selector);
+    }
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 20));
+    });
+  }
+  return el.querySelector(selector);
+}
+
 function makeProfile(listeningLevel: 0 | 1 | 2 | 3 | 4): UserProfileRecord {
   return {
     id: 'singleton',
@@ -180,7 +198,7 @@ describe('V8.4 — IELTS Strategy Course Revival, Drills Bank & Direct Jumps', (
         })
       );
     });
-    await flushUi(8);
+    await waitForSelector(container, '[data-mastery-unit-player="IR01"]');
 
     expect(container.querySelector('[data-mastery-unit-player="IR01"]')).not.toBeNull();
     // Anti-spoiler default: reference table body and quickcheck diagnosis/why-correct are hidden upfront
@@ -287,7 +305,8 @@ describe('V8.4 — IELTS Strategy Course Revival, Drills Bank & Direct Jumps', (
     await act(async () => {
       root!.render(React.createElement(Harness));
     });
-    await flushUi(12);
+    await waitForSelector(container, '[data-ielts-unit-pill="IR01"]');
+    await waitForSelector(container, '[data-mastery-stage-tab="4"]');
 
     // Strategy course shelf renders IR01 unit pill
     const ir01Pill = container.querySelector('[data-ielts-unit-pill="IR01"]') as HTMLButtonElement;

@@ -8,7 +8,8 @@ Modes:
   1. `--validate-shard <shard.py> [--require-harper]`
      - ZERO writes to `web/public/packs/` or global `review_cache.json`.
      - Validates shard exports, `v10MasterySchema.ts`-parity invariants, effective item quotas,
-       `L-V10-STAGE`, `L-V10-DIAG`, `L-V10-INTERLEAVE`, `L-V10-DRILL-ALIGN`, `L-V10-AUDIO`
+       `L-V10-STAGE`, `L-V10-DIAG`, `L-V10-INTERLEAVE`, `L-V10-DRILL-ALIGN`, `L-V10-AUDIO`,
+       `L-V10-SURGERY`, `L-V10-BLIND-LISTEN`
        (including physical `web/public/audio/<stageId>/<lessonId>.json` cue lookup),
        `L-LEN`, `L-LEN2`, `L-PAREN`, `L-LEAK`, `L-SRC`, `L-BANNED`,
        shard-isolated `ReviewCache` at `scripts/resources/review/cache/v10_shards/<shard_stem>.json`,
@@ -17,7 +18,7 @@ Modes:
   2. `--assemble-all [--strict-78]`
      - Deterministically compiles all discovered shards under `scripts/v10_mastery_data/` into
        `web/public/packs/v8/course_catalog_index.json` + the 7 `web/public/packs/v8/*_course.json`
-       packs (`10.0.0-<16hex>`) and idempotently merges `contentVersions` + `clinicAtomRegistry`
+       packs (`10.0.1-<16hex>`) and idempotently merges `contentVersions` + `clinicAtomRegistry`
        into `web/public/packs/v8/manifest.json` while keeping legacy V8 packs frozen untouched.
 
   3. `--verify-only [--require-harper] [--strict-78]`
@@ -50,14 +51,19 @@ from lint_content import (  # noqa: E402
     BANNED_COMMERCIAL_RE,
     PAREN_EXPLAIN_RE,
     PAREN_SAFE_SHORT_RE,
+    V10_BANNED_HYPERBOLE_RE,
     V10_CANONICAL_IELTS_UNIT_IDS,
     V10_CANONICAL_L2_UNIT_IDS,
     V10_SHORT_FUNCTION_WORDS,
+    audit_v10_before_after_critique,
+    audit_v10_blind_listening_worked_example,
+    audit_v10_strawman_options,
     compute_v10_effective_items,
     contains_answer_word,
     extract_word_stems,
     find_dangling_subordinate_clauses,
     find_internal_ticket_leaks,
+    find_v10_banned_hyperbole,
     has_exact_nth_occurrence,
     is_valid_v10_error_tag,
     option_char_len,
@@ -94,7 +100,7 @@ def compute_v10_version(payload_without_version: Dict[str, Any]) -> str:
     body = {k: v for k, v in payload_without_version.items() if k != "version"}
     canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
-    return f"10.0.0-{digest}"
+    return f"10.0.1-{digest}"
 
 
 def _normalize_indexed_template_slots(tmpl: str, expected_slots: int, label: str) -> str:
@@ -446,6 +452,8 @@ def validate_shard_payload(
             errors.append(f"{pth}: leaked internal ticket/WP/ADR ID {tok!r} in {full_str[:80]!r}")
         for pth, cl, full_str in find_dangling_subordinate_clauses(section_val, f"{shard_id}.{section_key}"):
             errors.append(f"{pth}: dangling truncated subordinate clause {cl!r} in {full_str[:80]!r}")
+        for pth, hyp_tok, full_str in find_v10_banned_hyperbole(section_val, f"{shard_id}.{section_key}"):
+            errors.append(f"{pth}: L-BANNED hyperbole {hyp_tok!r} in {full_str[:80]!r}")
 
     def check_source(label: str, obj: Dict[str, Any]) -> None:
         src = obj.get("source")
@@ -491,6 +499,7 @@ def validate_shard_payload(
         diag_bucket: List[str],
         min_opts: int = 3,
         max_opts: int = 4,
+        unit_id: str = "",
     ) -> None:
         if not isinstance(options, list) or not (min_opts <= len(options) <= max_opts):
             errors.append(f"{label}: options length must be in [{min_opts}, {max_opts}]")
@@ -538,6 +547,11 @@ def validate_shard_payload(
             if idx != correct_idx and idx not in seen_idx:
                 errors.append(f"{label}: missing distractorDiagnosis for wrong option #{idx}")
 
+        eff_uid = unit_id or label.split(":", 1)[0]
+        is_ielts = str(pack_key).startswith("ielts_")
+        for straw_msg in audit_v10_strawman_options(eff_uid, is_ielts, opts_str, correct_idx):
+            errors.append(f"{label}: L-V10-DIAG {straw_msg}")
+
     def check_drill_entry(unit_id: str, stage_no: int, entry: Dict[str, Any], diag_bucket: List[str]) -> None:
         did = str(entry.get("drillId") or "").strip()
         btag = str(entry.get("branchTag") or "").strip()
@@ -570,6 +584,7 @@ def validate_shard_payload(
                     q.get("correctIndex"),
                     q.get("distractorDiagnoses"),
                     diag_bucket,
+                    unit_id=unit_id,
                 )
         elif kind == "spot_and_fix":
             segs = drill.get("segments") or []
@@ -586,6 +601,7 @@ def validate_shard_payload(
                     drill.get("correctFixIndex"),
                     drill.get("distractorDiagnoses"),
                     diag_bucket,
+                    unit_id=unit_id,
                 )
             elif fix_mode == "input":
                 if not (drill.get("acceptedFixes") or []):
@@ -727,7 +743,10 @@ def validate_shard_payload(
                         sqc.get("correctIndex"),
                         sqc.get("distractorDiagnoses"),
                         diag_bucket,
+                        unit_id=uid,
                     )
+            for sub_label, reason in audit_v10_blind_listening_worked_example(uid, we):
+                errors.append(f"{sub_label}: L-V10-BLIND-LISTEN {reason}")
 
         bac = s2.get("beforeAfterCritique")
         if isinstance(bac, dict):
@@ -744,6 +763,8 @@ def validate_shard_payload(
             for ci, ch in enumerate(bac.get("reusableChunks") or []):
                 if len(str(ch.get("exampleEn") or "").strip()) < 8:
                     errors.append(f"{uid}:critique:chunk{ci}: exampleEn must be >= 8 chars")
+            for sub_label, reason in audit_v10_before_after_critique(uid, bac):
+                errors.append(f"{sub_label}: L-V10-SURGERY {reason}")
 
         s3_entries = u.get("stage3Drills") or []
         if len(s3_entries) < 3:
@@ -828,7 +849,7 @@ def validate_shard_payload(
             errors.append(f"root:{rid}: tieredDrills count {len(tdrills)} out of [6, 8]")
         r_bucket: List[str] = []
         for e in tdrills:
-            check_drill_entry(rid, 3, e, r_bucket)
+            check_drill_entry("ROOT", 3, e, r_bucket)
         fdep = fam.get("fsrsDeposit") or {}
         vars_list = fdep.get("variants") or []
         if len(vars_list) < 3:
@@ -840,6 +861,7 @@ def validate_shard_payload(
                 var.get("correctIndex"),
                 var.get("distractorDiagnoses"),
                 r_bucket,
+                unit_id="ROOT",
             )
         if len(r_bucket) >= 4 and (len(set(r_bucket)) / len(r_bucket)) < 0.85:
             errors.append(f"root:{rid}: L-V10-DIAG unique diagnosisZh ratio < 85%")

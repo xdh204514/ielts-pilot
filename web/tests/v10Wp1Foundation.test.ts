@@ -862,6 +862,17 @@ describe('V10 Stage I · WP-1 Foundation Architecture & Contracts', () => {
     expect(fullMastered.status).toBe('mastered');
     expect(fullMastered.completedStagesMask).toBe(0b1111);
 
+    // recordAtomProgress with score >= 80 (without markMastered: true) also sets completedStagesMask: 0b1111 and lastStageIndex: 4
+    await db.atomProgress.delete('atom:clinic:grammar_g01');
+    const scoreInferredMastered = await recordAtomProgress({
+      atomId: 'atom:clinic:grammar_g01',
+      domain: 'clinic',
+      score: 85,
+    });
+    expect(scoreInferredMastered.status).toBe('mastered');
+    expect(scoreInferredMastered.completedStagesMask).toBe(0b1111);
+    expect(scoreInferredMastered.lastStageIndex).toBe(4);
+
     // localPlannerL0 NEVER picks atom:ielts:* or group === 'ielts_strategy_course' for L2 foundation
     const picked = pickNextFoundationClinicStep(
       {

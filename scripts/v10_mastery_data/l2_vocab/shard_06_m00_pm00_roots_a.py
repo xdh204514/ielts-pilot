@@ -408,7 +408,7 @@ UNIT_M00: Dict[str, Any] = {
                         ("efficiently contradict offshore wind power", "contra-（反驳抵触）+ dict（说）用于观点矛盾，不能带能源宾语表达跨境输电。", "synonym_paraphrase"),
                     ],
                     "High-voltage grid cables efficiently transmit offshore wind power across regional borders to inland industrial centres.",
-                    "trans-（跨越空间）+ mit（送出）= transmit（传输、输送），与 across regional borders to inland centres 完美呼应；deduct 意为扣除款项。",
+                    "trans-（跨越空间）+ mit（送出）= transmit（传输、输送），与 across regional borders to inland centres 严密呼应；deduct 意为扣除款项。",
                     grammar_hint="根据后文 across regional borders（跨越区域边界），谓语动词应换用哪个带“跨域传送”前缀的词？",
                     error_tag="synonym_paraphrase",
                 ),
@@ -702,9 +702,9 @@ UNIT_PM00: Dict[str, Any] = {
                     "原文 'Engineers rapidly analysed the bridge vibration data.' 最地道的词性转换等价改写是？",
                     "Engineers conducted a rapid analysis of the bridge vibration data.",
                     [
-                        ("The bridge vibration data rapidly analysed the structural engineers.", "把无生命的数据当成发出“分析”动作的主语，造成荒谬的主客体施受颠倒。", "subject_reversal"),
-                        ("Engineers refused to examine any vibration readings from the bridge.", "refused to examine（拒绝检查）将原文肯定事实直接篡改为负面否定。", "synonym_paraphrase"),
-                        ("Bridge vibrations disappeared permanently before engineers arrived on site.", "disappeared permanently（永久消失）属于原文毫无依据的捏造细节。", "tfng_overinference"),
+                        ("Municipal inspectors rapidly collected the bridge vibration data for engineers.", "将核心动作“分析数据”偷换为“采集数据”，并错配了施事主体。", "subject_reversal"),
+                        ("Engineers conducted a preliminary review before full vibration data arrived.", "凭空添加“完整数据到达前仅初步审阅”，曲解了已迅速完成分析的事实。", "synonym_paraphrase"),
+                        ("Rapid analysis of the data enabled engineers to eliminate bridge vibrations.", "原文仅陈述已迅速分析数据，未提及消除桥梁振动，属过度推断。", "tfng_overinference"),
                     ],
                     "动词 analysed 名词化为 analysis，副词 rapidly 转为前置形容词 rapid，并搭配学术轻动词 conducted。",
                 ),
@@ -727,9 +727,9 @@ UNIT_PM00: Dict[str, Any] = {
                     "原文 'Quotas helped salmon, cod, and herring recover in North Sea waters.' 最精准的上下义改写是？",
                     "Fishing limits aided the recovery of commercial marine fish species.",
                     [
-                        ("All freshwater amphibians and reptiles multiplied across inland lakes.", "将海洋经济鱼类偷换为“淡水两栖与爬行动物”，且加上绝对词 All 严重越界。", "absolute_modifier"),
+                        ("Fishing limits accelerated the recovery of freshwater fish across inland rivers.", "将北海海域的海洋经济鱼类越界偷换成了内陆河流的淡水鱼类。", "reading_anchor_miss"),
                         ("Only Atlantic salmon benefited from the new maritime catch quotas.", "绝对限定词 Only 抹杀了原文同样恢复的鳕鱼（cod）与鲱鱼（herring）。", "absolute_modifier"),
-                        ("Commercial marine fish species imposed strict quotas on coastal fishers.", "把受保护的鱼群写成了颁布配额的施事主体，犯了主客体颠倒错误。", "subject_reversal"),
+                        ("Recovering marine fish stocks prompted authorities to introduce catch limits.", "颠倒因果：原文是配额帮助鱼群恢复，而非鱼群恢复促使出台配额。", "subject_reversal"),
                     ],
                     "salmon, cod, and herring 精准概括为上位统称词 commercial marine fish species，quotas 对应 fishing limits。",
                 ),
@@ -752,9 +752,9 @@ UNIT_PM00: Dict[str, Any] = {
                     "原文 'Wholesale timber prices failed to stabilise throughout autumn.' 与哪句正话反说完全等价？",
                     "Wholesale timber prices continued to fluctuate throughout the autumn months.",
                     [
-                        ("Wholesale timber prices remained completely unchanged during the autumn.", "remained completely unchanged 意为“完全稳定不变”，漏看了原文否定动词 failed to。", "synonym_paraphrase"),
-                        ("Timber merchants permanently shut down all wholesale markets in autumn.", "permanently shut down all（永久关闭全部市场）属于毫无根据的极端脑补。", "tfng_overinference"),
-                        ("Autumn weather had zero measurable influence on retail furniture exports.", "原文只陈述批发木材价格未能企稳，未讨论秋季天气对零售家具出口的影响。", "reading_anchor_miss"),
+                        ("Wholesale timber prices remained broadly stable throughout the autumn months.", "漏看否定词 failed to，把“未能企稳”反读成“总体保持稳定”。", "synonym_paraphrase"),
+                        ("Wholesale timber prices declined steadily throughout the autumn trading season.", "未能企稳（上下波动）不等于单向持续下跌，混淆了波动与单向下行。", "tfng_overinference"),
+                        ("Retail furniture prices fluctuated sharply throughout the autumn trading season.", "将主语“木材批发价格”偷换成了“家具零售价格”，偏离定位锚点。", "reading_anchor_miss"),
                     ],
                     "failed to stabilise（未能稳定下来）经极性翻转后正面等价于 continued to fluctuate（持续波动起伏）。",
                 ),
@@ -778,8 +778,8 @@ UNIT_PM00: Dict[str, Any] = {
                     "Just over one fifth of depots installed solar roofs, and rail freight rose almost twofold.",
                     [
                         ("Roughly three quarters of depots fitted solar roofs, while rail cargo fell by half.", "three quarters 为 75%（严重夸大 22%），且 fell by half 与 nearly doubled 方向相反。", "listening_distractor"),
-                        ("Exactly half of all freight depots rejected solar panels as rail cargo stagnated.", "half（50%）与 22% 比例失真，stagnated（停滞）违背 nearly doubled（几乎翻倍）。", "listening_distractor"),
-                        ("Fewer than one in ten depots tested solar power, and rail freight tripled overnight.", "one in ten 为 10%（低估 22%），tripled（增至三倍）夸大了 nearly doubled（接近两倍）。", "listening_distractor"),
+                        ("Nearly half of regional freight depots delayed solar roofs as rail cargo stagnated.", "近半数（50%）与 22% 比例失真，且停滞违背了近乎翻倍。", "listening_distractor"),
+                        ("Almost one third of depots installed solar roofs, and rail freight increased threefold.", "三分之一（33%）高估了 22%，增至三倍夸大了近乎翻倍。", "listening_distractor"),
                     ],
                     "one fifth 为 20%，故 22% 精准映射为 just over one fifth；nearly doubled 等价映射为 rose almost twofold。",
                 ),
@@ -840,7 +840,7 @@ UNIT_PM00: Dict[str, Any] = {
                             "Native reed beds were progressively replaced by invasive aquatic plants.",
                             [
                                 ("Native reed beds gradually pushed out invasive water weeds along the canal.", "把受害退缩的本土芦苇写成了驱逐入侵水草的主动方，触发典型主客体颠倒。", "subject_reversal"),
-                                ("Shallow canals completely eliminated both water weeds and native reed beds.", "completely eliminated both 与原文“入侵水草逐步取代本土芦苇”的事实不符。", "absolute_modifier"),
+                                ("Invasive aquatic plants coexisted evenly alongside native reed beds in the canal.", "均衡共存抹杀了原文入侵水草排挤取代本土芦苇的替代关系。", "synonym_paraphrase"),
                                 ("Municipal engineers planted invasive weeds to shelter native canal reed beds.", "虚构了市政工程师种植入侵水草的主观目的，原文仅客观描述自然演替过程。", "tfng_overinference"),
                             ],
                             "主动句 A displaced B 等价转换为被动句 B were replaced by A，副词 gradually 同义对应 progressively。",
@@ -881,7 +881,7 @@ UNIT_PM00: Dict[str, Any] = {
                             "下列哪项是对上文实验结论最严谨的上位词抽象概括改写？",
                             "Several structural metals remained intact under severe freezing conditions.",
                             [
-                                ("All synthetic plastic building materials failed during winter field trials.", "既把三种金属构件偷换成了“合成塑料”，又把“未开裂”反转为“实验失败”。", "absolute_modifier"),
+                                ("Most metallic alloys required thermal coatings to survive severe freezing conditions.", "原文确认三种金属直接耐受零下低温未裂，未提及依赖保温涂层。", "tfng_overinference"),
                                 ("Only copper piping survived subzero temperatures without surface cracks.", "绝对排他词 Only 抹杀了原文同样通过抗冻测试的钢梁与铝质框架。", "absolute_modifier"),
                                 ("Timber frames proved more durable than metallic beams in cold climates.", "原文只测试了铜管、钢梁与铝框三种金属，根本未引入木质框架做对比。", "tfng_overinference"),
                             ],
@@ -932,9 +932,9 @@ UNIT_PM00: Dict[str, Any] = {
                             "根据极性翻转法则，独立审计团队对潮汐测量仪读数准确性的真实结论是？",
                             "他们几乎没有理由质疑读数，即认可潮汐测量数据总体可靠",
                             [
-                                ("他们发现潮汐测量仪读数漏洞百出，建议立即作废全部记录", "漏读了准否定词 little（几乎没有），把“几乎不怀疑”彻底反读成了“强烈质疑”。", "synonym_paraphrase"),
-                                ("他们决定无限期冻结所有沿海潮汐观测站的年度维护拨款", "原文仅评估观测数据准确性，从未提及冻结观测站维护预算。", "tfng_overinference"),
-                                ("他们尚未调阅任何潮汐读数档案，因此拒绝发表审计意见", "found little evidence to doubt 表明已经审阅完毕且未见疑点，而非尚未查看。", "reading_anchor_miss"),
+                                ("他们发现了少量足以质疑读数准确性的证据，建议暂缓采信该批记录", "漏辨了准否定词 little（几乎没有，倾向否定），将其误读成了肯定词 a little。", "synonym_paraphrase"),
+                                ("他们认为现有证据尚不充分，暂时无法判断潮汐测量仪读数是否准确", "把“几乎没有证据去怀疑（即认可准确）”误读为“缺乏证据去核实（无法下结论）”。", "tfng_overinference"),
+                                ("他们指出潮汐测量仪仅在低潮位时段准确，高潮位读数仍需重新校准", "原文总体认可潮汐计读数准确性，并未区分高低潮位或要求重新校准。", "reading_anchor_miss"),
                             ],
                             "little evidence to doubt（几乎没有证据去怀疑）构成“准否定 + 负面动词 = 肯定”的极性翻转，即确认数据准确。",
                         )
@@ -960,7 +960,7 @@ UNIT_PM00: Dict[str, Any] = {
                     [
                         ("remains quite easily affordable", "前半句明确交代因果前提 rarely affordable（极少买得起），主句写 easily affordable 自相矛盾。", "synonym_paraphrase"),
                         ("remains seldom overly expensive", "seldom overly expensive 与 hardly expensive 一样犯了“换反义词却多留一个否定词”的双重极性错误。", "synonym_paraphrase"),
-                        ("remains completely free to rent", "completely free to rent（完全免费租住）与原文高房价难以负担的语境背道而驰。", "absolute_modifier"),
+                        ("remains moderately priced overall", "moderately priced（价格适中）与前半句因果前提 rarely affordable（极少负担得起）语义冲突。", "synonym_paraphrase"),
                     ],
                     "Because central flats are rarely affordable, renting near the harbour remains prohibitively expensive for newly qualified trainees.",
                     "rarely affordable（否定 + 负担得起）翻转极性改为肯定反义词组时，必须去掉否定词，写作 prohibitively expensive（昂贵得令人却步）。",
@@ -1021,7 +1021,7 @@ UNIT_PM00: Dict[str, Any] = {
                             [
                                 ("Optional guidelines covered just over one fifth of berths, and clean power use fell slightly.", "optional 违背 mandatory（强制），one fifth（20%）错配 76%，fell 违背 nearly doubled。", "listening_distractor"),
                                 ("Official rules applied to fewer than half of berths, while clean power consumption tripled.", "fewer than half（<50%）低估了 76% 的大多数比例，tripled（三倍）夸大了 nearly doubled。", "listening_distractor"),
-                                ("Voluntary shore-power trials reached every single berth, keeping electricity demand unchanged.", "voluntary 与 every single berth（100%）同时失真，unchanged 与翻倍增长正面冲突。", "absolute_modifier"),
+                                ("Proposed shore-power rules targeted most deep-water berths, lifting clean power use by a quarter.", "将已施行的强制规定误作拟议草案，且增长四分之一远低于近一倍。", "listening_distractor"),
                             ],
                             "mandatory -> Regulations required；76% -> roughly three quarters（约 75%）；nearly doubled -> rose almost twofold。",
                         )
@@ -1066,8 +1066,8 @@ UNIT_PM00: Dict[str, Any] = {
                             "Compulsory annual regulations saw just over one fifth of vessels targeting commercial marine fish adopt hybrid power.",
                             [
                                 ("Voluntary monthly checks persuaded roughly three quarters of freshwater boats to test hybrid engines.", "voluntary（自愿）、monthly（每月）、three quarters（75%）与 freshwater（淡水）四处全部篡改原文。", "listening_distractor"),
-                                ("Compulsory annual rules forced every coastal trawler to abandon commercial marine fishing permanently.", "every（100%）夸大了原文 22% 的比例，且 abandon fishing 曲解了更换混合动力引擎。", "absolute_modifier"),
-                                ("Commercial marine fish species required coastal trawlers to undergo inspections twice a decade.", "主客体荒谬颠倒，且 twice a decade（十年两次）与 once every twelve months（每年一次）不符。", "subject_reversal"),
+                                ("Compulsory biennial regulations required most deep-sea trawlers to retrofit hybrid propulsion systems.", "两年一次错配每年审查，且大多数远洋渔船篡改了 22% 近海渔船比例。", "absolute_modifier"),
+                                ("Coastal trawler skippers lobbied maritime regulators to review hybrid fuel subsidies once a quarter.", "颠倒了法规约束渔船的施受关系，且季度补贴审查在原文无据。", "subject_reversal"),
                             ],
                             "mandatory -> Compulsory；once every twelve months -> annual；22% -> just over one fifth；salmon/cod/herring -> commercial marine fish。",
                         )
@@ -1140,9 +1140,9 @@ UNIT_PM00: Dict[str, Any] = {
                         "原文 'Researchers rapidly analysed satellite images.' 与哪项词性转换改写严格同义？",
                         "Researchers conducted a rapid analysis of satellite imagery.",
                         [
-                            ("Satellite imagery rapidly analysed the research team.", "把无生命客体卫星图像写成了发出分析动作的主语，造成主客体施受反转。", "subject_reversal"),
-                            ("Researchers postponed any analysis of satellite images indefinitely.", "postponed indefinitely（无限期推迟）直接否定了原文已经迅速完成分析的事实。", "synonym_paraphrase"),
-                            ("Satellite cameras failed to capture clear images for researchers.", "原文根本未提及卫星相机拍摄失败，属于无中生有的干扰项。", "tfng_overinference"),
+                            ("Technicians rapidly transmitted raw satellite imagery to the research team.", "把“研究人员迅速分析图像”偷换为“技术人员向团队传输原始图像”，施事与动作均失真。", "subject_reversal"),
+                            ("Researchers requested sharper satellite imagery before beginning their analysis.", "原文表明分析已迅速开展完成，而非“在开始分析前先申请更清晰的卫星图像”。", "synonym_paraphrase"),
+                            ("Rapid advances in satellite imagery attracted a larger research team.", "把“迅速分析卫星图像”偷换成了“卫星图像技术进步吸引更多研究人员”，因果核心偏离。", "tfng_overinference"),
                         ],
                         "动词 analysed 转为抽象名词 analysis，副词 rapidly 转为前置形容词 rapid，images 上位同义替换为 imagery。",
                         example_sentence="Researchers conducted a rapid analysis of satellite imagery.",
@@ -1166,9 +1166,9 @@ UNIT_PM00: Dict[str, Any] = {
                         "原文 'Unchecked urban sprawl destroyed fragile reed marshes.' 哪项被动视角改写严守了真实因果？",
                         "Fragile reed marshes were lost to unchecked urban expansion.",
                         [
-                            ("Fragile reed marshes destroyed unchecked urban expansion projects.", "把被吞噬的脆弱芦苇沼泽写成了摧毁城市扩张的主动方，施受完全颠倒。", "subject_reversal"),
-                            ("Unchecked urban expansion actively restored fragile reed marshes.", "restored（修复重建）与原文 destroyed（摧毁）动作极性截然相反。", "synonym_paraphrase"),
-                            ("All coastal wetlands survived urban expansion without any loss.", "All...survived without any loss 与原文湿地被毁的事实正面冲突。", "absolute_modifier"),
+                            ("Loss of fragile reed marshes triggered unchecked urban expansion nearby.", "颠倒了因果方向：原文是“无序城市扩张摧毁了芦苇沼泽”，而非“沼泽消失引发了城市扩张”。", "subject_reversal"),
+                            ("Planned urban renewal buffered fragile reed marshes against coastal erosion.", "将负面“无序扩张摧毁沼泽”反读成了正面“城市更新保护沼泽免受侵蚀”。", "synonym_paraphrase"),
+                            ("Fragile reed marshes restricted urban expansion along the outer suburbs.", "把受害退缩的芦苇沼泽写成了“限制郊区扩张的屏障”，与原文被毁事实相悖。", "tfng_overinference"),
                         ],
                         "受事者 fragile reed marshes 提作主语搭配 were lost to...，既完成被动视角切换又保留了城市扩张破坏湿地的因果关系。",
                         example_sentence="Fragile reed marshes were lost to unchecked urban expansion.",
@@ -1196,8 +1196,8 @@ UNIT_PM00: Dict[str, Any] = {
                         "原文 'Freight rates failed to stabilise after winter.' 等价于哪项极性翻转改写？",
                         "Freight rates continued to fluctuate once winter ended.",
                         [
-                            ("Freight rates remained completely steady once winter ended.", "漏读否定动词 failed to，把“未能稳定”误判成了完全相反的“保持稳定”。", "synonym_paraphrase"),
-                            ("Shipping companies abolished all freight charges after winter.", "abolished all charges（取消一切运费）属于脱离原文价格波动语境的极端捏造。", "absolute_modifier"),
+                            ("Freight rates remained broadly stable once the winter season ended.", "漏读否定动词 failed to，把“未能稳定”误判成了相反的“总体保持稳定”。", "synonym_paraphrase"),
+                            ("Shipping companies froze long-distance freight tariffs throughout spring.", "冻结运费标准意味着费率固定不变，与原文持续波动的事实冲突。", "synonym_paraphrase"),
                             ("Winter storms had no effect on maritime cargo schedules.", "原文讨论冬季过后的货运费率波动，并未涉及船期受风暴影响与否。", "reading_anchor_miss"),
                         ],
                         "failed to stabilise（未能稳定下来）经正话反说极性翻转后，等价于 continued to fluctuate（持续波动）。",
@@ -1226,7 +1226,7 @@ UNIT_PM00: Dict[str, Any] = {
                         [
                             ("Just over one fifth of households recycled glass, and compost output tripled.", "one fifth 为 20%（错配 76%），tripled 为增长至三倍（夸大了 nearly doubled）。", "listening_distractor"),
                             ("Fewer than half of households sorted glass, while compost volume dropped by half.", "fewer than half（<50%）严重低估 76%，dropped by half 与翻倍增长方向相反。", "listening_distractor"),
-                            ("Every single household recycled glass, keeping compost volume completely unchanged.", "Every single（100%）绝对化篡改 76%，unchanged 违背 nearly doubled。", "absolute_modifier"),
+                            ("Over nine in ten households recycled glass, while compost output increased slightly.", "超九成（90%）高估了 76%，小幅增长也低估了近乎翻倍。", "listening_distractor"),
                         ],
                         "76% 紧邻 75%（四分之三），映射为 roughly three quarters；nearly doubled 等价映射为 rose almost twofold。",
                         example_sentence="Roughly three quarters of households recycled glass, and compost output rose almost twofold.",
@@ -1449,7 +1449,7 @@ _ROOT_UPGRADES: Dict[str, Dict[str, Any]] = {
                     "阅读题干出现 'following the introduction of congestion charges'，其中 introduction 最准确的含义是？",
                     "拥堵收费政策在城市中的正式引入与实施",
                     [
-                        ("市政部门对拥堵收费标准的彻底取消与废止", "把 intro-（向内引入实施）误读成了反义的取消废除。", "synonym_paraphrase"),
+                        ("市政部门对现行拥堵收费标准的暂缓与缩减", "把 intro-（向内引入推行新政策）误读成了反向的暂缓或缩减（reduction）。", "synonym_paraphrase"),
                         ("学术著作开篇处由作者撰写的简短个人自序", "虽然在书籍语境可指导言，但接 of congestion charges（政策措施）专指新制度推行。", "synonym_paraphrase"),
                         ("从违规司机账户中直接划扣滞纳金的财务操作", "财务“划扣款项”对应同根词 deduction（de- 向下扣减），并非 introduction。", "synonym_paraphrase"),
                     ],

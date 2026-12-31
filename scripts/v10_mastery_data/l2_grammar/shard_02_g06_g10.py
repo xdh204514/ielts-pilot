@@ -1886,8 +1886,8 @@ UNIT_G08: Dict[str, Any] = {
                     "severe weather",
                     [
                         (
-                            "yet severe weather",
-                            "句首已经有了从属连词 Although，把 but 换成并列连词 yet 依然构成双连词叠用。",
+                            "so severe weather",
+                            "句首已有让步从属连词 Although，主句开头若再加因果并列连词 so 既造成双连词冲突又扭曲转折逻辑。",
                             "core:conjunctive_adverb",
                         ),
                         (
@@ -1902,7 +1902,7 @@ UNIT_G08: Dict[str, Any] = {
                         ),
                     ],
                     "Although the harbour ferry departs every twenty minutes, severe weather occasionally delays evening sailings.",
-                    "句首已有从属连词 Although，逗号后必须直接进入主句主语 severe weather，严禁叠写 but 或 yet。",
+                    "句首已有从属连词 Although，逗号后必须直接进入主句主语 severe weather，严禁在主句前叠写并列连词 but。",
                     grammar_hint="检查句首从属连词 Although 与主句开头的连词是否发生了中式双连词冲突。",
                     error_tag="core:conjunctive_adverb",
                 ),
@@ -1988,8 +1988,8 @@ UNIT_G08: Dict[str, Any] = {
                                     "core:comma_splice",
                                 ),
                                 (
-                                    "Though the new vaccine is effective, yet it still requires strict cold storage.",
-                                    "让步从属连词 Though 与并列转折连词 yet 叠用冲突，须删去其中一个。",
+                                    "Although the new vaccine is effective, but it still requires strict cold storage.",
+                                    "让步从属连词 Although 与并列转折连词 but 同句叠用冲突，同一分句边界只能保留其一。",
                                     "core:conjunctive_adverb",
                                 ),
                             ],
@@ -2188,9 +2188,9 @@ UNIT_G08: Dict[str, Any] = {
                         "Night temperatures plunged sharply, yet the seedlings inside the greenhouse survived intact.",
                         [
                             (
-                                "Although night temperatures plunged sharply, yet the seedlings inside the greenhouse survived.",
-                                "从属连词 Although 与并列连词 yet 叠用冲突，同一边界只能保留其中一枚连词。",
-                                "core:conjunctive_adverb",
+                                "Night temperatures plunged sharply, however, the seedlings inside the greenhouse survived intact.",
+                                "however 是转折逻辑副词而非 FANBOYS 并列连词，左侧仅用逗号无法合法切分 plunged 与 survived 两套独立主谓。",
+                                "core:comma_splice",
                             ),
                             (
                                 "Though night temperatures plunged sharply, but the seedlings survived intact.",
@@ -3465,7 +3465,7 @@ UNIT_G10: Dict[str, Any] = {
                         make_mcq_question(
                             "g10_mcq3",
                             "比较：① 'Auditors rejected the claim ____ battery buses cost more to maintain.' 与 ② 'Auditors rejected the claim ____ the bus operator filed yesterday.' 两处连接词判断正确的是？",
-                            "① 为同位语从句只能填 that；② 为定语从句（filed 缺宾语）可填 which 或 that",
+                            "① 为同位语从句只能填 that；② 为定语从句且 filed 缺宾语，可填 which 或 that",
                             [
                                 (
                                     "① 与 ② 均为定语从句修饰抽象名词 claim，因此两处都可以自由互换填写 which 或 that",

@@ -225,7 +225,7 @@ UNIT_IL13: Dict[str, Any] = {
             "revealTranscriptAtStep": 4,
             "title": "Part 3 经济史档案课多选与书目配对慢镜头拆解",
             "questionTypeLabel": "Multiple Selection & Matching (Part 3 Seminar)",
-            "contextPassageOrTranscript": "Dr. Patel: Colin and Zara, before Friday's economic history workshop, let's confirm which tasks are already approved and how you rated the three archive sources.\nColin: We wondered about visiting the textile mill museum this week, Dr. Patel, though the curator postponed student visits until November.\nDr. Patel: Quite right, Colin. And we dropped the group poster requirement this year—instead, booking your microfilm reader slot and uploading a one-page source outline are both active for week one.\nZara: We've already booked our reader! Looking at the sources, the Harbour Census Ledger has clear handwriting, yet pages ten to thirty repeat identical shipping totals that we can safely skip.\nColin: Meanwhile, the Parish Weather Diary uses archaic farming terms that confused me without a glossary, whereas the Mill Wage Register lays out weekly pay columns so plainly that any first-year novice can analyse them straight away.",
+            "contextPassageOrTranscript": "Dr. Patel: Colin and Zara, before Friday's economic history workshop, let's confirm which tasks are already approved and how you rated the three archive sources.\nColin: Well, we'd wondered about visiting the textile mill museum this week, Dr. Patel, though the curator postponed student visits until November.\nDr. Patel: Right, Colin. And we've dropped the group poster requirement this year—instead, booking your microfilm reader slot and uploading a one-page source outline are both active for week one.\nZara: We've already booked our reader! Looking at the sources, the Harbour Census Ledger has clear handwriting, yet pages ten to thirty repeat identical shipping totals that we can safely skip.\nColin: Meanwhile, the Parish Weather Diary uses archaic farming terms that confused me without a glossary, whereas the Mill Wage Register lays out weekly pay columns so plainly that any first-year novice can analyse them straight away.",
             "audioScript": [
                 {
                     "speaker": "A",
@@ -235,13 +235,13 @@ UNIT_IL13: Dict[str, Any] = {
                 },
                 {
                     "speaker": "B",
-                    "text": "We wondered about visiting the textile mill museum this week, Dr. Patel, though the curator postponed student visits until November.",
+                    "text": "Well, we'd wondered about visiting the textile mill museum this week, Dr. Patel, though the curator postponed student visits until November.",
                     "accent": "en-GB",
                     "gender": "male",
                 },
                 {
                     "speaker": "A",
-                    "text": "Quite right, Colin. And we dropped the group poster requirement this year—instead, booking your microfilm reader slot and uploading a one-page source outline are both active for week one.",
+                    "text": "Right, Colin. And we've dropped the group poster requirement this year—instead, booking your microfilm reader slot and uploading a one-page source outline are both active for week one.",
                     "accent": "en-GB",
                     "gender": "female",
                 },
@@ -259,43 +259,54 @@ UNIT_IL13: Dict[str, Any] = {
                 },
             ],
             "questionStem": "Q1 (Choose TWO): Which TWO tasks are ALREADY active for week one? | Q2 (Matching): Harbour Census Ledger / Parish Weather Diary / Mill Wage Register",
-            "answerSummaryZh": "Q1 已生效任务：预约缩微胶片阅读器（microfilm reader slot）+ 上传一页史料提纲（one-page source outline），淘汰推迟到 11 月的博物馆参访与已取消的小组海报；Q2 配对：Harbour Census Ledger -> 含可跳过重复页；Parish Weather Diary -> 含生僻古农学术语需词表辅助；Mill Wage Register -> 新手无需基础即可直观分析。",
+            "answerSummaryZh": "Q1 已生效任务：预约缩微胶片阅读器 + 上传一页史料提纲（淘汰推迟到 11 月的博物馆参访与已取消的小组海报）；Q2 配对：Harbour Census Ledger -> 含可跳过重复页；Parish Weather Diary -> 含生僻古农学术语需词表；Mill Wage Register -> 新手可直接上手分析。",
             "steps": [
                 {
                     "stepId": "il13_we_st1",
-                    "stepBadge": "第 1 步 · 审题锁时态卡尺与原词铁锚",
-                    "instructionZh": "开播前先圈出 Q1 的时态限定词 ALREADY active for week one，并把 Q2 三个大写史料专名划作顺序报幕铁锚（绝不改写）。",
+                    "stepBadge": "第 1 步 · 锁时态铁锚并盲听初判",
+                    "instructionZh": "先圈出 Q1 时态卡尺（第一周已生效）与 Q2 三个大写史料报幕专名，点击播放键无台词盲听全段研讨，完成下方盲听初判后再进入下一步。",
                     "focusHighlights": [
                         {"text": "ALREADY active for week one", "role": "signal", "label": "现行生效时态卡尺"},
                         {"text": "Harbour Census Ledger", "role": "subject", "label": "配对铁锚 1"},
                         {"text": "Parish Weather Diary", "role": "subject", "label": "配对铁锚 2"},
                         {"text": "Mill Wage Register", "role": "subject", "label": "配对铁锚 3"},
                     ],
+                    "stepQuickCheck": make_quick_check(
+                        "il13_we_st1_qc",
+                        "盲听整段经济史研讨录音后，哪两项任务是因“推迟或今年废除”而不在第一周执行名单内的？",
+                        "本周参访纺织厂博物馆与制作小组展示海报",
+                        [
+                            ("预约缩微胶片阅读机时段与上传一页史料提纲", "这两项恰恰是导师明确宣布第一周已正式生效的现行任务。", "listening_distractor"),
+                            ("参访纺织厂博物馆与预约缩微胶片阅读机时段", "缩微胶片阅读机预约已在第一周启用，且女生已确认完成预约。", "ielts:tense_polarity"),
+                            ("上传一页史料提纲与跳过航运账册中的重复页", "上传一页提纲属第一周有效任务，跳过重复页是后半段史料阅读建议。", "listening_distractor"),
+                        ],
+                        "抓住馆长将学生参访推迟至十一月、导师宣布今年取消小组海报要求两把剪刀，先剪除两项非现行干扰。",
+                    ),
                 },
                 {
                     "stepId": "il13_we_st2",
                     "stepBadge": "第 2 步 · 盲听前半段剪除多选干扰项",
-                    "instructionZh": "点击播放原音（当前隐藏台词防透题），用『推迟剪刀』与『取消剪刀』筛出第一周真正生效的两项任务！",
+                    "instructionZh": "重听前半段多选时态信号：区分“馆长推迟至十一月”、“今年已正式取消”与导师用转折副词引出的第一周两项现行任务。",
                     "eliminatedDistractors": [
-                        {"label": "参观纺织厂博物馆", "trapTypeZh": "将来推迟陷阱", "reasonZh": "馆长已将学生参访 postponed until November，第一周并未开放。"},
-                        {"label": "制作小组展示海报", "trapTypeZh": "主动废除陷阱", "reasonZh": "导师明确宣布 dropped the group poster requirement this year。"},
+                        {"label": "参观纺织厂博物馆", "trapTypeZh": "将来推迟陷阱", "reasonZh": "馆长已将学生参访推迟到十一月，第一周尚未开放。"},
+                        {"label": "制作小组展示海报", "trapTypeZh": "主动废除陷阱", "reasonZh": "导师明确宣布今年已取消小组展示海报这一考核要求。"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il13_we_st2_qc",
                         "根据盲听到的前半段对话，哪两项是第一周已经正式启用（active for week one）的任务？",
                         "预约缩微胶片阅读机时段 + 上传一页史料提纲",
                         [
-                            ("参观纺织厂历史博物馆 + 上传一页史料提纲", "纺织厂博物馆参访已被馆长推迟至十一月（postponed until November），非第一周现行任务。", "ielts:tense_polarity"),
-                            ("制作小组学术展示海报 + 预约缩微胶片阅读机时段", "小组海报要求今年已被正式取消（dropped the group poster requirement）。", "ielts:attitude_reversal"),
+                            ("参观纺织厂历史博物馆 + 上传一页史料提纲", "纺织厂博物馆参访已被馆长推迟至十一月，非第一周现行任务。", "ielts:tense_polarity"),
+                            ("制作小组学术展示海报 + 预约缩微胶片阅读机时段", "小组海报要求今年已被正式取消，不再要求提交。", "ielts:attitude_reversal"),
                             ("参观纺织厂历史博物馆 + 制作小组学术展示海报", "把被推迟项与被取消项两个典型干扰源全部误选。", "listening_distractor"),
                         ],
-                        "导师用 instead 引出两项现行有效要求：booking your microfilm reader slot 与 uploading a one-page source outline。",
+                        "导师在排除海报要求后，明确点出预约缩微胶片阅读机时段与上传一页史料提纲两项在本周正式生效。",
                     ),
                 },
                 {
                     "stepId": "il13_we_st3",
                     "stepBadge": "第 3 步 · 盲听后半段捕捉三份档案同义换血",
-                    "instructionZh": "继续保持无台词盲听状态，按三个史料专名报幕顺序，捕捉 yet / whereas 之后的真实评价重心。",
+                    "instructionZh": "继续保持无台词盲听状态，按三个史料专名报幕顺序，捕捉转折连词之后的真实评价重心。",
                     "focusHighlights": [
                         {"text": "Q2 (Matching)", "role": "object", "label": "按报幕顺序速记特征"},
                     ],
@@ -308,7 +319,7 @@ UNIT_IL13: Dict[str, Any] = {
                             ("中间二十页重复罗列相同航运总计数据，阅读时可直接跳过", "张冠李戴：包含重复航运数据可跳过的是第一份《Harbour Census Ledger》。", "listening_distractor"),
                             ("字迹严重褪色模糊，必须向档案馆申请高倍紫外灯辅助辨认", "录音对三份史料均未提及紫外灯辨认褪色字迹，属于无中生有。", "tfng_overinference"),
                         ],
-                        "lays out weekly pay columns so plainly that any first-year novice can analyse them straight away 完美同义映射『结构直观、新手易分析』。",
+                        "男生在对比转折后称赞工资登记册将每周薪资栏排布得极为清晰直白，大一新手也能立即上手分析。",
                     ),
                 },
                 {
@@ -368,13 +379,13 @@ UNIT_IL13: Dict[str, Any] = {
                     "audioScript": [
                         {
                             "speaker": "A",
-                            "text": "Ethan and Paula, before Tuesday's gallery observation, let's pin down who is handling the visitor heat map software.",
+                            "text": "Right. Ethan and Paula, before Tuesday's gallery observation, let's pin down who's handling the visitor heat map software.",
                             "accent": "en-GB",
                             "gender": "female",
                         },
                         {
                             "speaker": "B",
-                            "text": "I originally volunteered to calibrate the heat map tablets, Dr. Shaw, though my architecture critique runs all Tuesday morning.",
+                            "text": "Well, I originally volunteered to calibrate the heat map tablets, Dr. Shaw, though my architecture critique runs all Tuesday morning.",
                             "accent": "en-AU",
                             "gender": "male",
                         },
@@ -938,7 +949,7 @@ UNIT_IL14: Dict[str, Any] = {
             "revealTranscriptAtStep": 4,
             "title": "Part 3 三人微塑料采样论文指导会：声线绑定与态度反转慢镜头",
             "questionTypeLabel": "3-Speaker Academic Discussion MCQ (Part 3)",
-            "contextPassageOrTranscript": "Dr. Evans: Hannah and Marcus, please come in. I've looked over your dissertation plan on urban river microplastics. Marcus, walk me through this fifty-bridge water sampling schedule.\nMarcus: I figured collecting weekly bottles beneath fifty bridges across Greater Manchester would guarantee publishable statistical power, Dr. Evans.\nDr. Evans: I appreciate your rigour, Marcus, yet filtering fifty glass jars every week in one undergraduate lab sounds overly ambitious—lab access is already approved, so equipment isn't the bottleneck, processing hours are.\nHannah: I couldn't agree more with Dr. Evans on the lab workload, Marcus, and I'm dubious about volunteer anglers labelling samples accurately. Wouldn't it be wiser to focus on eight storm-drain outlets after heavy rainfall?\nMarcus: You make a valid argument, Hannah. Let's reach a compromise and monitor eight storm-drain outlets using our own sterile filters.\nDr. Evans: Far more manageable. Email me that eight-site map and you can start on Monday.",
+            "contextPassageOrTranscript": "Dr. Evans: Hannah and Marcus, please come in. I've looked over your dissertation plan on urban river microplastics. Marcus, walk me through this fifty-bridge water sampling schedule.\nMarcus: Well, I figured collecting weekly bottles beneath fifty bridges across Greater Manchester would guarantee publishable statistical power, Dr. Evans.\nDr. Evans: I appreciate your rigour, Marcus, yet filtering fifty glass jars every week in one undergraduate lab sounds overly ambitious—lab access is already approved, so equipment isn't the bottleneck, processing hours are.\nHannah: I couldn't agree more with Dr. Evans on the lab workload, Marcus, and I'm dubious about volunteer anglers labelling samples accurately. Wouldn't it be wiser to focus on eight storm-drain outlets after heavy rainfall?\nMarcus: You make a valid argument, Hannah. Let's reach a compromise and monitor eight storm-drain outlets using our own sterile filters.\nDr. Evans: That's far more manageable. Email me that eight-site map and you can start on Monday.",
             "audioScript": [
                 {
                     "speaker": "A",
@@ -948,7 +959,7 @@ UNIT_IL14: Dict[str, Any] = {
                 },
                 {
                     "speaker": "B",
-                    "text": "I figured collecting weekly bottles beneath fifty bridges across Greater Manchester would guarantee publishable statistical power, Dr. Evans.",
+                    "text": "Well, I figured collecting weekly bottles beneath fifty bridges across Greater Manchester would guarantee publishable statistical power, Dr. Evans.",
                     "accent": "en-US",
                     "gender": "male",
                 },
@@ -972,59 +983,70 @@ UNIT_IL14: Dict[str, Any] = {
                 },
                 {
                     "speaker": "A",
-                    "text": "Far more manageable. Email me that eight-site map and you can start on Monday.",
+                    "text": "That's far more manageable. Email me that eight-site map and you can start on Monday.",
                     "accent": "en-GB",
                     "gender": "male",
                 },
             ],
             "questionStem": "Q1: Why does Dr. Evans object to Marcus's fifty-bridge plan? | Q2: What sampling method do Hannah and Marcus finally agree to adopt?",
-            "answerSummaryZh": "Q1 导师反对原因：并非实验室准入或设备受阻（lab access is already approved），而是每周过滤 50 瓶水样的处理工时超出了本科周期承受力（sounds overly ambitious... processing hours are）；Q2 最终折中定案：淘汰志愿者垂钓者采水，一致拍板暴雨后用无菌滤膜监测 8 处雨水排口（eight storm-drain outlets）。",
+            "answerSummaryZh": "Q1 导师反对原因：并非实验室准入受阻，而是每周过滤 50 瓶水样的处理工时超出了本科周期承受力；Q2 最终折中定案：淘汰志愿者垂钓者采水，一致拍板暴雨后用无菌滤膜监测 8 处雨水排口。",
             "steps": [
                 {
                     "stepId": "il14_we_st1",
-                    "stepBadge": "第 1 步 · 审题绑定三人角色与提问靶心",
-                    "instructionZh": "开播前分清三方角色：Dr. Evans（英音男导师）、Marcus（美音男学生，提 50 座桥原方案）、Hannah（澳音女学生）；Q1 专盯导师反对的真正瓶颈，Q2 专等收尾处的 finally agree 定案。",
+                    "stepBadge": "第 1 步 · 绑定三人声线并盲听初判",
+                    "instructionZh": "先扫读题干锁死三方角色（导师否决瓶颈 vs 两名学生最终折中方案），点击播放键无台词盲听全段指导会，完成下方盲听初判后推进。",
                     "focusHighlights": [
                         {"text": "Dr. Evans object to Marcus's fifty-bridge plan", "role": "subject", "label": "Q1 锁导师真实否决原因"},
                         {"text": "Hannah and Marcus finally agree to adopt", "role": "signal", "label": "Q2 等收尾拍板折中项"},
                     ],
+                    "stepQuickCheck": make_quick_check(
+                        "il14_we_st1_qc",
+                        "盲听三人论文指导会后，微塑料河水采样方案经历了怎样的决策演变？",
+                        "初拟五十座桥被嫌过滤工时太重，最终拍板暴雨后测八处排口",
+                        [
+                            ("因实验室未获准入否决原方案，改请垂钓志愿者代采贴标水样", "实验室准入早已获批并非瓶颈，且女生明确质疑志愿者贴标准确性。", "ielts:attitude_reversal"),
+                            ("导师认可五十座桥样本量，女生主动承担每周过滤五十只瓶子", "导师夸严谨只是礼貌缓冲，转折后即指工时过重，女生也附议减负。", "ielts:attitude_reversal"),
+                            ("双方争执不下，导师命令暂停野外采样并改用环境署历史数据", "男生当场认可女生提议并拍板八处雨水排口折中方案，周一实地启动。", "listening_distractor"),
+                        ],
+                        "追踪宏大初稿、先扬后抑指明工时瓶颈、反问提议八处排口与拍板闭环。",
+                    ),
                 },
                 {
                     "stepId": "il14_we_st2",
                     "stepBadge": "第 2 步 · 盲听穿透导师『先扬后抑』缓冲垫",
-                    "instructionZh": "播放音频盲听前三轮：跳过 I appreciate your rigour 客套话，抓住 yet 之后导师指出的真正死穴（注意区分已获批项与真正瓶颈）！",
+                    "instructionZh": "重听前三轮：跳过导师开场的礼貌赞赏缓冲垫，抓住转折连词后的真实阻力，分清“已获批放行项”与真正的耗时瓶颈。",
                     "eliminatedDistractors": [
-                        {"label": "实验室准入尚未获批", "trapTypeZh": "反向否定干扰", "reasonZh": "导师明确澄清 lab access is already approved, so equipment isn't the bottleneck。"},
+                        {"label": "实验室准入尚未获批", "trapTypeZh": "反向否定干扰", "reasonZh": "导师明确澄清实验室使用权限早已批出，硬件器材并非制约瓶颈。"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il14_we_st2_qc",
                         "根据盲听内容，Dr. Evans 认为 Marcus 五十座桥采样计划不可行的核心瓶颈是什么？",
                         "每周在本科实验室过滤五十瓶水样所需的处理工时过于庞大",
                         [
-                            ("学院尚未批准本科生进入微塑料过滤实验室使用无菌设备", "导师明确排除了设备障碍：lab access is already approved, so equipment isn't the bottleneck。", "listening_distractor"),
-                            ("五十座桥梁的样本量在统计学上仍嫌不足，难以达到发表标准", "发表级统计效力是 Marcus 自己的初衷，导师恰恰认为规模 overly ambitious（摊子铺太大）。", "ielts:attitude_reversal"),
+                            ("学院尚未批准本科生进入微塑料过滤实验室使用无菌设备", "导师明确排除了场地与硬件障碍，指出实验室准入已获批准，问题不在设备。", "listening_distractor"),
+                            ("五十座桥梁的样本量在统计学上仍嫌不足，难以达到发表标准", "发表级统计效力是男生的初衷，导师恰恰认为每周五十处摊子铺得太大。", "ielts:attitude_reversal"),
                             ("曼彻斯特市政厅禁止学生在冬季靠近桥梁下方河岸采集水样", "录音全程未提及市政厅河岸禁令，属于典型无中生有干扰。", "tfng_overinference"),
                         ],
-                        "yet... sounds overly ambitious—equipment isn't the bottleneck, processing hours are 直指每周过滤工时超负荷。",
+                        "导师先扬后抑，指出设备与准入均无障碍，真正卡脖子的是每周在本科实验室过滤五十瓶水样的处理工时。",
                     ),
                 },
                 {
                     "stepId": "il14_we_st3",
                     "stepBadge": "第 3 步 · 盲听捕捉女生反问提议与双人拍板终局",
-                    "instructionZh": "继续盲听后三轮：辨析 Hannah 对 volunteer anglers 的极性词，以及 Wouldn't it be wiser to... 之后 Marcus 拍板同意的终局方案。",
+                    "instructionZh": "重听后三轮：辨析女生对志愿者垂钓者采样的怀疑态度词，以及她用委婉反问句抛出新方案后男生的认可拍板信号。",
                     "focusHighlights": [
                         {"text": "sampling method", "role": "object", "label": "锁定最终采样方案"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il14_we_st3_qc",
-                        "Hannah 与 Marcus 最终达成折中（reach a compromise）敲定的采样方案是？",
+                        "Hannah 与 Marcus 最终达成折中敲定的采样方案是？",
                         "在暴雨过后使用无菌滤膜重点监测八处城市雨水排放口",
                         [
-                            ("招募当地志愿者垂钓者协助在五十座桥下同步贴标采集水样", "Hannah 用 I'm dubious about volunteer anglers labelling samples accurately 明确否决了志愿者采水。", "ielts:attitude_reversal"),
-                            ("维持每周五十座桥梁的原计划但将玻璃采样瓶减半送检", "Marcus 已回应 You make a valid argument 并放弃五十座桥方案，改缩为八处排口。", "listening_distractor"),
+                            ("招募当地志愿者垂钓者协助在五十座桥下同步贴标采集水样", "女生明确表达了对志愿者垂钓者能否准确粘贴样品标签的怀疑态度，当场排除了该做法。", "ielts:attitude_reversal"),
+                            ("维持每周五十座桥梁的原计划但将玻璃采样瓶减半送检", "男生已肯定女生的论据站得住脚并放弃五十座桥原计划，改缩为八处排口。", "listening_distractor"),
                             ("暂停全部野外河水采样，改用环境署往年公开水质数据库建模", "两人敲定周一即按八处雨水排口地图实地开测，并非改做纯数据库建模。", "tfng_overinference"),
                         ],
-                        "Hannah 反问提议 focus on eight storm-drain outlets after heavy rainfall，Marcus 以 valid argument + reach a compromise 拍板。",
+                        "女生用反问句建议暴雨后聚焦八处雨水排口，男生当场表示赞同并拍板用自备无菌滤膜执行该折中方案。",
                     ),
                 },
                 {
@@ -1226,7 +1248,7 @@ UNIT_IL14: Dict[str, Any] = {
                         },
                         {
                             "speaker": "B",
-                            "text": "Should we send fifty shards for chemical isotope testing in Zurich then, Professor Hart?",
+                            "text": "Well, should we send fifty shards for chemical isotope testing in Zurich then, Professor Hart?",
                             "accent": "en-GB",
                             "gender": "male",
                         },
@@ -1238,7 +1260,7 @@ UNIT_IL14: Dict[str, Any] = {
                         },
                         {
                             "speaker": "A",
-                            "text": "Freya's right about the budget. Wouldn't it be wiser to compare thin-section clay slides of six representative shards under our own geology microscope first?",
+                            "text": "Right, Freya's spot on about the budget. Wouldn't it be wiser to compare thin-section clay slides of six representative shards under our own geology microscope first?",
                             "accent": "en-GB",
                             "gender": "female",
                         },
@@ -1618,7 +1640,7 @@ UNIT_IL15: Dict[str, Any] = {
                 "branchTag": "pos_plural_guard",
                 "badge": "独白机制 3",
                 "headlineZh": "词性搭配槽位预判与『无冠词复数 vs 四大不可数自然词』双保险",
-                "explanationZh": "Part 4 约八成空格填名词，连读中复数尾音 `-s` 极易被后词辅音吞没！落笔和检查时执行两步语法铁律：① 看空前：有 `a / an / each` 锁死单数；**无冠词修饰（如 `arrival of introduced ____`）且填可数名词（`predator / trench / sensor`），语法上单数裸奔必死，必须补齐 `-s`**！② 牢记地质生态四大高频**不可数名词**：`erosion`（侵蚀）、`sediment`（沉积物）、`moisture`（水分）、`wildlife`（野生动物）——永远零复数！",
+                "explanationZh": "Part 4 八成空格填名词，连读中词尾 -s 极易被后词吞没：① 空前有 a / an / each 锁单数；无冠词修饰且填可数名词泛指（如 predator / trench），必须补齐 -s；② 地质生态四大高频不可数词 erosion、sediment、moisture、wildlife 永远零复数！",
                 "formulaText": "无 a/an + 可数名词泛指 -> 必补复数 -s (predators) | erosion / sediment / moisture / wildlife -> 严禁加 -s",
                 "contrastivePair": {
                     "wrongSentence": "...the arrival of introduced predator such as rats / accelerates shoreline erosions",
@@ -1679,21 +1701,32 @@ UNIT_IL15: Dict[str, Any] = {
             "steps": [
                 {
                     "stepId": "il15_we_st1",
-                    "stepBadge": "第 1 步 · 播音前标小标题桩与单复数槽位",
-                    "instructionZh": "开播前 20 秒划出三个加粗锚点 Coastal Protection / Main Problem / Substrate Engineering；预判第 (2) 空后接复数例子 e.g. rock lobsters 且空前无冠词，高度警惕复数名词！",
+                    "stepBadge": "第 1 步 · 标小标题槽位并盲听初判",
+                    "instructionZh": "先圈出三个加粗章节锚点及第 (2) 空后复数举例提示，点击播放键无台词盲听整段讲座，完成下方盲听初判后继续。",
                     "focusHighlights": [
                         {"text": "Coastal Protection", "role": "signal", "label": "小标题锚点 1"},
                         {"text": "Main Problem", "role": "signal", "label": "转折红灯预警槽"},
                         {"text": "(e.g. rock lobsters)", "role": "modifier", "label": "复数举例锁定第(2)空复数"},
                         {"text": "Substrate Engineering", "role": "signal", "label": "终章小标题空降桩"},
                     ],
+                    "stepQuickCheck": make_quick_check(
+                        "il15_we_st1_qc",
+                        "盲听海藻林讲座后，主讲人围绕护岸、威胁与基底工程依次讲了什么？",
+                        "减缓海浪削减悬崖侵蚀；暖流驱走天敌致海胆泛滥；麻绳锚泥沙",
+                        [
+                            ("海藻加快悬崖风化；冷水带来岩龙虾啃幼藻；钢索钉入花岗岩", "悬崖侵蚀是被减缓，啃海藻的是海胆而非其天敌岩龙虾，且用黄麻绳。", "listening_distractor"),
+                            ("海藻仅作商业制胶；风暴拔起成片海胆；孢子悬浮海面浮标生长", "首节讲减浪护岸而非制胶，威胁源于海胆啃食，且绳索锚定在海床。", "ielts:signpost_miss"),
+                            ("混凝土堤取代海藻；投放海胆清除泥沙；秋风暴后再播海藻孢子", "未用混凝土取代海藻，海胆是破坏者，且须在秋风暴前让孢子抓牢。", "listening_distractor"),
+                        ],
+                        "顺三段路标串联减缓悬崖侵蚀、天敌消失海胆啃藻与黄麻绳锚海床泥沙。",
+                    ),
                 },
                 {
                     "stepId": "il15_we_st2",
                     "stepBadge": "第 2 步 · 盲听前两节抓转折预警与复数尾音",
-                    "instructionZh": "播放原音盲听前半段（台词隐藏）：紧跟 turn first to 与 However, a major drawback 两道口令，锁定第 (1)、(2) 空单复数形态！",
+                    "instructionZh": "重听前半段：紧跟首节切入路标与中段“主要弊端”转折红灯，核验第 (1) 空不可数自然词与第 (2) 空泛指可数复数尾音。",
                     "eliminatedDistractors": [
-                        {"label": "predator (漏写 -s)", "trapTypeZh": "无冠词可数名词单数裸奔", "reasonZh": "migrating ____ such as rock lobsters disappear 主谓与举例双双锁死复数 predators。"},
+                        {"label": "predator (漏写 -s)", "trapTypeZh": "无冠词可数名词单数裸奔", "reasonZh": "空前无不定冠词，且后接“例如岩龙虾”复数举例与复数原形谓语，主谓与举例双重锁死复数 predators。"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il15_we_st2_qc",
@@ -1701,16 +1734,16 @@ UNIT_IL15: Dict[str, Any] = {
                         "(1) erosion / (2) predators",
                         [
                             ("(1) erosions / (2) predator", "第 (1) 空不可数名词 erosion 误加了 s，第 (2) 空可数泛指名词反而漏了复数 s。", "plural_omission"),
-                            ("(1) erosion / (2) urchins", "张冠李戴：海胆（urchins）是啃食海藻的破坏者，而暖流驱走的天敌（如岩龙虾）是 predators。", "listening_distractor"),
-                            ("(1) swells / (2) predators", "swells 对应题干前半句已印好的 slows swells，cuts cliff ____ 对应的是 reduce cliff erosion。", "listening_distractor"),
+                            ("(1) erosion / (2) urchins", "张冠李戴：海胆是啃食海藻的破坏者，而暖流驱走的天敌（如岩龙虾）是 predators。", "listening_distractor"),
+                            ("(1) swells / (2) predators", "海浪涌流对应题干前半句已印出的减缓涌流，后半句削减悬崖损害对应不可数名词 erosion。", "listening_distractor"),
                         ],
-                        "reduce cliff erosion 对应 cuts cliff erosion（不可数）；However, a major drawback 后暖流令天敌消失对应复数 predators。",
+                        "首节护岸作用锁定不可数名词 erosion；弊端转折后暖流令海胆天敌消失，结合复数举例锁定 predators。",
                     ),
                 },
                 {
                     "stepId": "il15_we_st3",
                     "stepBadge": "第 3 步 · 盲听终章路标空降核验不可数词",
-                    "instructionZh": "继续盲听最后一句：识别 Moving finally to substrate engineering 空降路标，验证海底沉积物名词是否带复数词尾。",
+                    "instructionZh": "重听末句终章换行路标：捕捉可降解黄麻绳在海床上锚定的基底物质名词，核验该地质集合名词是否可加复数词尾。",
                     "focusHighlights": [
                         {"text": "loose seabed (3) ____", "role": "object", "label": "海底地质不可数名词槽"},
                     ],
@@ -1719,11 +1752,11 @@ UNIT_IL15: Dict[str, Any] = {
                         "在终章 Substrate Engineering 小标题下，第 (3) 空应填入的标准一词答案是？",
                         "sediment",
                         [
-                            ("sediments", "原文读作 shifting seabed sediment（不可数集合用法），无复数摩擦音，误加 -s 判错。", "plural_omission"),
-                            ("spores", "kelp spores 是后半句附着在麻绳上的海藻孢子主语，而非麻绳锚定的海底基质。", "listening_distractor"),
-                            ("boulders", "原文明确说是流动的海底泥沙（shifting seabed sediment），并未提及锚定在巨石上。", "listening_distractor"),
+                            ("sediments", "录音中海床沉积物作不可数集合名词使用，词尾无复数摩擦音，误加 -s 判错。", "plural_omission"),
+                            ("spores", "海藻孢子是后半句附着在麻绳上的生长主体，而非麻绳锚定的海底基质。", "listening_distractor"),
+                            ("boulders", "录音明确说明麻绳锚定在流动的海床泥沙上，并未提及锚定在巨石上。", "listening_distractor"),
                         ],
-                        "shifting seabed sediment 同义对齐卷面 loose seabed ____，精准填入不可数名词 sediment。",
+                        "录音中的“流动海床沉积物”同义对齐卷面 loose seabed ____，精准填入不可数名词 sediment。",
                     ),
                 },
                 {
@@ -2187,7 +2220,7 @@ UNIT_IL16: Dict[str, Any] = {
                 "branchTag": "deep_paraphrase",
                 "badge": "深层改写 1",
                 "headlineZh": "Part 4 三大深层结构换血：从句压缩、主被动翻转与量词等价替换",
-                "explanationZh": "Part 4 笔记绝不是录音逐字听写稿，考官常用三种语法变形隐藏定位点：① **从句压成介词短语**：原音 `builders who accommodated native bees` ⇄ 卷面 `builders for creating rooftop bee habitats`；② **主被动翻转**：原音 `plant moisture produced a cooling ____` ⇄ 卷面 `a cooling ____ triggered by plant moisture`；③ **量词/周期换血**：`halved / cut by half` ⇄ `reduced by 50%`；`annual` ⇄ `yearly`；`fortnight` ⇄ `two weeks`。",
+                "explanationZh": "Part 4 常用三种语法变形隐藏定位点：① 从句压成介词短语（builders who accommodated native bees ⇄ for creating rooftop bee habitats）；② 主被动翻转；③ 量词/周期换血（halved ⇄ reduced by 50%，annual ⇄ yearly，fortnight ⇄ two weeks）。",
                 "formulaText": "不死等卷面原词！盯住 [语义骨架等价块]：annual⇄yearly | halved⇄50% | who V-ed O ⇄ for V-ing O",
                 "contrastivePair": {
                     "wrongSentence": "Note: 'cut top-floor noise by 50%' -> ignored 'cut indoor aircraft noise... by half'.",
@@ -2241,7 +2274,7 @@ UNIT_IL16: Dict[str, Any] = {
                 "branchTag": "abstract_academic_lexis",
                 "badge": "学术词核 3",
                 "headlineZh": "高频抽象学术词单复数与中音节陷阱：phenomenon / statistics / maintenance",
-                "explanationZh": "Part 4 收官段最爱考三类高危学术词：① **希腊源不规则单复数**：空前有 `a / an / this` 必填单数 `phenomenon`（现象），空前是 `several / rare natural` 无冠词复数才填 `phenomena`（同理 `a criterion` vs `criteria`）；② **恒带 -s 数据词**：表示『统计数据』时必填 `statistics`（后接复数谓语 `confirm / show`）；③ **中音节变形词**：`maintain` 变名词缩为 `maintenance`（`-te-`），`pronounce` 变名词缩为 `pronunciation`（`-nun-`）。",
+                "explanationZh": "Part 4 三类高危学术词：① 希腊源不规则单复数：a/an/this 后填单数 phenomenon，无冠词复数填 phenomena（同理 criterion/criteria）；② 表统计数据恒带 -s 的 statistics（接复数谓语）；③ 中音节缩减词：maintain -> maintenance（-te-），pronounce -> pronunciation（-nun-）。",
                 "formulaText": "a/an + phenomenon (单数!) vs phenomena (复数) | statistics + 复数谓语 (表统计数据必带 -s) | main-TE-nance",
                 "contrastivePair": {
                     "wrongSentence": "an intriguing cooling phenomena | Recent statistic confirm that routine maintainance...",
@@ -2302,20 +2335,31 @@ UNIT_IL16: Dict[str, Any] = {
             "steps": [
                 {
                     "stepId": "il16_we_st1",
-                    "stepBadge": "第 1 步 · 审题预判冠词单数槽与同义改写锚",
-                    "instructionZh": "开播前圈出两处单数冠词槽 a regional (1) ____ 与 a notable healing (3) ____，并预判 Running Costs 下 yearly + by 50% 必发生同义替换（annual + halved）。",
+                    "stepBadge": "第 1 步 · 预判语法槽并盲听初判",
+                    "instructionZh": "先圈出两处单数不定冠词槽及末行“每年削减五成”改写锚点，点击播放键无台词盲听整段讲座，完成下方盲听初判后推进。",
                     "focusHighlights": [
                         {"text": "a regional (1) ____", "role": "subject", "label": "冠词a锁单数抽象名词"},
                         {"text": "a notable healing (3) ____", "role": "object", "label": "冠词a严禁填复数"},
-                        {"text": "cut yearly electrical (4) ____ fees by 50%", "role": "modifier", "label": "预演annual/halved换血"},
+                        {"text": "cut yearly electrical (4) ____ fees by 50%", "role": "modifier", "label": "预演年度与减半换血"},
                     ],
+                    "stepQuickCheck": make_quick_check(
+                        "il16_we_st1_qc",
+                        "盲听北欧采光病房讲座后，关于改造缘起、疗效与运维开支的结论是？",
+                        "地区倡议资助桦树内庭；朝树病患少用止痛药早出院；年维护费减半",
+                        [
+                            ("医院强令削减设计费；病患住院延长两天；东翼年度电力维护费翻倍", "地区倡议是资助设桦树内庭的建筑师，病患早两天出院且年维护费减半。", "synonym_paraphrase"),
+                            ("药企赞助止痛药试验；病房统计疗效无变化；自然采光免除全部电费", "统计揭示止痛药需求降三成，且自然采光是令年电气维护费减半而非免电费。", "listening_distractor"),
+                            ("源于屋顶养蜂补贴计划；仅医护压力降三成；病房每两周需停电检修", "养蜂属其他案例，降三成的是朝树病患止痛药需求，也无停电检修。", "listening_distractor"),
+                        ],
+                        "抓住地区倡议设桦树庭院、统计揭示康复现象及年电气维护费砍半三主干。",
+                    ),
                 },
                 {
                     "stepId": "il16_we_st2",
                     "stepBadge": "第 2 步 · 盲听前两句剥离辅元连读与不规则单复数",
-                    "instructionZh": "播放音频盲听前两段（台词隐藏）：从 regional_initiative 与 an_unexpected 连读中切出词首元音，核对第 (2)、(3) 空单复数！",
+                    "instructionZh": "重听前两段连读与词形：从形容词尾辅音与元音词首的辅元连读中剥离第 (1) 空，并用主谓与冠词约束核验第 (2)、(3) 空单复数。",
                     "eliminatedDistractors": [
-                        {"label": "phenomena", "trapTypeZh": "希腊源单复数混用", "reasonZh": "原音 an unexpected healing... 与卷面 a notable healing... 均为单数不定冠词，只能填 phenomenon。"},
+                        {"label": "phenomena", "trapTypeZh": "希腊源单复数混用", "reasonZh": "录音与卷面第 (3) 空前均带有单数不定冠词，严格限定只能填希腊源单数原形 phenomenon。"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il16_we_st2_qc",
@@ -2326,26 +2370,26 @@ UNIT_IL16: Dict[str, Any] = {
                             ("(2) statistics / (3) phenomena", "忽视了卷面第 (3) 空前的单数冠词 a notable healing ____，误填了复数词形 phenomena。", "plural_omission"),
                             ("(2) architects / (3) medication", "张冠李戴抓了前一句和冒号后细节词，偏离了 documented a notable healing ____ 的主干。", "listening_distractor"),
                         ],
-                        "hospital statistics revealed an unexpected healing phenomenon 精准对应第 (2) 空 statistics 与第 (3) 空单数 phenomenon。",
+                        "中段“医院统计数据揭示出意想不到的康复现象”精准对应第 (2) 空复数 statistics 与第 (3) 空单数 phenomenon。",
                     ),
                 },
                 {
                     "stepId": "il16_we_st3",
-                    "stepBadge": "第 3 步 · 盲听末句拆解 halved/annual 换血与中音节拼写",
-                    "instructionZh": "继续盲听最后一句：捕捉 cut yearly... by 50% 的原音换血结构，检验高频魔鬼词第 (4) 空拼写。",
+                    "stepBadge": "第 3 步 · 盲听末句拆解减半换血与中音节拼写",
+                    "instructionZh": "重听末句：捕捉“每年削减五成费用”的原音同义结构，核验高频抽象名词第 (4) 空的弱读中音节拼写。",
                     "focusHighlights": [
-                        {"text": "Running Costs", "role": "signal", "label": "对齐 operating budgets"},
+                        {"text": "Running Costs", "role": "signal", "label": "对齐运维预算板块"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il16_we_st3_qc",
                         "在 Running Costs 条目下，第 (4) 空应填入的标准拼写是？",
                         "maintenance",
                         [
-                            ("maintainance", "误把动词 maintain 的双元音 ai 原样照搬进名词中音节，标准名词拼写为 main-te-nance。", "vowel_order"),
+                            ("maintainance", "误把动词 maintain 的双元音 ai 原样照搬进名词中音节，标准名词中音节为 -te-。", "vowel_order"),
                             ("electrical maintenance", "题干横线前已印出 electrical，且字数限制为 ONE WORD ONLY，重复抄写超限判错。", "listening_wordlimit"),
-                            ("annual", "annual 对应卷面已印好的 yearly，不能把已被替换的周期形容词填进名词核心槽。", "synonym_paraphrase"),
+                            ("annual", "“年度的”对应卷面已印好的 yearly，不能把已被替换的周期形容词填进名词核心槽。", "synonym_paraphrase"),
                         ],
-                        "halved 替换 cut... by 50%，annual 替换 yearly，expenses 替换 fees，锁定唯一核心名词 maintenance。",
+                        "录音用“砍半”替换 cut... by 50%、“年度”替换 yearly、“开支”替换 fees，锁定唯一核心名词 maintenance。",
                     ),
                 },
                 {
@@ -2830,7 +2874,7 @@ UNIT_IL17: Dict[str, Any] = {
                 "branchTag": "cross_section_preview",
                 "badge": "全卷统筹 1",
                 "headlineZh": "黄金 30 秒三步抢读法：字数红线 -> 冠词语法槽 -> 锚点发音默念",
-                "explanationZh": "抢读新题组时切忌只用眼睛扫中文大意！必须在 30 秒内完成三步硬动作：① 圈死字数上限（`ONE WORD ONLY` vs `ONE WORD AND/OR A NUMBER`）；② 看空前限定词锁死词形（`a mandatory ____` 必为单数可数名词如 `prerequisite`；无冠词可数泛指预标 `-s`）；③ **在脑海默念一遍空前锚点词的英文发音**——只有激活听觉表征，耳朵才能在连读换血中瞬间抓到定位！",
+                "explanationZh": "抢读新题组 30 秒三步硬动作：① 圈字数红线（ONE WORD ONLY vs AND/OR A NUMBER）；② 看空前限定词锁词形（a mandatory ____ 锁单数，无冠词可数泛指预标 -s）；③ 脑海默念空前锚点英文读音激活听觉表征。",
                 "formulaText": "30秒抢读 = ① 圈字数红线 -> ② 标冠词/单复数槽 (a/an=单数) -> ③ 默念锚点英文读音激活听觉",
                 "contrastivePair": {
                     "wrongSentence": "Note: 'a mandatory ____' -> wrote 'prerequisites' without checking the article 'a'.",
@@ -2857,7 +2901,7 @@ UNIT_IL17: Dict[str, Any] = {
                 "branchTag": "lost_place_recovery",
                 "badge": "全卷统筹 2",
                 "headlineZh": "双锚点并行视线与跟丢 2 秒止损律：听到下题锚点立即弃卒保车",
-                "explanationZh": "考场跟丢的唯一原因是『单点死盯』——眼睛只看 Q24，结果 Q24 被剧烈同义改写滑过去却浑然不知，直到录音播完还在等 Q24！正确姿势是**双锚点并行视线**：左眼盯当前题 Q24，余光永远挂着下一题 Q25 的硬专名/场地词/时间桩；一旦听到 `Actually... relocated to...` 或 Q25 的标志专名，说明 Q24 已成沉没成本，2 秒内立刻跳到 Q25 拿稳后面全部分！",
+                "explanationZh": "跟丢源于单点死盯当前题。必须采用双锚点并行视线：主视线盯 Q24，余光挂住 Q25 的专名/时间桩；一旦听到 Q25 标志词，说明 Q24 已滑过，2 秒内立刻跳到 Q25 止损保全局！",
                 "formulaText": "视线同挂 [Qn 当前槽 + Qn+1 硬锚点] -> 听到 Qn+1 路标或纠结 >2 秒 -> 立即跳过 Qn 锁死 Qn+1",
                 "contrastivePair": {
                     "wrongSentence": "Missed Q24 -> kept staring at Q24 while 'Friday's keynote lecture relocated...' played.",
@@ -2884,7 +2928,7 @@ UNIT_IL17: Dict[str, Any] = {
                 "branchTag": "transfer_spell_audit",
                 "badge": "全卷统筹 3",
                 "headlineZh": "1.2x 指尖零延迟本能与机考终场 120 秒三项生死排查清单",
-                "explanationZh": "机考听力音频结束后**只有 120 秒检查时间**（无纸笔考 10 分钟誊写期），必须在播音时直接敲入答题框（或用全大写 `ALL CAPS` 免除专名大小写顾虑）！最后 120 秒按优先级只查三件事：① **字数与去重**：剔除横线前后已印出的冠词/单位（如 `£`、`campus`、`central`）；② **单复数语法核验**：无冠词可数补 `-s`、不可数删 `-s`；③ **四大冲刺必考魔鬼词拼写**：`accommodation`（双 c 双 m）、`maintenance`（`-te-`）、`itinerary`（`-ner-ary`）、`auditorium / prerequisite`。",
+                "explanationZh": "机考播音结束后仅 120 秒检查时间，须边听边敲（可用 ALL CAPS 免大小写顾虑）。最后 120 秒只查三项：① 删横线前后已印重复词/符号（£、campus、central）；② 核冠词与单复数；③ 查 accommodation（双c双m）、maintenance（-te-）、itinerary（-ne-ra-）、prerequisite 拼写。",
                 "formulaText": "终场 120s 三查：① 删已印重复词防超限 | ② 核冠词与单复数一致 | ③ 查双写 (accommodation) 与中音节 (itinerary)",
                 "contrastivePair": {
                     "wrongSentence": "Typed 'campus accomodation' (2 words + missing m) and 'itenary' in final check.",
@@ -2913,7 +2957,7 @@ UNIT_IL17: Dict[str, Any] = {
             "revealTranscriptAtStep": 4,
             "title": "全真跨题型连播压测慢镜头：30 秒槽位预判、改口捕捉与终场 120 秒排查",
             "questionTypeLabel": "Full-Test Pacing & Note Audit (ONE WORD ONLY)",
-            "contextPassageOrTranscript": "Director: Welcome to the autumn exchange briefing. First, regarding housing: all visiting students must confirm their campus accommodation online by Wednesday before downloading the welcome itinerary.\nOfficer: Could I jump in with a venue update, Dr. Cole? The handbook lists Friday's keynote in the Main Library, though due to routine air-conditioning maintenance we've relocated that lecture to the central auditorium.\nDirector: Thank you, Liam. Finally, for anyone taking laboratory modules, passing the online safety quiz is a mandatory prerequisite before your student card unlocks any chemistry rooms.",
+            "contextPassageOrTranscript": "Director: Welcome to the autumn exchange briefing. First, regarding housing: all visiting students must confirm their campus accommodation online by Wednesday before downloading the welcome itinerary.\nOfficer: Sorry to jump in with a quick venue update, Dr. Cole—the handbook lists Friday's keynote in the Main Library, though due to routine air-conditioning maintenance we've relocated that lecture to the central auditorium.\nDirector: Right, thank you, Liam. Finally, if you're taking laboratory modules, passing the online safety quiz is a mandatory prerequisite before your student card unlocks any chemistry rooms.",
             "audioScript": [
                 {
                     "speaker": "A",
@@ -2923,35 +2967,46 @@ UNIT_IL17: Dict[str, Any] = {
                 },
                 {
                     "speaker": "B",
-                    "text": "Could I jump in with a venue update, Dr. Cole? The handbook lists Friday's keynote in the Main Library, though due to routine air-conditioning maintenance we've relocated that lecture to the central auditorium.",
+                    "text": "Sorry to jump in with a quick venue update, Dr. Cole—the handbook lists Friday's keynote in the Main Library, though due to routine air-conditioning maintenance we've relocated that lecture to the central auditorium.",
                     "accent": "en-AU",
                     "gender": "male",
                 },
                 {
                     "speaker": "A",
-                    "text": "Thank you, Liam. Finally, for anyone taking laboratory modules, passing the online safety quiz is a mandatory prerequisite before your student card unlocks any chemistry rooms.",
+                    "text": "Right, thank you, Liam. Finally, if you're taking laboratory modules, passing the online safety quiz is a mandatory prerequisite before your student card unlocks any chemistry rooms.",
                     "accent": "en-GB",
                     "gender": "female",
                 },
             ],
             "questionStem": "Exchange Briefing (ONE WORD ONLY) — Housing: confirm campus (1) ____ before getting the welcome (2) ____ | Friday Keynote: moved to the central (3) ____ | Lab Entry: safety quiz is a mandatory (4) ____",
-            "answerSummaryZh": "(1) accommodation（空前已有 campus，严禁重抄，双 c 双 m 不可数）；(2) itinerary（i-ti-ne-ra-ry 五音节完整拼齐）；(3) auditorium（跳过手册旧场地 Main Library，在 relocated... to the central 后抓 auditorium）；(4) prerequisite（a mandatory 锁死单数可数名词原形）。",
+            "answerSummaryZh": "(1) accommodation（空前已有 campus 勿重抄，双 c 双 m 不可数）；(2) itinerary（五音节拼齐）；(3) auditorium（跳过手册旧址，抓搬迁后新场馆）；(4) prerequisite（a mandatory 锁单数原形）。",
             "steps": [
                 {
                     "stepId": "il17_we_st1",
-                    "stepBadge": "第 1 步 · 黄金 30 秒圈红线与已印前缀词",
-                    "instructionZh": "开播前一眼锁死 ONE WORD ONLY 红线，圈出空前已印好的 campus、central 与单数冠词槽 a mandatory (4) ____，默念 Friday Keynote 硬锚点。",
+                    "stepBadge": "第 1 步 · 圈红线前缀并盲听初判",
+                    "instructionZh": "先锁死一词上限红线、空前已印词（campus / central）与单数冠词槽，点击播放键盲听全段迎新说明，完成下方盲听初判后继续。",
                     "focusHighlights": [
                         {"text": "ONE WORD ONLY", "role": "signal", "label": "一词红线严禁带修饰词"},
                         {"text": "campus (1) ____", "role": "object", "label": "已印campus勿重抄"},
                         {"text": "Friday Keynote", "role": "signal", "label": "双锚点跨句定位桩"},
                         {"text": "a mandatory (4) ____", "role": "subject", "label": "冠词a锁死单数名词"},
                     ],
+                    "stepQuickCheck": make_quick_check(
+                        "il17_we_st1_qc",
+                        "盲听交换生迎新简报后，干事与主任分别传达了哪两项变动或前提？",
+                        "周五讲座因空调维护由图书馆迁中央礼堂；过安全测验才解锁化学室",
+                        [
+                            ("周五讲座照常在手册印的主图书馆办；进实验室后再现场领纸质安全卷", "主图书馆因空调维护已迁中央礼堂，且安全测验须在线上提前通过。", "ielts:self_correction"),
+                            ("须先下载日程表才能确认校内住宿；人文社科学生也必考化学安全测验", "须周三前先确认住宿再下日程表，且测验仅针对选修实验模块的同学。", "listening_distractor"),
+                            ("因中央礼堂空调故障改去化学楼办讲座；学生卡权限已对全员自动激活", "空调维护停用的是主图书馆，且未通过线上测验前学生卡无法开化学室。", "ielts:self_correction"),
+                        ],
+                        "锁定先确认住宿再下日程、因空调维护迁往中央礼堂及安全测验先决条件。",
+                    ),
                 },
                 {
                     "stepId": "il17_we_st2",
                     "stepBadge": "第 2 步 · 盲听首轮零延迟盲打长难双词",
-                    "instructionZh": "播放原音盲听第一轮（台词隐藏）：在不占后续听音脑容量的前提下，瞬间敲出第 (1)、(2) 空高频长词并跟住第二位说话人的插话！",
+                    "instructionZh": "重听第一轮发言：在不占后续听音工作记忆的前提下，剔除已印词 campus，核验第 (1)、(2) 空高频长难词的双写与弱读中音节。",
                     "eliminatedDistractors": [
                         {"label": "campus accommodation", "trapTypeZh": "重抄已印前缀超字数", "reasonZh": "横线前已印出 campus，且字数上限为 ONE WORD ONLY，多写必判零分。"},
                     ],
@@ -2961,29 +3016,29 @@ UNIT_IL17: Dict[str, Any] = {
                         "(1) accommodation / (2) itinerary",
                         [
                             ("(1) accomodation / (2) itinerary", "第 (1) 空掉入双写陷阱：少写了一个字母 m（正确须为双 c 双 m：accommodation）。", "double_consonant"),
-                            ("(1) accommodation / (2) itinery", "第 (2) 空快语速下漏掉了弱读中音节 -ar-（正确五音节为 i-ti-ne-ra-ry）。", "vowel_order"),
-                            ("(1) accommodations / (2) itinerary", "英式学术英语中 campus accommodation 为不可数名词，原音无 -s，误加复数判错。", "plural_omission"),
+                            ("(1) accommodation / (2) itinery", "第 (2) 空快语速下漏掉了弱读中音节 -ar-（正确五音节为 itinerary）。", "vowel_order"),
+                            ("(1) accommodations / (2) itinerary", "英式学术英语中校园住宿为不可数名词，原音无 -s，误加复数判错。", "plural_omission"),
                         ],
-                        "confirm their campus accommodation before downloading the welcome itinerary 精准锁定 accommodation 与 itinerary。",
+                        "首轮发言要求先在线确认校园住宿再下载迎新日程表，剔除已印词后锁定 accommodation 与 itinerary。",
                     ),
                 },
                 {
                     "stepId": "il17_we_st3",
                     "stepBadge": "第 3 步 · 盲听场地变更排雷与冠词单数终审",
-                    "instructionZh": "继续盲听后两轮：淘汰手册上的旧场地干扰，并用空前 a mandatory 校验第 (4) 空单复数。",
+                    "instructionZh": "重听后两轮：淘汰学生手册上的旧场地干扰，并用空前不定冠词 a mandatory 校验第 (4) 空单复数。",
                     "focusHighlights": [
-                        {"text": "central (3) ____", "role": "object", "label": "跳过旧场地抓relocated终值"},
+                        {"text": "central (3) ____", "role": "object", "label": "跳过旧场地抓搬迁终值"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il17_we_st3_qc",
                         "盲听后两轮发言，第 (3) 空新场地与第 (4) 空实验室准入条件应分别填入？",
                         "(3) auditorium / (4) prerequisite",
                         [
-                            ("(3) library / (4) prerequisite", "误抓了 The handbook lists... in the Main Library 的作废旧场地，漏听了 though... relocated 转折。", "ielts:self_correction"),
+                            ("(3) library / (4) prerequisite", "误抓了学生手册上印制的旧场地主图书馆，漏听了转折后因空调维护而搬迁的更新通知。", "ielts:self_correction"),
                             ("(3) auditorium / (4) prerequisites", "无视题干空前的不定冠词 a mandatory ____，画蛇添足多加了复数词尾 -s。", "plural_omission"),
-                            ("(3) maintenance / (4) prerequisite", "maintenance 是空调维修这一换场原因，而非 moved to the central ____ 的目标场馆名词。", "listening_distractor"),
+                            ("(3) maintenance / (4) prerequisite", "“维护”只是空调检修这一换场原因，而非迁往中央场馆的目标建筑名词。", "listening_distractor"),
                         ],
-                        "though... relocated that lecture to the central auditorium 锁定 auditorium；a mandatory 锁定单数 prerequisite。",
+                        "干事在转折后说明讲座已迁入中央礼堂（填 auditorium）；末句不定冠词 a mandatory 锁死单数名词 prerequisite。",
                     ),
                 },
                 {
@@ -3071,7 +3126,7 @@ UNIT_IL17: Dict[str, Any] = {
                         },
                         {
                             "speaker": "A",
-                            "text": "Actually, pipe repairs closed the Harbour Wing this morning, so poster registration moved to the central pavilion. And we waived the twenty-five-pound fee—delegates only leave a refundable locker deposit of fifteen pounds.",
+                            "text": "Actually, pipe repairs closed the Harbour Wing this morning—or rather, they've shut the whole east corridor—so poster registration has moved to the central pavilion. And we've waived the twenty-five-pound fee; delegates only leave a refundable locker deposit of fifteen pounds.",
                             "accent": "en-GB",
                             "gender": "female",
                         },

@@ -203,7 +203,7 @@ UNIT_IL07: Dict[str, Any] = {
             "revealTranscriptAtStep": 4,
             "title": "Part 1 银行毕业生账户与兼职报销咨询四步慢镜头",
             "questionTypeLabel": "Note Completion (ONE WORD AND/OR A NUMBER)",
-            "contextPassageOrTranscript": "Advisor: Good morning, City High Street Bank. Are you calling about our graduate savings account or our current account?\nCaller: I need a current account for my part-time bookshop job, and I also want to check your mobile phone insurance perk.\nAdvisor: Certainly. Every account holder gets a two-year guarantee on registered gadgets, provided you upload the shop receipt within thirty days.\nCaller: That sounds straightforward. My employer pays wages monthly, plus extra commission in December. Do I need references from former colleagues to open the account?\nAdvisor: No job references are needed at all, just your passport and tenancy contract.",
+            "contextPassageOrTranscript": "Advisor: Good morning, City High Street Bank. Are you calling about our graduate savings account or our current account?\nCaller: Well, I need a current account for my part-time bookshop job, and I'd also like to check your mobile phone insurance perk.\nAdvisor: Right, every account holder gets a two-year guarantee on registered gadgets, provided you upload the shop receipt within thirty days.\nCaller: That sounds straightforward. My employer pays wages monthly, plus extra commission in December. Do I need references from former colleagues to open the account?\nAdvisor: No, you won't need job references at all—just your passport and tenancy contract.",
             "audioScript": [
                 {
                     "speaker": "A",
@@ -213,13 +213,13 @@ UNIT_IL07: Dict[str, Any] = {
                 },
                 {
                     "speaker": "B",
-                    "text": "I need a current account for my part-time bookshop job, and I also want to check your mobile phone insurance perk.",
+                    "text": "Well, I need a current account for my part-time bookshop job, and I'd also like to check your mobile phone insurance perk.",
                     "accent": "en-GB",
                     "gender": "male",
                 },
                 {
                     "speaker": "A",
-                    "text": "Certainly. Every account holder gets a two-year guarantee on registered gadgets, provided you upload the shop receipt within thirty days.",
+                    "text": "Right, every account holder gets a two-year guarantee on registered gadgets, provided you upload the shop receipt within thirty days.",
                     "accent": "en-GB",
                     "gender": "female",
                 },
@@ -231,28 +231,39 @@ UNIT_IL07: Dict[str, Any] = {
                 },
                 {
                     "speaker": "A",
-                    "text": "No job references are needed at all, just your passport and tenancy contract.",
+                    "text": "No, you won't need job references at all—just your passport and tenancy contract.",
                     "accent": "en-GB",
                     "gender": "female",
                 },
             ],
             "questionStem": "Bank Account Inquiry — Account type selected: (1) ____ account | Gadget cover requirement: upload original shop (2) ____ | December bonus type: sales (3) ____",
-            "answerSummaryZh": "(1) current（排除开场白并列询问的 savings，且题干已印 account）；(2) receipt（c 后 ei 加哑音 p）；(3) commission（双 m 双 s 不可数提成名词）。",
+            "answerSummaryZh": "(1) current（排除并列询问的 savings，题干已印 account）；(2) receipt（c 后 ei 加哑音 p）；(3) commission（双 m 双 s 提成名词）。",
             "steps": [
                 {
                     "stepId": "il07_we_st1",
-                    "stepBadge": "第 1 步 · 审题预判词性与边界",
-                    "instructionZh": "开播前扫读三个槽位：第 (1) 空后已印 account 故只填账户类别修饰词；第 (2) 空 upload original shop ____ 锁死单数票据名词；第 (3) 空 sales ____ 锁定年末奖金形式。",
+                    "stepBadge": "第 1 步 · 审题预判并盲听初判",
+                    "instructionZh": "先扫读三处题干锚点（已选账户类型、upload original shop 后的单据词、十二月奖金类别），点击播放键无台词盲听全段对话，完成下方盲听初判后再推进。",
                     "focusHighlights": [
                         {"text": "Account type selected", "role": "subject", "label": "已选定账户类型"},
                         {"text": "upload original shop", "role": "signal", "label": "购物凭证动词锚点"},
                         {"text": "December bonus type", "role": "object", "label": "十二月额外收入"},
                     ],
+                    "stepQuickCheck": make_quick_check(
+                        "il07_we_st1_qc",
+                        "盲听银行开户咨询后，关于账户选择与开户材料哪项判断正确？",
+                        "选定活期账户领兼职薪水；开户免交推荐信仅需护照与租约",
+                        [
+                            ("选定毕业生储蓄账户存奖金；开户须交两封书店前同事推荐信", "储蓄账户只是开场并列询问的未选项，且末句明确免除了工作推荐信。", "listening_distractor"),
+                            ("同时开通储蓄与活期双账户；激活手机保障须上传租房合同", "三十天内须上传的是购物收据而非租约，且来电者仅申办活期账户。", "listening_distractor"),
+                            ("因缺雇主推荐信暂无法开户；须等十二月领到销售提成再办", "客服明确表示无需任何职场推荐信，凭护照和租约即可办理。", "ielts:s1_health_insurance"),
+                        ],
+                        "锁定首轮活期账户选择、中段上传购物单据及末句免交推荐信的裁定。",
+                    ),
                 },
                 {
                     "stepId": "il07_we_st2",
                     "stepBadge": "第 2 步 · 锁定哑音词与双写辅音信号",
-                    "instructionZh": "点击音频盲听：留意来电者如何回应二选一账户提问，并在 thirty days 与 in December 附近锁定两个高频易拼错金融职场词。",
+                    "instructionZh": "重听中段两处高频拼写听觉信号：在“三十天期限”前捕捉带静音辅音的购物单据词，在“十二月额外收入”处捕捉含两组双写辅音的业绩提成词。",
                     "focusHighlights": [
                         {"text": "Gadget cover requirement", "role": "signal", "label": "电子设备保障条件"},
                     ],
@@ -260,10 +271,10 @@ UNIT_IL07: Dict[str, Any] = {
                 {
                     "stepId": "il07_we_st3",
                     "stepBadge": "第 3 步 · 排除并列干扰与被否决材料",
-                    "instructionZh": "在未看台词前剔除客服开场随口提及的储蓄账户及末尾被明确免除的推荐信干扰项，完成盲听快检。",
+                    "instructionZh": "在未看台词前剔除客服开场提及的储蓄账户及末尾被免除的推荐信干扰项，完成盲听快检。",
                     "eliminatedDistractors": [
-                        {"label": "savings", "trapTypeZh": "开场二选一未选诱饵", "reasonZh": "客服询问 savings or current，来电者明确回答 I need a current account。"},
-                        {"label": "references", "trapTypeZh": "被客服直接否决项", "reasonZh": "来电者询问是否需要前同事推荐信，客服用 No job references are needed 彻底否定。"},
+                        {"label": "savings", "trapTypeZh": "开场二选一未选诱饵", "reasonZh": "客服开场并列询问储蓄或活期账户，来电者随即明确指定办理活期账户。"},
+                        {"label": "references", "trapTypeZh": "被客服直接否决项", "reasonZh": "来电者追问是否需提交前同事推荐信，客服直接给出无需任何工作推荐信的否定答复。"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il07_we_st3_qc",
@@ -272,10 +283,9 @@ UNIT_IL07: Dict[str, Any] = {
                         [
                             ("guarantee", "把账户自带的两年保修权益本身当成了需要顾客上传的购物凭证。", "listening_distractor"),
                             ("reciept", "听对了收据一词，但把字母 c 后的 ei 顺序写反成了 ie。", "vowel_order"),
-                            ("contract", "张冠李戴抓了对话末尾开户身份核验所需的租房合同 tenancy contract。", "listening_distractor"),
+                            ("contract", "张冠李戴抓了对话末尾核验身份住址所需的租房合同。", "listening_distractor"),
                         ],
-                        "客服明确指出 provided you upload the shop receipt within thirty days，注意 c 后接 ei 加哑音 p -> receipt。",
-                        speak_text="Every account holder gets a two-year guarantee on registered gadgets, provided you upload the shop receipt within thirty days.",
+                        "客服说明激活电子设备保障的前提是在三十天内上传商店购物收据，注意 c 后接 ei 加哑音 p -> receipt。",
                     ),
                 },
                 {
@@ -354,13 +364,13 @@ UNIT_IL07: Dict[str, Any] = {
                         },
                         {
                             "speaker": "B",
-                            "text": "Yes, I bought it yesterday and want to stay within my household budget if repairs are ever needed.",
+                            "text": "Yes, I bought it yesterday and I'd like to stay within my household budget if repairs are ever needed.",
                             "accent": "en-GB",
                             "gender": "male",
                         },
                         {
                             "speaker": "A",
-                            "text": "You already have a three-year manufacturer guarantee at no extra charge, provided you keep your store receipt safe.",
+                            "text": "Well, you've already got a three-year manufacturer guarantee at no extra charge, provided you keep your store receipt safe.",
                             "accent": "en-GB",
                             "gender": "female",
                         },
@@ -601,7 +611,7 @@ UNIT_IL07: Dict[str, Any] = {
                             "What working pattern applies to the guest-relations vacancy?",
                             "Fixed weekday daytime hours from Monday to Friday",
                             [
-                                ("Rotating overnight shifts across seven days a week", "这是录音中用来对比的其他大多数酒店岗位排班（Most hotel posts...），已被 though 转折排除。", "listening_distractor"),
+                                ("Rotating late-night shifts across seven days a week", "这是录音中用来对比的其他大多数酒店岗位排班（Most hotel posts...），已被 though 转折排除。", "listening_distractor"),
                                 ("Weekend-only morning shifts supporting senior staff", "录音明确指出该岗位严格执行周一至周五日间班，不涉及周末排班。", "listening_distractor"),
                                 ("Flexible remote hours worked mainly from home", "对话仅讨论了酒店现场白班与夜班的差异，从未提及居家远程办公。", "tfng_overinference"),
                             ],
@@ -774,7 +784,7 @@ UNIT_IL08: Dict[str, Any] = {
             "rightNoteZh": "笔尖悬停多等半拍，听到 oh sorry, I meant 立即划掉旧值 Tuesday，稳稳落笔 Thursday。",
             "speakRightText": "We scheduled the site inspection for Tuesday, oh sorry, I meant Thursday morning.",
         },
-        "cognitiveInsightZh": "装上三道干扰项过滤雷达：① 口误雷达（sorry / wait / or rather 划前留后）；② 时态雷达（审题锁 current/next，秒杀 used to/originally）；③ 协商雷达（单方提议不算数，同伴点头才落笔）。",
+        "cognitiveInsightZh": "装上三道干扰项过滤雷达：① 口误雷达（sorry / wait / or rather 划前留后）；② 时态雷达（审题锁 current/next，剔除 used to/originally）；③ 协商雷达（单方提议不算数，同伴点头才落笔）。",
         "entryQuickCheck": make_quick_check(
             "il08_s1_qc",
             "题干问 'Current grant priority: ______'，录音说：'Council grants used to fund sports stadiums, but now they prioritise rail links instead.' 应填？",
@@ -821,7 +831,7 @@ UNIT_IL08: Dict[str, Any] = {
                 "sliceId": "il08_sl2_tense_displacement",
                 "branchTag": "tense_displacement",
                 "badge": "排雷雷达 2",
-                "headlineZh": "时态老黄历掉包防线：审题圈时间锚点，秒杀 used to / originally / until last year",
+                "headlineZh": "时态老黄历掉包防线：审题圈时间锚点，过滤 used to / originally / until last year",
                 "explanationZh": "题干常暗藏 present / current / this autumn / new policy 等时间限定。录音会故意先铺陈 originally / previously / used to / up until May 的旧安排，再用 whereas now / currently / from next Monday 亮出真正符合题干时态的答案；反过来若题干问 previous / original，则必须抓旧不抓新！",
                 "formulaText": "题干问 Current/New -> 杀 used to / originally，留 currently / instead | 题干问 Original -> 反向抓旧值",
                 "contrastivePair": {
@@ -878,7 +888,7 @@ UNIT_IL08: Dict[str, Any] = {
             "revealTranscriptAtStep": 4,
             "title": "Part 2/3 校园艺术节筹备会：三大干扰项同场排雷慢镜头",
             "questionTypeLabel": "Note Completion (ONE WORD AND/OR A NUMBER)",
-            "contextPassageOrTranscript": "Organiser: Thanks for joining our autumn arts festival briefing, Liam. Let's confirm the headline jazz concert date first: we pencilled in the 16th of October, oh sorry, the hall was double-booked, so it's the 23rd of October now.\nLiam: Got that, the 23rd. Are we still setting up the ticket booth inside the Student Union foyer like last year?\nOrganiser: Up until last year we used the foyer, whereas this autumn we're placing the booth outside the theatre courtyard to avoid corridor queues.\nLiam: Smart move. Shall we hire external photographers to cover opening night?\nOrganiser: Actually, agency rates are far too steep; asking film-club volunteers to shoot the event keeps costs down.\nLiam: Fair point — let's ask the film club today.",
+            "contextPassageOrTranscript": "Organiser: Thanks for joining our autumn arts festival briefing, Liam. Let's confirm the headline jazz concert date first: we pencilled in the 16th of October, oh sorry, the hall was double-booked, so it's the 23rd of October now.\nLiam: Got that, the 23rd. Are we still setting up the ticket booth inside the Student Union foyer like last year?\nOrganiser: Well, up until last year we used the foyer, whereas this autumn we're placing the booth outside the theatre courtyard to avoid corridor queues.\nLiam: Smart move. Shall we hire external photographers to cover opening night?\nOrganiser: Actually, agency rates are far too steep; asking film-club volunteers to shoot the event keeps costs down.\nLiam: Fair point — let's ask the film club today.",
             "audioScript": [
                 {
                     "speaker": "A",
@@ -894,7 +904,7 @@ UNIT_IL08: Dict[str, Any] = {
                 },
                 {
                     "speaker": "A",
-                    "text": "Up until last year we used the foyer, whereas this autumn we're placing the booth outside the theatre courtyard to avoid corridor queues.",
+                    "text": "Well, up until last year we used the foyer, whereas this autumn we're placing the booth outside the theatre courtyard to avoid corridor queues.",
                     "accent": "en-GB",
                     "gender": "female",
                 },
@@ -918,22 +928,33 @@ UNIT_IL08: Dict[str, Any] = {
                 },
             ],
             "questionStem": "Autumn Arts Festival — Confirmed jazz concert date: (1) ____ October | This autumn's ticket booth location: theatre (2) ____ | Opening-night photography handled by: film-club (3) ____",
-            "answerSummaryZh": "(1) 23rd / 23（识别 oh sorry 撞期改口，舍弃 16th）；(2) courtyard（杀掉 Up until last year 的旧址 foyer，锁死 this autumn 新址）；(3) volunteers（否决高价外部摄影师提议，双方拍板电影社志愿者）。",
+            "answerSummaryZh": "(1) 23rd / 23（识别道歉撞期改口，舍弃 16th）；(2) courtyard（剔除截至去年旧址 foyer，锁死今秋新址）；(3) volunteers（否决高价外聘摄影师提议，拍板电影社志愿者）。",
             "steps": [
                 {
                     "stepId": "il08_we_st1",
-                    "stepBadge": "第 1 步 · 审题标出防坑锚点",
-                    "instructionZh": "开播前圈出三个抗干扰限定词：Confirmed（最终确认日期，防初定草稿）、This autumn's（今秋现行场地，防去年旧址）、handled by（最终拍板执行人，防单方提议）。",
+                    "stepBadge": "第 1 步 · 审题标锚点并盲听初判",
+                    "instructionZh": "先圈出题干三大防坑限定词（最终确认日期、今秋现行售票点、开幕摄影执行方），点击播放键无台词盲听全段筹备会，完成下方盲听初判后继续。",
                     "focusHighlights": [
                         {"text": "Confirmed jazz concert date", "role": "signal", "label": "防初拟改口陷阱"},
                         {"text": "This autumn's ticket booth", "role": "signal", "label": "锁死今秋现行时态"},
                         {"text": "film-club", "role": "object", "label": "空前定语锁人物复数"},
                     ],
+                    "stepQuickCheck": make_quick_check(
+                        "il08_we_st1_qc",
+                        "盲听艺术节筹备会后，哪组信息全部属于被推翻或否决的早鸟诱饵？",
+                        "十月中旬初拟日期、活动中心门厅旧址与外聘商业摄影师",
+                        [
+                            ("十月下旬改期后日期、剧院庭院外新亭与电影社拍摄志愿者", "这三项恰恰是经历改口、今昔对比与双人握手后敲定的有效终值。", "listening_distractor"),
+                            ("十月中旬初拟日期、剧院庭院外新亭与外聘商业摄影团队", "把今秋为避开走廊拥堵而新设的剧院庭院售票点误归入了作废诱饵。", "ielts:tense_trap"),
+                            ("十月下旬确认日期、活动中心门厅旧址与电影社拍摄志愿者", "活动中心门厅属截至去年沿用的旧址，其余两项均为现行有效决议。", "ielts:self_correction"),
+                        ],
+                        "三题依次触发场地撞期改日、去年旧址迁新址与否决高价外包三重雷达。",
+                    ),
                 },
                 {
                     "stepId": "il08_we_st2",
                     "stepBadge": "第 2 步 · 盲听捕捉三类切断路标",
-                    "instructionZh": "点击播放原音（台词保持遮蔽）：竖起耳朵依次捕捉 oh sorry（口误/变更）、whereas this autumn（时态切换）与 Actually... Fair point（否决与握手）。",
+                    "instructionZh": "重听三处转折听觉路标：首段因场地撞期发出的道歉改口信号、中段“截至去年 vs 今年秋季”的时态对比信号，以及末段因报价过高否决提议后的同伴点头认可。",
                     "focusHighlights": [
                         {"text": "Opening-night photography", "role": "subject", "label": "双人协商议题"},
                     ],
@@ -941,23 +962,22 @@ UNIT_IL08: Dict[str, Any] = {
                 {
                     "stepId": "il08_we_st3",
                     "stepBadge": "第 3 步 · 剥离三枚早鸟毒饵并快检",
-                    "instructionZh": "在揭晓台词前，主动清点刚刚擦肩而过的三枚早鸟诱饵（16th、foyer、external photographers），验证自己是否全部忍住没填。",
+                    "instructionZh": "在揭晓台词前逐一清点三枚早鸟诱饵（初拟旧日期、去年门厅旧址、外聘摄影提议），完成盲听快检。",
                     "eliminatedDistractors": [
-                        {"label": "16th October", "trapTypeZh": "场地撞期前初拟旧日期", "reasonZh": "pencilled in the 16th 紧接着被 oh sorry, the hall was double-booked 推翻。"},
-                        {"label": "foyer", "trapTypeZh": "去年历史场地老黄历", "reasonZh": "Up until last year 明确将其划归过去，今秋已迁至剧院庭院外。"},
-                        {"label": "external photographers", "trapTypeZh": "被同伴否决的高价提议", "reasonZh": "Liam 随口提议外聘摄影师，随即因机构报价太贵被负责人用 Actually 否决。"},
+                        {"label": "16th October", "trapTypeZh": "场地撞期前初拟旧日期", "reasonZh": "初拟的 16 日紧接着被道歉信号推翻，原因是礼堂场地出现了重复预订。"},
+                        {"label": "foyer", "trapTypeZh": "去年历史场地老黄历", "reasonZh": "学生活动中心门厅被划归为截至去年的旧安排，今秋已迁往剧院庭院外。"},
+                        {"label": "external photographers", "trapTypeZh": "被同伴否决的高价提议", "reasonZh": "外聘商业摄影师只是单方随口提议，随即因代理报价太高被负责人否决。"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il08_we_st3_qc",
                         "根据盲听到的筹备对话，今年秋季艺术节售票亭最终设在何处？",
-                        "Outside the theatre courtyard",
+                        "剧院庭院外侧空地",
                         [
-                            ("Inside the Student Union foyer", "这是 Up until last year 沿用的去年历史旧场地，今年为避免走廊排队已停用。", "ielts:tense_trap"),
-                            ("Inside the main concert hall lobby", "音乐厅只是因 10 月 16 日场地重复预订被提及，并非售票亭设置地点。", "listening_distractor"),
-                            ("Beside the campus film-club studio", "电影社是负责开幕之夜摄影的志愿者团队来源，与售票亭位置无关。", "listening_distractor"),
+                            ("学生活动中心门厅内", "这是截至去年沿用的历史旧场地，今秋为避免走廊排队拥堵已停用。", "ielts:tense_trap"),
+                            ("主礼堂室内前厅走廊", "礼堂只是因十月中旬档期重复预订被提及，并非售票亭设置位置。", "listening_distractor"),
+                            ("校园电影社排练室旁", "电影社是负责开幕之夜拍摄的志愿者来源，与售票亭位置无关。", "listening_distractor"),
                         ],
-                        "whereas this autumn 明确将今秋现行售票亭位置锁定在 outside the theatre courtyard。",
-                        speak_text="Up until last year we used the foyer, whereas this autumn we're placing the booth outside the theatre courtyard to avoid corridor queues.",
+                        "中段时态对比转折后，负责人明确将今秋现行售票亭设在剧院庭院外侧以避开室内排队。",
                     ),
                 },
                 {
@@ -1587,18 +1607,29 @@ UNIT_IL09: Dict[str, Any] = {
             "steps": [
                 {
                     "stepId": "il09_we_st1",
-                    "stepBadge": "第 1 步 · 读图锁罗盘与待标建筑",
-                    "instructionZh": "开播前先确认上北下南罗盘，按题号顺序默读三处待标建筑名称，做好以南侧大门为原点追踪三条路径的准备。",
+                    "stepBadge": "第 1 步 · 读图锁罗盘并盲听初判",
+                    "instructionZh": "先确认上北下南罗盘与三处待标建筑名，点击播放键无台词盲听 L4.1 真音频导游指路，完成下方盲听初判后再进入方位精拆。",
                     "focusHighlights": [
                         {"text": "Orchid House", "role": "object", "label": "第1处待标点"},
                         {"text": "Bamboo Tea Pavilion", "role": "object", "label": "第2处待标点"},
                         {"text": "Medicinal Herb Garden", "role": "object", "label": "第3处待标点"},
                     ],
+                    "stepQuickCheck": make_quick_check(
+                        "il09_we_st1_qc",
+                        "盲听植物园导览真音频后，导游定位三处建筑采用了哪组起点与路线？",
+                        "前台向东过工具房；前台正北过圆池；退回南门往西南走到底",
+                        [
+                            ("全程一笔画连走：工具房直接向北去茶亭，再由茶亭向西找药草园", "漏听了第二处重回前台出发、第三处退回南门主入口的两次复位口令。", "ielts:map_orientation"),
+                            ("紧挨前台西侧入口角；停在圆池南岸；由前台向东南穿礼品店", "误信游客开场猜测，且把越过圆池与回南门走西南角的方向全部听偏。", "ielts:map_orientation"),
+                            ("隔路正对工具房西侧；沿河湾向东拐；由北缘直穿草坪回南门", "首处是同侧紧邻工具房东界，后两处也与正北抵边、西南顶角不符。", "listening_distractor"),
+                        ],
+                        "抓住前台向东紧邻工具房、前台正北过圆池及回南门达西南角三条主线。",
+                    ),
                 },
                 {
                     "stepId": "il09_we_st2",
                     "stepBadge": "第 2 步 · 盲听真音频抓空间拓扑与原点复位",
-                    "instructionZh": "播放 L4.1 真音频（台词隐藏）：重点辨析导游如何从 Reception 引向东侧边界，以及第三题强制回南门的起点瞬移口令。",
+                    "instructionZh": "重听 L4.1 真音频方位信号：重点辨析导游如何从前台引向工具房隔壁的东侧边界，以及介绍第三处建筑前强制跳回南门起点的复位口令。",
                     "focusHighlights": [
                         {"text": "Riverside Gardens Map", "role": "subject", "label": "河畔植物园底图"},
                     ],
@@ -1606,21 +1637,21 @@ UNIT_IL09: Dict[str, Any] = {
                 {
                     "stepId": "il09_we_st3",
                     "stepBadge": "第 3 步 · 剔除游客猜测陷阱并快检",
-                    "instructionZh": "Part 2 双人导览中游客常先抛出近似猜测（near the Reception desk...），必须以导游给出的精确参照物与边界词落笔！",
+                    "instructionZh": "双人导览中游客常先抛出粗略方位猜测，必须以导游纠正后的精确参照物与边界词定案。",
                     "eliminatedDistractors": [
-                        {"label": "Reception 西侧空位", "trapTypeZh": "游客疑问句近似诱饵", "reasonZh": "游客猜测 near Reception 后，导游明确要求向东越过 Toolshed 抵东侧边界。"},
-                        {"label": "北侧茶亭原地往西找药草园", "trapTypeZh": "漏听原点复位信号", "reasonZh": "介绍 Medicinal Herb Garden 前导游发出 back at the Main Entrance 强制回南门指令。"},
+                        {"label": "Reception 西侧空位", "trapTypeZh": "游客疑问句近似诱饵", "reasonZh": "游客开场猜测是否靠近前台，导游随即引导视线向东越过工具房直抵东侧边界。"},
+                        {"label": "北侧茶亭原地往西找药草园", "trapTypeZh": "漏听原点复位信号", "reasonZh": "介绍药草园前导游发出了强制返回南侧主入口的原点复位指令，不能从北端原地横移。"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il09_we_st3_qc",
-                        "根据盲听到的 L4.1 真音频导游指路，第一处建筑 Orchid House 的精确空间坐标是？",
+                        "根据盲听到的 L4.1 真音频导游指路，第一处建筑兰花馆的精确空间坐标是？",
                         "前台向东越过工具房后紧贴东侧边界的位置",
                         [
-                            ("刚进南门紧挨着前台西侧的入口角落空位处", "这是游客开场猜测的粗略方位，忽略了导游 look east past the Toolshed 的向东推进指令。", "ielts:map_orientation"),
-                            ("从前台向正北穿过圆形水池直抵最北端边缘", "正北越过圆形水池抵园区北缘是第二题 Bamboo Tea Pavilion 的坐标。", "listening_distractor"),
-                            ("回到南门入口后沿南侧小径走到最西南顶角", "最西南顶角是第三题 Medicinal Herb Garden 的坐标，属于题号错位。", "listening_distractor"),
+                            ("刚进南门紧挨着前台西侧的入口角落空位处", "这是游客开场猜测的粗略方位，忽略了导游要求从前台向东越过工具房的推进指令。", "ielts:map_orientation"),
+                            ("从前台向正北穿过圆形水池直抵最北端边缘", "正北越过圆形水池直抵园区北缘是第二处竹茶亭的坐标。", "listening_distractor"),
+                            ("回到南门入口后沿南侧小径走到最西南顶角", "沿南侧小径走到最西南顶角是第三处药草园的坐标，属于题号错位。", "listening_distractor"),
                         ],
-                        "原音清晰指出 look east past the Toolshed: the glass Orchid House sits immediately adjacent to the Toolshed on the eastern boundary。",
+                        "导游明确指令从前台向东越过工具房，兰花馆同侧紧贴工具房并坐落在园区东侧边界上。",
                     ),
                 },
                 {
@@ -1705,7 +1736,7 @@ UNIT_IL09: Dict[str, Any] = {
                         },
                         {
                             "speaker": "A",
-                            "text": "People often think so, yet putting crowds beside the tower disturbed nesting birds. Instead, walk north to the junction where the boardwalk meets Willow Creek, and the Otter Viewing Screen stands directly opposite the Reed Bed Tower across the creek.",
+                            "text": "Well, people often think so, yet putting crowds beside the tower disturbed nesting birds. Instead, if you walk north to the junction where the boardwalk meets Willow Creek, you'll find the Otter Viewing Screen directly opposite the Reed Bed Tower across the creek.",
                             "accent": "en-GB",
                             "gender": "female",
                         },
@@ -2050,7 +2081,7 @@ UNIT_IL10: Dict[str, Any] = {
                 "branchTag": "table_coordinates",
                 "badge": "节奏机制 1",
                 "headlineZh": "表格填空横纵双坐标法：顶行表头锁词性量纲，左列旧信息当跳行报幕铃",
-                "explanationZh": "读表格题切忌按列竖读，必须严格顺着题号（1 -> 2 -> 3）横向扫行！先看顶行列标题（Fee / Maximum Dimension / Item Provided）锁定整列填金额、尺寸还是物品名词；再把每行左侧已印专名（如 Weekend Pottery / Timber Carving / Kiln Firing）圈作“报幕铃”——耳机一念左列词，定位瞬间完成！",
+                "explanationZh": "表格题须顺题号横向扫行：先看顶行列标题锁词性与量纲（金额/尺寸/物品），再把每行左列已印专名圈作原词报幕铃，耳机一念即定位。",
                 "formulaText": "纵列表头 = 词性与单位预判器 | 同行左列已知专名 = 100% 原词出场的音频报幕铃",
                 "contrastivePair": {
                     "wrongSentence": "Maximum width allowed: 40 cm cm (copied unit twice & missed row header 'Kiln Firing')",
@@ -2077,7 +2108,7 @@ UNIT_IL10: Dict[str, Any] = {
                 "branchTag": "flowchart_signposts",
                 "badge": "节奏机制 2",
                 "headlineZh": "工序流程图箭头节奏：抓推进路标词 + 听主动句还原被动槽位",
-                "explanationZh": "Part 2/3 工业回收或科研实验流程图每跨一个箭头 ↓，录音必抛工序路标：Once crushed... / In the subsequent stage... / Following filtration... / Prior to cardboard packaging...。同时注意卷面框图常浓缩为被动或名词短语（Broken ____ are removed），而录音常说主动句（Air jets eject broken ceramics）——填核心名词本身永不变形！",
+                "explanationZh": "流程图每跨箭头必有推进路标（Once / In the subsequent stage / Prior to）；卷面常缩为被动短语而录音说主动句，抓取核心名词原词填入即可。",
                 "formulaText": "箭头推进词 (Once / Subsequent / Prior to) + 主动宾语 -> 填入卷面被动主语/介词宾语原词",
                 "contrastivePair": {
                     "wrongSentence": "Step 1: remove broken eject (copied paraphrased verb instead of target plural noun!)",
@@ -2104,7 +2135,7 @@ UNIT_IL10: Dict[str, Any] = {
                 "branchTag": "outline_recovery",
                 "badge": "节奏机制 3",
                 "headlineZh": "大纲笔记层级锁位与 0.5 秒断尾自救铁律：双焦点视线永盯下一锚点",
-                "explanationZh": "Part 4 学术大纲填空靠加粗小标题（如 Harvesting / Lab Processing / Commercial Uses）切分节奏，主讲人换段必带 Turning now to... / Moving on to...。考场铁律：写当前空时必须用草写缩写（如 bro-），耳朵同步监听下一题的加粗小标题或左列已知词——一旦下一路标响起，0.5 秒内强制断尾跳行，留到停顿检查期再补齐剩余字母！",
+                "explanationZh": "大纲填空靠加粗小标题与换段口令（Turning now to / Moving on to）卡节奏：写当前空先记词根缩写，耳朵同步监听下一路标，路标一响 0.5 秒断尾跳行，停顿期再补全字母。",
                 "formulaText": "双焦点视线 = 70% 写当前词根速记 + 30% 盯下一题加粗路标 -> 路标一响立即跳行止损",
                 "contrastivePair": {
                     "wrongSentence": "卡在第1空苦想 ceramics 拼写长达5秒 -> 连丢后面 Step 2 与 Step 3 两道送分题",
@@ -2133,7 +2164,7 @@ UNIT_IL10: Dict[str, Any] = {
             "revealTranscriptAtStep": 4,
             "title": "Part 2/3 传统奶酪熟化工序图与品鉴预约表四步慢镜头",
             "questionTypeLabel": "Flow-chart & Table Completion (ONE WORD AND/OR A NUMBER)",
-            "contextPassageOrTranscript": "Guide: Before we enter the dairy cellar, let's check the three-stage cheese maturation chart on your clipboard.\nStudent: Step 1 says fresh curds are pressed into moulds. What happens in the subsequent stage?\nGuide: Once pressed, workers rub sea salt onto the rinds to draw out excess moisture before cellar storage.\nStudent: Got it — remove excess moisture. And on the visitor booking table below, what does the Tasting Cellar row require?\nGuide: Because the stone cellar stays at twelve degrees, guests must wear a clean cotton apron provided at the door, and group size is capped at 18 visitors per tour.",
+            "contextPassageOrTranscript": "Guide: Before we enter the dairy cellar, let's check the three-stage cheese maturation chart on your clipboard.\nStudent: Step 1 says fresh curds are pressed into moulds. What happens in the subsequent stage?\nGuide: Right, once they're pressed, workers rub sea salt onto the rinds to draw out excess moisture before cellar storage.\nStudent: Got it — remove excess moisture. And on the visitor booking table below, what does the Tasting Cellar row require?\nGuide: Well, because the stone cellar stays at twelve degrees, guests have to wear a clean cotton apron provided at the door, and group size is capped at 18 visitors per tour.",
             "audioScript": [
                 {
                     "speaker": "A",
@@ -2149,7 +2180,7 @@ UNIT_IL10: Dict[str, Any] = {
                 },
                 {
                     "speaker": "A",
-                    "text": "Once pressed, workers rub sea salt onto the rinds to draw out excess moisture before cellar storage.",
+                    "text": "Right, once they're pressed, workers rub sea salt onto the rinds to draw out excess moisture before cellar storage.",
                     "accent": "en-GB",
                     "gender": "female",
                 },
@@ -2161,28 +2192,39 @@ UNIT_IL10: Dict[str, Any] = {
                 },
                 {
                     "speaker": "A",
-                    "text": "Because the stone cellar stays at twelve degrees, guests must wear a clean cotton apron provided at the door, and group size is capped at 18 visitors per tour.",
+                    "text": "Well, because the stone cellar stays at twelve degrees, guests have to wear a clean cotton apron provided at the door, and group size is capped at 18 visitors per tour.",
                     "accent": "en-GB",
                     "gender": "female",
                 },
             ],
             "questionStem": "Cheese Maturation & Cellar Table — Step 2: Sea salt is applied to extract excess (1) ____ | Tasting Cellar Row — Protective item worn: cotton (2) ____ | Maximum group limit: (3) ____ visitors",
-            "answerSummaryZh": "(1) moisture（顺 subsequent stage / Once pressed 路标，对齐 draw out = extract，抓不可数名词 moisture）；(2) apron（顺 Tasting Cellar 报幕词跳表，锁定 cotton 修饰的单数衣物 apron）；(3) 18（排除地窖温度 12 度干扰，锁定 capped at 18 visitors，空后已印 visitors）。",
+            "answerSummaryZh": "(1) moisture（顺工序路标对齐 draw out = extract，抓不可数名词 moisture）；(2) apron（顺行标题跳表，抓 cotton 修饰的单数名词 apron）；(3) 18（排除恒温 12 度干扰，空后已印 visitors）。",
             "steps": [
                 {
                     "stepId": "il10_we_st1",
-                    "stepBadge": "第 1 步 · 横看表头与箭头预判槽位",
-                    "instructionZh": "开播前 10 秒预判：(1) extract excess ____ 锁定不可数物质名词；(2) cotton ____ 锁定单数穿戴物品；(3) ____ visitors 锁定纯人数上限数字（谨防温度/时间数字干扰）。",
+                    "stepBadge": "第 1 步 · 预判表头箭头并盲听初判",
+                    "instructionZh": "先扫读流程图谓语与表格列标题锚点（排湿不可数名词、棉质单数穿戴物、团队人数上限），点击播放键盲听全段对话，完成下方盲听初判后继续。",
                     "focusHighlights": [
                         {"text": "extract excess", "role": "verb", "label": "工序图谓语同义锚点"},
                         {"text": "Tasting Cellar Row", "role": "signal", "label": "跳表左列报幕铃"},
                         {"text": "Maximum group limit", "role": "object", "label": "人数上限列标题"},
                     ],
+                    "stepQuickCheck": make_quick_check(
+                        "il10_we_st1_qc",
+                        "盲听奶酪地窖导览后，流程图第二阶段与下方品鉴表给出了哪组事实？",
+                        "压模后擦海盐抽离多余水分；入窖穿门厅棉围裙且每团限十八人",
+                        [
+                            ("压模后直送十二度地窖风干；访客自备棉衣且每团最多接纳十二人", "漏了入窖前擦盐排湿，棉围裙由门口提供，且把十二度恒温错当人数。", "listening_distractor"),
+                            ("先用海盐浸泡鲜凝乳再压模；每团限十八人但无需穿戴防护物", "擦盐排湿在压模之后，且入窖必须穿戴门口提供的干净棉围裙。", "ielts:tense_trap"),
+                            ("压模后用暖风吹干多余盐分；地窖恒温十八度且每团限十二人", "排湿靠擦海盐而非暖风除盐，且把温度十二度与人数十八人对调。", "listening_distractor"),
+                        ],
+                        "顺推进词抓擦盐抽湿，跳表后过滤温度数字 12，锁定棉围裙与 18 人。",
+                    ),
                 },
                 {
                     "stepId": "il10_we_st2",
                     "stepBadge": "第 2 步 · 盲听抓工序推进词与跳表铃",
-                    "instructionZh": "播放音频（台词遮蔽）：紧跟 in the subsequent stage -> Once pressed 抓第 (1) 空，一听见 Tasting Cellar row 立刻把视线切入下方表格！",
+                    "instructionZh": "重听工序推进与跳表信号：紧跟学生追问“紧接着的下一阶段”及导游的“完成压模后”锁定第 (1) 空，一听见下方品鉴地窖行标题便立即把视线切入表格。",
                     "focusHighlights": [
                         {"text": "Protective item worn", "role": "object", "label": "穿戴防护物槽位"},
                     ],
@@ -2190,28 +2232,27 @@ UNIT_IL10: Dict[str, Any] = {
                 {
                     "stepId": "il10_we_st3",
                     "stepBadge": "第 3 步 · 识别主动变被动与数字干扰",
-                    "instructionZh": "核查第 (3) 空前是否差点误填了最先听到的数字 12，完成盲听抗干扰检验。",
+                    "instructionZh": "核查第 (3) 空前是否差点误填了最先听到的温度数字 12，并完成流程图排湿名词快检。",
                     "eliminatedDistractors": [
-                        {"label": "12", "trapTypeZh": "同句异类量纲数字陷阱", "reasonZh": "twelve degrees 是石砌酒窖恒温温度，并非团队人数上限（capped at 18）。"},
-                        {"label": "rinds", "trapTypeZh": "同句非目标宾语干扰", "reasonZh": "奶酪表皮 rinds 是涂抹海盐的附着位置，被抽离出去的物质是 excess moisture。"},
+                        {"label": "12", "trapTypeZh": "同句异类量纲数字陷阱", "reasonZh": "数字 12 修饰的是石砌地窖摄氏恒温度数，并非每团访客人数封顶上限 18。"},
+                        {"label": "rinds", "trapTypeZh": "同句非目标宾语干扰", "reasonZh": "奶酪表皮只是涂抹海盐的附着位置，海盐真正抽离出去的物质是多余水分。"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il10_we_st3_qc",
-                        "在刚刚盲听到的流程图 Step 2 中，卷面被动句 'Sea salt is applied to extract excess ____' 对应的原音表达与答案词是？",
-                        "draw out excess moisture -> 填 moisture",
+                        "在盲听到的流程图 Step 2 中，海盐涂抹到奶酪表皮后被抽离出去的物质（第 1 空）是？",
+                        "moisture",
                         [
-                            ("pressed into moulds -> 填 moulds", "这是 Step 1 压模工序的已知旧信息，并非 subsequent stage 的第二步动作。", "listening_distractor"),
-                            ("stays at twelve degrees -> 填 twelve", "这是下方品鉴酒窖表格里的温度背景说明，与流程图排湿工序无关。", "listening_distractor"),
-                            ("rub sea salt onto the rinds -> 填 rinds", "海盐涂在表皮 rinds 上是为了抽出多余水分，extract 对应短语动词 draw out。", "synonym_paraphrase"),
+                            ("moulds", "模具属于第一阶段挤压鲜凝乳的已知旧工序，并非第二阶段排出的物质。", "listening_distractor"),
+                            ("storage", "地窖储藏是排湿完成之后才进入的后续环节，并非被海盐抽离的成分。", "synonym_paraphrase"),
+                            ("visitors", "访客是下方品鉴预约表里的人数统计对象，与流程图排湿工序无关。", "listening_distractor"),
                         ],
-                        "原音主动句 workers rub sea salt... to draw out excess moisture 改写为卷面 Sea salt is applied to extract excess moisture -> moisture。",
-                        speak_text="Once pressed, workers rub sea salt onto the rinds to draw out excess moisture before cellar storage.",
+                        "导游用口语短语动词同义替换题干的 extract，紧跟“多余的”之后锁定不可数名词 moisture。",
                     ),
                 },
                 {
                     "stepId": "il10_we_st4",
                     "stepBadge": "第 4 步 · 解锁台词复盘节奏链",
-                    "instructionZh": "对照解锁台词，复盘流程图路标词（in the subsequent stage / Once pressed）、动词改写（draw out -> extract）及表格数字量纲核验（degrees vs visitors）。",
+                    "instructionZh": "对照解锁台词，复盘流程图路标词（in the subsequent stage / once they're pressed）、动词改写（draw out -> extract）及表格量纲核验（degrees vs visitors）。",
                     "focusHighlights": [
                         {"text": "in the subsequent stage", "role": "signal", "label": "跨箭头推进路标"},
                         {"text": "draw out excess moisture", "role": "verb", "label": "extract同义原词"},
@@ -2776,7 +2817,7 @@ UNIT_IL11: Dict[str, Any] = {
             "revealTranscriptAtStep": 4,
             "title": "Part 2 室内攀岩馆新会员须知：三类同义转换同场拆解慢镜头",
             "questionTypeLabel": "Note Completion (ONE WORD ONLY)",
-            "contextPassageOrTranscript": "Manager: Welcome to Summit Indoor Climbing Centre! Let's run through three key points on your newcomer sheet.\nVisitor: Thanks! First, I noticed Tuesday evening taster classes were moved to next week — was the main wall closed?\nManager: The wall itself is fine; we had to put Tuesday sessions back owing to a sudden shortage of qualified instructors.\nVisitor: Understood. Do first-time climbers have to pay extra to hire chalk bags and harnesses?\nManager: Harnesses cost three pounds, whereas chalk bags are completely free of charge on your opening visit. Just remember that safety rules strictly prohibit loose jewellery on the climbing mats while contractors refurbish our upstairs lockers.",
+            "contextPassageOrTranscript": "Manager: Welcome to Summit Indoor Climbing Centre! Let's run through three key points on your newcomer sheet.\nVisitor: Thanks! First, I noticed Tuesday evening taster classes were moved to next week — was the main wall closed?\nManager: Actually, the wall itself isn't closed; we've had to put Tuesday sessions back owing to a sudden shortage of qualified instructors.\nVisitor: Understood. Do first-time climbers have to pay extra to hire chalk bags and harnesses?\nManager: Well, harnesses cost three pounds, whereas chalk bags are completely free of charge on your opening visit. Just bear in mind that safety rules strictly prohibit loose jewellery on the climbing mats while contractors refurbish our upstairs lockers.",
             "audioScript": [
                 {
                     "speaker": "A",
@@ -2792,7 +2833,7 @@ UNIT_IL11: Dict[str, Any] = {
                 },
                 {
                     "speaker": "A",
-                    "text": "The wall itself is fine; we had to put Tuesday sessions back owing to a sudden shortage of qualified instructors.",
+                    "text": "Actually, the wall itself isn't closed; we've had to put Tuesday sessions back owing to a sudden shortage of qualified instructors.",
                     "accent": "en-GB",
                     "gender": "female",
                 },
@@ -2804,28 +2845,39 @@ UNIT_IL11: Dict[str, Any] = {
                 },
                 {
                     "speaker": "A",
-                    "text": "Harnesses cost three pounds, whereas chalk bags are completely free of charge on your opening visit. Just remember that safety rules strictly prohibit loose jewellery on the climbing mats while contractors refurbish our upstairs lockers.",
+                    "text": "Well, harnesses cost three pounds, whereas chalk bags are completely free of charge on your opening visit. Just bear in mind that safety rules strictly prohibit loose jewellery on the climbing mats while contractors refurbish our upstairs lockers.",
                     "accent": "en-GB",
                     "gender": "female",
                 },
             ],
             "questionStem": "Climbing Centre Notes — Tuesday classes postponed due to a lack of (1) ____ | Complimentary equipment on first visit: chalk (2) ____ | Strictly no loose (3) ____ allowed on climbing mats",
-            "answerSummaryZh": "(1) instructors（put... back 对齐 postponed，shortage of 对齐 lack of）；(2) bags（completely free of charge 长句释义对齐 Complimentary，题干已印 chalk）；(3) jewellery（strictly prohibit 极性压缩对齐 Strictly no... allowed，英式拼写 jewellery）。",
+            "answerSummaryZh": "(1) instructors（顺延原因对应缺乏持证教练）；(2) bags（首次零费用释义对齐 Complimentary，题干已印 chalk）；(3) jewellery（禁止动词极性压缩对齐 Strictly no... allowed，英式拼写 jewellery）。",
             "steps": [
                 {
                     "stepId": "il11_we_st1",
-                    "stepBadge": "第 1 步 · 审题激活三组替身雷达",
-                    "instructionZh": "开播前圈出题干三大高危改写词：postponed due to a lack of（预热 put back / shortage）、Complimentary（预热 free of charge）、Strictly no... allowed（预热 prohibit / ban）。",
+                    "stepBadge": "第 1 步 · 激活替身雷达并盲听初判",
+                    "instructionZh": "先扫读题干三处浓缩词（因缺乏而推迟、首次免费装备、严禁松散物品），点击播放键盲听全段攀岩馆介绍，完成下方盲听初判后再进入同义拆解。",
                     "focusHighlights": [
-                        {"text": "postponed due to a lack of", "role": "signal", "label": "预热shortage替身"},
-                        {"text": "Complimentary equipment", "role": "signal", "label": "预热free口语释义"},
-                        {"text": "Strictly no loose", "role": "signal", "label": "预热prohibit禁止动词"},
+                        {"text": "postponed due to a lack of", "role": "signal", "label": "预热短缺类替身"},
+                        {"text": "Complimentary equipment", "role": "signal", "label": "预热免费口语释义"},
+                        {"text": "Strictly no loose", "role": "signal", "label": "预热禁止类动词"},
                     ],
+                    "stepQuickCheck": make_quick_check(
+                        "il11_we_st1_qc",
+                        "盲听攀岩馆说明后，店长对周二课改期与首次装备收费给出了什么实情？",
+                        "岩壁完好，改期因教练突发短缺；安全带三镑而镁粉袋免费",
+                        [
+                            ("主岩壁随楼上储物柜一同翻修致改期；两件装备对新客全免费", "店长首句即澄清岩壁完好，翻修的是楼上储物柜，且安全带收三镑。", "listening_distractor"),
+                            ("因报名新手不足取消周二课；免费借安全带但须自购镁粉袋", "短缺的是持证教练而非学员，且两件装备的收费与免费关系被颠倒。", "synonym_paraphrase"),
+                            ("周二体验课照常开班未推迟；允许戴松散首饰踏上底层攀岩垫", "周二课已顺延至下周，且安全规章严禁戴松散首饰进入攀岩垫区。", "listening_distractor"),
+                        ],
+                        "排除岩壁关闭猜测，锁定教练短缺顺延、镁粉袋首次免费与禁戴松散首饰。",
+                    ),
                 },
                 {
                     "stepId": "il11_we_st2",
                     "stepBadge": "第 2 步 · 盲听抓口语释义后的真名词",
-                    "instructionZh": "播放音频（台词遮蔽）：切记被改写的是题干已知框架，真正要填进横线的依然是录音里紧跟在替身结构后面的原词名词！",
+                    "instructionZh": "重听三处同义换装：被改写的是题干外围结构（推迟/缺乏、免费提供、严禁携带），真正填入横线的依然是录音里紧跟在替身结构后的原词名词。",
                     "focusHighlights": [
                         {"text": "on climbing mats", "role": "object", "label": "垫区空间边界"},
                     ],
@@ -2833,9 +2885,9 @@ UNIT_IL11: Dict[str, Any] = {
                 {
                     "stepId": "il11_we_st3",
                     "stepBadge": "第 3 步 · 排除收费干扰项并快检",
-                    "instructionZh": "检查第 (2) 空是否排除了需付 3 英镑租金的安全带（harnesses），完成同义匹配盲检。",
+                    "instructionZh": "核查第 (2) 空是否剔除了需付三英镑租金的安全带，并完成第 (3) 空极性翻转拼写快检。",
                     "eliminatedDistractors": [
-                        {"label": "harnesses", "trapTypeZh": "收费装备并列干扰", "reasonZh": "Harnesses cost three pounds 需额外付费，并非 free of charge（= complimentary）的免费项目。"},
+                        {"label": "harnesses", "trapTypeZh": "收费装备并列干扰", "reasonZh": "安全带需支付三英镑租金，不属于首次到访分文不收的免费项目。"},
                         {"label": "lockers", "trapTypeZh": "句尾施工背景名词", "reasonZh": "楼上储物柜是承包商正在翻新的设施，并非攀岩垫上严禁佩戴的松散物品。"},
                     ],
                     "stepQuickCheck": make_quick_check(
@@ -2843,12 +2895,11 @@ UNIT_IL11: Dict[str, Any] = {
                         "根据盲听到的店长说明，题干第 (3) 空 'Strictly no loose ____ allowed on climbing mats' 应填入哪个英式标准拼写词？",
                         "jewellery",
                         [
-                            ("lockers", "储物柜是句尾 while 从句中正在翻修的楼上设施，并非禁止带入软垫区的随身物。", "listening_distractor"),
+                            ("lockers", "储物柜是句尾从句中正在翻修的楼上设施，并非禁止带入软垫区的随身物。", "listening_distractor"),
                             ("no jewellery", "重复写入否定词 no，忽略了题干横线前已印有 Strictly no 且字数限填一词。", "listening_wordlimit"),
                             ("harnesses", "安全带是攀岩必备付费租借护具，绝不可能是垫区严禁佩戴的违禁品。", "listening_distractor"),
                         ],
-                        "strictly prohibit loose jewellery 对齐 Strictly no loose ____ allowed，英式英语标准拼写为双 l 加 ery -> jewellery。",
-                        speak_text="Just remember that safety rules strictly prohibit loose jewellery on the climbing mats.",
+                        "录音中的“严格禁止”动词直接对冲卷面的 Strictly no... allowed，英式“珠宝首饰”拼为双 l 加 ery -> jewellery。",
                     ),
                 },
                 {
@@ -3335,13 +3386,13 @@ UNIT_IL12: Dict[str, Any] = {
                 "branchTag": "stem_scope_scan",
                 "badge": "单选破局 1",
                 "headlineZh": "黄金 30 秒极速划词法：题干锁死时间态度限定词，选项剥离公因式只划差异谓语",
-                "explanationZh": "30 秒读 5 道长单选的秘诀是“做减法”：① 题干只重圈时间、极值与主体限定词（initially vs next autumn / caught off guard / BOTH agree to prioritise）；② 若三个选项都包含 museum visitors 或 the sensors，这些重复名词毫无区分度绝不要划！只划每个选项独有的动词+形容词核心（masked calls vs refused permits vs exceeded grant）。",
+                "explanationZh": "30 秒读 5 道长单选重在做减法：① 题干只圈时间、极值与主体限定（next autumn / BOTH agree）；② 跳过各选项共有的重复主语，只划各自独有的差异谓语核。",
                 "formulaText": "30秒划词 = 题干 [时间/主体/极值限定] + 选项 [剥去共有名词后的差异谓语核]",
                 "contrastivePair": {
                     "wrongSentence": "把 A/B/C 三个十词长选项从头到尾逐字默读翻译 -> 刚读完第2题音频已经开播",
                     "wrongNoteZh": "在无区分度的共有背景词上耗尽了宝贵的 30 秒审题窗口。",
                     "rightSentence": "Instead of printing extra posters, fixing the audio guide app is our immediate priority.",
-                    "rightNoteZh": "题干圈死 immediate priority，听见 Instead of 秒杀印海报，直接锁定修导览软件。",
+                    "rightNoteZh": "题干圈死 immediate priority，听见 Instead of 排除印海报，直接锁定修导览软件。",
                     "speakRightText": "Instead of printing extra posters, fixing the audio guide app is our immediate priority.",
                 },
                 "microCheck": make_quick_check(
@@ -3362,7 +3413,7 @@ UNIT_IL12: Dict[str, Any] = {
                 "branchTag": "verbatim_bait_shield",
                 "badge": "单选破局 2",
                 "headlineZh": "原词重现毒饵防线：看穿 initially feared · stayed under grant · rather than 三大障眼法",
-                "explanationZh": "Part 2/3 单选题 90% 的错误选项都会在音频里被清清楚楚念出原词！考官用三层糖衣包裹毒饵：① 假担忧反转（We initially feared X, yet X beat forecasts -> 杀 X）；② 正常未超标说明（Permits arrived on time and batteries stayed well under our grant -> 杀无许可证/超预算两项）；③ 介词直接排除（Rather than hiring security or buying newspaper adverts -> 一次性双杀两项诱饵）！正解永远穿“同义改写”马甲出场。",
+                "explanationZh": "单选题九成错项都会原词重现，常见三层包装：① 假担忧反转（initially feared X, yet...）；② 正常未超标说明（stayed well under grant）；③ 否定介词双杀（Rather than A or B）。正解必经同义改写。",
                 "formulaText": "原词重现 + (initially feared / stayed within / rather than) = 必死毒饵 | 转折后同义换装 = 正解",
                 "contrastivePair": {
                     "wrongSentence": "听见 'newspaper adverts' 和 'extra security' 原词连报 -> 慌忙在 A 和 B 之间猜一个",
@@ -3389,7 +3440,7 @@ UNIT_IL12: Dict[str, Any] = {
                 "branchTag": "peer_veto_consensus",
                 "badge": "单选破局 3",
                 "headlineZh": "Part 3 学术双人单选：区分“导师延后项（can wait）”与“当下第一要务（tackle first）”",
-                "explanationZh": "Part 3 研讨单选常问 What do the students agree to prioritise before Friday?。对话固定套路：① 学生 A 提议先做甲（Shall we redraw our slide maps?）；② 学生 B 援引导师意见推迟甲（Actually, Dr Evans said slides can wait until Week Eight）并亮出真正火烧眉毛的乙（making sound files searchable is what we must tackle first）；③ 学生 A 拍板并顺手砍掉丙（Fair point... and leave interviews out altogether）。",
+                "explanationZh": "Part 3 优先级单选固定三拍：A 提议甲 -> B 引述导师意见延后甲（can wait until Week X）并亮出当务之急乙（tackle first） -> A 认可拍板并剔除丙（leave out altogether）。",
                 "formulaText": "can wait until Week X (延后诱饵) | leave Y out altogether (彻底剔除) | tackle first / immediate priority (正解)",
                 "contrastivePair": {
                     "wrongSentence": "听见 'presentation slides' 和 'Week Eight' -> 误把延后到第八周的任务当成本周五前第一要务",
@@ -3418,7 +3469,7 @@ UNIT_IL12: Dict[str, Any] = {
             "revealTranscriptAtStep": 4,
             "title": "Part 2/3 长选项单选解剖慢镜头：30 秒剥公因式 + 三重原词排雷",
             "questionTypeLabel": "Multiple Choice (Choose A, B or C)",
-            "contextPassageOrTranscript": "Interviewer: Joining us is Owen Price, coordinator of the City Observatory night tours. Owen, did cloudy winter skies hurt your booking numbers this season?\nOwen: We initially assumed winter cloud cover would scare families away, yet every Friday ticket sold out weeks ahead, and our rooftop telescopes operated without a single fault.\nInterviewer: So what actually created headaches for your staff on opening nights?\nOwen: Three tour coaches arrived simultaneously at seven o'clock, and our narrow spiral staircase simply couldn't move sixty guests up to the dome fast enough. Rather than employing extra ticket clerks or cutting group sizes next term, we're installing a timed lift pass system for staggered dome entry.",
+            "contextPassageOrTranscript": "Interviewer: Joining us is Owen Price, coordinator of the City Observatory night tours. Owen, did cloudy winter skies hurt your booking numbers this season?\nOwen: Right. We initially assumed winter cloud cover would scare families away, yet every Friday ticket sold out weeks ahead, and our rooftop telescopes operated without a single fault.\nInterviewer: So what actually created headaches for your staff on opening nights?\nOwen: Well, three tour coaches arrived simultaneously at seven o'clock, and our narrow spiral staircase simply couldn't move sixty guests up to the dome fast enough. Rather than employing extra ticket clerks or cutting group sizes next term, we're installing a timed lift pass system for staggered dome entry.",
             "audioScript": [
                 {
                     "speaker": "A",
@@ -3428,7 +3479,7 @@ UNIT_IL12: Dict[str, Any] = {
                 },
                 {
                     "speaker": "B",
-                    "text": "We initially assumed winter cloud cover would scare families away, yet every Friday ticket sold out weeks ahead, and our rooftop telescopes operated without a single fault.",
+                    "text": "Right. We initially assumed winter cloud cover would scare families away, yet every Friday ticket sold out weeks ahead, and our rooftop telescopes operated without a single fault.",
                     "accent": "en-GB",
                     "gender": "male",
                 },
@@ -3440,28 +3491,39 @@ UNIT_IL12: Dict[str, Any] = {
                 },
                 {
                     "speaker": "B",
-                    "text": "Three tour coaches arrived simultaneously at seven o'clock, and our narrow spiral staircase simply couldn't move sixty guests up to the dome fast enough. Rather than employing extra ticket clerks or cutting group sizes next term, we're installing a timed lift pass system for staggered dome entry.",
+                    "text": "Well, three tour coaches arrived simultaneously at seven o'clock, and our narrow spiral staircase simply couldn't move sixty guests up to the dome fast enough. Rather than employing extra ticket clerks or cutting group sizes next term, we're installing a timed lift pass system for staggered dome entry.",
                     "accent": "en-GB",
                     "gender": "male",
                 },
             ],
             "questionStem": "Q1: What unexpected difficulty did the observatory face on opening nights? [A: poor winter ticket sales | B: slow visitor access up to the dome | C: mechanical faults in rooftop telescopes] | Q2: What change is planned for next term?",
-            "answerSummaryZh": "Q1 选 B：淘汰 initially assumed 的假担忧 A（实际门票提前售罄）与 without a single fault 的零故障项 C，把 narrow spiral staircase couldn't move guests... fast enough 同义转换为 slow visitor access up to the dome；Q2：Rather than 双杀雇售票员与缩减团规模，锁定分时电梯通行证系统。",
+            "answerSummaryZh": "Q1 选 B：淘汰起初假担忧 A（门票实则提前售罄）与零故障项 C，把旋转楼梯通行过慢同义转换为 slow visitor access up to the dome；Q2：双杀增雇售票员与缩减团规模，锁定分时电梯通行证系统。",
             "steps": [
                 {
                     "stepId": "il12_we_st1",
-                    "stepBadge": "第 1 步 · 30 秒极速划出差异谓语核",
-                    "instructionZh": "开播前扫题干圈出 unexpected difficulty 与 planned for next term；快速对比 Q1 三个选项核心差异：poor sales vs slow access vs mechanical faults。",
+                    "stepBadge": "第 1 步 · 30 秒划词并盲听初判",
+                    "instructionZh": "先扫读题干限定词（出乎意料的真痛点、下学期改进计划）并剥离 Q1 选项差异核，点击播放键盲听整段访谈，完成下方盲听初判后继续。",
                     "focusHighlights": [
                         {"text": "unexpected difficulty", "role": "signal", "label": "Q1真痛点限定词"},
                         {"text": "slow visitor access up to the dome", "role": "object", "label": "通行瓶颈候选核"},
                         {"text": "planned for next term", "role": "signal", "label": "Q2下学期举措限定"},
                     ],
+                    "stepQuickCheck": make_quick_check(
+                        "il12_we_st1_qc",
+                        "盲听整段天文台夜游访谈后，哪两项表面被提及的字眼其实都是“运转良好或假担忧”的原词诱饵？",
+                        "担忧冬季阴天拖累周五票房与提及屋顶望远镜机械故障",
+                        [
+                            ("三辆大巴同时抵达引发楼梯拥堵与下学期启用分时电梯证", "楼梯通行过慢与启用分时电梯通行证恰恰分别是第一题的真痛点与第二题的真举措。", "listening_distractor"),
+                            ("周五夜间门票大量滞销积压与下学期增雇地面售票员岗位", "周五门票实则提前数周售罄，且增雇售票员被句首否定介词直接排除。", "listening_distractor"),
+                            ("屋顶望远镜频繁死机停摆与馆方计划拆改狭窄旋转楼梯", "望远镜全程零故障运转，且馆方是通过分时电梯通行证错峰入场而非拆改历史楼梯。", "tfng_overinference"),
+                        ],
+                        "识别前半段“起初以为阴天吓退家庭，实则周五票早早售罄且望远镜零故障”的双重护盾，锁定楼梯通行拥堵真痛点。",
+                    ),
                 },
                 {
                     "stepId": "il12_we_st2",
                     "stepBadge": "第 2 步 · 盲听识别假担忧与零故障护盾",
-                    "instructionZh": "播放原音（台词隐藏）：听见 cloud cover / ticket 与 rooftop telescopes 原词先后出现时，死盯它们前后的极性词是正面还是负面！",
+                    "instructionZh": "重听前半段两处原词护盾：当听到“冬季云层/门票”与“屋顶望远镜”字眼时，重点辨别它们前后的态度与结果极性词究竟是正面还是负面。",
                     "focusHighlights": [
                         {"text": "poor winter ticket sales", "role": "object", "label": "警惕假担忧包装"},
                         {"text": "mechanical faults in rooftop telescopes", "role": "object", "label": "警惕零故障反转"},
@@ -3469,23 +3531,22 @@ UNIT_IL12: Dict[str, Any] = {
                 },
                 {
                     "stepId": "il12_we_st3",
-                    "stepBadge": "第 3 步 · 处决 Rather than 双诱饵并快检",
-                    "instructionZh": "在揭晓台词前，检验自己是否用 Rather than 一刀砍掉了 Q2 的两项原词干扰，完成盲听单选定案。",
+                    "stepBadge": "第 3 步 · 处决双原词诱饵并快检",
+                    "instructionZh": "在揭晓台词前，检验自己是否借句首排除介词一刀砍掉了 Q2 的两项原词干扰，完成盲听单选定案。",
                     "eliminatedDistractors": [
-                        {"label": "A: poor winter ticket sales", "trapTypeZh": "initially assumed 假担忧反转", "reasonZh": "最初以为阴天影响客流，紧接着 yet every Friday ticket sold out 证明销量极佳。"},
-                        {"label": "C: mechanical faults in rooftop telescopes", "trapTypeZh": "原词配正面零故障否定", "reasonZh": "telescopes 原词虽现身，但谓语是 operated without a single fault（零故障）。"},
+                        {"label": "A: poor winter ticket sales", "trapTypeZh": "起初假担忧被实绩反转", "reasonZh": "主办方起初以为冬季多云影响客流，紧接着转折说明每周五门票均提前数周售罄。"},
+                        {"label": "C: mechanical faults in rooftop telescopes", "trapTypeZh": "原词配正面零故障否定", "reasonZh": "望远镜原词虽现身，但谓语明确指出其全程无任何故障顺畅运转。"},
                     ],
                     "stepQuickCheck": make_quick_check(
                         "il12_we_st3_qc",
                         "根据盲听到的最后一段话，天文台计划在下学期（next term）采取哪项改进措施？",
                         "Introducing timed lift passes to stagger dome entry",
                         [
-                            ("Employing additional ticket clerks at the ground entrance", "employing extra ticket clerks 紧跟在否定介词短语 Rather than 之后，已被直接排除。", "listening_distractor"),
-                            ("Reducing the maximum number of visitors in each coach group", "cutting group sizes 同样挂在 Rather than 排除清单内，并非采纳方案。", "listening_distractor"),
-                            ("Rebuilding the historic spiral staircase into a wider ramp", "狭窄旋转楼梯只是造成拥堵的原因现状，馆方选择启用分时电梯通行证而非拆改楼梯。", "tfng_overinference"),
+                            ("Employing additional ticket clerks at the ground entrance", "增雇地面售票员紧跟在“与其……不如”否定排除结构之后，已被直接舍弃。", "listening_distractor"),
+                            ("Reducing the maximum number of visitors in each coach group", "缩减单团人数同样挂在句首否定排除清单内，并非采纳方案。", "listening_distractor"),
+                            ("Rebuilding the historic spiral staircase into a wider ramp", "狭窄旋转楼梯只是造成拥堵的现状原因，馆方选择启用分时电梯证而非拆改楼梯。", "tfng_overinference"),
                         ],
-                        "Rather than 双杀增雇售票员与缩减团队人数两枚原词诱饵，锁定 installing a timed lift pass system for staggered dome entry。",
-                        speak_text="Rather than employing extra ticket clerks or cutting group sizes next term, we're installing a timed lift pass system for staggered dome entry.",
+                        "句首排除介词一次性双杀增雇售票员与缩减团人数两枚原词诱饵，锁定安装分时电梯通行证错峰登顶方案。",
                     ),
                 },
                 {
@@ -3634,7 +3695,7 @@ UNIT_IL12: Dict[str, Any] = {
                                 {
                                     "optionIndex": 2,
                                     "errorTag": "listening_distractor",
-                                    "diagnosisZh": "盲抓 sonar touchscreens 原词，漏听了谓语 ran flawlessly（运行完美无瑕，并未死机崩溃）。",
+                                    "diagnosisZh": "盲抓 sonar touchscreens 原词，漏听了谓语 ran flawlessly（全程零故障顺畅运行，并未死机崩溃）。",
                                 },
                             ],
                         },
@@ -3746,7 +3807,7 @@ UNIT_IL12: Dict[str, Any] = {
                             "prompt": "Why did Hannah and Marcus decide against placing microphones under road bridges?",
                             "options": [
                                 "Heavy lorry vibrations masked high-frequency bat echolocation calls.",
-                                "Municipal highway officers refused to issue overnight access permits.",
+                                "Municipal highway officers refused to issue night-time bridge permits.",
                                 "Waterproof battery packs exceeded their departmental equipment grant.",
                             ],
                             "correctIndex": 0,
@@ -3755,7 +3816,7 @@ UNIT_IL12: Dict[str, Any] = {
                                 {
                                     "optionIndex": 1,
                                     "errorTag": "listening_distractor",
-                                    "diagnosisZh": "盲抓 overnight permits 原词，忽略了 already sent through 与 Good news 确认许可早已顺利批出。",
+                                    "diagnosisZh": "盲抓 highway office... permits 原词，忽略了 already sent through 与 Good news 确认夜间许可早已顺利批出。",
                                 },
                                 {
                                     "optionIndex": 2,

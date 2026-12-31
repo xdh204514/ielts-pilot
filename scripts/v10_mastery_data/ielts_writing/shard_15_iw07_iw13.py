@@ -10,7 +10,7 @@ Units Covered (`IW07` .. `IW13`):
   - IW09: Task 2 双边讨论类（Discuss Both Views & Own Opinion）：客观归因与第三问显性落锤
   - IW10: Task 2 利弊权衡类（Advantages Outweigh Disadvantages）：复数覆盖与显式称重机制
   - IW11: Task 2 报告与混合双问类（纯客观 Causes & Solutions vs 半主观 Two-Part Questions）
-  - IW12: Task 2 十大高频母题底层逻辑核与高分学术词伙迁移网（告别万能空话模板）
+  - IW12: Task 2 十大高频母题底层逻辑核与高分学术词伙迁移网（告别空洞套话模板）
   - IW13: 雅思写作 60 分钟配速战略与交卷前 180 秒五大语法硬伤排雷闭环
 """
 
@@ -140,20 +140,20 @@ def make_dictogloss(
 # =============================================================================
 
 _IW07_BEFORE = (
-    "Online university courses are very beneficial for modern adults. Because online learning is super "
-    "convenient and good for busy people, many workers like it very much. For example, my uncle Jack "
-    "studied accounting online at home and passed his exam easily, and an Oxford survey proves 89.6% of "
-    "students love online classes. Therefore, online education is really great."
+    "Online university courses are very beneficial for busy working adults. Because online classes are "
+    "convenient and flexible, many full-time workers like studying at home after work. For example, my "
+    "friend Lisa is a hospital nurse who took evening management classes online, and an Oxford survey "
+    "shows 89.6% of nurses love online courses. Therefore, online university learning helps working "
+    "adults improve their careers."
 )
 
 _IW07_AFTER = (
-    "Asynchronous university programmes widen access to higher education for working adults who face rigid "
-    "employment schedules. Because recorded lectures and modular assessments eliminate fixed commuting hours, "
-    "mid-career employees can acquire accredited qualifications without forfeiting their household income. "
-    "Take hospital nurses pursuing postgraduate healthcare management modules as an illustration: flexible "
-    "evening seminars enable them to upgrade clinical leadership skills alongside shift duties. Consequently, "
-    "digital delivery removes geographical and temporal barriers that previously excluded mature learners from "
-    "continuous professional development."
+    "Flexible online degree courses widen access to higher education for working adults facing strict "
+    "shift schedules. Because recorded lectures and modular tests remove daily travel time, full-time "
+    "workers can earn formal degrees without giving up their regular pay. Take hospital nurses enrolled "
+    "in evening health-management modules: flexible online seminars let them build clinical leadership "
+    "skills alongside busy ward shifts. Consequently, digital course delivery removes time and location "
+    "barriers that once kept working adults from steady career growth."
 )
 
 IW07: Dict[str, Any] = {
@@ -190,8 +190,8 @@ IW07: Dict[str, Any] = {
                     "ielts:task2_causal_chain",
                 ),
                 (
-                    "举出自己表哥每天坚持坐地铁上下班之后在半年内体重减轻五公斤的亲身经历来增强说服力",
-                    "跳过机制直接抛无法核实的私人亲属故事，缺乏社会普遍代表性且语域过于口语化。",
+                    "单列一句个人日常通勤感受，声称自己坐地铁时可以在车厢里听音乐放松心情所以觉得公交很好",
+                    "跳过公共卫生传导机制直接抛个人主观乘车感受，缺乏社会普遍代表性且未解释健康改善原理。",
                     "ielts:task2_fake_anecdote",
                 ),
                 (
@@ -229,9 +229,9 @@ IW07: Dict[str, Any] = {
                             "ielts:task2_causal_chain",
                         ),
                         (
-                            "My younger brother stopped buying cola at the corner shop after prices went up last summer and became much healthier.",
-                            "误用家庭成员偶发个案替代价格弹性普遍机制，不符合学术议论文客观推演要求。",
-                            "ielts:task2_fake_anecdote",
+                            "Many young teenagers enjoy drinking sweet fizzy beverages at parties, so high sugar intake remains common in cities.",
+                            "仅平铺陈述青少年聚会爱喝甜饮料的背景现象，未能拆解税收涨价如何抑制冲动购买的传导链。",
+                            "ielts:task2_causal_chain",
                         ),
                         (
                             "According to a famous nutrition study published recently, ninety-one percent of obese children drink sweet soda daily.",
@@ -261,8 +261,8 @@ IW07: Dict[str, Any] = {
                     "In pedestrianised shopping districts, safer pavements encourage families to linger at cafes and browse local shops.",
                     [
                         (
-                            "For example, my aunt opened a small bakery on a car-free street last year and earned twice as much profit every week.",
-                            "以私人亲戚开面包店的个体经历充当证据，无法代表城市商业街区的整体客流规律。",
+                            "For example, I personally walked down a car-free street during my holiday last month and bought coffee at a quiet bakery.",
+                            "以第一人称偶发逛街买咖啡的个人经历充当论据，无法证明无车街区对整体实体商业营收的普遍拉动机制。",
                             "ielts:task2_fake_anecdote",
                         ),
                         (
@@ -303,9 +303,9 @@ IW07: Dict[str, Any] = {
                             "ielts:task2_linkback",
                         ),
                         (
-                            "In conclusion, my mother also agrees that large companies should pay female workers extra money every month.",
-                            "段尾乱用全文总结词 In conclusion 且混入母亲个人看法，严重破坏学术段落收束语域。",
-                            "ielts:task2_fake_anecdote",
+                            "In conclusion, every private company should pay identical salaries to all staff regardless of their job duties or seniority.",
+                            "段尾误用全文总结词 In conclusion，且滑向“不论岗位资历一律同酬”的失真主张，偏离了薪酬透明化监督机制。",
+                            "ielts:task2_linkback",
                         ),
                         (
                             "To sum up, workplace gender inequality remains a very serious social problem across many countries around the globe.",
@@ -319,9 +319,9 @@ IW07: Dict[str, Any] = {
         ],
         "beforeAfterCritique": {
             "critiqueId": "iw07_bac_causal",
-            "title": "成人在线高等教育主体段：从“车轱辘口号+我二舅故事”到四步因果闭环",
+            "title": "成人在线高等教育主体段：从“车轱辘口号+护理朋友私例”到四步因果闭环",
             "promptContextZh": "真题靶向：Some people think online university courses can expand educational opportunities for working adults. To what extent do you agree?（拆解正面论证主体段）",
-            "beforeLabel": "Band 5.5 循环口号 + 私人故事原稿",
+            "beforeLabel": "Band 5.5 循环口号 + 私人个案原稿",
             "draftBefore": _IW07_BEFORE,
             "afterLabel": "Band 7.5 四步机制推导 + 群体实证升格稿",
             "draftAfter": _IW07_AFTER,
@@ -330,41 +330,41 @@ IW07: Dict[str, Any] = {
                     "iw07_sp1",
                     _IW07_BEFORE,
                     _IW07_AFTER,
-                    "Online university courses are very beneficial for modern adults.",
-                    "Asynchronous university programmes widen access to higher education for working adults who face rigid employment schedules.",
+                    "Online university courses are very beneficial for busy working adults.",
+                    "Flexible online degree courses widen access to higher education for working adults facing strict shift schedules.",
                     "TR 论点精度升格",
                     "very beneficial 过于空泛笼统，未界定网课究竟解决了在职成年人的哪类现实痛点。",
-                    "将网课具象化为 Asynchronous university programmes，直接点明打破“固定工作班次限制”的核心诉求。",
+                    "将论点具象化为 widen access to higher education，直接点明打破“固定轮班时间限制（strict shift schedules）”的核心诉求。",
                 ),
                 make_surgery_point(
                     "iw07_sp2",
                     _IW07_BEFORE,
                     _IW07_AFTER,
-                    "Because online learning is super convenient and good for busy people, many workers like it very much.",
-                    "Because recorded lectures and modular assessments eliminate fixed commuting hours, mid-career employees can acquire accredited qualifications without forfeiting their household income.",
+                    "Because online classes are convenient and flexible, many full-time workers like studying at home after work.",
+                    "Because recorded lectures and modular tests remove daily travel time, full-time workers can earn formal degrees without giving up their regular pay.",
                     "TR 机制齿轮补全",
-                    "用 super convenient and good 重复首句 beneficial，而且用口语词 super / like it very much 拉低学术语域。",
-                    "拆解“录播课与模块化考核免除固定通勤 → 在职者无需放弃家庭收入即可考取认证学位”的经济与时间传导链。",
+                    "用 convenient and flexible 同义重复首句 beneficial，并以口语词 like studying at home 停留于表象而未拆解时间与收入机制。",
+                    "拆解“录播课与模块化考核免除每日通勤耗时 → 全职员工无需放弃固定薪资即可修读正式学位”的经济与时间传导链。",
                 ),
                 make_surgery_point(
                     "iw07_sp3",
                     _IW07_BEFORE,
                     _IW07_AFTER,
-                    "my uncle Jack studied accounting online at home and passed his exam easily, and an Oxford survey proves 89.6% of students love online classes.",
-                    "Take hospital nurses pursuing postgraduate healthcare management modules as an illustration: flexible evening seminars enable them to upgrade clinical leadership skills alongside shift duties.",
-                    "TR 去私人化群体实证",
-                    "堆砌“我二舅考会计”私人轶事与捏造的“牛津调查 89.6%”，在考官眼中属于低幼失真的背诵套路。",
-                    "替换为“倒班医院护士利用晚间弹性研讨课进修医疗管理”的职业群体场景，真实可信且高度契合在职痛点。",
+                    "For example, my friend Lisa is a hospital nurse who took evening management classes online, and an Oxford survey shows 89.6% of nurses love online courses.",
+                    "Take hospital nurses enrolled in evening health-management modules: flexible online seminars let them build clinical leadership skills alongside busy ward shifts.",
+                    "TR 同群体去私人化升格",
+                    "虽然选对了“医院护士进修晚间管理课”切口，但写成私人朋友 Lisa 个案加编造的“牛津调查 89.6%”，拉低学术普遍性与可信度。",
+                    "保留同一医院护理群体与晚间管理课程场景，褪去私人姓名与假数据，泛化为“轮班护士借弹性线上研讨课提升临床管理能力”的普遍行业实证。",
                 ),
                 make_surgery_point(
                     "iw07_sp4",
                     _IW07_BEFORE,
                     _IW07_AFTER,
-                    "Therefore, online education is really great.",
-                    "Consequently, digital delivery removes geographical and temporal barriers that previously excluded mature learners from continuous professional development.",
+                    "Therefore, online university learning helps working adults improve their careers.",
+                    "Consequently, digital course delivery removes time and location barriers that once kept working adults from steady career growth.",
                     "CC + TR 段尾回环",
-                    "结尾 really great 属于无效感叹口号，完全没有总结前文推演出的教育机会扩展机制。",
-                    "提炼 removes geographical and temporal barriers，精准回扣题干“为在职成年人拓宽深造机会”的核心命题。",
+                    "结尾仅泛泛重复 helps working adults improve their careers，未提炼前文推演出的深层结构性机制。",
+                    "提炼 removes time and location barriers，精准回扣题干“为在职成年人拓宽高等教育与职业发展机会”的核心命题。",
                 ),
             ],
             "reusableChunks": [
@@ -375,16 +375,16 @@ IW07: Dict[str, Any] = {
                     "exampleZh": "公办夜校为工业地区的轮班工人拓宽了接受高等教育的渠道。",
                 },
                 {
-                    "phrase": "without forfeiting their household income",
-                    "zh": "无需牺牲其家庭收入",
-                    "exampleEn": "Part-time vocational diplomas allow parents to retrain without forfeiting their household income.",
-                    "exampleZh": "非全日制职业文凭让父母能够在无需牺牲家庭收入的前提下接受再培训。",
+                    "phrase": "without giving up their regular pay",
+                    "zh": "无需放弃其固定薪资收入",
+                    "exampleEn": "Part-time vocational diplomas allow parents to retrain without giving up their regular pay.",
+                    "exampleZh": "非全日制职业文凭让父母能够在无需放弃固定薪资收入的前提下接受再培训。",
                 },
                 {
-                    "phrase": "removes geographical and temporal barriers",
-                    "zh": "消除地域与时间双重壁垒",
-                    "exampleEn": "Cloud-based academic archiving removes geographical and temporal barriers for researchers in remote provinces.",
-                    "exampleZh": "云端学术文献库为偏远省份的研究人员消除了地域与时间双重壁垒。",
+                    "phrase": "removes time and location barriers",
+                    "zh": "消除时间与地域双重壁垒",
+                    "exampleEn": "Cloud-based academic archiving removes time and location barriers for researchers in remote provinces.",
+                    "exampleZh": "云端学术文献库为偏远省份的研究人员消除了时间与地域双重壁垒。",
                 },
             ],
         },
@@ -416,9 +416,9 @@ IW07: Dict[str, Any] = {
                                     "ielts:task2_causal_chain",
                                 ),
                                 (
-                                    "Urban green belts should be built everywhere because my grandfather enjoys walking his dog under big trees every morning.",
-                                    "将市政绿地规划的公共论证矮化为祖父遛狗的家庭日常琐事，缺乏宏观因果说服力。",
-                                    "ielts:task2_fake_anecdote",
+                                    "Urban green belts should be expanded rapidly because many city residents enjoy relaxing in pleasant outdoor parks at weekends.",
+                                    "仅陈述市民周末喜欢逛公园的表层偏好，完全没有拆解城市绿带缓解夏季热岛效应的生态降温机理。",
+                                    "ielts:task2_causal_chain",
                                 ),
                             ],
                             "点明“树冠吸收太阳辐射并为街道降温”的物理降温传导链，其余三项分别为同义循环与私人琐事。",
@@ -436,7 +436,7 @@ IW07: Dict[str, Any] = {
                     "例如，缺乏受保护非机动车道的郊区通勤族往往被迫继续驾驶私家车上下班。",
                     [
                         "To illustrate,",
-                        "my neighbour Aunt Mary tried riding her pink bike once and",
+                        "I personally tried cycling along a busy city road once and",
                         "felt terrified of heavy lorries,",
                         "forcing suburban commuters without protected cycle lanes",
                         "to remain dependent on private cars.",
@@ -445,13 +445,13 @@ IW07: Dict[str, Any] = {
                     "suburban office workers facing fast arterial roads often",
                     [
                         (
-                            "a secret Harvard transport poll claims 93.8% of cyclists",
-                            "编造精确到小数点的虚假名校民调，违背学术诚信且缺乏机制解释力。",
+                            "a recent transport poll claims 93.8% of daily cyclists",
+                            "编造精确到小数点的虚假交通民调，违背学术实证规范且缺乏路况机制解释力。",
                             "ielts:task2_fake_anecdote",
                         ),
                         (
-                            "I personally rode my mountain bicycle to school yesterday and",
-                            "依然停留在第一人称私人偶发经历，且与后半句一般现在时群体主语语法断裂。",
+                            "personally I feel riding a bicycle in heavy city traffic and",
+                            "仍停留在第一人称主观感受视角，且后接 felt 造成谓语语法结构断裂。",
                             "ielts:task2_fake_anecdote",
                         ),
                         (
@@ -461,8 +461,8 @@ IW07: Dict[str, Any] = {
                         ),
                     ],
                     "To illustrate, suburban office workers facing fast arterial roads often feel terrified of heavy lorries, forcing commuters without protected cycle lanes to remain dependent on private cars.",
-                    "剔除“邻居玛丽阿姨骑粉色自行车”的私人故事，升级为“面临快速主干道的郊区上班族”普遍群体切面。",
-                    grammar_hint="定位句中拉低学术语域的私人亲戚轶事片段，将其替换为具有普遍代表性的通勤群体名词短语。",
+                    "剔除第一人称单次骑行受惊的私人经历，升级为“面临快速主干道的郊区上班族”普遍通勤群体切面。",
+                    grammar_hint="定位句中拉低学术普遍性的第一人称偶发经历片段，将其替换为具有代表性的通勤群体名词短语。",
                     error_tag="ielts:task2_fake_anecdote",
                 ),
             },
@@ -486,8 +486,8 @@ IW07: Dict[str, Any] = {
                                     "ielts:task2_linkback",
                                 ),
                                 (
-                                    "In conclusion, national governments must build ten new science museums in every small town across the country immediately.",
-                                    "段尾突然偏离“现有博物馆是否免费”的原题，滑向“每镇新建十座博物馆”的极端越界建议。",
+                                    "In conclusion, national governments should spend more money renovating historic museum buildings across major tourist cities.",
+                                    "段尾误用全文总结词，且突然偏离“现有博物馆是否免费开放”的原题，滑向“拨款翻修建筑”的越界建议。",
                                     "ielts:task2_linkback",
                                 ),
                                 (
@@ -529,9 +529,9 @@ IW07: Dict[str, Any] = {
                             "core:verb_valency",
                         ),
                         (
-                            "For example, my classmate Tom runs around the playground every afternoon",
-                            "不仅切断了因果机制解释，还倒退回毫无普遍说服力的私人同学轶事。",
-                            "ielts:task2_fake_anecdote",
+                            "Therefore, secondary schools offer sports lessons on outdoor playgrounds",
+                            "误把本该解释生理原因的机制句改成了结果句，且与后文 and relieves 单数并列谓语主谓失配。",
+                            "ielts:task2_causal_chain",
                         ),
                     ],
                     "Retaining physical education within secondary curricula sharpens classroom concentration. This is because regular aerobic exercise boosts cerebral blood flow and relieves accumulated academic stress.",
@@ -567,7 +567,7 @@ IW07: Dict[str, Any] = {
                     "例如，实行弹性居家办公的软件研发企业普遍录得了更低的年度员工离职率与办公场地租金支出。",
                     [
                         "For instance,",
-                        "a secret United Nations study proves 91.73% of bosses love home working,",
+                        "a recent global survey claims 91.7% of company managers prefer home working,",
                         "as software firms adopting hybrid schedules consistently report",
                         "lower annual staff attrition and reduced office rental overheads.",
                     ],
@@ -575,14 +575,14 @@ IW07: Dict[str, Any] = {
                     "across the technology sector, empirical workplace audits indicate that",
                     [
                         (
-                            "my elder sister works in a large computer company and told me yesterday that",
-                            "把伪造数据换成了“我姐姐告诉我”的私人传闻，同样违背学术实证规范。",
+                            "from my own personal experience working in a local office last summer,",
+                            "退回第一人称短期个人办公经历，且介词短语无法合法统领后方 as 引导的行业普遍观察。",
                             "ielts:task2_fake_anecdote",
                         ),
                         (
-                            "everyone living in modern society knows a hundred percent without doubt that",
-                            "everyone knows a hundred percent 属于武断口语绝对化表达，毫无学术严谨性。",
-                            "ielts:task2_fake_anecdote",
+                            "it is universally undeniable without any exception across all industries that",
+                            "滥用空洞绝对化套话（universally undeniable without any exception），违背实证审慎语域。",
+                            "ielts:task2_cliche_template",
                         ),
                         (
                             "across the technology sector, empirical workplace audits indicates clearly",
@@ -591,7 +591,7 @@ IW07: Dict[str, Any] = {
                         ),
                     ],
                     "For instance, across the technology sector, empirical workplace audits indicate that software firms adopting hybrid schedules consistently report lower annual staff attrition and reduced office rental overheads.",
-                    "用行业层面的经验观察框架（across the technology sector...）替代一眼假的“联合国秘密调查 91.73%”。",
+                    "用行业层面的经验观察框架（across the technology sector...）替代失真的伪造精确小数调查。",
                     grammar_hint="检查例证开头是否使用了考官深恶痛绝的伪造精确百分比调查，将其替换为稳健的行业观察引导语。",
                     error_tag="ielts:task2_fake_anecdote",
                 ),
@@ -652,7 +652,7 @@ IW07: Dict[str, Any] = {
                     "mustUse": ["consequently", "alleviate"],
                     "minWords": 80,
                     "maxWords": 120,
-                    "modelParagraph": "Allocating municipal budgets to neighbourhood parks and community sports centres substantially reduces long-term public healthcare expenditure. This is because accessible green spaces and affordable courts remove financial and distance barriers that deter sedentary office workers from exercising regularly. Take densely populated apartment districts as a practical illustration: illuminated evening jogging tracks and public badminton halls enable salaried employees and retired residents alike to maintain cardiovascular fitness and alleviate chronic psychological stress near home. Consequently, preventative investment in local recreational infrastructure cultivates healthier urban populations while easing the fiscal burden on state hospitals.",
+                    "modelParagraph": "Allocating municipal budgets to neighbourhood parks and community sports centres substantially reduces long-term public healthcare spending. This is because accessible green spaces and affordable courts remove financial and distance barriers that deter sedentary office workers from exercising regularly. Take densely populated apartment districts as a practical illustration: illuminated evening jogging tracks and public badminton halls enable salaried employees and retired residents alike to maintain cardiovascular fitness and alleviate chronic psychological stress near home. Consequently, preventative investment in local sports facilities fosters healthier urban communities while easing the fiscal burden on state hospitals.",
                     "checklist": [
                         "首句直接亮明分论点（如降低公共医疗负担/提升居民身心健康），无空洞铺垫",
                         "第二句用 This is because / By + V-ing 拆出“消除场地与费用门槛 → 增加规律运动”的传导机制",
@@ -684,8 +684,8 @@ IW07: Dict[str, Any] = {
                         "This is because balanced midday nutrition stabilises blood glucose, helping pupils focus in afternoon classes.",
                         [
                             (
-                                "Because free lunches are very delicious and beneficial, poor children love eating at school cafeterias every single day.",
-                                "用 delicious / beneficial 肤浅重复好感，未能解释营养摄入通向学业表现提升的生理与认知传导机制。",
+                                "This is because free school meals are nutritious and helpful, so pupils from low-income families enjoy eating lunch at school.",
+                                "仅用 nutritious / helpful 肤浅复述好感，未能解释营养摄入通向学业表现提升的生理与认知传导机制。",
                                 "ielts:task2_causal_chain",
                             ),
                             (
@@ -694,8 +694,8 @@ IW07: Dict[str, Any] = {
                                 "core:sentence_fragment",
                             ),
                             (
-                                "For example, my nephew ate free beef noodles at his primary school and scored full marks in mathematics last week.",
-                                "跳过机制解释直接抛出毫无普遍代表性的私人亲戚考满分故事，逻辑跳跃且语域低幼。",
+                                "For example, I remember feeling hungry during afternoon lessons at primary school whenever I skipped breakfast at home.",
+                                "跳过机制拆解直接切入第一人称童年挨饿回忆，既偏离免费午餐政策又缺乏普遍学术代表性。",
                                 "ielts:task2_fake_anecdote",
                             ),
                         ],
@@ -714,13 +714,13 @@ IW07: Dict[str, Any] = {
                                 "ielts:task2_fake_anecdote",
                             ),
                             (
-                                "因为这句话没有在句首堆砌 Firstly, Moreover, In a nutshell 等高分万能模板连接词来装饰句型",
-                                "机械堆砌模板连接词无法弥补论证机制空洞，反而会因人工痕迹过重在 CC 项受罚。",
+                                "因为这句话没有在句首堆砌 Firstly, Moreover, Furthermore 等高频过渡套话连接词来装饰句型",
+                                "机械堆砌过渡连接词无法弥补论证机制空洞，反而会因衔接生硬在 CC 项受罚。",
                                 "ielts:task2_cohesion_mechanical",
                             ),
                             (
-                                "因为这句话没有详细讲述作者本人昨晚躺在卧室沙发上用手机软件下单买运动鞋的真实生活故事",
-                                "私人网购琐事属于低分非学术例证，加入个人故事只会进一步拉低学术说服力。",
+                                "因为这句话没有详细讲述作者本人平时在家用手机软件下单购买日常用品的个人网购经历",
+                                "第一人称日常网购琐事属于非学术低分例证，加入个人经历无法替代普遍商业机制分析。",
                                 "ielts:task2_fake_anecdote",
                             ),
                         ],
@@ -776,18 +776,18 @@ IW07: Dict[str, Any] = {
                         "For instance, in modern logistics hubs, sorting robots handle heavy pallet lifting that once caused chronic back injuries.",
                         [
                             (
-                                "For example, my uncle worked in a local delivery warehouse for ten years and hurt his back badly carrying boxes last winter.",
-                                "以个人亲属个案代替普遍行业机制，无法证明自动化技术对整体工伤率的系统性改善。",
+                                "For example, I once did a summer job packing parcels in a busy warehouse and felt severe back pain after lifting heavy boxes.",
+                                "以第一人称暑期打工的个体偶发经历充当论据，无法证明自动化分拣对行业整体工伤率的系统性改善。",
                                 "ielts:task2_fake_anecdote",
                             ),
                             (
-                                "According to an official Oxford robotics report published yesterday, 94.2% of warehouse robots never drop heavy wooden boxes.",
-                                "捏造离谱的“昨日牛津报告 94.2%”虚假统计，考官一眼识破模板套话，严重削弱可信度。",
+                                "According to an official Oxford robotics survey published recently, 94.6% of automated warehouses eliminate all workplace injuries.",
+                                "捏造精确到小数点的“牛津调查 94.6%”绝对化统计，考官极易识别为失真套路，反而削弱论证可信度。",
                                 "ielts:task2_fake_anecdote",
                             ),
                             (
-                                "Robots are very smart and strong machines, so using robots in modern factories is definitely a wonderful technological miracle.",
-                                "全是空洞笼统的赞美词（smart / wonderful miracle），没有任何具体作业场景支撑。",
+                                "Automated machines are very efficient and helpful tools, so using robots in modern warehouses is a positive choice for companies.",
+                                "仅停留于空泛表态词（efficient / helpful / positive choice），缺少重物搬运与降低劳损的具体作业场景。",
                                 "ielts:task2_causal_chain",
                             ),
                         ],
@@ -797,26 +797,26 @@ IW07: Dict[str, Any] = {
                     ),
                     make_variant(
                         "iw07_dep2_v2",
-                        "如果想把私人故事“我表姐在农村用高速宽带直播卖茶叶脱贫”升级为 Band 7.5 去私人化群体实证，最地道的改写是？",
+                        "如果想把个体化故事“某位山区茶农用高速宽带网上卖茶增收”升级为 Band 7.5 去私人化群体实证，最地道的改写是？",
                         "In rural farming communities, fast broadband lets smallholder growers sell local produce directly to urban buyers.",
                         [
                             (
-                                "My cousin Mary lives in a remote mountain village and sells green tea on her smartphone every evening to make extra money.",
-                                "依旧保留了私人亲戚姓名与个体琐事视角，未能提炼出农村电商消除中间商的普遍经济意义。",
+                                "I once met a friendly tea farmer in a mountain village who sold green tea through his mobile phone to earn extra income.",
+                                "依旧停留在第一人称偶遇单个农户的私人见闻视角，未能提炼出小农户直连城市买家的普遍经济机制。",
                                 "ielts:task2_fake_anecdote",
                             ),
                             (
-                                "A famous national newspaper reported yesterday that exactly 79.5% of village girls sell green tea online very successfully.",
-                                "从私人故事跳进了编造精确百分比假新闻的另一个低分陷阱，逻辑依旧失真。",
+                                "A famous national newspaper reported recently that 89.4% of mountain farmers become wealthy through mobile shopping apps.",
+                                "从私人个体见闻跳进了编造精确小数百分比假新闻的另一误区，缺乏真实供应链传导解释。",
                                 "ielts:task2_fake_anecdote",
                             ),
                             (
-                                "Broadband internet is super fast in rural villages now, so farmers feel very happy surfing entertainment websites at night.",
-                                "跑偏到“农民上网冲浪很开心”，丢失了“直接对接城市消费者增收”的核心经济论证链。",
+                                "Broadband internet is fast in rural villages today, so local residents enjoy watching entertainment programmes online at night.",
+                                "跑偏到“农村居民晚上看线上娱乐节目”，丢失了“直接对接城市消费者拓宽销路”的核心经济论证链。",
                                 "ielts:task2_causal_chain",
                             ),
                         ],
-                        "把“表姐”泛化为 smallholder growers（小农户群体），把“卖茶叶”提炼为直接对接城市买家（sell local produce directly to urban buyers）。",
+                        "把个体茶农泛化为 smallholder growers（小农户群体），把卖茶提炼为直接对接城市买家（sell local produce directly to urban buyers）。",
                         example_sentence="High-speed broadband enables smallholder growers to market regional produce directly to urban consumers.",
                         example_zh="高速宽带使小农户能够将地方农产品直接销售给城市消费者。",
                     ),
@@ -826,18 +826,18 @@ IW07: Dict[str, Any] = {
                         "Take municipal bike-sharing schemes in congested capitals as a practical illustration:",
                         [
                             (
-                                "Let me tell you a touching true story that happened to my best friend last weekend:",
-                                "Let me tell you a touching story 属于煽情演讲口吻，严重违背雅思学术议论文客观语域。",
+                                "From my own personal experience commuting to school on a rented bicycle last term:",
+                                "以第一人称个人上学骑行经历开篇，语域偏私人叙事，难以支撑市政交通层面的普遍论证。",
                                 "ielts:task2_fake_anecdote",
                             ),
                             (
                                 "Scientific statistics from top universities indisputably prove that 96.8% of citizens:",
-                                "强行虚构“顶尖大学 96.8% 无可争辩证明”的伪科学帽子，是考官最反感的低分模板句。",
+                                "强行虚构“顶尖大学 96.8% 无可争辩证明”的伪统计帽子，属于考官高度警惕的失真模板句。",
                                 "ielts:task2_fake_anecdote",
                             ),
                             (
                                 "As an old proverb goes, where there is a will there is a way, for example:",
-                                "堆砌与论证机制毫无关联的万能俗语谚语，属于无效字数填充。",
+                                "生硬套用与市政交通机制毫无关联的泛化俗语谚语，属于无效字数填充。",
                                 "ielts:task2_cliche_template",
                             ),
                         ],
@@ -859,20 +859,20 @@ IW07: Dict[str, Any] = {
 # =============================================================================
 
 _IW08_BEFORE = (
-    "Nowadays, more and more supermarkets use automated self-checkout machines instead of human cashiers. "
-    "Every coin has two sides, so I partly agree it is positive and partly think it is negative equally. "
-    "This trend happens because young people love smartphone apps and shop owners want to follow modern "
-    "fashion. Also, machines are fast, however, many old people do not know how to use touchscreens."
+    "Nowadays, many supermarkets replace human cashiers with self-checkout machines, and I partly agree "
+    "this shift is positive and partly think it is negative equally. First, these machines are fast, "
+    "however, they cut entry-level retail jobs and many elderly shoppers feel confused by touchscreen "
+    "menus. Second, supermarkets install automated payment lanes mainly because young people enjoy "
+    "trying trendy digital screens during peak hours."
 )
 
 _IW08_AFTER = (
-    "The rapid replacement of supermarket cashiers with automated self-service terminals represents a largely "
-    "constructive economic development, provided that basic assistance remains available for vulnerable shoppers. "
-    "Granted, abrupt automation can displace entry-level retail clerks and frustrate elderly customers unfamiliar "
-    "with touchscreen interfaces; nevertheless, retailers can mitigate these transitional frictions by reassigning "
-    "floor staff to customer support roles. Crucially, automated payment lanes shorten peak-hour queues and lower "
-    "operating overheads, restraining grocery price inflation while freeing human labour for higher-value inventory "
-    "and advisory tasks."
+    "As supermarkets replace human cashiers with self-service terminals, I contend that this shift is a "
+    "largely positive development when staff help remains on hand. Granted, rapid automation can displace "
+    "entry-level clerks and confuse older shoppers new to touchscreen menus; nevertheless, stores can "
+    "ease these frictions by moving floor staff into helper roles. Crucially, automated payment lanes "
+    "shorten peak-hour queues and lower store operating costs, helping grocers curb food price rises "
+    "while freeing staff for stock and customer service."
 )
 
 IW08: Dict[str, Any] = {
@@ -990,8 +990,8 @@ IW08: Dict[str, Any] = {
                             "ielts:task2_pos_neg_drift",
                         ),
                         (
-                            "With the rapid development of science and technology, every coin has two sides when modern citizens talk about newspapers and the internet.",
-                            "连套两句考官黑名单万能空话，既无有效信息又未给出针对题干绝对词的立场校准。",
+                            "Nowadays, the question of whether digital media will replace printed newspapers has attracted widespread public attention across modern society.",
+                            "仅套用零信息量的空洞背景引入套话，完全没有对题干 completely obsolete 绝对断言给出同意或反对立场。",
                             "ielts:task2_cliche_template",
                         ),
                     ],
@@ -1040,7 +1040,7 @@ IW08: Dict[str, Any] = {
             "critiqueId": "iw08_bac_posneg",
             "title": "超市自助收银自动化（Positive or Negative Development）：从骑墙跑题到 70/30 价值裁决",
             "promptContextZh": "真题靶向：Many supermarkets and retail stores are replacing human cashiers with automated self-checkout machines. Is this a positive or negative development?",
-            "beforeLabel": "Band 5.5 骑墙套话 + 成因跑题原稿",
+            "beforeLabel": "Band 5.5 骑墙表态 + 成因跑题原稿",
             "draftBefore": _IW08_BEFORE,
             "afterLabel": "Band 7.5 明确价值定性 + 70/30 让步反驳稿",
             "draftAfter": _IW08_AFTER,
@@ -1049,51 +1049,51 @@ IW08: Dict[str, Any] = {
                     "iw08_sp1",
                     _IW08_BEFORE,
                     _IW08_AFTER,
-                    "Every coin has two sides, so I partly agree it is positive and partly think it is negative equally.",
-                    "The rapid replacement of supermarket cashiers with automated self-service terminals represents a largely constructive economic development, provided that basic assistance remains available for vulnerable shoppers.",
-                    "TR 立场消解骑墙",
-                    "套用恶俗模板 Every coin has two sides，且混用 Agree/Disagree 话术写出五五开骑墙表态，直接丧失清晰立场。",
-                    "正面回应 Positive/Negative 题型，确立 largely constructive economic development 的清晰主立场并附严谨边界条件。",
+                    "Nowadays, many supermarkets replace human cashiers with self-checkout machines, and I partly agree this shift is positive and partly think it is negative equally.",
+                    "As supermarkets replace human cashiers with self-service terminals, I contend that this shift is a largely positive development when staff help remains on hand.",
+                    "TR 显性立场消解骑墙",
+                    "混用 Agree/Disagree 话术写出 partly positive and partly negative equally 的五五开骑墙表态，直接丧失清晰价值判断立场。",
+                    "保留超市自助收银替换人工收银的核心主干，用 I contend that this shift is a largely positive development 明确落锤主立场并附辅助人员边界条件。",
                 ),
                 make_surgery_point(
                     "iw08_sp2",
                     _IW08_BEFORE,
                     _IW08_AFTER,
-                    "This trend happens because young people love smartphone apps and shop owners want to follow modern fashion.",
-                    "Crucially, automated payment lanes shorten peak-hour queues and lower operating overheads, restraining grocery price inflation while freeing human labour for higher-value inventory and advisory tasks.",
-                    "TR 纠偏成因溯源跑题",
-                    "整句滑向解释“为什么会出现自助收银（年轻人爱手机、老板赶时髦）”，完全偏离“评估该趋势利弊好坏”的设问核心。",
-                    "砍掉无关成因解释，直击“缩短高峰排队、压低运营成本以平抑物价、释放人力转向高价值导购”三大正面经济社会效益。",
+                    "First, these machines are fast, however, they cut entry-level retail jobs and many elderly shoppers feel confused by touchscreen menus.",
+                    "Granted, rapid automation can displace entry-level clerks and confuse older shoppers new to touchscreen menus; nevertheless, stores can ease these frictions by moving floor staff into helper roles.",
+                    "CC + GRA 让步反杀与标点",
+                    "既犯了逗号直接拼接副词 however 的 Comma Splice 语法硬伤，又把裁减基层岗位与老年顾客触屏困惑晾在句尾不加化解，削弱自身立场。",
+                    "先用 Granted 客观承认基层岗位调整与老年顾客操作摩擦，随即以分号 + nevertheless 给出“店员转岗现场协助即可缓解”的段内反杀。",
                 ),
                 make_surgery_point(
                     "iw08_sp3",
                     _IW08_BEFORE,
                     _IW08_AFTER,
-                    "Also, machines are fast, however, many old people do not know how to use touchscreens.",
-                    "Granted, abrupt automation can displace entry-level retail clerks and frustrate elderly customers unfamiliar with touchscreen interfaces; nevertheless, retailers can mitigate these transitional frictions by reassigning floor staff to customer support roles.",
-                    "CC + GRA 让步反杀与标点",
-                    "既犯了逗号直接拼接副词连接词 however 的 Comma Splice 语法硬伤，又把老年人的困难晾在句尾不加化解，削弱自身立场。",
-                    "改用分号 + nevertheless 规范衔接，先用 Granted 承认短期摩擦，再以“转岗现场客服即可化解”完成漂亮段内反杀。",
+                    "Second, supermarkets install automated payment lanes mainly because young people enjoy trying trendy digital screens during peak hours.",
+                    "Crucially, automated payment lanes shorten peak-hour queues and lower store operating costs, helping grocers curb food price rises while freeing staff for stock and customer service.",
+                    "TR 纠偏成因溯源跑题",
+                    "滑向解释“为什么超市要装自助通道（年轻人爱尝鲜电子屏）”，偏离了题干“评估该趋势经济社会后果好坏”的设问靶心。",
+                    "锁定同一 automated payment lanes 与 peak-hour 场景，扭转为“缩短高峰排队、降低门店运营成本以平抑食品涨幅、释放人力转向理货与客服”三大正面净效益。",
                 ),
             ],
             "reusableChunks": [
                 {
-                    "phrase": "represents a largely constructive economic development",
-                    "zh": "总体上构成了一项具有建设性的经济发展趋势",
-                    "exampleEn": "Cross-border digital trade represents a largely constructive economic development for small regional manufacturers.",
-                    "exampleZh": "跨境数字贸易对地方小型制造商而言总体上构成了一项具有建设性的经济发展趋势。",
+                    "phrase": "is a largely positive development",
+                    "zh": "总体上是一项积极正面的发展趋势",
+                    "exampleEn": "Cross-border digital trade is a largely positive development for small regional manufacturers.",
+                    "exampleZh": "跨境数字贸易对地方小型制造商而言总体上是一项积极正面的发展趋势。",
                 },
                 {
-                    "phrase": "mitigate these transitional frictions",
-                    "zh": "缓解并化解这些转型期的摩擦痛点",
-                    "exampleEn": "Targeted retraining grants help displaced factory technicians mitigate these transitional frictions in emerging industries.",
-                    "exampleZh": "定向再培训补贴帮助转岗工厂技师在新兴产业中缓解这些转型期的摩擦痛点。",
+                    "phrase": "ease these frictions",
+                    "zh": "缓解并化解这些转型摩擦",
+                    "exampleEn": "Targeted retraining grants help displaced retail clerks ease these frictions during store automation.",
+                    "exampleZh": "定向再培训补贴帮助转岗零售店员在门店自动化过程中缓解这些转型摩擦。",
                 },
                 {
-                    "phrase": "lower operating overheads",
-                    "zh": "降低日常运营管理成本",
-                    "exampleEn": "Energy-efficient warehouse lighting and automated inventory tracking lower operating overheads across retail chains.",
-                    "exampleZh": "节能仓库照明与自动化库存追踪降低了连锁零售企业的日常运营成本。",
+                    "phrase": "lower store operating costs",
+                    "zh": "降低门店日常运营成本",
+                    "exampleEn": "Energy-efficient refrigeration and digital inventory tracking lower store operating costs across grocery chains.",
+                    "exampleZh": "节能冷链与数字化库存追踪降低了连锁超市的门店日常运营成本。",
                 },
             ],
         },
@@ -1141,20 +1141,20 @@ IW08: Dict[str, Any] = {
                 "branchTag": "stance_calibration",
                 "errorTags": ["ielts:task2_position", "ielts:task2_cliche_template"],
                 "drill": make_spot_and_fix_choice(
-                    "清除 50/50 骑墙表态与恶俗硬币套话（训练 1）",
+                    "清除 50/50 骑墙表态与空泛和稀泥句式（训练 1）",
                     "尽管居家远程办公在初期需要企业升级数据安全规范，但我坚定认为这一趋势对员工福祉与城市减排总体利大于弊。",
                     [
                         "Although remote working requires firms",
                         "to upgrade data security protocols initially,",
-                        "every coin has two sides so I agree and disagree equally",
+                        "I partly agree and partly disagree equally with this trend",
                         "regarding employee well-being and urban emissions.",
                     ],
                     2,
                     "I maintain that this shift brings predominantly positive outcomes",
                     [
                         (
-                            "it is a double-edged sword that nobody can judge good or bad",
-                            "逃避价值裁决（nobody can judge）并堆砌陈腐模板词 double-edged sword，属于无清晰立场。",
+                            "this workplace trend brings both positive effects and negative drawbacks",
+                            "仅平铺陈述正反影响并存，未给出 predominantly positive 的明确轻重倾向裁决。",
                             "ielts:task2_position",
                         ),
                         (
@@ -1169,7 +1169,7 @@ IW08: Dict[str, Any] = {
                         ),
                     ],
                     "Although remote working requires firms to upgrade data security protocols initially, I maintain that this shift brings predominantly positive outcomes regarding employee well-being and urban emissions.",
-                    "剔除“硬币有两面、五五开”的骑墙废话，用 I maintain that... brings predominantly positive outcomes 明确立住 70/30 价值主立场。",
+                    "剔除“一半同意一半反对”的五五开骑墙表态，用 I maintain that... brings predominantly positive outcomes 明确立住 70/30 价值主立场。",
                     grammar_hint="定位主句位置逃避表态的陈腐骑墙套话，将其替换为立场鲜明的价值判断主句谓语。",
                     error_tag="ielts:task2_position",
                 ),
@@ -1192,8 +1192,8 @@ IW08: Dict[str, Any] = {
                     "; nevertheless, this fiscal shortfall can easily be offset",
                     [
                         (
-                            ", moreover, this huge financial disaster will bankrupt every museum",
-                            "既未修复逗号粘连，又顺着反方把免票夸大成“破产灾难”，直接推翻自己支持免票的主立场。",
+                            ", moreover, losing ticket income places severe strain on museum budgets",
+                            "既未修复逗号粘连，又顺着让步继续放大资金压力而未做反驳，削弱了支持免票的主立场。",
                             "ielts:task2_concession",
                         ),
                         (
@@ -1223,7 +1223,7 @@ IW08: Dict[str, Any] = {
                     "无现金支付的普及总体上是一项积极的社会进步，因为可追溯的数字账单能遏制地下逃税并显著降低小微商户的现金保管风险。",
                     [
                         "The widespread adoption of cashless payments",
-                        "happens mainly because smartphones have colourful screens,",
+                        "happens mainly because young consumers own modern smartphones,",
                         "as traceable digital transactions curb tax evasion",
                         "and reduce cash-handling security risks for small merchants.",
                     ],
@@ -1231,13 +1231,13 @@ IW08: Dict[str, Any] = {
                     "constitutes a broadly positive societal advancement,",
                     [
                         (
-                            "was invented by software engineers in big cities twenty years ago,",
-                            "跑偏去叙述无现金支付的历史起源，完全回避了题干要求的 positive or negative 价值裁决。",
+                            "was introduced by commercial banks across major cities a decade ago,",
+                            "跑偏去叙述无现金支付的推广背景，完全回避了题干要求的 positive or negative 价值裁决。",
                             "ielts:task2_pos_neg_drift",
                         ),
                         (
-                            "is both fifty percent beneficial and fifty percent harmful today,",
-                            "机械五五开和稀泥，且与后文纯粹论证正面效益的 as 原因从句产生明显逻辑断裂。",
+                            "brings equal benefits and drawbacks that are hard to judge today,",
+                            "五五开和稀泥拒绝给出价值倾向，且与后文纯粹论证正面效益的 as 原因从句逻辑冲突。",
                             "ielts:task2_position",
                         ),
                         (
@@ -1247,7 +1247,7 @@ IW08: Dict[str, Any] = {
                         ),
                     ],
                     "The widespread adoption of cashless payments constitutes a broadly positive societal advancement, as traceable digital transactions curb tax evasion and reduce cash-handling security risks for small merchants.",
-                    "删掉肤浅离题的“因为手机屏幕五颜六色”成因废话，直接用 constitutes a broadly positive societal advancement 立住价值评判。",
+                    "删掉离题解释“因为年轻消费者拥有智能手机”的成因描述，直接用 constitutes a broadly positive societal advancement 立住价值评判。",
                     grammar_hint="后半句 as 从句正在论证遏制逃税与降低风险的正面效益，检查主句谓语是否误写成了无关的成因描述。",
                     error_tag="ielts:task2_pos_neg_drift",
                 ),
@@ -1272,13 +1272,13 @@ IW08: Dict[str, Any] = {
                                     "ielts:task2_pos_neg_drift",
                                 ),
                                 (
-                                    "采取极端全盘否定策略：声称提高汽油价格不仅没有任何一丁点减排作用，反而会刺激全国所有司机立刻多买两辆大排量汽车上路",
-                                    "违背基本价格弹性常识强行极端化反驳，论点无法用理性经济学机制自圆其说。",
+                                    "采取全盘否定极端策略：宣称提高汽油价格对抑制私家车出行没有任何作用，因为燃油成本波动完全不会影响任何驾驶者的日常通勤选择",
+                                    "违背基本价格弹性规律作极端全盘否定，论点过于武断且难以用现实经济机制自圆其说。",
                                     "ielts:task2_position",
                                 ),
                                 (
-                                    "在首段宣布提高油价绝对是人类历史上唯一完美的政策，写到第三段却又总结说大力修建地铁和电动公交其实比提高油价有效十倍",
-                                    "首段肯定唯一完美与第三段承认地铁有效十倍正面冲突，导致全文立场前后坍塌。",
+                                    "在首段断言提高油价是解决交通拥堵最有效的核心政策，写到第三段却又改口总结说大力扩建地铁网络其实比提高油价有效得多",
+                                    "首段肯定涨油价为最有效手段与第三段承认扩建地铁更有效正面冲突，导致全文立场前后坍塌。",
                                     "ielts:task2_position",
                                 ),
                             ],
@@ -1361,7 +1361,7 @@ IW08: Dict[str, Any] = {
                     "mustUse": ["nevertheless", "development"],
                     "minWords": 80,
                     "maxWords": 120,
-                    "modelParagraph": "Frequent career mobility among young professionals constitutes a predominantly positive development for both workforce innovation and individual career resilience. Granted, higher staff turnover obliges employers to spend additional resources on onboarding and succession planning; nevertheless, firms can contain these costs through standardised knowledge documentation while gaining fresh cross-industry expertise from new recruits. More importantly, moving across diverse organisational cultures prevents early-career stagnation, enabling young specialists to broaden technical competencies and negotiate fairer remuneration. Consequently, dynamic job mobility fosters an adaptable labour market far better equipped for rapid technological change.",
+                    "modelParagraph": "Frequent career mobility among young professionals constitutes a predominantly positive development for both workforce innovation and individual career growth. Granted, higher staff turnover obliges employers to spend extra resources on onboarding and succession planning; nevertheless, firms can contain these costs through clear handover records while gaining fresh cross-industry expertise from new recruits. More importantly, moving across diverse workplace cultures prevents early-career stagnation, enabling young specialists to broaden their technical skills and negotiate fairer pay. Consequently, dynamic job mobility fosters an adaptable labour market far better equipped for rapid technological change.",
                     "checklist": [
                         "首句直接对职业流动趋势作出 predominantly positive/negative development 的明确价值裁决（零骑墙）",
                         "全文聚焦“对企业创新与个人抗风险能力的后果评估”，绝未跑偏写成“为什么年轻人爱跳槽”的成因说明文",
@@ -1417,8 +1417,8 @@ IW08: Dict[str, Any] = {
                         "While payment apps require strict privacy rules, moving towards cashless retail is a largely positive development.",
                         [
                             (
-                                "Every coin has two sides, so cashless shopping brings fifty percent benefits and fifty percent drawbacks for ordinary citizens.",
-                                "套用陈词滥调且五五开拒绝给出正负倾向，违反 TR 项“全程保持清晰立场”的核心要求。",
+                                "Moving towards cashless retail brings both notable benefits and serious drawbacks, so its overall impact depends entirely on different shoppers.",
+                                "以“利弊并存、完全看不同消费者”回避总体正负倾向裁决，违反 TR 项全程保持清晰立场的核心要求。",
                                 "ielts:task2_position",
                             ),
                             (
@@ -1447,8 +1447,8 @@ IW08: Dict[str, Any] = {
                                 "ielts:task2_position",
                             ),
                             (
-                                "走极端全盘否定一切法律惩罚手段，声称国家应该立即关闭所有少年法庭并取消任何针对街头暴力犯罪的治安管理措施",
-                                "为反驳而滑向违背常识的极端荒谬主张，论据极易漏洞百出且难以自圆其说。",
+                                "为反驳题干而走向另一极端，断言监禁刑罚对遏制恶性违法毫无威慑作用，主张全面取消针对暴力重罪的监禁惩戒",
+                                "为反驳绝对词而滑向违背法治常识的极端全盘否定，论据难以自圆其说且易留明显漏洞。",
                                 "ielts:task2_position",
                             ),
                             (
@@ -1489,8 +1489,8 @@ IW08: Dict[str, Any] = {
                                 "core:comma_splice",
                             ),
                             (
-                                "Admittedly, preserving old buildings completely ruins modern economic growth and leaves millions of urban citizens homeless.",
-                                "把反方弊端无限夸大成“彻底毁灭经济、令百万人无家可归”且毫无反驳，直接摧毁自身保护古建的立场。",
+                                "Admittedly, preserving old buildings severely restricts commercial office supply and makes downtown housing unaffordable for most workers.",
+                                "把反方代价过度放大却未在同一句段内给出任何缓解或反驳逻辑，反而削弱了保护古建的主立场。",
                                 "ielts:task2_concession",
                             ),
                             (
@@ -1519,9 +1519,9 @@ IW08: Dict[str, Any] = {
                                 "ielts:task2_cohesion_mechanical",
                             ),
                             (
-                                "因为雅思大作文最多只允许写三个自然段，写让步段会导致总段数超标而被判零分",
-                                "雅思大作文四段式或五段式均完全合法，不存在“最多三段”的荒谬规定。",
-                                "ielts:task2_pacing",
+                                "因为一旦在主体段出现让步转折词，阅卷考官就会认定文章论证结构松散并在连贯与衔接维度直接降档",
+                                "恰当使用段内让步转折恰恰体现高阶逻辑衔接能力，问题出在“只让步不反驳”而非让步结构本身。",
+                                "ielts:task2_cohesion_mechanical",
                             ),
                         ],
                         "让步的唯一目的是展示思辨周密性并通过当场拆解反衬主立场更稳固，因此必须在段内闭环完成“退半步→进两步”的反杀。",
@@ -1539,14 +1539,14 @@ IW08: Dict[str, Any] = {
                                 "ielts:task2_position",
                             ),
                             (
-                                "and furthermore, this policy also has ten other terrible flaws that cannot be solved by anyone",
-                                "顺着让步继续罗列己方政策的致命缺陷，彻底写成了反方辩词。",
+                                "and moreover, such administrative hurdles make the policy difficult to enforce across major cities",
+                                "非但没有拆解反方顾虑，反而顺着让步继续叠加政策执行困难，等于替对手辩护并削弱自身主立场。",
                                 "ielts:task2_concession",
                             ),
                             (
-                                "however, my grandfather told me yesterday evening that citizens should just ignore all problems",
-                                "引入私人长辈口语传闻与“无视所有问题”的武断空话，毫无学术反驳力度。",
-                                "ielts:task2_fake_anecdote",
+                                "however, every policy in modern society inevitably brings unsolved problems that people must accept",
+                                "被动承认“问题无法解决只能忍受”属于无效消极应付，未能指出具体监管手段如何化解该风险。",
+                                "ielts:task2_concession",
                             ),
                         ],
                         "用 overlooks how targeted regulation can neutralise such risks 点明“该摩擦完全可通过定向监管消除，不构成否定政策的理由”。",
@@ -1574,13 +1574,12 @@ _IW09_BEFORE = (
 )
 
 _IW09_AFTER = (
-    "Proponents of vocationally oriented degrees contend that universities owe tuition-paying students "
-    "marketable technical competencies that smooth their transition into competitive labour markets. "
-    "Conversely, advocates of foundational scholarship maintain that curiosity-driven inquiry in philosophy, "
-    "history, and pure physics underpins long-term scientific breakthroughs that narrow job training could "
-    "never foresee. From my perspective, higher education fulfils its highest civic mandate when institutions "
-    "protect core theoretical disciplines while embedding optional industry placements to safeguard graduates' "
-    "career readiness."
+    "Supporters of career-focused degrees argue that universities owe fee-paying students practical job "
+    "skills that ease their entry into tough labour markets. Conversely, defenders of pure academic study "
+    "maintain that curiosity-led inquiry in history, philosophy, and basic science drives long-term "
+    "breakthroughs that narrow job training cannot foresee. In conclusion, I contend that higher education "
+    "best serves society when universities protect core academic subjects while offering optional work "
+    "placements to build career readiness."
 )
 
 IW09: Dict[str, Any] = {
@@ -1656,13 +1655,13 @@ IW09: Dict[str, Any] = {
                             "ielts:task2_attribution",
                         ),
                         (
-                            "Foolish and selfish car lovers ridiculously claim that building more roads can solve serious traffic jams in big metropolitan cities.",
-                            "滥用情绪化侮辱性修饰语（Foolish / selfish / ridiculously），违背双边讨论客观公允的学术语域。",
+                            "Short-sighted motorists wrongly insist that building wider urban roads will solve all metropolitan traffic congestion.",
+                            "预置带偏见的贬义评判词（Short-sighted / wrongly insist），违背双边讨论客观转述一方论据的中立语域。",
                             "ielts:task2_attribution",
                         ),
                         (
-                            "My neighbour Uncle Bob drives a heavy delivery lorry and told me that highways are much better than expensive underground trains.",
-                            "把公共交通政策争议降格为邻居鲍勃大叔的私人闲聊，丧失社会阵营层面的代表性。",
+                            "From my own driving experience, sitting in traffic on narrow roads feels frustrating compared with taking trains.",
+                            "误切入第一人称个人驾车感受，既打乱第三方阵营客观归因，又偏离了扩建公路派的核心货运论据。",
                             "ielts:task2_fake_anecdote",
                         ),
                     ],
@@ -1693,9 +1692,9 @@ IW09: Dict[str, Any] = {
                             "ielts:task2_attribution",
                         ),
                         (
-                            "痛斥支持重刑的人冷酷无情毫无同情心，并编造某国监狱百分之九十九点八的犯人出狱后当天继续犯罪的假数据",
-                            "人身道德攻击叠加离谱伪造统计数据，严重破坏学术说服力与论证客观性。",
-                            "ielts:task2_fake_anecdote",
+                            "用情绪化语言指责支持严刑者缺乏同情心，并武断宣称监禁刑罚对任何类型的违法行为都毫无威慑作用",
+                            "情绪化道德贬损叠加违背法理常识的武断否定，严重破坏学术说服力与双边讨论客观性。",
+                            "ielts:task2_attribution",
                         ),
                         (
                             "在主体段一用第一人称全力论证重刑是人类唯一正确的治罪良方不留余地，等到第二段再突然推翻自己改夸教育",
@@ -1721,7 +1720,7 @@ IW09: Dict[str, Any] = {
                 },
                 "microCheck": make_quick_check(
                     "iw09_s2_qc3",
-                    "双边讨论题探讨『环境保护主要由政府立法主导，还是由个人日常低碳习惯主导』。下列哪句结尾段最完美地完成了第三问落锤？",
+                    "双边讨论题探讨『环境保护主要由政府立法主导，还是由个人日常低碳习惯主导』。下列哪句结尾段最准确有力地完成了第三问落锤？",
                     "Ultimately, while green habits foster civic duty, I maintain that decarbonisation hinges on binding industrial laws.",
                     [
                         (
@@ -1730,8 +1729,8 @@ IW09: Dict[str, Any] = {
                             "ielts:task2_opinion_omission",
                         ),
                         (
-                            "In conclusion, global environmental pollution is getting worse every single year, and everyone on Earth will suffer if polar icebergs melt.",
-                            "滑向情绪化灾难恐吓口号，完全回避了“政府立法与个人习惯究竟谁占主导”的核心设问。",
+                            "In conclusion, environmental degradation remains an urgent global challenge that requires further research and public discussion in future.",
+                            "用“亟待未来进一步研究与讨论”的空泛套话收尾，完全回避了“政府立法与个人习惯究竟谁占主导”的核心设问。",
                             "ielts:task2_opinion_omission",
                         ),
                         (
@@ -1750,7 +1749,7 @@ IW09: Dict[str, Any] = {
             "promptContextZh": "真题靶向：Some people think universities should provide graduates with workplace skills, while others believe universities' true function is to give access to knowledge for its own sake. Discuss both these views and give your own opinion.",
             "beforeLabel": "Band 5.5 零归因撞车 + 漏答个人立场稿",
             "draftBefore": _IW09_BEFORE,
-            "afterLabel": "Band 7.5 双边客观归因 + 高维整合裁决稿",
+            "afterLabel": "Band 7.5 双边客观归因 + 显性整合裁决稿",
             "draftAfter": _IW09_AFTER,
             "surgeryPoints": [
                 make_surgery_point(
@@ -1758,50 +1757,50 @@ IW09: Dict[str, Any] = {
                     _IW09_BEFORE,
                     _IW09_AFTER,
                     "Universities must only teach practical job skills because graduates need high salaries immediately.",
-                    "Proponents of vocationally oriented degrees contend that universities owe tuition-paying students marketable technical competencies that smooth their transition into competitive labour markets.",
+                    "Supporters of career-focused degrees argue that universities owe fee-paying students practical job skills that ease their entry into tough labour markets.",
                     "TR + CC 甲方客观归因",
                     "缺乏归因主语且乱用绝对词 must only，听起来像作者本人的极端主张，与后文直接冲突。",
-                    "补上 Proponents of vocationally oriented degrees contend that... 归因外壳，并将“找高薪”升级为平滑衔接竞争性劳动力市场。",
+                    "补上 Supporters of career-focused degrees argue that... 归因外壳，保留 practical job skills 主干并升级为平稳融入竞争性就业市场。",
                 ),
                 make_surgery_point(
                     "iw09_sp2",
                     _IW09_BEFORE,
                     _IW09_AFTER,
                     "On the other hand, pure theoretical science is much more important than job training and builds human civilisation.",
-                    "Conversely, advocates of foundational scholarship maintain that curiosity-driven inquiry in philosophy, history, and pure physics underpins long-term scientific breakthroughs that narrow job training could never foresee.",
+                    "Conversely, defenders of pure academic study maintain that curiosity-led inquiry in history, philosophy, and basic science drives long-term breakthroughs that narrow job training cannot foresee.",
                     "TR + LR 乙方钢人化展开",
                     "同样零归因直接断言“纯科学比职训重要得多”，跟上一句正面撞车，且 builds human civilisation 大而空。",
-                    "引入 advocates of foundational scholarship maintain that... 对称归因，点明基础研究支撑“窄化职训无法预见的颠覆性科学突破”的核心机制。",
+                    "引入 defenders of pure academic study maintain that... 对称归因，点明基础学科探索支撑“窄化职训无法预见的长期突破”机制。",
                 ),
                 make_surgery_point(
                     "iw09_sp3",
                     _IW09_BEFORE,
                     _IW09_AFTER,
                     "In conclusion, different people have different opinions on university subjects, and every student should decide freely for themselves.",
-                    "From my perspective, higher education fulfils its highest civic mandate when institutions protect core theoretical disciplines while embedding optional industry placements to safeguard graduates' career readiness.",
+                    "In conclusion, I contend that higher education best serves society when universities protect core academic subjects while offering optional work placements to build career readiness.",
                     "TR 第三问显性落锤",
-                    "用“不同人有不同看法、学生自己选”逃避个人观点表态，考官会直接按漏答第三问扣罚 TR 分数。",
-                    "以 From my perspective 显性亮出作者裁决：守护核心基础学科根基，同时嵌入可选行业实习以兼顾就业力。",
+                    "在结尾段用“不同人有不同看法、学生自己选”逃避个人观点表态，考官会直接按漏答第三问扣罚 TR 分数。",
+                    "保留 In conclusion 结尾段功能对位，以 I contend that... 显性亮出作者裁决：守护核心学术学科，同时提供可选实习岗位以兼顾就业准备。",
                 ),
             ],
             "reusableChunks": [
                 {
-                    "phrase": "smooth their transition into competitive labour markets",
-                    "zh": "使他们平滑过渡并融入竞争激烈的劳动力市场",
-                    "exampleEn": "Structured final-year internships help undergraduates smooth their transition into competitive labour markets.",
-                    "exampleZh": "大四结构化实习项目帮助本科生平滑过渡并融入竞争激烈的劳动力市场。",
+                    "phrase": "ease their entry into tough labour markets",
+                    "zh": "帮助他们平稳步入竞争激烈的就业市场",
+                    "exampleEn": "Structured final-year internships help undergraduates ease their entry into tough labour markets.",
+                    "exampleZh": "大四结构化实习项目帮助本科生平稳步入竞争激烈的就业市场。",
                 },
                 {
-                    "phrase": "curiosity-driven inquiry in",
+                    "phrase": "curiosity-led inquiry in",
                     "zh": "在……领域由求知欲驱动的基础探索",
-                    "exampleEn": "Sustained public funding protects curiosity-driven inquiry in theoretical physics and molecular biology.",
+                    "exampleEn": "Sustained public funding protects curiosity-led inquiry in theoretical physics and molecular biology.",
                     "exampleZh": "持续的公共财政拨款保护了理论物理与分子生物学领域由求知欲驱动的基础探索。",
                 },
                 {
-                    "phrase": "fulfils its highest civic mandate",
-                    "zh": "履行其最崇高的公共社会使命",
-                    "exampleEn": "Public broadcasting fulfils its highest civic mandate when journalists scrutinise policy decisions impartially.",
-                    "exampleZh": "当新闻工作者公正审视政策决策时，公共广播便履行了其最崇高的公共社会使命。",
+                    "phrase": "offering optional work placements",
+                    "zh": "提供可选的行业实习岗位",
+                    "exampleEn": "Research universities can safeguard academic depth while offering optional work placements during summer terms.",
+                    "exampleZh": "研究型大学可以在保障学术深度的同时，于暑期学期提供可选的行业实习岗位。",
                 },
             ],
         },
@@ -1852,7 +1851,7 @@ IW09: Dict[str, Any] = {
                     "植入第三人称中立归因框架（训练 1）",
                     "主张对高糖零食征收重税的人士认为，价格杠杆能有效引导低收入家庭转向更健康的天然蔬果消费。",
                     [
-                        "I totally swear from the bottom of my heart that",
+                        "I personally believe without any doubt that",
                         "fiscal levies on ultra-processed snacks",
                         "can steer price-sensitive households towards healthier fresh produce,",
                         "whereas opponents fear regressive burdens on struggling shoppers.",
@@ -1861,8 +1860,8 @@ IW09: Dict[str, Any] = {
                     "Advocates of steeper sugar taxes contend that",
                     [
                         (
-                            "Stupid politicians always ridiculously shout that",
-                            "使用情绪化人身攻击词汇（Stupid / ridiculously），严重违反学术双边讨论的客观中立语域。",
+                            "Biased health officials aggressively insist that",
+                            "掺入带有强烈倾向性的贬损词（Biased / aggressively），破坏双边讨论客观公允的归因语域。",
                             "ielts:task2_attribution",
                         ),
                         (
@@ -1877,8 +1876,8 @@ IW09: Dict[str, Any] = {
                         ),
                     ],
                     "Advocates of steeper sugar taxes contend that fiscal levies on ultra-processed snacks can steer price-sensitive households towards healthier fresh produce, whereas opponents fear regressive burdens on struggling shoppers.",
-                    "后半句是 whereas opponents fear... 的客观乙方归因，前半句必须对称使用 Advocates of... contend that... 而非第一人称发誓腔。",
-                    grammar_hint="观察后半句 whereas opponents fear... 的第三方客观视角，修正句首过于主观情绪化的第一人称引导语。",
+                    "后半句是 whereas opponents fear... 的客观乙方归因，前半句必须对称使用 Advocates of... contend that... 而非第一人称个人断言。",
+                    grammar_hint="观察后半句 whereas opponents fear... 的第三方客观视角，修正句首误混入个人表态的第一人称引导语。",
                     error_tag="ielts:task2_attribution",
                 ),
             },
@@ -1900,8 +1899,8 @@ IW09: Dict[str, Any] = {
                     "I maintain that adaptive conservation is the wisest urban strategy",
                     [
                         (
-                            "every coin has two sides so city planners can do whatever they like",
-                            "依旧逃避个人表态并堆砌硬币套话，未能履行 give your own opinion 的第三问指令。",
+                            "whether to preserve old buildings depends entirely on local tastes",
+                            "以“完全取决于各地喜好”把裁决权推回给读者，依旧未能履行 give your own opinion 的第三问指令。",
                             "ielts:task2_opinion_omission",
                         ),
                         (
@@ -1947,9 +1946,9 @@ IW09: Dict[str, Any] = {
                                     "ielts:task2_attribution",
                                 ),
                                 (
-                                    "My roommate went to a tropical beach resort last holiday and bought an ugly plastic souvenir for five pounds at the airport.",
-                                    "退回室友买廉价塑料纪念品的个人琐碎见闻，未能提炼出民俗文化商业化异化的深层机制。",
-                                    "ielts:task2_fake_anecdote",
+                                    "Many holidaymakers enjoy taking photographs of famous historic landmarks and buying local handicrafts during short weekend trips.",
+                                    "仅平铺描述游客拍照购买手工艺品的日常观光现象，未能提炼并还原反方关于“民俗文化过度商业化”的核心忧虑。",
+                                    "ielts:task2_attribution",
                                 ),
                             ],
                             "不贬低持异议者，而是帮乙方提炼出最深刻的文化商品化机制（将神圣民俗矮化为浅表表演），尽显学术成熟度。",
@@ -2115,13 +2114,13 @@ IW09: Dict[str, Any] = {
                                 "core:grammar_g01",
                             ),
                             (
-                                "Selfish and lazy politicians foolishly claim that charging drivers money will solve city pollution overnight.",
-                                "滥用情绪化贬损形容词（Selfish / lazy / foolishly），失去学术讨论应有的客观公允度。",
+                                "Short-sighted city officials naively claim that road tolls alone will eliminate urban traffic congestion.",
+                                "混入主观贬损修饰语（Short-sighted / naively），违背双边讨论客观还原一方观点的学术中立准则。",
                                 "ielts:task2_attribution",
                             ),
                             (
-                                "Congestion charging is definitely the only correct policy in the world, and anyone against it is totally wrong.",
-                                "零归因直接作极端排他断言，无法体现双边讨论中对其中一方观点的客观引述。",
+                                "Peak-hour road tolls will certainly reduce downtown car traffic and shorten daily bus journey times.",
+                                "缺乏第三人称观点归因框架，直接写成作者本人的无条件事实断言，易与下文反方论点产生视角冲突。",
                                 "ielts:task2_attribution",
                             ),
                         ],
@@ -2135,8 +2134,8 @@ IW09: Dict[str, Any] = {
                         "用第三人称客观归因公允提炼甲方最合理的机制与适用场景，为后文对比整合奠定基础",
                         [
                             (
-                                "只花二十个词骂一句甲方观点荒谬可笑，然后把主体段一剩下的全部篇幅都拿来提前歌颂乙方阵营",
-                                "严重压缩并丑化甲方会导致对其中一方展开不充分（one view inadequately developed），触发 TR 扣分。",
+                                "在段首仅用一句话简单否定甲方观点缺乏远见，随即把主体段一其余篇幅全部用来提前论证乙方优势",
+                                "严重压缩并矮化甲方会导致对其中一方展开不充分（one view inadequately developed），触发 TR 扣分。",
                                 "ielts:task2_attribution",
                             ),
                             (
@@ -2145,8 +2144,8 @@ IW09: Dict[str, Any] = {
                                 "ielts:task2_position",
                             ),
                             (
-                                "为了体现绝对客观，在主体段一连续编造三个私人亲戚支持甲方观点的家庭日常故事来凑够一百词",
-                                "私人家庭琐事属于非学术低分例证，无法构建公允的制度或社会机制论证。",
+                                "仅列举自己身边几位亲友的个人职业选择经历作为整段支撑，缺乏制度或社会层面的普遍机制推演",
+                                "私人家庭经历属于非学术低分例证，无法构建公允的制度或社会机制论证。",
                                 "ielts:task2_fake_anecdote",
                             ),
                         ],
@@ -2160,8 +2159,8 @@ IW09: Dict[str, Any] = {
                         "From this standpoint, clear career pathways shield young graduates from long unemployment.",
                         [
                             (
-                                "As far as I am personally concerned, I 100% agree that every university must cancel history lessons today.",
-                                "在甲方客观归因段中途突然切换成第一人称极端表态，瞬间打乱双边归因边界。",
+                                "In my own personal opinion, I strongly agree that universities should focus primarily on practical job training.",
+                                "在甲方客观归因段中途突然切换成第一人称个人表态，瞬间打乱双边讨论的归因边界。",
                                 "ielts:task2_attribution",
                             ),
                             (
@@ -2170,9 +2169,9 @@ IW09: Dict[str, Any] = {
                                 "core:grammar_g01",
                             ),
                             (
-                                "My cousin Jack also told me at dinner yesterday that finding a good job after graduation is super difficult.",
-                                "插入私人餐桌闲聊轶事，既打破学术语域又无法承接制度层面的归因推演。",
-                                "ielts:task2_fake_anecdote",
+                                "Many final-year students also worry about fierce competition when applying for entry-level graduate positions.",
+                                "缺少承接该阵营视角的归因过渡标记，使读者难以分辨这句话是继续转述甲方论据还是作者本人插话。",
+                                "ielts:task2_attribution",
                             ),
                         ],
                         "From this standpoint / Seen through this lens 能在不重复 argues 的前提下优雅延续“从该阵营视角看”的归因边界。",
@@ -2198,7 +2197,7 @@ IW09: Dict[str, Any] = {
                 "variants": [
                     make_variant(
                         "iw09_dep2_v1",
-                        "双边讨论题：『有人认为政府应资助艺术剧院，有人认为税收应全投向医院与学校。Discuss both views and give your own opinion.』哪句结尾完美履行了第三问？",
+                        "双边讨论题：『有人认为政府应资助艺术剧院，有人认为税收应全投向医院与学校。Discuss both views and give your own opinion.』哪句结尾准确履行了第三问裁决职责？",
                         "In conclusion, while healthcare commands top priority, I contend that modest arts funding remains vital to civic life.",
                         [
                             (
@@ -2207,8 +2206,8 @@ IW09: Dict[str, Any] = {
                                 "ielts:task2_opinion_omission",
                             ),
                             (
-                                "To sum up, every coin has two sides, and each government in the world can decide freely according to its current mood.",
-                                "套用硬币陈词滥调并将裁决权推给“看心情自由决定”，属于典型漏答第三问。",
+                                "To sum up, both public hospitals and art theatres offer clear benefits, so each government should decide according to local needs.",
+                                "以“各有好处、由各国政府视情况自行决定”踢皮球收尾，回避了作者本人对财政优先级的明确裁决。",
                                 "ielts:task2_opinion_omission",
                             ),
                             (
@@ -2257,8 +2256,8 @@ IW09: Dict[str, Any] = {
                                 "ielts:task2_attribution",
                             ),
                             (
-                                "因为雅思考官批改大作文时只看第一段的最后一句，后面两个主体段和结尾段的论证内容根本不会仔细往下通读",
-                                "雅思考官必须通读全文对四维标准逐项综合定级，绝不存在只看第一段的荒唐情况。",
+                                "因为只要在首段把个人立场写得足够绝对，结尾段就可以直接省略不写从而节省最后五分钟的考场时间",
+                                "大作文缺失结尾收束段会破坏篇章结构完整性（CC 扣分），首段预告与结尾呼应落锤缺一不可。",
                                 "ielts:task2_pacing",
                             ),
                             (
@@ -2285,18 +2284,18 @@ IW09: Dict[str, Any] = {
 # =============================================================================
 
 _IW10_BEFORE = (
-    "International tourism has an advantage because local hotels earn money from foreign visitors. However, "
-    "tourism also has a disadvantage because rude tourists drop plastic litter on beautiful beaches. In "
-    "conclusion, international tourism has both advantages and disadvantages, and I think the advantages "
-    "are bigger than the disadvantages."
+    "Firstly, mass tourism has a disadvantage because careless tourists drop plastic litter on coastal "
+    "beaches. Secondly, international tourism also has an advantage because local hotels and shops earn "
+    "money from foreign visitors. In conclusion, international tourism brings both pros and cons, and I "
+    "think the advantages are bigger than the disadvantages."
 )
 
 _IW10_AFTER = (
-    "Admittedly, unregulated mass tourism can strain fragile coastal ecosystems with litter and inflate "
-    "seasonal housing rents for local residents; nevertheless, municipal authorities can contain both "
-    "drawbacks through daily visitor caps and ring-fenced environmental levies. Crucially, these manageable pressures "
-    "are far outweighed by enduring structural gains: inbound visitor expenditure diversifies rural "
-    "employment beyond precarious farming while generating dedicated revenue to conserve historic monuments."
+    "Admittedly, unregulated mass tourism can burden coastal beaches with plastic litter and drive up "
+    "seasonal flat rents for local residents. However, spending by foreign visitors boosts local hotels "
+    "and wider rural jobs beyond farming while raising steady funds to conserve historic sites. In "
+    "conclusion, because daily visitor caps and green levies can contain local tourism pressures, these "
+    "manageable drawbacks are far outweighed by lasting economic and cultural gains."
 )
 
 IW10: Dict[str, Any] = {
@@ -2377,8 +2376,8 @@ IW10: Dict[str, Any] = {
                             "ielts:task2_plural_omission",
                         ),
                         (
-                            "用整段篇幅详细叙述自己表姐去年去澳洲农场摘苹果不小心晒黑了皮肤的单一私人生活小事",
-                            "既退回低分私人亲戚故事，又只涉及晒黑皮肤单一琐事，无法支撑复数弊端学术论证。",
+                            "仅围绕自己一次暑期独自出游时因不熟悉路线而延误火车的个人经历展开整段叙述，不再列举其他短板",
+                            "既退回第一人称偶发旅行琐事，又只涉及交通延误单一点，无法支撑复数弊端的学术论证。",
                             "ielts:task2_fake_anecdote",
                         ),
                     ],
@@ -2404,7 +2403,7 @@ IW10: Dict[str, Any] = {
                     "承认高楼可缓解用地紧张，但指出卫星城同样能扩容住房，而推平传统街区造成的文化灭失却永久不可逆",
                     [
                         (
-                            "第一主体段把摩天高层公寓夸得完美无缺，第二主体段又说传统平房也特别温馨浪漫，结尾段却突然宣布高楼弊大于利",
+                            "第一主体段大力赞美高层公寓视野开阔且配套现代，第二主体段同样夸赞传统平房邻里亲近，结尾段却凭空宣布高楼弊大于利",
                             "两段平行吹捧各自优点却无任何轻重对比，结尾突然宣布弊大于利属于毫无逻辑支撑的武断跳步。",
                             "ielts:task2_weighing",
                         ),
@@ -2446,8 +2445,8 @@ IW10: Dict[str, Any] = {
                             "ielts:task2_weighing",
                         ),
                         (
-                            "In conclusion, elderly patients hate computers very much, so public hospitals must immediately ban all video doctors.",
-                            "主体段二开头误用全文结尾词 In conclusion，且顺着上段弊端直接走向禁止远程医疗的反向极端结论。",
+                            "In conclusion, these digital difficulties show that remote video consultations remain unsuitable for rural healthcare systems.",
+                            "在主体段二开头误用全文结尾词 In conclusion，且顺着上段弊端滑向否定远程医疗价值的反向结论。",
                             "ielts:task2_position",
                         ),
                         (
@@ -2473,51 +2472,51 @@ IW10: Dict[str, Any] = {
                     "iw10_sp1",
                     _IW10_BEFORE,
                     _IW10_AFTER,
-                    "tourism also has a disadvantage because rude tourists drop plastic litter on beautiful beaches.",
-                    "Admittedly, unregulated mass tourism can strain fragile coastal ecosystems with litter and inflate seasonal housing rents for local residents;",
+                    "Firstly, mass tourism has a disadvantage because careless tourists drop plastic litter on coastal beaches.",
+                    "Admittedly, unregulated mass tourism can burden coastal beaches with plastic litter and drive up seasonal flat rents for local residents.",
                     "TR 补齐复数弊端",
-                    "只写了“游客乱扔塑料垃圾”单一弊端（a disadvantage），未能满足题干复数 disadvantages 的全面审题要求。",
-                    "紧凑并联“脆弱海岸生态垃圾负荷”与“推高本地居民季节性房租”两项独立弊端，严守复数硬指标。",
+                    "句首机械报数 Firstly，且只写了“海滩乱扔塑料垃圾”单一弊端（a disadvantage），未满足题干复数 disadvantages 的审题要求。",
+                    "改用让步副词 Admittedly，保留海滩塑料垃圾原意并增补“推高本地居民季节性房租”第二项独立弊端，严守复数硬指标。",
                 ),
                 make_surgery_point(
                     "iw10_sp2",
                     _IW10_BEFORE,
                     _IW10_AFTER,
-                    "International tourism has an advantage because local hotels earn money from foreign visitors.",
-                    "inbound visitor expenditure diversifies rural employment beyond precarious farming while generating dedicated revenue to conserve historic monuments.",
+                    "Secondly, international tourism also has an advantage because local hotels and shops earn money from foreign visitors.",
+                    "However, spending by foreign visitors boosts local hotels and wider rural jobs beyond farming while raising steady funds to conserve historic sites.",
                     "TR + LR 补齐复数优势",
-                    "同样只写了“酒店赚钱”单薄一点（an advantage），缺乏深层经济结构与文化保护维度的复数延展。",
-                    "拓展为“带动农村就业多元化摆脱单一务农风险 + 创造专项资金反哺古迹保护”双重持久收益。",
+                    "继续机械报数 Secondly，且只写了“本地酒店商铺赚外国游客钱”单薄一点（an advantage），缺乏经济结构与文保维度的复数延展。",
+                    "保留外国游客带动本地酒店营收主干，拓展为“拓展务农以外的乡村多元就业 + 为古迹保护筹集稳定经费”双重持久收益。",
                 ),
                 make_surgery_point(
                     "iw10_sp3",
                     _IW10_BEFORE,
                     _IW10_AFTER,
-                    "In conclusion, international tourism has both advantages and disadvantages, and I think the advantages are bigger than the disadvantages.",
-                    "nevertheless, municipal authorities can contain both drawbacks through daily visitor caps and ring-fenced environmental levies. Crucially, these manageable pressures are far outweighed by enduring structural gains:",
-                    "TR + CC 植入显式称重逻辑",
-                    "把利弊平铺摆完后直接空喊“我认为好处比坏处大”，全篇没有任何论证支撑为什么利重于弊。",
-                    "先论证两项弊端均可通过“每日限流与专款生态税”加以控制，再用 manageable pressures are far outweighed by enduring structural gains 完成显式过秤！",
+                    "In conclusion, international tourism brings both pros and cons, and I think the advantages are bigger than the disadvantages.",
+                    "In conclusion, because daily visitor caps and green levies can contain local tourism pressures, these manageable drawbacks are far outweighed by lasting economic and cultural gains.",
+                    "TR + CC 结尾对位显式过秤",
+                    "结尾句对利弊做平铺直叙后直接空喊 advantages are bigger than the disadvantages，没有任何论证支撑为什么利重于弊。",
+                    "严守 In conclusion 结尾总结功能对位，点明弊端可借“每日游客限流与绿色税费”加以控制，再用 manageable drawbacks are far outweighed by lasting... 完成显式过秤！",
                 ),
             ],
             "reusableChunks": [
                 {
-                    "phrase": "through daily visitor caps and ring-fenced environmental levies",
-                    "zh": "通过每日游客人数上限与专款专用的生态税费",
-                    "exampleEn": "Fragile national parks protect alpine trails through daily visitor caps and ring-fenced environmental levies.",
-                    "exampleZh": "生态脆弱的国家公园通过每日游客人数上限与专款专用的生态税费来保护高山步道。",
+                    "phrase": "daily visitor caps and green levies",
+                    "zh": "每日游客人数上限与绿色环保税费",
+                    "exampleEn": "Fragile coastal parks protect shoreline habitats through daily visitor caps and green levies.",
+                    "exampleZh": "生态脆弱的海岸公园通过每日游客人数上限与绿色环保税费来保护海岸栖息地。",
                 },
                 {
-                    "phrase": "are far outweighed by enduring structural gains",
-                    "zh": "远不及持久的结构性收益分量重（被持久结构性红利大幅压过）",
-                    "exampleEn": "Initial grid upgrade costs are far outweighed by enduring structural gains in clean energy security.",
-                    "exampleZh": "初期的电网改造成本远不及清洁能源安全领域所获得的持久结构性收益。",
+                    "phrase": "are far outweighed by lasting",
+                    "zh": "远不及持久的……分量重（被长远收益大幅压过）",
+                    "exampleEn": "Initial grid upgrade costs are far outweighed by lasting gains in clean energy security.",
+                    "exampleZh": "初期的电网改造成本远不及清洁能源安全领域所获得的持久收益。",
                 },
                 {
-                    "phrase": "diversifies rural employment beyond precarious farming",
-                    "zh": "使农村就业实现多元化，不再单一依赖抗风险能力弱的传统农耕",
-                    "exampleEn": "Eco-tourism diversifies rural employment beyond precarious farming across mountainous provinces.",
-                    "exampleZh": "生态旅游使山区省份的农村就业实现多元化，不再单一依赖脆弱的传统农耕。",
+                    "phrase": "wider rural jobs beyond farming",
+                    "zh": "传统农耕以外更广泛的乡村就业岗位",
+                    "exampleEn": "Regional heritage tourism creates wider rural jobs beyond farming across mountainous provinces.",
+                    "exampleZh": "区域文化生态旅游在山区省份创造了传统农耕以外更广泛的乡村就业岗位。",
                 },
             ],
         },
@@ -2577,8 +2576,8 @@ IW10: Dict[str, Any] = {
                     "these short-term hurdles pale beside lasting public-health gains",
                     [
                         (
-                            "every coin always has two opposite sides for drivers and car factories",
-                            "不仅退回恶俗硬币套话，而且与句首 Because 从句及句尾 in curbing... 语法和逻辑双重断裂。",
+                            "electric vehicles bring both positive effects and negative drawbacks today",
+                            "退回无轻重区分的套话罗列，且与句尾介词短语 in curbing... 语义衔接生硬。",
                             "ielts:task2_cliche_template",
                         ),
                         (
@@ -2712,9 +2711,9 @@ IW10: Dict[str, Any] = {
                             "ielts:task2_plural_omission",
                         ),
                         (
-                            "paperless municipal services are a double-edged coin with two sides:",
-                            "生造恶俗混合套话 double-edged coin with two sides，语域粗糙且表意含混。",
-                            "ielts:task2_cliche_template",
+                            "paperless municipal services bring a major problem for local residents:",
+                            "依旧限定为单数名词 a major problem，与后文并列的两项独立治理挑战单复数失配。",
+                            "ielts:task2_plural_omission",
                         ),
                         (
                             "moving to paperless municipal services entail two hurdles:",
@@ -2784,7 +2783,7 @@ IW10: Dict[str, Any] = {
                     "mustUse": ["outweighed", "enduring"],
                     "minWords": 80,
                     "maxWords": 120,
-                    "modelParagraph": "Notwithstanding these manageable adjustment frictions, which municipalities can cushion through off-peak delivery exemptions and discounted suburban rail passes, the structural benefits of downtown congestion pricing carry far greater weight. Firstly, deterring nonessential solo car trips clears gridlocked arterial roads, slashing emergency ambulance response times and curbing toxic roadside nitrogen dioxide emissions. Furthermore, ring-fenced toll revenues generate a reliable funding stream to expand high-capacity metro and bus corridors across outer districts. Consequently, temporary motorist inconvenience is decisively outweighed by enduring public-health gains and fairer metropolitan mobility.",
+                    "modelParagraph": "Notwithstanding these manageable adjustment frictions, which municipalities can cushion through off-peak delivery exemptions and discounted suburban rail passes, the structural benefits of downtown congestion pricing carry far greater weight. Firstly, deterring nonessential solo car trips clears gridlocked arterial roads, slashing ambulance response times and curbing harmful roadside exhaust emissions. Furthermore, ring-fenced toll revenues generate a reliable funding stream to expand high-capacity metro and bus corridors across outer districts. Consequently, temporary motorist inconvenience is decisively outweighed by enduring public-health gains and fairer metropolitan mobility.",
                     "checklist": [
                         "段首用过秤枢纽句承接上段两项弊端，并点明其可通过豁免或公交补贴加以缓冲（显式降权）",
                         "段内清晰展开至少 2 项独立的结构性优势（如通行效率/减排健康 + 专款反哺轨道基建），满足复数 advantages",
@@ -2815,8 +2814,8 @@ IW10: Dict[str, Any] = {
                         "题干明确要求讨论复数 disadvantages，自限为唯一弊端未能覆盖至少两项不同维度的短板",
                         [
                             (
-                                "因为雅思官方规定海外留学话题只能写全盘赞美，哪怕在文中提及一个微小缺点都会被扣掉两分印象分",
-                                "Outweigh 题型必须同时讨论利与弊并比较轻重，绝不允许对弊端只字不提。",
+                                "因为在主张利大于弊的文章中提及超过一项缺点会冲淡主立场气势，所以让步段最多只允许点出一个弊端",
+                                "误把“弱化弊端权重”当成“减少弊端数量”：即便主张利大于弊，题干复数 disadvantages 仍要求覆盖至少两项短板并加以限缩。",
                                 "ielts:task2_plural_omission",
                             ),
                             (
@@ -2825,8 +2824,8 @@ IW10: Dict[str, Any] = {
                                 "core:articles_uncountable",
                             ),
                             (
-                                "因为这句话没有引用自己表弟去年在伦敦留学究竟交了多少万英镑学费的真实家庭账单故事来打动考官",
-                                "私人亲属账单故事属于非学术低分例证，不写私人故事恰恰是正确的。",
+                                "因为该句只点出了高昂学费这一项经济负担，却没有紧接着列举海外高校每年学费涨幅的精确小数统计",
+                                "雅思议论文无需背诵精确学费涨幅数字，真正触发 TR 扣分的是 the only disadvantage 自限单数而漏掉第二项弊端维度。",
                                 "ielts:task2_fake_anecdote",
                             ),
                         ],
@@ -2870,12 +2869,12 @@ IW10: Dict[str, Any] = {
                                 "ielts:task2_weighing",
                             ),
                             (
-                                "因为只要把弊端放在第一主体段，就可以只写二十个单词敷衍了事，把剩下三百词全用来背诵万能好处模板",
+                                "因为把弊端放在第一主体段就可以仅用一句话略过不展开，把其余全部篇幅都用来罗列正面好处套话",
                                 "弱方同样必须包含两项复数弊端及合理机制，过度敷衍会导致任务覆盖失衡。",
                                 "ielts:task2_plural_omission",
                             ),
                             (
-                                "因为雅思考官硬性规定所有议论文的第一主体段都必须写坏话、第二主体段都必须写好话，否则直接判零分",
+                                "因为雅思考官硬性规定所有议论文的第一主体段都必须写坏话、第二主体段都必须写好话，否则会被直接扣减结构分",
                                 "如果你主张『弊大于利』，恰恰应该反过来在 Body 1 先写好处并在 Body 2 压轴写致命弊端！顺序永远服从于“主立场压轴”。",
                                 "ielts:task2_weighing",
                             ),
@@ -2912,13 +2911,13 @@ IW10: Dict[str, Any] = {
                                 "ielts:task2_weighing",
                             ),
                             (
-                                "声称太阳能发电没有任何一丁点安装成本和技术缺点，全世界所有传统发电厂明天就该全部拆除换用屋顶太阳能",
-                                "否认基本工程常识且彻底漏写 disadvantages，直接违反双边利弊权衡指令。",
+                                "只围绕光伏发电清洁无污染的优势展开单边论证，通篇回避设备安装成本与阴雨天供电波动等现实短板",
+                                "彻底回避 disadvantages 的单边写法违反了双边利弊权衡指令，无法构成有效的轻重比较。",
                                 "ielts:task2_plural_omission",
                             ),
                             (
-                                "花整整两大段篇幅详细解释太阳内部氢核聚变是如何发光发热穿越太空照到地球表面的基础天文物理科普原理",
-                                "滑向无关自然科学常识说明，完全脱离政策利弊权衡的议论文轨道。",
+                                "把整篇篇幅花在客观分析近年来光伏组件制造成本为何持续下降，却未将安装成本与长期减排收益做轻重权衡",
+                                "滑向解释光伏普及的产业价格成因（Why），偏离了比较政策利弊孰轻孰重（Outweigh）的核心审题契约。",
                                 "ielts:task2_pos_neg_drift",
                             ),
                         ],
@@ -2937,14 +2936,14 @@ IW10: Dict[str, Any] = {
                                 "ielts:task2_weighing",
                             ),
                             (
-                                "编造自己邻居家小孩在学校看了一条巧克力广告后第二天体重暴涨三十公斤住进重症病房的夸张私人故事",
-                                "荒诞失真的私人夸张故事会彻底摧毁学术论证的严肃性与可信度。",
+                                "仅以个人童年喜欢购买电视广告零食的日常回忆充当全段论据，缺乏公共财政可替代性与长期健康代价的权重对比",
+                                "第一人称童年购物回忆既缺乏社会普遍代表性，也未能构建“经费可替代 vs 健康损害持久”的显式过秤逻辑。",
                                 "ielts:task2_fake_anecdote",
                             ),
                             (
-                                "整篇只分析低龄儿童为什么天生喜欢看色彩鲜艳的卡通动画片，通篇不提广告对学校的赞助好处也不做轻重对比",
-                                "既漏掉了 advantages 的讨论，又跑偏成了儿童心理原因分析。",
-                                "ielts:task2_pos_neg_drift",
+                                "把两段篇幅都用来提出学校应开设营养健康课、家长应严控零花钱的对策建议，未对校园广告本身的利弊轻重做比较",
+                                "误把利弊权衡文串台写成了问题对策报告（Solutions），漏掉了对赞助收益与健康风险的显式过秤。",
+                                "ielts:task2_hybrid_twopart",
                             ),
                         ],
                         "证明“微利完全可由常规公共财政替代，而对未成年人健康行为的侵蚀却具有长期不可逆性”，是论证弊大于利的杀手锏。",
@@ -2990,18 +2989,19 @@ IW10: Dict[str, Any] = {
 # =============================================================================
 
 _IW11_BEFORE = (
-    "Nowadays, many young adults fall into heavy debt because of online buy-now-pay-later shopping apps. "
-    "The main reason is that young people are vain and love expensive bags. To solve this terrible problem, "
-    "the government should pass strict laws and the media should raise public awareness so young people "
-    "can save money."
+    "Nowadays, many young adults fall into heavy debt from online buy-now-pay-later credit apps. "
+    "The main reason is that young shoppers are vain and buy expensive clothes on instalment apps "
+    "without checking their monthly wages. To solve this credit trend, the government should pass strict "
+    "laws on online borrowing apps, and the media should raise public awareness about late fees so young "
+    "earners can protect their long-term savings."
 )
 
 _IW11_AFTER = (
-    "Rising consumer debt among young adults stems primarily from frictionless instalment apps that obscure "
-    "total repayment obligations, compounded by stagnant entry-level wages relative to urban rents. Regarding "
-    "its societal impact, this normalisation of micro-borrowing constitutes a predominantly negative trend: "
-    "although short-term credit bridges occasional emergency expenses, predatory late fees trap inexperienced "
-    "earners in compounding debt cycles and delay long-term household savings."
+    "Rising consumer debt among young adults stems primarily from one-tap instalment apps that obscure "
+    "full repayment costs, alongside flat entry-level wages and high urban rents. As for its wider social "
+    "impact, this surge in easy online borrowing is a largely negative trend. Although short-term credit "
+    "can cover sudden urgent bills, heavy late fees trap young earners in debt cycles and delay long-term "
+    "household savings."
 )
 
 IW11: Dict[str, Any] = {
@@ -3013,7 +3013,7 @@ IW11: Dict[str, Any] = {
     "order": 11,
     "code": "IW11",
     "titleZh": "Task 2 报告与混合双问类（纯客观 Causes & Solutions vs 半主观 Two-Part Questions）",
-    "subtitleZh": "双问核心拆解：根治“政府立法提高意识”万能假对策，精准区分纯客观报告与客观+主观混合双问",
+    "subtitleZh": "双问核心拆解：根治“政府立法提高意识”泛化假对策，精准区分纯客观报告与客观+主观混合双问",
     "estimatedMinutes": 22,
     "passThresholdPct": 80,
     "legacyAliases": ["L5.11"],
@@ -3022,7 +3022,7 @@ IW11: Dict[str, Any] = {
         "scenarioContextZh": "双问高频审题血案：雅思带两个问号的题目分为截然不同的两类！第一类是**纯客观报告（What are the causes? What measures can be taken?）**；第二类是近年极高频的**半主观混合双问（Why is this happening? Is this a positive or negative trend?）**！把混合双问的第二问当成“提解决对策”来写，或者在纯对策段只会喊空话 'The government should raise public awareness'，都会遭到考官无情重罚！",
         "contrastivePair": {
             "wrongSentence": "To solve youth unemployment, the government should pass laws and raise public awareness about working hard.",
-            "wrongNoteZh": "考官最厌恶的万能敷衍空话！既没指明立什么法，也没对接前文诊断的具体失业病因，“提高努力工作意识”毫无可操作机制！",
+            "wrongNoteZh": "考官最反感的空洞敷衍套话！既没指明立什么法，也没对接前文诊断的具体失业病因，“提高努力工作意识”毫无可操作机制！",
             "rightSentence": "To bridge the skills mismatch diagnosed above, education ministries should co-design apprenticeship curricula with regional employers and subsidise certified technical placements.",
             "rightNoteZh": "精准咬死上一段诊断的“校企技能错配”病因，给出“联合设计学徒制课表 + 补贴认证实训岗位”的具体制度药方！",
         },
@@ -3094,7 +3094,7 @@ IW11: Dict[str, Any] = {
                 "sliceId": "iw11_sl2_remedies",
                 "branchTag": "targeted_solutions",
                 "badge": "双问机制 2",
-                "headlineZh": "1 对 1 靶向开方（Cause-Locked Remedies）：彻底戒除“政府立法+提高意识”万能假药",
+                "headlineZh": "1 对 1 靶向开方（Cause-Locked Remedies）：彻底戒除“政府立法+提高意识”泛化假对策",
                 "explanationZh": "考官一看到 'The government should pass laws and raise public awareness' 就会直接按“模板化空洞对策（vague, memorised solutions）”压低 TR 分数！真正的 Band 7.5 对策段必须实行**靶向闭环**：上段诊了哪两个病因，本段就针对那两个病因一对一开方，写明『具体责任主体 + 政策/技术工具 + 如何切断上段病因传导链』！",
                 "formulaText": "To counter [Root Cause A], [specific actor] should [concrete mechanism A']. Meanwhile, [Root Cause B] can be addressed by [concrete mechanism B'].",
                 "contrastivePair": {
@@ -3119,12 +3119,12 @@ IW11: Dict[str, Any] = {
                             "ielts:task2_vague_solution",
                         ),
                         (
-                            "我个人非常同意改善农村医疗极其重要，因为我外婆住在偏远乡下每次冬天感冒买药都要走很远很滑的山路",
-                            "既滑向 Agree/Disagree 表态套话，又用外婆买药的私人故事代替了具体可执行的制度药方。",
-                            "ielts:task2_fake_anecdote",
+                            "先表态非常认同改善基层医疗的重要性，随后复述偏远乡镇居民看病路途遥远的困难现状，却未提出任何可执行制度方案",
+                            "既混入 Agree/Disagree 主观表态套话，又仅原地复述看病难现状，未能交付对应前文病因的具体治理举措。",
+                            "ielts:task2_vague_solution",
                         ),
                     ],
-                    "执业津贴与晋升通道精准化解“薪资晋升瓶颈”，远程影像专线精准化解“基层孤立无专科设备支撑”，完美达成 1:1 因果对锁。",
+                    "执业津贴与晋升通道精准化解“薪资晋升瓶颈”，远程影像专线精准化解“基层孤立无专科设备支撑”，精准达成 1:1 因果对锁。",
                 ),
             },
             {
@@ -3178,31 +3178,31 @@ IW11: Dict[str, Any] = {
                     "iw11_sp1",
                     _IW11_BEFORE,
                     _IW11_AFTER,
-                    "The main reason is that young people are vain and love expensive bags.",
-                    "Rising consumer debt among young adults stems primarily from frictionless instalment apps that obscure total repayment obligations, compounded by stagnant entry-level wages relative to urban rents.",
+                    "The main reason is that young shoppers are vain and buy expensive clothes on instalment apps without checking their monthly wages.",
+                    "Rising consumer debt among young adults stems primarily from one-tap instalment apps that obscure full repayment costs, alongside flat entry-level wages and high urban rents.",
                     "TR 第一问深度病因诊断",
-                    "将青年负债简单归结为“爱慕虚荣喜欢名牌包”的肤浅道德审判，忽视了金融科技机制与宏观生活成本挤压。",
-                    "提炼出“无感分期付款界面掩盖还款总额（技术诱导）+ 起薪停滞与城市房租倒挂（经济挤压）”双重客观成因。",
+                    "将青年分期负债简单归咎于“爱慕虚荣买贵衣服不看工资”的肤浅道德指责，缺乏产品机制与生活成本层面的客观剖析。",
+                    "保留 instalment apps 与 wages 核心要素，升级为“单次点击分期界面掩盖真实还款成本 + 起薪停滞与城市高房租挤压”双重结构性成因。",
                 ),
                 make_surgery_point(
                     "iw11_sp2",
                     _IW11_BEFORE,
                     _IW11_AFTER,
-                    "To solve this terrible problem, the government should pass strict laws",
-                    "Regarding its societal impact, this normalisation of micro-borrowing constitutes a predominantly negative trend:",
+                    "To solve this credit trend, the government should pass strict laws on online borrowing apps,",
+                    "As for its wider social impact, this surge in easy online borrowing is a largely negative trend.",
                     "TR 纠偏第二问假对策串台跑题",
-                    "致命审题车祸！题干第二问明明是 Is this a positive or negative development?，原稿却以 To solve this problem 串台写成政府立法对策，第二问直接零分！",
-                    "用 Regarding its societal impact 精准切入第二问语域，旗帜鲜明给出 predominantly negative trend 的规范性价值裁决。",
+                    "致命审题偏离！题干第二问明明要求判断 Is this a positive or negative development?，原稿却以 To solve this credit trend 串台写成政府立法对策。",
+                    "锁定同一 online borrowing 趋势主体，用 As for its wider social impact 切换到第二问价值评估语域，明确落锤 largely negative trend。",
                 ),
                 make_surgery_point(
                     "iw11_sp3",
                     _IW11_BEFORE,
                     _IW11_AFTER,
-                    "and the media should raise public awareness so young people can save money.",
-                    "although short-term credit bridges occasional emergency expenses, predatory late fees trap inexperienced earners in compounding debt cycles and delay long-term household savings.",
+                    "and the media should raise public awareness about late fees so young earners can protect their long-term savings.",
+                    "Although short-term credit can cover sudden urgent bills, heavy late fees trap young earners in debt cycles and delay long-term household savings.",
                     "TR + LR 淘汰提高意识空话并拆解危害链",
-                    "继续堆砌 media should raise public awareness 万能假药口号，对消费信贷常态化的利弊后果毫无实质评估。",
-                    "先用 although 承认短期应急周转的有限微利，再深挖“高额滞纳金复利债务陷阱 + 推迟家庭长期储蓄”的核心负面传导链。",
+                    "继续堆砌 media should raise public awareness 空洞对策口号，仅笼统提及 late fees 与 savings 而未评估信贷常态化的净后果。",
+                    "保留 late fees、young earners 与 long-term savings 核心锚点，先让步承认短期应急周转作用，再深挖“高额滞纳金债务循环与推迟家庭长期储蓄”的负面传导链。",
                 ),
             ],
             "reusableChunks": [
@@ -3213,10 +3213,10 @@ IW11: Dict[str, Any] = {
                     "exampleZh": "远郊地区长期的交通瘫痪主要源于缺乏轨道交通配套的无序郊区扩张。",
                 },
                 {
-                    "phrase": "obscure total repayment obligations",
-                    "zh": "掩盖并淡化了总体的还款义务与真实负债额",
-                    "exampleEn": "One-click mobile credit buttons often obscure total repayment obligations for inexperienced undergraduate shoppers.",
-                    "exampleZh": "一键式手机信贷按钮往往会向缺乏经验的大学生消费者掩盖真实的总体还款义务。",
+                    "phrase": "obscure full repayment costs",
+                    "zh": "掩盖并淡化了真实的总体还款成本",
+                    "exampleEn": "Single-tap mobile credit screens often obscure full repayment costs for inexperienced undergraduate shoppers.",
+                    "exampleZh": "单次点击的手机信贷界面往往会向缺乏经验的大学生消费者掩盖真实的总体还款成本。",
                 },
                 {
                     "phrase": "delay long-term household savings",
@@ -3270,7 +3270,7 @@ IW11: Dict[str, Any] = {
                 "branchTag": "targeted_solutions",
                 "errorTags": ["ielts:task2_vague_solution"],
                 "drill": make_spot_and_fix_choice(
-                    "切除“政府提高公众意识”万能空话肿瘤（训练 1）",
+                    "切除“政府提高公众意识”泛化空话病灶（训练 1）",
                     "为遏制上文指出的快餐企业针对儿童的精准垃圾食品营销，监管机构应禁止在晚间九点前的家庭电视与青少年视频流中投放高糖食品广告。",
                     [
                         "To counter aggressive junk-food marketing aimed at children,",
@@ -3282,14 +3282,14 @@ IW11: Dict[str, Any] = {
                     "regulators should curb sugary adverts before nine o'clock on family TV,",
                     [
                         (
-                            "everybody across modern society should join hands to protect lovely children,",
-                            "口号式煽情呼吁（join hands to protect...），完全没有交代谁通过什么监管手段如何降低广告曝光。",
+                            "society should launch moral campaigns reminding parents about healthy food,",
+                            "仍停留于泛泛的道德宣传呼吁，未针对“快餐企业精准营销”明确监管主体与广告时段限制工具。",
                             "ielts:task2_vague_solution",
                         ),
                         (
-                            "my mother always thinks children are too lazy and eat too much milk chocolate,",
-                            "既退回私人道德指责，又造成后文 thereby reducing... 分词状语逻辑主语错位。",
-                            "ielts:task2_fake_anecdote",
+                            "parents often complain that sweet snacks appear near local school gates,",
+                            "误把对策主句写成了家长的现象抱怨，既未给出具体治理举措，又导致后文 thereby reducing... 逻辑错位。",
+                            "ielts:task2_vague_solution",
                         ),
                         (
                             "broadcast regulators restricting sugary advertisements before nine on family TV,",
@@ -3298,8 +3298,8 @@ IW11: Dict[str, Any] = {
                         ),
                     ],
                     "To counter aggressive junk-food marketing aimed at children, regulators should curb sugary adverts before nine o'clock on family TV, thereby reducing adolescents' daily exposure to persuasive sugary-snack promotions.",
-                    "用“监管机构限制晚九点前家庭电视高糖广告（执行主体+具体禁令工具）”替代放之四海皆废话的 pass good laws and raise awareness。",
-                    grammar_hint="定位句中毫无操作机制的万能模板对策空话，将其替换为精准对接“儿童垃圾食品营销”的具体监管工具。",
+                    "用“监管机构限制晚九点前家庭电视高糖广告（执行主体+具体限制工具）”替代空洞无抓手的 pass good laws and raise awareness。",
+                    grammar_hint="定位句中毫无操作机制的泛化对策套话，将其替换为精准对接“儿童垃圾食品营销”的具体监管工具。",
                     error_tag="ielts:task2_vague_solution",
                 ),
             },
@@ -3499,7 +3499,7 @@ IW11: Dict[str, Any] = {
                     "checklist": [
                         "对策一精准锁死病因①（捆绑促销）：提出限制生鲜捆绑折扣、实行散装同单价计费等具体零售机制",
                         "对策二精准锁死病因②（标签混乱）：提出统一简化保质期安全标签、剔除误导性陈列日期",
-                        "全程零 'pass strict laws and raise public awareness' 万能敷衍空话，责任主体与传导机制清晰",
+                        "全程零 'pass strict laws and raise public awareness' 空洞敷衍套话，责任主体与传导机制清晰",
                     ],
                 },
             },
@@ -3508,9 +3508,9 @@ IW11: Dict[str, Any] = {
             {
                 "cardId": "rule:v10:iw11_1",
                 "cardType": "rule",
-                "ruleTitleZh": "Causes & Solutions 靶向对锁铁律（病因 A/B ↔ 药方 A'/B'，零万能空话）",
+                "ruleTitleZh": "Causes & Solutions 靶向对锁铁律（病因 A/B ↔ 药方 A'/B'，零泛化空话）",
                 "coreFormula": "Body 1: 结构病因 A + B（忌 is resulted from 与道德谩骂）→ Body 2: 责任主体 + 具体政策工具 A' + B'（忌 raise awareness 空喊）",
-                "pitfallSummaryZh": "两大红线：① 严禁写 'is resulted from'（应写 stems from / is attributable to）；② 严禁在 Body 2 抛开 Body 1 病因背诵“政府立法、媒体提高意识”万能假药！",
+                "pitfallSummaryZh": "两大红线：① 严禁写 'is resulted from'（应写 stems from / is attributable to）；② 严禁在 Body 2 抛开 Body 1 病因背诵“政府立法、媒体提高意识”泛化假对策！",
                 "remediationRoute": {
                     "unitId": "IW11",
                     "atomId": "atom:ielts:writing_iw11",
@@ -3536,8 +3536,8 @@ IW11: Dict[str, Any] = {
                                 "core:verb_valency",
                             ),
                             (
-                                "Declining biodiversity happens mainly because modern farmers are evil people who hate wild birds and wildflowers.",
-                                "流于幼稚的个人道德攻击（evil people），完全缺失农业生产模式与化学品径流的客观机制。",
+                                "Declining biodiversity happens mainly because rural communities lack moral respect for wild birds and wildflowers.",
+                                "流于主观空泛的道德归咎，完全缺失单一作物耕作模式与农药径流等客观农业生态机制。",
                                 "ielts:task2_causal_chain",
                             ),
                         ],
@@ -3551,8 +3551,8 @@ IW11: Dict[str, Any] = {
                         "它没有交代具体立法管什么行为、靠什么激励或惩罚机制切断前文诊断的特定病根，属于可套进任何题目的空洞背诵套话",
                         [
                             (
-                                "因为政府和媒体在现实社会中没有任何权力制定政策或影响公众舆论，只能写联合国出面解决",
-                                "政府与行业机构当然是合法的执行主体，问题不在于提政府，而在于没写出具体政策工具与传导机制。",
+                                "因为雅思考官在问题解决类作文中严禁出现政府或媒体作为对策主语，所有措施必须全部由普通居民个人独立完成",
+                                "政府监管机构与媒体完全可以作为合法的执行主体，扣分根源在于未写明具体政策工具与针对性传导机制。",
                                 "ielts:task2_vague_solution",
                             ),
                             (
@@ -3643,7 +3643,7 @@ IW11: Dict[str, Any] = {
                         "简明概括睡眠受损等核心客观危害，并明确亮出支持分时段分级限噪的第二问立场",
                         [
                             (
-                                "只改写题干背景句，然后写一句万能废话 This essay will discuss these two very interesting urban questions below",
+                                "只改写题干背景句，然后写一句空洞套话 This essay will discuss these two very interesting urban questions below",
                                 "空头支票预告句未能在首段呈现对第二问（Should governments...）的明确立场，违背 position clear throughout。",
                                 "ielts:task2_cliche_template",
                             ),
@@ -3653,9 +3653,9 @@ IW11: Dict[str, Any] = {
                                 "ielts:task2_position",
                             ),
                             (
-                                "在首段宣布城市商业噪音没有任何危害而且人人喜欢热闹，然后在第二段又要求政府立刻重罚所有发出声音的商铺",
-                                "第一问答“零危害”与第二问答“严惩商铺”在底层逻辑上直接互相拆台。",
-                                "ielts:task2_position",
+                                "在首段详细罗列三条限制夜间施工与商业音响的具体立法细则，却只字不提城市噪音对居民身心造成的客观问题",
+                                "首段漏掉了对第一问（What problems does it cause?）的核心概括，未能实现混合双问的首段均衡锚定。",
+                                "ielts:task2_hybrid_twopart",
                             ),
                         ],
                         "首段双问双答（一句话锚定 Q1 客观主线 + 一句话锁定 Q2 规范立场），能让考官在十秒内确认你审题零偏差！",
@@ -3678,9 +3678,9 @@ IW11: Dict[str, Any] = {
                                 "ielts:task2_hybrid_twopart",
                             ),
                             (
-                                "As a famous ancient saying tells us, every coin in modern society has two opposite sides...",
-                                "既堆砌考官黑名单套话，又未给出清晰的正负价值判断方向。",
-                                "ielts:task2_cliche_template",
+                                "In addition, many urban citizens also have different personal habits regarding daily noise and leisure...",
+                                "递进词 In addition 未能标示从成因危害分析向政策规范裁决的换挡，且内容偏离限噪立法立场。",
+                                "ielts:task2_hybrid_twopart",
                             ),
                         ],
                         "Turning to the broader societal implications / Regarding whether this trend benefits society, I maintain that... 是最清晰的 Q1→Q2 换挡路标！",
@@ -3697,21 +3697,22 @@ IW11: Dict[str, Any] = {
 
 
 # =============================================================================
-# IW12: Task 2 十大高频母题底层逻辑核与高分学术词伙迁移网（告别万能空话模板）
+# IW12: Task 2 十大高频母题底层逻辑核与高分学术词伙迁移网（告别空洞套话模板）
 # =============================================================================
 
 _IW12_BEFORE = (
-    "With the rapid development of modern society and technology, government funding for space exploration "
-    "has sparked a heated debate. Every coin has two sides, and space science is a double-edged sword. In a "
-    "nutshell, Rome was not built in a day, so governments should think carefully about spending money."
+    "Nowadays, many people argue about whether government should spend public tax money on outer space "
+    "research or on domestic welfare. Expensive space projects take away budget from busy public hospitals, "
+    "however, satellites are very useful for weather forecasts and modern farming. Therefore, I think "
+    "government should put basic social welfare first, and still give some money to useful space programmes."
 )
 
 _IW12_AFTER = (
-    "Escalating fiscal pressures have prompted intense scrutiny over how governments allocate finite tax "
-    "revenues between orbital research and domestic welfare. Admittedly, lavish expenditure on prestige "
-    "space missions carries a steep opportunity cost whenever it crowds out underfunded public hospitals "
-    "and eldercare facilities. Nevertheless, sustained investment in satellite meteorology and earth "
-    "observation generates indispensable spillover benefits for disaster warning and agricultural productivity."
+    "Growing budget pressures have intensified public scrutiny of how governments divide finite tax "
+    "revenue between space research and domestic welfare. While costly space missions carry a steep "
+    "opportunity cost for underfunded public hospitals, satellite systems yield vital spillover benefits "
+    "for weather forecasts and farming. Therefore, I argue that urgent social welfare must take priority, "
+    "while steady funding continues for applied space programmes."
 )
 
 IW12: Dict[str, Any] = {
@@ -3722,39 +3723,39 @@ IW12: Dict[str, Any] = {
     "trackScope": "ielts",
     "order": 12,
     "code": "IW12",
-    "titleZh": "Task 2 十大高频母题底层逻辑核与高分学术词伙迁移网（告别万能空话模板）",
-    "subtitleZh": "用四大跨母题底层逻辑引擎（机会成本·外部性·阶层公平·身心认知）一键通杀十大考题，彻底铲除黑名单模板",
+    "titleZh": "Task 2 十大高频母题底层逻辑核与高分学术词伙迁移网（告别空洞套话模板）",
+    "subtitleZh": "用四大跨母题底层逻辑引擎（机会成本·外部性·阶层公平·身心认知）贯通十大高频考题，彻底铲除背诵套话",
     "estimatedMinutes": 22,
     "passThresholdPct": 80,
     "legacyAliases": ["L5.12"],
     "stage1Hook": {
-        "misconceptionHeadlineZh": "为什么背了整整一百个话题题库，一遇到“冷门新题（如政府该不该资助极地科考/城市夜间照明限制）”还是大脑空白只能默写万能废话？",
-        "scenarioContextZh": "表面上看雅思大作文有教育、科技、环境、城市交通、医疗、老龄化、艺术、犯罪、媒体、全球化十大母题；但剥开外壳，95% 的考题在底层都只考**四个通用经济学与社会学逻辑引擎**！5.5 分考生背的是考官一见就降档的万能空壳（With the rapid development of modern society, every coin has two sides），7.5 分高手迁移的是底层逻辑核与高分学术词伙！",
+        "misconceptionHeadlineZh": "为什么背了整整一百个话题题库，一遇到“冷门新题（如政府该不该资助极地科考/城市夜间照明限制）”还是大脑空白只能默写空洞套话？",
+        "scenarioContextZh": "表面上看雅思大作文有教育、科技、环境、城市交通、医疗、老龄化、艺术、犯罪、媒体、全球化十大母题；但剥开外壳，95% 的考题在底层都只考**四个通用经济学与社会学逻辑引擎**！5.5 分考生背的是考官一见就降档的空洞套话（如泛泛宣称某议题引发社会广泛关注、凡事皆有利弊），7.5 分高手迁移的是底层逻辑核与高分学术词伙！",
         "contrastivePair": {
-            "wrongSentence": "With the rapid development of modern society, funding art galleries has sparked a heated debate and is a double-edged sword.",
-            "wrongNoteZh": "把整句换成太空探索、自动驾驶、动物园照样能抄——零实质信息量，属于考官官方点名扣分的 Memorised Cliché！",
+            "wrongSentence": "Nowadays, whether governments should fund public art galleries has attracted widespread public attention across modern society.",
+            "wrongNoteZh": "把主语换成太空探索、自动驾驶、动物园照样能抄——零具体矛盾信息量，属于考官官方点名扣分的空洞背诵套话！",
             "rightSentence": "Allocating finite municipal revenue to public art galleries involves an unavoidable fiscal trade-off against frontline healthcare, yet accessible cultural spaces generate lasting civic cohesion.",
             "rightNoteZh": "直接调用“有限税收的财政机会成本（fiscal trade-off）vs 社会凝聚力正外部性（civic cohesion）”双逻辑核，精准且高级！",
         },
-        "cognitiveInsightZh": "四大跨母题底层逻辑核：① 财政机会成本核（finite public funds -> opportunity cost / crowd out essential welfare，通杀太空、艺术、奥运、基建）；② 外部性溢出核（negative externalities / positive spillover effects，通杀环境、交通、快时尚、旅游、公共卫生）；③ 社会公平与阶层流动核（socioeconomic disparities / digital divide / upward mobility，通杀教育、科技、博物馆、住房、老龄化）；④ 认知深度与心理福祉核（sustained concentration / chronic burnout / social isolation，通杀短视频、远程办公、广告、职场）。",
+        "cognitiveInsightZh": "四大跨母题底层逻辑核：① 财政机会成本核（finite public funds -> opportunity cost / crowd out essential welfare，覆盖太空、艺术、奥运、基建）；② 外部性溢出核（negative externalities / positive spillover effects，贯通环境、交通、快时尚、旅游、公共卫生）；③ 社会公平与阶层流动核（socioeconomic disparities / digital divide / upward mobility，覆盖教育、科技、博物馆、住房、老龄化）；④ 认知深度与心理福祉核（sustained concentration / chronic burnout / social isolation，贯通短视频、远程办公、广告、职场）。",
         "entryQuickCheck": make_quick_check(
             "iw12_s1_qc",
             "考场突遇陌生新题：『Some people argue that governments should subsidise electric bicycles rather than building more underground lines.』如何瞬间调用跨母题逻辑核破题？",
             "调用机会成本与交通正外部性双引擎：对比地铁长周期造价与电单车短途接驳减排，论证两者应互补",
             [
                 (
-                    "先默写三十五个词的 With the rapid development of science and technology, electric bicycles have sparked a heated debate 凑够字数",
-                    "套用考官黑名单零信息量万能背景模板，既浪费时间又直接暴露背诵套话痕迹。",
+                    "先套写一句 Nowadays, whether to subsidise electric bicycles has attracted widespread public attention 的空泛背景句凑字数",
+                    "套用零信息量的空洞背景套话，既浪费考场时间又未点明两类交通工具的财政与效率张力。",
                     "ielts:task2_cliche_template",
                 ),
                 (
-                    "编造自己昨天傍晚骑电动自行车去超市买牛奶不小心摔了一跤的私人生活故事，然后呼吁全世界禁止骑两轮电动车",
-                    "以偶发私人摔跤轶事否定城市整体微交通政策，缺乏财政资源配置与外部性视角。",
+                    "仅从个人日常骑行体验出发，声称自己上下班骑车遇到阴雨天气很不方便，以此全盘否定政府对电动单车的补贴政策",
+                    "局限于个体阴雨天骑行不便的私人体验，缺乏市政财政投入产出比与短途减排正外部性视角。",
                     "ielts:task2_fake_anecdote",
                 ),
                 (
-                    "套用硬币总有正反两面与罗马城绝不是一天建成的四句古老谚语把首尾两段填满，中间只把试卷题干单词抄写三遍",
-                    "滥用无关俗语谚语加题干原词抄袭，会在 TR、CC 与 LR 三项同时遭受降档重罚。",
+                    "不区分两类交通设施的建设周期与服务半径，只用空洞套话反复宣称地铁和电动单车对现代城市都重要、理应平均分钱",
+                    "回避有限公共预算的资源配置优先级分析，流于空泛的“两者都重要”表面表态。",
                     "ielts:task2_cliche_template",
                 ),
             ],
@@ -3767,7 +3768,7 @@ IW12: Dict[str, Any] = {
                 "sliceId": "iw12_sl1_fiscal_ext",
                 "branchTag": "opportunity_externalities",
                 "badge": "迁移引擎 1 & 2",
-                "headlineZh": "财政机会成本（Opportunity Cost）与公共外部性（Externalities）：通杀政府拨款、环境、交通与健康",
+                "headlineZh": "财政机会成本（Opportunity Cost）与公共外部性（Externalities）：贯通政府拨款、环境、交通与健康",
                 "explanationZh": "凡遇“政府该不该把钱花在 A（太空/艺术/大型赛事/古建）”→ 反方必抓 **财政挤出效应（crowds out urgent investment in underfunded hospitals and schools）**；正方必抓 **正外部性技术/经济溢出（generates spillover benefits / preventative dividends that reduce downstream fiscal burdens）**！凡遇“征税或限制某商业行为（碳税/糖税/拥堵费）”→ 必抓 **将负外部性内部化（internalise negative externalities such as pollution or obesity healthcare costs）**！",
                 "formulaText": "Diverting finite tax revenue towards [X] carries a steep opportunity cost if it crowds out [Y]; conversely, [policy] internalises negative externalities.",
                 "contrastivePair": {
@@ -3782,36 +3783,36 @@ IW12: Dict[str, Any] = {
                     "Environmental levies on fast-fashion brands compel firms to internalise the ecological costs of landfill waste.",
                     [
                         (
-                            "With the rapid development of modern clothes factories, fast fashion has sparked a heated debate and is a double-edged sword.",
-                            "堆砌三条已被考官拉黑的陈腐模板套话，完全没有写出环境税的负外部性内部化机制。",
+                            "Nowadays, the rapid growth of fast-fashion shops has attracted widespread public attention and sparked heated discussion among consumers.",
+                            "仅套用考场空洞背景引入模板，完全没有触及环境税如何通过成本机制约束企业污染排放。",
                             "ielts:task2_cliche_template",
                         ),
                         (
-                            "Fast-fashion companies produce too many cheap shirts every week, so taxing them is very good for little fishes in dirty rivers.",
-                            "词汇停留在口语大白话（very good for little fishes），且 fishes 不规则复数误用拉低学术质感。",
+                            "Fast-fashion companies sell too many cheap clothes every season, so charging them extra tax is helpful for rivers and nature.",
+                            "词汇停留在口语大白话（too many cheap clothes / helpful for nature），缺乏负外部性内部化的经济学凝练度。",
                             "ielts:task2_topic_transfer",
                         ),
                         (
-                            "Every coin always has two opposite sides when national governments want to collect more tax money from big clothing shops in malls.",
-                            "既套用硬币陈词滥调，又未解释环境税如何通过成本杠杆倒逼服装厂商减少污染。",
+                            "There is no denying that taxing clothing factories brings both positive effects and negative drawbacks for modern shopping malls.",
+                            "套用“不可否认既有利又有弊”的空泛句壳，未解释环境税倒逼企业承担填埋污染成本的运行机理。",
                             "ielts:task2_cliche_template",
                         ),
                     ],
-                    "用 compel firms to internalise the ecological costs of...（迫使企业将填埋废弃物的生态成本内部化）一语中的，可无缝迁移至碳税、塑料税、糖税等一切监管母题！",
+                    "用 compel firms to internalise the ecological costs of...（迫使企业将填埋废弃物的生态成本内部化）一语中的，可无缝迁移至碳税、塑料税、糖税等各类监管母题！",
                 ),
             },
             {
                 "sliceId": "iw12_sl2_equity_mind",
                 "branchTag": "equity_wellbeing",
                 "badge": "迁移引擎 3 & 4",
-                "headlineZh": "社会公平阶层流动（Social Equity）与认知心理福祉（Cognitive Well-being）：通杀教育、科技、媒体与老龄化",
+                "headlineZh": "社会公平阶层流动（Social Equity）与认知心理福祉（Cognitive Well-being）：贯通教育、科技、媒体与老龄化",
                 "explanationZh": "凡遇“教育免费/公立图书馆/农村宽带/博物馆免票/人工智能普及”→ 核心标尺永远是 **这会弥合还是拉大阶层鸿沟（bridge socioeconomic disparities vs widen the digital divide / entrench privilege）**！凡遇“短视频/远程办公/长工时/消费主义广告/城市绿地”→ 核心标尺永远是 **这会滋养深度专注与社区纽带，还是诱发注意力碎片化与孤立倦怠（erode sustained attention / foster civic cohesion / alleviate chronic burnout）**！",
                 "formulaText": "Equitable access to [resource] bridges socioeconomic disparities and fosters upward mobility, whereas [hazard] fragments sustained cognitive focus.",
                 "contrastivePair": {
-                    "wrongSentence": "If all good schools charge high fees, poor kids will stay poor forever and rich kids will get all good jobs.",
-                    "wrongNoteZh": "大白话口语（poor kids stay poor / rich kids get good jobs），缺乏社会学凝练度。",
+                    "wrongSentence": "If all good schools charge high fees, poor children will fall behind and wealthy children will get the best jobs.",
+                    "wrongNoteZh": "日常口语表达（poor children fall behind / get the best jobs），缺乏社会学凝练度。",
                     "rightSentence": "Restricting elite schooling to fee-paying families entrenches intergenerational inequality and blocks upward social mobility for talented pupils from disadvantaged backgrounds.",
-                    "rightNoteZh": "entrenches intergenerational inequality（固化代际不平等）+ blocks upward social mobility（阻断向上社会流动），通杀一切教育公平与公共福利题！",
+                    "rightNoteZh": "entrenches intergenerational inequality（固化代际不平等）+ blocks upward social mobility（阻断向上社会流动），可迁移至各类教育公平与公共福利考题！",
                 },
                 "microCheck": make_quick_check(
                     "iw12_s2_qc2",
@@ -3824,13 +3825,13 @@ IW12: Dict[str, Any] = {
                             "ielts:task2_topic_transfer",
                         ),
                         (
-                            "As an ancient proverb says, respect the elderly and love the young, because every coin always has two sides in an ageing country.",
-                            "生硬拼贴道德谚语与毫无逻辑关联的硬币套话，对财政补贴社区中心的机制零解释。",
+                            "There is no denying that population ageing has attracted widespread public concern across both developed and developing nations today.",
+                            "仅套用零信息量的空泛背景模板句，完全未解释政府补贴社区老年中心的公平与认知健康机制。",
                             "ielts:task2_cliche_template",
                         ),
                         (
-                            "My grandmother goes to a singing club near her flat twice every week and told me yesterday that she made five good friends there.",
-                            "退回祖母参加合唱团交朋友的家庭私例，缺乏面向低收入退休群体的公共政策普遍视角。",
+                            "From my own observation, many retired residents enjoy chatting with neighbours in community parks when the weather is warm.",
+                            "停留在日常公园闲聊的表层观察，未能提炼出针对低收入长者缓解社会孤立与维系认知活力的财政补贴价值。",
                             "ielts:task2_fake_anecdote",
                         ),
                     ],
@@ -3841,33 +3842,33 @@ IW12: Dict[str, Any] = {
                 "sliceId": "iw12_sl3_anticliche",
                 "branchTag": "cliche_eradication",
                 "badge": "反模板手术核",
-                "headlineZh": "铲除考官黑名单万能空话：用“名词化具体矛盾锚点”开启首段",
-                "explanationZh": "雅思考官培训手册明确将空洞背诵套话（Memorised Formulaic Phrases）列为拉低 LR 与 CC 的减分项！请把以下五句永久拉黑：① With the rapid development of science and technology... ② ...has sparked a heated debate ③ Every coin has two sides / double-edged sword ④ In a nutshell ⑤ Rome was not built in a day。正确开篇法：**直接用具体现象的名词化短语作主语，点出真实政策或社会张力**！",
-                "formulaText": "[Concrete nominalised trend, e.g. Rapid automation in logistics / Soaring metropolitan housing costs] has intensified scrutiny over whether...",
+                "headlineZh": "铲除空洞背诵套话：用“名词化具体矛盾锚点”开启首段",
+                "explanationZh": "雅思考官培训手册明确将空洞背诵套话（Memorised Formulaic Phrases）列为拉低 LR 与 CC 的减分项！请彻底戒掉“无论什么题目都能硬套的空壳背景句”（如 Nowadays, X has attracted widespread public attention / sparked a heated debate / There is no denying that X brings both pros and cons）。正确开篇法：**直接用具体现象的名词化短语作主语，点出真实政策或社会张力**！",
+                "formulaText": "[Concrete nominalised trend, e.g. Rapid automation in logistics / Soaring metropolitan housing costs] has intensified public scrutiny of whether...",
                 "contrastivePair": {
-                    "wrongSentence": "With the rapid development of modern society and economy, remote work has sparked a heated debate among people.",
-                    "wrongNoteZh": "前 18 个词全是万金油废话，考官读第一行就已经预判这是一篇 5.5 分模板文！",
+                    "wrongSentence": "Nowadays, the issue of remote working has attracted widespread public attention and sparked heated debate among citizens.",
+                    "wrongNoteZh": "整句只是把 remote working 填进空洞背景句壳，零实质矛盾信息量，考官一眼识别出背诵模板腔！",
                     "rightSentence": "Widespread adoption of cloud collaboration tools has prompted employers to reconsider whether fixed office attendance remains necessary for knowledge workers.",
                     "rightNoteZh": "第一词就切入“云端协作工具普及”与“知识型员工是否仍需固定坐班”的具体张力，零废话、高密度！",
                 },
                 "microCheck": make_quick_check(
                     "iw12_s2_qc3",
-                    "要为人口老龄化真题『法定退休年龄是否应当上调』写首段第一句背景引入，下列哪句彻底摆脱了万能模板腔？",
+                    "要为人口老龄化真题『法定退休年龄是否应当上调』写首段第一句背景引入，下列哪句彻底摆脱了空洞模板腔？",
                     "Rising life expectancy and shrinking workforces have forced governments to debate raising the retirement age.",
                     [
                         (
-                            "With the rapid development of modern medical science and society, old people have sparked a heated debate all over the world.",
-                            "首句即踩中 With the rapid development... 与 sparked a heated debate 双重黑名单套话，且主语 old people 表意粗糙。",
+                            "Nowadays, the question of whether governments should raise the legal retirement age has attracted widespread public attention across society.",
+                            "典型零信息量考场背诵背景模板：仅把题干设问塞进 has attracted widespread public attention 外壳，未点明人口或财政动因。",
                             "ielts:task2_cliche_template",
                         ),
                         (
-                            "Nowadays, in this modern day and age, retirement age is a double-edged sword because every coin always has two opposite sides.",
-                            "时间状语叠床架屋赘余，外加双刃剑与硬币两面无意义拼贴，整句有效信息量为零。",
+                            "There is no denying that changing the national retirement age brings both positive effects and negative drawbacks to modern citizens.",
+                            "套用空泛的“不可否认既有利又有弊”句壳，无法展示驱动退休制度改革的预期寿命与劳动力结构张力。",
                             "ielts:task2_cliche_template",
                         ),
                         (
-                            "Since the dawn of human civilisation thousands of years ago, human beings have always grown old and retired from daily jobs.",
-                            "从数千年前人类文明起源扯起的空洞宏大叙事（远古并不存在现代法定退休养老金制度），既失真又拖沓。",
+                            "Throughout human history, working and retiring at an appropriate age has always played an important role in people's daily lives.",
+                            "用“人类历史以来一直扮演重要角色”的空泛大帽子开篇，既缺乏现代养老金制度锚点又拖沓冗长。",
                             "ielts:task2_cliche_template",
                         ),
                     ],
@@ -3877,62 +3878,62 @@ IW12: Dict[str, Any] = {
         ],
         "beforeAfterCritique": {
             "critiqueId": "iw12_bac_transfer",
-            "title": "太空探索 vs 民生财政拨款：从“四大恶俗模板堆砌”到“机会成本+正外部性双核驱动”",
+            "title": "太空科研 vs 民生财政拨款：从“平铺纠结+逗号粘连”到“机会成本+正外部性”严谨首段",
             "promptContextZh": "真题靶向：Some people think governments should spend money exploring outer space, while others argue public funds should be used to solve urgent problems on Earth. To what extent do you agree?",
-            "beforeLabel": "Band 5.0 万能废话模板拼贴原稿",
+            "beforeLabel": "Band 5.5 平铺复述 + 逗号粘连 + 口语表态原稿",
             "draftBefore": _IW12_BEFORE,
-            "afterLabel": "Band 7.5 零模板名词化开篇 + 双核逻辑迁移稿",
+            "afterLabel": "Band 7.5 名词化锚点 + 双核逻辑 + 清晰主次立场稿",
             "draftAfter": _IW12_AFTER,
             "surgeryPoints": [
                 make_surgery_point(
                     "iw12_sp1",
                     _IW12_BEFORE,
                     _IW12_AFTER,
-                    "With the rapid development of modern society and technology, government funding for space exploration has sparked a heated debate.",
-                    "Escalating fiscal pressures have prompted intense scrutiny over how governments allocate finite tax revenues between orbital research and domestic welfare.",
-                    "LR + TR 铲除黑名单模板首句",
-                    "同时踩中 With the rapid development... 与 sparked a heated debate 两大考官最反感的背诵空话，零信息增量。",
-                    "直接以“财政压力加剧（Escalating fiscal pressures）”领起，精准点破“有限税收如何在轨道科研与国内民生间分配”的核心矛盾。",
+                    "Nowadays, many people argue about whether government should spend public tax money on outer space research or on domestic welfare.",
+                    "Growing budget pressures have intensified public scrutiny of how governments divide finite tax revenue between space research and domestic welfare.",
+                    "LR + TR 名词化矛盾锚点开篇",
+                    "以 Nowadays, many people argue about... 平铺直叙复述题干，缺乏引发财政争论的现实动因，且可数单数 government 无冠词裸奔。",
+                    "以名词化财政动因 Growing budget pressures 领起，用 public scrutiny of 与 divide finite tax revenue 精准点破太空科研与国内民生的预算张力。",
                 ),
                 make_surgery_point(
                     "iw12_sp2",
                     _IW12_BEFORE,
                     _IW12_AFTER,
-                    "Every coin has two sides, and space science is a double-edged sword.",
-                    "Admittedly, lavish expenditure on prestige space missions carries a steep opportunity cost whenever it crowds out underfunded public hospitals and eldercare facilities.",
-                    "TR + LR 机会成本核替换陈腐比喻",
-                    "连堆硬币两面与双刃剑两个陈腐中式英语套话，完全没有说出太空拨款到底有什么具体代价。",
-                    "调用财政机会成本引擎（carries a steep opportunity cost / crowds out underfunded public hospitals），瞬间写出经济学深度。",
+                    "Expensive space projects take away budget from busy public hospitals, however, satellites are very useful for weather forecasts and modern farming.",
+                    "While costly space missions carry a steep opportunity cost for underfunded public hospitals, satellite systems yield vital spillover benefits for weather forecasts and farming.",
+                    "TR + GRA 机会成本与溢出双核统合",
+                    "take away budget / very useful 词汇停留在口语表层（且 budget 裸单数），中间用 , however, 直接拼接两个独立分句构成 Comma Splice 硬伤。",
+                    "改用 While 主从复合句消解逗号粘连，保留公立医院与气象农业卫星同源场景，升级为 carry a steep opportunity cost 与 yield vital spillover benefits 双核对照。",
                 ),
                 make_surgery_point(
                     "iw12_sp3",
                     _IW12_BEFORE,
                     _IW12_AFTER,
-                    "In a nutshell, Rome was not built in a day, so governments should think carefully about spending money.",
-                    "Nevertheless, sustained investment in satellite meteorology and earth observation generates indispensable spillover benefits for disaster warning and agricultural productivity.",
-                    "TR + CC 正外部性溢出核收官",
-                    "In a nutshell 偏口语且滥用成灾，强塞谚语 Rome was not built in a day 更是文不对题，结尾 think carefully 毫无实质主张。",
-                    "调用技术正外部性引擎（generates indispensable spillover benefits），具象展示气象卫星与对地观测如何反哺地球防灾与农业生产！",
+                    "Therefore, I think government should put basic social welfare first, and still give some money to useful space programmes.",
+                    "Therefore, I argue that urgent social welfare must take priority, while steady funding continues for applied space programmes.",
+                    "TR + LR 显性主次立场落锤",
+                    "put... first / still give some money to 口语化明显，government 再次裸单数，虽有主次意识但缺乏严谨的学术优先级与科研范畴界定。",
+                    "严守首段末句 1:1 立场裁决对位，用 I argue that... must take priority 确立民生优先主立场，并以 applied space programmes 精准界定持续资助的应用型航天项目。",
                 ),
             ],
             "reusableChunks": [
                 {
-                    "phrase": "allocate finite tax revenues",
-                    "zh": "分配有限的公共财政税收资金",
-                    "exampleEn": "Municipal authorities must carefully allocate finite tax revenues between transport upgrades and social housing.",
-                    "exampleZh": "市政当局必须在交通升级与保障性住房之间审慎分配有限的公共税收资金。",
+                    "phrase": "divide finite tax revenue",
+                    "zh": "分配有限的公共税收资金",
+                    "exampleEn": "Municipal councils must carefully divide finite tax revenue between public transit upgrades and social housing.",
+                    "exampleZh": "市政议会必须在公共交通升级与保障性住房之间审慎分配有限的公共税收资金。",
                 },
                 {
-                    "phrase": "carries a steep opportunity cost",
+                    "phrase": "carry a steep opportunity cost",
                     "zh": "伴随着高昂的机会成本",
-                    "exampleEn": "Hosting extravagant sporting spectacles carries a steep opportunity cost for developing economies.",
-                    "exampleZh": "举办耗资巨大的体育盛事对发展中经济体而言伴随着高昂的机会成本。",
+                    "exampleEn": "Extravagant sporting venues carry a steep opportunity cost when regional clinics lack basic diagnostic equipment.",
+                    "exampleZh": "当地方诊所缺乏基础诊断设备时，兴建豪华体育场馆伴随着高昂的机会成本。",
                 },
                 {
-                    "phrase": "generates indispensable spillover benefits",
-                    "zh": "产生不可或缺的正向技术或社会溢出效益",
-                    "exampleEn": "Publicly funded university research generates indispensable spillover benefits across regional medical industries.",
-                    "exampleZh": "公费资助的高校科研在区域医疗产业中产生了不可或缺的正向溢出效益。",
+                    "phrase": "yield vital spillover benefits",
+                    "zh": "产生关键的正向技术或社会溢出效益",
+                    "exampleEn": "Publicly funded university laboratories yield vital spillover benefits across regional healthcare and clean-energy industries.",
+                    "exampleZh": "公费资助的高校实验室在区域医疗与清洁能源产业中产生了关键的正向溢出效益。",
                 },
             ],
         },
@@ -3946,30 +3947,30 @@ IW12: Dict[str, Any] = {
                 "errorTags": ["ielts:task2_cliche_template"],
                 "drill": {
                     "kind": "mcq_single",
-                    "title": "考官黑名单“零信息模板废话”精准排雷",
+                    "title": "识别“零信息空壳背景模板”与“具体议题锚点开篇”",
                     "questions": [
                         make_mcq_question(
                             "iw12_s3_d1_q1",
-                            "在正式学术大作文首段与结尾段中，下列哪一句完全摆脱了陈腐套话（Memorised Clichés），达到了 Band 7.5+ 学术语域？",
+                            "在正式学术大作文首段与结尾段中，下列哪一句完全摆脱了空洞背诵套话（Memorised Formulaic Openers），达到了 Band 7.5+ 学术语域？",
                             "Rapid advances in generative algorithms have forced universities to rethink how academic integrity is assessed.",
                             [
                                 (
-                                    "With the rapid development of science and technology, artificial intelligence has sparked a heated debate everywhere today.",
-                                    "考场最泛滥的万能开篇套话组合，无论什么科技话题都能生搬硬套，会被考官直接识别为背诵模板。",
+                                    "Nowadays, the rapid rise of artificial intelligence has attracted widespread public attention and sparked heated debate across society.",
+                                    "考场极泛滥的空洞开篇套话组合，无论什么科技话题都能生搬硬套，未点明高校考核面临的具体冲击。",
                                     "ielts:task2_cliche_template",
                                 ),
                                 (
-                                    "Every coin always has two sides, so generative software is definitely a double-edged sword for everyone in this day and age.",
-                                    "连叠硬币两面、双刃剑与 in this day and age 三处陈词滥调，未点明具体引发了哪项教育制度挑战。",
+                                    "There is no denying that generative software brings both positive convenience and negative challenges to teachers and university students.",
+                                    "套用“不可否认既有利又有弊”的泛化句壳，缺乏对学术诚信评估机制的具体问题锚定。",
                                     "ielts:task2_cliche_template",
                                 ),
                                 (
-                                    "In a nutshell, Rome was not built in a day, so university teachers and students must join hands Together for a bright tomorrow.",
-                                    "口语化总结词、生搬硬套的谚语与情绪化口号混杂，严重偏离冷静严谨的学术议论文语域。",
+                                    "In a word, technology plays an increasingly important role in modern education, so teachers and students must make good use of it.",
+                                    "以中式口语过渡词 In a word 搭配“扮演重要角色、应当善加利用”的空泛口号，毫无学术分析深度。",
                                     "ielts:task2_cliche_template",
                                 ),
                             ],
-                            "直接用“生成式算法快速发展迫使高校重构学术诚信考核方式”切入核心议题，其余三项全是被考官列入降档清单的俗套口号。",
+                            "直接用“生成式算法快速发展迫使高校重构学术诚信考核方式”切入核心议题，其余三项全是零具体矛盾增量的考场背诵套话。",
                         )
                     ],
                 },
@@ -3984,7 +3985,7 @@ IW12: Dict[str, Any] = {
                     "将巨额市政资金耗费在一次性庆典场馆上会挤占原本急需投向基层诊所与老旧管网改造的公共预算。",
                     [
                         "Lavish municipal spending on single-use festival venues",
-                        "is a double-edged coin that wastes lots of money",
+                        "takes away lots of public money",
                         "urgently needed for primary-care clinics",
                         "and ageing water infrastructure.",
                     ],
@@ -4002,14 +4003,14 @@ IW12: Dict[str, Any] = {
                             "core:subject_verb_agreement",
                         ),
                         (
-                            "makes my family feel very angry about tax",
-                            "突然退回私人家庭情绪抱怨，且后面无法合法衔接 urgently needed for... 后置定语。",
-                            "ielts:task2_fake_anecdote",
+                            "makes local taxpayers feel upset about tax",
+                            "滑向情绪抱怨表达，且末尾名词 tax 无法贴切承接后方定语 urgently needed for primary-care clinics。",
+                            "ielts:task2_topic_transfer",
                         ),
                     ],
                     "Lavish municipal spending on single-use festival venues crowds out vital public investment urgently needed for primary-care clinics and ageing water infrastructure.",
                     "crowds out vital public investment（挤占关键公共投资）是经济学机会成本核最地道、穿透力最强的学术动词词伙！",
-                    grammar_hint="剔除生造恶俗套话 double-edged coin，选用能衔接后置定语 urgently needed for... 的单数经济学“挤出”动词短语。",
+                    grammar_hint="将平淡口语表达“拿走大量公共资金”升格为能衔接后置定语 urgently needed for... 的单数经济学“挤出”动词词伙。",
                     error_tag="ielts:task2_topic_transfer",
                 ),
             },
@@ -4023,7 +4024,7 @@ IW12: Dict[str, Any] = {
                     "取消公立大学的助学金制度将会固化社会经济不平等，并将寒门优秀学子拒于高薪专业门外。",
                     [
                         "Abolishing state bursaries at public universities",
-                        "would make poor kids stay poor forever",
+                        "would keep low-income children far behind",
                         "and exclude talented low-income applicants",
                         "from lucrative professional degrees.",
                     ],
@@ -4031,13 +4032,13 @@ IW12: Dict[str, Any] = {
                     "would entrench socioeconomic disparities",
                     [
                         (
-                            "would be a double-edged sword for everyone",
-                            "含义模棱两可的万能套话，与后半句明确批评“排斥寒门学子”的负面并列谓语逻辑冲突。",
+                            "would bring various impacts to modern families",
+                            "表意模棱两可的空洞套话，与后半句明确批评“排斥寒门学子”的负面并列谓语逻辑失配。",
                             "ielts:task2_cliche_template",
                         ),
                         (
-                            "would widen the happy harmony of society",
-                            "widen（扩大）与 happy harmony 搭配语义荒谬，且方向与后文 exclude... 完全相反。",
+                            "would widen the social harmony of citizens",
+                            "widen（扩大）与 social harmony 搭配不当，且正向含义与后文 exclude... 完全冲突。",
                             "ielts:task2_topic_transfer",
                         ),
                         (
@@ -4047,8 +4048,8 @@ IW12: Dict[str, Any] = {
                         ),
                     ],
                     "Abolishing state bursaries at public universities would entrench socioeconomic disparities and exclude talented low-income applicants from lucrative professional degrees.",
-                    "entrench socioeconomic disparities（固化社会经济差距）完美替代口语大白话 make poor kids stay poor forever，通杀教育、医疗、科技鸿沟母题！",
-                    grammar_hint="情态助动词后接动词原形，将非正式儿童口语替换为精准表达『固化社会经济差距』的学术词伙。",
+                    "entrench socioeconomic disparities（固化社会经济差距）精准替代日常口语表达，可自然迁移至教育、医疗与数字鸿沟等高频母题！",
+                    grammar_hint="情态助动词后接动词原形，将偏口语的表达替换为精准呈现『固化社会经济差距』的学术词伙。",
                     error_tag="ielts:task2_topic_transfer",
                     slot_index=3,
                 ),
@@ -4065,11 +4066,11 @@ IW12: Dict[str, Any] = {
                         make_mcq_question(
                             "iw12_s3_d4_q1",
                             "高分词伙『yield preventative dividends that ease downstream fiscal burdens（产生预防性红利，从而减轻下游财政负担）』**不能**自然迁移到下列哪个话题论证中？",
-                            "论证为什么消费者在网上下载盗版电影比去电影院排队买爆米花更省时间",
+                            "科技消费母题：论证智能手机厂商每年推出新款屏幕与摄像头升级为何能刺激年轻消费者的换机热情",
                             [
                                 (
                                     "公共卫生母题：论证政府资助中小学营养午餐与免费疫苗接种为何比事后扩建重症病房更划算",
-                                    "营养午餐与疫苗属于典型的上游健康预防投入，能直接减少未来医保重症支出的下游财政负担，完美适配该词伙。",
+                                    "营养午餐与疫苗属于典型的上游健康预防投入，能直接减少未来医保重症支出的下游财政负担，高度契合该词伙。",
                                     "ielts:task2_topic_transfer",
                                 ),
                                 (
@@ -4083,7 +4084,7 @@ IW12: Dict[str, Any] = {
                                     "ielts:task2_topic_transfer",
                                 ),
                             ],
-                            "“预防性投入减少下游公共财政兜底负担”横跨公共医疗、城市运动设施、青少年犯罪预防、防灾减排四大高频母题；而下载盗版电影属侵权违法私人行为，毫无公共财政预防红利逻辑。",
+                            "“预防性公共投入减少下游财政兜底负担”横跨公共医疗、城市运动基建、青少年犯罪预防与防灾减排母题；而手机厂商升级硬件刺激商业换机属于私人商业营销，不涉及公共财政上游预防与下游兜底支出的转化逻辑。",
                         )
                     ],
                 },
@@ -4111,25 +4112,25 @@ IW12: Dict[str, Any] = {
                 "branchTag": "cliche_eradication",
                 "errorTags": ["ielts:task2_cliche_template"],
                 "drill": make_spot_and_fix_choice(
-                    "铲除结尾段 In a nutshell + 谚语拼贴病灶（训练 3）",
-                    "总而言之，平衡清洁能源研发与电网基础设施改造才是保障国家长期能源韧性的最审慎路径。",
+                    "铲除结尾段口语过渡词与套话引子（训练 3）",
+                    "总而言之，兼顾清洁能源研发与电网基础设施升级才是保障国家长期能源供应的最务实途径。",
                     [
-                        "In a nutshell, Rome was not built in a day, so",
-                        "balancing renewable energy innovation with grid modernisation",
-                        "offers the most prudent pathway",
-                        "towards enduring national energy resilience.",
+                        "In a nutshell, as the old saying goes,",
+                        "balancing clean energy research with power-grid upgrades",
+                        "offers the most practical way",
+                        "to secure long-term national energy supplies.",
                     ],
                     0,
                     "In conclusion,",
                     [
                         (
-                            "As every coin has two sides in a nutshell,",
-                            "将两个考官黑名单陈腐口头禅叠在一起，语域极其滑稽且毫无逻辑衔接意义。",
+                            "Last but not least, to sum up briefly,",
+                            "Last but not least 仅用于列举最后一项分论点，误用于全文结尾段总结且叠加 to sum up 造成冗余。",
                             "ielts:task2_cliche_template",
                         ),
                         (
-                            "With the rapid development of tomorrow,",
-                            "生硬套用已被滥用的首段模板且语义不通，完全破坏结尾段的庄重收束感。",
+                            "As everybody in modern society knows today,",
+                            "套用空泛的“众所周知”口语背景句壳，无法承担收束全文论证的结论段路标功能。",
                             "ielts:task2_cliche_template",
                         ),
                         (
@@ -4138,9 +4139,9 @@ IW12: Dict[str, Any] = {
                             "core:grammar_g01",
                         ),
                     ],
-                    "In conclusion, balancing renewable energy innovation with grid modernisation offers the most prudent pathway towards enduring national energy resilience.",
-                    "雅思大作文结尾段永远用最干净、零表演痕迹的 In conclusion, 或 Ultimately,，彻底戒断 In a nutshell 与无关谚语！",
-                    grammar_hint="剔除句首非正式口头禅与强塞的无关英语谚语，换回最标准简洁的学术结尾过渡词。",
+                    "In conclusion, balancing clean energy research with power-grid upgrades offers the most practical way to secure long-term national energy supplies.",
+                    "雅思大作文结尾段永远用最干净、零表演痕迹的 In conclusion, 或 Ultimately,，彻底戒断口语总结词与泛化谚语引子！",
+                    grammar_hint="剔除句首非正式口头禅与生硬套用的谚语引子，换回最标准简洁的学术结尾过渡词。",
                     error_tag="ielts:task2_cliche_template",
                 ),
             },
@@ -4235,18 +4236,18 @@ IW12: Dict[str, Any] = {
                         "财政机会成本与生态溢出核：探讨有限税收的民生挤出效应，并指出保护关键物种维系授粉与水源生态链对人类生存的长远正外部性",
                         [
                             (
-                                "直接背诵短视频碎片化娱乐导致青少年近视率上升的注意力经济万能模板段，把里面的智能手机四个字全部生硬替换成野生老虎",
-                                "生搬硬套毫不相干的认知注意力模板会导致严重文不对题（memorised irrelevant script），TR 直接判 4–5 分。",
+                                "直接照搬事先背熟的数字娱乐碎片化现成段落，仅把其中的电子设备与注意力名词生硬替换成濒危野生动物保护议题",
+                                "生搬硬套毫不相干的认知注意力段落会导致严重偏题（memorised irrelevant script），TR 直接跌入 4–5 分。",
                                 "ielts:task2_cliche_template",
                             ),
                             (
-                                "全文只用每句开头带 Firstly, Secondly, In a nutshell 的空壳排比句反复强调三遍野生动物非常可爱而且生病穷人也非常可怜",
-                                "空有连接词外壳却无机会成本与生态链传导机制，思想深度停留在儿童看图说话水平。",
+                                "全文只用每句开头带 Firstly, Secondly, Finally 的空壳排比句反复强调野生动物很珍贵而且患病贫困人口也很需要帮助",
+                                "空有机械连接词外壳却无机会成本与生态链传导机制，论证停留在表层同义复述。",
                                 "ielts:task2_causal_chain",
                             ),
                             (
-                                "详细编造自己二叔去年周末在城市动物园喂猴子不小心被抓伤手指的私人经历，以此证明所有野生动物都不值得政府花钱保护",
-                                "荒诞的私人偶发轶事完全偏离生物多样性保护的公共财政议题。",
+                                "仅从个人周末参观城市动物园的日常游览感受出发，凭直观主观好恶断言所有濒危物种究竟是否值得国家公共财政投入",
+                                "局限于个人参观动物园的主观好恶，完全偏离生物多样性保护与公共预算配置的宏观议题。",
                                 "ielts:task2_fake_anecdote",
                             ),
                         ],
@@ -4260,19 +4261,19 @@ IW12: Dict[str, Any] = {
                         "教育母题如免费公立大学与农村数字课堂、科技母题如普惠高速宽带普及、以及文化母题如公立博物馆免门票开放",
                         [
                             (
-                                "工业流程图小作文：客观汇报硅酸盐水泥是如何利用石灰石与黏土在大型旋转窑里一步步高温烧制并装袋出厂的",
-                                "Task 1 工业工序流程图严禁掺入社会阶层流动等议论文价值评论，文体完全错误！",
+                                "媒介与心理母题：探讨短视频自动连播功能为何容易导致职场上班族出现晚间睡眠剥夺与日常专注力分散",
+                                "核心矛盾在于算法高频刺激诱发的认知专注力受损，而非弱势群体阶层跃迁，生套阶层流动词伙会偏离论证靶心。",
+                                "ielts:task2_topic_transfer",
+                            ),
+                            (
+                                "交通与环境母题：探讨市政部门对工作日早晚高峰驶入市中心的私家车征收拥堵排污费是否合理",
+                                "核心机制是通过价格杠杆将尾气与拥堵负外部性内部化，而非消除代际贫困或促进社会阶层向上流动。",
+                                "ielts:task2_topic_transfer",
+                            ),
+                            (
+                                "教育统计折线图小作文：客观汇报过去二十年间三个国家高等教育毛入学率百分比的变化趋势与城乡差异",
+                                "Task 1 统计图表报告严禁掺入促进社会阶层流动等主观议论文价值评判，必须保持纯客观数据特征归纳！",
                                 "ielts:task1_overview",
-                            ),
-                            (
-                                "纯地质技术说明：详细描述深海海底火山喷发究竟是如何改变太平洋洋底玄武岩矿物质结晶与海水微量元素成分的",
-                                "纯地质化学过程与人类社会经济阶层差距及社会流动毫无逻辑交集。",
-                                "ielts:task2_topic_transfer",
-                            ),
-                            (
-                                "商业色彩营销讨论：解释为什么连锁快餐店把汉堡包装纸从浅蓝色换成鲜艳红黄色能够刺激顾客加快咀嚼进食速度",
-                                "餐厅色彩营销心理学与消除代际贫困、促进社会阶层向上流动毫无关联。",
-                                "ielts:task2_topic_transfer",
                             ),
                         ],
                         "凡是探讨“某项公共资源（教育、网络、文化场馆、医疗）是否应该向全民低门槛/免费开放”，社会公平与向上流动引擎百发百中！",
@@ -4285,22 +4286,22 @@ IW12: Dict[str, Any] = {
                         "Constant algorithmic alerts fragment sustained focus and erode users' capacity for deep reading.",
                         [
                             (
-                                "Short videos make young people's brains become very stupid and lazy like little sleepy pigs every single night.",
-                                "口语贬损词（very stupid / like little pigs）粗俗低幼，彻底丧失学术写作语域。",
-                                "ielts:task2_cliche_template",
-                            ),
-                            (
-                                "With the rapid development of smartphone apps, short videos have sparked a heated debate and are a two-sided coin.",
-                                "整句全由零信息量的万能模板碎片拼凑而成，未触及任何注意力与认知机制。",
-                                "ielts:task2_cliche_template",
-                            ),
-                            (
-                                "Short videos crowd out municipal sewage pipes and internalise heavy industrial carbon dioxide emission taxes.",
-                                "盲目乱套环境与市政工程词伙，造成滑稽的跨领域语义错位（semantic mismatch）。",
+                                "Watching short mobile videos late at night makes young students feel tired in class and waste lots of study time.",
+                                "词汇停留在日常口语表层（feel tired / waste lots of time），未能揭示算法高频刺激割裂持续专注力的认知机制。",
                                 "ielts:task2_topic_transfer",
                             ),
+                            (
+                                "There is no denying that short-video platforms have attracted widespread public attention among young mobile users today.",
+                                "整句仅套用空洞套话碎片（attracted widespread public attention），未触及任何注意力与深度阅读退化机制。",
+                                "ielts:task2_cliche_template",
+                            ),
+                            (
+                                "Short-video applications should be strictly prohibited nationwide so that all young citizens spend their evenings reading academic books.",
+                                "跳过媒介对注意力影响的客观机制分析，直接滑向脱离现实的全面禁令与绝对化臆断。",
+                                "ielts:task2_position",
+                            ),
                         ],
-                        "fragment sustained focus（割裂持续专注力）+ erode capacity for deep reading（侵蚀深度阅读能力）精准命中一切数字媒介与注意力母题！",
+                        "fragment sustained focus（割裂持续专注力）+ erode capacity for deep reading（侵蚀深度阅读能力）精准命中数字媒介与注意力母题！",
                         example_sentence="Algorithmic notifications fragment sustained cognitive concentration among adolescent learners.",
                         example_zh="算法推送通知割裂了青少年学习者持续的认知专注力。",
                     ),
@@ -4309,9 +4310,9 @@ IW12: Dict[str, Any] = {
             {
                 "cardId": "rule:v10:iw12_2",
                 "cardType": "rule",
-                "ruleTitleZh": "考官黑名单万能空话清零铁律（名词化矛盾锚点开篇法）",
-                "coreFormula": "拉黑 5 大俗套（With the rapid development... / sparked a heated debate / Every coin... / double-edged sword / In a nutshell）→ 改用 [具体趋势名词短语] + has prompted scrutiny over whether...",
-                "pitfallSummaryZh": "考官每天批改数十份卷子，首段第一行见到 With the rapid development of modern society 就会立刻启动“抓背诵模板”的审视模式；零废话直入具体矛盾才显真功底！",
+                "ruleTitleZh": "空洞背诵套话清零铁律（名词化矛盾锚点开篇法）",
+                "coreFormula": "戒除空壳背景模板（Nowadays, X has attracted widespread attention / sparked heated debate / brings both pros and cons）→ 改用 [具体趋势名词短语] + has intensified public scrutiny of whether...",
+                "pitfallSummaryZh": "考官每天批改数十份卷子，首段第一行见到零具体矛盾信息量的空壳背景句就会启动“审视背诵套话”模式；零废话直入具体政策张力才显真功底！",
                 "remediationRoute": {
                     "unitId": "IW12",
                     "atomId": "atom:ielts:writing_iw12",
@@ -4323,28 +4324,28 @@ IW12: Dict[str, Any] = {
                 "variants": [
                     make_variant(
                         "iw12_dep2_v1",
-                        "下列四个大作文首段第一句中，哪一句会被雅思考官判定为高质量『Topic-Anchored Opening（紧扣议题的名词化开篇）』而非万能模板？",
+                        "下列四个大作文首段第一句中，哪一句会被雅思考官判定为高质量『Topic-Anchored Opening（紧扣议题的名词化开篇）』而非空洞背诵套话？",
                         "Soaring urban housing costs have intensified debate over whether cities should cap residential rents.",
                         [
                             (
-                                "With the rapid development of modern society and economy, housing prices have sparked a heated debate among citizens.",
-                                "典型考场烂大街双模板连击（With the rapid development... + sparked a heated debate）。",
+                                "Nowadays, the issue of rising urban housing prices has attracted widespread public attention and sparked heated debate among citizens.",
+                                "典型的零信息量双套话开篇（attracted widespread public attention + sparked heated debate），未能点出租金管制这一具体政策博弈。",
                                 "ielts:task2_cliche_template",
                             ),
                             (
-                                "Nowadays, in this modern day and age, everybody knows that every coin has two sides when we talk about urban flats.",
-                                "连叠 Nowadays + in this modern day and age 赘余时间状语，外加恶俗硬币套话。",
+                                "There is no denying that affordable housing plays an increasingly important role in people's daily lives in modern society.",
+                                "套用“不可否认……扮演越来越重要的角色”空泛常识句壳，没有任何房价飙升与政策干预的矛盾张力。",
                                 "ielts:task2_cliche_template",
                             ),
                             (
-                                "Since ancient human beings walked out of dark caves millions of years ago, houses have played an indispensable role.",
-                                "从远古人类走出山洞开始扯起的“宇宙洪荒式空洞大帽子”，离题万里且浪费宝贵写作时间。",
+                                "Throughout human history, having a comfortable house to live in has always been a basic requirement for every family.",
+                                "从“人类历史以来住房一直是基本需求”扯起的空洞宏大铺垫，既拖沓又与现代市政租金上限争议脱节。",
                                 "ielts:task2_cliche_template",
                             ),
                         ],
                         "首词即锁定“城市飙升的居住成本（Soaring urban housing costs）”与“市政是否应设租金上限（cap residential rents）”的核心政策博弈。",
-                        example_sentence="Soaring metropolitan housing costs have intensified scrutiny over municipal rent-control policies.",
-                        example_zh="大都市飙升的住房成本引发了各界对市政租金管制政策的密切审视。",
+                        example_sentence="Soaring metropolitan housing costs have intensified public scrutiny of municipal rent-control policies.",
+                        example_zh="大都市飙升的住房成本引发了公众对市政租金管制政策的密切审视。",
                     ),
                     make_variant(
                         "iw12_dep2_v2",
@@ -4352,18 +4353,18 @@ IW12: Dict[str, Any] = {
                         "Biometric payment systems speed up retail checkouts while raising serious data-privacy concerns.",
                         [
                             (
-                                "Facial-recognition payment is a sharp double-edged sword that cuts both sides of a coin in modern shops.",
-                                "把双刃剑与硬币两面强行拧成滑稽的混合病句比喻（mixed cliché metaphor），考官极度反感。",
+                                "There is no denying that biometric payment technology is a double-edged sword with both good pros and bad cons.",
+                                "直接照搬陈腐比喻 double-edged sword 并叠加口语词 good pros and bad cons，未点明结账效率与隐私风险两项实质内容。",
                                 "ielts:task2_cliche_template",
                             ),
                             (
-                                "In a nutshell, Rome was not built in a day when supermarkets use cameras to scan shoppers' faces daily.",
-                                "滥用口语总结词与风马牛不相及的古罗马谚语，完全未表达出效率与隐私的张力。",
+                                "Nowadays, using biometric cameras in retail supermarkets has attracted widespread public attention across modern cities.",
+                                "退回空洞的“引发广泛关注”背景套话，完全丢失了原句想表达的“效率红利与隐私风险并存”双面张力。",
                                 "ielts:task2_cliche_template",
                             ),
                             (
-                                "Facial-recognition cameras have good things and bad things for people buying red apples in supermarkets.",
-                                "词汇极度贫乏（good things and bad things），未能点明结账效率与生物识别隐私两个具体维度。",
+                                "Biometric payment cameras bring some convenient advantages and also cause some bad problems for daily shoppers.",
+                                "词汇笼统单薄（convenient advantages / bad problems），未能具象化为“加快结账速度”与“引发数据隐私担忧”。",
                                 "ielts:task2_causal_chain",
                             ),
                         ],
@@ -4387,8 +4388,8 @@ IW12: Dict[str, Any] = {
                                 "core:grammar_g01",
                             ),
                             (
-                                "Every coin has two sides, / Rome was not built in a day,",
-                                "严禁拿陈腐谚语充当结论段过渡词。",
+                                "In a word, / As the old saying goes, / All in a word,",
+                                "In a word 属于中式口语直译误用，且结尾强套泛化谚语引子会破坏学术议论文的庄重收束感。",
                                 "ielts:task2_cliche_template",
                             ),
                         ],
@@ -4417,9 +4418,9 @@ _IW13_BEFORE = (
 
 _IW13_AFTER = (
     "Many rural students still lack reliable computers at home, limiting their participation in virtual "
-    "classrooms. Although the number of online university courses has expanded rapidly, village broadband "
-    "speeds often remain inadequate; consequently, this infrastructure deficit prevents digital education "
-    "from benefiting disadvantaged regions."
+    "classrooms. Although the number of online degree courses has grown rapidly, village broadband speeds "
+    "often remain too slow; consequently, this infrastructure gap stops online learning from benefiting "
+    "low-income regions."
 )
 
 IW13: Dict[str, Any] = {
@@ -4451,8 +4452,8 @@ IW13: Dict[str, Any] = {
             "Task 2 占写作总分三分之二双倍权重，一旦因超时未写完跌至 5 分，小作文写得再好总分也会被重度拖累",
             [
                 (
-                    "因为雅思考场机考系统会在开考第 20 分钟自动锁定 Task 1 答题输入框并强制清空所有尚未提交的图表草稿文字",
-                    "机考系统在 60 分钟内允许自由在 Task 1 与 Task 2 之间切换，并不会在 20 分钟自动锁框，需靠考生自律控时。",
+                    "因为按试卷先后顺序花三十分钟把 Task 1 图表每个细微波动写尽，能给考官留下严谨印象从而自动拉高大作文分数",
+                    "Task 1 与 Task 2 按各自四维标准独立评分后按 1:3 与 2:3 折算，小作文超时挤压大作文只会导致高权重篇章重度失分。",
                     "ielts:task2_pacing",
                 ),
                 (
@@ -4461,8 +4462,8 @@ IW13: Dict[str, Any] = {
                     "ielts:task1_overview",
                 ),
                 (
-                    "因为大作文官方硬性规定必须写满五百五十个单词以上才能及格，凡是少于五百词的答卷都会被系统直接倒扣三分",
-                    "Task 2 官方最低字数线为 250 词（实战 270–295 词最理想），绝不存在所谓五百五十词及格线。",
+                    "因为大作文评分只看文章篇幅是否超过四百词，只要在最后阶段快速凑满超长字数就能掩盖审题偏差与语法错误",
+                    "Task 2 官方最低字数线为 250 词（实战 270–295 词最理想），盲目追求超长字数无法弥补逻辑跑偏与高频语法硬伤。",
                     "ielts:task2_pacing",
                 ),
             ],
@@ -4500,8 +4501,8 @@ IW13: Dict[str, Any] = {
                             "ielts:task2_pacing",
                         ),
                         (
-                            "用五分钟集中回忆并默写十句万能名人名言与古老谚语，确保正文每一个自然段都能塞进两句古罗马格言",
-                            "堆砌无关谚语格言属于低分模板行为，提纲时间应用于设计切题的因果传导链而非搜刮套话。",
+                            "用前五分钟集中默写事先背熟的通用开篇背景套话与结尾口号，试图靠固定模板句壳填满首尾两段字数",
+                            "背诵空洞套话无法替代针对具体题干的因果机制设计，提纲时间应花在锁定两段独立分论点与核心词伙上。",
                             "ielts:task2_cliche_template",
                         ),
                     ],
@@ -4607,28 +4608,28 @@ IW13: Dict[str, Any] = {
                     _IW13_BEFORE,
                     _IW13_AFTER,
                     "Secondly, the number of online university courses have increased rapidly, however, village internet speed remains very slow.",
-                    "Although the number of online university courses has expanded rapidly, village broadband speeds often remain inadequate;",
+                    "Although the number of online degree courses has grown rapidly, village broadband speeds often remain too slow;",
                     "GRA 远距主谓一致与断粘连",
                     "继续机械报数 Secondly；主语核心词 the number（单数）被复数宾语 courses 迷惑误配了 have；且中间用 , however, 造成逗号粘连。",
-                    "删去 Secondly 改用 Although 从属连词统合对比，将远距谓语校准为单数 has expanded，句尾用分号衔接最终推论。",
+                    "删去 Secondly 改用 Although 从属连词统合对比，将远距谓语校准为单数 has grown，句尾用分号衔接最终推论。",
                 ),
                 make_surgery_point(
                     "iw13_sp3",
                     _IW13_BEFORE,
                     _IW13_AFTER,
                     "Moreover, without stable broadband, digital education cannot help poor region.",
-                    "consequently, this infrastructure deficit prevents digital education from benefiting disadvantaged regions.",
+                    "consequently, this infrastructure gap stops online learning from benefiting low-income regions.",
                     "CC + GRA 抽象回指与复数收官",
                     "第三句又刷 Moreover 形成三连机械路标，且句末可数单数名词 poor region 再次无冠词裸奔。",
-                    "在分号后用 this infrastructure deficit（这一基础设施赤字）精准回指前文缺电脑与宽带慢，句末泛指名词校准为复数 disadvantaged regions。",
+                    "在分号后用 this infrastructure gap（这一基础设施缺口）精准回指前文缺电脑与宽带慢，句末泛指名词校准为复数 low-income regions。",
                 ),
             ],
             "reusableChunks": [
                 {
-                    "phrase": "this infrastructure deficit prevents",
-                    "zh": "这一基础设施短板/赤字阻碍了……（总结名词回指衔接）",
-                    "exampleEn": "Rural clinics lack diagnostic scanners, and this infrastructure deficit prevents early cancer detection.",
-                    "exampleZh": "农村诊所缺乏诊断扫描仪，而这一基础设施短板阻碍了癌症的早期筛查。",
+                    "phrase": "this infrastructure gap stops",
+                    "zh": "这一基础设施缺口阻碍了……（总结名词回指衔接）",
+                    "exampleEn": "Rural clinics lack diagnostic scanners, and this infrastructure gap stops doctors from detecting illnesses early.",
+                    "exampleZh": "农村诊所缺乏诊断扫描仪，而这一基础设施缺口阻碍了医生对疾病的早期筛查。",
                 },
                 {
                     "phrase": "limiting their participation in",
@@ -4637,10 +4638,10 @@ IW13: Dict[str, Any] = {
                     "exampleZh": "高昂的俱乐部费用将低收入青少年拒之门外，限制了他们在有组织团体运动中的参与度。",
                 },
                 {
-                    "phrase": "benefiting disadvantaged regions",
-                    "zh": "惠及欠发达/弱势地区（注意 benefit 及物用法与单辅音 t）",
-                    "exampleEn": "High-speed rail freight lowers logistics expenses, directly benefiting disadvantaged regions inland.",
-                    "exampleZh": "高铁货运降低了物流开支，直接惠及内陆欠发达地区。",
+                    "phrase": "benefiting low-income regions",
+                    "zh": "惠及低收入欠发达地区（注意 benefit 及物用法与单辅音 t）",
+                    "exampleEn": "High-speed rail freight lowers logistics expenses, directly benefiting low-income regions inland.",
+                    "exampleZh": "高铁货运降低了物流开支，直接惠及内陆低收入地区。",
                 },
             ],
         },
@@ -4667,13 +4668,13 @@ IW13: Dict[str, Any] = {
                                     "ielts:task2_pacing",
                                 ),
                                 (
-                                    "觉得小作文漏了两个小数字肯定不及格了，干脆把刚写好的一百五十五词全部删空重新换一种分段方式再写二十分钟",
-                                    "考场推倒重写已达标的 155 词小作文属于毁灭性时间自杀，会令整场考试彻底无法完卷。",
+                                    "担心漏掉两个次要年份会影响全面性，于是推翻已经写好的段落结构大幅重写分组对比并再耗费十五分钟",
+                                    "考场推翻重构已达标的 155 词小作文会严重透支大作文预算，导致全卷无法按时收尾。",
                                     "ielts:task2_pacing",
                                 ),
                                 (
-                                    "跳过列大作文提纲的五分钟，直接闭着眼睛在最后阶段疯狂敲击四百词不加句号分段也不留一秒钟做任何语法检查",
-                                    "零提纲盲敲四百词加零语法排雷会同时引爆逻辑跑题与满纸低级语法硬伤，分数反而更低。",
+                                    "省掉大作文前五分钟提纲规划与末尾三分钟语法检查，全程边想边写冲刺四百词长篇幅以求字数优势",
+                                    "零提纲盲目赶长篇幅加零语法排雷会同时诱发论点重复偏离与高频低级语法硬伤，总分反而受损。",
                                     "ielts:task2_pacing",
                                 ),
                             ],
@@ -4694,7 +4695,7 @@ IW13: Dict[str, Any] = {
                         "Across many rapidly expanding metropolises,",
                         "there are numerous young commuter face",
                         "steep transport expenses",
-                        "every single year.",
+                        "each year.",
                     ],
                     1,
                     "numerous young commuters confront",
@@ -4715,7 +4716,7 @@ IW13: Dict[str, Any] = {
                             "core:subject_verb_agreement",
                         ),
                     ],
-                    "Across many rapidly expanding metropolises, numerous young commuters confront steep transport expenses every single year.",
+                    "Across many rapidly expanding metropolises, numerous young commuters confront steep transport expenses each year.",
                     "排雷第一刀：看到自己写了 There are... 后面又紧跟动词原形，最干脆的高分改法就是直接删掉冗余的 There are，让复数名词短语直接作主语！",
                     grammar_hint="检查第二段是否同时犯了『存在句系动词 + 限定实义动词双谓语』与『数量形容词后接可数单数』两处高频硬伤。",
                     error_tag="core:double_verb",
@@ -4913,7 +4914,7 @@ IW13: Dict[str, Any] = {
                     "mustUse": ["preventative", "consequently"],
                     "minWords": 80,
                     "maxWords": 120,
-                    "modelParagraph": "Channelling public health budgets towards preventative programmes yields far greater societal returns than relying exclusively on acute hospital treatment. Free community screenings for hypertension and diabetes detect chronic conditions at reversible early stages, sparing patients debilitating complications while saving state hospitals costly emergency surgeries. This proactive intervention model becomes even more effective when municipalities pair clinical check-ups with accessible neighbourhood fitness facilities that curb sedentary lifestyles. Consequently, shifting fiscal priority upstream protects population well-being and safeguards the long-term solvency of national healthcare systems.",
+                    "modelParagraph": "Channelling public health budgets towards preventative programmes yields far greater societal returns than relying exclusively on acute hospital treatment. Free community screenings for hypertension and diabetes detect chronic conditions at reversible early stages, sparing patients severe complications while saving public hospitals costly emergency surgeries. This proactive approach becomes even more effective when municipalities pair clinical check-ups with accessible neighbourhood fitness facilities that curb sedentary lifestyles. Consequently, shifting fiscal priority upstream protects population well-being and safeguards the long-term stability of national healthcare systems.",
                     "checklist": [
                         "全段零 Firstly / Secondly / Thirdly 机械报数开头，至少成功使用 1 处 This/Such + 抽象总结名词回指衔接",
                         "执行五指排雷：零 There be 双谓语、零 `, however/therefore,` 逗号粘连、零单独成句的 `. Because` 残片",
@@ -4944,18 +4945,18 @@ IW13: Dict[str, Any] = {
                         "超 300 词无额外加分，反而会吞噬排雷时间并导致同义车轱辘重复与未检语法失误激增",
                         [
                             (
-                                "因为雅思官方规定大作文一旦超过三百个单词，每多写十个单词就会被机考阅卷系统自动倒扣零点五分",
-                                "雅思写作只有字数下限（Task 2 >= 250 词），没有超字数倒扣分规定；控在 280 词左右是为了最大化逻辑密度与语法准确率。",
+                                "因为雅思大作文一旦超过三百词就会触发篇幅冗长扣分项，超出字数越多在任务回应维度被扣减的分数就越多",
+                                "雅思写作只有最低字数线（Task 2 >= 250 词），并无超字数直接扣分规定；控在 280 词左右是为了最大化逻辑密度与语法准确率。",
                                 "ielts:task2_pacing",
                             ),
                             (
-                                "因为考场机考答题框最多只能容纳两百九十九个英文单词，写到第三百个词时键盘会自动锁定无法继续输入",
-                                "机考输入框无字数上限封锁，控字数完全是基于评分质量与时间收益比的理性战略。",
+                                "因为阅卷考官通常只批改大作文前两百八十个单词，超出部分的结尾段内容在评分时会被直接忽略不计",
+                                "考官必须完整通读全文直至最后一句；反对盲目写超长篇幅是因为仓促赶字数会导致低级语法失误率激增。",
                                 "ielts:task2_pacing",
                             ),
                             (
-                                "因为只要把总字数精准卡在两百五十一词，哪怕不写结尾段也没有任何中心论点都能稳稳拿到八分以上",
-                                "无结尾或无清晰中心论点会直接重创 TR 与 CC，精悍字数必须建立在四段完整逻辑闭环之上。",
+                                "因为只要把总字数控制在两百六十词左右，即便不列提纲导致两段分论点同义重复也能稳拿连贯性高分",
+                                "精悍字数必须建立在 5 分钟提纲锁定的双段独立机制之上，论点同义车轱辘重复同样会在 TR 与 CC 受罚。",
                                 "ielts:task2_pacing",
                             ),
                         ],
@@ -4999,13 +5000,13 @@ IW13: Dict[str, Any] = {
                                 "ielts:task2_pacing",
                             ),
                             (
-                                "Task 1 占写作总分的百分之八十而大作文只占百分之二十，所以大作文只要写三句话凑够一百词就能稳拿高分",
-                                "不仅把权重颠倒，且 Task 2 低于 250 词会因严重字数不足在 TR 项遭受重罚。",
+                                "Task 1 占写作总分的三分之二而大作文仅占三分之一，因此应当优先花四十分钟精修图表细节、只留二十分钟写大作文",
+                                "把大小作文的官方 1/3 与 2/3 计分权重彻底颠倒！大作文才是占总分三分之二的决胜篇章。",
                                 "ielts:task2_pacing",
                             ),
                             (
-                                "小作文完全不计入最终写作总分，考场上可以直接交白卷把整整六十分钟全部用来精雕细琢一篇大作文",
-                                "Task 1 占 1/3 权重，若交白卷（0 分）会把整科写作总分直接拉崩至 4.5–5.0 以下！",
+                                "小作文仅作为热身参考题不设最低字数门槛，只需用五分钟写两句话概括图表即可把五十五分钟全部留给大作文",
+                                "Task 1 仍占总分 1/3 权重，若仅写两句话严重不足 150 词且缺失主体对比，同样会把写作总分大幅拉低！",
                                 "ielts:task2_pacing",
                             ),
                         ],
@@ -5061,8 +5062,8 @@ IW13: Dict[str, Any] = {
                         "可数泛指统一改为复数 Students need experienced teachers，并删掉不可数名词 advice 尾部的 -s",
                         [
                             (
-                                "保留裸单数 Student 和 teacher 原样不变，只把 useful advices 改成 an useful advices 强行凑上不定冠词",
-                                "不仅保留了两个裸奔可数单数，还对不可数复数错词套上了荒谬的冠词 an。",
+                                "保留泛指单数 Student 和 teacher 原样不变，只给词组前面补上不定冠词写成 a useful advices",
+                                "既保留了两个无冠词裸奔的可数单数名词，又忽视了不可数名词 advice 既不能加 a 也不能加词尾 -s。",
                                 "core:articles_uncountable",
                             ),
                             (
@@ -5071,9 +5072,9 @@ IW13: Dict[str, Any] = {
                                 "core:double_verb",
                             ),
                             (
-                                "把末尾句号改成逗号并在后面直接拼上 however student likes computer，强行合并成一个二十词超长句",
-                                "又新添了 however 逗号粘连与更多裸奔可数单数（student / computer）。",
-                                "core:comma_splice",
+                                "将所有名词一律统一改为复数词尾以求对称，写成 Students need experienced teachers to give useful advices",
+                                "虽然修好了可数名词复数泛指，但误给不可数名词 advice 保留了错误的复数词尾 -s。",
+                                "core:articles_uncountable",
                             ),
                         ],
                         "议论文表达普遍规律时，『可数名词一律用复数泛指（Students / teachers），高频不可数名词（advice / information / equipment / research / evidence / funding）死守零复数』是最稳铁律！",

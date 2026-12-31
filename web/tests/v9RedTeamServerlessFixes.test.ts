@@ -421,8 +421,9 @@ describe('V9 Red-Team Serverless Backend & Deterministic Content-Hash Regression
         { tier: 'heavy', allowCache: false, data: { idx } },
         async () => {
           executorInvocations += 1;
+          const execSlot = executorInvocations;
           await executorBarrier;
-          if (idx === 0 || idx === 1) {
+          if (execSlot <= 2) {
             throw new GeminiUpstreamError(503, 'Simulated upstream overload');
           }
           return {

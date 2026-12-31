@@ -46,16 +46,17 @@ _DEEP_PRACTICE_BRIDGE: Dict[str, Any] = {
 # =============================================================================
 
 _IS06_DRAFT_BEFORE = (
-    "Last autumn I went to Edinburgh for a team competition. Our train stopped for two hours "
-    "on the railway. I forgot the offline slides at home, and I felt very nervous. Finally we "
-    "used a mobile phone to finish our work, and in conclusion teamwork is indispensable for "
-    "modern citizens."
+    "Last autumn I went to Edinburgh with my teammates for a design pitch, and our train stopped "
+    "near York for two hours. Also, we could not practise offline because I forgot to save our "
+    "new slides before leaving, so I felt very nervous. With only forty minutes left, we used "
+    "mobile data in a quiet station café to give our opening talk. From that trip, I learned to "
+    "stay calm and always keep an offline backup."
 )
 
 _IS06_DRAFT_AFTER = (
     "Last autumn, while my teammates and I were travelling to Edinburgh for a university design "
-    "pitch, our train came to a sudden halt outside York. Worse still, we realised we couldn't "
-    "rehearse offline because I had overlooked saving our updated slides beforehand. With barely "
+    "pitch, our train came to a sudden halt outside York. To make matters worse, we couldn't "
+    "practise offline because I had forgotten to save our updated slides before we left. With barely "
     "forty minutes before our slot, I made the tough call to deliver our opening live from a "
     "quiet station café over mobile data. Looking back, that close call taught me to stay calm "
     "under pressure and always keep an offline backup."
@@ -70,7 +71,7 @@ IS06: Dict[str, Any] = {
     "order": 6,
     "code": "IS06",
     "titleZh": "Part 2 四大母题深拆（四）：事件与经历类（Event — 背景铺垫 → 突发冲突转折 → 解决闭环与时态三叠浪）",
-    "subtitleZh": "戒掉全程一般过去时记流水账：用过去进行时铺动态背景、过去完成时补前因、一般过去时推突发高潮，一套真实经历通杀四大事件题卡",
+    "subtitleZh": "戒掉全程一般过去时记流水账：用过去进行时铺动态背景、过去完成时补前因、一般过去时推突发高潮，一套真实经历灵活迁移四大事件题卡",
     "estimatedMinutes": 20,
     "passThresholdPct": 80,
     "legacyAliases": [],
@@ -176,7 +177,7 @@ IS06: Dict[str, Any] = {
                             "ielts:speaking_intonation",
                         ),
                         (
-                            "To sum up the aforementioned incident, authorities must invest substantial budgets to eradicate railway delays forever.",
+                            "To sum up the aforementioned incident, transport authorities ought to allocate substantial public funds to prevent regional rail delays.",
                             "用公文词 aforementioned 与政府拨款宏大倡议收尾，把个人叙事跑偏成了大作文政策建议段。",
                             "ielts:speaking_intonation",
                         ),
@@ -194,7 +195,7 @@ IS06: Dict[str, Any] = {
                 "sliceId": "is06_sl3_episode_pivot",
                 "branchTag": "event_cross_topic_pivot",
                 "badge": "迁移机制 3",
-                "headlineZh": "一材四迁聚光灯法则：同一段车站应急经历通杀四大高频事件题卡",
+                "headlineZh": "一材四迁聚光灯法则：同一段车站应急经历覆盖四大高频事件题卡",
                 "explanationZh": "考前无需死背二十篇故事！准备一段包含“旅途受阻 + 两难拍板 + 顺手助人 + 团队补位”的立体真实经历（如参赛途中列车因暴风雨停运），根据题卡关键词切换聚光灯权重即可零违和迁移。",
                 "formulaText": "旅途延误题→放大停运与改签 | 艰难决定题→放大远程连线拍板 | 帮助他人题→放大共享热点帮老人改签 | 团队挑战题→放大四人拆页补位",
                 "contrastivePair": {
@@ -234,7 +235,7 @@ IS06: Dict[str, Any] = {
             "critiqueId": "is06_bac_event_decision",
             "title": "Part 2 事件母题精修：从单调过去时流水账到“时态三叠浪 + 冲突闭环”",
             "promptContextZh": "题卡：Describe a time when you had to make a difficult decision or deal with an unexpected delay during a trip.（观察三层时态如何自然嵌合！）",
-            "beforeLabel": "Band 5.5 僵硬卡壳/私人化降维原答",
+            "beforeLabel": "Band 5.5 单一时态平铺流水账原答",
             "draftBefore": _IS06_DRAFT_BEFORE,
             "afterLabel": "Band 7.0+ 自然分层高分口语答法",
             "draftAfter": _IS06_DRAFT_AFTER,
@@ -244,41 +245,41 @@ IS06: Dict[str, Any] = {
                     "is06_sp1",
                     _IS06_DRAFT_BEFORE,
                     _IS06_DRAFT_AFTER,
-                    "Last autumn I went to Edinburgh for a team competition. Our train stopped for two hours on the railway.",
+                    "Last autumn I went to Edinburgh with my teammates for a design pitch, and our train stopped near York for two hours.",
                     "Last autumn, while my teammates and I were travelling to Edinburgh for a university design pitch, our train came to a sudden halt outside York.",
                     "GRA 过去进行时铺底",
-                    "两句孤立的一般过去时平铺直叙，毫无行进中的临场感与突发转折冲击力。",
+                    "两句一般过去时用 and 平铺直叙，缺少“正在赶路途中突然停运”的临场感与突发转折冲击力。",
                     "用 while... were travelling（过去进行时）铺设动态旅途背景，配 came to a sudden halt 点亮突发停运瞬间。",
                 ),
                 make_surgery_point(
                     "is06_sp2",
                     _IS06_DRAFT_BEFORE,
                     _IS06_DRAFT_AFTER,
-                    "I forgot the offline slides at home, and I felt very nervous.",
-                    "Worse still, we realised we couldn't rehearse offline because I had overlooked saving our updated slides beforehand.",
+                    "Also, we could not practise offline because I forgot to save our new slides before leaving, so I felt very nervous.",
+                    "To make matters worse, we couldn't practise offline because I had forgotten to save our updated slides before we left.",
                     "GRA 过去完成时回溯",
-                    "forgot 与 stopped 混用同一时态，看不出“忘存课件发生在上车前”；very nervous 过于干瘪直白。",
-                    "用 Worse still 推进危机升级，并以 had overlooked saving（过去完成时）精准锚定出发前的疏忽。",
+                    "forgot 与前句 stopped 停留在同一时态平面，未能拉开“出发前就漏存课件”的时间纵深，且 Also / very nervous 表达平白。",
+                    "用 To make matters worse 推进危机升级，并以过去完成时 had forgotten to save 精准锚定出发前的疏忽。",
                 ),
                 make_surgery_point(
                     "is06_sp3",
                     _IS06_DRAFT_BEFORE,
                     _IS06_DRAFT_AFTER,
-                    "Finally we used a mobile phone to finish our work,",
+                    "With only forty minutes left, we used mobile data in a quiet station café to give our opening talk.",
                     "With barely forty minutes before our slot, I made the tough call to deliver our opening live from a quiet station café over mobile data.",
                     "FC 冲突与拍板细节",
-                    "Finally used a phone 跳过了时间紧迫度与抉择难度，根本体现不出“艰难决定/应急破局”。",
-                    "补足 barely forty minutes 倒计时张力，用地道词块 made the tough call 展现站台咖啡馆连线破局。",
+                    "used mobile data ... to give our opening talk 仅交代了结果动作，未突出高压下拍板抉择的过程。",
+                    "补足 barely forty minutes before our slot 倒计时张力，用地道词块 made the tough call 展现站台咖啡馆连线破局。",
                 ),
                 make_surgery_point(
                     "is06_sp4",
                     _IS06_DRAFT_BEFORE,
                     _IS06_DRAFT_AFTER,
-                    "and in conclusion teamwork is indispensable for modern citizens.",
+                    "From that trip, I learned to stay calm and always keep an offline backup.",
                     "Looking back, that close call taught me to stay calm under pressure and always keep an offline backup.",
-                    "LR 去口号化真实复盘",
-                    "结尾硬塞大作文套话 in conclusion / indispensable for modern citizens，背诵腔瞬间出戏。",
-                    "换口语复盘词 Looking back + close call（惊险一幕），落到保持冷静与常备离线备份的真实习惯上。",
+                    "LR 自然回望真实复盘",
+                    "From that trip, I learned... 收尾较为平淡，缺少对惊险化险为夷的口语化定性与高压情境限定。",
+                    "换口语复盘词 Looking back + close call（惊险一幕），补全 stay calm under pressure 与常备离线备份的真实习惯。",
                 ),
             ],
             "reusableChunks": [
@@ -846,17 +847,17 @@ IS06: Dict[str, Any] = {
 # =============================================================================
 
 _IS07_DRAFT_BEFORE = (
-    "Yes, people in big cities do not cook at home nowadays because food delivery is very "
-    "convenient and popular. For example, my roommate likes ordering noodles every night "
-    "because he is too lazy to wash dishes. My cousin also orders fast food every weekend."
+    "Yes, young workers in shared flats have very small kitchens and long commutes, so my "
+    "roommate orders noodles almost every night. However, working parents still cook meals for "
+    "their children at home. Also, food delivery apps are very cheap and fast for busy people "
+    "in big cities."
 )
 
 _IS07_DRAFT_AFTER = (
-    "Well, it largely depends on which age group we look at — for recent graduates renting "
-    "shared flats, cramped kitchens and exhausting commutes leave very little energy for "
-    "cooking, whereas working parents still try to prepare proper family meals. Beyond "
-    "personal habits, dense delivery infrastructure and fast-paced urban schedules make "
-    "ordering in an economically rational time-saver."
+    "Well, it mostly comes down to a person's life stage — for young renters in shared flats, "
+    "tiny kitchens and tiring commutes leave very little energy to cook, whereas working parents "
+    "still make proper meals for their kids at home. On top of that, cheap delivery apps and "
+    "long city workdays make ordering in a real time-saver."
 )
 
 IS07: Dict[str, Any] = {
@@ -878,19 +879,19 @@ IS07: Dict[str, Any] = {
         "contrastivePair": {
             "wrongSentence": "Q: Why do many young people change jobs frequently? -> A: Because my cousin changed three jobs last year. His boss was too strict and he wanted more money.",
             "wrongNoteZh": "把宏观职场流动性追问直接降维成“我表弟去年换了三份工”的家庭八卦，抽象概括力判为 Band 5.5。",
-            "rightSentence": "It largely depends on the industry, though for many recent graduates, flat wage growth within one firm pushes them to switch roles for faster career progression.",
-            "rightNoteZh": "去私人化锁定群体（recent graduates），指出“内部薪资涨幅慢→跳槽换取更快晋升”的经济激励机制，精准击中 Part 3 靶心！",
-            "speakRightText": "It largely depends on the industry, though for many recent graduates, flat wage growth within one firm pushes them to switch roles for faster career progression.",
+            "rightSentence": "You tend to see a clear split between entry-level staff and senior managers — for recent graduates, slow pay rises within one firm often push them to switch roles for faster career growth.",
+            "rightNoteZh": "用 You tend to see a clear split between... 自然切分职级群体，指出“内部调薪慢→跳槽换更快成长”的经济激励机制，精准击中 Part 3 靶心！",
+            "speakRightText": "You tend to see a clear split between entry-level staff and senior managers. For recent graduates, slow pay rises within one firm often push them to switch roles for faster career growth.",
         },
-        "cognitiveInsightZh": "Part 3 高分破局两步走：① 戒掉一刀切 Yes/No 和“我表弟举例”，改用群体/情境二分法（It largely depends on which age group we look at...）；② 拒绝车轱辘废话（because it is popular），深挖经济激励、都市节奏或数字基建三条底层社会动因链！",
+        "cognitiveInsightZh": "Part 3 高分破局两步走：① 戒掉一刀切 Yes/No 和“拿亲友举例”，灵活轮换四句母语级切分起手式（It largely depends on which group we look at / That really varies depending on where people live / You tend to see a clear split between... / It mostly comes down to a person's life stage）；② 拒绝车轱辘废话（because it is popular），深挖经济激励、都市节奏或数字基建三条底层社会动因链！",
         "entryQuickCheck": make_quick_check(
             "is07_s1_qc1",
             "考官在 Part 3 追问 'Why do people in major cities spend less time socialising with neighbours nowadays?'，哪句开场最契合 Band 7+ 抽象思辨语域？",
             "Well, it largely comes down to hectic urban work schedules and high rental turnover, leaving flat dwellers with little time to build local ties.",
             [
                 (
-                    "Because my roommate plays computer games in his bedroom every single evening and never says hello to the young student living next door to our flat.",
-                    "开口直接掉回“我室友每天打游戏不打招呼”的私人琐事，完全丧失了 Part 3 必需的社会群体概括高度。",
+                    "Well, I usually stay in my flat watching dramas after lectures, and the student living next door rarely comes out into the corridor to chat either.",
+                    "开口直接退回“我自己下课窝在屋里看剧、隔壁学生也不出来聊天”的个人日常，缺乏 Part 3 必需的社会群体结构性归因。",
                     "ielts:speaking_intonation",
                 ),
                 (
@@ -953,29 +954,29 @@ IS07: Dict[str, Any] = {
                 "sliceId": "is07_sl2_demographic_split",
                 "branchTag": "demographic_segmentation",
                 "badge": "切分机制 2",
-                "headlineZh": "群体/场景二分起手式（Demographic & Contextual Segmentation）",
-                "explanationZh": "遇到考官问“人们普遍更看重薪水还是兴趣？”“老年人与年轻人消费观一样吗？”这类宽泛大题，千万别硬答一刀切的 Yes 或 No！直接祭出母语级分类框架，按年龄段（应届生 vs 育儿父母）或生活场景（一线都市 vs 小城镇）一分为二对比作答，天然拉出 35 秒严密逻辑层次！",
-                "formulaText": "It largely depends on which age group we look at — for recent graduates, [群体A诉求], whereas for working parents, [群体B诉求].",
+                "headlineZh": "四句母语级群体/场景切分起手式轮换（拒绝题题复读同一句开头）",
+                "explanationZh": "遇到考官问“人们普遍更看重薪水还是兴趣？”“公共交通是否总比私家车好？”这类宽泛大题，千万别硬答一刀切的 Yes 或 No，也别每道题都机械复读同一句 It depends！灵活轮换四句自然口语切分起手式：① 按群体切（It largely depends on which group we look at — ...）；② 按地域切（That really varies depending on where people live — ...）；③ 直点分化（You tend to see a clear split between [A] and [B] — ...）；④ 按人生阶段切（It mostly comes down to a person's life stage — ...），天然拉出 35 秒严密逻辑层次！",
+                "formulaText": "① It largely depends on which group we look at — ... | ② That really varies depending on where people live — ... | ③ You tend to see a clear split between [Group A] and [Group B] — ... | ④ It mostly comes down to a person's life stage — ...",
                 "contrastivePair": {
                     "wrongSentence": "Yes, everyone in my country prefers high salaries over personal hobbies because money is everything.",
                     "wrongNoteZh": "极端武断的一刀切（everyone / money is everything），既经不起考官反问追击，也一句话就把话题聊死了。",
-                    "rightSentence": "It largely depends on which age group we look at — for recent graduates, steep learning curves often matter most, whereas for working parents, predictable hours and steady pay naturally take priority.",
-                    "rightNoteZh": "先用 It largely depends on... 控场，再用 for recent graduates... whereas for working parents... 拉出鲜明对比张力。",
-                    "speakRightText": "It largely depends on which age group we look at. For recent graduates, steep learning curves often matter most, whereas for working parents, predictable hours and steady pay naturally take priority.",
+                    "rightSentence": "It largely depends on which group we look at — for recent graduates, steep learning curves often matter most, whereas for working parents, predictable hours and steady pay naturally take priority.",
+                    "rightNoteZh": "先用 It largely depends on which group we look at 控场，再用 for recent graduates... whereas for working parents... 拉出鲜明对比张力。",
+                    "speakRightText": "It largely depends on which group we look at. For recent graduates, steep learning curves often matter most, whereas for working parents, predictable hours and steady pay naturally take priority.",
                 },
                 "microCheck": make_quick_check(
                     "is07_s2_qc2",
                     "考官追问 'Is public transport always better than driving a private car?'，哪句切分回答最显 Band 7.5 辩证思维与连贯度？",
-                    "It largely depends on where people live — for city commuters, metro lines beat traffic jams, whereas for rural families, a car stays vital.",
+                    "That really varies depending on where people live — for city commuters, metro lines beat traffic jams, whereas for rural families, a car stays vital.",
                     [
                         (
-                            "Yes, public buses are always one hundred percent better than private cars in every remote village and every large city across the planet.",
-                            "无视城乡基建差异的一刀切绝对化断言，不仅逻辑脆弱易被考官反驳，还失去了展开对比从句的机会。",
+                            "Yes, public buses and metro lines are always a better choice than private cars for commuters in both major cities and small country towns.",
+                            "无视城乡交通基建差异的一刀切肯定断言，不仅逻辑脆弱易被考官反驳，还失去了展开对比从句的机会。",
                             "ielts:speaking_intonation",
                         ),
                         (
-                            "No, mainly because my uncle bought a shiny blue saloon car last Friday afternoon and drove our family to eat roast duck near the river.",
-                            "用“我舅舅上周五买蓝车带全家吃烤鸭”的私人流水账回答公共出行优劣比较，严重降维跑题。",
+                            "Not really, mainly because I got my driving licence last summer and driving my own car to weekend football practice feels much more comfortable.",
+                            "用“我去年拿驾照开车去踢球更舒服”的个人日常偏好回答公共出行优劣比较，落入私人化降维陷阱。",
                             "ielts:speaking_intonation",
                         ),
                         (
@@ -984,8 +985,8 @@ IS07: Dict[str, Any] = {
                             "ielts:speaking_intonation",
                         ),
                     ],
-                    "按居住场景切分（city-centre commuters vs rural families），用 whereas 自然串起两种场景各自的刚需，辩证严密且口语感极佳。",
-                    speak_text="It largely depends on where people live. For city-centre commuters, metro lines beat traffic jams hands down, whereas for rural families, a car remains essential.",
+                    "用地域切分起手式 That really varies depending on where people live 控场，再用 whereas 串起都市通勤族与乡村家庭各自的刚需，辩证严密且口语感极佳。",
+                    speak_text="That really varies depending on where people live. For city-centre commuters, metro lines beat traffic jams hands down, whereas for rural families, a car remains essential.",
                 ),
             },
             {
@@ -993,7 +994,7 @@ IS07: Dict[str, Any] = {
                 "branchTag": "societal_driver_chain",
                 "badge": "动因机制 3",
                 "headlineZh": "三维深层社会动因链：经济激励 · 都市生活节奏 · 数字基础设施",
-                "explanationZh": "当考官追问 Why is that? 时，戒掉 because it is convenient and popular 的同义反复！从三个万能底层齿轮任选两个扣合：① 经济激励/成本约束（rising housing costs / fierce job competition）；② 都市节奏（long commutes / time poverty）；③ 数字基建（on-demand apps / seamless mobile payments）。",
+                "explanationZh": "当考官追问 Why is that? 时，戒掉 because it is convenient and popular 的同义反复！从三个核心底层齿轮任选两个扣合：① 经济激励/成本约束（rising housing costs / fierce job competition）；② 都市节奏（long commutes / time poverty）；③ 数字基建（on-demand apps / seamless mobile payments）。",
                 "formulaText": "结构性齿轮 (economic incentives / hectic urban pace / digital infrastructure) → 现实传导 (lowers the barrier to...) → 普遍社会行为",
                 "contrastivePair": {
                     "wrongSentence": "Second-hand apps are popular nowadays because many people like buying second-hand things and think it is very good.",
@@ -1030,69 +1031,74 @@ IS07: Dict[str, Any] = {
         ],
         "beforeAfterCritique": {
             "critiqueId": "is07_bac_city_cooking",
-            "title": "Part 3 社会原因追问精修：从“拿室友表弟举例”到“人群切分 + 基建节奏动因链”",
+            "title": "Part 3 社会原因追问精修：从“平白短句+室友举例”到“人生阶段切分+双轮省时动因”",
             "promptContextZh": "考官追问（Part 3）：Why do people in big cities seem less likely to cook meals at home nowadays?",
-            "beforeLabel": "Band 5.5 僵硬卡壳/私人化降维原答",
+            "beforeLabel": "Band 5.5 平白短句/夹杂室友个案原答",
             "draftBefore": _IS07_DRAFT_BEFORE,
             "afterLabel": "Band 7.0+ 自然分层高分口语答法",
             "draftAfter": _IS07_DRAFT_AFTER,
             "speakTextAfter": (
-                "Well, it largely depends on which age group we look at. For recent graduates renting "
-                "shared flats, cramped kitchens and exhausting commutes leave very little energy for "
-                "cooking, whereas working parents still try to prepare proper family meals. Beyond "
-                "personal habits, dense delivery infrastructure and fast-paced urban schedules make "
-                "ordering in an economically rational time-saver."
+                "Well, it mostly comes down to a person's life stage. For young renters in shared flats, "
+                "tiny kitchens and tiring commutes leave very little energy to cook, whereas working parents "
+                "still make proper meals for their kids at home. On top of that, cheap delivery apps and "
+                "long city workdays make ordering in a real time-saver."
             ),
             "surgeryPoints": [
                 make_surgery_point(
                     "is07_sp1",
                     _IS07_DRAFT_BEFORE,
                     _IS07_DRAFT_AFTER,
-                    "Yes, people in big cities do not cook at home nowadays because food delivery is very convenient and popular.",
-                    "Well, it largely depends on which age group we look at —",
-                    "FC 人群二分控场",
-                    "一开口就一刀切肯定，并用 convenient and popular 空洞套话原地绕圈，毫无分类思辨深度。",
-                    "用 Well, it largely depends on which age group we look at — 先拆出人群维度，奠定 7+ 分抽象讨论格局。",
+                    "Yes, young workers in shared flats have very small kitchens and long commutes, so my roommate orders noodles almost every night.",
+                    "Well, it mostly comes down to a person's life stage — for young renters in shared flats, tiny kitchens and tiring commutes leave very little energy to cook,",
+                    "TR 去私人化分层控场",
+                    "一开口用 Yes 简单肯定，虽提到合租小厨房与长通勤，却滑回“我室友每晚点面条”的宿舍个案，概括高度不足。",
+                    "用人生阶段起手式 it mostly comes down to a person's life stage 控场，去私人化聚焦 young renters 并点透精力约束（leave very little energy to cook）。",
                 ),
                 make_surgery_point(
                     "is07_sp2",
                     _IS07_DRAFT_BEFORE,
                     _IS07_DRAFT_AFTER,
-                    "For example, my roommate likes ordering noodles every night because he is too lazy to wash dishes.",
-                    "for recent graduates renting shared flats, cramped kitchens and exhausting commutes leave very little energy for cooking,",
-                    "TR 去私人化机制化",
-                    "直接滑入“我室友懒得洗碗天天点面条”的私人宿舍轶事，把社会居住与通勤约束矮化成了个人懒惰。",
-                    "去私人化升级为合租应届生群体，点出合租厨房局促（cramped kitchens）与通勤耗竭（exhausting commutes）的客观约束。",
+                    "However, working parents still cook meals for their children at home.",
+                    "whereas working parents still make proper meals for their kids at home.",
+                    "FC 一口气群体对照衔接",
+                    "把独立句首书面副词 However 生硬搬进短促口语对比，把两个群体的对照切碎成孤立短句。",
+                    "换用口语对比连词 whereas 顺滑接住前半句青年租客，配 make proper meals for their kids 自然拉出育儿家庭对照面。",
                 ),
                 make_surgery_point(
                     "is07_sp3",
                     _IS07_DRAFT_BEFORE,
                     _IS07_DRAFT_AFTER,
-                    "My cousin also orders fast food every weekend.",
-                    "whereas working parents still try to prepare proper family meals. Beyond personal habits, dense delivery infrastructure and fast-paced urban schedules make ordering in an economically rational time-saver.",
-                    "LR 对比与基建动因链",
-                    "连举第二个亲戚“我表弟周末也点快餐”凑字数，信息零递进，彻底暴露缺乏抽象社会词汇。",
-                    "用 whereas 补齐育儿家庭的对照面，再拔高至配送基础设施（delivery infrastructure）与都市快节奏的时间经济学。",
+                    "Also, food delivery apps are very cheap and fast for busy people in big cities.",
+                    "On top of that, cheap delivery apps and long city workdays make ordering in a real time-saver.",
+                    "LR 数字平台与工时动因",
+                    "用平淡口水词 Also 与 are very cheap and fast 停留在表面形容，没讲出外卖平台与都市长工时如何共同塑造省时刚需。",
+                    "升级为地道口语递进词块 On top of that，把平价外卖应用与漫长都市工作日并置为主语，落脚在 ordering in a real time-saver。",
                 ),
             ],
             "reusableChunks": [
                 {
-                    "phrase": "it largely depends on which age group we look at",
-                    "zh": "这很大程度上取决于我们看哪个年龄群体",
-                    "exampleEn": "Honestly, it largely depends on which age group we look at when discussing weekend leisure habits.",
-                    "exampleZh": "坦白说，讨论周末休闲习惯时，这很大程度上取决于我们观察哪个年龄群体。",
+                    "phrase": "it mostly comes down to a person's life stage",
+                    "zh": "这主要取决于一个人所处的人生阶段",
+                    "exampleEn": "When it comes to housing choices, it mostly comes down to a person's life stage.",
+                    "exampleZh": "谈到住房选择时，这主要取决于一个人所处的人生阶段。",
                 },
                 {
-                    "phrase": "leave very little energy for",
+                    "phrase": "that really varies depending on where people live",
+                    "zh": "这真的因人们的居住地不同而异",
+                    "exampleEn": "That really varies depending on where people live — dense city centres favour metro lines over private cars.",
+                    "exampleZh": "这真的因居住地不同而异——密集的市中心坐地铁比开私家车划算得多。",
+                },
+                {
+                    "phrase": "you tend to see a clear split between",
+                    "zh": "你往往会看到……与……之间有明显分化",
+                    "exampleEn": "You tend to see a clear split between young renters and retired homeowners on weekend leisure spending.",
+                    "exampleZh": "在周末休闲消费上，你往往会看到年轻租客与退休房主之间有明显分化。",
+                },
+                {
+                    "phrase": "leave very little energy to",
                     "zh": "几乎没有剩余精力去……（都市快节奏动因高频词块）",
-                    "exampleEn": "Hour-long underground commutes often leave very little energy for evening community volunteering.",
-                    "exampleZh": "长达一小时的地铁通勤往往让人晚上几乎没有剩余精力去参加社区志愿活动。",
-                },
-                {
-                    "phrase": "fast-paced urban schedules",
-                    "zh": "快节奏的都市日程作息",
-                    "exampleEn": "Fast-paced urban schedules have fuelled strong demand for twenty-four-hour neighbourhood gyms.",
-                    "exampleZh": "快节奏的都市作息催生了对社区二十四小时健身房的旺盛需求。",
+                    "exampleEn": "Hour-long underground commutes often leave very little energy to cook from scratch on weeknights.",
+                    "exampleZh": "长达一小时的地铁通勤往往让人工作日晚间几乎没有剩余精力从头买菜做饭。",
                 },
             ],
         },
@@ -1126,7 +1132,7 @@ IS07: Dict[str, Any] = {
                                 "ielts:speaking_intonation",
                             ),
                             (
-                                "因为考生没有在第一句背诵大作文开头模板 Nowadays with the rapid development of science and technology",
+                                "因为考生没有在第一句先背诵一段关于现代科技飞速发展的书面议论文标准背景套话",
                                 "Part 3 同样反感机械背诵陈旧大作文开头模板，考官期待的是自然的口语化抽象分析。",
                                 "ielts:speaking_intonation",
                             ),
@@ -1149,38 +1155,38 @@ IS07: Dict[str, Any] = {
             "drill": {
                 **make_spot_and_fix_choice(
                     "is07_saf_1",
-                    "把 Part 3 谈“人们更喜欢住市中心还是郊区”的回答中突兀的“拿我表哥举例”替换为地道的育儿家庭群体切分对比。",
+                    "把 Part 3 谈“人们更喜欢住市中心还是郊区”的回答中突兀的私人家庭举例替换为地道的育儿家庭群体切分对比。",
                     [
-                        "It largely depends on which life stage we look at —",
-                        "for single young professionals, vibrant city centres cut commuting time,",
-                        "whereas my cousin bought a house near a park last year",
-                        "because quieter suburban neighbourhoods offer greener play space.",
+                        "You tend to see a clear split between single staff and young families —",
+                        "for single workers, city centres cut commuting time,",
+                        "whereas my older sister moved to a quiet suburb near a park last year",
+                        "since quieter streets offer more green play space.",
                     ],
                     2,
-                    "whereas for families raising young children, outer suburbs appeal far more",
+                    "whereas for families with young kids, outer suburbs appeal far more",
                     [
                         (
-                            "whereas my roommate and my uncle both dislike noisy buses very much",
-                            "依然停留在“我室友和我叔叔”的私人亲友点名上，破坏了前半句已经搭好的群体分层语域。",
+                            "whereas I personally prefer staying in a quiet flat near campus",
+                            "从前半句的职场群体切分突然退回 I personally 的个人住宿偏好，破坏了 Part 3 群体对比的抽象语域。",
                             "ielts:speaking_intonation",
                         ),
                         (
-                            "whereas pursuant to urban zoning statutes, citizens relocate outward",
-                            "生硬套用法律条文公文词 pursuant to urban zoning statutes，在口语对话中显得矫揉造作。",
-                            "ielts:speaking_intonation",
+                            "whereas in accordance with municipal urban zoning statutes, citizens relocate outward",
+                            "生硬套用书面法规公文词 in accordance with municipal urban zoning statutes，在口语对话中矫揉造作。",
+                            "ielts:speaking_register",
                         ),
                         (
-                            "whereas for families raising young children, outer suburbs appealed yesterday",
-                            "讨论普遍常驻人群偏好（cut / offer）时，混入过去式 appealed yesterday 造成时间与语境断裂。",
-                            "core:tense_boundary",
+                            "whereas single office workers also like living near city-centre offices",
+                            "顺着前半句重复单身职场青年偏好，漏掉了句首铺垫好的育儿家庭另一端对比群体，且与后文 green play space 脱节。",
+                            "ielts:speaking_coherence",
                         ),
                     ],
-                    "It largely depends on which life stage we look at — for single young professionals, vibrant city centres cut commuting time, whereas for families raising young children, outer suburbs appeal far more because quieter suburban neighbourhoods offer greener play space.",
-                    "前半句已用 for single young professionals 切分人群，后半句必须对称匹配 whereas for families raising young children，保持抽象高度一致！",
+                    "You tend to see a clear split between single staff and young families — for single workers, city centres cut commuting time, whereas for families with young kids, outer suburbs appeal far more since quieter streets offer more green play space.",
+                    "句首已用 You tend to see a clear split between... 点明两类人群分化，后半句必须对称匹配 whereas for families with young kids，保持抽象高度一致！",
                     grammar_hint="与前半句单身职场人群切分保持去私人化的育儿家庭群体平行对称，并统一使用一般现在时。",
                     error_tag="ielts:speaking_intonation",
                 ),
-                "speakText": "It largely depends on which life stage we look at. For single young professionals, city centres cut commuting time, whereas for young families, quieter suburbs offer greener play space.",
+                "speakText": "You tend to see a clear split between single staff and young families. For single workers, city centres cut commuting time, whereas for families with young kids, outer suburbs appeal far more since quieter streets offer more green play space.",
             },
         },
         {
@@ -1221,7 +1227,7 @@ IS07: Dict[str, Any] = {
                                 "ielts:speaking_intonation",
                             ),
                         ],
-                        "完美串联“高昂停车养护成本（经济激励）”与“手机一键解锁随用随取（数字基建）”双层社会齿轮，说服力拉满。",
+                        "紧密串联“高昂停车养护成本（经济激励）”与“手机扫码解锁随用随取（数字基建）”双层社会齿轮，说服力拉满。",
                     )
                 ],
             },
@@ -1245,19 +1251,19 @@ IS07: Dict[str, Any] = {
                     "many self-employed professionals gravitate towards neighbourhood coffee shops,",
                     [
                         (
-                            "my cousin and my neighbour drink two large cups of hot latte at noon yesterday,",
-                            "不仅退回亲友个案点名，还把普遍趋势误写成了一般现在时 drink... yesterday 的混乱语法。",
-                            "core:tense_boundary",
-                        ),
-                        (
-                            "aforementioned local municipalities mandate freelancers inside catering venues,",
-                            "堆砌公文大词 aforementioned municipalities mandate，既不合口语语域又捏造了“政府强制去咖啡馆”的荒谬逻辑。",
+                            "I usually take my laptop to the bakery downstairs after lunch,",
+                            "退回“我午饭后带电脑去楼下面包店”的个人作息汇报，无法与后半句 independent creatives 的复数群体因果从句衔接。",
                             "ielts:speaking_intonation",
                         ),
                         (
-                            "I am sitting in a quiet corner coffee shop next Sunday afternoon all by myself,",
-                            "跑偏成自己下周日的个人安排，无法与后半句 independent creatives 的复数群体因果从句衔接。",
-                            "core:tense_boundary",
+                            "in accordance with contemporary sociological surveys, catering venues attract citizens,",
+                            "堆砌生硬书面学术公文词 in accordance with contemporary sociological surveys，严重脱离面对面自然口语语域。",
+                            "ielts:speaking_register",
+                        ),
+                        (
+                            "neighbourhood coffee shops are very popular places for drinking hot coffee,",
+                            "陷入“咖啡馆喝热咖啡很受欢迎”的表层同义反复，完全没点出自由职业者受其吸引的行为主体。",
+                            "ielts:speaking_coherence",
                         ),
                     ],
                     "When it comes to why cafés attract remote workers, many self-employed professionals gravitate towards neighbourhood coffee shops, since moderate ambient noise helps independent creatives stay focused without the isolation of working alone in a small flat.",
@@ -1283,7 +1289,7 @@ IS07: Dict[str, Any] = {
                     "群体B对比：而对于时间充裕的大学生或退休群体，小众慢游则更具吸引力",
                 ],
                 "sentenceTemplate": "It ____ depends on which group we look at — for full-time office workers with tight annual leave, well-known landmarks cut planning hassle, ____ for retirees with flexible schedules, slower off-the-beaten-track trips ____ far more.",
-                "wordBank": ["whereas", "largely", "appeal", "my cousin", "furthermore"],
+                "wordBank": ["whereas", "largely", "appeal", "personally", "furthermore"],
                 "expectedSlots": ["largely", "whereas", "appeal"],
                 "fullModelSentence": "It largely depends on which group we look at — for full-time office workers with tight annual leave, well-known landmarks cut planning hassle, whereas for retirees with flexible schedules, slower off-the-beaten-track trips appeal far more.",
                 "speakText": "It largely depends on which group we look at. For office workers with tight annual leave, famous landmarks cut planning hassle, whereas for retirees, slower trips appeal far more.",
@@ -1296,16 +1302,16 @@ IS07: Dict[str, Any] = {
             "errorTags": ["ielts:speaking_intonation"],
             "drill": {
                 "kind": "speaking_short_shadow",
-                "zhIdea": "跟读 Part 3 人群切分与双轮社会动因经典句式，在破折号与 whereas 处清晰微停换气",
-                "speakText": "It largely depends on which age group we look at. For recent graduates, steep learning curves matter most, whereas for working parents, flexible hours naturally take priority.",
+                "zhIdea": "跟读 Part 3 地域与人生阶段两大高分切分起手式，在分句边界与 whereas 处清晰微停换气",
+                "speakText": "That really varies depending on where people live. City commuters rely on subways, whereas rural households still need a car. It mostly comes down to a person's life stage. Recent graduates chase fast growth, whereas working parents value flexible hours.",
                 "shortSentences": [
                     {
-                        "en": "It largely depends on which age group we look at.",
-                        "zh": "这很大程度上取决于我们观察哪个年龄群体。",
+                        "en": "That really varies depending on where people live — city commuters rely on subways, whereas rural households still need a car.",
+                        "zh": "这真的因人们的居住地而异——城市通勤族依赖地铁，而乡村家庭依然离不开汽车。",
                     },
                     {
-                        "en": "For recent graduates, steep learning curves matter most, whereas for working parents, flexible hours naturally take priority.",
-                        "zh": "对应届毕业生而言，快速成长空间最重要；而对在职父母来说，弹性工时自然优先。",
+                        "en": "It mostly comes down to a person's life stage — recent graduates chase fast growth, whereas working parents value flexible hours.",
+                        "zh": "这主要取决于一个人所处的人生阶段——应届生追求快速成长，而在职父母更看重弹性工时。",
                     },
                 ],
             },
@@ -1412,19 +1418,19 @@ IS07: Dict[str, Any] = {
                     "promptEn": "Why do people nowadays spend so much money on convenience services such as food delivery or home cleaning, and is this true for everyone?",
                     "promptZh": "为什么如今人们在外卖或家政保洁等便利服务上花费这么多钱？所有人群都是如此吗？",
                     "cueKeywords": [
-                        "It largely depends on which age group...",
-                        "for young urban professionals..., whereas...",
-                        "fast-paced urban schedules (time poverty)",
-                        "on-demand digital platforms (infrastructure)",
+                        "You tend to see a clear split between...",
+                        "for young professionals..., whereas retirees...",
+                        "long urban workdays (time poverty)",
+                        "app-based platforms (infrastructure)",
                     ],
                     "targetSeconds": 35,
                     "minVoicedRatio": 0.35,
-                    "modelResponseEn": "Well, it largely depends on which age group we look at — for young urban professionals working long hours, outsourcing chores buys back scarce rest time, whereas many retirees still prefer cooking and tidying up themselves. Behind this shift, fast-paced urban schedules create real time poverty, while competitive app-based platforms have made doorstep delivery and hourly cleaning far more affordable than before.",
-                    "modelResponseZh": "这很大程度上取决于我们观察哪个年龄群体——对于长时间加班的都市青年职场人来说，把家务外包能买回稀缺的休息时间；而许多退休长辈依然更喜欢自己做饭收拾。这一趋势背后，快节奏都市作息造成了真实的时间匮乏，同时竞争激烈的线上平台也让送餐上门与按小时保洁比过去平价得多。",
+                    "modelResponseEn": "Well, you tend to see a clear split between busy office workers and retired residents — for young professionals working long hours, outsourcing chores buys back scarce rest time, whereas many retirees still prefer cooking and tidying up themselves. Behind this shift, long urban workdays create real time poverty, while competitive app-based platforms have made doorstep delivery and hourly cleaning far more affordable than before.",
+                    "modelResponseZh": "你往往会看到忙碌上班族与退休居民之间有明显分化——对于长时间工作的青年职场人来说，把家务外包能买回稀缺的休息时间；而许多退休长辈依然更喜欢自己做饭收拾。这一趋势背后，漫长的都市工作日造成了真实的时间匮乏，同时竞争激烈的线上平台也让送餐上门与按小时保洁比过去平价得多。",
                     "upgradedChunks": [
-                        {"phrase": "it largely depends on which age group we look at", "zh": "这很大程度上取决于我们看哪个年龄群体"},
+                        {"phrase": "you tend to see a clear split between", "zh": "你往往会看到……与……之间有明显分化"},
                         {"phrase": "buys back scarce rest time", "zh": "买回稀缺的休息时间"},
-                        {"phrase": "fast-paced urban schedules", "zh": "快节奏的都市日程作息"},
+                        {"phrase": "long urban workdays", "zh": "漫长的都市工作日"},
                     ],
                 },
             },
@@ -1433,9 +1439,9 @@ IS07: Dict[str, Any] = {
             {
                 "cardId": "rule:v10:is07_1",
                 "cardType": "rule",
-                "ruleTitleZh": "Part 3 去私人化铁律与“人群/场景二分”控场起手式",
-                "coreFormula": "禁拿 My cousin/roommate 顶替论点 | 起手：It largely depends on which age group / context we look at — for [群体A]..., whereas for [群体B]...",
-                "pitfallSummaryZh": "Part 3 一开口退回个人亲戚轶事会被判定为缺乏抽象概括能力（封顶 5.5）；一刀切回答 Yes, everyone... 会丧失辩证展开空间。",
+                "ruleTitleZh": "Part 3 去私人化铁律与四句母语级“人群/场景切分”轮换起手式",
+                "coreFormula": "禁拿亲友轶事顶替论点 | 四句轮换：It largely depends on which group we look at / That really varies depending on where people live / You tend to see a clear split between A and B / It mostly comes down to a person's life stage",
+                "pitfallSummaryZh": "Part 3 一开口退回个人亲友轶事会被判定为缺乏抽象概括能力（封顶 5.5）；一刀切回答 Yes, everyone... 会丧失辩证展开空间。",
                 "remediationRoute": {
                     "unitId": "IS07",
                     "atomId": "atom:ielts:speaking_is07",
@@ -1448,16 +1454,16 @@ IS07: Dict[str, Any] = {
                     make_variant(
                         "is07_v_1",
                         "考官在 Part 3 问 'Do people prefer reading news online or in print?'，哪句切入最能稳拿 Band 7+ 抽象分层分？",
-                        "It largely depends on the age group — young commuters rely on mobile feeds, whereas older readers still value weekend print papers.",
+                        "You tend to see a clear split between younger commuters and older readers — young staff check mobile feeds, whereas older readers still value weekend print papers.",
                         [
                             (
-                                "My grandfather reads a daily newspaper on our sunny balcony every morning with his glasses, and I watch short videos on my mobile phone.",
-                                "直接把社会媒介习惯分化降维成了“我爷爷戴眼镜看报、我看手机”的家庭日常汇报。",
+                                "Well, I usually check news headlines on my phone on the metro, while my dad still reads a morning paper at breakfast.",
+                                "直接把社会媒介习惯分化降维成了“我看手机、我爸早饭看报”的家庭日常汇报。",
                                 "ielts:speaking_intonation",
                             ),
                             (
-                                "Yes, nobody in the entire modern world ever touches a printed page today because paper newspapers were completely banned everywhere.",
-                                "极端失实的一刀切断言，既违背客观现实也彻底堵死了后文对比深挖的逻辑通道。",
+                                "Yes, printed newspapers have lost their readership across every age group nowadays, so everyone gets news solely from short mobile clips.",
+                                "无视老年读者与深度阅读刚需的一刀切武断断言，彻底堵死了后文对比深挖的逻辑通道。",
                                 "ielts:speaking_intonation",
                             ),
                             (
@@ -1466,8 +1472,8 @@ IS07: Dict[str, Any] = {
                                 "ielts:speaking_intonation",
                             ),
                         ],
-                        "以代际切分（younger commuters vs older readers）配合实时推送与深度汇编的媒介特性对比，立体自然。",
-                        speak_text="It largely depends on which generation we look at. Younger commuters rely on real-time mobile feeds, whereas many older readers still value curated weekend newspapers.",
+                        "用 You tend to see a clear split between... 点亮代际分化，配合实时推送与周末深度报纸的媒介特性对比，立体自然。",
+                        speak_text="You tend to see a clear split between younger commuters and older readers. Young staff check real-time mobile feeds, whereas many older readers still value weekend newspapers.",
                     ),
                     make_variant(
                         "is07_v_2",
@@ -1545,14 +1551,14 @@ IS07: Dict[str, Any] = {
                                 "ielts:speaking_intonation",
                             ),
                             (
-                                "Because my roommate cannot afford a red sports car and borrows his father's old bicycle every Saturday morning for shopping.",
-                                "再度退回“我室友买不起跑车借爸爸自行车”的私人琐事，丢失了青年群体普遍经济账与基建视角。",
+                                "Well, after finishing university last summer I decided not to buy a car, so I just ride my bike to the office.",
+                                "退回“我自己去年毕业没买车骑车上班”的个人经历，丢失了青年群体普遍经济账与基建替代视角。",
                                 "ielts:speaking_intonation",
                             ),
                             (
-                                "Automobiles emit exhaust gases, in conclusion governments ought to arrest every citizen who purchases petrol on motorways.",
-                                "极端夸张失真的政策口号加书面套词 in conclusion，完全脱离应届生购车决策的现实约束逻辑。",
-                                "ielts:speaking_intonation",
+                                "In accordance with urban environmental regulations, private vehicle ownership generates carbon emissions across metropolitan motorways.",
+                                "生搬硬套书面环保公文腔且答非所问地空谈尾气排放，未解释年轻人自身在购车成本与出行便利上的现实权衡。",
+                                "ielts:speaking_register",
                             ),
                         ],
                         "停车与保险经济门槛（economic disincentive）+ 地铁与网约车替代基建（transport/digital infrastructure），因果严丝合缝。",
@@ -1560,26 +1566,26 @@ IS07: Dict[str, Any] = {
                     ),
                     make_variant(
                         "is07_v_5",
-                        "在口语中表达“都市长通勤几乎没给人们留下做晚饭的精力”时，哪句词汇与语法最地道？",
+                        "在 Part 3 追问中表达“都市长通勤几乎没给上班族留下在家做晚饭的精力”时，哪句既符合去私人化抽象语域又地道自然？",
                         "Long daily commutes often leave urban office workers with very little energy to cook from scratch.",
                         [
                             (
-                                "Long daily commutes often make busy urban office workers have less energies for cook dinner at home.",
-                                "energy 作精力讲不可数，严禁加复数 energies 或配修饰复数的错误量词，且介词 for 后漏了动名词 cooking。",
-                                "core:articles_uncountable",
-                            ),
-                            (
-                                "Pursuant to metropolitan commuting duration, citizens possess negligible culinary vitality.",
-                                "生搬词典生僻大词 culinary vitality 与公文介词 Pursuant to，听起来像蹩脚机器翻译而非真人口语。",
+                                "Well, my flatmate commutes an hour each way by bus, so by the time he gets home he just orders takeaway rather than cooking.",
+                                "语法虽自然通顺，但仅依赖“我室友坐一小时公交回家点外卖”的身边个案，未上升到都市上班族的普遍精力约束机制。",
                                 "ielts:speaking_intonation",
                             ),
                             (
-                                "My cousin takes a bus for one hour yesterday so he is very tired to wash his bowl.",
-                                "私人个案 + 时间词 yesterday 却配一般现在时 takes / is，语法与 Part 3 语域双重失分。",
-                                "core:tense_boundary",
+                                "Urban office workers rarely cook dinner at home after work mainly because home cooking is no longer popular among daily commuters.",
+                                "陷入“下班不做饭是因为做饭在通勤族中不流行”的同义反复绕圈，完全没有点出通勤耗竭精力这一实质动因。",
+                                "ielts:speaking_coherence",
+                            ),
+                            (
+                                "In accordance with contemporary sociological research, protracted commuting durations markedly diminish citizens' domestic culinary engagement.",
+                                "生搬硬套僵硬的书面学术论文腔（In accordance with... / protracted... durations），严重脱离面对面自然口语语域。",
+                                "ielts:speaking_register",
                             ),
                         ],
-                        "leave sb with very little energy to cook from scratch（几乎没留精力从头买菜做饭）是极地道的母语高频表达。",
+                        "锁定群体 urban office workers，搭配地道母语表达 leave sb with very little energy to cook from scratch（几乎没留精力从头买菜做饭），抽象得体且口语感十足。",
                         speak_text="Long daily commutes often leave urban office workers with very little energy to cook from scratch.",
                     ),
                     make_variant(
@@ -1593,9 +1599,9 @@ IS07: Dict[str, Any] = {
                                 "ielts:speaking_intonation",
                             ),
                             (
-                                "As aforementioned in paragraph one of my written essay, every coin always possesses two contradictory aspects in society.",
-                                "背漏嘴冒出“如我作文第一段所述”与陈旧谚语套话，当场暴露死记硬背书面模板。",
-                                "ielts:speaking_intonation",
+                                "In accordance with contemporary sociological literature, multifaceted urban phenomena invariably encompass numerous complex dimensions.",
+                                "生搬硬套书面学术论文空话套句，既背书感刺耳又没有给出任何实质的经济或基建动因。",
+                                "ielts:speaking_register",
                             ),
                             (
                                 "Nothing at all lies behind that change because social things just happen randomly without any reason in modern big cities.",
@@ -1620,17 +1626,18 @@ IS07: Dict[str, Any] = {
 # =============================================================================
 
 _IS08_DRAFT_BEFORE = (
-    "Every coin has two sides. In the past people worked in offices, and now people work at "
-    "home. Working at home is very convenient, however it is lonely. In the future, artificial "
-    "intelligence and online meetings will completely destroy all physical offices forever."
+    "Twenty years ago, employees went to offices for nine-to-five work every day, and now many "
+    "employees want flexible hybrid work. Working remotely saves a lot of commuting time, however "
+    "it makes daily teamwork weaker. In the future, companies will definitely close big offices "
+    "and only keep smaller meeting spaces."
 )
 
 _IS08_DRAFT_AFTER = (
     "Compared with twenty years ago, employees used to treat daily nine-to-five commuting as "
-    "unavoidable, whereas people nowadays tend to expect hybrid flexibility. At first glance, "
+    "unavoidable, whereas people nowadays tend to expect flexible hybrid work. At first glance, "
     "remote work saves a huge amount of commuting time; that said, the downside is weaker "
-    "spontaneous teamwork. Looking ahead, in all likelihood, we're bound to see a gradual "
-    "shift towards smaller collaboration hubs rather than offices vanishing overnight."
+    "day-to-day teamwork. Looking ahead, in all likelihood, we're bound to see a gradual shift "
+    "towards smaller collaboration hubs rather than big offices closing for good."
 )
 
 IS08: Dict[str, Any] = {
@@ -1663,18 +1670,18 @@ IS08: Dict[str, Any] = {
             "At first glance, cutting out the commute saves huge time; that said, the downside is junior staff miss out on casual mentoring.",
             [
                 (
-                    "Every coin has two sides, and the merits of remote employment conspicuously outweigh the demerits for all contemporary citizens.",
-                    "陈旧烂俗谚语 Every coin has two sides 混搭生硬书面词 conspicuously / merits / demerits，背书痕迹刺耳。",
+                    "In accordance with contemporary human-resource literature, the merits of remote employment conspicuously outweigh the demerits for corporate personnel.",
+                    "照搬生硬书面论文套话（In accordance with... / conspicuously outweigh the demerits），背书痕迹刺耳且毫无面对面交谈感。",
+                    "ielts:speaking_register",
+                ),
+                (
+                    "Working from home is good and bad, mainly because sometimes it feels very nice and sometimes it feels very boring for office workers.",
+                    "全程只用 good / bad / nice / boring 初级形容词原地兜圈，没有点出任何具体的通勤收益或协作代价。",
                     "ielts:speaking_intonation",
                 ),
                 (
-                    "Working from home is good and bad, mainly because sometimes it feels very nice and sometimes it feels very terrible for office people.",
-                    "全程只用 good / bad / nice / terrible 幼态词汇原地兜圈，没有点出任何具体的通勤收益或协作代价。",
-                    "ielts:speaking_intonation",
-                ),
-                (
-                    "My uncle worked in his quiet bedroom last Thursday afternoon and drank three large cups of black coffee while answering work emails.",
-                    "完全回避利弊权衡的思辨指令，退回讲述“我舅舅上周四在家喝三杯咖啡回邮件”的私人琐碎流水账。",
+                    "Well, I worked from my bedroom desk twice last month when it rained heavily, and I drank hot coffee while replying to emails.",
+                    "回避利弊权衡的普遍思辨要求，退回讲述“我上个月下雨天在家喝咖啡回邮件”的个人日常流水账。",
                     "ielts:speaking_intonation",
                 ),
             ],
@@ -1704,8 +1711,8 @@ IS08: Dict[str, Any] = {
                     "At first glance, peak-season tourism boosts local cafés; that said, the downside is steeper living costs for year-round residents.",
                     [
                         (
-                            "Every coin has two sides: holiday tourism has advantages and disadvantages, furthermore merits and demerits coexist harmoniously.",
-                            "连续堆砌三组空洞套话同义词却零具体内容，既没提餐饮增收也没提居民物价上涨。",
+                            "Holiday tourism possesses both positive merits and negative demerits, and furthermore advantages and disadvantages always coexist in coastal towns.",
+                            "空洞堆砌四组“有利有弊”同义抽象词原地兜圈，既没提餐饮增收也没提当地居民生活成本上涨。",
                             "ielts:speaking_intonation",
                         ),
                         (
@@ -1743,8 +1750,8 @@ IS08: Dict[str, Any] = {
                     "Compared with twenty years ago, older workers used to prize a job for life, whereas young entrants nowadays value skill mobility.",
                     [
                         (
-                            "Compared with twenty years ago, our parents' generation usually prizes a job for life tomorrow, whereas youth valued mobility yesterday.",
-                            "过去与现在的时态完全写反（二十年前配一般现在时+tomorrow，当今青年配一般过去时+yesterday）。",
+                            "Compared with twenty years ago, our parents' generation usually prizes a job for life, whereas young entrants nowadays valued skill mobility.",
+                            "过去与现在的时态完全写反（二十年前误配一般现在时 prizes，当今青年却误配一般过去时 valued）。",
                             "core:tense_boundary",
                         ),
                         (
@@ -1782,8 +1789,8 @@ IS08: Dict[str, Any] = {
                     "In all likelihood, we're bound to see cash become a rare backup in cities, though it will probably stay vital in rural markets.",
                     [
                         (
-                            "Paper cash will definitely vanish across every small village on Earth tomorrow morning, and nobody will ever touch a metal coin again.",
-                            "极端夸张失真的绝对化预言（tomorrow morning / every village），缺乏任何情态降调与现实差异考量。",
+                            "Paper banknotes and coins will definitely disappear across both major cities and rural towns within a couple of years, leaving mobile apps as the only option.",
+                            "缺乏任何情态缓冲的一刀切绝对化断言，忽视了老年群体与乡村集市的现实支付需求。",
                             "ielts:speaking_intonation",
                         ),
                         (
@@ -1806,7 +1813,7 @@ IS08: Dict[str, Any] = {
             "critiqueId": "is08_bac_remote_work_future",
             "title": "Part 3 今昔对比 + 利弊让步 + 未来预测三连击精修",
             "promptContextZh": "考官追问（Part 3）：How has remote working changed office culture compared with the past, and will physical offices disappear in the future?",
-            "beforeLabel": "Band 5.5 僵硬卡壳/私人化降维原答",
+            "beforeLabel": "Band 5.5 平铺陈述/武断预言原答",
             "draftBefore": _IS08_DRAFT_BEFORE,
             "afterLabel": "Band 7.0+ 自然分层高分口语答法",
             "draftAfter": _IS08_DRAFT_AFTER,
@@ -1816,31 +1823,31 @@ IS08: Dict[str, Any] = {
                     "is08_sp1",
                     _IS08_DRAFT_BEFORE,
                     _IS08_DRAFT_AFTER,
-                    "Every coin has two sides. In the past people worked in offices, and now people work at home.",
-                    "Compared with twenty years ago, employees used to treat daily nine-to-five commuting as unavoidable, whereas people nowadays tend to expect hybrid flexibility.",
+                    "Twenty years ago, employees went to offices for nine-to-five work every day, and now many employees want flexible hybrid work.",
+                    "Compared with twenty years ago, employees used to treat daily nine-to-five commuting as unavoidable, whereas people nowadays tend to expect flexible hybrid work.",
                     "GRA 今昔时态对比",
-                    "烂俗套话开篇，且 worked in offices / work at home 词汇平庸重复，缺乏“昔日习以为常 vs 如今期待混合弹性”的深度。",
-                    "砍掉套话，用 Compared with twenty years ago + used to treat... 对仗 whereas people nowadays tend to expect hybrid flexibility。",
+                    "仅用一般过去时 went 配 and now 平铺陈述，重复 employees 与 work，未能凸显“昔日习以为常的旧常态 vs 如今普遍期待的新趋势”。",
+                    "升级为 Compared with twenty years ago + used to treat... 对仗 whereas people nowadays tend to expect flexible hybrid work。",
                 ),
                 make_surgery_point(
                     "is08_sp2",
                     _IS08_DRAFT_BEFORE,
                     _IS08_DRAFT_AFTER,
-                    "Working at home is very convenient, however it is lonely.",
-                    "At first glance, remote work saves a huge amount of commuting time; that said, the downside is weaker spontaneous teamwork.",
+                    "Working remotely saves a lot of commuting time, however it makes daily teamwork weaker.",
+                    "At first glance, remote work saves a huge amount of commuting time; that said, the downside is weaker day-to-day teamwork.",
                     "FC 口语让步权衡",
-                    "very convenient / lonely 过于单薄，且把书面副词 however 当连词直接逗号粘连两句，语域与韵律生硬。",
+                    "把书面副词 however 当连词直接用逗号粘连两句，且缺乏先扬后抑的口语权衡路标词，语流生硬局促。",
                     "升级为地道口语权衡框架 At first glance, ... saves a huge amount of commuting time; that said, the downside is...。",
                 ),
                 make_surgery_point(
                     "is08_sp3",
                     _IS08_DRAFT_BEFORE,
                     _IS08_DRAFT_AFTER,
-                    "In the future, artificial intelligence and online meetings will completely destroy all physical offices forever.",
-                    "Looking ahead, in all likelihood, we're bound to see a gradual shift towards smaller collaboration hubs rather than offices vanishing overnight.",
+                    "In the future, companies will definitely close big offices and only keep smaller meeting spaces.",
+                    "Looking ahead, in all likelihood, we're bound to see a gradual shift towards smaller collaboration hubs rather than big offices closing for good.",
                     "LR 谨慎预测情态降调",
-                    "will completely destroy all... forever 极端武断夸张，像科幻口号而非理性成年人的社会趋势研判。",
-                    "换用 Looking ahead, in all likelihood, we're bound to see a gradual shift towards... rather than... vanishing overnight。",
+                    "用 will definitely close ... and only keep 下绝对化断语，缺乏英语讨论未来不确定趋势时必备的概率缓冲与渐进分寸。",
+                    "换用 Looking ahead, in all likelihood, we're bound to see a gradual shift towards... rather than big offices closing for good。",
                 ),
             ],
             "reusableChunks": [
@@ -1874,9 +1881,9 @@ IS08: Dict[str, Any] = {
             "drill": {
                 **make_spot_and_fix_choice(
                     "is08_saf_1",
-                    "砍掉口语利弊讨论开头的烂俗模板套话与公文大词，替换为地道的 At first glance...; that said, the downside is... 口语让步结构。",
+                    "砍掉口语利弊讨论开头的生硬公文套话，替换为地道的 At first glance...; that said, the downside is... 口语让步结构。",
                     [
-                        "Every coin possesses two contradictory merits and demerits:",
+                        "From a dual-aspect perspective, self-checkout systems possess both merits and demerits:",
                         "automated supermarket checkouts speed up short queues,",
                         "that said, the downside is that",
                         "elderly shoppers often struggle without friendly staff assistance.",
@@ -1885,24 +1892,24 @@ IS08: Dict[str, Any] = {
                     "At first glance, self-service technology offers real convenience:",
                     [
                         (
-                            "Pursuant to commercial retail paragraphs, coins have two sides:",
-                            "书面合同腔加烂俗硬币套话混合，比原句更加生硬刺耳。",
+                            "In accordance with retail management essays, self-service presents dual aspects:",
+                            "生搬硬套书面论文腔 In accordance with... presents dual aspects，与口语自然权衡语域格格不入。",
+                            "ielts:speaking_register",
+                        ),
+                        (
+                            "I personally used a self-checkout machine at our local supermarket last night:",
+                            "退回“我昨晚在超市用过自助结账机”的个人流水账，与后文普遍利弊权衡及 that said 让步结构无法衔接。",
                             "ielts:speaking_intonation",
                         ),
                         (
-                            "My cousin worked as a cashier in a small shop yesterday:",
-                            "退回私人亲友昨日打工流水账，与后文老年顾客自助结账利弊权衡逻辑断裂。",
-                            "ielts:speaking_intonation",
-                        ),
-                        (
-                            "In conclusion, supermarkets completely vanished twenty years ago:",
-                            "结尾综述词放句首且事实荒谬（超市二十年前已消失），与后半句一般现在时矛盾。",
-                            "core:tense_boundary",
+                            "Because of that, automated checkouts have no drawbacks at all for shoppers:",
+                            "句首误用因果词并断言“毫无弊端”，与后半句 that said, the downside is... 指出的老年顾客困境自相矛盾。",
+                            "ielts:speaking_coherence",
                         ),
                     ],
                     "At first glance, self-service technology offers real convenience: automated supermarket checkouts speed up short queues, that said, the downside is that elderly shoppers often struggle without friendly staff assistance.",
                     "At first glance... 配后文 that said, the downside is that... 构成地道自然的口语先扬后抑链条。",
-                    grammar_hint="把句首陈旧生硬的双面硬币公文套话换成自然口语先扬起手式。",
+                    grammar_hint="把句首生硬的书面利弊公文套话换成自然口语先扬起手式。",
                     error_tag="ielts:speaking_intonation",
                 ),
                 "speakText": "At first glance, automated checkouts speed up short queues; that said, the downside is that elderly shoppers often struggle without friendly staff assistance.",
@@ -1927,18 +1934,18 @@ IS08: Dict[str, Any] = {
                     "travellers used to rely on folded paper maps and passers-by,",
                     [
                         (
-                            "travellers are relying on folded paper maps tomorrow morning,",
-                            "现在进行时搭配 tomorrow morning 与句首二十年前（twenty years ago）严重冲突。",
+                            "travellers are relying on folded paper maps and passers-by,",
+                            "现在进行时 are relying 表示眼下正在发生的动作，与句首二十年前（twenty years ago）的过去时间标尺冲突。",
                             "core:tense_boundary",
                         ),
                         (
-                            "travellers have relied on folded paper maps every next year,",
-                            "现在完成时不能锚定二十年前的旧习惯，且 every next year 属于语法错乱短语。",
+                            "travellers have relied on folded paper maps and passers-by,",
+                            "现在完成时强调持续至今，不能用来锚定二十年前早已改变的旧习惯。",
                             "core:tense_boundary",
                         ),
                         (
-                            "my uncle buys a paper map in a bookshop last Sunday,",
-                            "既滑回私人个案，又在过去时间 last Sunday 下错用一般现在时 buys。",
+                            "travellers will rely on folded paper maps and passers-by,",
+                            "一般将来时 will rely 指向未来，与句首回顾二十年前旧常态的时间方向完全相反。",
                             "core:tense_boundary",
                         ),
                     ],
@@ -2051,7 +2058,7 @@ IS08: Dict[str, Any] = {
                     "谨慎预测：十有八九，未来实体商场势必会逐步转型为餐饮休闲社交中心而非一夜消失",
                 ],
                 "sentenceTemplate": "Compared with twenty years ago, shoppers ____ browse department stores, whereas nowadays they order online. At first glance, e-commerce saves hours; ____, it lacks social warmth, so in all likelihood, malls are ____ evolve into leisure hubs rather than vanish.",
-                "wordBank": ["that said", "used to", "bound to", "completely destroy", "my cousin"],
+                "wordBank": ["that said", "used to", "bound to", "for instance", "nowadays"],
                 "expectedSlots": ["used to", "that said", "bound to"],
                 "fullModelSentence": "Compared with twenty years ago, shoppers used to browse department stores, whereas nowadays they order online. At first glance, e-commerce saves hours; that said, it lacks social warmth, so in all likelihood, malls are bound to evolve into leisure hubs rather than vanish.",
                 "speakText": "Compared with twenty years ago, shoppers used to browse department stores, whereas nowadays they order online. At first glance, e-commerce saves hours; that said, malls are bound to evolve into leisure hubs rather than vanish.",
@@ -2101,18 +2108,18 @@ IS08: Dict[str, Any] = {
                         "Streaming has eaten into routine ticket sales, yet cinemas will probably survive as social outings rather than vanish altogether.",
                         [
                             (
-                                "Every single cinema on Earth will go bankrupt within six months and watching films outside home will become completely illegal.",
-                                "毫无现实依据的极端荒谬断言，丢失了口语思辨题必需的客观情态缓冲与体验差异视角。",
+                                "Online streaming platforms will definitely put all city cinemas out of business within a few years, so nobody will watch films on big screens anymore.",
+                                "缺乏任何情态缓冲的绝对化消亡断言，忽视了大银幕视听效果与朋友聚会观影的细分社交刚需。",
                                 "ielts:speaking_intonation",
                             ),
                             (
-                                "Every coin has two sides: city cinemas have big screens and sweet popcorn, whereas my younger brother owns a small grey laptop.",
-                                "陈旧硬币套话加“我弟弟有小笔记本”的幼稚对比，完全没有回答“未来电影院将如何演变”的预测指令。",
-                                "ielts:speaking_intonation",
+                                "City cinemas have wide screens and loud sound systems, while home streaming apps offer many films and drama series on television.",
+                                "只静态罗列影院与流媒体当下的表面特征，完全没有回答“未来电影院将如何演变”的预测指令。",
+                                "ielts:speaking_coherence",
                             ),
                             (
-                                "Twenty years ago I watched an animated cartoon in an old cinema with my primary school teacher on International Children's Day.",
-                                "把面向未来的趋势预测题（what does the future hold）完全答成了二十年前看动画片的童年往事。",
+                                "Twenty years ago people bought paper cinema tickets at the box office window, whereas people book seats on mobile apps today.",
+                                "错把面向未来的趋势预测题（what does the future hold）答成了过去与现在的购票方式对比。",
                                 "core:tense_boundary",
                             ),
                         ],
@@ -2136,26 +2143,26 @@ IS08: Dict[str, Any] = {
                         [
                             "At first glance, e-readers are lighter for commuters;",
                             "that said, many readers still cherish tactile paper pages.",
-                            "Looking ahead, digital screens will completely destroy every bookshop,",
+                            "Looking ahead, digital screens will definitely put all local bookshops out of business,",
                             "especially those hosting weekend author talks and coffee corners.",
                         ],
                         2,
                         "Looking ahead, in all likelihood, independent bookshops will evolve into cultural hubs,",
                         [
                             (
-                                "Looking ahead, every coin has two sides and all bookshops vanished last winter,",
-                                "混入烂俗套话且用过去式 vanished last winter 与句首展望未来 Looking ahead 直接冲撞。",
+                                "Looking ahead, independent bookshops used to host community readings twenty years ago,",
+                                "句首 Looking ahead 明确展望未来，后半句却倒退回 used to ... twenty years ago 的过去常态，时间轴前后冲撞。",
                                 "core:tense_boundary",
                             ),
                             (
-                                "Looking ahead, my college roommate bought three thick paperback novels yesterday,",
-                                "展望未来的句首引导词后突然跳回室友昨天买三本小说的私人往事，时空与语域全断。",
-                                "core:tense_boundary",
-                            ),
-                            (
-                                "Looking ahead, pursuant to retail publishing statutes, paper shall be eradicated,",
-                                "生硬法律条文腔加极端“彻底铲除纸张”断言，且与后半句周末作者沙龙正面修饰自相矛盾。",
+                                "Looking ahead, I personally enjoy buying paperback novels at airport bookshops,",
+                                "在展望行业未来趋势的推进句中突然跳回个人逛机场书店的日常喜好，脱离了未来预测与社会群体语域。",
                                 "ielts:speaking_intonation",
+                            ),
+                            (
+                                "Looking ahead, in accordance with retail publishing reports, printed paper faces decline,",
+                                "生搬硬套书面行业报告公文腔，且与后半句 especially those hosting weekend author talks 的书店正面修饰无法衔接。",
+                                "ielts:speaking_register",
                             ),
                         ],
                         "At first glance, e-readers are lighter for commuters; that said, many readers still cherish tactile paper pages. Looking ahead, in all likelihood, independent bookshops will evolve into cultural hubs, especially those hosting weekend author talks and coffee corners.",
@@ -2239,9 +2246,9 @@ IS08: Dict[str, Any] = {
                         "At first glance, high-speed rail saves hours on intercity trips; that said, the downside is pricey last-minute fares.",
                         [
                             (
-                                "Every coin possesses two sides: high-speed rail has obvious merits, notwithstanding demerits exist in ticket fares.",
-                                "照搬陈旧双面硬币中式套话并强拼公文词 notwithstanding / merits / demerits，背书味浓重。",
-                                "ielts:speaking_intonation",
+                                "In accordance with transport economics, high-speed rail exhibits conspicuous merits, notwithstanding demerits exist in ticket fares.",
+                                "照搬生硬书面论文公文词 In accordance with / notwithstanding / merits and demerits，背书味浓重。",
+                                "ielts:speaking_register",
                             ),
                             (
                                 "High-speed rail is very good and very bad mainly because train tickets are fast and train tickets are expensive too.",
@@ -2328,8 +2335,8 @@ IS08: Dict[str, Any] = {
                         "In all likelihood, print circulation will shrink further, though weekend broadsheets will probably survive rather than vanish.",
                         [
                             (
-                                "Yes, printed newspapers will definitely be destroyed completely next month and nobody on Earth will ever print news on paper.",
-                                "缺乏任何情态缓冲的极端夸张预言（next month / nobody on Earth），逻辑粗糙且丧失对比从句机会。",
+                                "Yes, printed newspapers will definitely close down across every age group within a couple of years, leaving zero print readers anywhere.",
+                                "缺乏任何情态缓冲的绝对化消亡预言，忽视了深度周末读物的细分受众，也丧失了对比从句展开机会。",
                                 "ielts:speaking_intonation",
                             ),
                             (
@@ -2376,8 +2383,8 @@ IS08: Dict[str, Any] = {
                         "Traditional crafts are unlikely to vanish overnight; instead, they're bound to thrive as hands-on cultural workshops.",
                         [
                             (
-                                "Traditional handmade crafts will one hundred percent destroy all modern automated factories across every continent tomorrow.",
-                                "夸张失真的极端武断口号，不仅语义与中文原意完全相反，也毫无理性现实逻辑。",
+                                "Traditional handmade crafts will definitely replace automated factory production across major consumer industries in the near future.",
+                                "不切实际的绝对化断言，既缺乏情态降调分寸，也与手工艺走向精品文化体验的现实定位相悖。",
                                 "ielts:speaking_intonation",
                             ),
                             (
@@ -2408,16 +2415,17 @@ IS08: Dict[str, Any] = {
 # =============================================================================
 
 _IS09_DRAFT_BEFORE = (
-    "Do I think municipal authorities spend too much money preserving old industrial buildings? "
-    "Umm, wait a second, sorry, let me start again from the beginning. Yes, old factories are "
-    "ugly, and my uncle lives near an old factory and he dislikes it very much."
+    "Do I think city governments spend too much money saving old industrial buildings? Umm, I "
+    "have not thought about this before, but I think fixing them is worth it. Repairing empty "
+    "warehouses costs lots of money at first — sorry, wrong words, let me start again — it needs "
+    "big public money, but turning them into cultural spaces helps local small businesses later."
 )
 
 _IS09_DRAFT_AFTER = (
     "That's quite a tough question — I haven't really thought about it from that angle before, "
-    "though off the top of my head, I'd say refurbishment often pays off. Converting disused "
-    "warehouses costs a fortune upfront — or rather, to put it more precisely, requires heavy "
-    "initial public investment — yet turning them into cultural centres boosts local small "
+    "though off the top of my head, I'd say renovating them often pays off. Turning empty "
+    "warehouses around costs a fortune upfront — or rather, to put it more precisely, takes heavy "
+    "initial public funding — yet adapting them into cultural spaces boosts local small "
     "businesses in the long run."
 )
 
@@ -2592,17 +2600,17 @@ IS09: Dict[str, Any] = {
         ],
         "beforeAfterCritique": {
             "critiqueId": "is09_bac_heritage_rescue",
-            "title": "Part 3 冷门难题实战救场：从“复读题干+讨饶重背+拿叔叔举例”到“3秒缓冲+句中精准自纠”",
+            "title": "Part 3 冷门难题实战救场：从“复读题干+惊慌重来”到“3秒自然缓冲+句中精准自纠”",
             "promptContextZh": "考官追问（Part 3 冷门城市规划题）：Do you think municipal authorities spend too much money preserving old industrial buildings?",
-            "beforeLabel": "Band 5.5 僵硬卡壳/私人化降维原答",
+            "beforeLabel": "Band 5.5 复读题干/惊慌重来原答",
             "draftBefore": _IS09_DRAFT_BEFORE,
             "afterLabel": "Band 7.0+ 自然分层高分口语答法",
             "draftAfter": _IS09_DRAFT_AFTER,
             "speakTextAfter": (
                 "That's quite a tough question. I haven't really thought about it from that angle before, "
-                "though off the top of my head, I'd say refurbishment often pays off. Converting disused "
-                "warehouses costs a fortune upfront, or rather, to put it more precisely, requires heavy "
-                "initial public investment, yet turning them into cultural centres boosts local small "
+                "though off the top of my head, I'd say renovating them often pays off. Turning empty "
+                "warehouses around costs a fortune upfront, or rather, to put it more precisely, takes heavy "
+                "initial public funding, yet adapting them into cultural spaces boosts local small "
                 "businesses in the long run."
             ),
             "surgeryPoints": [
@@ -2610,31 +2618,31 @@ IS09: Dict[str, Any] = {
                     "is09_sp1",
                     _IS09_DRAFT_BEFORE,
                     _IS09_DRAFT_AFTER,
-                    "Do I think municipal authorities spend too much money preserving old industrial buildings?",
-                    "That's quite a tough question — I haven't really thought about it from that angle before, though off the top of my head, I'd say refurbishment often pays off.",
+                    "Do I think city governments spend too much money saving old industrial buildings? Umm, I have not thought about this before, but I think fixing them is worth it.",
+                    "That's quite a tough question — I haven't really thought about it from that angle before, though off the top of my head, I'd say renovating them often pays off.",
                     "FC 自然缓冲救场",
-                    "把考官整句长问句机械复读一遍拖时间，是考官最敏感的低分卡壳信号。",
-                    "换用真诚自然的 3 秒缓冲评价 + off the top of my head 第一直觉切入“改造往往划算（refurbishment pays off）”。",
+                    "把考官长问句机械复读一遍加嗯啊卡顿拖时间，随后连用两个平淡的 I think，缓冲与立场切入略显生涩。",
+                    "换用真诚自然的 3 秒缓冲评价 + off the top of my head 第一直觉切入“翻新往往划算（renovating them often pays off）”。",
                 ),
                 make_surgery_point(
                     "is09_sp2",
                     _IS09_DRAFT_BEFORE,
                     _IS09_DRAFT_AFTER,
-                    "Umm, wait a second, sorry, let me start again from the beginning.",
-                    "Converting disused warehouses costs a fortune upfront — or rather, to put it more precisely, requires heavy initial public investment —",
+                    "Repairing empty warehouses costs lots of money at first — sorry, wrong words, let me start again — it needs big public money,",
+                    "Turning empty warehouses around costs a fortune upfront — or rather, to put it more precisely, takes heavy initial public funding —",
                     "LR 句中顺势自纠升级",
-                    "卡壳后讨饶请求“让我从头重来一遍”彻底砸碎了话轮连贯性。",
-                    "即便先脱口说了口语词 costs a fortune，直接用 or rather, to put it more precisely 顺势升级为 requires heavy initial public investment！",
+                    "嫌前面用词直白就惊慌道歉喊 sorry, wrong words, let me start again 推倒重来，打断了话轮连贯性。",
+                    "先说出地道口语词 costs a fortune upfront 无妨，直接用 or rather, to put it more precisely 顺势精炼为 takes heavy initial public funding！",
                 ),
                 make_surgery_point(
                     "is09_sp3",
                     _IS09_DRAFT_BEFORE,
                     _IS09_DRAFT_AFTER,
-                    "Yes, old factories are ugly, and my uncle lives near an old factory and he dislikes it very much.",
-                    "yet turning them into cultural centres boosts local small businesses in the long run.",
-                    "TR 长远经济闭环",
-                    "再次滑落到“旧工厂很丑、我叔叔住旁边很讨厌”的私人抱怨，完全没有回应市政预算投入值不值得的核心议题。",
-                    "用 yet 转折落脚到改造为文化中心后对周边小微商业的长远带动效应（boosts local small businesses in the long run）。",
+                    "but turning them into cultural spaces helps local small businesses later.",
+                    "yet adapting them into cultural spaces boosts local small businesses in the long run.",
+                    "TR 长远经济回报闭环",
+                    "连词 but 与动词 helps / 副词 later 表意偏平淡，未能充分凸显前期公共投入与长期商业活力的权衡。",
+                    "用 yet 转折配 adapting... boosts local small businesses in the long run，自然扣紧长期带动效应。",
                 ),
             ],
             "reusableChunks": [
@@ -2731,9 +2739,9 @@ IS09: Dict[str, Any] = {
                             "ielts:speaking_intonation",
                         ),
                         (
-                            "because my roommate dislikes walking in shopping malls yesterday,",
-                            "中途插进私人室友琐事且一般现在时 dislikes 配 yesterday 时态错误。",
-                            "core:tense_boundary",
+                            "which is why I personally prefer shopping online at weekends,",
+                            "中途突然岔开去聊“我自己周末更喜欢网购”的个人习惯，未能重述升级前句 bad for small shops，且导致后半句语法断裂。",
+                            "ielts:speaking_intonation",
                         ),
                     ],
                     "Opening mega-malls on the outskirts can be bad for small shops — or rather, to put it more precisely, it diverts weekend footfall away from independent family-run high-street stores unless town centres offer distinctive cultural events.",
@@ -2777,7 +2785,7 @@ IS09: Dict[str, Any] = {
                                 "ielts:speaking_intonation",
                             ),
                             (
-                                "Part 2 准备的一分钟里完全不动笔也不看题卡小问，闭眼背诵昨晚准备的通用万能人物模板不管题卡问的是不是建筑",
+                                "Part 2 准备的一分钟里不列关键词也不核对题卡小问，不管抽到建筑还是事件都生搬昨晚背熟的固定人物稿",
                                 "不看题卡强背异类素材会导致整整两分钟完全跑题，且机械背诵语调会被考官一眼识破严厉压分。",
                                 "ielts:speaking_intonation",
                             ),
@@ -2850,7 +2858,7 @@ IS09: Dict[str, Any] = {
                     "off the top of my head",
                     "in the long run",
                     "let me restart from zero",
-                    "every coin has two sides",
+                    "in conclusion",
                 ],
                 "expectedSlots": [
                     "off the top of my head",
@@ -2991,7 +2999,7 @@ IS09: Dict[str, Any] = {
                     ],
                     "targetSeconds": 35,
                     "minVoicedRatio": 0.35,
-                    "modelResponseEn": "That's quite a tough question — I haven't really thought about budget priorities from that angle before, though off the top of my head, it shouldn't be an either-or choice. At first glance, space programmes look wildly expensive — or rather, to put it more precisely, absorb billions in upfront public research grants. That said, satellite breakthroughs directly improve typhoon forecasting and crop monitoring on Earth, so modest, steady funding clearly pays off in the long run.",
+                    "modelResponseEn": "That's quite a tough question — I haven't really thought about budget priorities from that angle before, though off the top of my head, it shouldn't be an either-or choice. At first glance, space programmes look wildly expensive — or rather, to put it more precisely, absorb billions in upfront public research grants. That said, new weather satellites help us track typhoons and monitor crops far better here at home, so steady, modest funding clearly pays off in the long run.",
                     "modelResponseZh": "这确实是个挺棘手的问题——我以前还真没从预算优先级的角度细想过，不过凭第一直觉想，这不该是非此即彼的选择。乍看之下，航天项目极其烧钱——或者更确切地说，前期会吸纳数十亿公共科研拨款；话虽如此，卫星技术突破能直接改善地球上的台风预警与农情监测，因此保持适度稳定的投入从长远来看显然是值得的。",
                     "upgradedChunks": [
                         {"phrase": "off the top of my head", "zh": "凭我第一直觉想"},
@@ -3118,13 +3126,13 @@ IS09: Dict[str, Any] = {
                                 "ielts:speaking_intonation",
                             ),
                             (
-                                "— furthermore every coin always possesses two sides and all modern citizens deeply appreciate scenic destinations.",
-                                "不仅没有修正升级前句表意，反而突兀贴上毫无逻辑关联的双面硬币与空泛赞美套话。",
-                                "ielts:speaking_intonation",
+                                "— furthermore in conclusion to summarise the aforementioned arguments, scenic towns attract holidaymakers.",
+                                "不仅没有修正升级前句表意，反而突兀塞进书面总结套词与空泛套话，破坏口语话轮自然度。",
+                                "ielts:speaking_register",
                             ),
                             (
-                                "— or rather, my younger cousin visited a very noisy coastal town last Tuesday afternoon and lost his new sunglasses.",
-                                "用句中更正标记词 or rather 却突然拐进“表弟上周二丢墨镜”的私人琐事，语义彻底脱轨。",
+                                "— or rather, I personally visited a crowded seaside town last summer and waited an hour for lunch.",
+                                "用句中更正标记词 or rather 却突然拐进自己去年夏天海边排队吃饭的个人流水账，偏离了抽象影响概括。",
                                 "ielts:speaking_intonation",
                             ),
                         ],

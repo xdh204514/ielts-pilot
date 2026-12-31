@@ -603,7 +603,10 @@ describe('V9 PR-1.4: Full-Path Step Check-ins, 4 Reflow Pipelines, True Mastery 
         })
       );
     });
-    await flushUi(8);
+    for (let attempt = 0; attempt < 100 && !host!.querySelector('[data-mastery-unit-player="IR01"]'); attempt++) {
+      await flushUi(1);
+    }
+    await flushUi(2);
 
     expect(host!.querySelector('[data-mastery-unit-player="IR01"]')).not.toBeNull();
     // Pick a WRONG option first -> shows diagnosis, zero premature atom mastery

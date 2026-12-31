@@ -325,14 +325,14 @@ def _cue_drill(
 # 1. IS01 — Four Criteria Demystified, 25% Pronunciation Prosody & Live Tense Monitor
 # =============================================================================
 _IS01_BEFORE = (
-    "Last weekend I go to a botanical garden with my close friend. Furthermore, she like taking "
-    "photos of rare flowers. In conclusion, viewing green flora is exceedingly beneficial for "
-    "alleviating our occupational fatigue."
+    "Last Sunday I go to the botanical garden with my close friend. Furthermore, she really like "
+    "taking photos of rare plants there. The quiet glasshouse was very nice, and walking outside "
+    "also help us relax after a busy week."
 )
 _IS01_AFTER = (
-    "Well, to be honest, last Sunday I went to a botanical garden with a close friend, and she "
-    "really loves photographing rare plants. What stood out most was the quiet glasshouse; having "
-    "said that, strolling outside also helped us shake off a busy week of stress."
+    "Well, to be honest, last Sunday I went to the botanical garden with a close friend, and she "
+    "really loves photographing rare plants there. What stood out most was the quiet glasshouse; "
+    "having said that, strolling outside also helped us shake off a busy week of stress."
 )
 
 IS01: Dict[str, Any] = {
@@ -502,9 +502,9 @@ IS01: Dict[str, Any] = {
         ],
         "beforeAfterCritique": {
             "critiqueId": "is01_bac_weekend",
-            "title": "Part 1 周末出游追问：从 5.5 公文背诵与漏变原形到 7.5 鲜活口语升格",
+            "title": "Part 1 周末出游追问：从 5.5 平淡漏变短句到 7.5 鲜活口语升格",
             "promptContextZh": "考官提问：What did you do last weekend, and did anything stand out?（同步检验口语标记词、过去时、单三与地道短语！）",
-            "beforeLabel": "Band 5.5 背诵腔/干瘪原答",
+            "beforeLabel": "Band 5.5 平淡漏变口语原答",
             "draftBefore": _IS01_BEFORE,
             "afterLabel": "Band 7.0+ 自然地道口语答法",
             "draftAfter": _IS01_AFTER,
@@ -514,41 +514,41 @@ IS01: Dict[str, Any] = {
                     "is01_sp1",
                     _IS01_BEFORE,
                     _IS01_AFTER,
-                    "Last weekend I go to a botanical garden",
-                    "Well, to be honest, last Sunday I went to a botanical garden",
+                    "Last Sunday I go to the botanical garden",
+                    "Well, to be honest, last Sunday I went to the botanical garden",
                     "GRA 过去时脱节",
-                    "句首已有明确过去时间 Last weekend，谓语却裸用原形 go，属口语考场头号高频失分点。",
+                    "句首已有明确过去时间 Last Sunday 且缺少口语缓冲，谓语却裸用原形 go，属考场高频失分点。",
                     "补上自然开场缓冲词 Well, to be honest，并将动词精准切入过去式 went。",
                 ),
                 make_surgery_point(
                     "is01_sp2",
                     _IS01_BEFORE,
                     _IS01_AFTER,
-                    "Furthermore, she like taking photos of rare flowers.",
-                    "and she really loves photographing rare plants.",
+                    "Furthermore, she really like taking photos of rare plants there.",
+                    "and she really loves photographing rare plants there.",
                     "GRA 单三 + LR 语域",
-                    "闲聊朋友爱好却冒出书面连接词 Furthermore，且第三人称单数 she 后漏了动词词尾 -s。",
-                    "改用顺畅并列连词 and，补齐单三词尾 loves 并换用更地道的动名词 photographing。",
+                    "闲聊朋友日常爱好却硬塞书面连接词 Furthermore，且第三人称单数 she 后漏了动词词尾 -s。",
+                    "改用顺畅并列连词 and，补齐单三词尾 loves 并换用更紧凑的动名词 photographing。",
                 ),
                 make_surgery_point(
                     "is01_sp3",
                     _IS01_BEFORE,
                     _IS01_AFTER,
-                    "In conclusion, viewing green flora is exceedingly beneficial",
+                    "The quiet glasshouse was very nice, and walking outside",
                     "What stood out most was the quiet glasshouse; having said that, strolling outside",
-                    "FC 话语标记违和",
-                    "两三句的日常问答竟用大作文总结词 In conclusion 及生硬字典词 flora / exceedingly，背书感极重。",
+                    "FC 焦点与口语转折",
+                    "平铺直叙套用空泛形容词 very nice，既没突出题干追问的 stand out 焦点，也缺乏口语转折层次。",
                     "用口语焦点句式 What stood out most was 回应题干追问，再以 having said that 衔接户外漫步体验。",
                 ),
                 make_surgery_point(
                     "is01_sp4",
                     _IS01_BEFORE,
                     _IS01_AFTER,
-                    "for alleviating our occupational fatigue.",
+                    "also help us relax after a busy week.",
                     "also helped us shake off a busy week of stress.",
-                    "LR 地道口语词块",
-                    "alleviating our occupational fatigue 像职业病医学论文标题，毫无真人口语温度。",
-                    "替换为母语者高频口语短语动词 shake off（甩掉）一整周忙碌压力，并以过去式 helped 统领。",
+                    "GRA 时态 + LR 词块",
+                    "回忆上周日经历却再次滑回动词原形 help，且 relax 表达平淡，缺少鲜活口语质感。",
+                    "锁定过去式 helped 并替换为母语者高频口语短语动词 shake off（甩掉）一整周忙碌压力。",
                 ),
             ],
             "reusableChunks": [
@@ -1050,13 +1050,13 @@ IS01: Dict[str, Any] = {
 # 2. IS02 — Part 1 Golden 3-Sentence Fast Reply (20-25s Rhythm Across 4 Core Topics)
 # =============================================================================
 _IS02_BEFORE = (
-    "Yes, I like my neighbourhood. It is very convenient and good for citizens. Furthermore, "
-    "first there are supermarkets, second there are buses, third there are parks, so in conclusion "
-    "I will live here forever."
+    "Yes, I like my neighbourhood because it has many trees and is very convenient for walking. "
+    "Near my flat, there is a small bakery, and there is a canal path where I run after class. "
+    "Before, the main road was very noisy, and now the side streets are quiet."
 )
 _IS02_AFTER = (
     "What I love most is how leafy and walkable my neighbourhood feels. Just five minutes from my "
-    "flat, there's a family-run bakery and a shaded canal path where I jog after lectures. It used "
+    "flat, there's a family-run bakery and a shaded canal path where I jog after classes. It used "
     "to feel a bit noisy near the main road, whereas nowadays the side streets stay wonderfully calm."
 )
 
@@ -1078,7 +1078,7 @@ IS02: Dict[str, Any] = {
         "scenarioContextZh": "Part 1 是 4–5 分钟的快节奏破冰问答（约 10–12 道小题）！只蹦两个词（'Yes, sometimes.'）逼得考官连追三句 Why，直接暴露无力扩展（FC 封顶 5 分）；反之把一道小题背成 90 秒微型演讲，既透出浓烈背稿味又侵占后续题量。黄金甜区正是 20–25 秒、3 句层次分明的自然个人快答！",
         "contrastivePair": _pair(
             "Yes, sometimes. I like parks because parks are good for my physical health.",
-            "前句两词干瘪冷场，后句重复题干名词加万能空话 good for my health，毫无个人生活画面。",
+            "前句两词干瘪冷场，后句重复题干名词加泛泛空话 good for my health，毫无个人生活画面。",
             "I'm actually quite fond of local parks. Most Sunday mornings I grab a flat white and read on a bench by the pond. Having said that, I tend to stay indoors whenever it's pouring with rain.",
             "第 1 句程度词直答态度 + 第 2 句周日买咖啡湖边看书具象微画面 + 第 3 句晴雨场景微对比收尾，恰好 22 秒地道闭环！",
         ),
@@ -1089,8 +1089,8 @@ IS02: Dict[str, Any] = {
             "Fairly often, actually. Weeknights I whip up quick pasta, whereas weekends I try street food with friends.",
             [
                 (
-                    "Yes, sometimes. Because cooking meals at home every single evening is delicious and healthy.",
-                    "无主句的 because 残缺从句配泛泛空话 delicious and healthy，缺乏任何个人生活画面。",
+                    "Yes, sometimes. Because cooking meals in my kitchen after class is delicious and healthy.",
+                    "无主句的 because 残缺从句配泛泛空话 delicious and healthy，缺乏任何个人具体做菜细节。",
                     "ielts:speaking_underdeveloped",
                 ),
                 (
@@ -1099,12 +1099,12 @@ IS02: Dict[str, Any] = {
                     "ielts:speaking_register",
                 ),
                 (
-                    "Yes, I often cook meals at home because I often cook meals at home every single day of the week.",
+                    "Yes, I often cook meals at home because cooking meals at home is something I often do on weekdays.",
                     "原封不动机械复读考官题干词汇绕圈车轱辘话，零同义换词与零新信息推进。",
                     "ielts:speaking_cliche",
                 ),
             ],
-            "第 1 句 Fairly often, actually 直答频率 → 第 2 句工作日快手做意面具象画面 → 第 3 句周末与朋友尝街头小吃微对比收束，节奏完美。",
+            "第 1 句 Fairly often, actually 直答频率 → 第 2 句工作日快手做意面具象画面 → 第 3 句周末与朋友尝街头小吃微对比收束，节奏松弛自然。",
             speak_text="Fairly often, actually. Weeknights I whip up quick pasta, whereas weekends I try street food with friends.",
         ),
     },
@@ -1144,7 +1144,7 @@ IS02: Dict[str, Any] = {
                             "ielts:speaking_underdeveloped",
                         ),
                     ],
-                    "Not as often as I'd like, to be honest 是应对冷门或低频话题的万能诚实起手式，顺势引出学业忙碌的真实原因。",
+                    "Not as often as I'd like, to be honest 是应对冷门或低频话题的高频诚实起手式，顺势引出学业忙碌的真实原因。",
                     speak_text="Not as often as I'd like, to be honest, mainly because coursework keeps my weekends pretty full.",
                 ),
             },
@@ -1152,8 +1152,8 @@ IS02: Dict[str, Any] = {
                 "sliceId": "is02_sl2_micro_scene",
                 "branchTag": "sensory_detail_anchor",
                 "badge": "快答第 2 句 · 具象微画面锚定",
-                "headlineZh": "第二句（10 秒）：用“时段 + 具体角落 + 微动作”替换万能废话 convenient / healthy",
-                "explanationZh": "凡是想脱口说 'because it is good for my health / very convenient' 的瞬间立刻刹住！考官一天听五十遍这种万能空话。把抽象形容词翻译成一帧看得见的日常小镜头：不说学习忙，说 'spend weekday mornings sorting lab data in a quiet library booth'；不说交通方便，说 'hop on line two right outside my gate and reach campus in fifteen minutes'。",
+                "headlineZh": "第二句（10 秒）：用“时段 + 具体角落 + 微动作”替换空洞套话 convenient / healthy",
+                "explanationZh": "凡是想脱口说 'because it is good for my health / very convenient' 的瞬间立刻刹住！考官一天听五十遍这种笼统空话。把抽象形容词翻译成一帧看得见的日常小镜头：不说学习忙，说 'spend weekday mornings sorting lab data in a quiet library booth'；不说交通方便，说 'hop on line two right outside my gate and reach campus in fifteen minutes'。",
                 "formulaText": "[具体时段 Most weekday mornings] + [具体微场景 in a corner booth / on the metro] + [具象动作]",
                 "contrastivePair": _pair(
                     "I like drinking coffee every morning because it is very convenient and beneficial for my study.",
@@ -1227,9 +1227,9 @@ IS02: Dict[str, Any] = {
         ],
         "beforeAfterCritique": {
             "critiqueId": "is02_bac_neighbourhood",
-            "title": "Part 1 居住街区快答：从 5.5 序号罗列公文腔到 7.5 黄金三句流",
+            "title": "Part 1 居住街区快答：从 5.5 平淡罗列短句到 7.5 黄金三句流",
             "promptContextZh": "考官提问：What do you like most about the neighbourhood where you live?（演练 20–25 秒直答态度 → 五分钟街角微画面 → 今昔微对比收尾！）",
-            "beforeLabel": "Band 5.5 背诵腔/干瘪原答",
+            "beforeLabel": "Band 5.5 平淡罗列口语原答",
             "draftBefore": _IS02_BEFORE,
             "afterLabel": "Band 7.0+ 自然地道口语答法",
             "draftAfter": _IS02_AFTER,
@@ -1239,31 +1239,31 @@ IS02: Dict[str, Any] = {
                     "is02_sp1",
                     _IS02_BEFORE,
                     _IS02_AFTER,
-                    "Yes, I like my neighbourhood. It is very convenient and good for citizens.",
+                    "Yes, I like my neighbourhood because it has many trees and is very convenient for walking.",
                     "What I love most is how leafy and walkable my neighbourhood feels.",
-                    "LR 破除复读与空话",
-                    "机械照抄题干 neighbourhood 加万能空话 convenient / citizens，第一句就毫无画面质感。",
-                    "用 What I love most is 直击题眼，点出绿树成荫且适合步行的真实街区气质（leafy and walkable）。",
+                    "LR 破除复读与平白话",
+                    "机械照抄题干 like my neighbourhood 并堆叠 many trees / very convenient 等大白话，缺乏鲜明街区气质。",
+                    "用 What I love most is 直击题眼，把“树多好走路”凝练为绿树成荫且适合步行的地道词组（leafy and walkable）。",
                 ),
                 make_surgery_point(
                     "is02_sp2",
                     _IS02_BEFORE,
                     _IS02_AFTER,
-                    "Furthermore, first there are supermarkets, second there are buses, third there are parks,",
-                    "Just five minutes from my flat, there's a family-run bakery and a shaded canal path where I jog after lectures.",
-                    "FC 具象微画面替换报账",
-                    "用 Furthermore 加 first / second / third 连排三个 there are 报流水账，像房产广告传单。",
-                    "缩焦到公寓步行五分钟的家庭烘焙店与课后慢跑的树荫运河步道，一句话立住生活烟火气。",
+                    "Near my flat, there is a small bakery, and there is a canal path where I run after class.",
+                    "Just five minutes from my flat, there's a family-run bakery and a shaded canal path where I jog after classes.",
+                    "FC 具象微画面升级",
+                    "连排两个单调的 there is 短句平铺罗列面包店与河道，缺少具体步行距离与质感修饰。",
+                    "缩焦到公寓步行五分钟距离，用口语缩略 there's 串联家庭烘焙店与树荫运河慢跑道，一句话立住生活烟火气。",
                 ),
                 make_surgery_point(
                     "is02_sp3",
                     _IS02_BEFORE,
                     _IS02_AFTER,
-                    "so in conclusion I will live here forever.",
+                    "Before, the main road was very noisy, and now the side streets are quiet.",
                     "It used to feel a bit noisy near the main road, whereas nowadays the side streets stay wonderfully calm.",
                     "GRA 今昔微对比收束",
-                    "日常问答收尾硬塞 in conclusion 加夸张口号 live here forever，幼稚且有背模板嫌疑。",
-                    "改用 used to ... whereas nowadays ... 今昔微对比展示过去时与现在时自如切换，23 秒优雅收官。",
+                    "用生硬的 Before..., and now... 平接两句主系表，既缺少对比连词，也未能展示过去习惯结构。",
+                    "升级为 used to ... whereas nowadays ... 今昔微对比，展示过去与现在双时态自如切换，23 秒优雅收官。",
                 ),
             ],
             "reusableChunks": [
@@ -1312,9 +1312,9 @@ IS02: Dict[str, Any] = {
                         "ielts:speaking_register",
                     ),
                     (
-                        "Yes, sometimes,",
-                        "两个词草草打住且与后面 especially 时间状语从句无法构成完整主谓结构。",
-                        "core:clause_boundary",
+                        "Yes, I enjoy cooking meals at home,",
+                        "原封不动机械照抄题干动词与名词短语，零同义换壳改写，开场语气平淡呆板。",
+                        "ielts:speaking_cliche",
                     ),
                     (
                         "In conclusion, home cooking is exceedingly advantageous,",
@@ -1402,7 +1402,7 @@ IS02: Dict[str, Any] = {
                     ),
                     (
                         "because listening podcasts is convenient and beneficial,",
-                        "listening 后漏介词 to，且再次跌回 convenient and beneficial 万能废话泥潭。",
+                        "listening 后漏介词 to，且再次跌回 convenient and beneficial 空洞套话泥潭。",
                         "core:verb_valency",
                     ),
                     (
@@ -1743,15 +1743,17 @@ IS02: Dict[str, Any] = {
 # 3. IS03 — Part 2 Archetype I: Person (Hook -> 60s Past Episode -> Takeaway & 4-Prompt Pivot)
 # =============================================================================
 _IS03_BEFORE = (
-    "I want to describe my neighbour Mr Chen. He is sixty-eight years old and has grey hair. "
-    "He is very kind, smart, hardworking and helpful. Whenever I have problems, he always tell "
-    "me many useful suggestions, so in conclusion I admire him exceedingly."
+    "I want to describe my neighbour Mr Chen, and he is a retired plant teacher living opposite "
+    "my door. He is very kind and patient, and he always listens quietly when young people feel "
+    "stressed. Last winter my research proposal failed and I felt very worried, so he made ginger "
+    "tea for me and helped me list three simple questions. Because of his patience, I changed how "
+    "I face setbacks now."
 )
 _IS03_AFTER = (
     "I'd love to talk about Mr Chen, a retired botanist who lives right across the landing from me. "
     "What stands out is how calmly he listens whenever young people feel overwhelmed. Last winter, "
     "while I was panicking over a failed research proposal, he invited me in for ginger tea and broke "
-    "my messy draft into three clear questions. Looking back, his quiet patience completely changed "
+    "my messy draft into three clear questions. Looking back, his calm patience really changed "
     "how I handle setbacks."
 )
 
@@ -1773,7 +1775,7 @@ IS03: Dict[str, Any] = {
         "scenarioContextZh": "Part 2 要求独白 90–120 秒！很多考生按题卡前两问报户口（姓名、年龄、高矮胖瘦、五个性格形容词），半分钟就耗尽弹药，剩下整整一分钟只能车轱辘重复 'He helps me a lot'。破局铁律是 Show, Don't Tell——少贴静态形容词标签，用 60 秒讲透“一幕亲历的过去时小故事”，人物品格自然立现，时长轻松饱满！",
         "contrastivePair": _pair(
             "My tutor is forty years old, tall and thin. She is kind, patient, smart, friendly and hardworking.",
-            "户口本式外貌罗列加五个万能小学形容词排比，30 秒说完大脑一片空白，毫无画面记忆点。",
+            "户口本式外貌罗列加五个空泛基础形容词排比，30 秒说完大脑一片空白，毫无画面记忆点。",
             "What struck me first about Dr Patel was her calm voice. When my lab experiment collapsed two days before submission, she stayed behind until seven and walked me through the raw data line by line.",
             "抓一个标志性声音细节，紧接一幕“实验崩盘她留到七点逐行帮我查数据”的过去时微故事，不用喊一句 kind 却处处见仁心！",
         ),
@@ -1922,9 +1924,9 @@ IS03: Dict[str, Any] = {
         ],
         "beforeAfterCritique": {
             "critiqueId": "is03_bac_person",
-            "title": "Part 2 敬佩长辈/善沟通人物独白：从 5.5 贴标签清单到 7.5 过去时微故事升格",
+            "title": "Part 2 敬佩长辈/善沟通人物独白：从 5.5 平铺流水账到 7.5 过去时微故事升格",
             "promptContextZh": "题卡：Describe an older person you admire and enjoy talking to. You should say: who this person is, how you know them, what you talk about, and explain why you admire them.",
-            "beforeLabel": "Band 5.5 背诵腔/干瘪原答",
+            "beforeLabel": "Band 5.5 平铺流水账口语原答",
             "draftBefore": _IS03_BEFORE,
             "afterLabel": "Band 7.0+ 自然地道口语答法",
             "draftAfter": _IS03_AFTER,
@@ -1934,41 +1936,41 @@ IS03: Dict[str, Any] = {
                     "is03_sp1",
                     _IS03_BEFORE,
                     _IS03_AFTER,
-                    "I want to describe my neighbour Mr Chen. He is sixty-eight years old and has grey hair.",
+                    "I want to describe my neighbour Mr Chen, and he is a retired plant teacher living opposite my door.",
                     "I'd love to talk about Mr Chen, a retired botanist who lives right across the landing from me.",
-                    "GRA 复合开场替换报户口",
-                    "两句干巴巴的简单句报年龄发色，毫无人物身份魅力与空间亲近感。",
-                    "用同位语 a retired botanist 加定语从句 who lives right across the landing 一句话立住身份与邻里距离。",
+                    "GRA 复合开场替换平接句",
+                    "用 I want to describe..., and he is... 平铺拼接两个简单分句，句式松散且空间表达 opposite my door 偏直译。",
+                    "用同位语 a retired botanist 加定语从句 who lives right across the landing 一句话紧凑立住身份与邻里距离。",
                 ),
                 make_surgery_point(
                     "is03_sp2",
                     _IS03_BEFORE,
                     _IS03_AFTER,
-                    "He is very kind, smart, hardworking and helpful.",
+                    "He is very kind and patient, and he always listens quietly when young people feel stressed.",
                     "What stands out is how calmly he listens whenever young people feel overwhelmed.",
-                    "LR 行为特征替代空泛标签",
-                    "连堆四个小学通用形容词 kind / smart / hardworking / helpful，抽象空洞且扣不住 enjoy talking to。",
-                    "聚焦“年轻人焦虑时他如何沉稳倾听”的具体沟通特质，直击题干 talking to 题眼。",
+                    "LR 焦点结构提纯特质",
+                    "先贴 very kind and patient 静态标签再用 and 平接，缺少聚焦句式来点亮“善于倾听”的核心特质。",
+                    "砍掉空泛形容词标签，用 What stands out is how calmly he listens 聚焦他倾听焦虑年轻人时的沉稳姿态。",
                 ),
                 make_surgery_point(
                     "is03_sp3",
                     _IS03_BEFORE,
                     _IS03_AFTER,
-                    "Whenever I have problems, he always tell me many useful suggestions,",
+                    "Last winter my research proposal failed and I felt very worried, so he made ginger tea for me and helped me list three simple questions.",
                     "Last winter, while I was panicking over a failed research proposal, he invited me in for ginger tea and broke my messy draft into three clear questions.",
-                    "FC 60 秒过去时微往事",
-                    "泛泛空谈“每次有问题都给我建议”且漏掉单三 tells，缺乏一幕有血有肉的真实事件。",
-                    "切入去年冬天开题报告受挫一幕：用过去进行时 was panicking 铺困境，一般过去时 invited / broke 写泡姜茶拆解问题的全过程。",
+                    "GRA 双过去时叙事纵深",
+                    "全程只靠一般过去时加 and / so 记流水账，缺乏“正陷入慌乱时他出手相助”的动态背景纵深。",
+                    "用过去进行时 while I was panicking over 铺困境背景，一般过去时 invited / broke 写泡姜茶拆解初稿的鲜活细节。",
                 ),
                 make_surgery_point(
                     "is03_sp4",
                     _IS03_BEFORE,
                     _IS03_AFTER,
-                    "so in conclusion I admire him exceedingly.",
-                    "Looking back, his quiet patience completely changed how I handle setbacks.",
-                    "FC 真实情感余韵收束",
-                    "口语独白末尾冒出大作文套词 in conclusion 与生硬副词 exceedingly，情感虚假生硬。",
-                    "改用叙事回望词 Looking back，落脚在他沉静耐心如何重塑了我面对挫折的心态。",
+                    "Because of his patience, I changed how I face setbacks now.",
+                    "Looking back, his calm patience really changed how I handle setbacks.",
+                    "FC 自然回望情感收束",
+                    "句尾带 now 却混用过去式 changed，且主语用 I changed 略显生硬，缺少回望往事的情感余韵。",
+                    "改用叙事回望词 Looking back，落脚在他沉稳耐心如何重塑了我应对挫折的方式。",
                 ),
             ],
             "reusableChunks": [
@@ -2266,7 +2268,7 @@ IS03: Dict[str, Any] = {
                 (
                     "I'd love to talk about Mr Chen, a retired architecture lecturer who lives right across the landing from me. "
                     "Our paths first crossed two autumns ago when he helped me carry a heavy desk upstairs, and what stood out straight away was his gentle, unhurried manner. "
-                    "Last December, while I was panicking over a rejected dissertation outline, I bumped into him in the hallway looking completely drained. "
+                    "Last December, while I was panicking over a rejected thesis outline, I bumped into him on the stairs feeling worn out. "
                     "He invited me in for warm tea, listened without interrupting once, and sketched three simple questions on a notepad to help me narrow my topic. "
                     "Looking back, that quiet forty-minute chat didn't just rescue my paper; it genuinely changed how I handle academic setbacks."
                 ),
@@ -2310,8 +2312,8 @@ IS03: Dict[str, Any] = {
                                 "ielts:speaking_coherence",
                             ),
                             (
-                                "Last year when my code breaks, she stay with me and fix all bugs every single day.",
-                                "去年特定那晚的回忆却连续漏变过去式（breaks / stay / fix），时态全面崩塌。",
+                                "Last winter when my project code broke down, she stays late with me and fix the errors.",
+                                "回忆去年冬天的特定往事却在主句滑回现在单三与原形（stays / fix），过去叙事时态失控。",
                                 "core:tense_boundary",
                             ),
                         ],
@@ -2468,16 +2470,18 @@ IS03: Dict[str, Any] = {
 # 4. IS04 — Part 2 Archetype II: Place & Space (Multi-Sensory Sketch -> Routine -> Mood Contrast)
 # =============================================================================
 _IS04_BEFORE = (
-    "I want to talk about Riverside Library. It is in the centre of my city and it is very "
-    "beautiful and famous. Moreover, there are many desks and books inside. Whenever I go there, "
-    "I feel very happy and relaxed because the environment is exceedingly superior."
+    "I want to talk about an old brick reading room near the canal in my city, and it is very "
+    "quiet and nice. Inside the room, there are big windows, long wooden desks and many people "
+    "reading books quietly. When I have too much homework, I sit near the window upstairs for "
+    "three hours because the road outside is very noisy, so sitting inside makes me feel calm and "
+    "focus better."
 )
 _IS04_AFTER = (
     "A spot I always return to is a converted brick reading room tucked beside the old canal. "
-    "Tall arched windows let soft afternoon sunlight spill across long oak desks, and all you hear "
-    "is pages turning quietly. Whenever coursework piles up, I claim a window seat upstairs for "
-    "three solid hours. Stepping in from the noisy ring road instantly slows my breathing and "
-    "restores my focus."
+    "Tall arched windows let soft afternoon light spill across the long oak desks, and all you hear "
+    "is pages turning quietly. Whenever coursework piles up, I grab a window seat upstairs and work "
+    "there for three solid hours. Stepping in from the noisy ring road instantly slows my breathing "
+    "and helps me regain my focus."
 )
 
 IS04: Dict[str, Any] = {
@@ -2647,9 +2651,9 @@ IS04: Dict[str, Any] = {
         ],
         "beforeAfterCritique": {
             "critiqueId": "is04_bac_place",
-            "title": "Part 2 静谧专注空间独白：从 5.5 导游套话到 7.5 五感空间与解压落差升格",
+            "title": "Part 2 静谧专注空间独白：从 5.5 平白清点短句到 7.5 五感空间与解压落差升格",
             "promptContextZh": "题卡：Describe a quiet place in your city where you like to spend time and concentrate. You should say: where it is, how you found it, what it looks and sounds like, and explain why it helps you focus.",
-            "beforeLabel": "Band 5.5 背诵腔/干瘪原答",
+            "beforeLabel": "Band 5.5 平白清点口语原答",
             "draftBefore": _IS04_BEFORE,
             "afterLabel": "Band 7.0+ 自然地道口语答法",
             "draftAfter": _IS04_AFTER,
@@ -2659,41 +2663,41 @@ IS04: Dict[str, Any] = {
                     "is04_sp1",
                     _IS04_BEFORE,
                     _IS04_AFTER,
-                    "I want to talk about Riverside Library. It is in the centre of my city and it is very beautiful and famous.",
+                    "I want to talk about an old brick reading room near the canal in my city, and it is very quiet and nice.",
                     "A spot I always return to is a converted brick reading room tucked beside the old canal.",
                     "LR 材质与藏身方位白描",
-                    "连用两个 it is 加烂大街的 beautiful and famous，空间形象模糊一片。",
-                    "点出“古运河畔由老红砖房改造的阅览室（converted brick reading room tucked beside the old canal）”，方位与建筑质感立现。",
+                    "套用 I want to talk about 平铺开场，并用 and it is very quiet and nice 泛泛收尾，没讲出老砖房的改造质感与幽静方位。",
+                    "用 A spot I always return to 自然切入，点出“古运河畔由老红砖房改造的阅览室（converted brick reading room tucked beside the old canal）”，建筑肌理立现。",
                 ),
                 make_surgery_point(
                     "is04_sp2",
                     _IS04_BEFORE,
                     _IS04_AFTER,
-                    "Moreover, there are many desks and books inside.",
-                    "Tall arched windows let soft afternoon sunlight spill across long oak desks, and all you hear is pages turning quietly.",
+                    "Inside the room, there are big windows, long wooden desks and many people reading books quietly.",
+                    "Tall arched windows let soft afternoon light spill across the long oak desks, and all you hear is pages turning quietly.",
                     "LR 视听双感官立体成像",
-                    "书面连接词 Moreover 配 many desks and books 清点家具，干瘪无味。",
-                    "注入高拱窗午后柔光倾泻橡木长桌（视觉）与唯闻静谧翻书声（听觉），完美扣住题干 quiet 氛围。",
+                    "用 there are 平铺清点大窗户、长木桌与看书人群，缺少光线流动与环境微声的感官联动。",
+                    "注入高拱窗午后柔光洒过橡木长桌（视觉）与唯闻静谧翻书声（听觉），立体烘托出题干要求的 quiet 氛围。",
                 ),
                 make_surgery_point(
                     "is04_sp3",
                     _IS04_BEFORE,
                     _IS04_AFTER,
-                    "Whenever I go there, I feel very happy and relaxed",
-                    "Whenever coursework piles up, I claim a window seat upstairs for three solid hours.",
-                    "FC 补齐亲身栖居动线",
-                    "过早跳到空泛心情词 happy and relaxed，中间缺少“我在里面具体做什么”的行动支撑。",
-                    "补上每逢课业堆积就上二楼抢靠窗位连学三小时的真实专属习惯，让空间真正“被使用”。",
+                    "When I have too much homework, I sit near the window upstairs for three hours",
+                    "Whenever coursework piles up, I grab a window seat upstairs and work there for three solid hours.",
+                    "FC 鲜活栖居动线升级",
+                    "too much homework 与 sit near the window 用词偏基础平淡，缺少母语者描述沉浸式自习的地道动词搭配。",
+                    "将课业繁重升级为 coursework piles up，搭配 grab a window seat upstairs 与 three solid hours，动作紧凑鲜活。",
                 ),
                 make_surgery_point(
                     "is04_sp4",
                     _IS04_BEFORE,
                     _IS04_AFTER,
-                    "because the environment is exceedingly superior.",
-                    "Stepping in from the noisy ring road instantly slows my breathing and restores my focus.",
-                    "FC 内外心境解压落差",
-                    "exceedingly superior 属于生硬中式书面拼凑，完全没解释为何能帮人集中注意力。",
-                    "用门外嘈杂环路对比踏入门内瞬间放缓呼吸、找回专注力的身心落差，收尾极具感染力。",
+                    "because the road outside is very noisy, so sitting inside makes me feel calm and focus better.",
+                    "Stepping in from the noisy ring road instantly slows my breathing and helps me regain my focus.",
+                    "GRA 去冗余 + 心境落差",
+                    "because ... so ... 在同一英文句中连用构成中式连接词冗余，且 makes me feel calm 表意较为笼统。",
+                    "删去冗余连词，以动名词 Stepping in from the noisy ring road 对撞门内放缓呼吸、重拾专注（regain my focus）的身心落差。",
                 ),
             ],
             "reusableChunks": [
@@ -2704,16 +2708,16 @@ IS04: Dict[str, Any] = {
                     "校区附近有一间静静藏在古运河畔、由老红砖房改造成的阅览室。",
                 ),
                 _chunk(
-                    "let soft afternoon sunlight spill across",
-                    "让柔和的午后阳光倾泻在……之上（高分视觉光影词块）",
-                    "Tall arched windows let soft afternoon sunlight spill across the polished timber tables.",
-                    "高挑的拱形窗户让柔和的午后阳光倾泻在擦得发亮的木桌上。",
+                    "let soft afternoon light spill across",
+                    "让柔和的午后光线洒在……之上（高分视觉光影词块）",
+                    "Tall arched windows let soft afternoon light spill across the long oak desks.",
+                    "高挑的拱形窗户让柔和的午后光线洒在长长的橡木桌上。",
                 ),
                 _chunk(
-                    "slows my breathing and restores my focus",
-                    "让呼吸慢下来并重新找回专注力（心境解压收束）",
-                    "Sitting away from traffic noise quickly slows my breathing and restores my focus.",
-                    "远离车流噪音静坐片刻，很快就能让我呼吸放缓并重新找回专注力。",
+                    "slows my breathing and helps me regain my focus",
+                    "让呼吸慢下来并帮我重新找回专注力（心境解压收束）",
+                    "Stepping away from traffic noise quickly slows my breathing and helps me regain my focus.",
+                    "远离车流喧嚣静坐片刻，很快就能让我呼吸放缓并重新找回专注力。",
                 ),
             ],
         },
@@ -2976,7 +2980,7 @@ IS04: Dict[str, Any] = {
                     "I first stumbled across it two autumns ago while sheltering from a downpour, and its warm interior won me over straight away. "
                     "Inside, tall arched windows let soft daylight spill across long timber desks, while the only sounds are pages turning and wooden boats gliding past on the water outside. "
                     "Whenever exam revision gets overwhelming, I grab a corner seat on the upper gallery, switch off notifications, and map out my notes for a whole afternoon. "
-                    "Stepping in from the hectic ring road feels like hitting a pause button; it slows my breathing and restores my focus every single time."
+                    "Stepping in from the hectic ring road feels like hitting a pause button; it slows my breathing and restores my focus each time I visit."
                 ),
                 "有一处我总爱反复去的地方，是骑车离我公寓约十五分钟、静静藏在古运河畔的一座老红砖仓库改造图书馆。两年前秋天我躲一场暴雨时无意间撞见了它，温暖的室内氛围一下子就俘获了我。走进屋里，高挑的拱窗让柔和天光洒满长木桌，耳边只有轻轻的翻书声和窗外窄船滑过水面的微响。每逢备考压力山大，我就会上二楼回廊占个角落座位，关掉手机通知扎实梳理一下午笔记。从喧嚣环路踏进门内就像按下了暂停键，每次都能让我呼吸放缓、重新找回专注。",
                 [
@@ -3112,7 +3116,7 @@ IS04: Dict[str, Any] = {
                                 "core:double_verb",
                             ),
                         ],
-                        "踏入门内如按下暂停键（hitting a pause button）、杂念迅速沉淀（scattered thoughts soon settle），画面与心境完美合一。",
+                        "踏入门内如按下暂停键（hitting a pause button）、杂念迅速沉淀（scattered thoughts soon settle），画面与心境自然契合。",
                         speak_text="Stepping inside feels like hitting a pause button; my scattered thoughts soon settle.",
                     ),
                     make_variant(
@@ -3145,7 +3149,7 @@ IS04: Dict[str, Any] = {
                         "果断换用熟悉的露天夜市或跨年车站，照样套用五感白描与心境落差三镜头框架",
                         [
                             (
-                                "不管三七二十一照背“四周静得只听见翻书声”的安静书吧死稿，只在结尾硬拗一句其实它非常拥挤",
+                                "不顾题卡限定硬背“四周静得只听见翻书声”的安静书吧旧稿，只在结尾生硬补一句其实它非常拥挤",
                                 "前面刚说完鸦雀无声后面又喊极度拥挤，前后逻辑当场穿帮崩盘。",
                                 "ielts:speaking_coherence",
                             ),
@@ -3176,16 +3180,17 @@ IS04: Dict[str, Any] = {
 # 5. IS05 — Part 2 Archetype III: Object, Work & Skill (Pain Point -> Usage Scene -> Value Pivot)
 # =============================================================================
 _IS05_BEFORE = (
-    "I want to describe my tablet computer. It has 256 gigabytes memory and a black screen, and "
-    "it costs four thousand yuan. Furthermore, it has many functions such as reading PDF and "
-    "writing words. In conclusion, this device is exceedingly helpful for my academic performance."
+    "I want to talk about a reading tablet, and my sister gave it to me before my final thesis. "
+    "Before I got this tablet, my desk had too many printed papers and I often lost them. Now I "
+    "use its pen to mark articles on the metro and save useful quotes in one notebook. It really "
+    "reduces my paper mess and protects my eyes from bright screens at night."
 )
 _IS05_AFTER = (
     "I'd like to talk about an e-ink reading tablet my sister gave me before my final-year "
-    "dissertation. Prior to having it, my desk was buried under dozens of printed journal papers "
-    "that I kept misplacing. Now I highlight articles with a stylus on the metro and tag key quotes "
-    "into one searchable notebook. Honestly, it has cut my literature-review clutter in half while "
-    "saving my eyes from late-night glare."
+    "dissertation. Before getting it, my desk was buried under dozens of printed papers that I "
+    "kept misplacing. Now I highlight articles with a stylus on the metro and tag key quotes into "
+    "one searchable notebook. Honestly, it's cut my reading clutter in half while saving my eyes "
+    "from late-night screen glare."
 )
 
 IS05: Dict[str, Any] = {
@@ -3324,8 +3329,8 @@ IS05: Dict[str, Any] = {
                 "contrastivePair": _pair(
                     "In conclusion, this gift is expensive and its functional parameters optimize my life.",
                     "谈亲友礼物却只盯着昂贵价格与冷冰冰的 functional parameters，既俗套又满嘴公文腔。",
-                    "More than just saving my eyes from late-night glare, it reminds me of my sister's thoughtful support every single day.",
-                    "既点出护眼实用价值，又落脚在每天看到它都想起姐姐贴心鼓励的情感联结，完美契合“走心礼物”题眼！",
+                    "More than just saving my eyes from late-night glare, it reminds me of my sister's thoughtful support each day.",
+                    "既点出护眼实用价值，又落脚在每天看到它都想起姐姐贴心鼓励的情感联结，精准契合“走心礼物”题眼！",
                 ),
                 "microCheck": make_quick_check(
                     "is05_s2_qc3",
@@ -3349,15 +3354,15 @@ IS05: Dict[str, Any] = {
                         ),
                     ],
                     "从过去入手（gave / picked up）到当下日常使用（highlight / use）再到持续至今的累积改变（has cut / has saved），三段时态弧线堪称教科书级 GRA 7.5！",
-                    speak_text="More than just saving my eyes from late-night glare, it reminds me of my sister's thoughtful support every single day.",
+                    speak_text="More than just saving my eyes from late-night glare, it reminds me of my sister's thoughtful support each day.",
                 ),
             },
         ],
         "beforeAfterCritique": {
             "critiqueId": "is05_bac_object",
-            "title": "Part 2 实用科技物品独白：从 5.5 说明书参数报账到 7.5 痛点蜕变故事升格",
+            "title": "Part 2 实用科技物品独白：从 5.5 平白陈述短句到 7.5 痛点蜕变故事升格",
             "promptContextZh": "题卡：Describe a piece of technology or useful object (not a phone) that makes your study or work easier. You should say: what it is, how you got it, how you use it, and explain how it helps you.",
-            "beforeLabel": "Band 5.5 背诵腔/干瘪原答",
+            "beforeLabel": "Band 5.5 平白陈述口语原答",
             "draftBefore": _IS05_BEFORE,
             "afterLabel": "Band 7.0+ 自然地道口语答法",
             "draftAfter": _IS05_AFTER,
@@ -3367,41 +3372,41 @@ IS05: Dict[str, Any] = {
                     "is05_sp1",
                     _IS05_BEFORE,
                     _IS05_AFTER,
-                    "I want to describe my tablet computer. It has 256 gigabytes memory and a black screen, and it costs four thousand yuan.",
+                    "I want to talk about a reading tablet, and my sister gave it to me before my final thesis.",
                     "I'd like to talk about an e-ink reading tablet my sister gave me before my final-year dissertation.",
-                    "FC 入手契机替代硬件报账",
-                    "开场连报内存容量、黑屏幕与人民币售价，像电子卖场推销员念标签，毫无故事钩子。",
-                    "点明是毕业论文季前姐姐送的墨水屏阅读器，一句定语从句同时交代物品属性、来源与关键时间节点。",
+                    "GRA 紧凑定语从句开场",
+                    "用 and 平接两个简单短句交代物品和来源，句式松散，且 reading tablet 未点出护眼墨水屏特征。",
+                    "换用自然缩略开场 I'd like to talk about，以省略关系词的定语从句 my sister gave me 一句话串起物品、来源与毕业论文节点。",
                 ),
                 make_surgery_point(
                     "is05_sp2",
                     _IS05_BEFORE,
                     _IS05_AFTER,
-                    "Furthermore, it has many functions such as reading PDF and writing words.",
-                    "Prior to having it, my desk was buried under dozens of printed journal papers that I kept misplacing.",
-                    "FC 补齐入手前狼狈痛点",
-                    "用书面词 Furthermore 引出空泛的 many functions，没写出为什么急需这件工具。",
-                    "增补过去时痛点镜头：入手前书桌被几十份打印期刊淹没、还老是弄丢页码，用反差凸显工具救场价值。",
+                    "Before I got this tablet, my desk had too many printed papers and I often lost them.",
+                    "Before getting it, my desk was buried under dozens of printed papers that I kept misplacing.",
+                    "LR 具象痛点画面升级",
+                    "had too many ... and I often lost them 词汇平淡直白，痛点画面冲击力较弱。",
+                    "升级为地道痛点画面 was buried under dozens of printed papers，并用 kept misplacing 传神刻画总找不着页码的狼狈。",
                 ),
                 make_surgery_point(
                     "is05_sp3",
                     _IS05_BEFORE,
                     _IS05_AFTER,
-                    "In conclusion, this device is exceedingly helpful",
+                    "Now I use its pen to mark articles on the metro and save useful quotes in one notebook.",
                     "Now I highlight articles with a stylus on the metro and tag key quotes into one searchable notebook.",
-                    "LR 具象工作流动作链",
-                    "跳过具体使用场景直接喊 In conclusion ... exceedingly helpful，内容空洞单薄。",
-                    "描绘通勤地铁上手写笔划重点、将核心引文打标签归入可检索笔记本的真实高频使用画面。",
+                    "LR 精准数字工作流词块",
+                    "use its pen to mark 与 save useful quotes 用词笼统，未能体现数字阅读工作流的检索优势。",
+                    "精准替换为 highlight articles with a stylus（手写笔划重点）与 tag key quotes into one searchable notebook（打标签归入可检索笔记本）。",
                 ),
                 make_surgery_point(
                     "is05_sp4",
                     _IS05_BEFORE,
                     _IS05_AFTER,
-                    "for my academic performance.",
-                    "Honestly, it has cut my literature-review clutter in half while saving my eyes from late-night glare.",
-                    "GRA 现在完成时长期价值",
-                    "for my academic performance 抽象套话收尾，看不出任何实质改变。",
-                    "用现在完成时 has cut ... clutter in half 搭配护眼免受深夜屏幕刺眼蓝光之苦，实在且地道！",
+                    "It really reduces my paper mess and protects my eyes from bright screens at night.",
+                    "Honestly, it's cut my reading clutter in half while saving my eyes from late-night screen glare.",
+                    "GRA 现在完成时长期蜕变",
+                    "句尾滞留在一般现在时 reduces / protects，未能打通“过去入手至今的累积改变”，且 paper mess 表达较初级。",
+                    "用口语副词 Honestly 引出现在完成时缩略式 it's cut my reading clutter in half，并配 late-night screen glare 收束护眼价值。",
                 ),
             ],
             "reusableChunks": [
@@ -3523,30 +3528,30 @@ IS05: Dict[str, Any] = {
                 "object_usage_scene",
                 ["core:tense_boundary"],
                 "获赠/入手起源时态排雷：过去节点严禁用一般现在时",
-                "两年前的暑假，表哥送了我这只超轻便露营炉头，从那以后每次秋游煮热咖啡全靠它。",
+                "两年前的暑假，姐姐送了我这只超轻便露营炉头，从那以后每次秋游煮热咖啡全靠它。",
                 [
                     "Two summers ago,",
-                    "my cousin gives me this lightweight camping stove",
+                    "my elder sister gives me this lightweight camping stove",
                     "right before our trip to Wales,",
                     "and we have brewed fresh coffee on it",
                     "during every autumn hike since.",
                 ],
                 1,
-                "my cousin gave me this lightweight camping stove",
+                "my elder sister gave me this lightweight camping stove",
                 [
                     (
-                        "my cousin has given me this lightweight camping stove",
+                        "my elder sister has given me this lightweight camping stove",
                         "句首带有明确过去时间点 Two summers ago，英语语法严禁与现在完成时 has given 连用。",
                         "core:tense_boundary",
                     ),
                     (
-                        "my cousin giving me this lightweight camping stove",
+                        "my elder sister giving me this lightweight camping stove",
                         "非谓语现在分词 giving 无法单独充当前半并列分句的限定谓语动词。",
                         "core:non_finite",
                     ),
                     (
-                        "my cousin was given me this lightweight camping stove",
-                        "表哥是主动送我礼物而非“被送”，滥用被动助动词 was given 颠倒了施受关系。",
+                        "my elder sister was given me this lightweight camping stove",
+                        "姐姐是主动送我礼物而非“被送”，滥用被动助动词 was given 颠倒了施受关系。",
                         "core:passive_voice",
                     ),
                 ],
@@ -3636,7 +3641,7 @@ IS05: Dict[str, Any] = {
                 "器物技能收尾去公文腔：把冷冰冰的“功能参数优化效率”改成鲜活完成时蜕变",
                 "总的来说，这项双链笔记习惯把我的日常复习流程梳理得井井有条，跟以前判若两人。",
                 [
-                    "I still use this template every single morning;",
+                    "I still use this template almost every morning;",
                     "in conclusion, its functional parameters optimize my operational efficiency",
                     "and leave me far calmer",
                     "whenever exam season rolls around.",

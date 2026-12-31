@@ -235,18 +235,18 @@ UNIT_G11: Dict[str, Any] = {
                 "branchTag": "cause_purpose_result",
                 "badge": "机制切片 3",
                 "headlineZh": "原因、目的与结果边界：连词接整句 vs 复合介词接名词，so that 区分 so...that",
-                "explanationZh": "连词 because / since / as 后必须接“主谓齐全的从句”，而复合介词 because of / due to / owing to 后只能接名词或动名词短语。连在一起的 so that + can/may/could 引导“目的（以便）”；拆开的 so + adj./adv. + that（或 such + NP + that）引导“程度结果（如此……以至于）”。",
-                "formulaText": "because + S + V  vs  because of / due to + NP  |  so that + S + can/may + V (目的)  vs  so + adj./adv. + that + S + V (结果)",
+                "explanationZh": "连词 because / since / as 后必须接“主谓齐全的从句”，而复合介词 because of / due to / owing to 后只能接名词或动名词短语。连在一起的 so that + can/could/may/might 引导“目的（以便）”——主句为过去时，正式学术语体首选过去情态动词 could / would / might 保持时态呼应（若该目的或结果在当下依然持续有效，现代英语中也可见 can，但考试写作首选 could 时态呼应，并非机械铁律）；拆开的 so + adj./adv. + that（或 such + NP + that）则引导“程度结果（如此……以至于）”。",
+                "formulaText": "because + S + V  vs  because of / due to + NP  |  so that + S + can/could + V (目的：过去主句首选 could)  vs  so + adj./adv. + that (结果)",
                 "contrastivePair": {
                     "wrongSentence": "Regional clinics extended evening hours because of many commuters work late shifts.",
                     "wrongNoteZh": "many commuters work late shifts 是带谓语 work 的完整句子，前面误用复合介词 because of 造成词性越界。",
-                    "rightSentence": "Regional clinics extended evening hours so that commuters working late shifts can attend appointments.",
-                    "rightNoteZh": "用分词 working 压缩修饰 commuters，由 so that + can attend 清晰引出延长门诊的目的。",
+                    "rightSentence": "Regional clinics extended evening hours so that commuters working late shifts could attend appointments.",
+                    "rightNoteZh": "用分词 working 压缩修饰 commuters，主句过去时 extended 搭配 so that + could attend 保持严谨学术时态呼应。",
                     "highlights": [
                         {"text": "Regional clinics", "role": "subject", "label": "主句主语 S"},
                         {"text": "extended", "role": "verb", "label": "主句谓语 V"},
                         {"text": "so that", "role": "signal", "label": "目的连词"},
-                        {"text": "can attend", "role": "verb", "label": "目的从句情态谓语"},
+                        {"text": "could attend", "role": "verb", "label": "目的从句情态谓语"},
                     ],
                 },
                 "microCheck": make_quick_check(
@@ -500,11 +500,11 @@ UNIT_G11: Dict[str, Any] = {
                                 ),
                                 (
                                     "such that",
-                                    "表达人为调整标识以达成“方便老年乘客安全通行”的主观意图，标准学术目的连词应为 so that + could。",
+                                    "such that 侧重引出某种安排所产生的客观程度或方式结果；表达重新设计标识的主观目的，正式学术语体首选 so that + could 保持过去时态呼应。",
                                     "core:grammar_g11",
                                 ),
                             ],
-                            "重新设计车站标识是为了让视力受限的长者安全通行，so that 搭配情态动词 could navigate 构成典型目的状语从句。",
+                            "重新设计车站标识是为了让视力受限的长者安全通行，主句过去时 redesigned 搭配 so that + could navigate 构成时态呼应严谨的目的状语从句。",
                         )
                     ],
                 },
@@ -604,18 +604,19 @@ UNIT_G11: Dict[str, Any] = {
                 "errorTags": ["core:grammar_g11"],
                 "drill": {
                     "kind": "micro_sentence_compose",
-                    "zhPrompt": "校方重新调整了校车路线，以便住得较远的学生能够准时安全到校。（请用 so that + can/could 引导目的状语从句）",
+                    "zhPrompt": "校方重新调整了校车路线，以便住得较远的学生能够准时安全到校。（请用 so that + could/can 引导目的状语从句，主句过去时考试写作首选 could）",
                     "scene": "校园公共服务",
-                    "keySkeleton": "The school adjusted the bus routes so that students living farther away can...",
-                    "hintKeywords": ["adjusted", "bus routes", "so that", "can", "on time"],
+                    "keySkeleton": "The school adjusted the bus routes so that students living farther away could...",
+                    "hintKeywords": ["adjusted", "bus routes", "so that", "could", "on time"],
                     "requiredPatterns": ["so that"],
                     "acceptableAnswers": [
-                        "The school adjusted the bus routes so that students living farther away can arrive safely and on time.",
+                        "The school adjusted the bus routes so that students living farther away could arrive safely and on time.",
                         "The school adjusted the bus routes so that distant students could arrive at school safely on time.",
+                        "The school adjusted the bus routes so that students living farther away can arrive safely and on time.",
                     ],
-                    "naturalRef": "The school adjusted the bus routes so that students living farther away can arrive safely and on time.",
+                    "naturalRef": "The school adjusted the bus routes so that students living farther away could arrive safely and on time.",
                     "formalRef": "School authorities reconfigured shuttle routes so that pupils residing in outer districts could reach campus punctually and safely.",
-                    "pitfallTip": "so that 表目的时连写不拆开，从句内需搭配情态动词 can / could / may + 动词原形。",
+                    "pitfallTip": "so that 表目的时连写不拆开；主句为过去时（adjusted），正式学术语体首选过去情态动词 could 保持时态呼应（若该目的或结果在当下依然持续有效，现代英语中也可见 can，但考试写作首选 could）。",
                     "errorTag": "core:grammar_g11",
                 },
             },
@@ -1592,8 +1593,8 @@ UNIT_G13: Dict[str, Any] = {
             "Accessible neighbourhood parks appear to alleviate chronic stress among office commuters.",
             [
                 (
-                    "Accessible neighbourhood parks will inevitably cure every mental illness among urban commuters.",
-                    "will inevitably + cure every 属于毫无根据的极端绝对化断言，违背学术论证客观留余地原则。",
+                    "Accessible neighbourhood parks will inevitably eliminate chronic stress for all commuters.",
+                    "will inevitably + all commuters 把正向缓解作用夸大为绝对根除，违背学术议论文客观留余地的原则。",
                     "core:modal_hedging",
                 ),
                 (
@@ -1702,8 +1703,8 @@ UNIT_G13: Dict[str, Any] = {
                 "sliceId": "g13_sl3_mandative",
                 "branchTag": "mandative_subjunctive",
                 "badge": "机制切片 3",
-                "headlineZh": "建议、要求与紧迫性虚拟（Mandative Subjunctive）：that 从句一律用 (should) + 动词原形",
-                "explanationZh": "在建议/要求动词（recommend / propose / suggest / demand / insist / urge）以及紧迫性主系表（It is essential / vital / imperative / crucial that...）统领的名词性从句中，从句谓语一律采用『(should) + 动词原形』（被动则为 (should) be + done），不受主句过去时或从句第三人称单数主语影响！（注：suggest 表“数据显示/暗示客观事实”时不用虚拟，正常随时态变形。）",
+                "headlineZh": "建议、要求与紧迫性虚拟（Mandative Subjunctive）：正式学术与考试语体首选 (should) + 动词原形",
+                "explanationZh": "在建议/要求动词（recommend / propose / suggest / demand / insist / urge）以及紧迫性主系表（It is essential / vital / imperative / crucial that...）统领的名词性从句中，正式学术写作与考试语体首选『that + (should) + 动词原形』（如 urge that emissions (should) be curbed），不受主句过去时或从句第三人称单数主语影响！（注：英式非严格语体偶见陈述语气，但学术与考试写作统一首选 (should) + 原形；另 suggest 表“数据显示/暗示客观事实”时不用虚拟，正常随时态变形。）",
                 "formulaText": "recommend / demand / It is essential + that + S + (should) + V原形 / be done",
                 "contrastivePair": {
                     "wrongSentence": "The parliamentary inquiry recommended that the water authority publishes monthly lead-testing data.",
@@ -1864,11 +1865,11 @@ UNIT_G13: Dict[str, Any] = {
                         "an antibiotic stewardship team.",
                     ],
                     "flawedSegmentIndex": 3,
-                    "grammarHint": "观察主句谓语是表“正式建议”的触发动词，其统领的名词性从句谓语须采用省去情态词后的虚拟原形机制。",
+                    "grammarHint": "观察主句谓语是表“正式建议”的触发动词，正式学术写作与考试语体中其统领的名词性从句谓语首选（可省情态词的）动词原形。",
                     "fixMode": "input",
                     "acceptedFixes": ["establish", "should establish"],
                     "correctedFullSentence": "The independent review panel recommended that every public hospital establish an antibiotic stewardship team.",
-                    "explanationZh": "recommended that 触发建议虚拟语气，即使从句主语 every public hospital 为单数，谓语也必须用 (should) establish。",
+                    "explanationZh": "recommended that 触发建议虚拟语气，正式学术写作与考试语体首选 that + (should) + 动词原形，故单数主语 every public hospital 后填 establish 或 should establish。",
                     "errorTag": "core:mandative_subjunctive",
                 },
             },
@@ -1962,17 +1963,17 @@ UNIT_G13: Dict[str, Any] = {
                                     "core:mandative_subjunctive",
                                 ),
                                 (
-                                    "Ice-core records suggest that atmospheric methane rose sharply, so scientists urge that emissions are curbed.",
-                                    "后半句 urge（强烈敦促）触发强制性建议虚拟，被动谓语必须用原形 be curbed 而非陈述语气 are curbed。",
+                                    "Ice-core records suggest that atmospheric methane rose sharply, so scientists urge that emissions curbed rapidly.",
+                                    "后半句 emissions 与及物动词 curb 为被动关系，正式学术写作与考试语体首选 that + (should) + 动词原形（如 urge that emissions (should) be curbed），漏掉被动原形 be 导致从句语态与谓语残缺。",
                                     "core:mandative_subjunctive",
                                 ),
                                 (
                                     "Scientists suggested that the ministry allocates more funding to methane monitoring stations yesterday.",
-                                    "科学家 suggested 表“提出政策建议”，that 从句必须采用虚拟原形 allocate，不能加第三人称单数 -s。",
+                                    "科学家 suggested 表“提出政策建议”且带过去时间状语 yesterday，从句用现在时单数 allocates 造成时态冲突，正式学术语体首选 (should) allocate。",
                                     "core:mandative_subjunctive",
                                 ),
                             ],
-                            "前半句冰芯记录 suggest 表“实证表明”正常用过去时 rose；后半句 urge 表“敦促”触发虚拟被动 be curbed，一题吃透两界。",
+                            "前半句冰芯记录 suggest 表“实证表明”正常用过去时 rose；后半句 urge 表“敦促”，正式学术写作与考试语体首选 that + (should) + 动词原形（被动即 (should) be curbed）。",
                         )
                     ],
                 },
@@ -2110,8 +2111,8 @@ UNIT_G13: Dict[str, Any] = {
                         "Flexible working arrangements tend to improve staff retention in knowledge-intensive sectors.",
                         [
                             (
-                                "Flexible working arrangements will definitely eliminate staff turnover in every single industry.",
-                                "will definitely + every single 属于极端武断的绝对化概括，极易因行业差异而丧失论证说服力。",
+                                "Flexible working arrangements will inevitably eliminate staff turnover across all industries.",
+                                "will inevitably + all industries 属于缺乏实证边界的武断概括，极易因行业属性差异而丧失学术说服力。",
                                 "core:modal_hedging",
                             ),
                             (
@@ -2186,7 +2187,7 @@ UNIT_G13: Dict[str, Any] = {
                 "cardType": "rule",
                 "ruleTitleZh": "现在/过去反事实虚拟退格法则与建议类 (should) + 原形虚拟",
                 "coreFormula": "现在虚拟：If + V-ed/were, would + V  |  过去虚拟：If + had done, would + have done  |  建议紧迫：that + S + (should) + V原形",
-                "pitfallSummaryZh": "If 虚拟条件从句内绝不写 would；建议/紧迫性 that 从句无论单数主语或过去主句，动词一律还原为原形（被动用 be done）。",
+                "pitfallSummaryZh": "If 虚拟条件从句内绝不写 would；建议/紧迫性 that 从句在正式学术写作与考试语体中首选 that + (should) + 动词原形（被动用 (should) be done）。",
                 "remediationRoute": {
                     "unitId": "G13",
                     "atomId": "atom:clinic:grammar_g13",
@@ -2223,17 +2224,17 @@ UNIT_G13: Dict[str, Any] = {
                     ),
                     make_variant(
                         "g13_dep2_v2",
-                        "选择紧迫性主系表虚拟语气（It is vital / essential that...）完全合规的一项：",
+                        "在正式学术与考试语体中，选择紧迫性主系表虚拟语气（It is vital / essential that...）完全合规的一项：",
                         "It is vital that every clinical trial participant sign an informed consent document.",
                         [
                             (
-                                "It is vital that every clinical trial participant signs an informed consent document beforehand.",
-                                "在 It is vital that 统领的紧迫性从句中，单数主语 participant 后须用虚拟原形 sign，不能加 -s。",
+                                "It was vital that every clinical trial participant signs an informed consent document last year.",
+                                "主句为过去时 It was vital 且带过去时间状语 last year，从句误用现在时单数 signs，违背正式学术语体 (should) sign 规范。",
                                 "core:mandative_subjunctive",
                             ),
                             (
-                                "It was vital that every clinical trial participant signed an informed consent document first.",
-                                "紧迫性形容词 vital 触发的虚拟原形不受主句过去时 was 影响，从句仍应保持 (should) sign 原形。",
+                                "It is vital that every clinical trial participant to sign an informed consent document first.",
+                                "将 It is vital for sb to do 与 that 从句杂糅：that 从句内部须用 (should) + 动词原形 sign，不能用不定式 to sign 充当谓语。",
                                 "core:mandative_subjunctive",
                             ),
                             (
@@ -2242,7 +2243,7 @@ UNIT_G13: Dict[str, Any] = {
                                 "core:non_finite",
                             ),
                         ],
-                        "It is vital that 触发强制虚拟，省去 should 后，单数主语 every...participant 直接跟动词原形 sign。",
+                        "It is vital that 触发紧迫性建议虚拟，正式学术写作与考试语体首选 that + (should) + 动词原形，故单数主语后直接用 sign。",
                         example_sentence="It is vital that every clinical trial participant sign an informed consent document.",
                         example_zh="每名临床试验受试者都必须签署知情同意书，这一点至关重要。",
                     ),

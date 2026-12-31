@@ -452,7 +452,7 @@ G01: Dict[str, Any] = {
                                     "core:double_verb",
                                 ),
                                 (
-                                    "Numerous coastal towns are face severe seasonal flooding every single autumn.",
+                                    "Numerous coastal towns are face severe seasonal flooding during late autumn.",
                                     "助动词/系动词 are 后不能直接跟动词原形 face，属于无效谓语叠加。",
                                     "core:double_verb",
                                 ),
@@ -619,27 +619,27 @@ G01: Dict[str, Any] = {
                     make_variant(
                         "g01_d1_v1",
                         "下列哪一句彻底避开了中式 There be 双谓语嫁接陷阱？",
-                        "Two campus libraries offer quiet overnight study rooms for postgraduates.",
+                        "Two campus libraries offer quiet late-evening study rooms for postgraduates.",
                         [
                             (
-                                "There are two campus libraries offer quiet overnight study rooms for postgraduates.",
+                                "There are two campus libraries offer quiet late-evening study rooms for postgraduates.",
                                 "系动词 are 与原形谓语 offer 同句冲撞，违反单句单谓语铁律。",
                                 "core:double_verb",
                             ),
                             (
-                                "Have two campus libraries offer quiet overnight study rooms for postgraduates.",
+                                "Have two campus libraries offer quiet late-evening study rooms for postgraduates.",
                                 "句首中式直译 Have 与后方实义动词 offer 形成双限定动词冲突。",
                                 "core:double_verb",
                             ),
                             (
-                                "There have two campus libraries offering quiet overnight study rooms for students.",
+                                "There have two campus libraries offering quiet late-evening study rooms for students.",
                                 "英文客观存在句只能用 There be 结构，绝不能杂糅写成 There have。",
                                 "core:double_verb",
                             ),
                         ],
                         "直接以 Two campus libraries 作主语，offer 作唯一谓语动词，骨架清晰无冗余动词。",
-                        example_sentence="Two campus libraries offer quiet overnight study rooms for postgraduates.",
-                        example_zh="校内有两座图书馆为研究生提供安静的通宵自习室。",
+                        example_sentence="Two campus libraries offer quiet late-evening study rooms for postgraduates.",
+                        example_zh="校内有两座图书馆为研究生提供安静的晚间自习室。",
                     ),
                     make_variant(
                         "g01_d1_v2",
@@ -682,7 +682,7 @@ G01: Dict[str, Any] = {
                                 "core:passive_voice",
                             ),
                             (
-                                "Over five hundred volunteers are clean this rocky coastline every single spring.",
+                                "Over five hundred volunteers are clean this rocky coastline during early spring.",
                                 "系动词 are 后直接跟实义动词原形 clean，构成助动词错配与双动词病句。",
                                 "core:double_verb",
                             ),
@@ -847,8 +847,8 @@ G02: Dict[str, Any] = {
                     "core:article_noun",
                 ),
                 (
-                    "When local hospitals upgrade diagnostic equipment, it can shorten patient waiting times.",
-                    "设备不会自己缩短排队时间，或者若指医院升级后“医院”能缩短等待，复数 hospitals 须配代词 they 而非模糊单数 it。",
+                    "When local hospitals upgrade diagnostic equipment, technicians calibrate them every month.",
+                    "equipment 是不可数名词，后文指代“这批诊断设备”时宾格代词必须用单数 it 而不能误用复数 them。",
                     "core:pronoun_ref",
                 ),
             ],
@@ -1027,7 +1027,7 @@ G02: Dict[str, Any] = {
                     "a new laptop",
                     [
                         ("an new laptop", "形容词 new 以辅音音素 /n/ 开头，不定冠词只能用 a 而不能误用 an。", "core:article_noun"),
-                        ("new laptops", "主语为单数 Every first-year student，每人购置一台电脑用 a new laptop 比泛复数更贴合个体语境。", "core:pronoun_ref"),
+                        ("a new laptops", "不定冠词 a 只能修饰单数可数名词，后面搭配复数 laptops 造成限定词与名词数正面冲突。", "core:article_noun"),
                         ("the new equipments", "equipment 为不可数名词绝无复数 equipments，且偷换了“笔记本电脑”原意。", "core:article_noun"),
                     ],
                     "Every first-year student needs to purchase a new laptop before the autumn coding course begins.",
@@ -1634,7 +1634,7 @@ G03: Dict[str, Any] = {
                 },
                 "microCheck": make_quick_check(
                     "g03_s2_qc1",
-                    "要地道表达“来自不同文化背景的大学生之间的合作能增进互信”，哪一句语序完全正确？",
+                    "要地道表达“【来自不同文化背景的大学生之间的】合作能增进互信”（注意定语修饰对象与后置顺序），哪一句语序完全正确？",
                     "Cooperation among university students from diverse cultural backgrounds fosters mutual trust.",
                     [
                         (
@@ -1661,7 +1661,7 @@ G03: Dict[str, Any] = {
                 "branchTag": "bracket_stripping",
                 "badge": "机制切片 2",
                 "headlineZh": "20 词长句“括号剥离法”：见介词打左括号，到名词尾打右括号，一秒现主干",
-                "explanationZh": "遇到 20 词以上的学术长句无需逐词硬啃：见到 of/in/on/for/across/during/from 立刻打上虚拟括号 (...) 直至该名词短语结束，把所有括号一键折叠后，剩下的裸词就是 S + V (+ O) 核心主干！",
+                "explanationZh": "遇到 20 词以上的学术长句无需逐词硬啃：见到 of/in/on/for/across/during/from 立刻打上虚拟括号 (...) 直至该名词短语结束，把所有括号整体折叠后，剩下的裸词就是 S + V (+ O) 核心主干！",
                 "formulaText": "S (of A) (in B) (during C) + V + O (for D)  ==>  S + V + O",
                 "contrastivePair": {
                     "wrongSentence": "Public investment in rural broadband networks across mountain provinces transform local clinics.",
@@ -2529,7 +2529,7 @@ G04: Dict[str, Any] = {
                 },
                 "microCheck": make_quick_check(
                     "g04_s2_qc3",
-                    "对比 remember / stop / regret 接 to do 与 doing 的语义边界，哪一句表达了“请记得离开实验室前关灯（灯还没关）”？",
+                    "对比 remember / forget 接 to do 与 doing 的语义边界，哪一句表达了“请记得离开实验室前关灯（灯还没关）”？",
                     "Please remember to switch off the laboratory lights before leaving.",
                     [
                         (
@@ -2538,13 +2538,13 @@ G04: Dict[str, Any] = {
                             "core:non_finite",
                         ),
                         (
-                            "The exhausted hikers stopped resting under an oak tree because their legs ached.",
-                            "stopped resting 意为“停止休息继续走”，而因腿疼应该是“停下脚步去休息（stopped to rest）”，语义完全相反。",
+                            "Please do not forget switching off the laboratory lights before leaving.",
+                            "forget switching off 表示“忘记自己曾经关过灯”，提醒别忘去做尚未执行的关灯动作须用 forget to switch off。",
                             "core:non_finite",
                         ),
                         (
-                            "Several graduates admitted to miss the early registration deadline last Friday.",
-                            "admit 表“承认做过某事”后应接动名词 admitting missing，接不定式不符合已发生事实的宾语分工。",
+                            "Please remember switch off the laboratory lights before leaving tonight.",
+                            "祈使句谓语 remember 后直接碰撞动词原形 switch off 构成双动词错误，未发生目标须用不定式 to switch off。",
                             "core:non_finite",
                         ),
                     ],

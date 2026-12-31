@@ -160,16 +160,14 @@ export async function recordAtomProgress(params: {
       : prev?.status === 'exempt_by_cat'
         ? 'exempt_by_cat'
         : 'in_progress';
-  const nextMask =
-    params.markMastered === true
-      ? ((prev?.completedStagesMask ?? 0) | 0b1111) & 0b1111
-      : prev?.completedStagesMask;
-  const nextLastStage =
-    params.markMastered === true
-      ? 4
-      : nextMask !== undefined
-        ? firstUnfinishedStage(nextMask)
-        : prev?.lastStageIndex;
+  const nextMask = isMastered
+    ? ((prev?.completedStagesMask ?? 0) | 0b1111) & 0b1111
+    : prev?.completedStagesMask;
+  const nextLastStage = isMastered
+    ? 4
+    : nextMask !== undefined
+      ? firstUnfinishedStage(nextMask)
+      : prev?.lastStageIndex;
 
   const next: AtomProgressRecord = {
     ...prev,
@@ -295,8 +293,9 @@ export function ensureMasteryRuleVariantsForAtom(atomId: string): Promise<boolea
     import.meta.env.MODE === 'test' &&
     typeof globalThis.fetch === 'function' &&
     !('mock' in (globalThis.fetch as object)) &&
-    typeof window !== 'undefined' &&
-    window.location?.origin === 'http://localhost:3000'
+    ('__isOfflineTestFetchStub' in (globalThis.fetch as object) ||
+      (typeof window !== 'undefined' &&
+        window.location?.origin === 'http://localhost:3000'))
   ) {
     return Promise.resolve(false);
   }

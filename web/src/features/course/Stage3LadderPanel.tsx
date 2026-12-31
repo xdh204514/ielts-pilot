@@ -146,9 +146,12 @@ export const Stage3LadderPanel: React.FC<Stage3LadderPanelProps> = ({
         };
         firstOutcomesRef.current = nextMap;
         setFirstOutcomes(nextMap);
+        setCurrentSolvedInTurn(true);
+        setCurrentSettled(true);
+      } else {
+        setCurrentSolvedInTurn(false);
+        setCurrentSettled(true);
       }
-      setCurrentSolvedInTurn(true);
-      setCurrentSettled(true);
       return;
     }
 
