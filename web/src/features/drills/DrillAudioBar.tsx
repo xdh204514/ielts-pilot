@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, Eye, EyeOff, Headphones, Lock, Play, Repeat, Square } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { playDialogueScript, playPronunciation, stopAllAudio } from '../../engine/audioEngine';
 import {
   loadLessonAudioSprite,
@@ -288,11 +289,11 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
             />
             <span>逐句切分精听与原文（共 {audioScript.length} 句 · 点击单句独立重播）</span>
             <ChevronDown
-              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180"
+              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform duration-[230ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180"
               aria-hidden="true"
             />
           </summary>
-          <div className="mt-2.5 divide-y divide-[var(--border-hairline)] max-h-64 overflow-y-auto pr-1">
+          <div className="mt-2.5 divide-y divide-[var(--border-hairline)] max-h-64 overflow-y-auto overscroll-contain pr-1">
             {audioScript.map((line, idx) => {
               const isAct = activeScriptTurnIdx === idx;
               return (
@@ -327,7 +328,10 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
       )}
 
       {/* Sentence-by-sentence intensive listening panel (strictly locked until allowTranscriptReveal) */}
-      {hasSprite && allowTranscriptReveal && showIntensive && (
+      <HydraulicCollapse
+        open={Boolean(hasSprite && allowTranscriptReveal && showIntensive)}
+        itemKey={`${lessonId}:${drillIndex}:intensive`}
+      >
         <div className="pt-3 border-t border-[var(--border-hairline)] space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
@@ -355,7 +359,7 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
               )}
             </button>
           </div>
-          <div className="divide-y divide-[var(--border-hairline)] max-h-64 overflow-y-auto pr-1">
+          <div className="divide-y divide-[var(--border-hairline)] max-h-64 overflow-y-auto overscroll-contain pr-1">
             {drillCues.map((cue, idx) => {
               const isAct = activeCueId === cue.cueId;
               const isLooping = loopCueId === cue.cueId;
@@ -418,7 +422,7 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
             })}
           </div>
         </div>
-      )}
+      </HydraulicCollapse>
     </div>
   );
 };

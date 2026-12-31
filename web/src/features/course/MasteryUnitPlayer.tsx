@@ -370,7 +370,7 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
     return {
       id: String(stage) as StageTabId,
       label,
-      className: 'min-h-[40px]',
+      className: 'min-h-[40px] tabular-nums',
       dataAttrs: {
         'data-mastery-stage-tab': stage,
         'data-stage-passed': isPassed ? 'true' : 'false',
@@ -450,10 +450,10 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
           </div>
 
           <div className="space-y-1">
-            <h1 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] leading-[1.3] text-[var(--ink-primary)]">
+            <h1 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] leading-[1.3] text-[var(--ink-primary)] text-balance">
               {unit.titleZh}
             </h1>
-            <p className="text-[14.5px] text-[var(--ink-secondary)] leading-relaxed">
+            <p className="text-[14.5px] text-[var(--ink-secondary)] leading-relaxed text-pretty">
               {unit.subtitleZh}
             </p>
           </div>
@@ -476,6 +476,7 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
           stageKey={String(activeStage)}
           direction={stageDir}
           axis="x"
+          clipExit
         >
         {activeStage === 1 && (
           <Stage1HookPanel

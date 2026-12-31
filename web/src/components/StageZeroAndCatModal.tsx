@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, Check, Compass, Target, X } from 'lucide-react';
+import { FluidModalShell } from './FluidMotion';
 import {
   advanceCatSession,
   buildDirectStartCatProfileV8,
@@ -173,8 +174,6 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
     [placementBank, catState, activeDimensions]
   );
 
-  if (!open) return null;
-
   const catProgress = getCatSessionProgress(catState, activeDimensions);
   const activeStrategy = stageZeroGuide?.tianjiStrategies[targetBand];
 
@@ -222,8 +221,14 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="w-full max-w-3xl rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] text-[var(--ink-primary)] shadow-[var(--shadow-popover)] overflow-hidden my-auto">
+    <FluidModalShell
+      open={open}
+      onClose={onClose}
+      ariaLabel={mode === 'guide' ? '雅思算分与配分指南' : '英语水平自适应测试'}
+      backdropClassName="bg-zinc-950/65 backdrop-blur-xs"
+      panelClassName="w-full max-w-3xl rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] text-[var(--ink-primary)] shadow-[var(--shadow-popover)] overflow-hidden my-auto"
+    >
+      <div>
         <div className="px-5 sm:px-7 py-4 border-b border-[var(--border-hairline)] flex items-center justify-between gap-3">
           <div className="text-sm sm:text-base font-semibold text-[var(--ink-primary)] inline-flex items-center gap-2">
             {mode === 'guide' ? (
@@ -269,7 +274,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
           </button>
         </div>
 
-        <div className="p-5 sm:p-7 space-y-5 max-h-[78vh] overflow-y-auto text-xs sm:text-sm">
+        <div className="p-5 sm:p-7 space-y-5 max-h-[78dvh] overflow-y-auto overscroll-contain text-xs sm:text-sm">
           {mode === 'guide' && stageZeroGuide && (
             <div className="space-y-5">
               <div className="inline-flex flex-wrap gap-1 p-1 rounded-[10px] bg-[var(--surface-inset)] text-xs">
@@ -523,6 +528,6 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </FluidModalShell>
   );
 };

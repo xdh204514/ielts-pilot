@@ -11,6 +11,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { HydraulicCollapse, useLazyModalMount } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { analyzeAudioBlobVad, type LocalAcousticVadMetrics } from '../../engine/acousticVad';
 import { playPronunciation } from '../../engine/audioEngine';
@@ -48,6 +49,7 @@ export const SpeakingCueResponseDrill: React.FC<
   const [aiEval, setAiEval] = useState<AiSpeakingEvalResult | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
   const [authSheetOpen, setAuthSheetOpen] = useState(false);
+  const authSheetMounted = useLazyModalMount(authSheetOpen);
   const attemptsRef = useRef(0);
 
   useEffect(() => {
@@ -259,7 +261,10 @@ export const SpeakingCueResponseDrill: React.FC<
           )}
         </button>
 
-        {showCueBoard && (
+        <HydraulicCollapse
+          open={showCueBoard}
+          itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:cue`}
+        >
           <div
             data-speaking-cue-board="true"
             className="p-3.5 rounded-[10px] bg-[var(--surface-inset)] flex flex-wrap items-center gap-2"
@@ -273,7 +278,7 @@ export const SpeakingCueResponseDrill: React.FC<
               </span>
             ))}
           </div>
-        )}
+        </HydraulicCollapse>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-hairline)]">
@@ -282,16 +287,17 @@ export const SpeakingCueResponseDrill: React.FC<
             type="button"
             data-speaking-cue-record-btn="true"
             onClick={() => void handleToggleRecord()}
-            className={`min-h-[44px] px-5 py-2.5 rounded-[10px] text-sm font-medium inline-flex items-center gap-2 transition ${
+            className={`min-h-[44px] px-5 py-2.5 rounded-[10px] text-sm font-medium inline-flex items-center gap-2 tabular-nums transition ${
               isRecording
                 ? remainingSeconds <= 3
-                  ? 'bg-[var(--status-warning)] text-white animate-pulse'
-                  : 'bg-[var(--status-danger)] text-white animate-pulse'
+                  ? 'bg-[var(--status-warning)] text-white'
+                  : 'bg-[var(--status-danger)] text-white'
                 : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
             }`}
           >
             {isRecording ? (
               <>
+                <span className="w-2 h-2 rounded-full bg-white animate-pulse shrink-0" aria-hidden="true" />
                 <Square className="w-3.5 h-3.5 stroke-[1.75] fill-current" aria-hidden="true" />
                 <span>停止录音（剩余 {remainingSeconds}s）</span>
               </>
@@ -341,7 +347,10 @@ export const SpeakingCueResponseDrill: React.FC<
       )}
 
       {/* Model Response & Upgraded Chunks STRICTLY hidden until after submission/skip */}
-      {isCompletedOrSkipped && (
+      <HydraulicCollapse
+        open={isCompletedOrSkipped}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:model`}
+      >
         <div
           data-speaking-cue-model-reveal="true"
           className="pt-4 border-t border-[var(--border-hairline)] space-y-4"
@@ -412,25 +421,30 @@ export const SpeakingCueResponseDrill: React.FC<
 
               {aiError && <p className="text-xs text-[var(--status-danger)]">{aiError}</p>}
 
-              {aiEval && (
-                <div
-                  data-speaking-cue-ai-result="true"
-                  className="border-l-2 border-[var(--ai-accent)] pl-4 py-1 space-y-1.5 text-sm text-[var(--ink-secondary)]"
-                >
-                  <div className="text-xs font-semibold text-[var(--ai-accent)]">
-                    {aiEval.overallScoreLabel
-                      ? `AI 口语评估：${aiEval.overallScoreLabel}`
-                      : 'AI 口语评估报告'}
+              <HydraulicCollapse
+                open={Boolean(aiEval)}
+                itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:ai`}
+              >
+                {aiEval && (
+                  <div
+                    data-speaking-cue-ai-result="true"
+                    className="border-l-2 border-[var(--ai-accent)] pl-4 py-1 space-y-1.5 text-sm text-[var(--ink-secondary)]"
+                  >
+                    <div className="text-xs font-semibold text-[var(--ai-accent)]">
+                      {aiEval.overallScoreLabel
+                        ? `AI 口语评估：${aiEval.overallScoreLabel}`
+                        : 'AI 口语评估报告'}
+                    </div>
+                    <p className="text-[var(--ink-primary)] text-pretty">{aiEval.feedbackZh}</p>
                   </div>
-                  <p className="text-[var(--ink-primary)]">{aiEval.feedbackZh}</p>
-                </div>
-              )}
+                )}
+              </HydraulicCollapse>
             </div>
           )}
         </div>
-      )}
+      </HydraulicCollapse>
 
-      {authSheetOpen && (
+      {authSheetMounted && (
         <Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={authSheetOpen}

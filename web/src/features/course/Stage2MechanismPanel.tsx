@@ -160,7 +160,7 @@ export const Stage2MechanismPanel: React.FC<Stage2MechanismPanelProps> = ({
         </span>
       </div>
 
-      <LiquidMorphBox stageKey={`${unitId}:${currentItem?.key}`} direction={subDir}>
+      <LiquidMorphBox stageKey={`${unitId}:${currentItem?.key}`} direction={subDir} clipExit>
       <div className="space-y-6">
       {currentItem?.kind === 'slice' && (
         <div data-mechanism-slice-id={currentItem.slice.sliceId} className="space-y-5">
@@ -174,10 +174,10 @@ export const Stage2MechanismPanel: React.FC<Stage2MechanismPanelProps> = ({
                 {currentItem.slice.branchTag}
               </span>
             </div>
-            <h3 className="text-[19px] sm:text-[21px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)] leading-snug">
+            <h3 className="text-[19px] sm:text-[21px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)] leading-snug text-balance">
               {currentItem.slice.headlineZh}
             </h3>
-            <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[var(--ink-secondary)]">
+            <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[var(--ink-secondary)] text-pretty">
               {renderHighlightedText(currentItem.slice.explanationZh, currentItem.slice.highlights, { footnoteLegend: false })}
             </p>
           </div>
@@ -264,7 +264,7 @@ export const Stage2MechanismPanel: React.FC<Stage2MechanismPanelProps> = ({
               type="button"
               data-stage2-finish-btn="true"
               onClick={onAdvanceStage3}
-              className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 transition active:scale-[0.99]"
+              className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 transition-[opacity,transform,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 starting:scale-95"
             >
               <span>进入 Stage 3 · 混排排雷</span>
               <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />

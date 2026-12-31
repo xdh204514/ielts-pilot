@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, BookOpen, CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, BookOpen, Check, CheckCircle2, X } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { shuffleOptions } from '../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
@@ -230,10 +231,24 @@ export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_pa
                         playKeyClick();
                         setDraftChoices((prev) => ({ ...prev, [q.qId]: oIdx }));
                       }}
-                      className={`w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
+                      className={`press-soft w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
                     >
-                      <span className="mt-0.5 px-1.5 min-w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
-                        {keycap}
+                      <span
+                        className={`mt-0.5 px-1.5 min-w-6 h-6 rounded-md text-xs font-mono font-medium inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                          (isFinal && isRight) || (status === 'retry' && isChosen && qWasRight)
+                            ? 'bg-[var(--status-success)] text-white'
+                            : (isFinal && isChosen && !isRight) || (status === 'retry' && isChosen && !qWasRight)
+                              ? 'bg-[var(--status-danger)] text-white'
+                              : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                        }`}
+                      >
+                        {(isFinal && isRight) || (status === 'retry' && isChosen && qWasRight) ? (
+                          <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                        ) : (isFinal && isChosen && !isRight) || (status === 'retry' && isChosen && !qWasRight) ? (
+                          <X className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                        ) : (
+                          keycap
+                        )}
                       </span>
                       <span className="text-[15px] leading-relaxed font-editorial-serif">
                         {opt}
@@ -243,17 +258,20 @@ export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_pa
                 })}
               </div>
 
-              {isFinal && (
+              <HydraulicCollapse
+                open={isFinal}
+                itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:${q.qId}:exp`}
+              >
                 <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
                   <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-text)]">
                     <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                     <span>证据定位解析</span>
                   </div>
-                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)] text-pretty">
                     <LookupText text={q.explanation} />
                   </p>
                 </div>
-              )}
+              </HydraulicCollapse>
             </div>
           );
         })}
@@ -313,10 +331,10 @@ export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_pa
           data-multi-question-split-desk="true"
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
         >
-          <div className="lg:col-span-7 lg:max-h-[72vh] lg:overflow-y-auto lg:pr-2">
+          <div className="lg:col-span-7 lg:max-h-[72dvh] lg:overflow-y-auto overscroll-contain lg:pr-2">
             {passageBlock}
           </div>
-          <div className="lg:col-span-5 lg:max-h-[72vh] lg:overflow-y-auto lg:pl-1">
+          <div className="lg:col-span-5 lg:max-h-[72dvh] lg:overflow-y-auto overscroll-contain lg:pl-1">
             {questionsBlock}
           </div>
         </div>

@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { navigateHash } from '../app/Router';
-import { LiquidMorphBox } from '../components/FluidMotion';
+import { HydraulicCollapse, LiquidMorphBox } from '../components/FluidMotion';
 import {
   buildFlowStepId,
   db,
@@ -653,7 +653,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
           </div>
           <div className="h-1 rounded-full bg-[var(--surface-inset)] overflow-hidden">
             <div
-              className="h-full bg-[var(--brand-primary)] transition-all"
+              className="h-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -661,7 +661,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
       </header>
 
       {/* Collapsible Content Pool & Schedule Customization Drawer (Single-Layer Card) */}
-      {poolPanelOpen && (
+      <HydraulicCollapse open={poolPanelOpen} itemKey="flow-pool-panel">
         <section
           data-content-pool-panel="true"
           className="p-5 sm:p-6 rounded-2xl surface-card space-y-5"
@@ -765,12 +765,13 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             </div>
           </div>
         </section>
-      )}
+      </HydraulicCollapse>
 
       {/* Single-Layer Hero Focus Card */}
       <LiquidMorphBox
         stageKey={focusEntry ? `focus:${focusEntry.step.stepId}` : `all-done:${mainSteps.length}`}
         direction={1}
+        animateHeight
       >
         {focusEntry && focusVisual ? (
           <section

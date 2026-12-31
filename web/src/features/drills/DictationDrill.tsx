@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Ear, EyeOff, Lightbulb } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
@@ -121,7 +122,10 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
               )}
             </button>
           )}
-          {(showPhoneticTip || locked) && (
+          <HydraulicCollapse
+            open={showPhoneticTip || locked}
+            itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:ptip`}
+          >
             <div className="border-l-2 border-[var(--border-strong)] pl-3.5 py-1 text-sm text-[var(--ink-secondary)] flex items-start gap-2 leading-relaxed">
               <Ear className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5 text-[var(--ink-secondary)]" aria-hidden="true" />
               <div>
@@ -129,7 +133,7 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
                 {drill.phoneticTip}
               </div>
             </div>
-          )}
+          </HydraulicCollapse>
         </div>
       )}
 
@@ -196,14 +200,20 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
         </button>
       </div>
 
-      {checkedStatus === 'retry' && (
+      <HydraulicCollapse
+        open={checkedStatus === 'retry'}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:retry`}
+      >
         <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] font-medium flex items-start gap-2 leading-relaxed">
           <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
           <span>标红空格拼写或词尾有误，请重听音频修正（还剩 1 次独立提交机会，暂不揭晓答案）</span>
         </div>
-      )}
+      </HydraulicCollapse>
 
-      {checkedStatus === 'solved' && (
+      <HydraulicCollapse
+        open={checkedStatus === 'solved'}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:solved`}
+      >
         <div className="border-l-2 border-[var(--status-success)] pl-4 py-1 space-y-1.5">
           <div className="text-sm font-medium text-[var(--status-success)] flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
@@ -214,9 +224,12 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
             <LookupText text={drill.speakText} />
           </div>
         </div>
-      )}
+      </HydraulicCollapse>
 
-      {checkedStatus === 'revealed' && (
+      <HydraulicCollapse
+        open={checkedStatus === 'revealed'}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:rev`}
+      >
         <div className="border-l-2 border-[var(--status-danger)] pl-4 py-1 space-y-1.5">
           <div className="text-sm font-medium text-[var(--status-danger)] flex items-start gap-1.5 leading-relaxed">
             <Lightbulb className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
@@ -232,7 +245,7 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
             <LookupText text={drill.speakText} />
           </div>
         </div>
-      )}
+      </HydraulicCollapse>
     </div>
   );
 };

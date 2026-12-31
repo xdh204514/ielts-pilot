@@ -13,6 +13,7 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import {
   addOrGetFsrsCard,
@@ -426,7 +427,7 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
 
         <div className="h-1 bg-[var(--surface-inset)]">
           <div
-            className="h-full bg-[var(--brand-primary)] transition-all"
+            className="h-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -435,7 +436,7 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
       {/* 7:5 Left-Passage / Right-Questions Split Monograph Desk on lg: >= 1024px */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 lg:items-start">
         {/* Left Pane (7 cols): Cloze Passage with [1]..[10] Slots */}
-        <div className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-5">
+        <div className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 lg:max-h-[calc(100dvh-10rem)] lg:overflow-y-auto overscroll-contain space-y-5">
           <div className="space-y-1.5 pb-4 border-b border-[var(--border-hairline)]">
             <h3 className="font-editorial-serif text-xl sm:text-[22px] font-semibold leading-snug text-[var(--ink-primary)]">
               {activePassage.title}
@@ -466,21 +467,26 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
             </div>
           )}
 
-          {!submitted && showSlotSyntaxHint && activeBlankSpec && (
-            <div
-              data-active-slot-hint="true"
-              className="border-l-2 border-[var(--brand-text)] pl-4 py-1 text-xs text-[var(--ink-secondary)] leading-relaxed"
-            >
-              <strong className="text-[var(--ink-primary)] font-semibold">
-                空格 [{activeBlank}] 句法预判：
-              </strong>
-              预期词性{' '}
-              <code className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono font-medium text-[var(--ink-primary)]">
-                {activeBlankSpec.expectedPos}
-              </code>{' '}
-              —— {activeBlankSpec.slotSyntaxHintZh}
-            </div>
-          )}
+          <HydraulicCollapse
+            open={Boolean(!submitted && showSlotSyntaxHint && activeBlankSpec)}
+            itemKey={`${activePassage.passageId}:slot_${activeBlank}`}
+          >
+            {activeBlankSpec && (
+              <div
+                data-active-slot-hint="true"
+                className="border-l-2 border-[var(--brand-text)] pl-4 py-1 text-xs text-[var(--ink-secondary)] leading-relaxed"
+              >
+                <strong className="text-[var(--ink-primary)] font-semibold">
+                  空格 [{activeBlank}] 句法预判：
+                </strong>
+                预期词性{' '}
+                <code className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono font-medium text-[var(--ink-primary)]">
+                  {activeBlankSpec.expectedPos}
+                </code>{' '}
+                —— {activeBlankSpec.slotSyntaxHintZh}
+              </div>
+            )}
+          </HydraulicCollapse>
 
           <div className="space-y-4 font-editorial-serif text-[17px] leading-[1.75] text-[var(--ink-primary)]">
             {paragraphTokens.map((tokens, pIdx) => (
@@ -539,7 +545,7 @@ export const BankedClozePlayer: React.FC<BankedClozePlayerProps> = ({
         <div
           data-banked-cloze-word-bank="true"
           data-no-lookup={!submitted ? 'true' : undefined}
-          className="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-4"
+          className="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 lg:max-h-[calc(100dvh-10rem)] lg:overflow-y-auto overscroll-contain space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
             <div className="text-[15px] font-semibold text-[var(--ink-primary)] inline-flex items-center gap-2">

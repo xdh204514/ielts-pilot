@@ -112,6 +112,11 @@ export interface LiquidMorphBoxProps {
    * outer page wrappers so ancestors of `position: sticky` sidebars never receive `overflow: hidden`.
    */
   animateHeight?: boolean;
+  /**
+   * Clip exiting ghost layers strictly inside this box while ghosts are active (without running a second
+   * nested height spring). Ideal for inner stages above static footers inside an animateHeight card shell.
+   */
+  clipExit?: boolean;
   className?: string;
   innerClassName?: string;
   children?: React.ReactNode;
@@ -201,6 +206,9 @@ class LiquidMorphBoxAnimated extends React.Component<LiquidMorphBoxProps> {
     }
     this.ghosts.add(ghost);
     shell.appendChild(ghost);
+    if (this.props.clipExit && !this.props.animateHeight) {
+      this.syncShellStyle();
+    }
 
     if (canAnimate(ghost)) {
       const anim = ghost.animate(
@@ -265,7 +273,13 @@ class LiquidMorphBoxAnimated extends React.Component<LiquidMorphBoxProps> {
 
   private syncShellStyle(): void {
     const shell = this.shellRef.current;
-    if (!shell || !this.props.animateHeight) return;
+    if (!shell) return;
+    if (!this.props.animateHeight) {
+      if (this.props.clipExit) {
+        shell.style.overflow = this.ghosts.size > 0 ? 'hidden' : '';
+      }
+      return;
+    }
     if (!this.spring.settled) {
       shell.style.height = `${this.spring.x.toFixed(1)}px`;
       shell.style.overflow = 'hidden';
@@ -337,8 +351,7 @@ export function SpringUnderlineTabs<T extends string = string>({
     const bar = barRef.current;
     const s = springs.current;
     if (!bar || !s) return;
-    bar.style.transform = `translate3d(${s.l.x.toFixed(1)}px, 0, 0)`;
-    bar.style.width = `${Math.max(0, s.w.x).toFixed(1)}px`;
+    bar.style.transform = `translate3d(${s.l.x.toFixed(1)}px, 0, 0) scaleX(${Math.max(0, s.w.x).toFixed(2)})`;
   };
   if (!springs.current) {
     springs.current = {
@@ -406,6 +419,7 @@ export function SpringUnderlineTabs<T extends string = string>({
                 btnRefs.current[idx] = el;
               }}
               type="button"
+              data-no-press-scale="true"
               role="tab"
               aria-selected={active}
               aria-label={it.ariaLabel}
@@ -435,10 +449,101 @@ export function SpringUnderlineTabs<T extends string = string>({
         <div
           ref={barRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 bottom-0 h-[2px] rounded-full bg-[var(--brand-primary)] dark:bg-[var(--brand-text)]"
-          style={{ width: 0 }}
+          className="pointer-events-none absolute left-0 bottom-0 h-[2px] w-px origin-left bg-[var(--brand-primary)] dark:bg-[var(--brand-text)]"
+          style={{ transform: 'translate3d(0, 0, 0) scaleX(0)' }}
         />
       </div>
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* FluidModalShell (accessible enter/exit modal & right-drawer shell) */
+/* ------------------------------------------------------------------ */
+
+export interface FluidModalShellProps {
+  open: boolean;
+  onClose?: () => void;
+  variant?: 'dialog' | 'drawer-right';
+  ariaLabel?: string;
+  ariaLabelledBy?: string;
+  zIndexClass?: string;
+  overlayClassName?: string;
+  backdropClassName?: string;
+  panelClassName?: string;
+  dataAttrs?: DataAttrs;
+  exitMs?: number;
+  closeOnBackdrop?: boolean;
+  children?: React.ReactNode;
+}
+
+export const FluidModalShell: React.FC<FluidModalShellProps> = ({
+  open,
+  onClose,
+  variant = 'dialog',
+  ariaLabel,
+  ariaLabelledBy,
+  zIndexClass = 'z-50',
+  overlayClassName,
+  backdropClassName = 'bg-zinc-950/55 backdrop-blur-xs',
+  panelClassName = '',
+  dataAttrs,
+  exitMs = 175,
+  closeOnBackdrop = true,
+  children,
+}) => {
+  const { mounted, shown } = useDelayedPresence(open, exitMs);
+
+  useEffect(() => {
+    if (!open || !onClose) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
+  if (!mounted) return null;
+
+  const isDrawer = variant === 'drawer-right';
+  const defaultOverlay = isDrawer
+    ? `fixed inset-0 ${zIndexClass} flex justify-end`
+    : `fixed inset-0 ${zIndexClass} flex items-center justify-center p-3 sm:p-5 overflow-y-auto overscroll-contain`;
+  const closedTransform = isDrawer
+    ? 'translate3d(28px, 0, 0)'
+    : 'translate3d(0, 8px, 0) scale(0.975)';
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
+      data-state={shown ? 'open' : 'closed'}
+      className={overlayClassName ?? defaultOverlay}
+      style={{ pointerEvents: shown ? undefined : 'none' }}
+      {...toDataProps(dataAttrs)}
+    >
+      <div
+        aria-hidden="true"
+        onClick={closeOnBackdrop ? onClose : undefined}
+        className={`fixed inset-0 ${backdropClassName}`}
+        style={{
+          opacity: shown ? 1 : 0,
+          transition: `opacity ${exitMs}ms ${FLUID_EASE}`,
+        }}
+      />
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className={`relative z-10 overscroll-contain ${panelClassName}`}
+        style={{
+          opacity: shown ? 1 : 0,
+          transform: shown ? 'none' : closedTransform,
+          transition: `opacity ${exitMs}ms ${FLUID_EASE}, transform ${exitMs}ms ${FLUID_EASE}`,
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+};

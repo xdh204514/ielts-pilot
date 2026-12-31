@@ -14,7 +14,7 @@ import {
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { db, hydrateProfileV9Defaults } from '../db/db';
 import { AiEngineBadge } from './AiEngineBadge';
-import { HydraulicCollapse } from './FluidMotion';
+import { HydraulicCollapse, useLazyModalMount } from './FluidMotion';
 import { LookupText } from './LookupText';
 import { playPronunciation } from '../engine/audioEngine';
 import { useAiCapabilityStatus } from '../hooks/useAiCapabilityStatus';
@@ -151,6 +151,7 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
   const [turns, setTurns] = useState<EphemeralTurn[]>([]);
   const [fallbackState, setFallbackState] = useState<TutorFallbackState>(null);
   const [quickAuthOpen, setQuickAuthOpen] = useState(false);
+  const quickAuthMounted = useLazyModalMount(quickAuthOpen);
 
   const aiStatus = useAiCapabilityStatus();
 
@@ -573,7 +574,7 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
         </div>
       </HydraulicCollapse>
 
-      {quickAuthOpen && (
+      {quickAuthMounted && (
         <Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={quickAuthOpen}

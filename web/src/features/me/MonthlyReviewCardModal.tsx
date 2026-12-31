@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Download, Image as ImageIcon, X } from 'lucide-react';
+import { FluidModalShell } from '../../components/FluidMotion';
 import { db } from '../../db/db';
 import {
   buildMonthlyReviewSummary,
@@ -11,6 +12,7 @@ import {
 import type { UserProfileRecord } from '../../types/pack';
 
 interface MonthlyReviewCardModalProps {
+  open?: boolean;
   profile?: UserProfileRecord;
   streakDays: number;
   onClose: () => void;
@@ -18,6 +20,7 @@ interface MonthlyReviewCardModalProps {
 }
 
 export const MonthlyReviewCardModal: React.FC<MonthlyReviewCardModalProps> = ({
+  open = true,
   profile,
   streakDays,
   onClose,
@@ -75,15 +78,16 @@ export const MonthlyReviewCardModal: React.FC<MonthlyReviewCardModalProps> = ({
   };
 
   return (
-    <div
-      data-monthly-review-modal="true"
-      onClick={onClose}
-      className="fixed inset-0 z-[120] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+    <FluidModalShell
+      open={open}
+      onClose={onClose}
+      ariaLabel="月度成长复盘存图卡"
+      zIndexClass="z-[120]"
+      backdropClassName="bg-black/60 backdrop-blur-xs"
+      panelClassName="surface-popover w-full max-w-2xl rounded-2xl overflow-hidden my-auto"
+      dataAttrs={{ 'data-monthly-review-modal': 'true' }}
     >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="surface-popover w-full max-w-2xl rounded-2xl overflow-hidden animate-fade-up"
-      >
+      <div>
         <div className="px-5 py-4 border-b border-[var(--border-hairline)] flex items-center justify-between gap-3">
           <div className="space-y-0.5">
             <div className="text-[15px] sm:text-base font-semibold text-[var(--ink-primary)] flex flex-wrap items-center gap-2">
@@ -111,7 +115,7 @@ export const MonthlyReviewCardModal: React.FC<MonthlyReviewCardModalProps> = ({
           </button>
         </div>
 
-        <div className="p-5 bg-[var(--surface-inset)] flex justify-center max-h-[65vh] overflow-y-auto">
+        <div className="p-5 bg-[var(--surface-inset)] flex justify-center max-h-[65dvh] overflow-y-auto overscroll-contain">
           <img
             src={svgDataUri}
             alt={`${summary.monthLabel} 英语成长复盘卡`}
@@ -147,6 +151,6 @@ export const MonthlyReviewCardModal: React.FC<MonthlyReviewCardModalProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </FluidModalShell>
   );
 };

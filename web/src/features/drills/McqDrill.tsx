@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, BookOpen, CheckCircle2, FileText } from 'lucide-react';
+import { AlertTriangle, BookOpen, Check, CheckCircle2, ChevronDown, FileText, X } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
@@ -307,10 +308,24 @@ export const McqDrill: React.FC<McqDrillProps> = ({
                           playKeyClick();
                           setSingleChoices((prev) => ({ ...prev, [qIdx]: oIdx }));
                         }}
-                        className={`w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
+                        className={`press-soft w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
                       >
-                        <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
-                          {OPTION_KEYS[oIdx] || oIdx + 1}
+                        <span
+                          className={`mt-0.5 w-6 h-6 rounded-md text-xs font-mono font-medium inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                            (isFinal && isRight) || (status === 'retry' && isChosen && wasRight)
+                              ? 'bg-[var(--status-success)] text-white'
+                              : (isFinal && isChosen && !isRight) || (status === 'retry' && isChosen && !wasRight)
+                                ? 'bg-[var(--status-danger)] text-white'
+                                : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                          }`}
+                        >
+                          {(isFinal && isRight) || (status === 'retry' && isChosen && wasRight) ? (
+                            <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                          ) : (isFinal && isChosen && !isRight) || (status === 'retry' && isChosen && !wasRight) ? (
+                            <X className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                          ) : (
+                            OPTION_KEYS[oIdx] || oIdx + 1
+                          )}
                         </span>
                         <span className="text-[15px] leading-relaxed font-editorial-serif">
                           {opt}
@@ -320,42 +335,52 @@ export const McqDrill: React.FC<McqDrillProps> = ({
                   })}
                 </div>
 
-                {(status === 'retry' || isFinal) &&
-                  picked !== undefined &&
-                  picked !== q.displayCorrectIndex &&
-                  (() => {
-                    const rawPickedIdx = q.rawIndices[picked];
-                    const matchedDiag = (q.distractorDiagnoses || []).find(
-                      (d) => d.optionIndex === rawPickedIdx
-                    );
-                    if (!matchedDiag) return null;
-                    return (
-                      <div
-                        data-mcq-option-diagnosis={qIdx}
-                        className="mt-3 border-l-2 border-[var(--status-danger)] pl-4 py-1 space-y-1"
-                      >
-                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-danger)]">
-                          <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                          <span>错选干扰项病因诊断</span>
+                {(() => {
+                  const rawPickedIdx = picked !== undefined ? q.rawIndices[picked] : undefined;
+                  const matchedDiag =
+                    (status === 'retry' || isFinal) &&
+                    picked !== undefined &&
+                    picked !== q.displayCorrectIndex &&
+                    rawPickedIdx !== undefined
+                      ? (q.distractorDiagnoses || []).find((d) => d.optionIndex === rawPickedIdx)
+                      : undefined;
+                  return (
+                    <HydraulicCollapse
+                      open={Boolean(matchedDiag)}
+                      itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:q${qIdx}:diag`}
+                    >
+                      {matchedDiag && (
+                        <div
+                          data-mcq-option-diagnosis={qIdx}
+                          className="mt-3 border-l-2 border-[var(--status-danger)] pl-4 py-1 space-y-1"
+                        >
+                          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-danger)]">
+                            <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                            <span>错选干扰项病因诊断</span>
+                          </div>
+                          <p className="text-sm leading-relaxed text-[var(--ink-primary)] text-pretty">
+                            <LookupText text={matchedDiag.diagnosisZh} />
+                          </p>
                         </div>
-                        <p className="text-sm leading-relaxed text-[var(--ink-primary)]">
-                          <LookupText text={matchedDiag.diagnosisZh} />
-                        </p>
-                      </div>
-                    );
-                  })()}
+                      )}
+                    </HydraulicCollapse>
+                  );
+                })()}
 
-                {isFinal && (
+                <HydraulicCollapse
+                  open={isFinal}
+                  itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:q${qIdx}:exp`}
+                >
                   <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
                     <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-text)]">
                       <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                       <span>证据定位解析</span>
                     </div>
-                    <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    <p className="text-sm leading-relaxed text-[var(--ink-secondary)] text-pretty">
                       <LookupText text={q.explanation} />
                     </p>
                   </div>
-                )}
+                </HydraulicCollapse>
               </div>
             );
           })}
@@ -407,10 +432,24 @@ export const McqDrill: React.FC<McqDrillProps> = ({
                         return [...prev, oIdx];
                       });
                     }}
-                    className={`w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
+                    className={`press-soft w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
                   >
-                    <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
-                      {OPTION_KEYS[oIdx] || oIdx + 1}
+                    <span
+                      className={`mt-0.5 w-6 h-6 rounded-md text-xs font-mono font-medium inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                        isFinal && isRight
+                          ? 'bg-[var(--status-success)] text-white'
+                          : isFinal && isChosen && !isRight
+                            ? 'bg-[var(--status-danger)] text-white'
+                            : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                      }`}
+                    >
+                      {isFinal && isRight ? (
+                        <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                      ) : isFinal && isChosen && !isRight ? (
+                        <X className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                      ) : (
+                        OPTION_KEYS[oIdx] || oIdx + 1
+                      )}
                     </span>
                     <span className="text-[15px] leading-relaxed font-editorial-serif">
                       {opt}
@@ -420,7 +459,10 @@ export const McqDrill: React.FC<McqDrillProps> = ({
               })}
             </div>
 
-            {status === 'retry' && (
+            <HydraulicCollapse
+              open={status === 'retry'}
+              itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:multi_retry`}
+            >
               <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] flex items-start gap-2">
                 <AlertTriangle
                   className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]"
@@ -430,40 +472,54 @@ export const McqDrill: React.FC<McqDrillProps> = ({
                   多选组合未全对（暂不揭晓正确项），请重听对话排除转折否定干扰项。
                 </span>
               </div>
-            )}
-            {isFinal && drill.explanation && (
-              <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-text)]">
-                  <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                  <span>证据定位解析</span>
+            </HydraulicCollapse>
+            <HydraulicCollapse
+              open={Boolean(isFinal && drill.explanation)}
+              itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:multi_exp`}
+            >
+              {drill.explanation && (
+                <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-text)]">
+                    <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                    <span>证据定位解析</span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)] text-pretty">
+                    <LookupText text={drill.explanation} />
+                  </p>
                 </div>
-                <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  <LookupText text={drill.explanation} />
-                </p>
-              </div>
-            )}
+              )}
+            </HydraulicCollapse>
           </div>
         )
       )}
 
-      {isFinal && drill.audioScript && (
-        <details className="pt-4 border-t border-[var(--border-hairline)]">
-          <summary className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer select-none">
-            <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-            <span>查看对话录音原文（核对转折与同义改写）</span>
-          </summary>
-          <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2 font-editorial-serif text-[15.5px] leading-[1.7] text-[var(--ink-primary)]">
-            {drill.audioScript.map((line, i) => (
-              <p key={i}>
-                <strong className="font-sans text-xs font-mono font-semibold text-[var(--ink-secondary)] mr-2">
-                  Speaker {line.speaker}:
-                </strong>
-                <LookupText text={line.text} />
-              </p>
-            ))}
-          </div>
-        </details>
-      )}
+      <HydraulicCollapse
+        open={Boolean(isFinal && drill.audioScript)}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:script`}
+      >
+        {drill.audioScript && (
+          <details className="group pt-4 border-t border-[var(--border-hairline)]">
+            <summary className="list-none inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer select-none [&::-webkit-details-marker]:hidden">
+              <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>查看对话录音原文（核对转折与同义改写）</span>
+              <ChevronDown
+                className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform duration-[230ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2 font-editorial-serif text-[15.5px] leading-[1.7] text-[var(--ink-primary)]">
+              {drill.audioScript.map((line, i) => (
+                <p key={i}>
+                  <strong className="font-sans text-xs font-mono font-semibold text-[var(--ink-secondary)] mr-2">
+                    Speaker {line.speaker}:
+                  </strong>
+                  <LookupText text={line.text} />
+                </p>
+              ))}
+            </div>
+          </details>
+        )}
+      </HydraulicCollapse>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div>

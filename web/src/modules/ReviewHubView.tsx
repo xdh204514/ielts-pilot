@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   AlertCircle,
@@ -13,7 +13,7 @@ import {
   type DeckCardTypeParam,
   type ReviewSectionId,
 } from '../app/Router';
-import { LiquidMorphBox, OpticalClipTabs } from '../components/FluidMotion';
+import { LiquidMorphBox, OpticalClipTabs, useLazyModalMount } from '../components/FluidMotion';
 import { db, hydrateProfileV9Defaults } from '../db/db';
 import type { BenchmarkTrackId, UserProfileRecord } from '../types/pack';
 
@@ -83,6 +83,16 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
   onNotify = NOOP,
 }) => {
   const [localReflowOpen, setLocalReflowOpen] = useState(false);
+  const localReflowMounted = useLazyModalMount(localReflowOpen);
+  const prevTabIdxRef = useRef(-1);
+  const tabDirRef = useRef<1 | -1 | 0>(0);
+  const currentTabIdx = REVIEW_TABS.findIndex((t) => t.id === section);
+  if (prevTabIdxRef.current !== currentTabIdx) {
+    tabDirRef.current =
+      prevTabIdxRef.current < 0 ? 0 : currentTabIdx > prevTabIdxRef.current ? 1 : -1;
+    prevTabIdxRef.current = currentTabIdx;
+  }
+  const tabDir = tabDirRef.current;
 
   const hydratedProfile = hydrateProfileV9Defaults(profile);
   const resolvedTrackId: BenchmarkTrackId =
@@ -143,8 +153,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
           </p>
         </div>
 
-        <div className="overflow-x-auto">
-          <OpticalClipTabs
+        <OpticalClipTabs
             items={REVIEW_TABS.map((t) => {
               const TabIcon = t.Icon;
               return {
@@ -199,10 +208,9 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
             variant="elevated-card"
             ariaLabel="复习库分区"
           />
-        </div>
       </header>
 
-      <LiquidMorphBox stageKey={section} direction={0}>
+      <LiquidMorphBox stageKey={section} direction={tabDir}>
         <div className="space-y-6">
 
       {section === 'due' && (
@@ -291,7 +299,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
             />
           </Suspense>
 
-          {!onOpenCambridgeModal && localReflowOpen && (
+          {!onOpenCambridgeModal && localReflowMounted && (
             <Suspense fallback={null}>
               <ExamReflowModal
                 open={localReflowOpen}

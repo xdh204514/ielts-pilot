@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, CheckCircle2, EyeOff, Headphones, Volume2 } from 'lucide-react';
+import { AlertTriangle, Check, CheckCircle2, EyeOff, Headphones, Volume2, X } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
 import {
   loadLessonAudioSprite,
@@ -311,19 +312,36 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
                         playKeyClick();
                         setPicks((prev) => ({ ...prev, [idx]: side }));
                       }}
-                      className={`min-h-[56px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
+                      className={`press-soft min-h-[56px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
                     >
-                      <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
-                        {side === 0 ? 'A' : 'B'}
+                      <span
+                        className={`mt-0.5 w-6 h-6 rounded-md text-xs font-mono font-medium inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                          (isFinal && isRightSide) || (status === 'retry' && isChosen && wasRight)
+                            ? 'bg-[var(--status-success)] text-white'
+                            : (isFinal && isChosen && !isRightSide) || (status === 'retry' && isChosen && !wasRight)
+                              ? 'bg-[var(--status-danger)] text-white'
+                              : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                        }`}
+                      >
+                        {(isFinal && isRightSide) || (status === 'retry' && isChosen && wasRight) ? (
+                          <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                        ) : (isFinal && isChosen && !isRightSide) || (status === 'retry' && isChosen && !wasRight) ? (
+                          <X className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                        ) : (
+                          side === 0 ? 'A' : 'B'
+                        )}
                       </span>
                       <div className="space-y-0.5">
                         <div className="font-editorial-serif text-[17px] font-semibold leading-snug">
                           {word}
                         </div>
                         <div className="font-mono text-xs text-[var(--ink-muted)]">{ipa}</div>
-                        {isFinal && zh && (
-                          <div className="text-xs text-[var(--ink-secondary)] pt-0.5">{zh}</div>
-                        )}
+                        <HydraulicCollapse
+                          open={Boolean(isFinal && zh)}
+                          itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:mp${idx}_${side}`}
+                        >
+                          {zh && <div className="text-xs text-[var(--ink-secondary)] pt-0.5">{zh}</div>}
+                        </HydraulicCollapse>
                       </div>
                     </button>
                   );

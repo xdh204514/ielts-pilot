@@ -10,6 +10,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { HydraulicCollapse, useLazyModalMount } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { playPronunciation } from '../../engine/audioEngine';
 import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
@@ -48,6 +49,7 @@ export const MicroSentenceComposeDrill: React.FC<
   const [aiEval, setAiEval] = useState<AiSentenceEvalResult | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
   const [authSheetOpen, setAuthSheetOpen] = useState(false);
+  const authSheetMounted = useLazyModalMount(authSheetOpen);
 
   useEffect(() => {
     setInput('');
@@ -279,17 +281,25 @@ export const MicroSentenceComposeDrill: React.FC<
             </div>
           )}
 
-          {showSkeleton && drill.keySkeleton && !isFinal && (
-            <div
-              data-compose-skeleton-body="true"
-              className="border-l-2 border-[var(--brand-text)] pl-3.5 py-1 text-sm text-[var(--ink-secondary)]"
-            >
-              <strong className="text-[var(--ink-primary)] font-medium">推荐骨架：</strong>
-              <span className="font-editorial-serif text-[15.5px] ml-1">{drill.keySkeleton}</span>
-            </div>
-          )}
+          <HydraulicCollapse
+            open={Boolean(showSkeleton && drill.keySkeleton && !isFinal)}
+            itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:skel`}
+          >
+            {drill.keySkeleton && (
+              <div
+                data-compose-skeleton-body="true"
+                className="border-l-2 border-[var(--brand-text)] pl-3.5 py-1 text-sm text-[var(--ink-secondary)]"
+              >
+                <strong className="text-[var(--ink-primary)] font-medium">推荐骨架：</strong>
+                <span className="font-editorial-serif text-[15.5px] ml-1">{drill.keySkeleton}</span>
+              </div>
+            )}
+          </HydraulicCollapse>
 
-          {showKeywords && drill.hintKeywords.length > 0 && !isFinal && (
+          <HydraulicCollapse
+            open={Boolean(showKeywords && drill.hintKeywords.length > 0 && !isFinal)}
+            itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:kws`}
+          >
             <div
               data-compose-keywords-body="true"
               className="flex flex-wrap items-center gap-1.5 pt-0.5"
@@ -303,7 +313,7 @@ export const MicroSentenceComposeDrill: React.FC<
                 </span>
               ))}
             </div>
-          )}
+          </HydraulicCollapse>
         </div>
       )}
 
@@ -348,20 +358,28 @@ export const MicroSentenceComposeDrill: React.FC<
         </div>
       )}
 
-      {status === 'retry' && evalRes && (
-        <div
-          data-compose-retry-feedback="true"
-          className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 space-y-1 text-sm leading-relaxed"
-        >
-          <div className="inline-flex items-center gap-1.5 font-semibold text-[var(--status-warning)]">
-            <AlertTriangle className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-            <span>{evalRes.label}</span>
+      <HydraulicCollapse
+        open={Boolean(status === 'retry' && evalRes)}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:retry`}
+      >
+        {evalRes && (
+          <div
+            data-compose-retry-feedback="true"
+            className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 space-y-1 text-sm leading-relaxed"
+          >
+            <div className="inline-flex items-center gap-1.5 font-semibold text-[var(--status-warning)]">
+              <AlertTriangle className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              <span>{evalRes.label}</span>
+            </div>
+            <p className="text-[var(--ink-secondary)]">{evalRes.summary}</p>
           </div>
-          <p className="text-[var(--ink-secondary)]">{evalRes.summary}</p>
-        </div>
-      )}
+        )}
+      </HydraulicCollapse>
 
-      {isFinal && (
+      <HydraulicCollapse
+        open={isFinal}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:final`}
+      >
         <div
           data-compose-final="true"
           className="pt-4 border-t border-[var(--border-hairline)] space-y-4"
@@ -454,28 +472,33 @@ export const MicroSentenceComposeDrill: React.FC<
                 <p className="text-xs text-[var(--status-danger)]">{aiError}</p>
               )}
 
-              {aiEval && (
-                <div
-                  data-compose-ai-result="true"
-                  className="border-l-2 border-[var(--ai-accent)] pl-4 py-1 space-y-1.5 text-sm text-[var(--ink-secondary)]"
-                >
-                  <div className="text-xs font-semibold text-[var(--ai-accent)]">
-                    AI 深度润色反馈（{aiEval.sourceLabel}）
+              <HydraulicCollapse
+                open={Boolean(aiEval)}
+                itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:ai`}
+              >
+                {aiEval && (
+                  <div
+                    data-compose-ai-result="true"
+                    className="border-l-2 border-[var(--ai-accent)] pl-4 py-1 space-y-1.5 text-sm text-[var(--ink-secondary)]"
+                  >
+                    <div className="text-xs font-semibold text-[var(--ai-accent)]">
+                      AI 深度润色反馈（{aiEval.sourceLabel}）
+                    </div>
+                    <p className="text-[var(--ink-primary)] text-pretty">{aiEval.feedbackZh}</p>
+                    {aiEval.correctedEn && (
+                      <p className="font-editorial-serif text-[15.5px] text-[var(--ink-primary)]">
+                        润色建议句：<LookupText text={aiEval.correctedEn} />
+                      </p>
+                    )}
                   </div>
-                  <p className="text-[var(--ink-primary)]">{aiEval.feedbackZh}</p>
-                  {aiEval.correctedEn && (
-                    <p className="font-editorial-serif text-[15.5px] text-[var(--ink-primary)]">
-                      润色建议句：<LookupText text={aiEval.correctedEn} />
-                    </p>
-                  )}
-                </div>
-              )}
+                )}
+              </HydraulicCollapse>
             </div>
           )}
         </div>
-      )}
+      </HydraulicCollapse>
 
-      {authSheetOpen && (
+      {authSheetMounted && (
         <Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={authSheetOpen}

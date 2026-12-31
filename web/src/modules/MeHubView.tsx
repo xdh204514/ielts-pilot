@@ -24,7 +24,7 @@ import {
   type MeSectionId,
   type MeTabId,
 } from '../app/Router';
-import { LiquidMorphBox, OpticalClipTabs } from '../components/FluidMotion';
+import { LiquidMorphBox, OpticalClipTabs, useLazyModalMount } from '../components/FluidMotion';
 import { AiEngineBadge } from '../components/AiEngineBadge';
 import {
   db,
@@ -160,6 +160,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
   const recent28Keys = useMemo(() => getRecentDayKeys(28), []);
   const todayKey = getStudyDayKey();
   const [showMonthlyCard, setShowMonthlyCard] = useState(false);
+  const monthlyCardMounted = useLazyModalMount(showMonthlyCard);
 
   const byokDetailsRef = useRef<HTMLDetailsElement | null>(null);
   const backupDetailsRef = useRef<HTMLDetailsElement | null>(null);
@@ -257,6 +258,17 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
     navigateHash(buildMeHash(nextTab));
   };
 
+  const prevTabIdxRef = useRef(-1);
+  const tabDirRef = useRef<1 | -1 | 0>(0);
+  const ME_TAB_ORDER: readonly MeTabId[] = ['overview', 'account', 'preferences', 'guide'];
+  const currentTabIdx = ME_TAB_ORDER.indexOf(activeTab);
+  if (prevTabIdxRef.current !== currentTabIdx) {
+    tabDirRef.current =
+      prevTabIdxRef.current < 0 ? 0 : currentTabIdx > prevTabIdxRef.current ? 1 : -1;
+    prevTabIdxRef.current = currentTabIdx;
+  }
+  const tabDir = tabDirRef.current;
+
   const showAccountBackupDot = !aiStatus.isCloudLoggedIn && backupOverdue;
 
   return (
@@ -304,7 +316,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
         </div>
       </header>
 
-      <LiquidMorphBox stageKey={activeTab} direction={0}>
+      <LiquidMorphBox stageKey={activeTab} direction={tabDir}>
         <div className="space-y-6">
 
       {/* Tab 1 · 成长总览 (#/me/overview) */}
@@ -505,9 +517,10 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
           {/* 5. 30-Day Mistake Decay Radar & Local Plan Refresh */}
           <CoachReviewPanel onPlanUpdated={onPlanUpdated} onNotify={onNotify} />
 
-          {showMonthlyCard && (
+          {monthlyCardMounted && (
             <Suspense fallback={null}>
               <MonthlyReviewCardModal
+                open={showMonthlyCard}
                 profile={profile}
                 streakDays={streakDays}
                 onClose={() => setShowMonthlyCard(false)}
@@ -551,7 +564,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               <span className="inline-flex items-center gap-2.5 shrink-0">
                 <AiEngineBadge status={aiStatus} compact />
                 <ChevronDown
-                  className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
+                  className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform duration-[230ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180 shrink-0"
                   aria-hidden="true"
                 />
               </span>

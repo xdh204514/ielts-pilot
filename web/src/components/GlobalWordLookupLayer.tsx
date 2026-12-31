@@ -758,7 +758,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
             }
             className={`w-full ${
               result?.usageInfo ? 'sm:w-[460px]' : 'sm:w-[368px]'
-            } max-h-[86vh] flex flex-col sm:fixed rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border-t sm:border border-[var(--border-strong)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] overflow-hidden`}
+            } max-h-[86dvh] flex flex-col sm:fixed rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border-t sm:border border-[var(--border-strong)] shadow-[var(--shadow-popover)] text-[var(--ink-primary)] overflow-hidden`}
           >
             {/* 1. Word Header: Editorial Serif Headword + IPA + POS/CEFR + Audio */}
             <div className="p-5 pb-3.5 border-b border-[var(--border-hairline)] space-y-3 shrink-0">
@@ -833,7 +833,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                       onEnd: () => setPlayingSpeed((cur) => (cur === 'normal' ? null : cur)),
                     });
                   }}
-                  className={`px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5 transition ${
+                  className={`min-w-[100px] justify-center px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5 transition ${
                     playingSpeed === 'normal'
                       ? 'bg-[var(--brand-primary)] text-white'
                       : 'bg-[var(--surface-inset)] hover:bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
@@ -874,7 +874,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
             </div>
 
             {/* Scrollable Body */}
-            <div className="p-5 py-4 overflow-y-auto space-y-3.5 flex-1">
+            <div className="p-5 py-4 overflow-y-auto overscroll-contain space-y-3.5 flex-1">
               {loading ? (
                 <div className="py-3 text-xs text-[var(--ink-muted)]">正在检索本地离线词典...</div>
               ) : result ? (

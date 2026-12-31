@@ -88,7 +88,7 @@ export const ParaphraseDrill: React.FC<DrillComponentProps<'paraphrase_reflex'>>
                   setSelectedStemIdx(idx);
                   playPronunciation({ text: p.stem, rate: 1.0, accent: 'en-GB' });
                 }}
-                className={`w-full min-h-[46px] px-4 py-2.5 rounded-[10px] border text-left transition active:scale-[0.99] ${
+                className={`press-soft w-full min-h-[46px] px-4 py-2.5 rounded-[10px] border text-left transition-colors duration-150 ${
                   done
                     ? 'border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--status-success)] opacity-75'
                     : active
@@ -142,7 +142,7 @@ export const ParaphraseDrill: React.FC<DrillComponentProps<'paraphrase_reflex'>>
                     window.setTimeout(() => setWrongRightIdx(null), 320);
                   }
                 }}
-                className={`w-full min-h-[46px] px-4 py-2.5 rounded-[10px] border text-left transition active:scale-[0.99] ${
+                className={`press-soft w-full min-h-[46px] px-4 py-2.5 rounded-[10px] border text-left transition-colors duration-150 ${
                   done
                     ? 'border-[var(--border-hairline)] bg-[var(--surface-inset)] text-[var(--status-success)] opacity-75'
                     : wrong

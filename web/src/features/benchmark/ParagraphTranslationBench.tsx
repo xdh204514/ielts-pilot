@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { AiEngineBadge } from '../../components/AiEngineBadge';
+import { HydraulicCollapse, useLazyModalMount } from '../../components/FluidMotion';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -363,6 +364,7 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
   const [reflowedAtomIds, setReflowedAtomIds] = useState<string[]>([]);
   const [enrolledKeys, setEnrolledKeys] = useState<Set<string>>(() => new Set());
   const [quickAuthOpen, setQuickAuthOpen] = useState(false);
+  const quickAuthMounted = useLazyModalMount(quickAuthOpen);
 
   const aiStatus = useAiCapabilityStatus();
 
@@ -654,7 +656,10 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
             )}
           </button>
 
-          {showVocabScaffold && (
+          <HydraulicCollapse
+            open={showVocabScaffold}
+            itemKey={`${activePrompt.translationId}:vocab`}
+          >
             <div
               data-vocab-scaffold-panel="true"
               className="pt-3 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs"
@@ -677,7 +682,7 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
                       data-enroll-trans-chunk={idx}
                       disabled={enrolled}
                       onClick={() => void handleEnrollScaffoldChunk(item.phrase, item.zh, idx)}
-                      className="min-h-[34px] px-2.5 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium shrink-0 inline-flex items-center gap-1 disabled:opacity-60 transition"
+                      className="min-h-[34px] min-w-[72px] justify-center px-2.5 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium shrink-0 inline-flex items-center gap-1 disabled:opacity-60 transition"
                     >
                       {enrolled ? (
                         <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
@@ -690,7 +695,7 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
                 );
               })}
             </div>
-          )}
+          </HydraulicCollapse>
         </div>
 
         {/* Full-Paragraph English Input Box */}
@@ -1101,7 +1106,7 @@ export const ParagraphTranslationBench: React.FC<ParagraphTranslationBenchProps>
         );
       })()}
 
-      {quickAuthOpen && (
+      {quickAuthMounted && (
         <Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={quickAuthOpen}

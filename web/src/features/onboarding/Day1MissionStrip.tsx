@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Check, Circle, Cloud, Compass, Sparkles, X } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { useLazyModalMount } from '../../components/FluidMotion';
 import {
   hasEverUsedWordLookup,
   WORD_LOOKUP_USED_EVENT,
@@ -71,6 +72,7 @@ export const Day1MissionStrip: React.FC<Day1MissionStripProps> = ({
     safeReadFlag(GUIDE_VISITED_STORAGE_KEY)
   );
   const [fallbackAuthOpen, setFallbackAuthOpen] = useState(false);
+  const fallbackAuthMounted = useLazyModalMount(fallbackAuthOpen);
 
   const syncFromStorage = useCallback(() => {
     setDismissed(safeReadFlag(DAY1_MISSION_DISMISSED_KEY));
@@ -324,7 +326,7 @@ export const Day1MissionStrip: React.FC<Day1MissionStripProps> = ({
         </li>
       </ul>
 
-      {fallbackAuthOpen && (
+      {fallbackAuthMounted && (
         <React.Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={fallbackAuthOpen}

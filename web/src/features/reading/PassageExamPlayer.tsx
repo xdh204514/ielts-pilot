@@ -4,13 +4,16 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpenCheck,
+  Check,
   CheckCircle2,
   Clock,
   ListOrdered,
   RotateCcw,
+  X,
   XCircle,
 } from 'lucide-react';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import {
   buildFlowStepId,
@@ -779,23 +782,25 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
 
   const questionsSection = (
     <>
-      {submission && (
-        <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[var(--ink-primary)]">
-            <BookOpenCheck
-              className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
-              aria-hidden="true"
-            />
-            <span>
-              交卷成绩：{submission.correctCount} / {submission.totalCount}（正确率{' '}
-              {submission.accuracyPct}%）
-            </span>
+      <HydraulicCollapse open={Boolean(submission)} itemKey={`${passage.passageId}:summary`}>
+        {submission && (
+          <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[var(--ink-primary)] tabular-nums">
+              <BookOpenCheck
+                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                交卷成绩：{submission.correctCount} / {submission.totalCount}（正确率{' '}
+                {submission.accuracyPct}%）
+              </span>
+            </div>
+            <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+              点击下方任意题目即可在原文高亮对应证据句，并可展开讲解分析同义改写与干扰项。
+            </p>
           </div>
-          <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
-            点击下方任意题目即可在原文高亮对应证据句，并可展开讲解分析同义改写与干扰项。
-          </p>
-        </div>
-      )}
+        )}
+      </HydraulicCollapse>
 
       {/* Headings Reference List for Full 800w Passages with passage-wide List of Headings */}
       {passage.headingsBank && passage.headingsBank.length > 0 && (
@@ -912,10 +917,24 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
                         type="button"
                         disabled={Boolean(submission)}
                         onClick={() => setAnswers((prev) => ({ ...prev, [q.questionId]: opt }))}
-                        className={`w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left flex items-center gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
+                        className={`press-soft w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left flex items-center gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
                       >
-                        <span className="px-1.5 min-w-6 h-6 rounded-md bg-[var(--surface-inset)] font-mono text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
-                          {keycap}
+                        <span
+                          className={`px-1.5 min-w-6 h-6 rounded-md font-mono text-xs font-medium inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                            submission && isExpected
+                              ? 'bg-[var(--status-success)] text-white'
+                              : submission && selected && !isExpected
+                                ? 'bg-[var(--status-danger)] text-white'
+                                : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                          }`}
+                        >
+                          {submission && isExpected ? (
+                            <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                          ) : submission && selected && !isExpected ? (
+                            <X className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                          ) : (
+                            keycap
+                          )}
                         </span>
                         <span className="text-[15px] font-editorial-serif font-medium">{opt}</span>
                       </button>
@@ -1031,10 +1050,24 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
                         onClick={() =>
                           setAnswers((prev) => ({ ...prev, [q.questionId]: String(oIdx) }))
                         }
-                        className={`w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 flex items-start gap-3 ${rowCls}`}
+                        className={`press-soft w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 flex items-start gap-3 ${rowCls}`}
                       >
-                        <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] font-mono text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
-                          {letter}
+                        <span
+                          className={`mt-0.5 w-6 h-6 rounded-md font-mono text-xs font-medium inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                            submission && isRight
+                              ? 'bg-[var(--status-success)] text-white'
+                              : submission && selected && !isRight
+                                ? 'bg-[var(--status-danger)] text-white'
+                                : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                          }`}
+                        >
+                          {submission && isRight ? (
+                            <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                          ) : submission && selected && !isRight ? (
+                            <X className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                          ) : (
+                            letter
+                          )}
                         </span>
                         <span className="text-[15px] leading-relaxed font-editorial-serif">
                           {optText}
@@ -1046,46 +1079,51 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
               )}
 
               {/* STRICTLY POST-SUBMIT SCHOLARLY LEFT-RULE REVIEW + CONTROLLED TUTOR DRAWER */}
-              {submission && outcome && (
-                <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-semibold text-[var(--status-success)]">
-                      标准答案：{outcome.expectedDisplay}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs font-medium">
-                      定位：Para {q.evidenceParagraph}
-                    </span>
-                    {!outcome.isCorrect && (
-                      <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-warning)] text-xs font-medium">
-                        错因：{ERROR_TAG_ZH[outcome.errorTag] || outcome.errorTag}
+              <HydraulicCollapse
+                open={Boolean(submission && outcome)}
+                itemKey={`${passage.passageId}:${q.questionId}:rev`}
+              >
+                {submission && outcome && (
+                  <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="font-semibold text-[var(--status-success)]">
+                        标准答案：{outcome.expectedDisplay}
                       </span>
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono text-xs font-medium">
+                        定位：Para {q.evidenceParagraph}
+                      </span>
+                      {!outcome.isCorrect && (
+                        <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--status-warning)] text-xs font-medium">
+                          错因：{ERROR_TAG_ZH[outcome.errorTag] || outcome.errorTag}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm text-[var(--ink-secondary)] leading-relaxed text-pretty">
+                      {q.explanationZh}
+                    </p>
+                    {q.evidenceQuote && (
+                      <p className="font-editorial-serif italic text-[15px] text-[var(--ink-secondary)] leading-relaxed">
+                        原文证据：“{q.evidenceQuote}”
+                      </p>
+                    )}
+
+                    {isFocused && onNotify && (
+                      <div className="pt-1">
+                        <ContextualTutorDrawer
+                          scene="ielts_review"
+                          contextId={q.questionId}
+                          title={`Q${qIdx + 1} 错题/定位复盘 · ${passage.title}`}
+                          content={`题干：${q.prompt}\n原文证据（Para ${q.evidenceParagraph}）：${q.evidenceQuote}`}
+                          userAnswer={outcome.userDisplay}
+                          officialExplanation={`${outcome.expectedDisplay} — ${q.explanationZh}`}
+                          staticGuide={q.tutorGuide}
+                          onNotify={onNotify}
+                        />
+                      </div>
                     )}
                   </div>
-                  <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-                    {q.explanationZh}
-                  </p>
-                  {q.evidenceQuote && (
-                    <p className="font-editorial-serif italic text-[15px] text-[var(--ink-secondary)] leading-relaxed">
-                      原文证据：“{q.evidenceQuote}”
-                    </p>
-                  )}
-
-                  {isFocused && onNotify && (
-                    <div className="pt-1">
-                      <ContextualTutorDrawer
-                        scene="ielts_review"
-                        contextId={q.questionId}
-                        title={`Q${qIdx + 1} 错题/定位复盘 · ${passage.title}`}
-                        content={`题干：${q.prompt}\n原文证据（Para ${q.evidenceParagraph}）：${q.evidenceQuote}`}
-                        userAnswer={outcome.userDisplay}
-                        officialExplanation={`${outcome.expectedDisplay} — ${q.explanationZh}`}
-                        staticGuide={q.tutorGuide}
-                        onNotify={onNotify}
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
+                )}
+              </HydraulicCollapse>
             </div>
           );
         })}
@@ -1116,7 +1154,7 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
       data-passage-id={passage.passageId}
       data-submitted={submission ? 'true' : 'false'}
       data-reading-layout={isSingleFlowMonograph ? 'single-monograph' : 'split-desk'}
-      className={`${isSingleFlowMonograph ? 'max-w-3xl mx-auto' : ''} space-y-4 animate-fade-up`}
+      className={`${isSingleFlowMonograph ? 'max-w-3xl mx-auto' : ''} space-y-4`}
     >
       {/* Quiet Editorial Top Toolbar */}
       <div className="surface-card rounded-2xl px-4 py-3 space-y-2.5">
@@ -1178,7 +1216,7 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
         {/* Thin Editorial Progress Hairline */}
         <div className="h-1 rounded-full bg-[var(--surface-inset)] overflow-hidden">
           <div
-            className="h-full bg-[var(--brand-primary)] transition-all"
+            className="h-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -1195,12 +1233,12 @@ export const PassageExamPlayer: React.FC<PassageExamPlayerProps> = ({
       ) : (
         <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
           {/* Left Pane (7/12): 17px Crimson Pro Academic Passage */}
-          <article className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-9 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-5">
+          <article className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-9 lg:max-h-[calc(100dvh-10rem)] lg:overflow-y-auto overscroll-contain space-y-5">
             {passageSection}
           </article>
 
           {/* Right Pane (5/12): De-Boxed Questions & Scholarly Left-Rule Explanations */}
-          <section className="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-7 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-5">
+          <section className="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-7 lg:max-h-[calc(100dvh-10rem)] lg:overflow-y-auto overscroll-contain space-y-5">
             {questionsSection}
           </section>
         </div>

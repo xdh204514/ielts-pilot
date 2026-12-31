@@ -129,7 +129,7 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
                 data-shelf-course-card={studio.id}
                 data-shelf-studio-card={studio.id}
                 onClick={() => onOpenCourse(studio.id)}
-                className="text-left surface-card rounded-2xl hover:border-[var(--border-strong)] hover:-translate-y-0.5 hover:shadow-[0_6px_20px_-12px_rgba(15,23,42,0.18)] p-5 flex flex-col justify-between gap-4 active:translate-y-0 active:scale-[0.985] transition-[transform,box-shadow,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
+                className="text-left surface-card rounded-2xl hover:border-[var(--border-strong)] hover:-translate-y-0.5 hover:shadow-[0_6px_20px_-12px_rgba(15,23,42,0.18)] p-5 flex flex-col justify-between gap-4 active:translate-y-0 active:scale-[0.985] transition-[transform,scale,box-shadow,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -173,7 +173,7 @@ export const FoundationShelfView: React.FC<FoundationShelfViewProps> = ({
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-[var(--surface-inset)] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[var(--brand-primary)] transition-all"
+                      className="h-full rounded-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

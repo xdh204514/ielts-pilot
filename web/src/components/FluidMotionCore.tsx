@@ -58,6 +58,15 @@ export function useDelayedPresence(open: boolean, exitMs = 230): DelayedPresence
   return { mounted: mounted || open, shown: shown && open };
 }
 
+/** Keeps lazy modal chunks unloaded until first open, then stays mounted so exit animations finish cleanly. */
+export function useLazyModalMount(open: boolean): boolean {
+  const [everOpened, setEverOpened] = useState(open);
+  if (open && !everOpened) {
+    setEverOpened(true);
+  }
+  return open || everOpened;
+}
+
 /* ------------------------------------------------------------------ */
 /* Shared tab item model */
 /* ------------------------------------------------------------------ */
@@ -127,7 +136,7 @@ export function OpticalClipTabs<T extends string = string>({
   const baseRef = useRef<HTMLDivElement>(null);
   const mirrorRef = useRef<HTMLDivElement>(null);
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const radius = variant === 'subtle-pill' ? 10 : 9;
+  const radius = 10;
   const springs = useRef<{ l: Spring; r: Spring } | null>(null);
   const primed = useRef(false);
 
@@ -194,7 +203,7 @@ export function OpticalClipTabs<T extends string = string>({
 
   return (
     <div
-      className={`relative inline-flex max-w-full overflow-x-auto rounded-xl p-1 ${
+      className={`relative inline-flex max-w-full overflow-x-auto rounded-[14px] p-1 ${
         variant === 'subtle-pill' ? '' : 'bg-[var(--surface-inset)]'
       } ${className}`}
     >
@@ -214,6 +223,7 @@ export function OpticalClipTabs<T extends string = string>({
                 btnRefs.current[idx] = el;
               }}
               type="button"
+              data-no-press-scale="true"
               role={tabRole ? 'tab' : undefined}
               aria-selected={tabRole ? active : undefined}
               aria-current={!tabRole && active ? 'page' : undefined}

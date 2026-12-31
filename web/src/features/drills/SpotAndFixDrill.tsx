@@ -2,11 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
+  Check,
   CheckCircle2,
   Compass,
   EyeOff,
   Wrench,
+  X,
 } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
 import { shuffleOptions } from '../../engine/shuffle';
@@ -311,7 +314,10 @@ export const SpotAndFixDrill: React.FC<DrillComponentProps<'spot_and_fix'>> = ({
               )}
             </button>
           )}
-          {(showGrammarHint || isFinal) && (
+          <HydraulicCollapse
+            open={showGrammarHint || isFinal}
+            itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:ghint`}
+          >
             <div
               data-spot-fix-hint-body="true"
               className="border-l-2 border-[var(--brand-text)] pl-4 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed"
@@ -319,7 +325,7 @@ export const SpotAndFixDrill: React.FC<DrillComponentProps<'spot_and_fix'>> = ({
               <strong className="font-semibold text-[var(--ink-primary)]">句法线索：</strong>
               {drill.grammarHint}
             </div>
-          )}
+          </HydraulicCollapse>
         </div>
       )}
 
@@ -354,22 +360,31 @@ export const SpotAndFixDrill: React.FC<DrillComponentProps<'spot_and_fix'>> = ({
         })}
       </div>
 
-      {phase === 'locate' && locateTries === 1 && (
+      <HydraulicCollapse
+        open={phase === 'locate' && locateTries === 1}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:loc1`}
+      >
         <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] flex items-start gap-2">
           <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]" aria-hidden="true" />
           <span>所选片段语法正确，请重新审视谓语、主谓一致或搭配边界（还剩 1 次定位机会）</span>
         </div>
-      )}
+      </HydraulicCollapse>
 
-      {locateAutoRevealed && phase === 'fix' && !isFinal && (
+      <HydraulicCollapse
+        open={locateAutoRevealed && phase === 'fix' && !isFinal}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:locauto`}
+      >
         <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] flex items-start gap-2">
           <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]" aria-hidden="true" />
           <span>已自动标出病灶片段（本题将排入本阶末尾重练），请继续完成下方微改写修复。</span>
         </div>
-      )}
+      </HydraulicCollapse>
 
       {/* Phase B: Fix Mode (choice or input) */}
-      {phase === 'fix' && (
+      <HydraulicCollapse
+        open={phase === 'fix'}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:phaseb`}
+      >
         <div data-spot-fix-phase-b="true" className="pt-3 border-t border-[var(--border-hairline)] space-y-4">
           {drill.fixMode === 'choice' && shuffledChoices ? (
             <div className="space-y-2">
@@ -401,10 +416,24 @@ export const SpotAndFixDrill: React.FC<DrillComponentProps<'spot_and_fix'>> = ({
                     data-spot-fix-option={oIdx}
                     disabled={isFinal || status === 'retry'}
                     onClick={() => handleSubmitChoiceFix(oIdx)}
-                    className={`w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${rowCls}`}
+                    className={`press-soft w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${rowCls}`}
                   >
-                    <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
-                      {OPTION_KEYS[oIdx] || oIdx + 1}
+                    <span
+                      className={`mt-0.5 w-6 h-6 rounded-md text-xs font-mono font-medium inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                        isFinal && isRight
+                          ? 'bg-[var(--status-success)] text-white'
+                          : (isFinal && isChosen && !isRight) || (status === 'retry' && isChosen)
+                            ? 'bg-[var(--status-danger)] text-white'
+                            : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                      }`}
+                    >
+                      {isFinal && isRight ? (
+                        <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                      ) : (isFinal && isChosen && !isRight) || (status === 'retry' && isChosen) ? (
+                        <X className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                      ) : (
+                        OPTION_KEYS[oIdx] || oIdx + 1
+                      )}
                     </span>
                     <span className="font-editorial-serif text-[15.5px] leading-relaxed">
                       {opt}
@@ -454,20 +483,25 @@ export const SpotAndFixDrill: React.FC<DrillComponentProps<'spot_and_fix'>> = ({
             </div>
           )}
 
-          {activeChoiceDiagnosis && (status === 'retry' || isFinal) && (
-            <div
-              data-spot-fix-diagnosis="true"
-              className="border-l-2 border-[var(--status-danger)] pl-3.5 py-1 space-y-1 text-sm leading-relaxed"
-            >
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-danger)]">
-                <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                <span>错改病因诊断</span>
+          <HydraulicCollapse
+            open={Boolean(activeChoiceDiagnosis && (status === 'retry' || isFinal))}
+            itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:cdiag`}
+          >
+            {activeChoiceDiagnosis && (
+              <div
+                data-spot-fix-diagnosis="true"
+                className="border-l-2 border-[var(--status-danger)] pl-3.5 py-1 space-y-1 text-sm leading-relaxed"
+              >
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-danger)]">
+                  <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>错改病因诊断</span>
+                </div>
+                <p className="text-[var(--ink-primary)] text-pretty">
+                  <LookupText text={activeChoiceDiagnosis.diagnosisZh} />
+                </p>
               </div>
-              <p className="text-[var(--ink-primary)]">
-                <LookupText text={activeChoiceDiagnosis.diagnosisZh} />
-              </p>
-            </div>
-          )}
+            )}
+          </HydraulicCollapse>
 
           {status === 'retry' && (
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -494,9 +528,12 @@ export const SpotAndFixDrill: React.FC<DrillComponentProps<'spot_and_fix'>> = ({
             </div>
           )}
         </div>
-      )}
+      </HydraulicCollapse>
 
-      {isFinal && (
+      <HydraulicCollapse
+        open={isFinal}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:final`}
+      >
         <div
           data-spot-fix-final="true"
           className={`border-l-2 pl-4 py-1.5 space-y-2 ${
@@ -523,11 +560,11 @@ export const SpotAndFixDrill: React.FC<DrillComponentProps<'spot_and_fix'>> = ({
           <p className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)] font-medium">
             <LookupText text={drill.correctedFullSentence} />
           </p>
-          <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+          <p className="text-sm leading-relaxed text-[var(--ink-secondary)] text-pretty">
             <LookupText text={drill.explanationZh} />
           </p>
         </div>
-      )}
+      </HydraulicCollapse>
     </div>
   );
 };

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { buildMeHash, navigateHash } from '../../app/Router';
 import { AntiCheatKeyboard } from '../../components/AntiCheatKeyboard';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LocalGrammarHintsPanel } from '../../components/LocalGrammarHintsPanel';
 import {
   buildFlowStepId,
@@ -1128,9 +1129,11 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                 </button>
               </div>
             )
-          ) : (
-            /* Back Face (Post-Reveal Only: Answer + Root Breakdown + Word Passport Encounters) */
-            <div className="space-y-5 pt-6 border-t border-[var(--border-hairline)] animate-fade-up">
+          ) : null}
+
+          {/* Back Face (Post-Reveal Only: Answer + Root Breakdown + Word Passport Encounters) */}
+          <HydraulicCollapse open={flipped} itemKey={`${currentCard.cardId}:back`}>
+            <div className="space-y-5 pt-6 border-t border-[var(--border-hairline)]">
               {isSentenceBuildCard ? (
                 <div data-fsrs-sentence-build-back="true" className="space-y-4">
                   {typed.trim() && (
@@ -1473,13 +1476,13 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                       className="min-h-[52px] px-2 py-2 rounded-[10px] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:border-[var(--brand-text)] hover:bg-[var(--surface-inset)] flex flex-col items-center justify-center gap-0.5 transition disabled:opacity-35"
                     >
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-primary)]">
-                        <kbd className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
+                        <kbd className="px-1.5 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono text-xs text-[var(--ink-muted)] tabular-nums">
                           {btn.r}
                         </kbd>
                         <span>{btn.label}</span>
                       </span>
                       {hint && (
-                        <span className="tabular-nums font-mono text-[11px] sm:text-xs text-[var(--ink-muted)]">
+                        <span className="tabular-nums font-mono text-xs text-[var(--ink-muted)]">
                           {hint}
                         </span>
                       )}
@@ -1499,7 +1502,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
                 </button>
               </div>
             </div>
-          )}
+          </HydraulicCollapse>
         </TactileCardDeck>
       )}
     </div>

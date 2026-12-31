@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Info, Mic, Square, Volume2 } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { analyzeAudioBlobVad } from '../../engine/acousticVad';
 import { playPronunciation } from '../../engine/audioEngine';
@@ -166,16 +167,17 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
           <button
             type="button"
             onClick={() => void handleToggleRecord()}
-            className={`min-h-[44px] px-5 py-2.5 rounded-[10px] text-sm font-medium inline-flex items-center gap-2 transition ${
+            className={`min-h-[44px] px-5 py-2.5 rounded-[10px] text-sm font-medium inline-flex items-center gap-2 tabular-nums transition ${
               recording
                 ? remainingSec <= 3
-                  ? 'bg-[var(--status-warning)] text-white animate-pulse'
-                  : 'bg-[var(--status-danger)] text-white animate-pulse'
+                  ? 'bg-[var(--status-warning)] text-white'
+                  : 'bg-[var(--status-danger)] text-white'
                 : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
             }`}
           >
             {recording ? (
               <>
+                <span className="w-2 h-2 rounded-full bg-white animate-pulse shrink-0" aria-hidden="true" />
                 <Square className="w-3.5 h-3.5 stroke-[1.75] fill-current" aria-hidden="true" />
                 <span>停止录音（剩余 {remainingSec}s 自动停止）</span>
               </>
@@ -213,26 +215,31 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
         {audioBlobUrl && <audio controls src={audioBlobUrl} className="h-9 max-w-[240px]" />}
       </div>
 
-      {statusMessage && (
-        <div
-          className={`border-l-2 pl-3.5 py-1 text-sm font-medium flex items-start gap-2 leading-relaxed ${
-            finalState === 'solved'
-              ? 'border-[var(--status-success)] text-[var(--status-success)]'
-              : finalState === 'too_short'
-                ? 'border-[var(--status-danger)] text-[var(--status-danger)]'
-                : 'border-[var(--border-strong)] text-[var(--ink-secondary)]'
-          }`}
-        >
-          {finalState === 'solved' ? (
-            <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
-          ) : finalState === 'too_short' ? (
-            <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
-          ) : (
-            <Info className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
-          )}
-          <span>{statusMessage}</span>
-        </div>
-      )}
+      <HydraulicCollapse
+        open={Boolean(statusMessage)}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:status`}
+      >
+        {statusMessage && (
+          <div
+            className={`border-l-2 pl-3.5 py-1 text-sm font-medium flex items-start gap-2 leading-relaxed ${
+              finalState === 'solved'
+                ? 'border-[var(--status-success)] text-[var(--status-success)]'
+                : finalState === 'too_short'
+                  ? 'border-[var(--status-danger)] text-[var(--status-danger)]'
+                  : 'border-[var(--border-strong)] text-[var(--ink-secondary)]'
+            }`}
+          >
+            {finalState === 'solved' ? (
+              <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+            ) : finalState === 'too_short' ? (
+              <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+            ) : (
+              <Info className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+            )}
+            <span>{statusMessage}</span>
+          </div>
+        )}
+      </HydraulicCollapse>
     </div>
   );
 };

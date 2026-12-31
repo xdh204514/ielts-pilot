@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { AiEngineBadge } from '../../components/AiEngineBadge';
+import { HydraulicCollapse, useLazyModalMount } from '../../components/FluidMotion';
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
 import {
@@ -107,6 +108,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
   const [aiEvalLoading, setAiEvalLoading] = useState(false);
   const [showShadowRecorder, setShowShadowRecorder] = useState(false);
   const [quickAuthOpen, setQuickAuthOpen] = useState(false);
+  const quickAuthMounted = useLazyModalMount(quickAuthOpen);
   const sessionPracticedIdsRef = useRef<Set<string>>(new Set());
   const evalReqSeqRef = useRef(0);
 
@@ -459,7 +461,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
           </div>
           <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
             <div
-              className="h-full bg-[var(--brand-primary)] transition-all duration-300"
+              className="h-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -486,13 +488,13 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
               className="btn-editorial-secondary min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1.5"
             >
               <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-              <span>{showHint ? '收起核心词提示' : '提示核心词（默认隐藏）'}</span>
+              <span>{showHint ? '收起核心词提示' : '提示核心词'}</span>
             </button>
 
-            {showHint && (
+            <HydraulicCollapse open={showHint} itemKey={`${currentItem.itemId}:hint`}>
               <div
                 data-sb-hint-box="true"
-                className="border-l-2 border-[var(--status-warning)]/60 pl-4 py-1 text-xs space-y-2 animate-fade-up"
+                className="border-l-2 border-[var(--status-warning)]/60 pl-4 py-1 text-xs space-y-2"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="font-medium text-[var(--ink-secondary)]">核心骨架：</span>
@@ -512,7 +514,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
                   ))}
                 </div>
               </div>
-            )}
+            </HydraulicCollapse>
           </div>
         )}
 
@@ -608,11 +610,15 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
         </div>
 
         {/* Post-Submission Reveal Area (Strictly hidden before submission!) */}
-        {submitted && evalResult && (
-          <div
-            data-sb-reveal-panel="true"
-            className="space-y-5 pt-4 border-t border-[var(--border-hairline)] animate-fade-up"
-          >
+        <HydraulicCollapse
+          open={Boolean(submitted && evalResult)}
+          itemKey={`${currentItem.itemId}:reveal`}
+        >
+          {submitted && evalResult && (
+            <div
+              data-sb-reveal-panel="true"
+              className="space-y-5 pt-4 border-t border-[var(--border-hairline)]"
+            >
             {/* 3-Tier Local Skeleton Feedback */}
             <div className={`border-l-2 pl-4 py-1 space-y-1.5 ${TIER_STYLES[evalResult.tier].rule}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -932,7 +938,8 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
               />
             </div>
           </div>
-        )}
+          )}
+        </HydraulicCollapse>
 
         {/* Item Stepper Footer */}
         <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -984,7 +991,7 @@ export const SentenceBuilderView: React.FC<SentenceBuilderViewProps> = ({
         </div>
       </div>
 
-      {quickAuthOpen && (
+      {quickAuthMounted && (
         <Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={quickAuthOpen}

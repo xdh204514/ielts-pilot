@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, Lightbulb, Lock, Volume2 } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { playPronunciation } from '../../engine/audioEngine';
 import { shuffleArray } from '../../engine/shuffle';
@@ -203,14 +204,20 @@ export const CausalChainDrill: React.FC<DrillComponentProps<'causal_chain_builde
         </button>
       </div>
 
-      {status === 'retry' && (
+      <HydraulicCollapse
+        open={status === 'retry'}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:retry`}
+      >
         <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] font-medium flex items-start gap-2 leading-relaxed">
           <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
           <span>标红空位的因果搭配或语法不匹配，请点击标红词块替换重试（暂不揭晓示范句）</span>
         </div>
-      )}
+      </HydraulicCollapse>
 
-      {isLocked && (
+      <HydraulicCollapse
+        open={isLocked}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:final`}
+      >
         <div
           className={`border-l-2 pl-4 py-1 space-y-1.5 ${
             status === 'solved'
@@ -239,7 +246,7 @@ export const CausalChainDrill: React.FC<DrillComponentProps<'causal_chain_builde
             <LookupText text={drill.fullModelSentence} />
           </div>
         </div>
-      )}
+      </HydraulicCollapse>
     </div>
   );
 };

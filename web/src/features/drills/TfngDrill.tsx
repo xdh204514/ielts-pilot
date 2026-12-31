@@ -2,12 +2,15 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
+  Check,
   CheckCircle2,
   Compass,
   EyeOff,
   FileText,
   Search,
+  X,
 } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
 import { openGlobalWordLookup } from '../../engine/wordLookup';
@@ -222,12 +225,15 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
               )}
             </button>
           )}
-          {(showStep1Hint || evidenceLocked) && (
+          <HydraulicCollapse
+            open={showStep1Hint || evidenceLocked}
+            itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:hint`}
+          >
             <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed">
               <strong className="font-semibold text-[var(--ink-primary)]">定位线索：</strong>
               {drill.step1Hint}
             </div>
-          )}
+          </HydraulicCollapse>
         </div>
       )}
 
@@ -307,12 +313,17 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
         })}
       </div>
 
-      {evidenceWarn && (
-        <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] flex items-start gap-2">
-          <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]" aria-hidden="true" />
-          <span>{evidenceWarn}</span>
-        </div>
-      )}
+      <HydraulicCollapse
+        open={Boolean(evidenceWarn)}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:warn`}
+      >
+        {evidenceWarn && (
+          <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]" aria-hidden="true" />
+            <span>{evidenceWarn}</span>
+          </div>
+        )}
+      </HydraulicCollapse>
 
       {!evidenceLocked ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -368,10 +379,24 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
                   type="button"
                   disabled={isJudgeFinal || judgeStatus === 'retry'}
                   onClick={() => handleSubmitTfng(opt)}
-                  className={`min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-center gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
+                  className={`press-soft min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-center gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
                 >
-                  <span className="px-1.5 min-w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
-                    {keycap}
+                  <span
+                    className={`px-1.5 min-w-6 h-6 rounded-md text-xs font-mono font-medium inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                      isJudgeFinal && isAns
+                        ? 'bg-[var(--status-success)] text-white'
+                        : (isJudgeFinal && chosen && !isAns) || (judgeStatus === 'retry' && chosen)
+                          ? 'bg-[var(--status-danger)] text-white'
+                          : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                    }`}
+                  >
+                    {isJudgeFinal && isAns ? (
+                      <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                    ) : (isJudgeFinal && chosen && !isAns) || (judgeStatus === 'retry' && chosen) ? (
+                      <X className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                    ) : (
+                      keycap
+                    )}
                   </span>
                   <span className="text-[15px] font-editorial-serif font-medium">{opt}</span>
                 </button>
@@ -379,7 +404,10 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
             })}
           </div>
 
-          {judgeStatus === 'retry' && (
+          <HydraulicCollapse
+            open={judgeStatus === 'retry'}
+            itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:jretry`}
+          >
             <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1.5 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--status-warning)]">
               <div className="flex items-start gap-2">
                 <AlertTriangle
@@ -411,9 +439,12 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
                 </button>
               </div>
             </div>
-          )}
+          </HydraulicCollapse>
 
-          {isJudgeFinal && (
+          <HydraulicCollapse
+            open={isJudgeFinal}
+            itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:jfinal`}
+          >
             <div
               className={`border-l-2 pl-4 py-1 space-y-1 ${
                 judgeStatus === 'solved'
@@ -440,11 +471,11 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
                   </>
                 )}
               </div>
-              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)] text-pretty">
                 <LookupText text={drill.explanation} />
               </p>
             </div>
-          )}
+          </HydraulicCollapse>
         </div>
       )}
     </div>

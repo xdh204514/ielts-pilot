@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, RotateCcw, ShieldCheck } from 'lucide-react';
-import { LiquidMorphBox } from '../../components/FluidMotion';
+import { HydraulicCollapse, LiquidMorphBox } from '../../components/FluidMotion';
 import type { DrillResult } from '../../types/curriculum';
 import type {
   DiagnosticQuickCheckStrict,
@@ -280,7 +280,7 @@ export const Stage3LadderPanel: React.FC<Stage3LadderPanelProps> = ({
             {retryRound > 0 && passedScorePct === null && (
               <span
                 data-stage-retry-banner="true"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[var(--status-warning)]/[0.12] text-xs font-medium text-[var(--status-warning)]"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[var(--status-warning)]/[0.12] text-xs font-medium text-[var(--status-warning)] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 starting:scale-95"
               >
                 <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>错题清零重修轮 #{retryRound}（需 100% 订正通关）</span>
@@ -311,6 +311,7 @@ export const Stage3LadderPanel: React.FC<Stage3LadderPanelProps> = ({
               : `${activeEntry?.drillId}:r${retryRound}:c${safeCursor}`
         }
         direction={1}
+        clipExit
       >
       {passedScorePct !== null ? (
         <div
@@ -385,13 +386,16 @@ export const Stage3LadderPanel: React.FC<Stage3LadderPanelProps> = ({
               onResult={handleDrillResult}
             />
 
-            {currentSettled && (
+            <HydraulicCollapse
+              open={currentSettled}
+              itemKey={`${activeEntry.drillId}:r${retryRound}:c${safeCursor}:${resetKey}:next`}
+            >
               <div className="flex justify-end pt-3 border-t border-[var(--border-hairline)]">
                 <button
                   type="button"
                   data-stage-next-drill-btn="true"
                   onClick={handleAdvanceItem}
-                  className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 transition active:scale-[0.99]"
+                  className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium inline-flex items-center gap-2 transition"
                 >
                   <span>
                     {safeCursor + 1 < queueIndices.length
@@ -401,7 +405,7 @@ export const Stage3LadderPanel: React.FC<Stage3LadderPanelProps> = ({
                   <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                 </button>
               </div>
-            )}
+            </HydraulicCollapse>
           </div>
         )
       )}

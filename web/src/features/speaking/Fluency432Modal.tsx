@@ -17,6 +17,7 @@ import {
   nextMonotonicTimestamp,
   recordPracticeActivity,
 } from '../../db/db';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { compareFluency432Rounds, type Fluency432RoundInput } from '../../engine/speakingMetrics';
 import { playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
 import { useAudioRecorder } from '../../engine/useAudioRecorder';
@@ -240,7 +241,7 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
       <div className="space-y-4">
         <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
           <div
-            className="h-full bg-[var(--brand-primary)] transition-all"
+            className="h-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ width: `${Math.round((completedRoundsCount / 3) * 100)}%` }}
           />
         </div>
@@ -260,18 +261,18 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--brand-text)] hover:underline"
             >
               <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-              <span>{showRefKeywords ? '隐藏参考关键词' : '查看参考关键词（默认折叠防透题）'}</span>
+              <span>{showRefKeywords ? '隐藏参考关键词' : '查看参考关键词'}</span>
               {showRefKeywords ? (
                 <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               ) : (
                 <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               )}
             </button>
-            {showRefKeywords && (
+            <HydraulicCollapse open={showRefKeywords} itemKey={`${topic.itemId}:refkw`}>
               <div className="mt-2 border-l-2 border-[var(--status-warning)] pl-3 py-0.5 font-editorial-serif text-[16px] text-[var(--ink-primary)]">
                 {topic.sampleKeywords}
               </div>
-            )}
+            </HydraulicCollapse>
           </div>
         </div>
       </div>
@@ -309,12 +310,13 @@ export const Fluency432Modal: React.FC<Fluency432ModalProps> = ({
                 <button
                   type="button"
                   onClick={stopRecording}
-                  className={`w-full min-h-[44px] px-4 py-2.5 rounded-[10px] text-sm font-medium inline-flex items-center justify-center gap-1.5 animate-pulse ${
+                  className={`w-full min-h-[44px] px-4 py-2.5 rounded-[10px] text-sm font-medium inline-flex items-center justify-center gap-1.5 tabular-nums ${
                     isWarning10s
                       ? 'bg-[var(--status-warning)] text-white'
                       : 'bg-[var(--status-danger)] text-white'
                   }`}
                 >
+                  <span className="w-2 h-2 rounded-full bg-white animate-pulse shrink-0" aria-hidden="true" />
                   <Square className="w-3.5 h-3.5 stroke-[1.75] fill-current" aria-hidden="true" />
                   <span>
                     停止保存 ({recSeconds}s / {targetSec}s)

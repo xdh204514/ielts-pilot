@@ -10,6 +10,7 @@ import {
   Lock,
   Volume2,
 } from 'lucide-react';
+import { HydraulicCollapse } from './FluidMotion';
 import { playPronunciation } from '../engine/audioEngine';
 import {
   gradeEnglishInput,
@@ -425,12 +426,15 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                 )}
               </button>
             )}
-            {(showGrammarHint || completedOk || revealed) && (
+            <HydraulicCollapse
+              open={showGrammarHint || completedOk || revealed}
+              itemKey={`${fullSentence}:ghint`}
+            >
               <div className="border-l-2 border-[var(--border-strong)] pl-3.5 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed flex items-start gap-2">
                 <Lightbulb className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5 text-[var(--ink-secondary)]" aria-hidden="true" />
                 <span>句法线索：{grammarHint}</span>
               </div>
-            )}
+            </HydraulicCollapse>
           </div>
         )}
       </div>
@@ -466,7 +470,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                     setChunkFeedback(null);
                     setPickedPoolIndices((prev) => prev.filter((_, idx) => idx !== slotOrder));
                   }}
-                  className="min-h-[42px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-subtle)] border border-[var(--brand-text)] text-[var(--ink-primary)] font-editorial-serif text-[15.5px] font-medium hover:border-[var(--status-danger)] hover:text-[var(--status-danger)] transition"
+                  className="min-h-[42px] px-3.5 py-2 rounded-[10px] bg-[var(--brand-subtle)] border border-[var(--brand-text)] text-[var(--ink-primary)] font-editorial-serif text-[15.5px] font-medium hover:border-[var(--status-danger)] hover:text-[var(--status-danger)] transition-[opacity,transform,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 starting:scale-95"
                 >
                   {poolBlocks[pIdx]?.text}
                 </button>
@@ -544,7 +548,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
             </button>
           </div>
 
-          {chunkFeedback === 'ok' && (
+          <HydraulicCollapse open={chunkFeedback === 'ok'} itemKey={`${fullSentence}:ok`}>
             <div className="border-l-2 border-[var(--status-success)] pl-4 py-1 text-sm space-y-1">
               <div className="font-medium text-[var(--status-success)] flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
@@ -559,14 +563,14 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                 </div>
               )}
             </div>
-          )}
-          {chunkFeedback === 'retry' && (
+          </HydraulicCollapse>
+          <HydraulicCollapse open={chunkFeedback === 'retry'} itemKey={`${fullSentence}:retry`}>
             <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] font-medium flex items-start gap-2 leading-relaxed">
               <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
               <span>语序或干扰词块有误（还剩 1 次独立修正机会，暂不揭晓答案；点击上方已选语块可撤回调整）</span>
             </div>
-          )}
-          {chunkFeedback === 'revealed' && (
+          </HydraulicCollapse>
+          <HydraulicCollapse open={chunkFeedback === 'revealed'} itemKey={`${fullSentence}:rev`}>
             <div className="border-l-2 border-[var(--status-danger)] pl-4 py-1 text-sm space-y-1">
               <div className="font-medium text-[var(--status-danger)]">
                 标准句已揭晓（本题已排入本课末尾重练队列）：
@@ -575,7 +579,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                 {formatDisplaySentence(fullSentence)}
               </div>
             </div>
-          )}
+          </HydraulicCollapse>
         </div>
       )}
 

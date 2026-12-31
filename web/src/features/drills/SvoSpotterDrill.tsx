@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AlertTriangle, Check, CheckCircle2, Lightbulb } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
 import type { DrillComponentProps } from './types';
@@ -163,14 +164,20 @@ export const SvoSpotterDrill: React.FC<DrillComponentProps<'svo_spotter'>> = ({
         </button>
       </div>
 
-      {status === 'retry' && (
+      <HydraulicCollapse
+        open={status === 'retry'}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:retry`}
+      >
         <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] font-medium flex items-start gap-2 leading-relaxed">
           <AlertTriangle className="w-4 h-4 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
           <span>存在多选修饰词或漏选核心主干成分，请调整后再次核对（还剩 1 次机会，暂不揭晓答案）</span>
         </div>
-      )}
+      </HydraulicCollapse>
 
-      {isLocked && (
+      <HydraulicCollapse
+        open={isLocked}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:final`}
+      >
         <div
           className={`border-l-2 pl-4 py-1 text-sm leading-relaxed flex items-start gap-2 ${
             status === 'solved'
@@ -196,7 +203,7 @@ export const SvoSpotterDrill: React.FC<DrillComponentProps<'svo_spotter'>> = ({
             </span>
           </div>
         </div>
-      )}
+      </HydraulicCollapse>
     </div>
   );
 };

@@ -15,6 +15,7 @@ import {
   stepAllSprings,
 } from '../src/engine/springPhysics';
 import {
+  FluidModalShell,
   HydraulicCollapse,
   LiquidMorphBox,
   OpticalClipTabs,
@@ -434,7 +435,7 @@ describe('V10.1 ③ DOM purity: mirrors, ghosts, de-boxed shell', () => {
     expect(host.querySelectorAll('.surface-card .surface-card')).toHaveLength(0);
   });
 
-  it('wires TactileCardDeck, 2-layer Benchmark header, word-lookup origin/ghost sanitization, and v10.1.1 release version', () => {
+  it('wires TactileCardDeck, 2-layer Benchmark header, word-lookup origin/ghost sanitization, and v10.1.2 release version', () => {
     const benchmarkSrc = read('features/benchmark/BenchmarkArenaHub.tsx');
     expect(benchmarkSrc).toContain('OpticalClipTabs');
     expect(benchmarkSrc).toContain('SpringUnderlineTabs');
@@ -461,8 +462,69 @@ describe('V10.1 ③ DOM purity: mirrors, ghosts, de-boxed shell', () => {
       version: string;
       packages?: Record<string, { version?: string }>;
     };
-    expect(pkg.version).toBe('10.1.1');
-    expect(lock.version).toBe('10.1.1');
-    expect(lock.packages?.['']?.version).toBe('10.1.1');
+    expect(pkg.version).toBe('10.1.2');
+    expect(lock.version).toBe('10.1.2');
+    expect(lock.packages?.['']?.version).toBe('10.1.2');
+  });
+
+  it('enforces v10.1.2 fluid polish invariants: zero transition-all, no double press-scale, clipExit inner morphs, and accessible FluidModalShell', async () => {
+    const walkTsx = (dir: string): string[] => {
+      const out: string[] = [];
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) out.push(...walkTsx(p));
+        else if (e.isFile() && (p.endsWith('.ts') || p.endsWith('.tsx'))) out.push(p);
+      }
+      return out;
+    };
+    const transitionAllHits = walkTsx(SRC_ROOT).filter((f) =>
+      fs.readFileSync(f, 'utf-8').includes('transition-all')
+    );
+    expect(transitionAllHits).toEqual([]);
+
+    const css = read('index.css');
+    expect(css).toContain('data-no-press-scale="true"');
+    expect(css).not.toContain('transform: scale(0.99)');
+
+    const coreSrc = read('components/FluidMotionCore.tsx');
+    expect(coreSrc).toContain('data-no-press-scale="true"');
+    expect(read('App.tsx')).not.toContain('h-screen');
+
+    expect(read('features/course/courseShared.tsx')).not.toContain('d${wrongPickedIdx');
+    expect(read('features/course/Stage2MechanismPanel.tsx')).toContain('clipExit');
+    expect(read('features/course/Stage3LadderPanel.tsx')).toContain('clipExit');
+    for (const drill of [
+      'features/drills/DrillAudioBar.tsx',
+      'features/drills/McqDrill.tsx',
+      'features/drills/TfngDrill.tsx',
+      'features/drills/GapCompletionDrill.tsx',
+      'features/drills/SpotAndFixDrill.tsx',
+    ]) {
+      expect(read(drill), `${drill} must wire HydraulicCollapse`).toContain('HydraulicCollapse');
+    }
+
+    await act(async () =>
+      root!.render(
+        React.createElement(
+          FluidModalShell,
+          { open: true, ariaLabel: '测试弹窗', dataAttrs: { 'data-test-modal': '1' } },
+          React.createElement('div', null, 'modal-body')
+        )
+      )
+    );
+    const dlg = host.querySelector('[data-test-modal="1"]');
+    expect(dlg?.getAttribute('role')).toBe('dialog');
+    expect(dlg?.getAttribute('aria-modal')).toBe('true');
+
+    await act(async () =>
+      root!.render(
+        React.createElement(
+          FluidModalShell,
+          { open: false, ariaLabel: '测试弹窗', dataAttrs: { 'data-test-modal': '1' } },
+          React.createElement('div', null, 'modal-body')
+        )
+      )
+    );
+    expect(host.querySelector('[data-test-modal="1"]')).toBeNull();
   });
 });

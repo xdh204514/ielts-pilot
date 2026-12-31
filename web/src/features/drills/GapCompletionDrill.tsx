@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, ArrowRight, BookOpen, FileText } from 'lucide-react';
+import { AlertTriangle, ArrowRight, BookOpen, ChevronDown, FileText } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
@@ -269,7 +270,10 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
         {renderTemplateWithGaps()}
       </div>
 
-      {Object.values(overLimitSlots).some(Boolean) && (
+      <HydraulicCollapse
+        open={Object.values(overLimitSlots).some(Boolean)}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:overlim`}
+      >
         <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] flex items-start gap-2">
           <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]" aria-hidden="true" />
           <span>
@@ -277,38 +281,52 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
             <code className="font-mono font-medium">{drill.wordLimit}</code>。
           </span>
         </div>
-      )}
+      </HydraulicCollapse>
 
-      {isFinal && drill.explanation && (
-        <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-text)]">
-            <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-            <span>原词定位解析</span>
+      <HydraulicCollapse
+        open={Boolean(isFinal && drill.explanation)}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:exp`}
+      >
+        {drill.explanation && (
+          <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-text)]">
+              <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>原词定位解析</span>
+            </div>
+            <p className="text-sm leading-relaxed text-[var(--ink-secondary)] text-pretty">
+              <LookupText text={drill.explanation} />
+            </p>
           </div>
-          <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            <LookupText text={drill.explanation} />
-          </p>
-        </div>
-      )}
+        )}
+      </HydraulicCollapse>
 
-      {isFinal && drill.audioScript && (
-        <details className="pt-4 border-t border-[var(--border-hairline)]">
-          <summary className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer select-none">
-            <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-            <span>查看本段听力录音原文</span>
-          </summary>
-          <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2 font-editorial-serif text-[15.5px] leading-[1.7] text-[var(--ink-primary)]">
-            {drill.audioScript.map((line, i) => (
-              <p key={i}>
-                <strong className="font-sans text-xs font-mono font-semibold text-[var(--ink-secondary)] mr-2">
-                  Speaker {line.speaker}:
-                </strong>
-                <LookupText text={line.text} />
-              </p>
-            ))}
-          </div>
-        </details>
-      )}
+      <HydraulicCollapse
+        open={Boolean(isFinal && drill.audioScript)}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:script`}
+      >
+        {drill.audioScript && (
+          <details className="group pt-4 border-t border-[var(--border-hairline)]">
+            <summary className="list-none inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer select-none [&::-webkit-details-marker]:hidden">
+              <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>查看本段听力录音原文</span>
+              <ChevronDown
+                className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform duration-[230ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2 font-editorial-serif text-[15.5px] leading-[1.7] text-[var(--ink-primary)]">
+              {drill.audioScript.map((line, i) => (
+                <p key={i}>
+                  <strong className="font-sans text-xs font-mono font-semibold text-[var(--ink-secondary)] mr-2">
+                    Speaker {line.speaker}:
+                  </strong>
+                  <LookupText text={line.text} />
+                </p>
+              ))}
+            </div>
+          </details>
+        )}
+      </HydraulicCollapse>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div>

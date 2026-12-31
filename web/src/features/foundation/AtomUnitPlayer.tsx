@@ -652,7 +652,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
             </div>
             <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
               <div
-                className="h-full bg-[var(--brand-primary)] transition-all"
+                className="h-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
                   width: `${totalStep2Items > 0 ? Math.round(((itemIdx + 1) / totalStep2Items) * 100) : 0}%`,
                 }}

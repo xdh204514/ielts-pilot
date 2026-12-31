@@ -11,6 +11,7 @@ import {
   Mic,
   Upload,
 } from 'lucide-react';
+import { FluidModalShell } from '../../components/FluidMotion';
 import {
   applyValidatedBackupV8,
   db,
@@ -316,9 +317,18 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({
         </div>
       </div>
 
-      {pendingRestorePreview && (
-        <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs p-4 flex items-center justify-center">
-          <div className="surface-popover rounded-2xl max-w-md w-full p-6 space-y-4 text-sm leading-6">
+      <FluidModalShell
+        open={Boolean(pendingRestorePreview)}
+        onClose={() => {
+          setPendingRestorePreview(null);
+          setReplaceSecondConfirm(false);
+        }}
+        ariaLabel="确认恢复学习备份"
+        backdropClassName="bg-black/55 backdrop-blur-xs"
+        panelClassName="surface-popover rounded-2xl max-w-md w-full p-6 space-y-4 text-sm leading-6 my-auto"
+      >
+        {pendingRestorePreview && (
+          <div className="space-y-4">
             <div className="text-base font-semibold inline-flex items-center gap-2 text-[var(--ink-primary)]">
               <Upload className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
               <span>确认恢复学习备份 (Schema v{pendingRestorePreview.schemaVersion})</span>
@@ -445,12 +455,18 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </FluidModalShell>
 
-      {takeSelectionModal && (
-        <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs p-4 flex items-center justify-center">
-          <div className="surface-popover rounded-2xl max-w-lg w-full p-6 space-y-4 text-xs leading-5">
+      <FluidModalShell
+        open={Boolean(takeSelectionModal)}
+        onClose={() => setTakeSelectionModal(null)}
+        ariaLabel="录音总体积超过 50MB 内存保护线"
+        backdropClassName="bg-black/55 backdrop-blur-xs"
+        panelClassName="surface-popover rounded-2xl max-w-lg w-full p-6 space-y-4 text-xs leading-5 my-auto"
+      >
+        {takeSelectionModal && (
+          <div className="space-y-4">
             <div className="space-y-1">
               <div className="text-base font-semibold inline-flex items-center gap-2 text-[var(--ink-primary)]">
                 <Mic className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />
@@ -461,7 +477,7 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({
               </p>
             </div>
 
-            <div className="max-h-64 overflow-y-auto divide-y divide-[var(--border-hairline)] bg-[var(--surface-inset)] rounded-xl">
+            <div className="max-h-64 overflow-y-auto overscroll-contain divide-y divide-[var(--border-hairline)] bg-[var(--surface-inset)] rounded-xl">
               {takeSelectionModal.estimate.candidateTakes.map((t) => {
                 const checked = Boolean(takeSelectionModal.selectedIds[t.takeId]);
                 const rowTitle = `${t.topicId} ${t.slotKey} (${t.durationSec}s)${t.pinned ? ' [起点]' : ''}`;
@@ -529,8 +545,8 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </FluidModalShell>
     </div>
   );
 };

@@ -9,6 +9,7 @@ import {
   Search,
   XCircle,
 } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import {
   buildFlowStepId,
@@ -299,7 +300,7 @@ export const ParagraphMatchingPlayer: React.FC<ParagraphMatchingPlayerProps> = (
 
         <div className="h-1 bg-[var(--surface-inset)]">
           <div
-            className="h-full bg-[var(--brand-primary)] transition-all"
+            className="h-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -310,7 +311,7 @@ export const ParagraphMatchingPlayer: React.FC<ParagraphMatchingPlayerProps> = (
         {/* Left Pane (7 cols): Single-Layer Monograph Passage Sheet */}
         <div
           data-matching-paragraphs-col="true"
-          className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-5"
+          className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 lg:max-h-[calc(100dvh-10rem)] lg:overflow-y-auto overscroll-contain space-y-5"
         >
           <div className="space-y-1.5 pb-4 border-b border-[var(--border-hairline)]">
             <h3 className="font-editorial-serif text-xl sm:text-[22px] font-semibold leading-snug text-[var(--ink-primary)]">
@@ -355,11 +356,11 @@ export const ParagraphMatchingPlayer: React.FC<ParagraphMatchingPlayerProps> = (
         {/* Right Pane (5 cols): Single-Layer De-Boxed Locating Statements Sheet */}
         <div
           data-matching-statements-col="true"
-          className="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto space-y-5"
+          className="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 lg:max-h-[calc(100dvh-10rem)] lg:overflow-y-auto overscroll-contain space-y-5"
         >
-          {submitted && (
+          <HydraulicCollapse open={submitted} itemKey={`${activePassage.passageId}:summary`}>
             <div className="border-l-2 border-[var(--status-success)] pl-4 py-1 space-y-1">
-              <div className="text-[15px] font-semibold text-[var(--status-success)] flex items-center gap-1.5">
+              <div className="text-[15px] font-semibold text-[var(--status-success)] flex items-center gap-1.5 tabular-nums">
                 <CheckCircle2 className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
                 <span>
                   交卷成绩：{correctCount} / {totalCount}（正确率 {accuracyPct}%）
@@ -369,7 +370,7 @@ export const ParagraphMatchingPlayer: React.FC<ParagraphMatchingPlayerProps> = (
                 点击下方任意题的「证据句一键高亮核对」即可在左栏精准定位并高亮同义改写原句。
               </p>
             </div>
-          )}
+          </HydraulicCollapse>
 
           <div
             data-no-context-ai={!submitted ? 'true' : undefined}
@@ -442,7 +443,10 @@ export const ParagraphMatchingPlayer: React.FC<ParagraphMatchingPlayerProps> = (
                     })}
                   </div>
 
-                  {submitted && (
+                  <HydraulicCollapse
+                    open={submitted}
+                    itemKey={`${activePassage.passageId}:${st.statementId}:rev`}
+                  >
                     <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2 text-xs">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-medium text-[var(--status-success)]">
@@ -509,7 +513,7 @@ export const ParagraphMatchingPlayer: React.FC<ParagraphMatchingPlayerProps> = (
                         </div>
                       )}
                     </div>
-                  )}
+                  </HydraulicCollapse>
                 </div>
               );
             })}

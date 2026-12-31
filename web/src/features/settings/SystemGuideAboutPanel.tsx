@@ -349,7 +349,7 @@ export const SystemGuideAboutPanel: React.FC<SystemGuideAboutPanelProps> = ({ se
           id="guide-fsrs-section"
           ref={fsrsSectionRef}
           data-guide-fsrs-section="true"
-          className={`surface-card scroll-mt-6 rounded-2xl p-5 sm:p-6 space-y-4 transition-all duration-500 ${
+          className={`surface-card scroll-mt-6 rounded-2xl p-5 sm:p-6 space-y-4 transition-[background-color,box-shadow] duration-500 ${
             highlightFsrs ? 'ring-2 ring-[var(--brand-primary)]/45 bg-[var(--brand-subtle)]' : ''
           }`}
         >

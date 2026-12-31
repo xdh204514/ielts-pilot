@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { AiEngineBadge } from '../components/AiEngineBadge';
+import { HydraulicCollapse, useLazyModalMount } from '../components/FluidMotion';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -194,6 +195,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
   const [reviewLoading, setReviewLoading] = useState(false);
   const [showClipboardDrawer, setShowClipboardDrawer] = useState(false);
   const [quickAuthOpen, setQuickAuthOpen] = useState(false);
+  const quickAuthMounted = useLazyModalMount(quickAuthOpen);
   const [dirtyReviewInput, setDirtyReviewInput] = useState('');
   const [addedCollocs, setAddedCollocs] = useState<Record<string, boolean>>({});
   const [revisionLoopOpen, setRevisionLoopOpen] = useState(false);
@@ -821,7 +823,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
         <div className="lg:flex-1 lg:min-h-0 flex flex-col surface-card rounded-2xl overflow-hidden">
           {/* 5:7 Independent Viewport-Scroll Split Desk (order-3 visually below header/drawer, DOM-first so chart SVG precedes toolbar icons) */}
           <div className="order-3 lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
-            <div className="lg:col-span-5 lg:h-full lg:overflow-y-auto p-5 sm:p-6 space-y-5 text-sm">
+            <div className="lg:col-span-5 lg:h-full lg:overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-5 text-sm">
               <div className="space-y-3.5">
                 <div className="border-l-2 border-[var(--brand-text)] pl-4 font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.72] text-[var(--ink-primary)]">
                   <LookupText text={currentPrompt.prompt} />
@@ -847,7 +849,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   renderMarkdownTable(currentPrompt.visualData)}
               </div>
 
-              {showScaffold && (
+              <HydraulicCollapse open={showScaffold} itemKey={`${currentPrompt.itemId}:scaffold`}>
                 <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 space-y-1.5 leading-relaxed text-xs sm:text-sm">
                   <div className="font-semibold text-[var(--status-warning)] flex items-center gap-1.5">
                     <Lightbulb className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
@@ -860,7 +862,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                     ))}
                   </ul>
                 </div>
-              )}
+              </HydraulicCollapse>
 
               {/* V8.1 Anti-Spoiler Cross-Module Topic Personal Lexicon Panel (collapsed by default, resets on prompt change) */}
               <TopicPersonalLexiconPanel
@@ -878,7 +880,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   data-writing-collocations-toggle="true"
                   aria-expanded={showCollocations}
                   onClick={() => setShowCollocations((v) => !v)}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-[10px] flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition"
+                  className="press-soft w-full min-h-[42px] px-3 py-2 rounded-[10px] flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] transition"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Bookmark
@@ -899,7 +901,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   </span>
                 </button>
 
-                {showCollocations && (
+                <HydraulicCollapse open={showCollocations} itemKey={`${currentPrompt.itemId}:collocs`}>
                   <div className="mt-1 px-2 divide-y divide-[var(--border-hairline)]">
                     {currentPrompt.collocations.map((col) => {
                       const added = Boolean(addedCollocs[col.phrase]);
@@ -920,7 +922,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                             type="button"
                             disabled={added}
                             onClick={() => void handleAddCollocation(col.phrase, col.zh)}
-                            className={`min-h-[36px] px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1 shrink-0 transition ${
+                            className={`min-h-[36px] min-w-[78px] justify-center px-3 py-1.5 rounded-[10px] text-xs font-medium inline-flex items-center gap-1 shrink-0 transition ${
                               added
                                 ? 'bg-[var(--surface-inset)] text-[var(--ink-muted)]'
                                 : 'bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white'
@@ -942,11 +944,11 @@ export const WritingView: React.FC<WritingViewProps> = ({
                       );
                     })}
                   </div>
-                )}
+                </HydraulicCollapse>
               </div>
             </div>
 
-            <div className="lg:col-span-7 lg:h-full lg:overflow-y-auto p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="lg:col-span-7 lg:h-full lg:overflow-y-auto overscroll-contain p-5 sm:p-6 flex flex-col justify-between gap-4">
               {revisionLoopOpen && (
                 <div className="border-l-2 border-[var(--brand-text)] pl-3.5 py-1 text-xs font-medium text-[var(--ink-secondary)] flex items-start gap-2 leading-relaxed">
                   <Lock
@@ -1351,8 +1353,8 @@ export const WritingView: React.FC<WritingViewProps> = ({
             </div>
           </div>
 
-          {showClipboardDrawer && (
-            <div className="order-2 p-4 sm:p-5 bg-[var(--surface-inset)] border-b border-[var(--border-hairline)] space-y-3.5 text-xs sm:text-sm shrink-0">
+          <HydraulicCollapse open={showClipboardDrawer} itemKey={`${currentPrompt.itemId}:clip`} className="order-2 shrink-0">
+            <div className="p-4 sm:p-5 bg-[var(--surface-inset)] border-b border-[var(--border-hairline)] space-y-3.5 text-xs sm:text-sm">
               {!aiStatus.hasLiveAi ? (
                 <div
                   data-writing-quick-auth-banner="true"
@@ -1425,11 +1427,11 @@ export const WritingView: React.FC<WritingViewProps> = ({
                 </button>
               </div>
             </div>
-          )}
+          </HydraulicCollapse>
         </div>
       )}
 
-      {quickAuthOpen && (
+      {quickAuthMounted && (
         <Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={quickAuthOpen}

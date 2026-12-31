@@ -886,11 +886,37 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
 
   // Sunk L3-IELTS assets: Section 1 format atoms (Listening) + `wcolloc_d01` Task 1 collocations (Writing)
   const [showTask1Collocs, setShowTask1Collocs] = useState(false);
+  const targetPopoverRef = useRef<HTMLDetailsElement | null>(null);
   const prevSkillIdxRef = useRef<number>(-1);
   const skillDirRef = useRef<1 | -1 | 0>(0);
+  const prevSubModeIdxRef = useRef<number>(-1);
+  const subModeDirRef = useRef<1 | -1 | 0>(0);
   useEffect(() => {
     setShowTask1Collocs(false);
+    prevSubModeIdxRef.current = -1;
+    subModeDirRef.current = 0;
   }, [skill, track.trackId]);
+
+  useEffect(() => {
+    const onPointerDown = (ev: MouseEvent) => {
+      const det = targetPopoverRef.current;
+      if (det?.open && !det.contains(ev.target as Node)) {
+        det.open = false;
+      }
+    };
+    const onKeyDown = (ev: KeyboardEvent) => {
+      const det = targetPopoverRef.current;
+      if (ev.key === 'Escape' && det?.open) {
+        det.open = false;
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
 
   const atomRows = useLiveQuery(() => db.atomProgress.toArray(), []) ?? [];
   const atomStatusMap = useMemo(
@@ -1061,6 +1087,18 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
   }
   const skillDir = skillDirRef.current;
 
+  const currentSubModeIdx = subModeTabs.findIndex((t) => t.id === skillMode);
+  if (prevSubModeIdxRef.current !== currentSubModeIdx) {
+    subModeDirRef.current =
+      prevSubModeIdxRef.current < 0
+        ? 0
+        : currentSubModeIdx > prevSubModeIdxRef.current
+          ? 1
+          : -1;
+    prevSubModeIdxRef.current = currentSubModeIdx;
+  }
+  const subModeDir = subModeDirRef.current;
+
   const SECTION1_ITEMS = [
     { atomId: 'atom:clinic:spell_numbers_currency', label: '数字金额' },
     { atomId: 'atom:clinic:spell_dates_days', label: '日期星期' },
@@ -1142,7 +1180,11 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
             <Compass className="w-3.5 h-3.5 stroke-[1.75] shrink-0 text-[var(--brand-text)]" aria-hidden="true" />
             <span>{dualAxisCapabilityText}</span>
           </button>
-          <details data-benchmark-target-popover="true" className="details-popover group/target relative">
+          <details
+            ref={targetPopoverRef}
+            data-benchmark-target-popover="true"
+            className="details-popover group/target relative"
+          >
             <summary
               title={track.titleZh}
               className="list-none cursor-pointer min-h-[34px] px-3 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 select-none transition [&::-webkit-details-marker]:hidden"
@@ -1152,14 +1194,14 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                 目标 {track.formatTargetScore(enrolledTarget || '')}
               </span>
               <ChevronDown
-                className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open/target:rotate-180 shrink-0"
+                className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-open/target:rotate-180 shrink-0"
                 aria-hidden="true"
               />
             </summary>
             <div
               data-benchmark-status-bar={track.trackId}
               {...(onSelectTrack ? { 'data-benchmark-track-switcher': 'true' } : {})}
-              className="surface-card absolute right-0 top-full mt-2 z-30 w-[min(92vw,380px)] rounded-2xl p-3.5 space-y-3 text-[13px] shadow-[var(--shadow-card)]"
+              className="surface-popover absolute right-0 top-full mt-2 z-30 w-[min(92vw,380px)] rounded-2xl p-3.5 space-y-3 text-[13px] shadow-[var(--shadow-popover)] overscroll-contain origin-top-right transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 starting:scale-95"
             >
               <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <span
@@ -1294,7 +1336,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13px]">
                 {track.skills.map((sp) => {
                   const Icon = SKILL_ICON_MAP[sp.skillId] || Target;
                   const bridge = SKILL_FOUNDATION_BRIDGE[sp.skillId];
@@ -1872,7 +1914,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
             onChange={(id) => setSkillMode(id)}
           />
 
-          <LiquidMorphBox stageKey={skillMode} direction={0}>
+          <LiquidMorphBox stageKey={skillMode} direction={subModeDir}>
           <div className="space-y-4">
           {skill === 'listening' && skillMode !== 'course' && renderSection1Entry('toolbar')}
 

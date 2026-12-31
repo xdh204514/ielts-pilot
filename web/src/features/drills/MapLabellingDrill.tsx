@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, BookOpen, Compass, FileText, MapPin } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, Compass, FileText, MapPin } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
@@ -279,28 +280,40 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
                     )}
                   </span>
                 </button>
-                {isFinal && q.explanation && (
-                  <div className="border-l-2 border-[var(--brand-text)] pl-3 py-0.5 space-y-0.5">
-                    <div className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand-text)]">
-                      <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                      <span>方位解析</span>
+                <HydraulicCollapse
+                  open={Boolean(isFinal && q.explanation)}
+                  itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:q${qIdx}:exp`}
+                >
+                  {q.explanation && (
+                    <div className="border-l-2 border-[var(--brand-text)] pl-3 py-0.5 space-y-0.5">
+                      <div className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand-text)]">
+                        <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>方位解析</span>
+                      </div>
+                      <p className="text-sm text-[var(--ink-secondary)] leading-relaxed text-pretty">
+                        <LookupText text={q.explanation} />
+                      </p>
                     </div>
-                    <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-                      <LookupText text={q.explanation} />
-                    </p>
-                  </div>
-                )}
+                  )}
+                </HydraulicCollapse>
               </div>
             );
           })}
         </div>
       </div>
 
-      {isFinal && (
-        <details className="pt-4 border-t border-[var(--border-hairline)]">
-          <summary className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer select-none">
+      <HydraulicCollapse
+        open={isFinal}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:script`}
+      >
+        <details className="group pt-4 border-t border-[var(--border-hairline)]">
+          <summary className="list-none inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer select-none [&::-webkit-details-marker]:hidden">
             <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>查看本段地图导览原文脚本</span>
+            <ChevronDown
+              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform duration-[230ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180"
+              aria-hidden="true"
+            />
           </summary>
           <div className="mt-3 border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2 font-editorial-serif text-[15.5px] leading-[1.7] text-[var(--ink-primary)]">
             {drill.audioScript.map((line, i) => (
@@ -313,7 +326,7 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
             ))}
           </div>
         </details>
-      )}
+      </HydraulicCollapse>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div>

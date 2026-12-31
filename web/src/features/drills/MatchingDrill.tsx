@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, ChevronDown } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
@@ -217,7 +218,7 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
                 type="button"
                 disabled={isFinal || status === 'retry' || Boolean(wasRight)}
                 onClick={() => setActiveItemIdx(idx)}
-                className={`w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-center justify-between gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${itemRowCls}`}
+                className={`press-soft w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left flex items-center justify-between gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${itemRowCls}`}
               >
                 <span className="text-[15px] leading-snug">
                   <span className="font-mono text-xs font-medium text-[var(--ink-muted)] mr-2">
@@ -258,7 +259,7 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
                 type="button"
                 disabled={isFinal || status === 'retry'}
                 onClick={() => handlePickOption(dispIdx)}
-                className={`w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
+                className={`press-soft w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left flex items-start gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 ${rowCls}`}
               >
                 <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
                   {LETTERS[dispIdx]}
@@ -270,42 +271,52 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
         </div>
       </div>
 
-      {isFinal && drill.explanation && (
-        <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-text)]">
-            <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-            <span>配对定位解析</span>
+      <HydraulicCollapse
+        open={Boolean(isFinal && drill.explanation)}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:exp`}
+      >
+        {drill.explanation && (
+          <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-text)]">
+              <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>配对定位解析</span>
+            </div>
+            <p className="text-sm leading-relaxed text-[var(--ink-secondary)] text-pretty">
+              <LookupText text={drill.explanation} />
+            </p>
           </div>
-          <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            <LookupText text={drill.explanation} />
-          </p>
-        </div>
-      )}
+        )}
+      </HydraulicCollapse>
 
-      {isFinal && hasAudio && drill.kind === 'matching' && drill.audioScript && (
-        <details
-          data-matching-transcript-drawer="true"
-          className="group rounded-[10px] bg-[var(--surface-inset)] px-4 py-3"
-        >
-          <summary className="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-secondary)] select-none [&::-webkit-details-marker]:hidden">
-            <span>查看听力对话原文</span>
-            <ChevronDown
-              className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open:rotate-180 shrink-0"
-              aria-hidden="true"
-            />
-          </summary>
-          <div className="pt-3 space-y-2 font-editorial-serif text-[15px] leading-relaxed text-[var(--ink-primary)]">
-            {drill.audioScript.map((line, lIdx) => (
-              <p key={lIdx}>
-                <span className="font-sans font-mono text-xs font-medium text-[var(--ink-muted)] mr-2">
-                  Speaker {line.speaker}:
-                </span>
-                <LookupText text={line.text} />
-              </p>
-            ))}
-          </div>
-        </details>
-      )}
+      <HydraulicCollapse
+        open={Boolean(isFinal && hasAudio && drill.kind === 'matching' && drill.audioScript)}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:script`}
+      >
+        {hasAudio && drill.kind === 'matching' && drill.audioScript && (
+          <details
+            data-matching-transcript-drawer="true"
+            className="group rounded-[10px] bg-[var(--surface-inset)] px-4 py-3"
+          >
+            <summary className="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-secondary)] select-none [&::-webkit-details-marker]:hidden">
+              <span>查看听力对话原文</span>
+              <ChevronDown
+                className="w-4 h-4 stroke-[1.75] text-[var(--ink-muted)] transition-transform duration-[230ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180 shrink-0"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="pt-3 space-y-2 font-editorial-serif text-[15px] leading-relaxed text-[var(--ink-primary)]">
+              {drill.audioScript.map((line, lIdx) => (
+                <p key={lIdx}>
+                  <span className="font-sans font-mono text-xs font-medium text-[var(--ink-muted)] mr-2">
+                    Speaker {line.speaker}:
+                  </span>
+                  <LookupText text={line.text} />
+                </p>
+              ))}
+            </div>
+          </details>
+        )}
+      </HydraulicCollapse>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div>

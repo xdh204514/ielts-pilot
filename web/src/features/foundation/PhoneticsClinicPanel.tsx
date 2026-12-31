@@ -236,7 +236,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
         />
       </div>
 
-      <LiquidMorphBox stageKey={subTab} direction={0}>
+      <LiquidMorphBox stageKey={subTab} direction={subTab === 'pairs' ? -1 : 1}>
       {subTab === 'pairs' && activeGroup && (
         <div className="grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-4 items-start">
           <nav

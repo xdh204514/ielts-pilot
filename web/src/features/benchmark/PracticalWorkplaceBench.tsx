@@ -473,7 +473,7 @@ const TrackListeningWorkbench: React.FC<{
 
         <div className="h-1 bg-[var(--surface-inset)]">
           <div
-            className="h-full bg-[var(--brand-primary)] transition-all"
+            className="h-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ width: `${progressPct}%` }}
           />
         </div>

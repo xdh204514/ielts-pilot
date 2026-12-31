@@ -20,6 +20,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
+import { HydraulicCollapse } from '../components/FluidMotion';
 import { TopicPersonalLexiconPanel } from '../components/TopicPersonalLexiconPanel';
 import {
   addOrGetFsrsCard,
@@ -652,9 +653,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                 className="btn-editorial-secondary min-h-[36px] px-3 py-1.5 text-xs inline-flex items-center gap-1"
               >
                 <span>
-                  {showSampleKeywords
-                    ? '隐藏参考关键词'
-                    : '按需展开参考关键词（默认折叠防透题）'}
+                  {showSampleKeywords ? '隐藏参考关键词' : '展开参考关键词'}
                 </span>
                 {showSampleKeywords ? (
                   <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
@@ -663,7 +662,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                 )}
               </button>
             </div>
-            {showSampleKeywords && (
+            <HydraulicCollapse open={showSampleKeywords} itemKey={`${currentTopic.itemId}:samplekw`}>
               <div
                 data-sample-keywords-content="true"
                 className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 flex flex-wrap items-center justify-between gap-2"
@@ -681,7 +680,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                   </button>
                 )}
               </div>
-            )}
+            </HydraulicCollapse>
           </div>
 
           {stage === 'prep' && currentTopic.part !== 'part1' ? (
@@ -758,7 +757,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                   </div>
                   <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
                     <div
-                      className="h-full bg-[var(--brand-primary)] transition-all"
+                      className="h-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                       style={{
                         width: `${Math.round(
                           (part1DoneCount / Math.max(1, slotDefinitions.length)) * 100
@@ -824,7 +823,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                     )}
                   </button>
                 </div>
-                {showHiddenNotes && (
+                <HydraulicCollapse open={showHiddenNotes} itemKey={`${currentTopic.itemId}:notes`}>
                   <div className="border-l-2 border-[var(--brand-text)] pl-4 space-y-3">
                     <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
                       {currentTopic.hiddenStoryNotes}
@@ -866,7 +865,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                       })}
                     </div>
                   </div>
-                )}
+                </HydraulicCollapse>
                 {onCompleteFlow && recordedSlotSet.size >= 1 && (
                   <div className="pt-2 flex justify-end">
                     <button

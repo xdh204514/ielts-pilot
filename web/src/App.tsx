@@ -40,7 +40,13 @@ import {
   type PracticeModuleId,
 } from './app/Router';
 import { Tooltip } from './components/Tooltip';
-import { OpticalClipTabs, RouteTransitionStage, useDelayedPresence } from './components/FluidMotionCore';
+import {
+  FLUID_EASE,
+  OpticalClipTabs,
+  RouteTransitionStage,
+  useDelayedPresence,
+  useLazyModalMount,
+} from './components/FluidMotionCore';
 import { isTestRuntime } from './engine/springPhysics';
 import {
   applyCatExemptionsToAtoms,
@@ -527,6 +533,12 @@ export const App: React.FC = () => {
   }, [route]);
 
   const trackMenuPresence = useDelayedPresence(trackMenuOpen, 150);
+  const toastPresence = useDelayedPresence(Boolean(toastMsg), 180);
+  const lastToastRef = useRef<string>('');
+  if (toastMsg) lastToastRef.current = toastMsg;
+  const quickAuthMounted = useLazyModalMount(quickAuthOpen);
+  const stageZeroMounted = useLazyModalMount(stageZeroModal.open);
+  const cambridgeMounted = useLazyModalMount(cambridgeOpen);
   const prevRouteRef = useRef<AppRoute | null>(null);
   const routeTransitionKey = getRouteTransitionKey(route);
   const routeTransitionKind = useMemo(
@@ -868,7 +880,7 @@ export const App: React.FC = () => {
 
   if (booting) {
     return (
-      <div className="h-screen bg-[var(--surface-canvas)] text-[var(--ink-primary)] flex items-center justify-center p-6">
+      <div className="h-dvh bg-[var(--surface-canvas)] text-[var(--ink-primary)] flex items-center justify-center p-6">
         <div className="text-center space-y-2.5">
           <div className="inline-flex items-center gap-2 text-xl font-semibold tracking-tight">
             <Compass className="w-6 h-6 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
@@ -882,7 +894,7 @@ export const App: React.FC = () => {
 
   if (bootError) {
     return (
-      <div className="h-screen bg-[var(--surface-canvas)] text-[var(--ink-primary)] flex items-center justify-center p-6">
+      <div className="h-dvh bg-[var(--surface-canvas)] text-[var(--ink-primary)] flex items-center justify-center p-6">
         <div className="max-w-md rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 shadow-[var(--shadow-card)] space-y-3 text-xs">
           <div className="text-base font-semibold text-[var(--status-danger)]">资源加载遇到问题</div>
           <p className="text-[var(--ink-secondary)] leading-relaxed">{bootError}</p>
@@ -903,7 +915,7 @@ export const App: React.FC = () => {
     return (
       <Suspense
         fallback={
-          <div className="min-h-screen flex items-center justify-center bg-[var(--surface-canvas)] text-xs text-[var(--ink-muted)]">
+          <div className="min-h-dvh flex items-center justify-center bg-[var(--surface-canvas)] text-xs text-[var(--ink-muted)]">
             正在准备首日体验...
           </div>
         }
@@ -974,7 +986,7 @@ export const App: React.FC = () => {
     themeMode === 'light' ? Sun : themeMode === 'dark' ? Moon : Monitor;
 
   return (
-    <div className="h-screen overflow-hidden bg-[var(--surface-canvas)] text-[var(--ink-primary)] flex flex-col">
+    <div className="h-dvh overflow-hidden bg-[var(--surface-canvas)] text-[var(--ink-primary)] flex flex-col">
       {swUpdateAvailable && (
         <div className="bg-[var(--brand-primary)] text-[var(--brand-on-primary)] px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 shrink-0">
           <span className="inline-flex items-center gap-1.5 font-medium">
@@ -1530,7 +1542,7 @@ export const App: React.FC = () => {
       </Suspense>
 
       {/* In-Place Zero-Navigation Quick Cloud Auth Sheet */}
-      {quickAuthOpen && (
+      {quickAuthMounted && (
         <Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={quickAuthOpen}
@@ -1541,7 +1553,7 @@ export const App: React.FC = () => {
       )}
 
       {/* Modals */}
-      {stageZeroModal.open && manifest && (
+      {stageZeroMounted && manifest && (
         <Suspense fallback={null}>
           <StageZeroAndCatModal
             open={stageZeroModal.open}
@@ -1554,7 +1566,7 @@ export const App: React.FC = () => {
         </Suspense>
       )}
 
-      {cambridgeOpen && (
+      {cambridgeMounted && (
         <Suspense fallback={null}>
           <ExamReflowModal
             open={cambridgeOpen}
@@ -1568,9 +1580,18 @@ export const App: React.FC = () => {
         </Suspense>
       )}
 
-      {toastMsg && (
-        <div className="fixed top-16 right-4 z-50 max-w-sm rounded-[10px] bg-[var(--ink-primary)] text-[var(--surface-canvas)] px-4 py-2.5 text-xs font-medium shadow-[var(--shadow-popover)] animate-fade-up">
-          {toastMsg}
+      {toastPresence.mounted && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed top-16 right-4 z-50 max-w-sm rounded-[10px] bg-[var(--ink-primary)] text-[var(--surface-canvas)] px-4 py-2.5 text-xs font-medium shadow-[var(--shadow-popover)] pointer-events-none"
+          style={{
+            opacity: toastPresence.shown ? 1 : 0,
+            transform: toastPresence.shown ? 'translate3d(0,0,0) scale(1)' : 'translate3d(0,-6px,0) scale(0.97)',
+            transition: `opacity 180ms ${FLUID_EASE}, transform 180ms ${FLUID_EASE}`,
+          }}
+        >
+          {toastMsg ?? lastToastRef.current}
         </div>
       )}
     </div>

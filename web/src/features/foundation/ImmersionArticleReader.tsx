@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
   CheckCircle2,
   ChevronDown,
   FileText,
@@ -10,8 +11,10 @@ import {
   Layers,
   RotateCcw,
   Sparkles,
+  X,
 } from 'lucide-react';
 import { navigateHash } from '../../app/Router';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import {
   db,
@@ -338,7 +341,7 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
               <Layers className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)]" aria-hidden="true" />
               <span>本文 {articleGrammarAnchors.length} 处真实语境句法锚点拆解</span>
               <ChevronDown
-                className="w-3.5 h-3.5 stroke-[1.75] transition-transform group-open:rotate-180"
+                className="w-3.5 h-3.5 stroke-[1.75] transition-transform duration-[230ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180"
                 aria-hidden="true"
               />
             </summary>
@@ -463,12 +466,18 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
                                   shuffled.correctIndex
                                 )
                               }
-                              className={`w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-[15px] leading-[1.55] text-left transition flex items-start gap-3 ${rowCls}`}
+                              className={`press-soft w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-[15px] leading-[1.55] text-left transition-colors duration-150 flex items-start gap-3 ${rowCls}`}
                             >
                               <span
-                                className={`inline-flex items-center justify-center w-6 h-6 rounded-md font-mono text-xs font-medium shrink-0 mt-0.5 ${keycapCls}`}
+                                className={`inline-flex items-center justify-center w-6 h-6 rounded-md font-mono text-xs font-medium shrink-0 mt-0.5 transition-colors duration-150 ${keycapCls}`}
                               >
-                                {String.fromCharCode(65 + optIdx)}
+                                {answered && isRight ? (
+                                  <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                                ) : answered && isChosen && !isRight ? (
+                                  <X className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                                ) : (
+                                  String.fromCharCode(65 + optIdx)
+                                )}
                               </span>
                               <span className="flex-1">{opt}</span>
                             </button>
@@ -476,8 +485,11 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
                         })}
                       </div>
 
-                      {answered && (
-                        <div className="space-y-2.5 pt-1 animate-fade-up">
+                      <HydraulicCollapse
+                        open={answered}
+                        itemKey={`${article.articleId}:${q.questionId}:${retryRoundByQId[q.questionId] ?? 0}`}
+                      >
+                        <div className="space-y-2.5 pt-1">
                           <div
                             data-immersion-comp-explanation={q.questionId}
                             className="border-l-2 border-[var(--brand-text)] pl-4 py-0.5 text-sm leading-relaxed text-[var(--ink-secondary)]"
@@ -518,7 +530,7 @@ export const ImmersionArticleReader: React.FC<ImmersionArticleReaderProps> = ({
                             </button>
                           )}
                         </div>
-                      )}
+                      </HydraulicCollapse>
                     </div>
                   );
                 })}

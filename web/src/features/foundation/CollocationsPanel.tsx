@@ -11,7 +11,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import { OpticalClipTabs } from '../../components/FluidMotion';
+import { HydraulicCollapse, LiquidMorphBox, OpticalClipTabs } from '../../components/FluidMotion';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { LookupText } from '../../components/LookupText';
 import {
@@ -355,6 +355,8 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
       )}
 
       {/* Mode-aware compact filter bar */}
+      <LiquidMorphBox stageKey={mode} direction={mode === 'collocations' ? 1 : -1}>
+      <div className="space-y-5">
       {mode === 'general' ? (
         <div
           data-general-chunks-filter="true"
@@ -712,8 +714,11 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
                       </div>
                     </div>
 
-                    {isExpanded && chapterPhrases.length > 0 && (
-                      <div className="pt-2 border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)] max-h-96 overflow-y-auto">
+                    <HydraulicCollapse
+                      open={isExpanded && chapterPhrases.length > 0}
+                      itemKey={`colloc_ch_${c.chapterId}`}
+                    >
+                      <div className="pt-2 border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)] max-h-96 overflow-y-auto overscroll-contain">
                         {chapterPhrases.map((it) => {
                           const already = enrolledCollocItemIds.has(it.itemId);
                           return (
@@ -811,7 +816,7 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
                           );
                         })}
                       </div>
-                    )}
+                    </HydraulicCollapse>
                   </div>
                 );
               })}
@@ -819,6 +824,8 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
           )}
         </div>
       )}
+      </div>
+      </LiquidMorphBox>
     </div>
   );
 };

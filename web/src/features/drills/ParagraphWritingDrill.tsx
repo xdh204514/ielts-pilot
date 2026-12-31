@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { HydraulicCollapse, useLazyModalMount } from '../../components/FluidMotion';
 import { LocalGrammarHintsPanel } from '../../components/LocalGrammarHintsPanel';
 import { LookupText } from '../../components/LookupText';
 import { db, recordPracticeActivity } from '../../db/db';
@@ -73,6 +74,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
   const [gatewayResult, setGatewayResult] = useState<AiWritingEvalResult | null>(null);
   const [aiBusy, setAiBusy] = useState(false);
   const [authSheetOpen, setAuthSheetOpen] = useState(false);
+  const authSheetMounted = useLazyModalMount(authSheetOpen);
   const [aiMsg, setAiMsg] = useState('');
 
   useEffect(() => {
@@ -472,7 +474,10 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
       </div>
 
       {/* Live / Post-submit Local Writing Check Diagnostics */}
-      {submitted && (
+      <HydraulicCollapse
+        open={submitted}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:diag`}
+      >
         <div
           className={`border-l-2 pl-4 py-1 space-y-2 text-sm ${
             solved ? 'border-[var(--status-success)]' : 'border-[var(--status-warning)]'
@@ -528,10 +533,13 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
             )}
           </ul>
         </div>
-      )}
+      </HydraulicCollapse>
 
       {/* Model Paragraph & Optional Web-AI Relay only revealed AFTER submission */}
-      {submitted && check.wordCount >= Math.floor(drill.minWords * 0.6) && (
+      <HydraulicCollapse
+        open={submitted && check.wordCount >= Math.floor(drill.minWords * 0.6)}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:model`}
+      >
         <div className="pt-4 border-t border-[var(--border-hairline)] space-y-4">
           <div className="border-l-2 border-[var(--brand-text)] pl-4 space-y-2">
             <div className="text-xs font-semibold text-[var(--ink-secondary)] flex items-center gap-1.5">
@@ -594,7 +602,10 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
             </div>
           )}
 
-          {showAiRelay && (
+          <HydraulicCollapse
+            open={showAiRelay}
+            itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:relay`}
+          >
             <div className="space-y-2.5 pt-1">
               {aiMsg && <div className="text-xs text-[var(--brand-text)] font-medium">{aiMsg}</div>}
               <div className="flex flex-col sm:flex-row gap-2">
@@ -614,7 +625,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
                 </button>
               </div>
             </div>
-          )}
+          </HydraulicCollapse>
 
           {aiReview && (
             <div className="border-l-2 border-[var(--ai-accent)] pl-4 py-1 space-y-1.5 text-sm text-[var(--ink-secondary)] leading-relaxed">
@@ -640,7 +651,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
             </div>
           )}
         </div>
-      )}
+      </HydraulicCollapse>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-hairline)]">
         <span className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
@@ -662,7 +673,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
         </button>
       </div>
 
-      {authSheetOpen && (
+      {authSheetMounted && (
         <Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={authSheetOpen}

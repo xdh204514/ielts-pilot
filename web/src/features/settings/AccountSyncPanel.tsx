@@ -448,7 +448,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                 </div>
                 <div className="h-1.5 rounded-full bg-[var(--border-hairline)] overflow-hidden">
                   <div
-                    className="h-full bg-[var(--brand-primary)] rounded-full transition-all"
+                    className="h-full bg-[var(--brand-primary)] rounded-full transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{ width: `${audioPercent}%` }}
                   />
                 </div>
@@ -477,7 +477,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                 </div>
                 <div className="h-1.5 rounded-full bg-[var(--border-hairline)] overflow-hidden">
                   <div
-                    className="h-full bg-[var(--brand-primary)] rounded-full transition-all"
+                    className="h-full bg-[var(--brand-primary)] rounded-full transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{ width: `${heavyPercent}%` }}
                   />
                 </div>
@@ -494,7 +494,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                 </div>
                 <div className="h-1.5 rounded-full bg-[var(--border-hairline)] overflow-hidden">
                   <div
-                    className="h-full bg-[var(--brand-primary)]/75 rounded-full transition-all"
+                    className="h-full bg-[var(--brand-primary)]/75 rounded-full transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{ width: `${lightPercent}%` }}
                   />
                 </div>
@@ -620,7 +620,7 @@ export const AccountSyncPanel: React.FC<AccountSyncPanelProps> = ({
                         </div>
                         <div className="h-1.5 rounded-full bg-[var(--border-hairline)] overflow-hidden">
                           <div
-                            className="h-full bg-[var(--brand-primary)] rounded-full transition-all"
+                            className="h-full bg-[var(--brand-primary)] rounded-full transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                             style={{ width: `${adminBudgetPercent}%` }}
                           />
                         </div>

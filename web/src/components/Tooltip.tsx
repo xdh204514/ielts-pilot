@@ -16,6 +16,9 @@ interface Coords {
   resolvedSide: 'top' | 'bottom' | 'right';
 }
 
+let lastTooltipClosedAt = 0;
+const TOOLTIP_WARM_WINDOW_MS = 400;
+
 export const Tooltip: React.FC<TooltipProps> = ({
   content,
   children,
@@ -39,17 +42,27 @@ export const Tooltip: React.FC<TooltipProps> = ({
 
   const hide = useCallback(() => {
     clearTimer();
-    setOpen(false);
+    setOpen((wasOpen) => {
+      if (wasOpen) lastTooltipClosedAt = Date.now();
+      return false;
+    });
   }, [clearTimer]);
 
   const scheduleShow = useCallback(
     (el: HTMLElement) => {
       if (disabled || !content) return;
       clearTimer();
+      const effectiveDelay =
+        Date.now() - lastTooltipClosedAt <= TOOLTIP_WARM_WINDOW_MS ? 0 : delayMs;
+      if (effectiveDelay === 0) {
+        setAnchorRect(el.getBoundingClientRect());
+        setOpen(true);
+        return;
+      }
       timerRef.current = window.setTimeout(() => {
         setAnchorRect(el.getBoundingClientRect());
         setOpen(true);
-      }, delayMs);
+      }, effectiveDelay);
     },
     [clearTimer, content, delayMs, disabled]
   );
@@ -157,8 +170,13 @@ export const Tooltip: React.FC<TooltipProps> = ({
               top: coords ? `${coords.top}px` : '-9999px',
               left: coords ? `${coords.left}px` : '-9999px',
               opacity: coords ? 1 : 0,
+              transform: coords
+                ? 'translate3d(0, 0, 0) scale(1)'
+                : side === 'bottom'
+                  ? 'translate3d(0, -3px, 0) scale(0.96)'
+                  : 'translate3d(0, 3px, 0) scale(0.96)',
             }}
-            className={`fixed z-[100] pointer-events-none ${maxWidthClass} rounded-lg bg-[#18181B] dark:bg-[#27272A] text-[#F4F4F5] border border-white/10 px-3 py-1.5 text-xs font-medium leading-relaxed shadow-[var(--shadow-popover)] transition-opacity duration-100`}
+            className={`fixed z-[100] pointer-events-none ${maxWidthClass} rounded-lg bg-[#18181B] dark:bg-[#27272A] text-[#F4F4F5] border border-white/10 px-3 py-1.5 text-xs font-medium leading-relaxed shadow-[var(--shadow-popover)] transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]`}
           >
             {content}
           </div>,

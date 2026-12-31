@@ -146,7 +146,7 @@ export const CatPlacementRunner: React.FC<CatPlacementRunnerProps> = ({
         </div>
         <div className="h-1.5 rounded-full bg-[var(--surface-inset)] overflow-hidden">
           <div
-            className="h-full bg-[var(--brand-primary)] transition-all"
+            className="h-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ width: `${progress.percent}%` }}
           />
         </div>

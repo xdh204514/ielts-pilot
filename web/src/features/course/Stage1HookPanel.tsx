@@ -48,10 +48,10 @@ export const Stage1HookPanel: React.FC<Stage1HookPanelProps> = ({
           <Compass className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
           <span>Stage 1 · 认知破冰与误区对撞</span>
         </div>
-        <h2 className="text-[19px] sm:text-[21px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)] leading-snug">
+        <h2 className="text-[19px] sm:text-[21px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)] leading-snug text-balance">
           {spec.misconceptionHeadlineZh}
         </h2>
-        <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[var(--ink-secondary)]">
+        <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[var(--ink-secondary)] text-pretty">
           <LookupText text={spec.scenarioContextZh} />
         </p>
       </div>
@@ -65,7 +65,7 @@ export const Stage1HookPanel: React.FC<Stage1HookPanelProps> = ({
           <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
           <span>底层认知顿悟</span>
         </div>
-        <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[var(--ink-primary)]">
+        <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[var(--ink-primary)] text-pretty">
           <LookupText text={spec.cognitiveInsightZh} />
         </p>
       </div>

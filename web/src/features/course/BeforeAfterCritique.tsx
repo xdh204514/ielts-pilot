@@ -8,6 +8,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { addOrGetFsrsCard, buildClozePattern } from '../../db/db';
 import { playPronunciation, stopAllAudio } from '../../engine/audioEngine';
 import { maskAnswerInContextSentence } from '../../engine/clozeMask';
@@ -83,7 +84,7 @@ function renderDraftWithSurgicalSpans(
       <span
         key={`surg_${sp.pointIndex}_${sp.variant}`}
         data-surgical-span={`${sp.variant}-${sp.pointIndex + 1}`}
-        className={`inline px-1 rounded-md ${cls}`}
+        className={`inline px-1 rounded-md transition-colors duration-300 ${cls}`}
       >
         <sup className="mr-1 font-sans font-mono text-xs font-semibold">
           [{sp.pointIndex + 1}]
@@ -216,7 +217,7 @@ export const BeforeAfterCritique: React.FC<BeforeAfterCritiqueProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
             <Scissors className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-            <span>5.5 -&gt; 7.0+ 升格手术解剖</span>
+            <span>5.5 → 7.0+ 升格手术解剖</span>
           </span>
           <h3 className="text-[15px] sm:text-base font-semibold text-[var(--ink-primary)]">
             {spec.title}
@@ -245,7 +246,7 @@ export const BeforeAfterCritique: React.FC<BeforeAfterCritiqueProps> = ({
         </div>
 
         {isFullyRevealed && (
-          <div className="p-4 sm:p-5 rounded-[10px] bg-[var(--surface-inset)]/70 space-y-2.5">
+          <div className="p-4 sm:p-5 rounded-[10px] bg-[var(--surface-inset)]/70 space-y-2.5 transition-[opacity,transform] duration-[230ms] ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 starting:translate-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[var(--status-success)] inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
@@ -327,7 +328,10 @@ export const BeforeAfterCritique: React.FC<BeforeAfterCritiqueProps> = ({
         </div>
       )}
 
-      {isFullyRevealed && spec.reusableChunks.length > 0 && (
+      <HydraulicCollapse
+        open={isFullyRevealed && spec.reusableChunks.length > 0}
+        itemKey={`${spec.critiqueId}:${resetKey}:chunks`}
+      >
         <div
           data-critique-reusable-chunks="true"
           className="pt-4 border-t border-[var(--border-hairline)] space-y-3"
@@ -362,7 +366,7 @@ export const BeforeAfterCritique: React.FC<BeforeAfterCritiqueProps> = ({
                     data-critique-enroll-chunk={idx}
                     disabled={enrolled || enrollingIdx === idx}
                     onClick={() => void handleEnrollChunk(idx)}
-                    className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1.5 shrink-0 transition ${
+                    className={`min-h-[40px] min-w-[116px] justify-center px-3.5 py-2 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1.5 shrink-0 transition ${
                       enrolled
                         ? 'border-[var(--status-success)]/40 bg-[var(--status-success)]/[0.08] text-[var(--status-success)]'
                         : 'border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)]'
@@ -385,7 +389,7 @@ export const BeforeAfterCritique: React.FC<BeforeAfterCritiqueProps> = ({
             })}
           </div>
         </div>
-      )}
+      </HydraulicCollapse>
     </div>
   );
 };

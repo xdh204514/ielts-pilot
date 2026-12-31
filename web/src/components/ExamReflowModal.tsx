@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { BookMarked, Sparkles, X } from 'lucide-react';
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import { AiEngineBadge } from './AiEngineBadge';
+import { FluidModalShell, useLazyModalMount } from './FluidMotion';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -198,6 +199,7 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
   const [selectedTrackId, setSelectedTrackId] = useState<BenchmarkTrackId>(resolvedDefaultTrack);
   const [entryMode, setEntryMode] = useState<'single' | 'paste_split'>(initialMode ?? 'single');
   const [quickAuthOpen, setQuickAuthOpen] = useState(false);
+  const quickAuthMounted = useLazyModalMount(quickAuthOpen);
   const [sourceBook, setSourceBook] = useState<string>(TRACK_SOURCE_BOOKS[resolvedDefaultTrack][0]);
   const [sourceTest, setSourceTest] = useState<string>(TRACK_SOURCE_TESTS[resolvedDefaultTrack][0]);
   const [reasonIdx, setReasonIdx] = useState(0);
@@ -225,8 +227,6 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
     setSourceTest(TRACK_SOURCE_TESTS[resolvedDefaultTrack][0]);
     setReasonIdx(0);
   }, [open, resolvedDefaultTrack, initialMode]);
-
-  if (!open) return null;
 
   const reasonOptions = TRACK_REASON_OPTIONS[selectedTrackId];
   const books = TRACK_SOURCE_BOOKS[selectedTrackId];
@@ -334,11 +334,15 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
   };
 
   return (
-    <div
-      data-exam-reflow-modal={selectedTrackId}
-      className="fixed inset-0 z-50 bg-zinc-950/60 backdrop-blur-xs p-4 flex items-center justify-center overflow-y-auto animate-fade-up"
+    <FluidModalShell
+      open={open}
+      onClose={onClose}
+      ariaLabel="真题与实战错题跨标尺回流录入"
+      backdropClassName="bg-zinc-950/60 backdrop-blur-xs"
+      panelClassName="bg-[var(--surface-popover)] border border-[var(--border-strong)] rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-[var(--shadow-popover)] text-xs sm:text-sm text-[var(--ink-primary)] my-auto max-h-[92dvh] overflow-y-auto overscroll-contain"
+      dataAttrs={{ 'data-exam-reflow-modal': selectedTrackId }}
     >
-      <div className="bg-[var(--surface-popover)] border border-[var(--border-strong)] rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-[var(--shadow-popover)] text-xs sm:text-sm text-[var(--ink-primary)] my-auto max-h-[92vh] overflow-y-auto">
+      <div className="space-y-5">
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
           <div>
             <div className="text-base sm:text-lg font-semibold text-[var(--ink-primary)] inline-flex items-center gap-2">
@@ -731,7 +735,7 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
         )}
       </div>
 
-      {quickAuthOpen && (
+      {quickAuthMounted && (
         <Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={quickAuthOpen}
@@ -743,6 +747,6 @@ export const ExamReflowModal: React.FC<ExamReflowModalProps> = ({
           />
         </Suspense>
       )}
-    </div>
+    </FluidModalShell>
   );
 };

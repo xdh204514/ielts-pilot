@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, CheckCircle2, Headphones, Layers } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
 import { stopAllAudio } from '../../engine/audioEngine';
+import { shouldSkipMotion } from '../../engine/springPhysics';
 import { stopSpriteAudio } from '../../engine/spriteAudio';
 import type { WorkedExampleSpec } from '../../types/v10MasterySchema';
 import { DrillAudioBar } from '../drills/DrillAudioBar';
@@ -33,6 +34,7 @@ export const WorkedExampleStepper: React.FC<WorkedExampleStepperProps> = ({
   const [visibleStepCount, setVisibleStepCount] = useState(1);
   const [stepCheckSolved, setStepCheckSolved] = useState<Record<number, boolean>>({});
   const [isFinished, setIsFinished] = useState(false);
+  const latestStepRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     stopSpriteAudio();
@@ -41,6 +43,11 @@ export const WorkedExampleStepper: React.FC<WorkedExampleStepperProps> = ({
     setStepCheckSolved({});
     setIsFinished(false);
   }, [spec.exampleId, unitId, resetKey]);
+
+  useEffect(() => {
+    if (visibleStepCount <= 1 || shouldSkipMotion()) return;
+    latestStepRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+  }, [visibleStepCount]);
 
   const totalSteps = spec.steps.length;
   const revealStep = spec.revealTranscriptAtStep ?? totalSteps;
@@ -110,7 +117,7 @@ export const WorkedExampleStepper: React.FC<WorkedExampleStepperProps> = ({
       {shouldMountTranscriptOrPassage && (
         <div
           data-worked-example-passage="true"
-          className="p-4 sm:p-5 rounded-[10px] bg-[var(--surface-inset)]/70 font-editorial-serif text-[17.5px] sm:text-[18.5px] leading-[1.8] text-[var(--ink-primary)] space-y-3 whitespace-pre-line"
+          className="p-4 sm:p-5 rounded-[10px] bg-[var(--surface-inset)]/70 font-editorial-serif text-[17.5px] sm:text-[18.5px] leading-[1.8] text-[var(--ink-primary)] space-y-3 whitespace-pre-line transition-[opacity,transform] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 starting:translate-y-1.5"
         >
           {renderHighlightedText(spec.contextPassageOrTranscript, activeHighlights)}
         </div>
@@ -148,8 +155,9 @@ export const WorkedExampleStepper: React.FC<WorkedExampleStepperProps> = ({
         {spec.steps.slice(0, visibleStepCount).map((step, sIdx) => (
           <div
             key={step.stepId}
+            ref={sIdx === visibleStepCount - 1 ? latestStepRef : undefined}
             data-worked-step={sIdx + 1}
-            className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5 transition-[opacity,transform] duration-200 ease-out starting:opacity-0 starting:translate-y-1"
+            className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5 transition-[opacity,transform] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 starting:translate-y-1.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[12.5px] font-medium text-[var(--ink-secondary)]">
@@ -217,7 +225,7 @@ export const WorkedExampleStepper: React.FC<WorkedExampleStepperProps> = ({
       ) : (
         <div
           data-worked-example-summary="true"
-          className="border-l-2 border-[var(--status-success)] pl-4 py-1.5 space-y-1.5 pt-2"
+          className="border-l-2 border-[var(--status-success)] pl-4 py-1.5 space-y-1.5 pt-2 transition-[opacity,transform] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 starting:translate-y-1.5"
         >
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-success)]">
             <CheckCircle2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
@@ -257,10 +265,10 @@ export const WorkedExampleStepper: React.FC<WorkedExampleStepperProps> = ({
           data-worked-example-split-desk="true"
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
         >
-          <div className="lg:col-span-7 lg:max-h-[72vh] lg:overflow-y-auto lg:pr-2">
+          <div className="lg:col-span-7 lg:max-h-[72dvh] lg:overflow-y-auto overscroll-contain lg:pr-2">
             {passageAndAudioSection}
           </div>
-          <div className="lg:col-span-5 lg:max-h-[72vh] lg:overflow-y-auto lg:pl-1">
+          <div className="lg:col-span-5 lg:max-h-[72dvh] lg:overflow-y-auto overscroll-contain lg:pl-1">
             {stepsAndStemSection}
           </div>
         </div>

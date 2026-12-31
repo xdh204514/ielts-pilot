@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, BookmarkCheck, Clock } from 'lucide-react';
 import { navigateHash } from '../../app/Router';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import type { DrillResult } from '../../types/curriculum';
 import type { MasteryUnit, StageDrillEntry } from '../../types/v10MasterySchema';
 import { Stage3LadderPanel } from './Stage3LadderPanel';
@@ -67,7 +68,10 @@ export const Stage4TransferPanel: React.FC<Stage4TransferPanelProps> = ({
         onStagePassed={onStagePassed}
       />
 
-      {isUnitMastered && depositsCount > 0 && (
+      <HydraulicCollapse
+        open={isUnitMastered && depositsCount > 0}
+        itemKey={`${unit.unitId}:s4_fsrs`}
+      >
         <div
           data-stage4-fsrs-deposited="true"
           className="pt-4 border-t border-[var(--border-hairline)] flex items-start gap-2.5 text-xs sm:text-sm text-[var(--ink-secondary)]"
@@ -81,7 +85,7 @@ export const Stage4TransferPanel: React.FC<Stage4TransferPanelProps> = ({
             张多变式核心规则巩固卡沉淀至 FSRS 复习库，后续到期复习将自动轮换同构变式题。
           </span>
         </div>
-      )}
+      </HydraulicCollapse>
 
       {bridge && (
         <div

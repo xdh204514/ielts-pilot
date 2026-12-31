@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AlertTriangle, BookOpen, CheckCircle2, Compass, EyeOff } from 'lucide-react';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { gradeEnglishInput } from '../../engine/gradeEnglishInput';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
@@ -111,12 +112,15 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
               )}
             </button>
           )}
-          {(showGrammarTip || isLocked) && (
+          <HydraulicCollapse
+            open={showGrammarTip || isLocked}
+            itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:gtip`}
+          >
             <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 text-sm text-[var(--ink-secondary)] leading-relaxed">
               <strong className="font-semibold text-[var(--ink-primary)]">考场先审题预判：</strong>
               {drill.grammarTip}
             </div>
-          )}
+          </HydraulicCollapse>
         </div>
       )}
 
@@ -178,14 +182,20 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
         </button>
       </div>
 
-      {status === 'retry' && (
+      <HydraulicCollapse
+        open={status === 'retry'}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:retry`}
+      >
         <div className="border-l-2 border-[var(--status-warning)] pl-3.5 py-1 text-sm text-[var(--status-warning)] flex items-start gap-2">
           <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 stroke-[1.75]" aria-hidden="true" />
           <span>拼写或单复数词尾有误，请结合审题语法线索重听再试一次（暂不揭晓答案）</span>
         </div>
-      )}
+      </HydraulicCollapse>
 
-      {status === 'solved' && (
+      <HydraulicCollapse
+        open={status === 'solved'}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:solved`}
+      >
         <div className="border-l-2 border-[var(--status-success)] pl-4 py-1 text-sm text-[var(--status-success)] flex items-center gap-2 font-medium">
           <CheckCircle2 className="w-4 h-4 shrink-0 stroke-[1.75]" aria-hidden="true" />
           <span>
@@ -195,9 +205,12 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
             </span>
           </span>
         </div>
-      )}
+      </HydraulicCollapse>
 
-      {status === 'revealed' && (
+      <HydraulicCollapse
+        open={status === 'revealed'}
+        itemKey={`${lessonId}:${drillIndex}:${attemptNumber}:rev`}
+      >
         <div className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2">
           <div className="inline-flex flex-wrap items-center gap-1.5 text-sm text-[var(--ink-primary)] font-medium">
             <BookOpen
@@ -228,7 +241,7 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
             </div>
           )}
         </div>
-      )}
+      </HydraulicCollapse>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -146,7 +146,7 @@ export function renderHighlightedText(
       >
         {legend.map((lg) => (
           <span key={`lg_${lg.no}`} className="inline-flex items-baseline gap-1.5">
-            <span className="text-[10px] font-medium text-[var(--ink-muted)] tabular-nums">{lg.no}</span>
+            <span className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">{lg.no}.</span>
             <span className={`px-1 rounded-[4px] font-editorial-serif text-[13.5px] text-[var(--ink-primary)] ${lg.cls}`}>
               {lg.text}
             </span>
@@ -238,7 +238,7 @@ export const ReferenceTableDrawer: React.FC<{
       <Table2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
       <span>{table.toggleLabelZh}</span>
       <ChevronDown
-        className={`w-3.5 h-3.5 stroke-[1.75] transition-transform ${open ? 'rotate-180' : ''}`}
+        className={`w-3.5 h-3.5 stroke-[1.75] transition-transform duration-[230ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? 'rotate-180' : ''}`}
         aria-hidden="true"
       />
     </button>
@@ -296,17 +296,25 @@ export const DiagnosticQuickCheckCard: React.FC<DiagnosticQuickCheckCardProps> =
   const [wrongPickedIdx, setWrongPickedIdx] = useState<number | null>(null);
   const [triedWrongIndices, setTriedWrongIndices] = useState<number[]>([]);
   const [solved, setSolved] = useState(false);
+  const lastDiagnosisRef = useRef<
+    DiagnosticQuickCheckStrict['distractorDiagnoses'][number] | undefined
+  >(undefined);
 
   useEffect(() => {
     setWrongPickedIdx(null);
     setTriedWrongIndices([]);
     setSolved(false);
+    lastDiagnosisRef.current = undefined;
   }, [check.questionId, resetKey]);
 
   const activeDiagnosis =
     !solved && wrongPickedIdx !== null
       ? check.distractorDiagnoses.find((d) => d.optionIndex === wrongPickedIdx)
       : undefined;
+  if (activeDiagnosis) {
+    lastDiagnosisRef.current = activeDiagnosis;
+  }
+  const renderedDiagnosis = activeDiagnosis ?? lastDiagnosisRef.current;
 
   const handleSelectOption = (idx: number) => {
     if (solved) return;
@@ -381,10 +389,24 @@ export const DiagnosticQuickCheckCard: React.FC<DiagnosticQuickCheckCardProps> =
               data-quickcheck-option={idx}
               disabled={solved}
               onClick={() => handleSelectOption(idx)}
-              className={`w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left text-[15.5px] leading-[1.6] flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${rowCls}`}
+              className={`press-soft w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left text-[15.5px] leading-[1.6] flex items-start gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${rowCls}`}
             >
-              <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
-                {OPTION_LETTERS[idx] || idx + 1}
+              <span
+                className={`mt-0.5 w-6 h-6 rounded-md text-xs font-mono font-medium inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                  solved && isCorrectOpt
+                    ? 'bg-[var(--status-success)] text-white'
+                    : !solved && (isCurrentWrong || isWrongTried)
+                      ? 'bg-[var(--status-danger)] text-white'
+                      : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
+                }`}
+              >
+                {solved && isCorrectOpt ? (
+                  <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                ) : !solved && (isCurrentWrong || isWrongTried) ? (
+                  <X className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                ) : (
+                  OPTION_LETTERS[idx] || idx + 1
+                )}
               </span>
               <span className="font-editorial-serif leading-relaxed">{opt}</span>
             </button>
@@ -392,25 +414,24 @@ export const DiagnosticQuickCheckCard: React.FC<DiagnosticQuickCheckCardProps> =
         })}
       </div>
 
-      <HydraulicCollapse open={Boolean(activeDiagnosis)} itemKey={`${check.questionId}:${resetKey}:d${wrongPickedIdx ?? 'n'}`}>
-        {activeDiagnosis && (
-        <div
-          data-quickcheck-diagnosis="true"
-          className="border-l-2 border-[var(--status-danger)] pl-3.5 py-1 space-y-1 text-[15px] leading-relaxed"
-        >
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-danger)]">
-            <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-            <span>干扰项病因诊断（阅读后请重选正确项）</span>
+      <HydraulicCollapse open={Boolean(activeDiagnosis)} itemKey={`${check.questionId}:${resetKey}:diag`}>
+        {renderedDiagnosis && (
+          <div
+            data-quickcheck-diagnosis="true"
+            className="border-l-2 border-[var(--status-danger)] pl-3.5 py-1 space-y-1 text-[15px] leading-relaxed"
+          >
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-danger)]">
+              <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>干扰项病因诊断（阅读后请重选正确项）</span>
+            </div>
+            <p className="text-[var(--ink-primary)] text-pretty">
+              <LookupText text={renderedDiagnosis.diagnosisZh} />
+            </p>
           </div>
-          <p className="text-[var(--ink-primary)]">
-            <LookupText text={activeDiagnosis.diagnosisZh} />
-          </p>
-        </div>
         )}
       </HydraulicCollapse>
 
       <HydraulicCollapse open={solved} itemKey={`${check.questionId}:${resetKey}:solved`}>
-        {solved && (
         <div
           data-quickcheck-why-correct="true"
           className="border-l-2 border-[var(--status-success)] pl-3.5 py-1 space-y-1 text-[15px] leading-relaxed"
@@ -419,11 +440,10 @@ export const DiagnosticQuickCheckCard: React.FC<DiagnosticQuickCheckCardProps> =
             <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>判别通过</span>
           </div>
-          <p className="text-[var(--ink-secondary)]">
+          <p className="text-[var(--ink-secondary)] text-pretty">
             <LookupText text={check.whyCorrectZh} />
           </p>
         </div>
-        )}
       </HydraulicCollapse>
     </div>
   );

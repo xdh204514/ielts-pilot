@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { FluidModalShell, useLazyModalMount } from '../../components/FluidMotion';
 import {
   addOrGetFsrsCard,
   applyCatExemptionsToAtoms,
@@ -165,6 +166,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
   );
   const [showGuideModal, setShowGuideModal] = useState(false);
   const [showQuickAuth, setShowQuickAuth] = useState(false);
+  const quickAuthMounted = useLazyModalMount(showQuickAuth);
 
   // Step 2 dual-channel state
   const [showCatRunner, setShowCatRunner] = useState(false);
@@ -1087,19 +1089,15 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
       </div>
 
       {/* In-Place 30-Second Learning Principle Preview Modal */}
-      {showGuideModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="30 秒了解学习原理"
-          data-onboarding-guide-modal="true"
-          onClick={() => setShowGuideModal(false)}
-          className="fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-xs p-4 flex items-center justify-center"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl surface-popover p-5 sm:p-6 space-y-5 animate-fade-up"
-          >
+      <FluidModalShell
+        open={showGuideModal}
+        onClose={() => setShowGuideModal(false)}
+        ariaLabel="30 秒了解学习原理"
+        backdropClassName="bg-zinc-950/55 backdrop-blur-xs"
+        panelClassName="w-full max-w-2xl max-h-[88dvh] overflow-y-auto overscroll-contain rounded-2xl surface-popover p-5 sm:p-6 space-y-5 my-auto"
+        dataAttrs={{ 'data-onboarding-guide-modal': 'true' }}
+      >
+        <div className="space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-0.5">
                 <div className="text-xs font-medium text-[var(--brand-text)]">
@@ -1210,11 +1208,10 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                 我知道了，继续设定 →
               </button>
             </div>
-          </div>
         </div>
-      )}
+      </FluidModalShell>
 
-      {showQuickAuth && (
+      {quickAuthMounted && (
         <React.Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={showQuickAuth}

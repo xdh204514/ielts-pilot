@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { AiEngineBadge } from '../../components/AiEngineBadge';
+import { HydraulicCollapse, useLazyModalMount } from '../../components/FluidMotion';
 import { LookupText } from '../../components/LookupText';
 import { db, nextMonotonicTimestamp } from '../../db/db';
 import { playPronunciation } from '../../engine/audioEngine';
@@ -128,6 +129,7 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
   const [showAiPanel, setShowAiPanel] = useState(false);
   const [showInlineAuthChoice, setShowInlineAuthChoice] = useState(false);
   const [quickAuthOpen, setQuickAuthOpen] = useState(false);
+  const quickAuthMounted = useLazyModalMount(quickAuthOpen);
   const [showAngleHint, setShowAngleHint] = useState(false);
   const [dirtyAiInput, setDirtyAiInput] = useState('');
 
@@ -445,9 +447,7 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
               >
                 <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 <span>
-                  {showAngleHint
-                    ? '隐藏思路角度提示'
-                    : '需要思路角度提示？点此展开（默认隐藏防透题）'}
+                  {showAngleHint ? '隐藏思路角度提示' : '查看思路角度提示'}
                 </span>
                 {showAngleHint ? (
                   <ChevronUp className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
@@ -455,11 +455,11 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                   <ChevronDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                 )}
               </button>
-              {showAngleHint && (
+              <HydraulicCollapse open={showAngleHint} itemKey={`${slot.key}:hint`}>
                 <div className="mt-1.5 border-l-2 border-[var(--status-warning)] pl-3 py-0.5 text-xs text-[var(--ink-secondary)] leading-relaxed">
                   {slot.hint}
                 </div>
-              )}
+              </HydraulicCollapse>
             </div>
           )}
         </div>
@@ -469,12 +469,13 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
             <button
               type="button"
               onClick={onStopRecord}
-              className={`min-h-[44px] px-5 py-2 rounded-[10px] text-sm font-medium inline-flex items-center gap-1.5 animate-pulse ${
+              className={`min-h-[44px] px-5 py-2 rounded-[10px] text-sm font-medium inline-flex items-center gap-1.5 tabular-nums ${
                 isWarningLast10s
                   ? 'bg-[var(--status-warning)] text-white'
                   : 'bg-[var(--status-danger)] text-white'
               }`}
             >
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse shrink-0" aria-hidden="true" />
               <Square className="w-3.5 h-3.5 stroke-[1.75] fill-current" aria-hidden="true" />
               <span>
                 停止保存 ({recSeconds}s / {slot.maxSec}s{isWarningLast10s ? ' · 即将到时' : ''})
@@ -616,7 +617,10 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
               />
             </div>
 
-            {showInlineAuthChoice && !aiStatus.isCloudLoggedIn && (
+            <HydraulicCollapse
+              open={showInlineAuthChoice && !aiStatus.isCloudLoggedIn}
+              itemKey={`${slot.key}:authchoice`}
+            >
               <div
                 data-speaking-inline-auth-choice="true"
                 className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5 text-xs"
@@ -648,7 +652,7 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                   </button>
                 </div>
               </div>
-            )}
+            </HydraulicCollapse>
 
             {aiReview && (
               <div
@@ -834,7 +838,7 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
             </button>
           </div>
 
-          {showAiPanel && (
+          <HydraulicCollapse open={showAiPanel} itemKey={`${slot.key}:aipanel`}>
             <div className="pt-3 border-t border-[var(--border-hairline)] space-y-3">
               <div className="text-xs text-[var(--ink-muted)]">
                 若浏览器未自动转写，可点开输入框使用 iOS/系统键盘麦克风听写，或手动粘贴口语转写稿（共 {latestWords} 词）：
@@ -942,11 +946,11 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                 </button>
               </div>
             </div>
-          )}
+          </HydraulicCollapse>
         </div>
       )}
 
-      {quickAuthOpen && (
+      {quickAuthMounted && (
         <Suspense fallback={null}>
           <QuickCloudAuthSheet
             open={quickAuthOpen}

@@ -13,7 +13,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { OpticalClipTabs } from '../../components/FluidMotion';
+import { FluidModalShell, OpticalClipTabs } from '../../components/FluidMotion';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import {
   addOrGetFsrsCard,
@@ -826,11 +826,18 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
       )}
 
       {/* Unit Word-List Drawer Preview + Manual Checkbox FSRS Enrollment */}
-      {previewChapter && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+      <FluidModalShell
+        open={Boolean(previewChapter)}
+        onClose={() => setPreviewChapterId(null)}
+        variant="drawer-right"
+        ariaLabel={previewChapter ? `${previewChapter.title} 词表预览` : '词表预览'}
+        backdropClassName="bg-black/50 backdrop-blur-xs"
+        panelClassName="w-full max-w-xl h-full"
+      >
+        {previewChapter && (
           <div
             data-unit-wordlist-drawer={previewChapter.chapterId}
-            className="w-full max-w-xl h-full bg-[var(--surface-popover)] border-l border-[var(--border-strong)] shadow-[var(--shadow-popover)] flex flex-col text-xs"
+            className="w-full h-full bg-[var(--surface-popover)] border-l border-[var(--border-strong)] shadow-[var(--shadow-popover)] flex flex-col text-xs"
           >
             <div className="p-4 sm:p-5 border-b border-[var(--border-hairline)] flex items-start justify-between gap-3">
               <div className="space-y-1 min-w-0">
@@ -1025,8 +1032,8 @@ export const VocabLadderPanel: React.FC<VocabLadderPanelProps> = ({
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </FluidModalShell>
     </div>
   );
 };

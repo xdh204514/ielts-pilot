@@ -222,7 +222,7 @@ export const MasteryCourseWorkspaceShell: React.FC<MasteryCourseWorkspaceShellPr
         aria-expanded={mobileOpen}
         onClick={() => setMobileOpen((v) => !v)}
         title={activeUnit ? `${activeUnit.unitId} ${activeUnit.titleZh}` : courseTitle}
-        className="md:hidden w-full min-h-[44px] px-3.5 py-2 rounded-[10px] bg-[var(--surface-inset)] flex items-center gap-2 text-left"
+        className="press-soft md:hidden w-full min-h-[44px] px-3.5 py-2 rounded-[10px] bg-[var(--surface-inset)] flex items-center gap-2 text-left"
       >
         <span className="px-1.5 py-0.5 rounded-md bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-mono text-xs font-semibold shrink-0">
           {activeUnit?.unitId}
@@ -249,11 +249,13 @@ export const MasteryCourseWorkspaceShell: React.FC<MasteryCourseWorkspaceShellPr
         <aside
           data-workspace-catalog="true"
           aria-label={ariaLabel ?? `${courseTitle}目录`}
-          className={`surface-card rounded-2xl min-w-0 md:sticky md:top-4 md:block transition-[opacity,translate,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            mobileOpen ? 'block' : 'hidden'
+          className={`surface-card rounded-2xl min-w-0 grid md:block md:sticky md:top-4 transition-[grid-template-rows,opacity,translate,visibility] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            mobileOpen
+              ? 'grid-rows-[1fr] opacity-100'
+              : 'grid-rows-[0fr] opacity-0 max-md:border-0 max-md:shadow-none max-md:pointer-events-none max-md:-mt-3'
           } ${collapsed ? 'md:opacity-0 md:-translate-x-3 md:pointer-events-none md:overflow-hidden md:invisible' : 'md:opacity-100'}`}
         >
-          <div className="md:w-[var(--ws-aside-base)] min-w-0">
+          <div className="min-h-0 overflow-hidden md:overflow-visible md:w-[var(--ws-aside-base)] min-w-0">
             <div className="px-4 pt-4 pb-3 space-y-2.5 border-b border-[var(--border-hairline)]">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="shrink-0 text-[var(--brand-text)]">
@@ -299,7 +301,7 @@ export const MasteryCourseWorkspaceShell: React.FC<MasteryCourseWorkspaceShellPr
               role="tablist"
               aria-orientation="vertical"
               aria-label={ariaLabel ?? `${courseTitle}单元列表`}
-              className="relative p-2 space-y-0.5 max-h-[60vh] md:max-h-[calc(100vh-11rem)] overflow-y-auto [scrollbar-gutter:stable] [overflow-anchor:none]"
+              className="relative p-2 space-y-0.5 max-h-[60dvh] md:max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain [scrollbar-gutter:stable] [overflow-anchor:none]"
             >
               <div
                 ref={pillRef}
@@ -323,6 +325,7 @@ export const MasteryCourseWorkspaceShell: React.FC<MasteryCourseWorkspaceShellPr
                         btnRefs.current[i] = el;
                       }}
                       type="button"
+                      data-no-press-scale="true"
                       role="tab"
                       aria-selected={isActive}
                       {...pillProps}

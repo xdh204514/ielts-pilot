@@ -206,7 +206,7 @@ export const QuickCloudAuthSheet: React.FC<QuickCloudAuthSheetProps> = ({
       />
 
       <div
-        className="relative z-10 w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border border-[var(--border-strong)] shadow-[var(--shadow-popover)] p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 space-y-4 text-[var(--ink-primary)]"
+        className="relative z-10 w-full sm:max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-2xl bg-[var(--surface-popover)] border border-[var(--border-strong)] shadow-[var(--shadow-popover)] p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 space-y-4 text-[var(--ink-primary)]"
         style={{
           opacity: shown ? 1 : 0,
           transform: shown ? 'none' : 'translate3d(0, 12px, 0) scale(0.975)',
