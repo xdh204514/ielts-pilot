@@ -2,7 +2,6 @@ import Dexie from 'dexie';
 import { jsonrepair } from 'jsonrepair';
 import { z } from 'zod';
 import { setCachedTtsSourceMode } from '../engine/ttsProviders';
-import { getCloudAuthSession } from '../sync/authClient';
 import {
   ExternalResourceBookmarkSchema,
   type AudioBlobRecord,
@@ -479,6 +478,8 @@ export async function applyValidatedBackupV8(
   let draftsRestored = 0;
   let bookmarksRestored = 0;
   const newlyMasteredV10Atoms: string[] = [];
+  // Guardrail §3: keep sync/authClient out of the app-v8 entry (resolved before the Dexie transaction).
+  const { getCloudAuthSession } = await import('../sync/authClient');
 
   await db.transaction(
     'rw',
