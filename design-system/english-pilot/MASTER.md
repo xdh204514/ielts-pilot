@@ -4,7 +4,7 @@
 
 - **Project:** English Pilot（领航英语）
 - **Aesthetic North Star:** **Editorial Studio（智识书卷 × 现代精密工具）** — *Readwise Reader × Apple Books × Notion*
-- **Design Dials (`ui-ux-pro-max`):** Variance `4/10` (Calm Editorial) · Motion `3/10` (Tactile & Subtle) · Density `5/10` (Spacious Reading, Crisp Chrome)
+- **Design Dials (`ui-ux-pro-max`):** Variance `4/10` (Calm Editorial) · Motion `5/10` (V10.1 Physical Fluid Focus: spring-driven, interruptible, never decorative) · Density `5/10` (Spacious Reading, Crisp Chrome)
 - **Guardrail Compliance:** 100% Offline-First (zero external Google Fonts CDN calls; local SIL OFL 1.1 `Crimson Pro` Latin WOFF2), Symmetric 5-Slot Primary Nav locked, Zero Upfront Spoilers, `app-v8 <= 250KB` raw / chunk `<= 200KB` raw.
 
 ---
@@ -93,6 +93,14 @@ All foreground/background text pairs satisfy **WCAG AA `>= 4.5:1`** (primary/sec
    - Interactive controls transition `background-color, border-color, color, opacity, transform` over `160ms cubic-bezier(0.2, 0, 0, 1)`.
    - Buttons & option rows use `active:scale-[0.99]` without shifting layout bounds; honor `@media (prefers-reduced-motion: reduce)`.
    - Keyboard focus uses `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2`.
+5. **V10.1 Fluid Focus Motion System (`springPhysics.ts` + `FluidMotion.tsx`, zero third-party motion libraries):**
+   - **Spring tokens (the only allowed constants):** `shell 420/38` (container height & sidebar collapse, ζ ≈ 0.97) · `glider 460/38` (`OpticalClipTabs` clip & `SpringUnderlineTabs` cursor) · `spatial 390/34` (popovers, card morphs) · `tactileDeck 350/26` (FSRS / concept card deck). 240Hz fixed sub-steps, `dt` clamped at `64ms`, retargeting keeps velocity, the rAF loop stops at rest.
+   - **Easing token:** `cubic-bezier(0.22, 1, 0.36, 1)` for every WAAPI / CSS transition (ghost exit `190ms`, live enter `260ms`, collapse `230ms`, menus `150ms`); never `ease-in` on entrances.
+   - **Primitives:** `<LiquidMorphBox stageKey direction>` (height spring + same-frame 22px / 4px-blur cross-slide) · `<OpticalClipTabs variant="elevated-card | solid-brand | subtle-pill">` (level-1 segmented rail, pixel-synced clip mirror) · `<SpringUnderlineTabs>` (level-2, borderless 2px ink cursor) · `<HydraulicCollapse open itemKey>` + native `details::details-content` interpolation (`.details-popover` opts out) · `useDelayedPresence(open, ms)`.
+   - **Press feedback:** buttons `scale(0.975)`, large option rows / catalog items `.press-soft` `scale(0.992)` at pointer-down (`130ms`).
+   - **Header depth cap:** at most 2 stacked chrome rows above content (rail + underline); never a full-width status banner duplicating the global track pill.
+6. **V10.1 Focus Typography Scale (`1.25x+`):** unit title `22–26px / 1.3 bold` · slice focus title `19–21px semibold` · explanation body `15.5–16px / 1.78` · English core sentences & stems `17.5–19.5px Crimson Pro` · no container-level `text-xs` inheritance; grammar annotations move to a legend row beneath English sentences (no boxed `<sup>` inside sentences).
+7. **Mastery Course Workspace (`MasteryCourseWorkspaceShell`):** desktop `256px (md) / 272px (lg)` collapsible left outline (`.surface-card` #1) + right reading desk (`MasteryUnitPlayer`, `.surface-card` #2, siblings only); two-line unit titles (`13.5px line-clamp-2` + `title`), `k/4` stage marks, optional tier headings and `sidebarFooter`; mobile `< md` collapses to a single current-unit strip toggling the same list (one DOM tree, never unmounted).
 
 ---
 
@@ -104,3 +112,4 @@ All foreground/background text pairs satisfy **WCAG AA `>= 4.5:1`** (primary/sec
 - [ ] **Typography & readability**: English reading/drills/cards at `15px–16px+` with local `Crimson Pro` serif where appropriate; zero `<12px` body/label copy; `font-medium` replaces indiscriminate `font-bold`.
 - [ ] **Accessibility & mobile**: `>=4.5:1` contrast verified in both Warm Alabaster light & Warm Obsidian dark modes; `>=44px` touch targets; `focus-visible` rings; iOS `safe-area-inset-bottom` on fixed mobile nav; all `truncate`/`line-clamp-*` elements retain `title` or `<Tooltip>`.
 - [ ] **Repository CI gates**: zero bare `React.lazy()`, zero spoilers (`data-no-context-ai` / hidden-by-default hints), bundle within `250KB` entry / `200KB` chunk caps, all Vitest & Python lint suites green.
+- [ ] **V10.1 fluid focus**: motion only via `SPRING_PRESETS` + `FluidMotion` primitives; mirrors/ghosts `aria-hidden` with zero `data-*`; multi-unit courses on `MasteryCourseWorkspaceShell` (zero top 3-col pill walls); `v101FluidFocusContract.test.ts` green.

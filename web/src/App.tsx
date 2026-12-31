@@ -28,7 +28,9 @@ import {
   buildMeHash,
   buildPracticeHash,
   buildReviewHash,
+  getRouteTransitionKey,
   navigateHash,
+  resolveRouteTransition,
   useHashRoute,
   type AppRoute,
   type BenchmarkSkillTabId,
@@ -38,6 +40,8 @@ import {
   type PracticeModuleId,
 } from './app/Router';
 import { Tooltip } from './components/Tooltip';
+import { OpticalClipTabs, RouteTransitionStage, useDelayedPresence } from './components/FluidMotionCore';
+import { isTestRuntime } from './engine/springPhysics';
 import {
   applyCatExemptionsToAtoms,
   bootstrapStarterPackIfNeeded,
@@ -81,12 +85,18 @@ import type {
 } from './types/pack';
 import type { CatProfileV8, V8Manifest } from './types/v8';
 
+// V10.1: shared loaders so lazy views and the 600ms idle prewarm reuse one dynamic import each
+const loadFlowRunnerView = () => import('./modules/FlowRunnerView');
+const loadFoundationHubView = () => import('./features/foundation/FoundationHubView');
+const loadBenchmarkArenaHub = () => import('./features/benchmark/BenchmarkArenaHub');
+const loadReviewHubView = () => import('./modules/ReviewHubView');
+const loadMeHubView = () => import('./modules/MeHubView');
 // All route/feature views strictly use lazyWithRetry() (Guardrails §3.1)
 const FlowRunnerView = lazyWithRetry(() =>
-  import('./modules/FlowRunnerView').then((m) => ({ default: m.FlowRunnerView }))
+  loadFlowRunnerView().then((m) => ({ default: m.FlowRunnerView }))
 );
 const FoundationHubView = lazyWithRetry(() =>
-  import('./features/foundation/FoundationHubView').then((m) => ({
+  loadFoundationHubView().then((m) => ({
     default: m.FoundationHubView,
   }))
 );
@@ -96,15 +106,15 @@ const AtomUnitPlayer = lazyWithRetry(() =>
   }))
 );
 const BenchmarkArenaHub = lazyWithRetry(() =>
-  import('./features/benchmark/BenchmarkArenaHub').then((m) => ({
+  loadBenchmarkArenaHub().then((m) => ({
     default: m.BenchmarkArenaHub,
   }))
 );
 const ReviewHubView = lazyWithRetry(() =>
-  import('./modules/ReviewHubView').then((m) => ({ default: m.ReviewHubView }))
+  loadReviewHubView().then((m) => ({ default: m.ReviewHubView }))
 );
 const MeHubView = lazyWithRetry(() =>
-  import('./modules/MeHubView').then((m) => ({ default: m.MeHubView }))
+  loadMeHubView().then((m) => ({ default: m.MeHubView }))
 );
 const ListeningView = lazyWithRetry(() =>
   import('./modules/ListeningView').then((m) => ({ default: m.ListeningView }))
@@ -515,6 +525,33 @@ export const App: React.FC = () => {
   useEffect(() => {
     setTrackMenuOpen(false);
   }, [route]);
+
+  const trackMenuPresence = useDelayedPresence(trackMenuOpen, 150);
+  const prevRouteRef = useRef<AppRoute | null>(null);
+  const routeTransitionKey = getRouteTransitionKey(route);
+  const routeTransitionKind = useMemo(
+    () => resolveRouteTransition(prevRouteRef.current, route),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [routeTransitionKey]
+  );
+  useEffect(() => {
+    prevRouteRef.current = route;
+  }, [route]);
+
+  // V10.1: silently prewarm the five primary-slot chunks 600ms after first paint (never under Vitest)
+  useEffect(() => {
+    if (isTestRuntime() || typeof window === 'undefined') return;
+    const timer = window.setTimeout(() => {
+      void Promise.allSettled([
+        loadFlowRunnerView(),
+        loadFoundationHubView(),
+        loadBenchmarkArenaHub(),
+        loadReviewHubView(),
+        loadMeHubView(),
+      ]);
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (!trackMenuOpen) return;
@@ -1017,11 +1054,20 @@ export const App: React.FC = () => {
                   <ChevronDown className="w-3 h-3 stroke-[1.75] text-[var(--ink-muted)]" aria-hidden="true" />
                 </button>
 
-                {trackMenuOpen && (
+                {trackMenuPresence.mounted && (
                   <div
                     role="menu"
                     data-header-track-popover="true"
+                    data-state={trackMenuPresence.shown ? 'open' : 'closed'}
                     className="absolute left-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-popover)] p-2 shadow-[var(--shadow-popover)] space-y-1"
+                    style={{
+                      opacity: trackMenuPresence.shown ? 1 : 0,
+                      transform: trackMenuPresence.shown ? 'none' : 'translate3d(0,-4px,0) scale(0.96)',
+                      transformOrigin: 'top left',
+                      pointerEvents: trackMenuPresence.shown ? undefined : 'none',
+                      transition:
+                        'opacity 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    }}
                   >
                     {(() => {
                       const renderTrackOption = (tid: BenchmarkTrackId) => {
@@ -1089,43 +1135,45 @@ export const App: React.FC = () => {
               </div>
             </div>
 
-            <nav data-desktop-top-nav="true" className="hidden md:flex items-center gap-1">
-              {topDestinations.map((dest) => {
-                const active = activeTopTab === dest.id;
-                const Icon = dest.Icon;
-                return (
-                  <Tooltip key={dest.id} content={dest.hint}>
-                    <button
-                      type="button"
-                      data-top-nav-tab={dest.id}
-                      onClick={() => navigateHash(dest.hash)}
-                      className={`relative px-3 py-1.5 rounded-[10px] text-[13.5px] font-medium inline-flex items-center gap-1.5 transition whitespace-nowrap ${
-                        active
-                          ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
-                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)]'
-                      }`}
-                    >
-                      <Icon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-                      <span>{dest.label}</span>
-                      {dest.id === 'review' && dueCount > 0 && (
-                        <span
-                          data-nav-due-badge="true"
-                          className="px-1.5 py-0.5 rounded-full bg-[var(--brand-primary)] text-white text-[11px] leading-none font-medium tabular-nums"
-                        >
-                          {dueBadgeText}
-                        </span>
-                      )}
-                      {dest.id === 'me' && showMeAmberDot && (
-                        <span
-                          data-nav-me-amber-dot="true"
-                          className="w-1.5 h-1.5 rounded-full bg-[var(--status-warning)] shrink-0"
-                          title={meAmberDotTitle}
-                        />
-                      )}
-                    </button>
-                  </Tooltip>
-                );
-              })}
+            <nav data-desktop-top-nav="true" className="hidden md:flex items-center">
+              <OpticalClipTabs
+                variant="subtle-pill"
+                tabRole={false}
+                ariaLabel="主导航"
+                value={activeTopTab as (typeof topDestinations)[number]['id']}
+                onChange={(id) => {
+                  const dest = topDestinations.find((d) => d.id === id);
+                  if (dest) navigateHash(dest.hash);
+                }}
+                items={topDestinations.map((dest) => {
+                  const Icon = dest.Icon;
+                  return {
+                    id: dest.id,
+                    label: dest.label,
+                    icon: <Icon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />,
+                    tooltip: dest.hint,
+                    dataAttrs: { 'data-top-nav-tab': dest.id },
+                    suffix: ({ mirror }: { mirror: boolean }) => (
+                      <>
+                        {dest.id === 'review' && dueCount > 0 && (
+                          <span
+                            {...(mirror ? {} : { 'data-nav-due-badge': 'true' })}
+                            className="px-1.5 py-0.5 rounded-full bg-[var(--brand-primary)] text-white text-[11px] leading-none font-medium tabular-nums"
+                          >
+                            {dueBadgeText}
+                          </span>
+                        )}
+                        {dest.id === 'me' && showMeAmberDot && (
+                          <span
+                            {...(mirror ? {} : { 'data-nav-me-amber-dot': 'true', title: meAmberDotTitle })}
+                            className="w-1.5 h-1.5 rounded-full bg-[var(--status-warning)] shrink-0"
+                          />
+                        )}
+                      </>
+                    ),
+                  };
+                })}
+              />
             </nav>
           </div>
         )}
@@ -1204,7 +1252,11 @@ export const App: React.FC = () => {
 
       {/* Main Content Area */}
       <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
-        <div className="w-full max-w-6xl mx-auto pb-20 md:pb-8">
+        <RouteTransitionStage
+          transitionKey={routeTransitionKey}
+          kind={routeTransitionKind}
+          className="w-full max-w-6xl mx-auto pb-20 md:pb-8"
+        >
           <Suspense
             fallback={
               <div className="p-12 text-center text-xs text-[var(--ink-muted)]">正在加载学习模块...</div>
@@ -1425,7 +1477,7 @@ export const App: React.FC = () => {
               />
             )}
           </Suspense>
-        </div>
+        </RouteTransitionStage>
       </main>
 
       {/* Mobile Bottom Symmetric 5-Tab Bar */}

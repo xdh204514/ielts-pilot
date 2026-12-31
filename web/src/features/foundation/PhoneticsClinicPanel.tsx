@@ -9,6 +9,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { LiquidMorphBox, OpticalClipTabs, type FluidTabItem } from '../../components/FluidMotion';
 import {
   buildFlowStepId,
   db,
@@ -57,6 +58,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
   const [loading, setLoading] = useState(!initialPack);
   const [subTab, setSubTab] = useState<'pairs' | 'stress' | 'connected'>(initialSubTab || 'pairs');
   const [groupIdx, setGroupIdx] = useState(0);
+  const [groupDir, setGroupDir] = useState<1 | -1>(1);
   const [solvedGroups, setSolvedGroups] = useState<Record<string, boolean>>({});
 
   const phoneticsProgressRows = useLiveQuery(
@@ -181,139 +183,137 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
     }
   };
 
-  return (
-    <div data-phonetics-clinic="true" className="space-y-5">
-      <div className="p-4 sm:p-5 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-3">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            {onBack && (
-              <button
-                type="button"
-                onClick={() => {
-                  stopSpriteAudio();
-                  stopAllAudio();
-                  onBack();
-                }}
-                className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] hover:border-[var(--border-strong)] inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-primary)] transition"
-              >
-                <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                <span>返回列表</span>
-              </button>
-            )}
-            <h2 className="text-base font-semibold text-[var(--ink-primary)] flex items-center gap-2">
-              <Headphones
-                className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
-                aria-hidden="true"
-              />
-              <span>{pack.title}</span>
-            </h2>
-          </div>
-          <p className="text-xs text-[var(--ink-secondary)]">{pack.subtitle}</p>
-        </div>
+  const subTabItems: FluidTabItem<'pairs' | 'stress' | 'connected'>[] = [
+    { id: 'pairs', label: `易混音辨听（${activePairGroups.length} 组）` },
+    { id: 'stress', label: `音节拼读与重音规律（${pack.stressCards.length} 条）` },
+    ...(!hideConnectedTab
+      ? [
+          {
+            id: 'connected' as const,
+            label: '连读与语流微课（3 卡）',
+            dataAttrs: { 'data-phonetics-connected-tab': 'true' },
+          },
+        ]
+      : []),
+  ];
 
-        <div className="inline-flex flex-wrap rounded-xl bg-[var(--surface-inset)] p-1 text-xs font-medium gap-1">
-          <button
-            type="button"
-            onClick={() => setSubTab('pairs')}
-            className={`min-h-[36px] px-3 py-1.5 rounded-[10px] transition ${
-              subTab === 'pairs'
-                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-            }`}
-          >
-            易混音辨听（{activePairGroups.length} 组）
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubTab('stress')}
-            className={`min-h-[36px] px-3 py-1.5 rounded-[10px] transition ${
-              subTab === 'stress'
-                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-            }`}
-          >
-            音节拼读与重音规律（{pack.stressCards.length} 条）
-          </button>
-          {!hideConnectedTab && (
+  return (
+    <div data-phonetics-clinic="true" className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 min-w-0">
+          {onBack && (
             <button
               type="button"
-              data-phonetics-connected-tab="true"
-              onClick={() => setSubTab('connected')}
-              className={`min-h-[36px] px-3 py-1.5 rounded-[10px] transition ${
-                subTab === 'connected'
-                  ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-              }`}
+              onClick={() => {
+                stopSpriteAudio();
+                stopAllAudio();
+                onBack();
+              }}
+              className="min-h-[40px] px-3 py-1.5 rounded-[10px] hover:bg-[var(--surface-inset)] inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink-primary)] transition"
             >
-              连读与语流微课（3 卡）
+              <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>返回列表</span>
             </button>
           )}
+          <Headphones
+            className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+            aria-hidden="true"
+          />
+          <h2
+            className="text-[15px] font-semibold text-[var(--ink-primary)] truncate"
+            title={pack.subtitle ? `${pack.title} · ${pack.subtitle}` : pack.title}
+          >
+            {pack.title}
+          </h2>
         </div>
+        <OpticalClipTabs
+          items={subTabItems}
+          value={subTab}
+          onChange={(id) => setSubTab(id)}
+          variant="elevated-card"
+          size="sm"
+          ariaLabel="辨音工坊分区"
+        />
       </div>
 
+      <LiquidMorphBox stageKey={subTab} direction={0}>
       {subTab === 'pairs' && activeGroup && (
-        <div className="space-y-4">
-          {/* Progress x / y + Contrast Group Selector */}
-          <div className="p-4 sm:p-5 rounded-2xl surface-card space-y-3.5 text-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-4 items-start">
+          <nav
+            aria-label="音标对导航"
+            className="md:sticky md:top-4 flex md:flex-col gap-1 overflow-x-auto md:overflow-visible pb-1 md:pb-0"
+          >
+            <div className="hidden md:flex items-center justify-between px-2.5 pb-1.5 text-[13px] font-medium text-[var(--ink-secondary)]">
+              <span>辨音进度</span>
+              <span className="font-mono tabular-nums text-[var(--ink-primary)]">
+                {safeGroupIdx + 1} / {activePairGroups.length}
+              </span>
+            </div>
+            {activePairGroups.map((g, idx) => {
+              const active = idx === safeGroupIdx;
+              const done = passedGroupIdSet.has(g.groupId);
+              return (
+                <button
+                  key={g.groupId}
+                  type="button"
+                  aria-current={active ? 'true' : undefined}
+                  onClick={() => {
+                    setGroupDir(idx >= safeGroupIdx ? 1 : -1);
+                    setGroupIdx(idx);
+                  }}
+                  title={g.title}
+                  className={`press-soft shrink-0 min-h-[40px] px-2.5 py-1.5 rounded-[10px] font-mono text-[13px] font-medium inline-flex items-center justify-between gap-2 whitespace-nowrap transition-colors duration-150 ${
+                    active
+                      ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)] font-semibold'
+                      : done
+                        ? 'text-[var(--status-success)] hover:bg-[var(--surface-inset)]'
+                        : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  <span>{g.contrastLabel}</span>
+                  {done && <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="min-w-0 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
               <div className="flex flex-wrap items-center gap-2 font-medium text-[var(--ink-secondary)]">
-                <span>辨音进度</span>
-                <span className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono tabular-nums text-[var(--ink-primary)]">
+                <span className="md:hidden px-2 py-0.5 rounded-md bg-[var(--surface-inset)] font-mono tabular-nums text-[var(--ink-primary)]">
                   {safeGroupIdx + 1} / {activePairGroups.length}
                 </span>
                 {solvedCount > 0 && (
-                  <span className="text-[var(--status-success)] font-medium">
-                    已完成 {solvedCount} 组
-                  </span>
+                  <span className="text-[var(--status-success)] font-medium">已完成 {solvedCount} 组</span>
                 )}
               </div>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   disabled={safeGroupIdx <= 0}
-                  onClick={() => setGroupIdx((i) => Math.max(0, i - 1))}
-                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] disabled:opacity-40 font-medium transition"
+                  onClick={() => {
+                    setGroupDir(-1);
+                    setGroupIdx((i) => Math.max(0, i - 1));
+                  }}
+                  className="min-h-[40px] px-3 py-1.5 rounded-[10px] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] disabled:opacity-40 font-medium transition"
                 >
                   上一组
                 </button>
                 <button
                   type="button"
                   disabled={safeGroupIdx >= activePairGroups.length - 1}
-                  onClick={() => setGroupIdx((i) => Math.min(activePairGroups.length - 1, i + 1))}
-                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] disabled:opacity-40 font-medium transition"
+                  onClick={() => {
+                    setGroupDir(1);
+                    setGroupIdx((i) => Math.min(activePairGroups.length - 1, i + 1));
+                  }}
+                  className="min-h-[40px] px-3 py-1.5 rounded-[10px] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)] disabled:opacity-40 font-medium transition"
                 >
                   下一组
                 </button>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
-              {activePairGroups.map((g, idx) => {
-                const active = idx === safeGroupIdx;
-                const done = passedGroupIdSet.has(g.groupId);
-                return (
-                  <button
-                    key={g.groupId}
-                    type="button"
-                    onClick={() => setGroupIdx(idx)}
-                    className={`min-h-[34px] px-2.5 py-1 rounded-md font-mono text-xs font-medium inline-flex items-center gap-1 transition ${
-                      active
-                        ? 'bg-[var(--brand-primary)] text-white'
-                        : done
-                          ? 'bg-[var(--surface-inset)] text-[var(--status-success)] border border-[var(--status-success)]/30'
-                          : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                    }`}
-                  >
-                    {done && (
-                      <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                    )}
-                    <span>{g.contrastLabel}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
+            <LiquidMorphBox stageKey={activeGroup.groupId} direction={groupDir}>
           <MinimalPairDrill
             drill={{
               kind: 'minimal_pair',
@@ -336,6 +336,8 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
             }
             onResult={(r) => void handleDrillResult(r)}
           />
+            </LiquidMorphBox>
+          </div>
         </div>
       )}
 
@@ -393,12 +395,12 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                       <div className="font-mono text-xs text-[var(--ink-muted)]">{ex.rightIpa}</div>
                     </button>
                   </div>
-                  <div className="text-xs text-[var(--ink-secondary)]">{ex.noteZh}</div>
+                  <div className="text-[13px] text-[var(--ink-secondary)]">{ex.noteZh}</div>
                 </div>
               ))}
             </div>
 
-            <div className="border-l-2 border-[var(--brand-text)] pl-3.5 py-0.5 flex items-start gap-2 text-xs text-[var(--ink-secondary)] leading-relaxed">
+            <div className="border-l-2 border-[var(--brand-text)] pl-3.5 py-0.5 flex items-start gap-2 text-[13.5px] text-[var(--ink-secondary)] leading-relaxed">
               <Lightbulb
                 className="w-3.5 h-3.5 stroke-[1.75] text-[var(--brand-text)] shrink-0 mt-0.5"
                 aria-hidden="true"
@@ -423,7 +425,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                     />
                     <span>听音拼词：{syllablePrincipleCards.length} 条音节底层原理</span>
                   </div>
-                  <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--ink-secondary)] leading-relaxed">
                     先掌握按音节拆词与推导拼写的核心规律；后续在复习翻面、筛词或听写核对后都会自动展示音节拆分，在背词中反复印证。
                   </p>
                 </div>
@@ -462,6 +464,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
           <GrammarSpinePanel mode="phonetics" onNotify={onNotify} />
         </Suspense>
       )}
+      </LiquidMorphBox>
     </div>
   );
 };

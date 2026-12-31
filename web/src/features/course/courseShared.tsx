@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import { playPronunciation } from '../../engine/audioEngine';
 import { HIGHLIGHT_ROLE_CLS, type HighlightRole } from '../../engine/semanticTokens';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../engine/soundEffects';
@@ -55,10 +56,17 @@ export function extractDrillPassageWordCount(drill: ScaffoldedDrill, isFinal = f
   }
 }
 
+export interface RenderHighlightOptions {
+  /** V10.1: render a clean legend row under the sentence instead of in-sentence labels (default true). */
+  footnoteLegend?: boolean;
+}
+
 export function renderHighlightedText(
   sentence: string,
-  highlights?: readonly SlideHighlightItem[]
+  highlights?: readonly SlideHighlightItem[],
+  options?: RenderHighlightOptions
 ): React.ReactNode {
+  const footnoteLegend = options?.footnoteLegend ?? true;
   if (!highlights || highlights.length === 0) {
     return <LookupText text={sentence} />;
   }
@@ -84,6 +92,7 @@ export function renderHighlightedText(
 
   spans.sort((a, b) => a.start - b.start);
   const nodes: React.ReactNode[] = [];
+  const legend: Array<{ no: number; text: string; label: string; cls: string }> = [];
   let pos = 0;
 
   spans.forEach((sp, i) => {
@@ -95,18 +104,26 @@ export function renderHighlightedText(
       );
     }
     const cls = HIGHLIGHT_ROLE_CLS[sp.item.role as HighlightRole] || HIGHLIGHT_ROLE_CLS.modifier;
+    const fragment = sentence.slice(sp.start, sp.end);
+    const footNo = sp.item.label ? legend.length + 1 : 0;
+    if (sp.item.label) legend.push({ no: footNo, text: fragment, label: sp.item.label, cls });
     nodes.push(
       <span
         key={`hl_${i}`}
         title={sp.item.label || undefined}
-        className={`inline px-1 rounded-md ${cls}`}
+        className={`inline px-0.5 rounded-[4px] ${cls}`}
       >
-        <LookupText text={sentence.slice(sp.start, sp.end)} />
-        {sp.item.label && (
-          <sup className="ml-1 px-1.5 py-0.5 rounded-md text-xs font-sans font-medium bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[var(--ink-muted)] select-none">
-            {sp.item.label}
-          </sup>
-        )}
+        <LookupText text={fragment} />
+        {sp.item.label &&
+          (footnoteLegend ? (
+            <sup className="ml-0.5 text-[10px] font-sans font-medium text-[var(--ink-muted)] select-none tabular-nums">
+              {footNo}
+            </sup>
+          ) : (
+            <span className="ml-1 text-[12px] font-sans font-medium text-[var(--ink-muted)] select-none">
+              {sp.item.label}
+            </span>
+          ))}
       </span>
     );
     pos = sp.end;
@@ -119,7 +136,26 @@ export function renderHighlightedText(
       </span>
     );
   }
-  return <>{nodes}</>;
+  if (!footnoteLegend || legend.length === 0) return <>{nodes}</>;
+  return (
+    <>
+      {nodes}
+      <span
+        data-highlight-legend="true"
+        className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-sans text-[13px] leading-relaxed text-[var(--ink-secondary)] select-none"
+      >
+        {legend.map((lg) => (
+          <span key={`lg_${lg.no}`} className="inline-flex items-baseline gap-1.5">
+            <span className="text-[10px] font-medium text-[var(--ink-muted)] tabular-nums">{lg.no}</span>
+            <span className={`px-1 rounded-[4px] font-editorial-serif text-[13.5px] text-[var(--ink-primary)] ${lg.cls}`}>
+              {lg.text}
+            </span>
+            <span>{lg.label}</span>
+          </span>
+        ))}
+      </span>
+    </>
+  );
 }
 
 export const ContrastivePairBlock: React.FC<{
@@ -150,10 +186,10 @@ export const ContrastivePairBlock: React.FC<{
             </button>
           )}
         </div>
-        <p className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)] line-through decoration-[var(--status-danger)]/60">
+        <p className="font-editorial-serif text-[17.5px] sm:text-[19px] leading-[1.76] text-[var(--ink-primary)] line-through decoration-[var(--status-danger)]/60">
           <LookupText text={pair.wrongSentence} />
         </p>
-        <p className="text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)]">
+        <p className="text-[14.5px] sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">
           {pair.wrongNoteZh}
         </p>
       </div>
@@ -175,10 +211,10 @@ export const ContrastivePairBlock: React.FC<{
             </button>
           )}
         </div>
-        <p className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-primary)]">
-          {renderHighlightedText(pair.rightSentence, pair.highlights)}
+        <p className="font-editorial-serif text-[17.5px] sm:text-[19px] leading-[1.76] text-[var(--ink-primary)]">
+          {renderHighlightedText(pair.rightSentence, pair.highlights, { footnoteLegend: true })}
         </p>
-        <p className="text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)]">
+        <p className="text-[14.5px] sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">
           {pair.rightNoteZh}
         </p>
       </div>
@@ -207,12 +243,12 @@ export const ReferenceTableDrawer: React.FC<{
       />
     </button>
 
-    {open && (
+    <HydraulicCollapse open={open} itemKey={table.tableId}>
       <div
         data-reference-table-body={table.tableId}
         className="overflow-x-auto rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)]/50 p-3"
       >
-        <table className="w-full text-left text-xs sm:text-sm border-collapse">
+        <table className="w-full text-left text-[13px] sm:text-[14.5px] border-collapse">
           <thead>
             <tr className="border-b border-[var(--border-strong)] text-[var(--ink-muted)]">
               {table.columns.map((col) => (
@@ -238,7 +274,7 @@ export const ReferenceTableDrawer: React.FC<{
           </tbody>
         </table>
       </div>
-    )}
+    </HydraulicCollapse>
   </div>
 );
 
@@ -313,7 +349,7 @@ export const DiagnosticQuickCheckCard: React.FC<DiagnosticQuickCheckCardProps> =
         )}
       </div>
 
-      <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.65] text-[var(--ink-primary)]">
+      <div className="font-editorial-serif text-[17.5px] sm:text-[18.5px] leading-[1.7] text-[var(--ink-primary)]">
         <LookupText text={check.question} />
       </div>
 
@@ -345,7 +381,7 @@ export const DiagnosticQuickCheckCard: React.FC<DiagnosticQuickCheckCardProps> =
               data-quickcheck-option={idx}
               disabled={solved}
               onClick={() => handleSelectOption(idx)}
-              className={`w-full min-h-[46px] px-4 py-3 rounded-[10px] border text-left text-[15px] leading-[1.6] flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${rowCls}`}
+              className={`w-full min-h-[48px] px-4 py-3 rounded-[10px] border text-left text-[15.5px] leading-[1.6] flex items-start gap-3 transition active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${rowCls}`}
             >
               <span className="mt-0.5 w-6 h-6 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] inline-flex items-center justify-center shrink-0">
                 {OPTION_LETTERS[idx] || idx + 1}
@@ -356,10 +392,11 @@ export const DiagnosticQuickCheckCard: React.FC<DiagnosticQuickCheckCardProps> =
         })}
       </div>
 
-      {activeDiagnosis && (
+      <HydraulicCollapse open={Boolean(activeDiagnosis)} itemKey={`${check.questionId}:${resetKey}:d${wrongPickedIdx ?? 'n'}`}>
+        {activeDiagnosis && (
         <div
           data-quickcheck-diagnosis="true"
-          className="border-l-2 border-[var(--status-danger)] pl-3.5 py-1 space-y-1 text-sm leading-relaxed"
+          className="border-l-2 border-[var(--status-danger)] pl-3.5 py-1 space-y-1 text-[15px] leading-relaxed"
         >
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-danger)]">
             <AlertTriangle className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
@@ -369,12 +406,14 @@ export const DiagnosticQuickCheckCard: React.FC<DiagnosticQuickCheckCardProps> =
             <LookupText text={activeDiagnosis.diagnosisZh} />
           </p>
         </div>
-      )}
+        )}
+      </HydraulicCollapse>
 
-      {solved && (
+      <HydraulicCollapse open={solved} itemKey={`${check.questionId}:${resetKey}:solved`}>
+        {solved && (
         <div
           data-quickcheck-why-correct="true"
-          className="border-l-2 border-[var(--status-success)] pl-3.5 py-1 space-y-1 text-sm leading-relaxed"
+          className="border-l-2 border-[var(--status-success)] pl-3.5 py-1 space-y-1 text-[15px] leading-relaxed"
         >
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--status-success)]">
             <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
@@ -384,7 +423,8 @@ export const DiagnosticQuickCheckCard: React.FC<DiagnosticQuickCheckCardProps> =
             <LookupText text={check.whyCorrectZh} />
           </p>
         </div>
-      )}
+        )}
+      </HydraulicCollapse>
     </div>
   );
 };

@@ -1,9 +1,14 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, ChevronDown, ShieldCheck } from 'lucide-react';
+import { AudioLines, ChevronDown, SpellCheck } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { navigateHash, type PhoneticsSubTabId } from '../../app/Router';
 import { db } from '../../db/db';
+import { LiquidMorphBox, SpringUnderlineTabs } from '../../components/FluidMotion';
+import {
+  MasteryCourseWorkspaceShell,
+  type WorkspaceShellUnit,
+} from '../course/MasteryCourseWorkspaceShell';
 import { loadV10MasteryPack } from '../../db/masteryCourseLoader';
 import {
   normalizeCanonicalUnitId,
@@ -22,6 +27,8 @@ const MasteryUnitPlayer = lazyWithRetry(() =>
 );
 
 export type SoundSpellingTabId = 'phonetics' | 'connected' | 'spelling';
+
+const TAB_ORDER: readonly SoundSpellingTabId[] = ['phonetics', 'connected', 'spelling'];
 
 export interface SoundSpellingStudioViewProps {
   initialSub?: string;
@@ -93,6 +100,7 @@ export const SoundSpellingStudioView: React.FC<SoundSpellingStudioViewProps> = (
   const [activeTab, setActiveTab] = useState<SoundSpellingTabId>(() =>
     resolveSoundSpellingTab(initialSub, initialPtab, requestedUnitId)
   );
+  const [tabDir, setTabDir] = useState<1 | -1>(1);
   const [coursePack, setCoursePack] = useState<V10MasteryCoursePack | null>(
     () => initialCoursePack ?? null
   );
@@ -211,76 +219,38 @@ export const SoundSpellingStudioView: React.FC<SoundSpellingStudioViewProps> = (
     const effectiveStage =
       !requestedUnitId || activeUnit.unitId === requestedUnitId ? initialStage : undefined;
 
+    const shellUnits: WorkspaceShellUnit[] = units.map((u) => {
+      const rec = atomMap.get(u.atomId);
+      const mask = (rec?.completedStagesMask ?? 0) & 0b1111;
+      const isExempt = rec?.status === 'exempt_by_cat';
+      const isMastered = rec?.status === 'mastered' || mask === 0b1111;
+      return {
+        unitId: u.unitId,
+        titleZh: u.titleZh,
+        stagesDone: isMastered || isExempt ? 4 : countMaskBits(mask),
+        status: isMastered ? 'mastered' : isExempt ? 'exempt' : 'progress',
+      };
+    });
+    const masteredCount = shellUnits.filter((u) => u.status !== 'progress').length;
+
     return (
-      <div className="space-y-5">
-        <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm sm:text-base font-semibold text-[var(--ink-primary)]">
-              {shelfHeading}
-            </h2>
-            <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-mono text-[var(--ink-secondary)] tabular-nums">
-              共 {units.length} 讲
-            </span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            {units.map((u) => {
-              const isActive = u.unitId === activeUnit.unitId;
-              const rec = atomMap.get(u.atomId);
-              const mask = (rec?.completedStagesMask ?? 0) & 0b1111;
-              const isExempt = rec?.status === 'exempt_by_cat';
-              const isMastered = rec?.status === 'mastered' || mask === 0b1111;
-              const stagesDone = isMastered || isExempt ? 4 : countMaskBits(mask);
-              const pillProps = { [pillDataAttr]: u.unitId };
-
-              return (
-                <button
-                  key={u.unitId}
-                  type="button"
-                  {...pillProps}
-                  onClick={() => onSelect(u.unitId)}
-                  className={`min-h-[44px] px-3.5 py-2 rounded-[10px] border text-left flex items-center justify-between gap-2 transition ${
-                    isActive
-                      ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
-                      : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)]'
-                  }`}
-                >
-                  <div className="min-w-0 flex items-center gap-2">
-                    <span
-                      className={`px-1.5 py-0.5 rounded font-mono text-xs font-semibold shrink-0 ${
-                        isActive
-                          ? 'bg-[var(--brand-primary)] text-white'
-                          : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
-                      }`}
-                    >
-                      {u.unitId}
-                    </span>
-                    <span className="text-xs sm:text-[13px] font-medium truncate" title={u.titleZh}>
-                      {u.titleZh}
-                    </span>
-                  </div>
-                  <div className="shrink-0 flex items-center gap-1">
-                    {isMastered ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--status-success)]">
-                        <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                        <span className="font-mono">4/4</span>
-                      </span>
-                    ) : isExempt ? (
-                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
-                        <ShieldCheck className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
-                        <span>免修</span>
-                      </span>
-                    ) : (
-                      <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                        {stagesDone}/4
-                      </span>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
+      <MasteryCourseWorkspaceShell
+        courseTitle={shelfHeading}
+        icon={
+          pillDataAttr === 'data-spelling-unit-pill' ? (
+            <SpellCheck className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+          ) : (
+            <AudioLines className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+          )
+        }
+        units={shellUnits}
+        activeUnitId={activeUnit.unitId}
+        onSelectUnit={onSelect}
+        unitPillAttr={pillDataAttr}
+        masteredCount={masteredCount}
+        ariaLabel={`${shelfHeading}单元导航`}
+      >
+        {(api) => (
         <Suspense
           fallback={
             <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
@@ -296,37 +266,36 @@ export const SoundSpellingStudioView: React.FC<SoundSpellingStudioViewProps> = (
               onNotify(`恭喜通关「${activeUnit.unitId} · ${activeUnit.titleZh}」，规则卡已沉淀至复习本！`)
             }
             onNavigateBridge={(targetHash) => navigateHash(targetHash)}
+            onExpandCatalog={api.onExpandCatalog}
+            fillWorkspaceColumn={!api.catalogCollapsed}
           />
         </Suspense>
-      </div>
+        )}
+      </MasteryCourseWorkspaceShell>
     );
   };
 
   return (
     <div data-foundation-studio="sound_spelling" className="space-y-5">
-      <div className="border-b border-[var(--border-hairline)] overflow-x-auto">
-        <div className="flex items-center gap-1 min-w-max">
-          {tabs.map((tab) => {
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                data-sound-spelling-tab={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[42px] px-3.5 py-2.5 text-sm font-medium border-b-2 -mb-px transition whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-                  active
-                    ? 'border-[var(--brand-primary)] text-[var(--brand-text)]'
-                    : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+      <div className="overflow-x-auto">
+        <SpringUnderlineTabs
+          items={tabs.map((tab) => ({
+            id: tab.id,
+            label: tab.label,
+            className: 'whitespace-nowrap',
+            dataAttrs: { 'data-sound-spelling-tab': tab.id },
+          }))}
+          value={activeTab}
+          onChange={(id) => {
+            setTabDir(TAB_ORDER.indexOf(id) >= TAB_ORDER.indexOf(activeTab) ? 1 : -1);
+            setActiveTab(id);
+          }}
+          ariaLabel="语音与拼写工坊分区"
+        />
       </div>
 
+      <LiquidMorphBox stageKey={activeTab} direction={tabDir}>
+        <div className="space-y-5">
       {activeTab === 'phonetics' && (
         <Suspense
           fallback={
@@ -382,6 +351,8 @@ export const SoundSpellingStudioView: React.FC<SoundSpellingStudioViewProps> = (
           )}
         </div>
       )}
+        </div>
+      </LiquidMorphBox>
     </div>
   );
 };

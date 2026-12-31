@@ -62,6 +62,11 @@
   --space-2xl: 48px;
 }
 
+/* V10.1 fluid focus: keyword-size interpolation for native <details> height transitions */
+:root {
+  interpolate-size: allow-keywords;
+}
+
 :root.dark {
   color-scheme: dark;
   --surface-canvas: #111214;
@@ -205,6 +210,40 @@ button:disabled,
   cursor: not-allowed;
 }
 
+/* V10.1 pointer-down press feedback (base layer: Tailwind utilities still override) */
+@layer base {
+  button:not(:disabled),
+  [role="tab"]:not([aria-disabled="true"]) {
+    transition-property: color, background-color, border-color, opacity, box-shadow, scale;
+    transition-duration: 130ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  button:not(:disabled):active {
+    scale: 0.975;
+  }
+}
+
+.press-soft:not(:disabled):active {
+  scale: 0.992;
+}
+
+/* V10.1 hydraulic native <details> (popover menus opt out via .details-popover) */
+details:not(.details-popover)::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow-y: clip;
+  transition:
+    block-size 230ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 230ms cubic-bezier(0.22, 1, 0.36, 1),
+    content-visibility 230ms allow-discrete;
+}
+
+details[open]:not(.details-popover)::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
 /* G1: Ensure >=16px font size on form inputs so iOS Safari never auto-zooms on focus */
 input,
 textarea,
@@ -258,5 +297,10 @@ select {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  button:active,
+  .press-soft:active {
+    scale: none !important;
   }
 }

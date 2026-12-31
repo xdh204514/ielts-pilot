@@ -1095,6 +1095,56 @@ export function normalizeAppHash(rawHash: string): string {
   return '#/today';
 }
 
+/* ------------------------------------------------------------------ */
+/* V10.1 direction-aware top-level stage transitions                    */
+/* ------------------------------------------------------------------ */
+
+export type RouteTransitionKind = 'forward' | 'back' | 'depth-in' | 'depth-out' | 'none';
+
+const TOP_SLOT_ORDER: Readonly<Record<string, number>> = {
+  today: 0,
+  foundation: 1,
+  benchmark: 2,
+  ielts: 2,
+  review: 3,
+  me: 4,
+};
+
+/** 0 = slot root, 1 = foundation studio/course drill-down, 2 = immersive practice/clinic. */
+export function getRouteDepth(route: AppRoute): number {
+  if (route.top === 'practice' || route.top === 'clinic') return 2;
+  if (route.top === 'foundation' && (route.studio || route.course)) return 1;
+  return 0;
+}
+
+export function getRouteSlotIndex(route: AppRoute): number {
+  if (route.top === 'practice' || route.top === 'clinic') {
+    return TOP_SLOT_ORDER[route.from || (route.top === 'clinic' ? 'foundation' : 'today')] ?? 0;
+  }
+  return TOP_SLOT_ORDER[route.top] ?? 0;
+}
+
+/** Stable key that only changes on slot / depth / studio boundaries (in-page params never re-animate). */
+export function getRouteTransitionKey(route: AppRoute): string {
+  const studio = route.top === 'foundation' ? route.studio || route.course || '' : '';
+  const leaf = route.top === 'practice' ? route.module : route.top === 'clinic' ? route.atomId : '';
+  return `${route.top}:${getRouteDepth(route)}:${studio}:${leaf}`;
+}
+
+export function resolveRouteTransition(prev: AppRoute | null, next: AppRoute): RouteTransitionKind {
+  if (!prev) return 'none';
+  if (getRouteTransitionKey(prev) === getRouteTransitionKey(next)) return 'none';
+  const dPrev = getRouteDepth(prev);
+  const dNext = getRouteDepth(next);
+  if (dNext > dPrev) return 'depth-in';
+  if (dNext < dPrev) return 'depth-out';
+  const sPrev = getRouteSlotIndex(prev);
+  const sNext = getRouteSlotIndex(next);
+  if (sNext > sPrev) return 'forward';
+  if (sNext < sPrev) return 'back';
+  return 'depth-in';
+}
+
 export function navigateHash(nextHash: string): void {
   if (typeof window === 'undefined') return;
   const normalized = normalizeAppHash(nextHash);

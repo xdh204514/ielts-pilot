@@ -110,7 +110,7 @@ export const WorkedExampleStepper: React.FC<WorkedExampleStepperProps> = ({
       {shouldMountTranscriptOrPassage && (
         <div
           data-worked-example-passage="true"
-          className="p-4 sm:p-5 rounded-[10px] bg-[var(--surface-inset)]/70 font-editorial-serif text-[16.5px] sm:text-[17px] leading-[1.75] text-[var(--ink-primary)] space-y-3 whitespace-pre-line"
+          className="p-4 sm:p-5 rounded-[10px] bg-[var(--surface-inset)]/70 font-editorial-serif text-[17.5px] sm:text-[18.5px] leading-[1.8] text-[var(--ink-primary)] space-y-3 whitespace-pre-line"
         >
           {renderHighlightedText(spec.contextPassageOrTranscript, activeHighlights)}
         </div>
@@ -122,7 +122,7 @@ export const WorkedExampleStepper: React.FC<WorkedExampleStepperProps> = ({
     <div className="space-y-4">
       <div className="space-y-2.5 pb-4 border-b border-[var(--border-hairline)]">
         <div className="text-xs font-medium text-[var(--ink-muted)]">例题题干与备选项：</div>
-        <div className="font-editorial-serif text-[16px] sm:text-[17px] leading-[1.68] text-[var(--ink-primary)]">
+        <div className="font-editorial-serif text-[17.5px] sm:text-[18.5px] leading-[1.8] text-[var(--ink-primary)]">
           {renderHighlightedText(spec.questionStem, activeHighlights)}
         </div>
         {spec.options && spec.options.length > 0 && (
@@ -149,14 +149,14 @@ export const WorkedExampleStepper: React.FC<WorkedExampleStepperProps> = ({
           <div
             key={step.stepId}
             data-worked-step={sIdx + 1}
-            className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5"
+            className="border-l-2 border-[var(--brand-text)] pl-4 py-1 space-y-2.5 transition-[opacity,transform] duration-200 ease-out starting:opacity-0 starting:translate-y-1"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-[12.5px] font-medium text-[var(--ink-secondary)]">
                 步骤 {sIdx + 1} / {totalSteps} · {step.stepBadge}
               </span>
             </div>
-            <p className="text-[15px] leading-relaxed text-[var(--ink-primary)]">
+            <p className="text-[15.5px] leading-[1.75] text-[var(--ink-primary)]">
               <LookupText text={step.instructionZh} />
             </p>
 
@@ -223,7 +223,7 @@ export const WorkedExampleStepper: React.FC<WorkedExampleStepperProps> = ({
             <CheckCircle2 className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             <span>慢镜头推演完成 · 终局答案总结</span>
           </div>
-          <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--ink-primary)]">
+          <p className="text-[15.5px] leading-[1.75] text-[var(--ink-primary)]">
             <LookupText text={spec.answerSummaryZh} />
           </p>
         </div>

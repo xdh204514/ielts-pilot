@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Layers } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
+import { LiquidMorphBox, SpringUnderlineTabs, type FluidTabItem } from '../../components/FluidMotion';
 import type {
   MasteryReferenceTable,
   MechanismSlice,
@@ -124,43 +125,43 @@ export const Stage2MechanismPanel: React.FC<Stage2MechanismPanelProps> = ({
   const isCurrentDone = Boolean(completedMap[clampedIdx]);
   const isAllStage2Done = subItems.every((_, i) => Boolean(completedMap[i]));
 
+  const prevSubIdxRef = useRef(clampedIdx);
+  const subDirRef = useRef<1 | -1 | 0>(0);
+  if (prevSubIdxRef.current !== clampedIdx) {
+    subDirRef.current = clampedIdx > prevSubIdxRef.current ? 1 : -1;
+    prevSubIdxRef.current = clampedIdx;
+  }
+  const subDir = subDirRef.current;
+
+  const subTabItems: ReadonlyArray<FluidTabItem<string>> = subItems.map((item, idx) => {
+    const done = Boolean(completedMap[idx]);
+    return {
+      id: String(idx),
+      label: `${idx + 1}. ${item.label}`,
+      dataAttrs: { 'data-stage2-subtab': idx },
+      icon: done ? (
+        <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]" aria-hidden="true" />
+      ) : undefined,
+    };
+  });
+
   return (
     <div data-mastery-stage-panel="2" className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {subItems.map((item, idx) => {
-            const done = Boolean(completedMap[idx]);
-            const active = idx === clampedIdx;
-            return (
-              <button
-                key={item.key}
-                type="button"
-                data-stage2-subtab={idx}
-                onClick={() => onSubIdxChange(idx)}
-                className={`min-h-[36px] px-3 py-1.5 rounded-[10px] border text-xs font-medium inline-flex items-center gap-1.5 transition ${
-                  active
-                    ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
-                    : 'border-[var(--border-hairline)] bg-[var(--surface-inset)]/60 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                {done && (
-                  <Check
-                    className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]"
-                    aria-hidden="true"
-                  />
-                )}
-                <span>
-                  {idx + 1}. {item.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <span className="text-xs font-mono font-medium text-[var(--ink-muted)] tabular-nums">
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <SpringUnderlineTabs
+          ariaLabel="机制推演子项"
+          className="flex-1 min-w-0"
+          items={subTabItems}
+          value={String(clampedIdx)}
+          onChange={(id) => onSubIdxChange(Number(id))}
+        />
+        <span className="pb-2.5 text-[12.5px] font-mono font-medium text-[var(--ink-muted)] tabular-nums">
           机制切片 {clampedIdx + 1} / {subItems.length}
         </span>
       </div>
 
+      <LiquidMorphBox stageKey={`${unitId}:${currentItem?.key}`} direction={subDir}>
+      <div className="space-y-6">
       {currentItem?.kind === 'slice' && (
         <div data-mechanism-slice-id={currentItem.slice.sliceId} className="space-y-5">
           <div className="space-y-2">
@@ -173,16 +174,16 @@ export const Stage2MechanismPanel: React.FC<Stage2MechanismPanelProps> = ({
                 {currentItem.slice.branchTag}
               </span>
             </div>
-            <h3 className="text-lg font-semibold text-[var(--ink-primary)] leading-snug">
+            <h3 className="text-[19px] sm:text-[21px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)] leading-snug">
               {currentItem.slice.headlineZh}
             </h3>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-              {renderHighlightedText(currentItem.slice.explanationZh, currentItem.slice.highlights)}
+            <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[var(--ink-secondary)]">
+              {renderHighlightedText(currentItem.slice.explanationZh, currentItem.slice.highlights, { footnoteLegend: false })}
             </p>
           </div>
 
           {currentItem.slice.formulaText && (
-            <div className="p-3.5 rounded-[10px] bg-[var(--surface-inset)] font-mono text-xs sm:text-sm text-[var(--ink-primary)]">
+            <div className="p-3.5 rounded-[10px] bg-[var(--surface-inset)] font-mono text-[14px] sm:text-[15px] text-[var(--ink-primary)]">
               <LookupText text={currentItem.slice.formulaText} />
             </div>
           )}
@@ -222,6 +223,8 @@ export const Stage2MechanismPanel: React.FC<Stage2MechanismPanelProps> = ({
           onCompleted={() => markSubItemDone(clampedIdx, true)}
         />
       )}
+      </div>
+      </LiquidMorphBox>
 
       {activeReferenceTable && (
         <ReferenceTableDrawer

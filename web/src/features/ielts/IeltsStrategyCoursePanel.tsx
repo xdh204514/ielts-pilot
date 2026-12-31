@@ -1,10 +1,14 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookOpen, Check, ShieldCheck } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { navigateHash } from '../../app/Router';
 import { db } from '../../db/db';
 import { loadV10MasteryPack } from '../../db/masteryCourseLoader';
+import {
+  MasteryCourseWorkspaceShell,
+  type WorkspaceShellUnit,
+} from '../course/MasteryCourseWorkspaceShell';
 import {
   normalizeCanonicalUnitId,
   resolveLegacyLessonToUnitId,
@@ -55,6 +59,8 @@ export interface IeltsStrategyCoursePanelProps {
   onJumpToListeningDictation?: () => void;
   onJumpToSpeakingMotherTree?: () => void;
   onNotify: (msg: string) => void;
+  /** V10.1: rendered at the bottom of the left catalog sidebar (e.g. Listening Section 1 entry). */
+  sidebarFooter?: React.ReactNode;
 }
 
 const SKILL_TO_PACK_KEY: Record<IeltsCourseSkill, V10CoursePackKey> = {
@@ -223,6 +229,15 @@ function countMaskBits(mask?: number): number {
   return (m & 1) + ((m >> 1) & 1) + ((m >> 2) & 1) + ((m >> 3) & 1);
 }
 
+function resolveUnitTierLabel(skill: IeltsCourseSkill, unit: MasteryUnit): string | undefined {
+  const aliases = (unit.legacyAliases ?? []).map((a) => a.replace('_', '.'));
+  const hit = SKILL_TIER_SPECS[skill].find((spec) =>
+    spec.lessonIds.some((lid) => aliases.includes(lid))
+  );
+  if (!hit) return undefined;
+  return hit.label.split('（')[0].trim();
+}
+
 function resolveRequestedSkillUnitId(
   skill: IeltsCourseSkill,
   initialUnitId?: string,
@@ -256,6 +271,7 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
   onJumpToListeningDictation,
   onJumpToSpeakingMotherTree,
   onNotify,
+  sidebarFooter,
 }) => {
   const packKey = SKILL_TO_PACK_KEY[skill];
   const requestedUnitId = useMemo(
@@ -339,18 +355,43 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
   const listeningSurvivalBypassSuggested =
     skill === 'listening' && (profile?.catProfile?.dimLevels.listening ?? 0) >= 3;
 
+  const shellUnits: WorkspaceShellUnit[] = useMemo(() => {
+    let lastTier: string | undefined;
+    return sortedUnits.map((u) => {
+      const rec = atomMap.get(u.atomId);
+      const mask = (rec?.completedStagesMask ?? 0) & 0b1111;
+      const isExempt = rec?.status === 'exempt_by_cat';
+      const isMastered = rec?.status === 'mastered' || mask === 0b1111;
+      const tierLabel = resolveUnitTierLabel(skill, u) ?? lastTier;
+      lastTier = tierLabel;
+      return {
+        unitId: u.unitId,
+        titleZh: u.titleZh,
+        stagesDone: isMastered || isExempt ? 4 : countMaskBits(mask),
+        status: isMastered ? 'mastered' : isExempt ? 'exempt' : 'progress',
+        tierLabel,
+      };
+    });
+  }, [atomMap, skill, sortedUnits]);
+
   if (loading) {
     return (
-      <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
-        正在加载雅思四阶系统方法课...
+      <div className="space-y-3">
+        <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
+          正在加载雅思四阶系统方法课...
+        </div>
+        {sidebarFooter && <div className="px-1">{sidebarFooter}</div>}
       </div>
     );
   }
 
   if (loadError || !coursePack || !activeUnit) {
     return (
-      <div className="p-6 rounded-2xl surface-card text-center text-sm text-[var(--ink-muted)]">
-        {loadError || '方法课数据包尚未就绪，请刷新重试。'}
+      <div className="space-y-3">
+        <div className="p-6 rounded-2xl surface-card text-center text-sm text-[var(--ink-muted)]">
+          {loadError || '方法课数据包尚未就绪，请刷新重试。'}
+        </div>
+        {sidebarFooter && <div className="px-1">{sidebarFooter}</div>}
       </div>
     );
   }
@@ -389,131 +430,53 @@ export const IeltsStrategyCoursePanel: React.FC<IeltsStrategyCoursePanelProps> =
   };
 
   return (
-    <div data-ielts-strategy-course={skill} className="space-y-5">
-      {/* Single-layer Unit Catalog Shelf (sibling to MasteryUnitPlayer, P0-12) */}
-      <section
-        data-ielts-strategy-shelf={skill}
-        className="surface-card rounded-2xl p-4 sm:p-5 space-y-4"
-      >
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1 min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <BookOpen
-                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
-                aria-hidden="true"
-              />
-              <h2 className="text-base font-semibold text-[var(--ink-primary)]">
-                {SKILL_DISPLAY_META[skill].titleZh}
-              </h2>
-              {listeningSurvivalBypassSuggested && (
-                <span
-                  data-cat-listening-bypass-tip="true"
-                  className="px-2 py-0.5 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--brand-text)]"
-                >
-                  听力摸底 B2+ · 生存格式讲可快刷直奔 Part 2–4 题型讲
-                </span>
-              )}
-            </div>
-            <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
-              {SKILL_DISPLAY_META[skill].subtitleZh}
-            </p>
-          </div>
-          <span
-            data-ielts-course-mastery-summary={skill}
-            className="px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-mono font-medium text-[var(--ink-secondary)] tabular-nums shrink-0"
+    <MasteryCourseWorkspaceShell
+      courseTitle={SKILL_DISPLAY_META[skill].titleZh}
+      icon={<BookOpen className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0" aria-hidden="true" />}
+      units={shellUnits}
+      activeUnitId={activeUnit.unitId}
+      onSelectUnit={handleSelect}
+      unitPillAttr="data-ielts-unit-pill"
+      masteredCount={masteredUnitsCount}
+      summaryAttr={['data-ielts-course-mastery-summary', skill]}
+      rootAttrs={{ 'data-ielts-strategy-course': skill }}
+      ariaLabel={`${SKILL_DISPLAY_META[skill].titleZh}单元列表`}
+      headerNotice={
+        listeningSurvivalBypassSuggested ? (
+          <div
+            data-cat-listening-bypass-tip="true"
+            className="px-3 py-2 rounded-[10px] bg-[var(--surface-inset)] text-[12.5px] leading-relaxed font-medium text-[var(--brand-text)]"
           >
-            已达标 {masteredUnitsCount} / {sortedUnits.length} 讲
-          </span>
-        </div>
-
-        <div
-          role="tablist"
-          aria-label={`${SKILL_DISPLAY_META[skill].titleZh}单元列表`}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"
-        >
-          {sortedUnits.map((u) => {
-            const isActive = u.unitId === activeUnit.unitId;
-            const rec = atomMap.get(u.atomId);
-            const mask = (rec?.completedStagesMask ?? 0) & 0b1111;
-            const isExempt = rec?.status === 'exempt_by_cat';
-            const isMastered = rec?.status === 'mastered' || mask === 0b1111;
-            const stagesDone = isMastered || isExempt ? 4 : countMaskBits(mask);
-
-            return (
-              <button
-                key={u.unitId}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                data-ielts-unit-pill={u.unitId}
-                onClick={() => handleSelect(u.unitId)}
-                className={`min-h-[46px] px-3.5 py-2.5 rounded-[10px] border text-left flex items-center justify-between gap-2.5 transition ${
-                  isActive
-                    ? 'border-[var(--brand-primary)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
-                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-inset)] text-[var(--ink-primary)]'
-                }`}
-              >
-                <div className="min-w-0 flex items-center gap-2">
-                  <span
-                    className={`px-1.5 py-0.5 rounded font-mono text-xs font-semibold shrink-0 ${
-                      isActive
-                        ? 'bg-[var(--brand-primary)] text-white'
-                        : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)]'
-                    }`}
-                  >
-                    {u.unitId}
-                  </span>
-                  <span
-                    className="text-xs sm:text-[13px] font-medium truncate"
-                    title={u.titleZh}
-                  >
-                    {u.titleZh}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5 shrink-0">
-                  {isMastered ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--status-success)]">
-                      <Check className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-                      <span className="font-mono">4/4</span>
-                    </span>
-                  ) : isExempt ? (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
-                      <ShieldCheck className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
-                      <span>免修</span>
-                    </span>
-                  ) : (
-                    <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                      {stagesDone}/4
-                    </span>
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <Suspense
-        fallback={
-          <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
-            正在加载四阶学习台...
+            听力摸底 B2+ · 生存格式讲可快刷直奔 Part 2–4 题型讲
           </div>
-        }
-      >
-        <MasteryUnitPlayer
-          unit={activeUnit}
-          progress={activeProgress}
-          initialStage={effectiveStage}
-          trackId="ielts"
-          accent={profile?.accent || 'en-GB'}
-          externalKeyboardDetected={externalKeyboardDetected}
-          onUnitMastered={() =>
-            onNotify(`恭喜通关「${activeUnit.unitId} · ${activeUnit.titleZh}」，方法规则卡已沉淀至复习本！`)
+        ) : undefined
+      }
+      sidebarFooter={sidebarFooter}
+    >
+      {(api) => (
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
+              正在加载四阶学习台...
+            </div>
           }
-          onNavigateBridge={handleBridge}
-        />
-      </Suspense>
-    </div>
+        >
+          <MasteryUnitPlayer
+            unit={activeUnit}
+            progress={activeProgress}
+            initialStage={effectiveStage}
+            trackId="ielts"
+            accent={profile?.accent || 'en-GB'}
+            externalKeyboardDetected={externalKeyboardDetected}
+            onUnitMastered={() =>
+              onNotify(`恭喜通关「${activeUnit.unitId} · ${activeUnit.titleZh}」，方法规则卡已沉淀至复习本！`)
+            }
+            onNavigateBridge={handleBridge}
+            onExpandCatalog={api.onExpandCatalog}
+            fillWorkspaceColumn={!api.catalogCollapsed}
+          />
+        </Suspense>
+      )}
+    </MasteryCourseWorkspaceShell>
   );
 };

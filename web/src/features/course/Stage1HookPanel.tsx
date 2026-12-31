@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Compass, Lightbulb } from 'lucide-react';
 import { LookupText } from '../../components/LookupText';
+import { HydraulicCollapse } from '../../components/FluidMotion';
 import type { MasteryReferenceTable, Stage1HookSpec } from '../../types/v10MasterySchema';
 import {
   ContrastivePairBlock,
@@ -47,10 +48,10 @@ export const Stage1HookPanel: React.FC<Stage1HookPanelProps> = ({
           <Compass className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
           <span>Stage 1 · 认知破冰与误区对撞</span>
         </div>
-        <h2 className="text-lg sm:text-xl font-semibold text-[var(--ink-primary)] leading-snug">
+        <h2 className="text-[19px] sm:text-[21px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)] leading-snug">
           {spec.misconceptionHeadlineZh}
         </h2>
-        <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+        <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[var(--ink-secondary)]">
           <LookupText text={spec.scenarioContextZh} />
         </p>
       </div>
@@ -64,7 +65,7 @@ export const Stage1HookPanel: React.FC<Stage1HookPanelProps> = ({
           <Lightbulb className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
           <span>底层认知顿悟</span>
         </div>
-        <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--ink-primary)]">
+        <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[var(--ink-primary)]">
           <LookupText text={spec.cognitiveInsightZh} />
         </p>
       </div>
@@ -85,7 +86,7 @@ export const Stage1HookPanel: React.FC<Stage1HookPanelProps> = ({
         onSolved={handleQuickCheckSolved}
       />
 
-      {quickCheckSolved && (
+      <HydraulicCollapse open={quickCheckSolved} itemKey={resetKey}>
         <div className="flex justify-end pt-2 border-t border-[var(--border-hairline)]">
           <button
             type="button"
@@ -97,7 +98,7 @@ export const Stage1HookPanel: React.FC<Stage1HookPanelProps> = ({
             <ArrowRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
           </button>
         </div>
-      )}
+      </HydraulicCollapse>
     </div>
   );
 };

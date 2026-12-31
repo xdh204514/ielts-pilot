@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Check, Clock } from 'lucide-react';
+import { ArrowLeft, Check, Clock, PanelLeftOpen } from 'lucide-react';
+import { LiquidMorphBox, OpticalClipTabs, type FluidTabItem } from '../../components/FluidMotion';
 import {
   buildFlowStepId,
   enrollMasteryRuleVariants,
@@ -22,6 +23,8 @@ import { Stage2MechanismPanel } from './Stage2MechanismPanel';
 import { Stage3LadderPanel } from './Stage3LadderPanel';
 import { Stage4TransferPanel } from './Stage4TransferPanel';
 
+type StageTabId = '1' | '2' | '3' | '4';
+
 export interface MasteryUnitPlayerProps {
   unit: MasteryUnit;
   progress?: AtomProgressRecord | null;
@@ -40,6 +43,10 @@ export interface MasteryUnitPlayerProps {
   onUnitMastered?: (record: AtomProgressRecord | null) => void;
   onNavigateBridge?: (targetHash: string) => void;
   onBackToCatalog?: () => void;
+  /** V10.1: provided by MasteryCourseWorkspaceShell only while its desktop catalog is collapsed. */
+  onExpandCatalog?: () => void;
+  /** V10.1: fills the 860px right column flush with grid edges while workspace left catalog is open. */
+  fillWorkspaceColumn?: boolean;
 }
 
 export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
@@ -55,6 +62,8 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
   onUnitMastered,
   onNavigateBridge,
   onBackToCatalog,
+  onExpandCatalog,
+  fillWorkspaceColumn = false,
 }) => {
   const resolveDefaultStage = useCallback(
     (): 1 | 2 | 3 | 4 => initialStage ?? firstUnfinishedStage(progress?.completedStagesMask),
@@ -133,6 +142,19 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
   }, [activeStage, reportedWordCount, unit.stage1Hook]);
 
   const isWideViewport = activeWordCount > 180;
+
+  const prevStageRef = useRef<1 | 2 | 3 | 4>(activeStage);
+  const prevUnitRef = useRef<string>(unit.unitId);
+  const stageDirRef = useRef<1 | -1 | 0>(0);
+  if (prevUnitRef.current !== unit.unitId) {
+    stageDirRef.current = 0;
+    prevUnitRef.current = unit.unitId;
+    prevStageRef.current = activeStage;
+  } else if (prevStageRef.current !== activeStage) {
+    stageDirRef.current = activeStage > prevStageRef.current ? 1 : -1;
+    prevStageRef.current = activeStage;
+  }
+  const stageDir = stageDirRef.current;
 
   const selectStage = (nextStage: 1 | 2 | 3 | 4) => {
     hasUserInteractedRef.current = true;
@@ -281,16 +303,58 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
     },
   ];
 
+  const stageRailItems: ReadonlyArray<FluidTabItem<StageTabId>> = stageTabs.map(({ stage, label }) => {
+    const isPassed = (completedStagesMask & (1 << (stage - 1))) !== 0;
+    return {
+      id: String(stage) as StageTabId,
+      label,
+      className: 'min-h-[40px]',
+      dataAttrs: {
+        'data-mastery-stage-tab': stage,
+        'data-stage-passed': isPassed ? 'true' : 'false',
+      },
+      suffix: ({ mirror }) =>
+        isPassed ? (
+          mirror ? (
+            <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)] shrink-0" aria-hidden="true" />
+          ) : (
+            <Check
+              data-stage-check-icon={stage}
+              className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)] shrink-0"
+              aria-hidden="true"
+            />
+          )
+        ) : null,
+    };
+  });
+
+  const widthClass = isWideViewport
+    ? 'max-w-6xl'
+    : fillWorkspaceColumn
+      ? 'max-w-none'
+      : 'max-w-3xl';
+
   return (
     <div
       data-mastery-unit-player={unit.unitId}
       data-viewport-mode={isWideViewport ? 'split-6xl' : 'single-3xl'}
-      className={`mx-auto w-full ${isWideViewport ? 'max-w-6xl' : 'max-w-3xl'} space-y-4`}
+      className={`mx-auto w-full ${widthClass} space-y-4`}
     >
       <div className="surface-card rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] p-5 sm:p-8 space-y-6">
         <div className="space-y-3 pb-4 border-b border-[var(--border-hairline)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
+              {onExpandCatalog && (
+                <button
+                  type="button"
+                  onClick={onExpandCatalog}
+                  data-unit-expand-catalog="true"
+                  className="min-h-[36px] px-3 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 transition"
+                >
+                  <PanelLeftOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                  <span>展开目录</span>
+                </button>
+              )}
               {onBackToCatalog && (
                 <button
                   type="button"
@@ -317,53 +381,28 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
           </div>
 
           <div className="space-y-1">
-            <h1 className="text-xl sm:text-2xl font-bold text-[var(--ink-primary)] leading-snug">
+            <h1 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] leading-[1.3] text-[var(--ink-primary)]">
               {unit.titleZh}
             </h1>
-            <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            <p className="text-[14.5px] text-[var(--ink-secondary)] leading-relaxed">
               {unit.subtitleZh}
             </p>
           </div>
 
           {/* 4-Stage Free-Navigation Progress Rail (decoupled from blank attempt state) */}
-          <div
-            role="tablist"
-            aria-label="四阶掌握度进度导航"
-            data-mastery-stage-rail="true"
-            className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2"
-          >
-            {stageTabs.map(({ stage, label }) => {
-              const isCurrent = activeStage === stage;
-              const isPassed = (completedStagesMask & (1 << (stage - 1))) !== 0;
-              return (
-                <button
-                  key={stage}
-                  type="button"
-                  role="tab"
-                  aria-selected={isCurrent}
-                  data-mastery-stage-tab={stage}
-                  data-stage-passed={isPassed ? 'true' : 'false'}
-                  onClick={() => selectStage(stage)}
-                  className={`min-h-[44px] px-3 py-2 rounded-[10px] border text-xs sm:text-[13px] font-medium inline-flex items-center justify-center gap-1.5 transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-                    isCurrent
-                      ? 'border-[var(--brand-text)] bg-[var(--brand-subtle)] text-[var(--ink-primary)]'
-                      : 'border-[var(--border-hairline)] bg-[var(--surface-inset)]/60 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  {isPassed && (
-                    <Check
-                      data-stage-check-icon={stage}
-                      className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)] shrink-0"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span>{label}</span>
-                </button>
-              );
-            })}
+          <div className="pt-2">
+            <OpticalClipTabs<StageTabId>
+              variant="elevated-card"
+              ariaLabel="四阶掌握度进度导航"
+              dataAttrs={{ 'data-mastery-stage-rail': 'true' }}
+              items={stageRailItems}
+              value={String(activeStage) as StageTabId}
+              onChange={(id) => selectStage(Number(id) as 1 | 2 | 3 | 4)}
+            />
           </div>
         </div>
 
+        <LiquidMorphBox stageKey={`${unit.unitId}:${activeStage}`} direction={stageDir}>
         {activeStage === 1 && (
           <Stage1HookPanel
             spec={unit.stage1Hook}
@@ -429,6 +468,7 @@ export const MasteryUnitPlayer: React.FC<MasteryUnitPlayerProps> = ({
             onNavigateBridge={onNavigateBridge}
           />
         )}
+        </LiquidMorphBox>
       </div>
     </div>
   );

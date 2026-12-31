@@ -15,6 +15,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { LiquidMorphBox, OpticalClipTabs } from '../../components/FluidMotion';
 import { navigateHash } from '../../app/Router';
 import {
   addOrGetFsrsCard,
@@ -332,45 +333,38 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
   if (workshopMode === 'm00' && m00Unit) {
     return (
       <div data-roots-workshop="m00" className="space-y-5">
-        <section className="p-4 sm:p-5 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-1">
-            <div className="font-semibold text-base text-[var(--ink-primary)] flex items-center gap-2">
-              <BookOpen
-                className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
-                aria-hidden="true"
-              />
-              <span>M00 · 英语构词法总纲（前缀方向 · 词根语义核 · 词性后缀槽位）</span>
-            </div>
-            <div className="text-xs text-[var(--ink-secondary)]">
-              先打通构词三明治拆词法与高频伪否定陷阱，再横扫 45 组拉丁/希腊核心词根家族。
-            </div>
+        <section className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            className="min-w-0 font-semibold text-[15px] text-[var(--ink-primary)] flex items-center gap-2"
+            title="先打通构词三明治拆词法与高频伪否定陷阱，再横扫 45 组拉丁/希腊核心词根家族。"
+          >
+            <BookOpen
+              className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
+              aria-hidden="true"
+            />
+            <span className="truncate">M00 · 英语构词法总纲（前缀方向 · 词根语义核 · 词性后缀槽位）</span>
           </div>
-          <div className="inline-flex flex-wrap rounded-xl bg-[var(--surface-inset)] p-1 text-xs font-medium gap-1">
-            <button
-              type="button"
-              data-roots-mode-btn="m00"
-              onClick={() => setWorkshopMode('m00')}
-              className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs inline-flex items-center gap-1.5 transition"
-            >
-              <span>M00 构词总纲母课</span>
-              {m00Mastered ? (
-                <Check
-                  className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]"
-                  aria-hidden="true"
-                />
-              ) : (
-                <span className="font-mono text-[var(--ink-muted)]">{m00StagesDone}/4</span>
-              )}
-            </button>
-            <button
-              type="button"
-              data-roots-mode-btn="families"
-              onClick={() => setWorkshopMode('families')}
-              className="min-h-[36px] px-3 py-1.5 rounded-[10px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition"
-            >
-              45 词根族实战
-            </button>
-          </div>
+          <OpticalClipTabs
+            items={[
+              {
+                id: 'm00',
+                label: 'M00 构词总纲母课',
+                dataAttrs: { 'data-roots-mode-btn': 'm00' },
+                suffix: () =>
+                  m00Mastered ? (
+                    <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]" aria-hidden="true" />
+                  ) : (
+                    <span className="font-mono tabular-nums opacity-70">{m00StagesDone}/4</span>
+                  ),
+              },
+              { id: 'families', label: '45 词根族实战', dataAttrs: { 'data-roots-mode-btn': 'families' } },
+            ]}
+            value="m00"
+            onChange={(id) => setWorkshopMode(id as 'm00' | 'families')}
+            variant="elevated-card"
+            size="sm"
+            ariaLabel="词根工坊模式"
+          />
         </section>
 
         <Suspense
@@ -516,38 +510,43 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
 
   return (
     <div data-roots-workshop="families" className="space-y-4">
-      <div className="p-4 sm:p-5 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-3">
-        <div className="space-y-1">
-          <div className="font-semibold text-base text-[var(--ink-primary)] flex items-center gap-2">
-            <Sparkles
-              className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
-              aria-hidden="true"
-            />
-            <span>词根记词（{pack.totalFamilies} 个常用词根 · {pack.totalMembers} 个核心派生词）</span>
-          </div>
-          <div className="text-xs text-[var(--ink-secondary)]">
-            源自 Wiktionary 真词源与词缀白名单，杜绝伪词根联想
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div
+          className="min-w-0 font-semibold text-[15px] text-[var(--ink-primary)] flex items-center gap-2"
+          title="源自 Wiktionary 真词源与词缀白名单，杜绝伪词根联想"
+        >
+          <Sparkles
+            className="w-4 h-4 stroke-[1.75] text-[var(--ink-secondary)] shrink-0"
+            aria-hidden="true"
+          />
+          <span className="truncate">
+            词根记词（{pack.totalFamilies} 个常用词根 · {pack.totalMembers} 个核心派生词）
+          </span>
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-[13px]">
           {m00Unit && (
-            <button
-              type="button"
-              data-roots-open-m00="true"
-              onClick={() => setWorkshopMode('m00')}
-              className="min-h-[36px] px-3 py-1.5 rounded-[10px] border border-[var(--brand-primary)]/40 bg-[var(--brand-subtle)] text-[var(--brand-text)] font-medium inline-flex items-center gap-1.5 transition"
-            >
-              <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-              <span>M00 构词总纲母课</span>
-              {m00Mastered ? (
-                <Check
-                  className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]"
-                  aria-hidden="true"
-                />
-              ) : (
-                <span className="font-mono text-[var(--ink-muted)]">{m00StagesDone}/4</span>
-              )}
-            </button>
+            <OpticalClipTabs
+              items={[
+                {
+                  id: 'm00',
+                  label: 'M00 构词总纲母课',
+                  icon: <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />,
+                  dataAttrs: { 'data-roots-open-m00': 'true' },
+                  suffix: () =>
+                    m00Mastered ? (
+                      <Check className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]" aria-hidden="true" />
+                    ) : (
+                      <span className="font-mono tabular-nums opacity-70">{m00StagesDone}/4</span>
+                    ),
+                },
+                { id: 'families', label: '45 词根族实战' },
+              ]}
+              value="families"
+              onChange={(id) => setWorkshopMode(id as 'm00' | 'families')}
+              variant="elevated-card"
+              size="sm"
+              ariaLabel="词根工坊模式"
+            />
           )}
           <div className="relative">
             <Search
@@ -559,29 +558,27 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜词根或单词..."
-              className="min-h-[38px] pl-8 pr-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--brand-text)] focus:outline-none bg-[var(--surface-card)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] w-44"
+              className="min-h-[40px] pl-8 pr-3 py-1.5 rounded-[10px] border border-[var(--border-hairline)] focus:border-[var(--brand-text)] focus:outline-none bg-[var(--surface-card)] text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] w-44"
             />
           </div>
-          {(['all', 'Latin', 'Greek'] as const).map((o) => (
-            <button
-              key={o}
-              type="button"
-              onClick={() => setOriginFilter(o)}
-              className={`min-h-[36px] px-3 py-1.5 rounded-md font-medium transition ${
-                originFilter === o
-                  ? 'bg-[var(--brand-subtle)] text-[var(--brand-text)]'
-                  : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-              }`}
-            >
-              {o === 'all' ? '全部' : o === 'Latin' ? '拉丁' : '希腊'}
-            </button>
-          ))}
+          <OpticalClipTabs
+            items={[
+              { id: 'all', label: '全部' },
+              { id: 'Latin', label: '拉丁' },
+              { id: 'Greek', label: '希腊' },
+            ]}
+            value={originFilter}
+            onChange={(id) => setOriginFilter(id as 'all' | 'Latin' | 'Greek')}
+            variant="subtle-pill"
+            size="sm"
+            ariaLabel="词源筛选"
+          />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-[256px_minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)] gap-4 items-start">
         {/* Left Family Rail */}
-        <div className="md:col-span-4 rounded-2xl surface-card max-h-[600px] overflow-y-auto divide-y divide-[var(--border-hairline)]">
+        <div className="md:sticky md:top-4 rounded-2xl surface-card max-h-[360px] md:max-h-[calc(100vh-8rem)] overflow-y-auto divide-y divide-[var(--border-hairline)]">
           {filteredFamilies.map((f) => {
             const active = f.rootId === activeFamily.rootId;
             const prog = atomMap.get(f.atomId);
@@ -625,7 +622,8 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
         </div>
 
         {/* Right Detail & Breakdown Drills */}
-        <div className="md:col-span-8 space-y-4">
+        <LiquidMorphBox stageKey={activeFamily.rootId} direction={0} className="min-w-0">
+        <div className="space-y-4">
           <div className="p-5 sm:p-6 rounded-2xl surface-card space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1.5">
@@ -892,6 +890,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
             )
           )}
         </div>
+        </LiquidMorphBox>
       </div>
     </div>
   );

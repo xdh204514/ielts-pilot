@@ -2,6 +2,7 @@ import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { BookOpen, FilePlus2, Film } from 'lucide-react';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
+import { LiquidMorphBox, SpringUnderlineTabs } from '../../components/FluidMotion';
 import { navigateHash } from '../../app/Router';
 import { db } from '../../db/db';
 import type { ImmersionArticle } from '../../types/v8';
@@ -25,6 +26,8 @@ const ByocWorkbenchView = lazyWithRetry(() =>
 );
 
 export type ImmersionStudioTabId = 'articles' | 'fausa' | 'byoc';
+
+const TAB_ORDER: readonly ImmersionStudioTabId[] = ['articles', 'fausa', 'byoc'];
 
 export interface ImmersionStudioViewProps {
   initialSub?: string;
@@ -55,6 +58,7 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
   const [activeTab, setActiveTab] = useState<ImmersionStudioTabId>(() =>
     resolveImmersionTab(initialSub, activeActId)
   );
+  const [tabDir, setTabDir] = useState<1 | -1>(1);
   const [activeArticle, setActiveArticle] = useState<ImmersionArticle | null>(null);
   const [fausaTotalActs, setFausaTotalActs] = useState<number>(() => getCachedFausaTotalActs());
 
@@ -85,34 +89,29 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
 
   return (
     <div data-foundation-studio="immersion" className="space-y-5">
-      <div className="border-b border-[var(--border-hairline)] overflow-x-auto">
-        <div className="flex items-center gap-1 min-w-max">
-          {tabs.map((tab) => {
-            const active = activeTab === tab.id;
+      <div className="overflow-x-auto">
+        <SpringUnderlineTabs
+          items={tabs.map((tab) => {
             const TabIcon = tab.Icon;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                data-immersion-studio-tab={tab.id}
-                onClick={() => {
-                  if (tab.id !== 'articles') setActiveArticle(null);
-                  setActiveTab(tab.id);
-                }}
-                className={`px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 -mb-px rounded-t-[10px] transition whitespace-nowrap inline-flex items-center gap-1.5 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-                  active
-                    ? 'border-[var(--brand-text)] text-[var(--brand-text)]'
-                    : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                <TabIcon className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
-                <span>{tab.label}</span>
-              </button>
-            );
+            return {
+              id: tab.id,
+              label: tab.label,
+              icon: <TabIcon className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />,
+              className: 'whitespace-nowrap tabular-nums',
+              dataAttrs: { 'data-immersion-studio-tab': tab.id },
+            };
           })}
-        </div>
+          value={activeTab}
+          onChange={(id) => {
+            if (id !== 'articles') setActiveArticle(null);
+            setTabDir(TAB_ORDER.indexOf(id) >= TAB_ORDER.indexOf(activeTab) ? 1 : -1);
+            setActiveTab(id);
+          }}
+          ariaLabel="分级精读与视听馆分区"
+        />
       </div>
 
+      <LiquidMorphBox stageKey={activeTab === 'articles' && activeArticle ? `articles:${activeArticle.articleId ?? 'reader'}` : activeTab} direction={tabDir}>
       {activeTab === 'articles' && (
         <Suspense fallback={<div className="p-8 text-center text-xs text-[var(--ink-muted)]">加载多体裁专栏精读...</div>}>
           {activeArticle ? (
@@ -153,6 +152,7 @@ export const ImmersionStudioView: React.FC<ImmersionStudioViewProps> = ({
           <ByocWorkbenchView onNotify={onNotify} />
         </Suspense>
       )}
+      </LiquidMorphBox>
     </div>
   );
 };

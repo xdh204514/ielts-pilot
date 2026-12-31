@@ -55,6 +55,7 @@ import { lookupRootInfo, lookupWordSyllables } from '../../engine/wordLookup';
 import type { CardKind, FsrsCardRecord, UserProfileRecord } from '../../types/pack';
 import type { RootLookupEntry } from '../../types/v8';
 import { ConceptCardReviewStage } from '../vocab/ConceptCardReviewStage';
+import { TactileCardDeck, type DeckPushSignal } from './TactileCardDeck';
 import {
   formatNextDueLabel,
   type VocabDeckOverview,
@@ -145,6 +146,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
   const [undoStack, setUndoStack] = useState<FsrsUndoToken[]>([]);
   const [aheadDoneIds, setAheadDoneIds] = useState<string[]>([]);
   const [firstKeyLatencyMs, setFirstKeyLatencyMs] = useState<number | null>(null);
+  const [deckPush, setDeckPush] = useState<DeckPushSignal | null>(null);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const cardShownAtRef = useRef<number>(Date.now());
@@ -425,8 +427,11 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
   }, [currentCard, flipped, isTypingStage, speakCurrent]);
 
   const handleGrade = useCallback(
-    async (ratingNum: 1 | 2 | 3 | 4) => {
+    async (ratingNum: 1 | 2 | 3 | 4, opts?: { fromSwipe?: boolean }) => {
       if (!currentCard || !allowedRatings.includes(ratingNum)) return;
+      if (!opts?.fromSwipe) {
+        setDeckPush((prev) => ({ dir: ratingNum === 1 ? -1 : 1, nonce: (prev?.nonce ?? 0) + 1 }));
+      }
       playKeyClick();
       const willCountCorrect = ratingNum >= 3 && spellOk;
       const token = await gradeFsrsCard(currentCard, ratingNum, pendingMistakeId, {
@@ -809,10 +814,20 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
               ? aheadDoneIds.filter((id) => id === currentCard.cardId).length + 1
               : 0
           }
+          remainingCount={activeQueue.length}
           onCommitGrade={handleCommitConceptGrade}
         />
       ) : (
-        <div className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-9 space-y-6">
+        <TactileCardDeck
+          cardKey={`${currentCard.cardId}:${batchDone}`}
+          remainingCount={activeQueue.length}
+          revealed={flipped}
+          allowLeft={allowedRatings.includes(1)}
+          allowRight={allowedRatings.includes(3)}
+          onSwipeCommit={(grade) => void handleGrade(grade, { fromSwipe: true })}
+          pushSignal={deckPush}
+          cardClassName="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-9 space-y-6"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-inset)] text-xs font-medium text-[var(--ink-secondary)]">
@@ -1485,7 +1500,7 @@ export const FsrsReviewStage: React.FC<FsrsReviewStageProps> = ({
               </div>
             </div>
           )}
-        </div>
+        </TactileCardDeck>
       )}
     </div>
   );

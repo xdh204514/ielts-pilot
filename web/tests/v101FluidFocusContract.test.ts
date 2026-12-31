@@ -1,0 +1,426 @@
+// @vitest-environment happy-dom
+import fs from 'node:fs';
+import path from 'node:path';
+import React, { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import {
+  getActiveSpringCount,
+  isSpringLoopRunning,
+  isTestRuntime,
+  projectMomentum,
+  rubberband,
+  Spring,
+  SPRING_PRESETS,
+  stepAllSprings,
+} from '../src/engine/springPhysics';
+import {
+  HydraulicCollapse,
+  LiquidMorphBox,
+  OpticalClipTabs,
+  sanitizeGhostNode,
+  SpringUnderlineTabs,
+} from '../src/components/FluidMotion';
+import {
+  MasteryCourseWorkspaceShell,
+  type WorkspaceShellRenderApi,
+  type WorkspaceShellUnit,
+} from '../src/features/course/MasteryCourseWorkspaceShell';
+import { resolveRouteTransition, type AppRoute } from '../src/app/Router';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const WEB_ROOT = path.resolve(__dirname, '..');
+const SRC_ROOT = path.join(WEB_ROOT, 'src');
+const read = (rel: string) => fs.readFileSync(path.join(SRC_ROOT, rel), 'utf-8');
+
+function collectDataAttrLeaks(root: Element): string[] {
+  const leaks: string[] = [];
+  for (const el of [root, ...Array.from(root.querySelectorAll('*'))]) {
+    for (const attr of Array.from(el.attributes)) {
+      const n = attr.name.toLowerCase();
+      if (n.startsWith('data-') || n === 'id' || n === 'role') leaks.push(`${el.tagName}[${n}]`);
+    }
+  }
+  return leaks;
+}
+
+function simulate(dtSeconds: number, totalSeconds: number, s: Spring, samples: Map<number, number>) {
+  const frames = Math.round(totalSeconds / dtSeconds);
+  for (let i = 1; i <= frames; i++) {
+    s.step(dtSeconds);
+    const tMs = Math.round(i * dtSeconds * 1000);
+    samples.set(tMs, s.x);
+  }
+}
+
+describe('V10.1 ① 240Hz sub-stepped spring physics (deterministic math)', () => {
+  it('converges identically at 60Hz and 120Hz (< 0.5px drift at every shared timestamp)', () => {
+    const s60 = new Spring(0, SPRING_PRESETS.shell);
+    const s120 = new Spring(0, SPRING_PRESETS.shell);
+    s60.animateTo(320);
+    s120.animateTo(320);
+    const a = new Map<number, number>();
+    const b = new Map<number, number>();
+    simulate(1 / 60, 1.2, s60, a);
+    simulate(1 / 120, 1.2, s120, b);
+    let maxDrift = 0;
+    let shared = 0;
+    for (const [t, x] of a) {
+      const y = b.get(t);
+      if (y === undefined) continue;
+      shared += 1;
+      maxDrift = Math.max(maxDrift, Math.abs(x - y));
+    }
+    expect(shared).toBeGreaterThan(60);
+    expect(maxDrift).toBeLessThan(0.5);
+    expect(s60.settled && s120.settled).toBe(true);
+    expect(s60.x).toBe(320);
+    expect(s120.x).toBe(320);
+    stepAllSprings(0.064);
+  });
+
+  it('preserves non-zero instantaneous velocity when retargeted mid-flight (no restart from rest)', () => {
+    const s = new Spring(0, SPRING_PRESETS.glider);
+    s.animateTo(400);
+    for (let i = 0; i < 4; i++) s.step(1 / 60);
+    const vBefore = s.v;
+    const xBefore = s.x;
+    expect(Math.abs(vBefore)).toBeGreaterThan(100);
+    s.animateTo(-120);
+    expect(s.v).toBe(vBefore);
+    expect(s.x).toBe(xBefore);
+    s.step(1 / 240);
+    // Velocity evolves continuously from the inherited value (one sub-step can only bend it, never zero it).
+    expect(Math.sign(s.v)).toBe(Math.sign(vBefore));
+    expect(Math.abs(s.v - vBefore)).toBeLessThan(Math.abs(vBefore));
+    s.animateTo(-120, -250);
+    expect(s.v).toBeLessThan(vBefore);
+    s.stop();
+  });
+
+  it('clamps a backgrounded-tab frame (dt > 64ms) and releases the global rAF loop at rest', () => {
+    const s = new Spring(0, SPRING_PRESETS.spatial);
+    s.animateTo(200);
+    expect(getActiveSpringCount()).toBe(1);
+    if (typeof requestAnimationFrame === 'function') expect(isSpringLoopRunning()).toBe(true);
+    const clampProbe = new Spring(0, SPRING_PRESETS.spatial);
+    clampProbe.animateTo(200);
+    const twin = new Spring(0, SPRING_PRESETS.spatial);
+    twin.animateTo(200);
+    clampProbe.step(5);
+    twin.step(0.064);
+    expect(clampProbe.x).toBeCloseTo(twin.x, 9);
+    clampProbe.stop();
+    twin.stop();
+    for (let i = 0; i < 400 && getActiveSpringCount() > 0; i++) stepAllSprings(1 / 60);
+    expect(s.settled).toBe(true);
+    expect(s.x).toBe(200);
+    expect(getActiveSpringCount()).toBe(0);
+    expect(isSpringLoopRunning()).toBe(false);
+  });
+
+  it('snaps synchronously (0ms) under the test runtime and exposes canonical presets + helpers', () => {
+    expect(isTestRuntime()).toBe(true);
+    const seen: Array<[number, boolean]> = [];
+    const s = new Spring(10, SPRING_PRESETS.tactileDeck, (x, settled) => seen.push([x, settled]));
+    s.setTarget(480, 900);
+    expect(s.x).toBe(480);
+    expect(s.v).toBe(0);
+    expect(s.settled).toBe(true);
+    expect(seen).toEqual([[480, true]]);
+    expect(getActiveSpringCount()).toBe(0);
+    expect(SPRING_PRESETS).toEqual({
+      shell: { stiffness: 420, damping: 38 },
+      glider: { stiffness: 460, damping: 38 },
+      spatial: { stiffness: 390, damping: 34 },
+      tactileDeck: { stiffness: 350, damping: 26 },
+    });
+    expect(rubberband(0, 140)).toBe(0);
+    expect(Math.abs(rubberband(1000, 140))).toBeLessThan(140);
+    expect(rubberband(-80, 140)).toBeCloseTo(-rubberband(80, 140), 9);
+    expect(projectMomentum(1000)).toBeCloseTo((1 * 0.9965) / 0.0035, 6);
+    const springSrc = read('engine/springPhysics.ts');
+    expect(springSrc).toContain(
+      "import.meta.env.MODE === 'test' || (typeof globalThis !== 'undefined' && '__vitest_worker__' in globalThis)"
+    );
+    expect(springSrc).not.toMatch(/import\.meta\.env\??\.VITEST/);
+  });
+
+  it('derives direction-aware top-level transitions from slot order and drill-down depth', () => {
+    const today: AppRoute = { top: 'today' };
+    const review: AppRoute = { top: 'review', section: 'due' };
+    const shelf: AppRoute = { top: 'foundation', tab: 'overview' as never };
+    const studio: AppRoute = { top: 'foundation', tab: 'overview' as never, studio: 'grammar' as never };
+    expect(resolveRouteTransition(null, today)).toBe('none');
+    expect(resolveRouteTransition(today, review)).toBe('forward');
+    expect(resolveRouteTransition(review, today)).toBe('back');
+    expect(resolveRouteTransition(shelf, studio)).toBe('depth-in');
+    expect(resolveRouteTransition(studio, shelf)).toBe('depth-out');
+    expect(resolveRouteTransition(studio, { ...studio, unit: 'G02' } as AppRoute)).toBe('none');
+  });
+});
+
+describe('V10.1 ② layout subtraction static scan (zero top unit-pill walls, zero motion deps)', () => {
+  const HOSTS = [
+    'features/ielts/IeltsStrategyCoursePanel.tsx',
+    'features/foundation/GrammarStudioView.tsx',
+    'features/foundation/SoundSpellingStudioView.tsx',
+  ];
+
+  it('mounts MasteryCourseWorkspaceShell in 100% of multi-unit course hosts and removes the legacy 3-col pill wall', () => {
+    const missing: string[] = [];
+    const walls: string[] = [];
+    for (const rel of HOSTS) {
+      const src = read(rel);
+      if (!/import\s*\{[^}]*MasteryCourseWorkspaceShell[^}]*\}\s*from\s*'[^']*MasteryCourseWorkspaceShell'/.test(src) ||
+          !src.includes('<MasteryCourseWorkspaceShell')) {
+        missing.push(rel);
+      }
+      const hits = src.match(/grid-cols-1 sm:grid-cols-2 lg:grid-cols-3/g) ?? [];
+      if (hits.length > 0) walls.push(`${rel} x${hits.length}`);
+    }
+    expect(missing).toEqual([]);
+    expect(walls).toEqual([]);
+  });
+
+  it('ships zero third-party motion libraries and keeps primitives free of bare React.lazy', () => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, 'package.json'), 'utf-8')) as {
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+    };
+    const deps = { ...(pkg.dependencies ?? {}), ...(pkg.devDependencies ?? {}) };
+    for (const banned of ['framer-motion', 'motion', 'gsap', 'react-spring', '@react-spring/web', 'popmotion']) {
+      expect(deps[banned], `${banned} must not be installed`).toBeUndefined();
+    }
+    const motionSources = [
+      'components/FluidMotion.tsx',
+      'components/FluidMotionCore.tsx',
+      'engine/springPhysics.ts',
+      'features/course/MasteryCourseWorkspaceShell.tsx',
+    ];
+    for (const rel of motionSources) {
+      const src = read(rel);
+      expect(src).not.toMatch(/from ['"](?:framer-motion|motion|gsap|@react-spring\/web)['"]/);
+      expect(src).not.toMatch(/\bReact\.lazy\s*\(/);
+    }
+    expect(read('features/course/MasteryCourseWorkspaceShell.tsx')).toContain('lg:[--ws-aside-base:272px]');
+  });
+});
+
+describe('V10.1 ③ DOM purity: mirrors, ghosts, de-boxed shell', () => {
+  let host: HTMLDivElement;
+  let root: Root | null = null;
+
+  beforeEach(() => {
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = createRoot(host);
+  });
+
+  afterEach(async () => {
+    await act(async () => {
+      root?.unmount();
+    });
+    root = null;
+    host.remove();
+  });
+
+  it('OpticalClipTabs mirror layer is aria-hidden, pointer-events-none and leaks zero data-*/id/role', async () => {
+    let value = 'b';
+    const render = () =>
+      root!.render(
+        React.createElement(OpticalClipTabs, {
+          items: ['a', 'b', 'c'].map((id) => ({
+            id,
+            label: `Tab ${id}`,
+            dataAttrs: { 'data-demo-tab': id },
+            suffix: ({ mirror }: { mirror: boolean }) =>
+              React.createElement('span', mirror ? {} : { 'data-demo-badge': id }, '1'),
+          })),
+          value,
+          onChange: (id: string) => {
+            value = id;
+          },
+          variant: 'elevated-card',
+          dataAttrs: { 'data-demo-rail': 'true' },
+        })
+      );
+    await act(async () => render());
+    expect(host.querySelectorAll('[data-demo-tab]')).toHaveLength(3);
+    expect(host.querySelectorAll('[data-demo-badge]')).toHaveLength(3);
+    expect(host.querySelectorAll('[data-demo-rail]')).toHaveLength(1);
+    expect(host.querySelectorAll('[role="tab"]')).toHaveLength(3);
+    expect(host.querySelector('[data-demo-tab="b"]')?.getAttribute('aria-selected')).toBe('true');
+    const mirror = host.querySelector('[aria-hidden="true"].pointer-events-none');
+    expect(mirror).not.toBeNull();
+    expect(collectDataAttrLeaks(mirror!)).toEqual([]);
+    await act(async () => {
+      (host.querySelector('[data-demo-tab="c"]') as HTMLButtonElement).click();
+    });
+    expect(value).toBe('c');
+  });
+
+  it('SpringUnderlineTabs keeps exactly one real button per item and an aria-hidden cursor', async () => {
+    await act(async () =>
+      root!.render(
+        React.createElement(SpringUnderlineTabs, {
+          items: ['x', 'y'].map((id) => ({ id, label: id, dataAttrs: { 'data-sub-tab': id } })),
+          value: 'y',
+          onChange: () => undefined,
+        })
+      )
+    );
+    expect(host.querySelectorAll('[data-sub-tab]')).toHaveLength(2);
+    const active = host.querySelector('[data-sub-tab="y"]')!;
+    expect(active.className).toContain('text-[var(--brand-text)]');
+    expect(active.className).toContain('font-semibold');
+    const cursor = host.querySelector('[aria-hidden="true"].pointer-events-none');
+    expect(cursor && collectDataAttrLeaks(cursor)).toEqual([]);
+  });
+
+  it('LiquidMorphBox renders synchronously with zero ghosts in tests; sanitizeGhostNode strips every selector', async () => {
+    const renderStage = (k: string) =>
+      root!.render(
+        React.createElement(
+          LiquidMorphBox,
+          { stageKey: k, direction: 1 },
+          React.createElement('div', { 'data-stage-content': k }, `Stage ${k}`)
+        )
+      );
+    await act(async () => renderStage('u1:1'));
+    expect(host.querySelector('[data-stage-content="u1:1"]')).not.toBeNull();
+    await act(async () => renderStage('u1:2'));
+    expect(host.querySelectorAll('[data-stage-content]')).toHaveLength(1);
+    expect(host.querySelector('[data-stage-content="u1:2"]')).not.toBeNull();
+    expect(host.querySelectorAll('.liquid-ghost-layer')).toHaveLength(0);
+
+    const probe = document.createElement('div');
+    probe.innerHTML =
+      '<section id="s" data-mastery-unit-player="IL01" role="region" tabindex="0">' +
+      '<button data-mastery-stage-tab="1" role="tab" aria-controls="p1">A</button>' +
+      '<input type="radio" name="q1" id="r1" checked /><label for="r1">B</label></section>';
+    const ghost = probe.firstElementChild!;
+    sanitizeGhostNode(ghost);
+    expect(ghost.getAttribute('aria-hidden')).toBe('true');
+    expect(ghost.hasAttribute('inert')).toBe(true);
+    expect(collectDataAttrLeaks(ghost)).toEqual([]);
+    expect(ghost.querySelectorAll('[name],[for],[tabindex],[aria-controls]')).toHaveLength(0);
+  });
+
+  it('HydraulicCollapse mounts/unmounts synchronously and resets instantly when itemKey changes', async () => {
+    const renderCollapse = (open: boolean, itemKey: string) =>
+      root!.render(
+        React.createElement(
+          HydraulicCollapse,
+          { open, itemKey, 'data-collapse-probe': itemKey },
+          React.createElement('p', { 'data-answer': itemKey }, 'answer')
+        )
+      );
+    await act(async () => renderCollapse(false, 'q1'));
+    expect(host.querySelector('[data-answer]')).toBeNull();
+    await act(async () => renderCollapse(true, 'q1'));
+    expect(host.querySelector('[data-answer="q1"]')).not.toBeNull();
+    await act(async () => renderCollapse(false, 'q2'));
+    expect(host.querySelector('[data-answer]')).toBeNull();
+    expect(host.querySelector('[data-collapse-probe]')).toBeNull();
+  });
+
+  it('MasteryCourseWorkspaceShell keeps 0 nested .surface-card and never unmounts unit buttons when collapsed', async () => {
+    const units: WorkspaceShellUnit[] = [
+      { unitId: 'IL01', titleZh: '听力生存格式', stagesDone: 4, status: 'mastered', tierLabel: '第一阶' },
+      { unitId: 'IL02', titleZh: '数字与拼写', stagesDone: 2, status: 'progress', tierLabel: '第一阶' },
+      { unitId: 'IL03', titleZh: '地图题', stagesDone: 0, status: 'exempt', tierLabel: '第二阶' },
+      { unitId: 'IL04', titleZh: '多选题', stagesDone: 1, status: 'progress', tierLabel: '第二阶' },
+    ];
+    let selected = 'IL02';
+    const apis: WorkspaceShellRenderApi[] = [];
+    const renderShell = () =>
+      root!.render(
+        React.createElement(MasteryCourseWorkspaceShell, {
+          courseTitle: '雅思听力系统方法课',
+          units,
+          activeUnitId: selected,
+          onSelectUnit: (id: string) => {
+            selected = id;
+          },
+          unitPillAttr: 'data-ielts-unit-pill',
+          masteredCount: 1,
+          summaryAttr: ['data-ielts-course-mastery-summary', 'listening'],
+          rootAttrs: { 'data-ielts-strategy-course': 'listening' },
+          sidebarFooter: React.createElement('div', { 'data-ielts-listening-section1-entry': 'true' }, 'S1'),
+          children: (api: WorkspaceShellRenderApi) => {
+            apis.push(api);
+            return React.createElement('section', { className: 'surface-card', 'data-mastery-unit-player': selected }, 'player');
+          },
+        })
+      );
+    await act(async () => renderShell());
+    expect(host.querySelectorAll('.surface-card')).toHaveLength(2);
+    expect(host.querySelectorAll('.surface-card .surface-card')).toHaveLength(0);
+    expect(host.querySelectorAll('[data-ielts-unit-pill]')).toHaveLength(4);
+    expect(host.querySelectorAll('[data-ielts-strategy-course="listening"]')).toHaveLength(1);
+    expect(host.querySelector('[data-ielts-course-mastery-summary="listening"]')?.textContent).toContain('已达标 1 / 4 讲');
+    expect(host.querySelectorAll('[data-ielts-listening-section1-entry]')).toHaveLength(1);
+    expect(host.querySelector('[data-ielts-unit-pill="IL02"]')?.getAttribute('aria-selected')).toBe('true');
+    expect(host.querySelectorAll('[role="tablist"] [role="tab"]')).toHaveLength(4);
+    for (const el of Array.from(host.querySelectorAll('.truncate, .line-clamp-2'))) {
+      expect(el.getAttribute('title') || el.closest('[title]')).toBeTruthy();
+    }
+    expect(apis.at(-1)?.onExpandCatalog).toBeUndefined();
+
+    await act(async () => {
+      (host.querySelector('[data-workspace-collapse-btn]') as HTMLButtonElement).click();
+    });
+    expect(host.querySelector('[data-mastery-workspace-shell]')?.getAttribute('data-catalog-collapsed')).toBe('true');
+    expect(host.querySelectorAll('[data-ielts-unit-pill]')).toHaveLength(4);
+    expect(host.querySelector('[data-workspace-catalog]')?.className).toContain('md:pointer-events-none');
+    expect(typeof apis.at(-1)?.onExpandCatalog).toBe('function');
+    expect(
+      (host.querySelector('[data-workspace-grid]') as HTMLElement).style.getPropertyValue('--ws-aside-p')
+    ).toBe('0.0000');
+
+    await act(async () => {
+      apis.at(-1)!.onExpandCatalog!();
+    });
+    expect(host.querySelector('[data-mastery-workspace-shell]')?.getAttribute('data-catalog-collapsed')).toBe('false');
+    expect(host.querySelectorAll('[data-ielts-unit-pill]')).toHaveLength(4);
+
+    await act(async () => {
+      (host.querySelector('[data-ielts-unit-pill="IL04"]') as HTMLButtonElement).click();
+    });
+    expect(selected).toBe('IL04');
+  });
+
+  it('wires TactileCardDeck, 2-layer Benchmark header, word-lookup origin/ghost sanitization, and v10.1.0 release version', () => {
+    const benchmarkSrc = read('features/benchmark/BenchmarkArenaHub.tsx');
+    expect(benchmarkSrc).toContain('OpticalClipTabs');
+    expect(benchmarkSrc).toContain('SpringUnderlineTabs');
+    expect(benchmarkSrc).toContain('details-popover');
+    expect(benchmarkSrc).toContain('HydraulicCollapse');
+
+    const fsrsSrc = read('features/fsrs/FsrsReviewStage.tsx');
+    const conceptSrc = read('features/vocab/ConceptCardReviewStage.tsx');
+    const deckSrc = read('features/fsrs/TactileCardDeck.tsx');
+    expect(fsrsSrc).toContain('TactileCardDeck');
+    expect(conceptSrc).toContain('TactileCardDeck');
+    expect(deckSrc).toContain('SPRING_PRESETS.tactileDeck');
+    expect(deckSrc).toContain('projectMomentum');
+    expect(deckSrc).toContain('rubberband');
+
+    const lookupSrc = read('components/GlobalWordLookupLayer.tsx');
+    expect(lookupSrc).toContain('transformOrigin');
+    expect(lookupSrc).toContain('sanitizeGhostNode');
+
+    const pkg = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, 'package.json'), 'utf-8')) as {
+      version: string;
+    };
+    const lock = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, 'package-lock.json'), 'utf-8')) as {
+      version: string;
+      packages?: Record<string, { version?: string }>;
+    };
+    expect(pkg.version).toBe('10.1.0');
+    expect(lock.version).toBe('10.1.0');
+    expect(lock.packages?.['']?.version).toBe('10.1.0');
+  });
+});

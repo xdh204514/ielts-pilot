@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { LiquidMorphBox, OpticalClipTabs } from '../../components/FluidMotion';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   AlertTriangle,
@@ -417,30 +418,25 @@ const TrackListeningWorkbench: React.FC<{
       data-track-listening-bench={trackId}
       data-passage-id={activePassage.passageId}
       data-submitted={submitted ? 'true' : 'false'}
-      className="space-y-4 text-xs sm:text-sm"
+      className="space-y-4 text-[14px]"
     >
       {passages.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2">
-          {passages.map((p, idx) => {
-            const active = p.passageId === activePassage.passageId;
-            return (
-              <button
-                key={p.passageId}
-                type="button"
-                data-track-listening-passage-btn={p.passageId}
-                onClick={() => setSelectedId(p.passageId)}
-                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-                  active
-                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
-                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                {idx + 1}. {LISTENING_KIND_LABELS[p.sectionKind]} · {p.title}
-              </button>
-            );
-          })}
-        </div>
+        <OpticalClipTabs
+          variant="solid-brand"
+          size="sm"
+          ariaLabel="切换题目"
+          items={passages.map((p, idx) => ({
+            id: p.passageId,
+            label: `${idx + 1}. ${LISTENING_KIND_LABELS[p.sectionKind]} · ${p.title}`,
+            dataAttrs: { 'data-track-listening-passage-btn': p.passageId },
+          }))}
+          value={activePassage.passageId}
+          onChange={(id) => setSelectedId(id)}
+        />
       )}
+
+      <LiquidMorphBox stageKey={activePassage.passageId} direction={0}>
+      <div className="space-y-4">
 
       <div className="surface-card rounded-2xl overflow-hidden">
         <div className="px-4 sm:px-6 py-3.5 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -798,6 +794,8 @@ const TrackListeningWorkbench: React.FC<{
           )}
         </div>
       </div>
+      </div>
+      </LiquidMorphBox>
     </div>
   );
 };
@@ -1041,30 +1039,25 @@ const TrackWritingWorkbench: React.FC<{
     <div
       data-track-writing-bench={trackId}
       data-prompt-id={activePrompt.promptId}
-      className="space-y-4 text-xs sm:text-sm"
+      className="space-y-4 text-[14px]"
     >
       {prompts.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2">
-          {prompts.map((p, idx) => {
-            const active = p.promptId === activePrompt.promptId;
-            return (
-              <button
-                key={p.promptId}
-                type="button"
-                data-track-writing-prompt-btn={p.promptId}
-                onClick={() => setSelectedPromptId(p.promptId)}
-                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-                  active
-                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
-                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                题 {idx + 1} · {WRITING_TASK_LABELS[p.taskType]} · {p.title}
-              </button>
-            );
-          })}
-        </div>
+        <OpticalClipTabs
+          variant="solid-brand"
+          size="sm"
+          ariaLabel="切换题目"
+          items={prompts.map((p, idx) => ({
+            id: p.promptId,
+            label: `题 ${idx + 1} · ${WRITING_TASK_LABELS[p.taskType]} · ${p.title}`,
+            dataAttrs: { 'data-track-writing-prompt-btn': p.promptId },
+          }))}
+          value={activePrompt.promptId}
+          onChange={(id) => setSelectedPromptId(id)}
+        />
       )}
+
+      <LiquidMorphBox stageKey={activePrompt.promptId} direction={0}>
+      <div className="space-y-4">
 
       <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1459,6 +1452,8 @@ const TrackWritingWorkbench: React.FC<{
           </div>
         </div>
       )}
+      </div>
+      </LiquidMorphBox>
     </div>
   );
 };
@@ -1770,30 +1765,25 @@ const TrackSpeakingWorkbench: React.FC<{
     <div
       data-track-speaking-bench={trackId}
       data-speaking-id={activePrompt.speakingId}
-      className="space-y-4 text-xs sm:text-sm"
+      className="space-y-4 text-[14px]"
     >
       {prompts.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2">
-          {prompts.map((p, idx) => {
-            const active = p.speakingId === activePrompt.speakingId;
-            return (
-              <button
-                key={p.speakingId}
-                type="button"
-                data-track-speaking-prompt-btn={p.speakingId}
-                onClick={() => setSelectedId(p.speakingId)}
-                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] border text-xs font-medium transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-                  active
-                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
-                    : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                话题 {idx + 1} · {SPEAKING_TASK_LABELS[p.taskKind]} · {p.title}
-              </button>
-            );
-          })}
-        </div>
+        <OpticalClipTabs
+          variant="solid-brand"
+          size="sm"
+          ariaLabel="切换题目"
+          items={prompts.map((p, idx) => ({
+            id: p.speakingId,
+            label: `话题 ${idx + 1} · ${SPEAKING_TASK_LABELS[p.taskKind]} · ${p.title}`,
+            dataAttrs: { 'data-track-speaking-prompt-btn': p.speakingId },
+          }))}
+          value={activePrompt.speakingId}
+          onChange={(id) => setSelectedId(id)}
+        />
       )}
+
+      <LiquidMorphBox stageKey={activePrompt.speakingId} direction={0}>
+      <div className="space-y-4">
 
       <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -2260,6 +2250,8 @@ const TrackSpeakingWorkbench: React.FC<{
           </div>
         </div>
       )}
+      </div>
+      </LiquidMorphBox>
     </div>
   );
 };

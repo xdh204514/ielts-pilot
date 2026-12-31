@@ -11,6 +11,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import { OpticalClipTabs } from '../../components/FluidMotion';
 import { lazyWithRetry } from '../../app/lazyWithRetry';
 import { LookupText } from '../../components/LookupText';
 import {
@@ -283,56 +284,27 @@ export const CollocationsPanel: React.FC<CollocationsPanelProps> = ({
   return (
     <div data-collocations-studio="true" className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div
-          className="inline-flex flex-wrap items-center rounded-xl bg-[var(--surface-inset)] p-1 text-xs sm:text-sm font-medium gap-1"
-          role="tablist"
-          aria-label="搭配与词块分区"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'general'}
-            data-colloc-mode="general"
-            onClick={() => setMode('general')}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] transition ${
-              mode === 'general'
-                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] font-medium shadow-2xs'
-                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-            }`}
-          >
-            日常通用词块{generalTotalCount > 0 ? `（${generalTotalCount} 组）` : ''}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'collocations'}
-            data-colloc-mode="collocations"
-            onClick={() => setMode('collocations')}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] transition ${
-              mode === 'collocations'
-                ? 'bg-[var(--surface-card)] text-[var(--brand-text)] font-medium shadow-2xs'
-                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-            }`}
-          >
-            学术与写作搭配（{totalVisibleCollocCount} 组）
-          </button>
-          {!hideParaphraseTab && (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'paraphrase'}
-              data-colloc-mode="paraphrase"
-              onClick={() => setMode('paraphrase')}
-              className={`min-h-[38px] px-3.5 py-1.5 rounded-[10px] transition ${
-                mode === 'paraphrase'
-                  ? 'bg-[var(--surface-card)] text-[var(--brand-text)] font-medium shadow-2xs'
-                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-              }`}
-            >
-              英英同义替换
-            </button>
-          )}
-        </div>
+        <OpticalClipTabs
+          items={[
+            {
+              id: 'general',
+              label: `日常通用词块${generalTotalCount > 0 ? `（${generalTotalCount} 组）` : ''}`,
+              dataAttrs: { 'data-colloc-mode': 'general' },
+            },
+            {
+              id: 'collocations',
+              label: `学术与写作搭配（${totalVisibleCollocCount} 组）`,
+              dataAttrs: { 'data-colloc-mode': 'collocations' },
+            },
+            ...(!hideParaphraseTab
+              ? [{ id: 'paraphrase', label: '英英同义替换', dataAttrs: { 'data-colloc-mode': 'paraphrase' } }]
+              : []),
+          ]}
+          value={mode}
+          onChange={(id) => setMode(id as CollocationsStudioMode)}
+          variant="elevated-card"
+          ariaLabel="搭配与词块分区"
+        />
 
         {onGoDeck && (
           <button

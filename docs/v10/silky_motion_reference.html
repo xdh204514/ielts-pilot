@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Pilot V10 · 丝滑交互物理实验室参考样板 (Silky Motion Lab)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #F8F7F4;
+      --card: #FFFFFF;
+      --sidebar: #F1EFEA;
+      --border: rgba(24, 24, 27, 0.09);
+      --foreground: #18181B;
+      --muted-foreground: #63636B;
+      --primary: #1E3A5F;
+      --primary-foreground: #FFFFFF;
+      --link: #1E3A5F;
+      --success: #15803D;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #111214;
+        --card: #181A1E;
+        --sidebar: #202329;
+        --border: rgba(244, 244, 245, 0.1);
+        --foreground: #F4F4F5;
+        --muted-foreground: #9CA3AF;
+        --primary: #3B82F6;
+        --primary-foreground: #FFFFFF;
+        --link: #60A5FA;
+        --success: #22C55E;
+      }
+    }
+    * { box-sizing: border-box; }
+    .no-select { user-select: none; -webkit-user-select: none; }
+    .pressable {
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pressable:active {
+      transform: scale(0.965);
+    }
+    .gpu-layer {
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pressable { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 sm:p-6 m-0">
+  <div class="max-w-4xl mx-auto space-y-6 pb-10">
+
+    <header class="space-y-2 pb-4 border-b border-[var(--border)]">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--sidebar)] border border-[var(--border)] text-[var(--muted-foreground)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
+          120Hz / 60Hz 帧率无关 240Hz 子步物理弹簧引擎 · 连点中途打断保留速度
+        </span>
+        <span class="text-xs text-[var(--muted-foreground)] font-mono" id="fps-readout">物理引擎就绪</span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">English Pilot V10 · 物理丝滑交互基准样板</h1>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+        普通前端动画“有动画但生硬”的三大根因：<strong>① 先退再进存在停顿断拍与 ease-in 迟滞、② 外框高度 0ms 硬跳不随内容呼吸、③ 连点打断时速度清零重播</strong>。以下 4 组纯原生物理原语（零第三方重依赖）已确认作为 V10 全站动效验收基准。
+      </p>
+    </header>
+
+    <!-- DEMO 1 & 2 -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-xs font-mono text-[var(--muted-foreground)]">DEMO 01 + 02 · 章节/步骤切换 &amp; 光学双层裁剪滑块</div>
+          <h2 class="text-base sm:text-lg font-semibold">液体呼吸外框 + 同拍微焦流转（对比普通断拍切换）</h2>
+        </div>
+        <div class="inline-flex items-center rounded-xl p-1 bg-[var(--sidebar)] border border-[var(--border)] text-xs no-select">
+          <button type="button" id="mode-silky" class="px-3 py-1.5 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer">
+            丝滑物理流转
+          </button>
+          <button type="button" id="mode-stiff" class="px-3 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] cursor-pointer">
+            普通断拍动画 (对比)
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-xs text-[var(--muted-foreground)]">
+          狂点下方 4 个长短不同的章节（滑块采用 <code class="font-mono">clip-path</code> 裁剪高亮副本，划过半个字时半个字像素级同步变色）：
+        </div>
+        <div id="clip-tabs-wrap" class="relative inline-flex rounded-xl p-1 bg-[var(--sidebar)] border border-[var(--border)] no-select max-w-full overflow-x-auto">
+          <div id="clip-tabs-base" class="flex items-center gap-1">
+            <button type="button" data-step="0" class="clip-tab pressable px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--muted-foreground)] whitespace-nowrap cursor-pointer">01 · 核心直觉</button>
+            <button type="button" data-step="1" class="clip-tab pressable px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--muted-foreground)] whitespace-nowrap cursor-pointer">02 · 深入展开长文</button>
+            <button type="button" data-step="2" class="clip-tab pressable px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--muted-foreground)] whitespace-nowrap cursor-pointer">03 · 极简摘要</button>
+            <button type="button" data-step="3" class="clip-tab pressable px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--muted-foreground)] whitespace-nowrap cursor-pointer">04 · 代码与参数</button>
+          </div>
+          <div id="clip-tabs-overlay" aria-hidden="true" class="pointer-events-none absolute inset-1 flex items-center gap-1 bg-[var(--primary)] text-[var(--primary-foreground)]" style="clip-path: inset(0px 75% 0px 0px round 8px);">
+            <span class="clip-tab-clone px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">01 · 核心直觉</span>
+            <span class="clip-tab-clone px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">02 · 深入展开长文</span>
+            <span class="clip-tab-clone px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">03 · 极简摘要</span>
+            <span class="clip-tab-clone px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">04 · 代码与参数</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="liquid-shell" class="relative rounded-2xl bg-[var(--sidebar)] border border-[var(--border)] overflow-hidden">
+        <div id="liquid-stage" class="relative w-full">
+          <div id="liquid-live" class="p-5 sm:p-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO 3 -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-6 space-y-4">
+      <div class="space-y-1">
+        <div class="text-xs font-mono text-[var(--muted-foreground)]">DEMO 03 · 共享元素空间变形（5D 弹簧 FLIP，半空随时打断折返）</div>
+        <h2 class="text-base sm:text-lg font-semibold">点任意卡片展开，并在「展开到一半的半空中」立刻点收起试试</h2>
+      </div>
+
+      <div id="morph-arena" class="relative rounded-2xl bg-[var(--sidebar)] border border-[var(--border)] p-4 sm:p-5 min-h-[270px] overflow-hidden">
+        <div id="morph-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+        <div id="morph-scrim" class="pointer-events-none absolute inset-0 bg-[var(--background)] opacity-0" style="backdrop-filter: blur(0px);"></div>
+        <div id="morph-floater" class="pointer-events-none absolute top-0 left-0 overflow-hidden bg-[var(--card)] border border-[var(--border)] shadow-lg gpu-layer" style="opacity: 0; border-radius: 14px;"></div>
+      </div>
+    </section>
+
+    <!-- DEMO 4 -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-xs font-mono text-[var(--muted-foreground)]">DEMO 04 · 1:1 跟手物理牌堆 + 速度投射 + 半空截停</div>
+          <h2 class="text-base sm:text-lg font-semibold">按住顶卡随意拖拽、轻拽回弹、快速甩出（回弹半空可再次一把接住）</h2>
+        </div>
+        <button type="button" id="deck-flick-btn" class="pressable px-3.5 py-2 rounded-xl text-xs font-medium bg-[var(--sidebar)] border border-[var(--border)] cursor-pointer no-select">
+          模拟指尖轻甩下一张 →
+        </button>
+      </div>
+
+      <div id="deck-arena" class="relative rounded-2xl bg-[var(--sidebar)] border border-[var(--border)] h-[250px] flex items-center justify-center overflow-hidden no-select"></div>
+    </section>
+
+  </div>
+
+  <script>
+    class Spring {
+      constructor(initial, stiffness = 400, damping = 36) {
+        this.x = initial;
+        this.target = initial;
+        this.v = 0;
+        this.k = stiffness;
+        this.c = damping;
+        this.settled = true;
+      }
+      setTarget(t, boostV = 0) {
+        this.target = t;
+        if (boostV !== 0) this.v += boostV;
+        if (Math.abs(this.target - this.x) > 0.05 || Math.abs(this.v) > 0.5) {
+          this.settled = false;
+          ensureLoop();
+        }
+      }
+      snap(val) {
+        this.x = val;
+        this.target = val;
+        this.v = 0;
+        this.settled = true;
+      }
+      step(dt) {
+        if (this.settled) return false;
+        const STEP = 1 / 240;
+        let rem = Math.min(dt, 0.064);
+        while (rem > 0) {
+          const h = rem > STEP ? STEP : rem;
+          const a = -this.k * (this.x - this.target) - this.c * this.v;
+          this.v += a * h;
+          this.x += this.v * h;
+          rem -= h;
+        }
+        if (Math.abs(this.target - this.x) < 0.08 && Math.abs(this.v) < 0.8) {
+          this.x = this.target;
+          this.v = 0;
+          this.settled = true;
+        }
+        return !this.settled;
+      }
+    }
+
+    const subscribers = new Set();
+    let rafId = 0;
+    let lastTs = 0;
+    let frameCount = 0;
+    let fpsTimer = 0;
+    const fpsEl = document.getElementById('fps-readout');
+
+    function ensureLoop() {
+      if (!rafId) {
+        lastTs = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function tick(now) {
+      const dt = Math.max(0.001, (now - lastTs) / 1000);
+      lastTs = now;
+      frameCount++;
+      fpsTimer += dt;
+      if (fpsTimer >= 0.4) {
+        const fps = Math.round(frameCount / fpsTimer);
+        fpsEl.textContent = `实时渲染 ${fps} FPS · 弹簧运行中`;
+        frameCount = 0;
+        fpsTimer = 0;
+      }
+
+      let anyActive = false;
+      for (const fn of subscribers) {
+        if (fn(dt)) anyActive = true;
+      }
+      if (anyActive) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+        fpsEl.textContent = '物理引擎静止（0 CPU 占用）';
+      }
+    }
+
+    const STEPS = [
+      {
+        tag: 'CHAPTER 01 · 速度连续性',
+        title: '为什么有些动画“在动”，却像卡顿的幻灯片？',
+        body: '当外层卡片框瞬间跳到新高度、而里面的字等了 120ms 才开始淡入时，人眼会捕捉到两次割裂的跳变。现在切到 02 或 03 看看：外框自己就像盛水的容器一样跟着内容平滑伸缩。',
+        chips: ['外框弹簧跟随', '0ms 零死区同拍启动', '微焦 4px 光学融化']
+      },
+      {
+        tag: 'CHAPTER 02 · 长内容液体扩张',
+        title: '即使这一章突然多出一大段内容，边界也像呼吸一样自然撑开',
+        body: '注意看两个细节：\n1. 旧章节并不是傻等它完全消失才上新章节，而是在点击同一帧立刻脱离排版流（popLayout），一边轻移 24px 一边用 4px 光学微虚化把重复文字融化成柔和背景；\n2. 新章节在同一毫秒从反方向带初速度滑入对焦，整个过渡只有一次连贯的物理发力，哪怕你一秒钟狂点五次也绝不卡壳。',
+        extra: '试着点右上角切换到「普通断拍动画 (对比)」再点几下章节——你立刻就能体会到“外框硬跳 + 先退再进停顿一下”的机械感差在哪里。',
+        chips: ['Critically Damped (ζ = 1.0)', '连点中途平滑转向', '重复标题零鬼影']
+      },
+      {
+        tag: 'CHAPTER 03 · 极简短卡回缩',
+        title: '一秒缩回两行短卡片，底部丝毫不踏空。',
+        body: '高度从 260px 收拢到 120px 时，下方模块也会被平滑牵引上移，不会咔哒一下砸上来。',
+        chips: ['双向高度阻尼']
+      },
+      {
+        tag: 'CHAPTER 04 · 精确工程配方',
+        title: '这套丝滑感可以直接零依赖落回我们的课程与题卡页',
+        body: '核心只需要把原本包在整张大白卡上的快照动画，拆成「外层白卡 height 弹簧过渡 + 内层 position: absolute 同拍 ease-out 微焦交叉滑移」：',
+        code: 'Outer Card: Spring(stiffness: 420, damping: 38) on height\nOld Layer : 195ms cubic-bezier(0.22, 1, 0.36, 1) -> x: ∓24px, scale: 0.978, blur: 4px\nNew Layer : 265ms cubic-bezier(0.22, 1, 0.36, 1) -> x: ±24px → 0, blur: 4px → 0',
+        chips: ['零第三方大包', 'GPU 合成层加速']
+      }
+    ];
+
+    let activeStep = 0;
+    let silkyMode = true;
+    const tabBtns = Array.from(document.querySelectorAll('.clip-tab'));
+    const tabBase = document.getElementById('clip-tabs-base');
+    const tabOverlay = document.getElementById('clip-tabs-overlay');
+    const clipLeft = new Spring(0, 460, 38);
+    const clipRight = new Spring(0, 460, 38);
+
+    function updateClipTarget(snap = false) {
+      const btn = tabBtns[activeStep];
+      if (!btn) return;
+      const totalW = tabBase.offsetWidth;
+      const l = btn.offsetLeft;
+      const r = Math.max(0, totalW - (l + btn.offsetWidth));
+      if (snap) {
+        clipLeft.snap(l);
+        clipRight.snap(r);
+        applyClipPath();
+      } else {
+        clipLeft.setTarget(l);
+        clipRight.setTarget(r);
+      }
+    }
+
+    function applyClipPath() {
+      tabOverlay.style.clipPath = `inset(0px ${clipRight.x.toFixed(1)}px 0px ${clipLeft.x.toFixed(1)}px round 8px)`;
+    }
+
+    const liquidShell = document.getElementById('liquid-shell');
+    const liquidStage = document.getElementById('liquid-stage');
+    const liquidLive = document.getElementById('liquid-live');
+    const shellHeight = new Spring(180, 420, 38);
+    let liveAnim = null;
+    let stiffTimer = 0;
+
+    function renderStepHtml(step) {
+      return `
+        <div class="space-y-3">
+          <div class="text-xs font-mono text-[var(--muted-foreground)]">${step.tag}</div>
+          <h3 class="text-base sm:text-xl font-bold tracking-tight leading-snug">${step.title}</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] whitespace-pre-line leading-relaxed">${step.body}</p>
+          ${step.extra ? `<div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] leading-relaxed">${step.extra}</div>` : ''}
+          ${step.code ? `<pre class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-mono overflow-x-auto leading-relaxed">${step.code}</pre>` : ''}
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${step.chips.map(c => `<span class="px-2.5 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">${c}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function switchStep(nextIdx) {
+      if (nextIdx === activeStep) return;
+      const dir = nextIdx > activeStep ? 1 : -1;
+      activeStep = nextIdx;
+      updateClipTarget(false);
+
+      if (stiffTimer) {
+        clearTimeout(stiffTimer);
+        stiffTimer = 0;
+      }
+
+      if (!silkyMode) {
+        if (liveAnim) liveAnim.cancel();
+        liveAnim = liquidLive.animate(
+          [
+            { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+            { opacity: 0, transform: `translate3d(0, ${-dir * 12}px, 0)` }
+          ],
+          { duration: 135, easing: 'cubic-bezier(0.32, 0, 0.67, 0)', fill: 'forwards' }
+        );
+        stiffTimer = setTimeout(() => {
+          liquidLive.innerHTML = renderStepHtml(STEPS[nextIdx]);
+          shellHeight.snap(liquidLive.offsetHeight);
+          liquidShell.style.height = `${shellHeight.x}px`;
+          liveAnim = liquidLive.animate(
+            [
+              { opacity: 0, transform: `translate3d(0, ${dir * 16}px, 0)` },
+              { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+            ],
+            { duration: 210, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' }
+          );
+        }, 140);
+        return;
+      }
+
+      const ghost = document.createElement('div');
+      ghost.className = 'pointer-events-none absolute top-0 left-0 right-0 p-5 sm:p-6 gpu-layer';
+      ghost.innerHTML = liquidLive.innerHTML;
+      liquidStage.appendChild(ghost);
+
+      const ghosts = liquidStage.querySelectorAll(':scope > .pointer-events-none');
+      if (ghosts.length > 2) ghosts[0].remove();
+
+      ghost.animate(
+        [
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)', filter: 'blur(0px)' },
+          { opacity: 0, transform: `translate3d(${-dir * 24}px, 0, 0) scale(0.978)`, filter: 'blur(4px)' }
+        ],
+        { duration: 195, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      ).onfinish = () => ghost.remove();
+
+      liquidLive.innerHTML = renderStepHtml(STEPS[nextIdx]);
+      shellHeight.setTarget(liquidLive.offsetHeight);
+
+      if (liveAnim) liveAnim.cancel();
+      liveAnim = liquidLive.animate(
+        [
+          { opacity: 0, transform: `translate3d(${dir * 24}px, 0, 0) scale(0.985)`, filter: 'blur(4px)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)', filter: 'blur(0px)' }
+        ],
+        { duration: 265, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' }
+      );
+    }
+
+    tabBtns.forEach((btn, idx) => btn.addEventListener('click', () => switchStep(idx)));
+
+    const btnSilky = document.getElementById('mode-silky');
+    const btnStiff = document.getElementById('mode-stiff');
+    btnSilky.addEventListener('click', () => {
+      silkyMode = true;
+      btnSilky.className = 'px-3 py-1.5 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer';
+      btnStiff.className = 'px-3 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] cursor-pointer';
+    });
+    btnStiff.addEventListener('click', () => {
+      silkyMode = false;
+      btnStiff.className = 'px-3 py-1.5 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer';
+      btnSilky.className = 'px-3 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] cursor-pointer';
+    });
+
+    subscribers.add((dt) => {
+      const a = clipLeft.step(dt);
+      const b = clipRight.step(dt);
+      const c = shellHeight.step(dt);
+      if (a || b) applyClipPath();
+      if (c) liquidShell.style.height = `${shellHeight.x.toFixed(1)}px`;
+      return a || b || c;
+    });
+
+    const MORPH_ITEMS = [
+      {
+        badge: 'SPATIAL 01',
+        title: '空间连续生长',
+        sub: '点我展开，半路再点收起',
+        detail: '真正的丝滑没有“页面跳转”的概念——列表里的小卡片和展开后的大卡片是同一个物理对象。它的 X、Y、宽、高、圆角由 5 根独立临界阻尼弹簧同步驱动，因此任何一帧打断都能沿平滑弧线原路折返。'
+      },
+      {
+        badge: 'SPATIAL 02',
+        title: '零硬切遮罩景深',
+        sub: '背景模糊度随卡片尺寸联动',
+        detail: '注意背景毛玻璃并不是固定 200ms 开关，而是实时绑定在卡片展开进度 progress (0 → 1) 上：卡片长到多大，背景就虚化多少，视觉与动作严丝合缝。'
+      },
+      {
+        badge: 'SPATIAL 03',
+        title: '随时换卡接力',
+        sub: '收起瞬间立刻点另一张试试',
+        detail: '当你在第一张卡片还没彻底落回格子的瞬间点击另一张卡片，弹簧系统会干净结算旧槽位并立刻从第二张卡片的原位弹射起飞，绝不会卡死或闪烁。'
+      }
+    ];
+
+    const morphArena = document.getElementById('morph-arena');
+    const morphGrid = document.getElementById('morph-grid');
+    const morphScrim = document.getElementById('morph-scrim');
+    const morphFloater = document.getElementById('morph-floater');
+
+    MORPH_ITEMS.forEach((item, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'morph-slot pressable text-left rounded-[14px] bg-[var(--card)] border border-[var(--border)] p-4 space-y-2 cursor-pointer transition-shadow hover:shadow-sm';
+      card.innerHTML = `
+        <div class="text-xs font-mono text-[var(--muted-foreground)]">${item.badge}</div>
+        <div class="text-sm sm:text-base font-semibold">${item.title}</div>
+        <div class="text-xs text-[var(--muted-foreground)]">${item.sub}</div>
+        <div class="pt-2 text-xs font-medium text-[var(--link)]">点击生长展开 →</div>
+      `;
+      card.addEventListener('click', () => openMorph(idx));
+      morphGrid.appendChild(card);
+    });
+
+    const slots = Array.from(document.querySelectorAll('.morph-slot'));
+    let activeMorphIdx = -1;
+    let isMorphOpen = false;
+    const mX = new Spring(0, 390, 34);
+    const mY = new Spring(0, 390, 34);
+    const mW = new Spring(200, 390, 34);
+    const mH = new Spring(140, 390, 34);
+    const mP = new Spring(0, 360, 33);
+
+    function getSlotRect(idx) {
+      const arenaRect = morphArena.getBoundingClientRect();
+      const r = slots[idx].getBoundingClientRect();
+      return { x: r.left - arenaRect.left, y: r.top - arenaRect.top, w: r.width, h: r.height };
+    }
+
+    function getExpandedRect() {
+      const w = morphArena.clientWidth;
+      const h = morphArena.clientHeight;
+      const pad = w < 520 ? 12 : 20;
+      const targetW = Math.min(w - pad * 2, 560);
+      const targetH = Math.min(h - pad * 2, 226);
+      return { x: (w - targetW) / 2, y: (h - targetH) / 2, w: targetW, h: targetH };
+    }
+
+    function renderFloaterContent(idx) {
+      const item = MORPH_ITEMS[idx];
+      morphFloater.innerHTML = `
+        <div class="p-5 space-y-3 h-full flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${item.badge}</span>
+              <button type="button" id="morph-close-btn" class="pressable px-2.5 py-1 rounded-lg bg-[var(--sidebar)] border border-[var(--border)] text-xs font-medium cursor-pointer">
+                收起归位 ✕
+              </button>
+            </div>
+            <div class="text-base sm:text-lg font-bold tracking-tight">${item.title}</div>
+            <p id="morph-detail-copy" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${item.detail}</p>
+          </div>
+          <div id="morph-footer-hint" class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+            提示：点右上角「收起归位」或点周围半透明区域，即使动画刚走到一半也能丝滑折返
+          </div>
+        </div>
+      `;
+      const closeBtn = document.getElementById('morph-close-btn');
+      if (closeBtn) closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeMorph(); });
+    }
+
+    function openMorph(idx) {
+      if (activeMorphIdx !== -1 && activeMorphIdx !== idx) slots[activeMorphIdx].style.visibility = 'visible';
+      const from = getSlotRect(idx);
+      const switchingFresh = activeMorphIdx !== idx;
+      activeMorphIdx = idx;
+      isMorphOpen = true;
+      slots[idx].style.visibility = 'hidden';
+      renderFloaterContent(idx);
+      morphFloater.style.opacity = '1';
+      morphFloater.style.pointerEvents = 'auto';
+      morphScrim.style.pointerEvents = 'auto';
+      if (switchingFresh) { mX.snap(from.x); mY.snap(from.y); mW.snap(from.w); mH.snap(from.h); mP.snap(0); }
+      const to = getExpandedRect();
+      mX.setTarget(to.x); mY.setTarget(to.y); mW.setTarget(to.w); mH.setTarget(to.h); mP.setTarget(1);
+    }
+
+    function closeMorph() {
+      if (activeMorphIdx === -1 || !isMorphOpen) return;
+      isMorphOpen = false;
+      morphScrim.style.pointerEvents = 'none';
+      const home = getSlotRect(activeMorphIdx);
+      mX.setTarget(home.x); mY.setTarget(home.y); mW.setTarget(home.w); mH.setTarget(home.h); mP.setTarget(0);
+    }
+
+    morphScrim.addEventListener('click', closeMorph);
+
+    subscribers.add((dt) => {
+      if (activeMorphIdx === -1) return false;
+      const running = mX.step(dt) | mY.step(dt) | mW.step(dt) | mH.step(dt) | mP.step(dt);
+      const p = Math.max(0, Math.min(1, mP.x));
+      morphFloater.style.transform = `translate3d(${mX.x.toFixed(1)}px, ${mY.x.toFixed(1)}px, 0)`;
+      morphFloater.style.width = `${mW.x.toFixed(1)}px`;
+      morphFloater.style.height = `${mH.x.toFixed(1)}px`;
+      morphFloater.style.borderRadius = `${(14 + 6 * p).toFixed(1)}px`;
+      morphScrim.style.opacity = (p * 0.62).toFixed(3);
+      morphScrim.style.backdropFilter = `blur(${(p * 5).toFixed(1)}px)`;
+      const copy = document.getElementById('morph-detail-copy');
+      const foot = document.getElementById('morph-footer-hint');
+      const contentAlpha = Math.max(0, Math.min(1, (p - 0.18) / 0.72));
+      if (copy) copy.style.opacity = contentAlpha.toFixed(3);
+      if (foot) foot.style.opacity = contentAlpha.toFixed(3);
+      if (!running && !isMorphOpen) {
+        slots[activeMorphIdx].style.visibility = 'visible';
+        morphFloater.style.opacity = '0';
+        morphFloater.style.pointerEvents = 'none';
+        activeMorphIdx = -1;
+      }
+      return Boolean(running);
+    });
+
+    const DECK_DATA = [
+      { no: 'CARD 01 / 04', word: 'Serendipity', phonetic: '/ˌser.ənˈdɪp.ə.ti/', note: '按住我往左/右拖，或者轻轻一甩松手——感受手指速度无缝交给弹簧的惯性。' },
+      { no: 'CARD 02 / 04', word: 'Ephemeral', phonetic: '/ɪˈfem.ər.əl/', note: '你在拖拽第一张牌的时候，注意到底下这张牌是跟着你的手指位移 1:1 实时放大浮上来的吗？' },
+      { no: 'CARD 03 / 04', word: 'Mellifluous', phonetic: '/məˈlɪf.lu.əs/', note: '意思是“如蜜般流畅悦耳的”——试着拖拽一点点松手，并在它弹回来的半空中再次一把按住它！' },
+      { no: 'CARD 04 / 04', word: 'Luminous', phonetic: '/ˈluː.mɪ.nəs/', note: '这就是 Apple WWDC 所说的：动画不是播放一段录像，而是物体对人的速度和意图的物理回应。' }
+    ];
+
+    const deckArena = document.getElementById('deck-arena');
+    let deckOffset = 0;
+    const cardEls = [];
+    for (let i = 2; i >= 0; i--) {
+      const el = document.createElement('div');
+      el.className = 'absolute w-[290px] sm:w-[360px] rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 shadow-md gpu-layer touch-none';
+      deckArena.appendChild(el);
+      cardEls[i] = el;
+    }
+
+    const dragX = new Spring(0, 350, 26);
+    const dragY = new Spring(0, 350, 28);
+    const promoteP = new Spring(0, 340, 30);
+    let dragging = false;
+    let flyingOut = false;
+    let grabStartX = 0, grabStartY = 0, baseX = 0, baseY = 0, history = [];
+
+    function rubberband(offset, dim, k = 0.55) {
+      return (offset * dim * k) / (dim + k * Math.abs(offset));
+    }
+    function project(vPxPerSec, decel = 0.9965) {
+      return (vPxPerSec / 1000) * decel / (1 - decel);
+    }
+
+    function populateDeckDom() {
+      for (let slot = 0; slot < 3; slot++) {
+        const item = DECK_DATA[(deckOffset + slot) % DECK_DATA.length];
+        const el = cardEls[slot];
+        el.style.cursor = slot === 0 ? 'grab' : 'default';
+        el.style.zIndex = String(30 - slot);
+        el.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-mono text-[var(--muted-foreground)]">
+              <span>${item.no}</span>
+              <span>${slot === 0 ? '可按住拖拽 / 轻甩' : ''}</span>
+            </div>
+            <div class="flex items-baseline gap-2.5">
+              <span class="text-xl sm:text-2xl font-bold tracking-tight">${item.word}</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${item.phonetic}</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${item.note}</p>
+          </div>
+        `;
+      }
+      layoutDeck();
+    }
+
+    function layoutDeck() {
+      const pull = Math.max(promoteP.x, Math.min(1, Math.hypot(dragX.x, dragY.x) / 145));
+      const top = cardEls[0];
+      const rot = dragX.x * 0.045;
+      const alpha = flyingOut ? Math.max(0, 1 - Math.abs(dragX.x) / 420) : 1;
+      top.style.opacity = alpha.toFixed(3);
+      top.style.transform = `translate3d(${dragX.x.toFixed(1)}px, ${dragY.x.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      const c1Scale = 0.945 + 0.055 * pull;
+      const c1Y = 14 * (1 - pull);
+      cardEls[1].style.opacity = (0.78 + 0.22 * pull).toFixed(3);
+      cardEls[1].style.transform = `translate3d(0, ${c1Y.toFixed(1)}px, 0) scale(${c1Scale.toFixed(4)})`;
+      const c2Scale = 0.89 + 0.055 * pull;
+      const c2Y = 26 - 12 * pull;
+      cardEls[2].style.opacity = (0.48 + 0.3 * pull).toFixed(3);
+      cardEls[2].style.transform = `translate3d(0, ${c2Y.toFixed(1)}px, 0) scale(${c2Scale.toFixed(4)})`;
+    }
+
+    const topCard = cardEls[0];
+    topCard.addEventListener('pointerdown', (e) => {
+      if (flyingOut) return;
+      dragging = true;
+      topCard.setPointerCapture(e.pointerId);
+      topCard.style.cursor = 'grabbing';
+      baseX = dragX.x; baseY = dragY.x;
+      dragX.snap(baseX); dragY.snap(baseY);
+      grabStartX = e.clientX; grabStartY = e.clientY;
+      history = [{ x: baseX, y: baseY, t: performance.now() }];
+    });
+    topCard.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const nextX = baseX + (e.clientX - grabStartX);
+      const nextY = rubberband(baseY + (e.clientY - grabStartY), 140);
+      dragX.snap(nextX); dragY.snap(nextY);
+      const now = performance.now();
+      history.push({ x: nextX, y: nextY, t: now });
+      while (history.length > 6 && now - history[0].t > 70) history.shift();
+      layoutDeck();
+    });
+    topCard.addEventListener('pointerup', () => {
+      if (!dragging) return;
+      dragging = false;
+      topCard.style.cursor = 'grab';
+      const now = performance.now();
+      const first = history[0], last = history[history.length - 1];
+      let vx = 0, vy = 0;
+      if (first && last && now - last.t < 65 && last.t > first.t) {
+        const dtSec = (last.t - first.t) / 1000;
+        vx = (last.x - first.x) / dtSec;
+        vy = (last.y - first.y) / dtSec;
+      }
+      const projectedX = dragX.x + project(vx);
+      if (Math.abs(projectedX) > 140 || Math.abs(dragX.x) > 125) {
+        dismissTopCard(Math.sign(projectedX || dragX.x || 1), vx, vy);
+      } else {
+        dragX.v = vx; dragY.v = vy;
+        dragX.setTarget(0); dragY.setTarget(0);
+      }
+    });
+    topCard.addEventListener('pointercancel', () => {
+      if (!dragging) return;
+      dragging = false; topCard.style.cursor = 'grab';
+      dragX.setTarget(0); dragY.setTarget(0);
+    });
+    function dismissTopCard(sign, vx = 0, vy = 0) {
+      if (flyingOut) return;
+      flyingOut = true;
+      dragX.v = vx || sign * 900; dragY.v = vy;
+      dragX.setTarget(sign * 460); dragY.setTarget(dragY.x * 0.5);
+      promoteP.snap(Math.min(1, Math.hypot(dragX.x, dragY.x) / 145));
+      promoteP.setTarget(1);
+    }
+    document.getElementById('deck-flick-btn').addEventListener('click', () => dismissTopCard(1, 1050, -60));
+
+    subscribers.add((dt) => {
+      const running = dragX.step(dt) | dragY.step(dt) | promoteP.step(dt);
+      if (running) {
+        layoutDeck();
+        if (flyingOut && Math.abs(dragX.x) > 390) {
+          flyingOut = false;
+          deckOffset = (deckOffset + 1) % DECK_DATA.length;
+          dragX.snap(0); dragY.snap(0); promoteP.snap(0);
+          populateDeckDom();
+        }
+      }
+      return Boolean(running);
+    });
+
+    liquidLive.innerHTML = renderStepHtml(STEPS[0]);
+    requestAnimationFrame(() => {
+      shellHeight.snap(liquidLive.offsetHeight);
+      liquidShell.style.height = `${shellHeight.x}px`;
+      updateClipTarget(true);
+    });
+    populateDeckDom();
+    window.addEventListener('resize', () => {
+      updateClipTarget(true);
+      if (!isMorphOpen) shellHeight.setTarget(liquidLive.offsetHeight);
+    });
+  </script>
+</body>
+</html>

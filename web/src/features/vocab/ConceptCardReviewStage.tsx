@@ -10,6 +10,7 @@ import {
 import { HIGHLIGHT_ROLE_CLS, SEMANTIC_TOKENS, type HighlightRole } from '../../engine/semanticTokens';
 import { playErrorThud, playSuccessDing } from '../../engine/soundEffects';
 import type { FsrsCardRecord, SlideHighlightItem } from '../../types/pack';
+import { TactileCardDeck, type DeckPushSignal } from '../fsrs/TactileCardDeck';
 
 export function renderHighlightedExampleSentence(
   sentence: string,
@@ -72,6 +73,8 @@ export interface ConceptCardReviewStageProps {
   accent?: 'en-GB' | 'en-US' | 'en-AU';
   isPracticeAhead?: boolean;
   practiceAheadRound?: number;
+  /** Remaining queue size (drives the TactileCardDeck stacked layers). */
+  remainingCount?: number;
   onCommitGrade: (params: {
     ratingNum: 1 | 3;
     isCorrect: boolean;
@@ -86,12 +89,14 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
   accent = 'en-GB',
   isPracticeAhead = false,
   practiceAheadRound = 0,
+  remainingCount = 1,
   onCommitGrade,
 }) => {
   const shownAtRef = useRef<number>(Date.now());
   const [pickedIdx, setPickedIdx] = useState<number | null>(null);
   const [elapsedMs, setElapsedMs] = useState<number>(0);
   const [submitting, setSubmitting] = useState(false);
+  const [deckPush, setDeckPush] = useState<DeckPushSignal | null>(null);
 
   const variants = card.snapshot.conceptVariants;
   const hasVariants = Array.isArray(variants) && variants.length > 0;
@@ -160,9 +165,12 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
     }
   };
 
-  const handleContinue = async () => {
+  const handleContinue = async (opts?: { fromSwipe?: boolean }) => {
     if (pickedIdx === null || submitting) return;
     setSubmitting(true);
+    if (!opts?.fromSwipe) {
+      setDeckPush((prev) => ({ dir: autoRating === 1 ? -1 : 1, nonce: (prev?.nonce ?? 0) + 1 }));
+    }
     await onCommitGrade({
       ratingNum: autoRating,
       isCorrect,
@@ -211,9 +219,18 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
 
   return (
     <div className="max-w-2xl mx-auto space-y-4">
-      <div
-        data-no-context-ai={!answered ? 'true' : undefined}
-        className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-9 space-y-6"
+      <TactileCardDeck
+        cardKey={`${card.cardId}:${card.reps}:${card.lapses}:${safeAheadRound}`}
+        remainingCount={remainingCount}
+        revealed={answered && !submitting}
+        allowLeft={answered && !isCorrect}
+        allowRight={answered && isCorrect}
+        leftLabel="我明白了"
+        rightLabel="下一张"
+        onSwipeCommit={() => void handleContinue({ fromSwipe: true })}
+        pushSignal={deckPush}
+        cardAttrs={{ 'data-no-context-ai': !answered ? 'true' : undefined }}
+        cardClassName="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-9 space-y-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -411,7 +428,7 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
             </div>
           </div>
         )}
-      </div>
+      </TactileCardDeck>
     </div>
   );
 };

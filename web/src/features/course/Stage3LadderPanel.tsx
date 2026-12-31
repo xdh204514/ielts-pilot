@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, RotateCcw, ShieldCheck } from 'lucide-react';
+import { LiquidMorphBox } from '../../components/FluidMotion';
 import type { DrillResult } from '../../types/curriculum';
 import type {
   DiagnosticQuickCheckStrict,
@@ -294,10 +295,23 @@ export const Stage3LadderPanel: React.FC<Stage3LadderPanelProps> = ({
           </span>
         </div>
         <div className="h-1.5 w-full rounded-full bg-[var(--surface-inset)] overflow-hidden">
-          <div className="h-full bg-[var(--brand-primary)] transition-all" style={{ width: `${progressFraction}%` }} />
+          <div
+            className="h-full bg-[var(--brand-primary)] transition-[width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ width: `${progressFraction}%` }}
+          />
         </div>
       </div>
 
+      <LiquidMorphBox
+        stageKey={
+          passedScorePct !== null
+            ? 'passed'
+            : needsNoMicFallback
+              ? 'nomic'
+              : `${activeEntry?.drillId}:r${retryRound}:c${safeCursor}`
+        }
+        direction={1}
+      >
       {passedScorePct !== null ? (
         <div
           data-stage-passed-summary={String(stageNumber)}
@@ -309,7 +323,7 @@ export const Stage3LadderPanel: React.FC<Stage3LadderPanelProps> = ({
               Stage {stageNumber} 达标通关（得分 {passedScorePct}%）
             </span>
           </div>
-          <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+          <p className="text-[15px] text-[var(--ink-secondary)] leading-relaxed">
             {retryRound > 0
               ? '已完成全部错题重修清零，对应达标位掩码已记录。'
               : `首轮计分题准确率已达到 ${unit.passThresholdPct}% 通关标准。`}
@@ -391,6 +405,7 @@ export const Stage3LadderPanel: React.FC<Stage3LadderPanelProps> = ({
           </div>
         )
       )}
+      </LiquidMorphBox>
     </div>
   );
 };

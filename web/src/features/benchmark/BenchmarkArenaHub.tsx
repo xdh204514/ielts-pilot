@@ -30,6 +30,13 @@ import {
 import { ContextualTutorDrawer } from '../../components/ContextualTutorDrawer';
 import { LookupText } from '../../components/LookupText';
 import {
+  HydraulicCollapse,
+  LiquidMorphBox,
+  OpticalClipTabs,
+  SpringUnderlineTabs,
+  type FluidTabItem,
+} from '../../components/FluidMotion';
+import {
   addOrGetFsrsCard,
   buildClozePattern,
   buildFlowStepId,
@@ -879,6 +886,8 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
 
   // Sunk L3-IELTS assets: Section 1 format atoms (Listening) + `wcolloc_d01` Task 1 collocations (Writing)
   const [showTask1Collocs, setShowTask1Collocs] = useState(false);
+  const prevSkillIdxRef = useRef<number>(-1);
+  const skillDirRef = useRef<1 | -1 | 0>(0);
   useEffect(() => {
     setShowTask1Collocs(false);
   }, [skill, track.trackId]);
@@ -1020,24 +1029,149 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
         ? `底座 CEFR ${getCatProfileCefrLabel(profile.catProfile, track.trackId === 'general')} · 重测校准`
         : `底座 ${hydratedProfile.baseCefr} · 3 分钟摸底校准`;
 
+  const skillTabItems: ReadonlyArray<FluidTabItem<BenchmarkSkillTabId>> = skillTabs.map((t) => {
+    const TabIcon = t.Icon;
+    return {
+      id: t.id,
+      label: t.label,
+      icon: <TabIcon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />,
+      dataAttrs: {
+        'data-ielts-skill-tab': track.trackId === 'ielts' ? t.id : undefined,
+        'data-benchmark-skill-tab': t.id,
+      },
+    };
+  });
+
+  const subModeTabItems: ReadonlyArray<FluidTabItem<SkillMode>> = subModeTabs.map((tab) => {
+    const SubIcon = tab.Icon;
+    return {
+      id: tab.id,
+      label: tab.label,
+      className: 'tabular-nums',
+      icon: <SubIcon className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />,
+      dataAttrs: { 'data-ielts-submode-btn': tab.id },
+    };
+  });
+
+  const currentSkillIdx = skillTabs.findIndex((t) => t.id === skill);
+  if (prevSkillIdxRef.current !== currentSkillIdx) {
+    skillDirRef.current =
+      prevSkillIdxRef.current < 0 ? 0 : currentSkillIdx > prevSkillIdxRef.current ? 1 : -1;
+    prevSkillIdxRef.current = currentSkillIdx;
+  }
+  const skillDir = skillDirRef.current;
+
+  const SECTION1_ITEMS = [
+    { atomId: 'atom:clinic:spell_numbers_currency', label: '数字金额' },
+    { atomId: 'atom:clinic:spell_dates_days', label: '日期星期' },
+    { atomId: 'atom:clinic:spell_letters_postcodes', label: '英式邮编' },
+  ];
+
+  const renderSection1Entry = (variant: 'sidebar' | 'toolbar'): React.ReactNode => {
+    if (!onOpenClinicAtom) return null;
+    const buttons = SECTION1_ITEMS.map((item) => {
+      const st = atomStatusMap.get(item.atomId)?.status;
+      return (
+        <button
+          key={item.atomId}
+          type="button"
+          data-ielts-section1-btn={item.atomId}
+          onClick={() => onOpenClinicAtom(item.atomId, 'listening')}
+          className="min-h-[34px] px-2.5 py-1 rounded-[10px] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[13px] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
+        >
+          {st === 'mastered' && (
+            <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]" aria-hidden="true" />
+          )}
+          <span>{item.label}</span>
+          <ArrowRight className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
+        </button>
+      );
+    });
+    if (variant === 'sidebar') {
+      return (
+        <div data-ielts-listening-section1-entry="true" className="space-y-2">
+          <div className="text-[12.5px] font-semibold text-[var(--ink-primary)] leading-snug">
+            听力基本功 · Section 1 填表格式专项
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">{buttons}</div>
+        </div>
+      );
+    }
+    return (
+      <div
+        data-ielts-listening-section1-entry="true"
+        className="flex flex-wrap items-center justify-between gap-2.5 px-1 py-1"
+      >
+        <span className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+          听力基本功 · Section 1 填表格式专项（数字金额 / 日期星期 / 英式邮编）
+        </span>
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">{buttons}</div>
+      </div>
+    );
+  };
+
   return (
     <div data-benchmark-arena-hub={track.trackId} className="space-y-4">
-      {/* Compact Single-Line Dual-Axis Status & Track Switcher Bar */}
-      <div
-        data-benchmark-status-bar={track.trackId}
-        {...(onSelectTrack ? { 'data-benchmark-track-switcher': 'true' } : {})}
-        className="surface-card px-4 py-3 rounded-2xl flex flex-wrap items-center justify-between gap-2.5 text-xs"
-      >
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <span
-            className="text-sm font-semibold text-[var(--ink-primary)] truncate max-w-[240px] sm:max-w-none"
-            title={track.titleZh}
+      {/* V10.1 Layer 1: skill tabs + inline guide / capability badge / compact target popover */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <OpticalClipTabs<BenchmarkSkillTabId>
+          variant="elevated-card"
+          ariaLabel="实战科目"
+          items={skillTabItems}
+          value={skill}
+          onChange={(id) => selectSkillTab(id)}
+          className="min-w-0"
+        />
+        <div className="flex flex-wrap items-center gap-2 shrink-0 text-[13px]">
+          {track.trackId === 'ielts' && (
+            <button
+              type="button"
+              onClick={() => onOpenStageZero('guide')}
+              className="min-h-[34px] px-2.5 py-1 rounded-[10px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] font-medium transition"
+            >
+              算分指南
+            </button>
+          )}
+          <button
+            type="button"
+            data-benchmark-capability-badge="true"
+            onClick={() => onOpenStageZero('cat_quiz')}
+            title="点击打开自适应水平测试重新校准能力底座"
+            className="min-h-[34px] px-3 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-mono tabular-nums font-medium inline-flex items-center gap-1.5 transition"
           >
-            {track.titleZh}
-          </span>
-          <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono tabular-nums font-medium shrink-0">
-            目标 {track.formatTargetScore(enrolledTarget || '')}
-          </span>
+            <Compass className="w-3.5 h-3.5 stroke-[1.75] shrink-0 text-[var(--brand-text)]" aria-hidden="true" />
+            <span>{dualAxisCapabilityText}</span>
+          </button>
+          <details data-benchmark-target-popover="true" className="details-popover group/target relative">
+            <summary
+              title={track.titleZh}
+              className="list-none cursor-pointer min-h-[34px] px-3 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 select-none transition [&::-webkit-details-marker]:hidden"
+            >
+              <span className="truncate max-w-[140px]">{track.navLabelZh}</span>
+              <span className="font-mono tabular-nums text-[var(--ink-secondary)]">
+                目标 {track.formatTargetScore(enrolledTarget || '')}
+              </span>
+              <ChevronDown
+                className="w-3.5 h-3.5 stroke-[1.75] text-[var(--ink-muted)] transition-transform group-open/target:rotate-180 shrink-0"
+                aria-hidden="true"
+              />
+            </summary>
+            <div
+              data-benchmark-status-bar={track.trackId}
+              {...(onSelectTrack ? { 'data-benchmark-track-switcher': 'true' } : {})}
+              className="surface-card absolute right-0 top-full mt-2 z-30 w-[min(92vw,380px)] rounded-2xl p-3.5 space-y-3 text-[13px] shadow-[var(--shadow-card)]"
+            >
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <span
+                  className="text-[14px] font-semibold text-[var(--ink-primary)] truncate max-w-[240px]"
+                  title={track.titleZh}
+                >
+                  {track.titleZh}
+                </span>
+                <span className="px-2.5 py-0.5 rounded-md bg-[var(--surface-inset)] text-[var(--ink-secondary)] font-mono tabular-nums font-medium shrink-0">
+                  目标 {track.formatTargetScore(enrolledTarget || '')}
+                </span>
+              </div>
           {onSelectTrack && (
             <div className="inline-flex flex-wrap items-center rounded-xl bg-[var(--surface-inset)] p-1 gap-1">
               {(() => {
@@ -1101,28 +1235,8 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
               })()}
             </div>
           )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {track.trackId === 'ielts' && (
-            <button
-              type="button"
-              onClick={() => onOpenStageZero('guide')}
-              className="min-h-[34px] px-2.5 py-1 rounded-[10px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-inset)] font-medium transition"
-            >
-              算分与配分指南
-            </button>
-          )}
-          <button
-            type="button"
-            data-benchmark-capability-badge="true"
-            onClick={() => onOpenStageZero('cat_quiz')}
-            title="点击打开自适应水平测试重新校准能力底座"
-            className="min-h-[34px] px-3 py-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-inset)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-mono tabular-nums font-medium inline-flex items-center gap-1.5 transition"
-          >
-            <Compass className="w-3.5 h-3.5 stroke-[1.75] shrink-0 text-[var(--brand-text)]" aria-hidden="true" />
-            <span>{dualAxisCapabilityText}</span>
-          </button>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -1143,33 +1257,8 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
         </div>
       )}
 
-      {/* Dynamic Monochrome Segmented Skill Tabs per TrackDescriptor */}
-      <div className="overflow-x-auto">
-        <div className="inline-flex items-center gap-1 rounded-xl bg-[var(--surface-inset)] p-1 min-w-max">
-          {skillTabs.map((t) => {
-            const active = skill === t.id;
-            const TabIcon = t.Icon;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                {...(track.trackId === 'ielts' ? { 'data-ielts-skill-tab': t.id } : {})}
-                data-benchmark-skill-tab={t.id}
-                onClick={() => selectSkillTab(t.id)}
-                className={`min-h-[40px] px-3.5 py-2 rounded-[10px] text-sm font-medium flex items-center gap-2 transition whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-                  active
-                    ? 'bg-[var(--surface-card)] text-[var(--brand-text)] shadow-2xs'
-                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                <TabIcon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-                <span>{t.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
+      <LiquidMorphBox stageKey={`${track.trackId}:${skill}`} direction={skillDir}>
+      <div className="space-y-4">
       {/* NON-IELTS TRACKS (general / cet4 / cet6): Live 5-Skill Interactive Workbenches */}
       {track.trackId !== 'ielts' && (
         <div data-benchmark-track-scaffold={track.trackId} className="space-y-4">
@@ -1775,84 +1864,26 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
 
       {track.trackId === 'ielts' && isIeltsRealSkill(skill) && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div
-              data-ielts-submode-bar={skill}
-              className="inline-flex flex-wrap items-center rounded-xl bg-[var(--surface-inset)] p-1 text-xs font-medium gap-1"
-            >
-              {subModeTabs.map((tab) => {
-                const SubIcon = tab.Icon;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    data-ielts-submode-btn={tab.id}
-                    onClick={() => setSkillMode(tab.id)}
-                    className={`min-h-[36px] px-3 py-1.5 rounded-[10px] inline-flex items-center gap-1.5 tabular-nums transition ${
-                      skillMode === tab.id
-                        ? 'bg-[var(--surface-card)] text-[var(--brand-text)] font-medium shadow-2xs'
-                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                    }`}
-                  >
-                    <SubIcon className="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true" />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <SpringUnderlineTabs<SkillMode>
+            ariaLabel="子模式"
+            dataAttrs={{ 'data-ielts-submode-bar': skill }}
+            items={subModeTabItems}
+            value={skillMode}
+            onChange={(id) => setSkillMode(id)}
+          />
 
-          {skill === 'listening' && onOpenClinicAtom && (
-            <div
-              data-ielts-listening-section1-entry="true"
-              className="surface-card p-4 sm:p-5 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs"
-            >
-              <div className="space-y-1 min-w-0">
-                <div className="font-semibold text-[var(--ink-primary)]">
-                  听力基本功 · Section 1 填表格式专项（数字金额 / 日期星期 / 英式邮编）
-                </div>
-                <div className="text-xs text-[var(--ink-secondary)]">
-                  雅思听力 Part 1 专属格式与拼写陷阱（已从通用拼写下沉至此），练完自动沉淀规则卡并返回当前面板。
-                </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                {[
-                  { atomId: 'atom:clinic:spell_numbers_currency', label: '数字金额' },
-                  { atomId: 'atom:clinic:spell_dates_days', label: '日期星期' },
-                  { atomId: 'atom:clinic:spell_letters_postcodes', label: '英式邮编' },
-                ].map((item) => {
-                  const st = atomStatusMap.get(item.atomId)?.status;
-                  return (
-                    <button
-                      key={item.atomId}
-                      type="button"
-                      data-ielts-section1-btn={item.atomId}
-                      onClick={() => onOpenClinicAtom(item.atomId, 'listening')}
-                      className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-[var(--surface-inset)]/70 hover:bg-[var(--surface-inset)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-medium inline-flex items-center gap-1.5 transition"
-                    >
-                      {st === 'mastered' && (
-                        <CheckCircle2
-                          className="w-3.5 h-3.5 stroke-[1.75] text-[var(--status-success)]"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span>{item.label}</span>
-                      <ArrowRight className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          <LiquidMorphBox stageKey={skillMode} direction={0}>
+          <div className="space-y-4">
+          {skill === 'listening' && skillMode !== 'course' && renderSection1Entry('toolbar')}
 
           {skill === 'writing' && (
             <div
               data-ielts-writing-task1-collocs="true"
-              className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5 text-xs"
+              className="surface-card rounded-2xl px-4 py-3 sm:px-5 text-[13px]"
             >
               <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div className="space-y-1 min-w-0">
-                  <div className="font-semibold text-[var(--ink-primary)] flex items-center gap-1.5 tabular-nums">
+                  <div className="text-[14px] font-semibold text-[var(--ink-primary)] flex items-center gap-1.5 tabular-nums">
                     <Layers
                       className="w-4 h-4 stroke-[1.75] text-[var(--brand-text)] shrink-0"
                       aria-hidden="true"
@@ -1860,9 +1891,6 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     <span>
                       Task 1 图表趋势、地图与流程专属词伙（{task1CollocItems.length || 38} 组 · 已入库 {enrolledTask1Count}）
                     </span>
-                  </div>
-                  <div className="text-xs text-[var(--ink-secondary)]">
-                    雅思写作 Task 1 专属数据趋势、峰值对比与工序衔接词伙（默认收起防写前剧透，支持双语真句预览与一键入 FSRS）。
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1897,10 +1925,10 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                 </div>
               </div>
 
-              {showTask1Collocs && task1CollocItems.length > 0 && (
+              <HydraulicCollapse open={showTask1Collocs && task1CollocItems.length > 0}>
                 <div
                   data-task1-colloc-list="true"
-                  className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 max-h-80 overflow-y-auto pt-3 border-t border-[var(--border-hairline)]"
+                  className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 max-h-80 overflow-y-auto mt-3 pt-3 border-t border-[var(--border-hairline)]"
                 >
                   {task1CollocItems.map((it) => {
                     const already = enrolledTask1Set.has(it.itemId);
@@ -1982,15 +2010,18 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     );
                   })}
                 </div>
-              )}
+              </HydraulicCollapse>
             </div>
           )}
 
           {skillMode === 'course' && (
             <Suspense
               fallback={
-                <div className="p-8 text-center text-xs text-[var(--ink-muted)]">
-                  正在加载系统方法课...
+                <div className="space-y-4">
+                  <div className="p-8 text-center text-xs text-[var(--ink-muted)]">
+                    正在加载系统方法课...
+                  </div>
+                  {skill === 'listening' ? renderSection1Entry('sidebar') : null}
                 </div>
               }
             >
@@ -2049,6 +2080,7 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
                     : undefined
                 }
                 onNotify={onNotify}
+                sidebarFooter={skill === 'listening' ? renderSection1Entry('sidebar') : undefined}
               />
             </Suspense>
           )}
@@ -2383,8 +2415,12 @@ export const BenchmarkArenaHub: React.FC<BenchmarkArenaHubProps> = ({
               )}
             </div>
           )}
+          </div>
+          </LiquidMorphBox>
         </div>
       )}
+      </div>
+      </LiquidMorphBox>
     </div>
   );
 };
