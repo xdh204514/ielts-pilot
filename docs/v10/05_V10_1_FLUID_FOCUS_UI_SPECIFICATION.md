@@ -168,47 +168,48 @@
 
 ---
 
-## 四、总控 + 子智能体（Orchestrator + Sub-Bots）分级协同施工协议
+## 四、省 Token 极简总控 + 双子 Bot + 100% 脚本化验真协议（严禁烧 Token 巡检）
 
-> **架构评估结论**：本次改造涉及约 30 个 `.tsx` 组件（含 `2,390` 行 `BenchmarkArenaHub.tsx`、`1,526` 行 `App.tsx`、`900` 行 `RootsWorkshopView.tsx`）与真机浏览器视觉逐帧验收。若单 Agent 一竿子写到底，上下文将突破 `250k+` Token 并引发审美退化与截屏缓存雪崩；若第 0 分钟盲目并发，则会造成动效组件重复造轮子与包体超标。
-> 因此必须采用 **「Phase 1 串行筑基锁接口 → Phase 2 四路物理目录互斥子 Bot 并发 → Phase 3 总控门禁合拢 + Browser 视觉体验官真机验收」** 的三阶段混合总控模式。
+> **低配额硬约束（最高优先级）**：
+> 1. **凡能用确定性脚本（Python / Node / TypeScript AST / Vitest DOM 断言）验证的事项，一律用脚本验证，严禁让大模型逐文件肉眼复读，严禁启动高消耗 `browser` 视觉截图子智能体！**
+> 2. **零外部 Skill 重复读取**：所有物理常数、阻尼曲线与完整参考实现已 100% 内联在本规格书与 `docs/v10/silky_motion_reference.html` 中，总控与子 Bot **无需再读取任何外部 UI `SKILL.md`**（首轮直省 ~30k Token）。
+> 3. **最少子会话启动税（1 总控直写底座 + 仅 2 路粗粒度零重叠子 Bot）**：避免拆出 4～6 个细碎子 Bot 反复支付冷启动上下文税；子 Bot 严禁盲目全仓搜索，直接按第三章文件表批量 `apply_edits`（每轮合并修改 4～6 个文件减少对话轮次），回报控制在 `<= 20` 行纯文本摘要。
 
 ```mermaid
 flowchart TD
-  P1["Phase 1（串行必选 · WP-UI-1）<br/>落地 springPhysics.ts + FluidMotion.tsx + MasteryCourseWorkspaceShell.tsx<br/>+ index.css + Router.tsx + App.tsx<br/>实测 typecheck & check_bundle_budget <= 243KB"]
-  P2A["Sub-Bot A（WP-UI-2A）<br/>独占 features/course/*<br/>（除 WorkspaceShell）"]
-  P2B["Sub-Bot B（WP-UI-2B）<br/>独占 features/benchmark/*<br/>+ features/ielts/*"]
-  P2C["Sub-Bot C（WP-UI-2C）<br/>独占 features/foundation/*"]
-  P2D["Sub-Bot D（WP-UI-2D）<br/>独占 features/fsrs/* + vocab/ConceptCard*<br/>+ modules/{FlowRunner,ReviewHub,MeHub}<br/>+ components/{GlobalWordLookup,ContextualTutor,QuickCloudAuth}"]
-  P3["Phase 3（总控 + Browser 子 Bot · WP-UI-3）<br/>本地起 Vite 真机跑 1440/1024/390 视口 & 60fps 丝滑验收<br/>+ v101FluidFocusContract.test.ts + MASTER.md/GUARDRAILS 同步 + bump 10.1.0"]
+  P1["Phase 1（总控亲自合并批次直写 · Commit 1）<br/>2~3 轮 apply_edits 落地 springPhysics.ts + FluidMotion.tsx<br/>+ MasteryCourseWorkspaceShell.tsx + index.css + Router.tsx + App.tsx<br/>脚本跑通 typecheck & check_bundle_budget <= 243KB"]
+  P2A["Sub-Bot 1（课程与实战总台包）<br/>独占 features/course/*（除 WorkspaceShell）<br/>+ features/ielts/* + features/benchmark/*"]
+  P2B["Sub-Bot 2（基础五工坊、复习叠卡与浮层包）<br/>独占 features/foundation/* + features/fsrs/*<br/>+ vocab/ConceptCard* + modules/{FlowRunner,ReviewHub,MeHub}<br/>+ components/{GlobalWordLookup,ContextualTutor,QuickCloudAuth}"]
+  P3["Phase 3（100% 确定性脚本验真 · 零 Browser 视觉 Bot · Commit 2/3）<br/>v101FluidFocusContract.test.ts 一次性脚本断言：240Hz 物理数学收敛/打断速度保留、<br/>AST 零套娃/零头顶宫格墙残留/零重复 data-* 泄漏/零 Emoji + 5 道 CI 门禁全绿 + bump 10.1.0"]
 
-  P1 --> P2A & P2B & P2C & P2D
-  P2A & P2B & P2C & P2D --> P3
+  P1 --> P2A & P2B
+  P2A & P2B --> P3
 ```
 
-### 4.1 子 Bot 铁律（总控派发任务 Brief 时必须逐条注入）
-1. **文件独占边界**：4 名 Phase 2 子 Bot 严禁跨目录修改他人负责的文件，严禁擅自修改 Phase 1 已锁定的 `springPhysics.ts`、`FluidMotion.tsx`、`MasteryCourseWorkspaceShell.tsx`、`vite.config.ts` 或任何 `web/public/packs/**` 数据文件。
-2. **`v94EditorialStudioContract` AST 零豁免守则**：
-   - 严禁写入任何运行时 Emoji 或特殊 Unicode 符号（包括 `"✕"`, `"✓"`, `"✔"`, `"★"`, `"🔥"`, `"✨"`——关闭按钮一律用 `lucide-react` `<X className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />`！）；
+### 4.1 子 Bot 省 Token 与零返工铁律（总控派发 Brief 时原样注入）
+1. **文件独占与免探索直改**：2 名 Phase 2 子 Bot 只读自己负责的目标文件（大文件先 `quick_outline` 再按行号 `read_file`），严禁跨目录改文件，严禁触碰 Phase 1 已锁定的底座文件、`vite.config.ts` 或 `web/public/packs/**`。
+2. **`v94EditorialStudioContract` AST 零豁免一次过（避免返工重跑烧 Token）**：
+   - 严禁写入任何运行时 Emoji 或特殊 Unicode 符号（包括 `"✕"`, `"✓"`, `"✔"`, `"★"`——关闭按钮一律用 `lucide-react` `<X className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />`！）；
    - 每一个带 `truncate` 或 `line-clamp-*` 的 JSX 元素**必须**同节点或外层具备非空 `title` 或 `<Tooltip>`；
    - 严禁裸 `React.lazy`（100% 用 `lazyWithRetry()`）、严禁 JS 正则后行断言（`(?<=` / `(?<!`）、严禁 `blue-600 / font-extrabold / slate-900`、严禁 `.surface-card` 套 `.surface-card`。
 3. **镜像层与残影层纯净守则**：`<OpticalClipTabs>` 裁剪镜像层与 `<LiquidMorphBox>` 退场残影克隆节点必须 `aria-hidden="true" pointer-events-none` 且不携带任何 `data-*`、`id`、`role="tab"` 属性。
 
 ---
 
-## 五、PR / Commit 原子提交拆分与终验硬门禁（DoD）
+## 五、精简原子提交与 100% 脚本化终验门禁（DoD）
 
-在分支 `feat/v10-1-fluid-focus`（基于 `docs/v10-1-fluid-focus-spec` 切出）上按 4 个原子 Commit 推进，未获用户指令前**不 push `main`**：
+在分支 `feat/v10-1-fluid-focus`（基于 `docs/v10-1-fluid-focus-spec` 切出）上按 **3 个精简原子 Commit** 推进（减少重复全量构建次数），未获用户指令前**不 push `main`**：
 
-1. **Commit 1 (`feat(v10.1-p1): add 240Hz spring physics engine, FluidMotion primitives, MasteryCourseWorkspaceShell, and shell transitions`)**：完成 Phase 1 底座与 `App.tsx`/`Router.tsx`/`index.css`，跑通 `typecheck && build && check_bundle_budget.py`。
-2. **Commit 2 (`feat(v10.1-p2): upgrade V10 4-stage course player and IELTS benchmark hub with collapsible syllabus rail and liquid morphing`)**：合入 `WP-UI-2A` + `WP-UI-2B`，跑通全量 Vitest。
-3. **Commit 3 (`feat(v10.1-p3): unify Foundation 5 studios, tactile FSRS card deck, and origin-anchored global overlays`)**：合入 `WP-UI-2C` + `WP-UI-2D`，跑通全量 Vitest 与包体预算。
-4. **Commit 4 (`feat(v10.1-p4): verify live 60fps browser fluidity, add v101FluidFocusContract AST tests, sync docs, and bump v10.1.0`)**：
-   - 调起 **`browser` 子智能体** 在本地 Vite 服务上逐屏实测：① 雅思听力/阅读/语法工坊左目录栏双行可读、首屏直达核心讲解与微验、收起/展开目录丝滑；② 狂点切单元、切 `Stage 1..4`、切 `Stage 2` 切片、切 `Stage 3` 下一题时外框高度弹簧呼吸平滑、无 `125ms` 断拍、无切页后二次闪屏；③ 查词浮层从被点单词原位撑开与缩回；④ FSRS 词卡支持鼠标拖拽回弹与飞出；
-   - 新增 `web/tests/v101FluidFocusContract.test.ts`（锁死：① 全站零 `.surface-card .surface-card` 套娃；② 全部多讲课程宿主已接入 `MasteryCourseWorkspaceShell` 且零头顶 `grid-cols-3` 单元墙回潮；③ `springPhysics` `240Hz` 收敛、中途打断速度保留与 `isTestRuntime` 同步降级单元测试；④ `<OpticalClipTabs>` 镜像层零重复 `data-*` 泄漏断言）；
+1. **Commit 1 (`feat(v10.1-core): add 240Hz spring engine, FluidMotion primitives, MasteryCourseWorkspaceShell, and shell transitions`)**：总控完成 Phase 1 底座与 `App.tsx`/`Router.tsx`/`index.css`，跑通 `npm run typecheck && npm run build && python3 ../scripts/check_bundle_budget.py`。
+2. **Commit 2 (`feat(v10.1-views): upgrade V10 4-stage courses, Benchmark hub, Foundation 5 studios, tactile FSRS deck, and overlays`)**：2 名子 Bot 并发完成后，总控用 `git diff --stat` 与定向单测快速校验无越界即合拢提交（不让大模型通读几千行 diff！）。
+3. **Commit 3 (`test(v10.1-release): add deterministic physics & AST layout contract suite, sync docs, and bump v10.1.0`)**：
+   - **纯脚本替代人工/视觉巡检**：编写确定性自动化契约测试 `web/tests/v101FluidFocusContract.test.ts`，一次性通过代码脚本锁死：
+     ① **物理引擎数学验证**：断言 `Spring` 在 `60Hz (dt=1/60)` 与 `120Hz (dt=1/120)` 下位移偏差 `< 0.5px`、中途 `setTarget` 打断时瞬时速度 `v` 连续非零、收敛后全局 `rAF` 订阅清零、`isTestRuntime()` 下 `0ms` 同步到位；
+     ② **全站布局减法静态扫描**：AST/源码扫描确认 `IeltsStrategyCoursePanel`、`GrammarStudioView`、`SoundSpellingStudioView` 已 100% 接入 `MasteryCourseWorkspaceShell` 且旧版顶部 `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3` 单元胶囊墙残留数为 `0`；
+     ③ **DOM 契约纯净度渲染校验**：在 `happy-dom` 下挂载 `<OpticalClipTabs>`、`<LiquidMorphBox>` 与 `<MasteryCourseWorkspaceShell>`，断言 `.surface-card .surface-card` 嵌套数为 `0`、`querySelectorAll('[data-...]')` 无镜像层双倍泄漏、左目录收起/展开不卸载单元按钮 DOM；
    - 同步更新 `design-system/english-pilot/MASTER.md`、`docs/DEVELOPMENT_GUARDRAILS.md` 并将 `web/package.json` & `web/package-lock.json` 递增至 `10.1.0`。
 
-### 终验必过 5 道硬门禁（全部 `exit 0` 方可出交付报告）
+### 终验必过 5 道自动化脚本门禁（单次批量跑通全部 `exit 0` 即交付）
 1. `python3 scripts/lint_content.py`（34 / 34 全绿）
 2. `python3 -m unittest scripts/resources/quality/test_quality_system.py scripts/resources/quality/test_pipeline.py`（20 / 20 全绿，且 `review_cache.json` `0` 脏改动）
 3. `(cd web && npm run typecheck && npm run build && CI=1 npm test)`（76 套单测 100% 全绿）
